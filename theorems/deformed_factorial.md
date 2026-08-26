@@ -229,6 +229,96 @@ y\le\ln\Gamma(x+1)+T(x)/\kappa\to-\infty$. Bootstrapping once, $y\le\Gamma(x+1)e
 forces $y\to0$, hence $y/\kappa\to0$, so $\ln y=\ln\Gamma(x+1)+T(x)/\kappa-y/\kappa
 =\ln\Gamma(x+1)+T(x)/\kappa+o(1)$: the asserted $\sim$. $\blacksquare$
 
+**Proposition 1.6 (monotonicity in $q$).** **[PROVED]** Fix $x>-1$ and abbreviate $T:=T(x)$,
+$\Gamma:=\Gamma(x+1)>0$, $y(q):=\mathfrak F_q(x)>0$.
+
+**(1) Regularity and an exact derivative.** $q\mapsto y(q)$ is real-analytic on $(0,1)$, and for
+every $q\in(0,1)$
+
+$$\boxed{\ \frac{d}{dq}\mathfrak F_q(x)\ =\ \frac{y-T(x)}{q\,\Phi_q'(y)}\ =\
+\frac{\ln\Gamma(x+1)-\ln y}{(1-q)\,\Phi_q'(y)},\qquad
+\Phi_q'(y)=(1-q)+\frac qy>0.\ }\tag{M}$$
+
+**(2) Sign.** $\operatorname{sign}\frac{d}{dq}\mathfrak F_q(x)=\operatorname{sign}\bigl(\Gamma(x+1)-T(x)\bigr)$,
+the same for all $q\in(0,1)$. Hence $q\mapsto\mathfrak F_q(x)$ is **strictly increasing** on
+$(0,1)$ for $x\in(-1,1)\cup(3,\infty)$, **strictly decreasing** for $x\in(1,3)$, and **constant**
+for $x\in\{1,3\}$ (values $1$ and $6$, Prop. 1.4).
+
+**(3) Range; the sandwich is sharp.** $q\mapsto\mathfrak F_q(x)$ is a real-analytic strictly
+monotone bijection of $(0,1)$ onto
+
+$$\bigl(T(x),\Gamma(x+1)\bigr)\ \ \bigl(x\in(0,1)\cup(3,\infty)\bigr),\qquad
+\bigl(\Gamma(x+1),T(x)\bigr)\ \ \bigl(x\in(1,3)\bigr),\qquad
+\bigl(0,\Gamma(x+1)\bigr)\ \ \bigl(x\in(-1,0]\bigr),$$
+
+the endpoints being exactly the limits of Prop. 1.5 (including its $(-1,0)$ caveat). In
+particular the barriers of Prop. 1.3 are attained only in the limit but are otherwise sharp, and
+for $x\notin\{1,3\}$ the single value $\mathfrak F_q(x)$ determines $q$.
+
+*Proof.* **(1)** Put $\Psi(q,y):=(1-q)(y-T)+q(\ln y-\ln\Gamma)=\Phi_q(y)-G_q(x)$, real-analytic
+on $(0,1)\times(0,\infty)$. Identity (E) says $\Psi(q,y(q))=0$, and for each fixed $q$ the map
+$\Psi(q,\cdot)=\Phi_q(\cdot)-G_q(x)$ is a strictly increasing bijection onto $\mathbb R$ (Lemma
+0.1), so $y(q)$ is its **unique** zero. Moreover
+
+$$\partial_y\Psi(q,y)=(1-q)+\frac qy=\Phi_q'(y)>0\qquad\text{on }(0,1)\times(0,\infty),$$
+
+so the analytic implicit function theorem applies at every $(q_0,y(q_0))$: it yields a
+real-analytic $\hat y$ on a neighbourhood of $q_0$ with $\Psi(q,\hat y(q))\equiv0$ and $\hat
+y(q_0)=y(q_0)$, and by the uniqueness of the zero, $\hat y=y$ there. Hence $y$ is real-analytic
+on $(0,1)$ and, with $\partial_q\Psi=-(y-T)+(\ln y-\ln\Gamma)$,
+
+$$\frac{dy}{dq}=-\frac{\partial_q\Psi}{\partial_y\Psi}
+=\frac{(y-T)-(\ln y-\ln\Gamma)}{\Phi_q'(y)} .\tag{M$_0$}$$
+
+The numerator collapses. Write $u:=y-T$, $v:=\ln y-\ln\Gamma$; identity (E) is exactly
+$(1-q)u+qv=0$, i.e. $v=-\frac{1-q}qu$ and $u=-\frac q{1-q}v$. Substituting either way,
+
+$$u-v=u+\frac{1-q}qu=\frac uq,\qquad\text{and}\qquad u-v=-\frac q{1-q}v-v=-\frac v{1-q},$$
+
+which turns (M$_0$) into the two boxed forms of (M). They are exact identities, not asymptotics,
+and (E) is used twice: once to define $y$, once to simplify the numerator.
+
+**(2)** Since $q$, $1-q$ and $\Phi_q'(y)$ are all $>0$, (M) gives
+$\operatorname{sign}\frac{dy}{dq}=\operatorname{sign}(y-T)=\operatorname{sign}(\ln\Gamma-\ln y)$
+— the two agree because $(1-q)u=-qv$ forces $\operatorname{sign}u=-\operatorname{sign}v$ (which
+*is* the weak half of Prop. 1.3). Now read off $\operatorname{sign}(y-T)$:
+
+* $\Gamma>T$, i.e. $x\in(0,1)\cup(3,\infty)$ (Prop. 1.4): Prop. 1.3 gives $T<y<\Gamma$ strictly
+  (equality would force $T=\Gamma$), so $y-T>0$ and $dy/dq>0$.
+* $\Gamma<T$, i.e. $x\in(1,3)$: Prop. 1.3 gives $\Gamma<y<T$ strictly, so $y-T<0$, $dy/dq<0$.
+* $\Gamma=T$, i.e. $x\in\{1,3\}$: then $y=T=\Gamma$ (Prop. 1.4), so $u=v=0$ and $dy/dq\equiv0$.
+* $x\in(-1,0]$: here $T(x)\le0<y$, so $y-T>0$ and $dy/dq>0$. This is the $(-1,0]$ clause of
+  Prop. 1.3, whose lower barrier is $0$ and not $T$; the conclusion still reads
+  $\operatorname{sign}(\Gamma-T)=+1$ because $T\le0<\Gamma$ there, so the statement of (2) is
+  uniform even though the reason is not. (Consistently, $x\in(-1,0]$ carries no rank-invariant
+  point, Prop. 1.4.)
+
+A derivative that is $>0$ (resp. $<0$) at **every** point of the interval $(0,1)$ makes $y$
+strictly increasing (resp. strictly decreasing) on $(0,1)$; no uniform bound is needed.
+
+**(3)** A continuous strictly monotone function on $(0,1)$ is a bijection onto the open interval
+between its one-sided limits at the endpoints, which exist in $[-\infty,\infty]$ by monotonicity
+and are computed in Prop. 1.5: $\lim_{q\to1^-}y=\Gamma(x+1)$ for every $x>-1$ by 1.5(1);
+$\lim_{q\to0^+}y=T(x)$ for $x>0$ by 1.5(2), $\lim_{q\to0^+}\mathfrak F_q(0)=\lim_{q\to0^+}e_q=0=T(0)$,
+and $\lim_{q\to0^+}y=0$ for $x\in(-1,0)$ by 1.5(3) — *not* $T(x)<0$, which is why the third
+interval of (3) begins at $0$. Injectivity off $\{1,3\}$ is strict monotonicity. $\blacksquare$
+
+**The one delicate point.** The numerator of (M$_0$) is *not* sign-definite in a free variable:
+$h(y):=(y-T)-(\ln y-\ln\Gamma)$ is strictly convex on $(0,\infty)$ with its minimum at $y=1$ and
+takes both signs there. Its sign is forced only because (E) pins $y$ — and once (E) is used the
+numerator is literally $(y-T)/q$. So Prop. 1.6 is a corollary of identity (E) together with the
+Prop. 1.3 sandwich (and Prop. 1.4 for the trichotomy of $\operatorname{sign}(\Gamma-T)$); it
+imports nothing else — no asymptotics, no Lambert estimates, no convexity in $q$.
+
+**Consistency check at $x=0$, independent of the above.** $\mathfrak
+F_q(0)=e_q=W(\alpha)/\alpha$; writing $u=W(\alpha)$, so $\alpha=ue^u$, gives the closed form
+$e_q=e^{-W(\alpha)}$. Since $W$ is increasing and $\alpha=(1-q)/q$ is decreasing in $q$, $e_q$
+is strictly increasing in $q$, from $0$ ($q\to0^+$) through $\Omega=W(1)=0.5671\ldots$
+($q=\tfrac12$) to $1$ ($q\to1^-$) — exactly case (2)/(3) at $x=0$, obtained without (M).
+
+*(Prop. 1.6 answers the monotonicity half of Open Question 2, §9; joint convexity in $(q,x)$
+remains open.)*
+
 ---
 
 ## 2. Why the order is two, and not one
@@ -649,6 +739,69 @@ by Prop. 7.2. So "nothing associative above $A_q$" is false; the correct stateme
 associativity and the rank recurrence part company one rank above $A_q$. *(Added 2026-08-26
 for paper-2 §6, after the referee caught the false sentence.)*
 
+**Remark 7.6 (no fold-series converges: the naive deformed exponential and zeta diverge
+everywhere).** **[PROVED]** Let $q\in(0,1)$ and $(t_n)_{n\ge1}\subset(0,\infty)$, and let
+$F_N:=\operatorname{Fold}_{A_q}(t_1,\dots,t_N)$.
+
+**(a) The term test bites.** By Prop. 7.4, $F_N$ converges in $(0,\infty)$ **iff**
+$\sum_n\Phi_q(t_n)$ converges in $\mathbb R$, which forces $\Phi_q(t_n)\to0$, i.e. $t_n\to e_q$.
+Since $e_q\in(0,1)$ is an *interior* point, this is **incompatible with the classical term
+test**: if $t_n\to0$ then $\Phi_q(t_n)\to-\infty$, so $\Phi_q(F_N)\to-\infty$ and $F_N\to0$; if
+$t_n\to L\in(0,\infty)$ with $L\neq e_q$ then $\Phi_q(t_n)\to\Phi_q(L)\neq0$ and $F_N\to0$ or
+$\infty$ according to the sign; if $t_n\to\infty$ then $F_N\to\infty$. A convergent infinite
+$A_q$-fold must therefore have the shape $t_n=e_q(1+\varepsilon_n)$ with $\varepsilon_n\to0$: it
+is a series *about the moving identity*, not about $0$. Since
+$\Phi_q\bigl(e_q(1+\varepsilon)\bigr)=\bigl((1-q)e_q+q\bigr)\varepsilon+O(\varepsilon^2)$ with
+$(1-q)e_q+q=e_q\Phi_q'(e_q)>0$, convergence of the fold is equivalent to convergence of
+$\sum_n\varepsilon_n$ **whenever $\sum_n\varepsilon_n^2<\infty$** (in particular whenever
+$\varepsilon_n=O(n^{-1/2-\delta})$); without that proviso only the convergence of
+$\sum_n\Phi_q(t_n)$ itself is asserted.
+
+**(b) $\mathfrak F_q(n)$ is quadratic, not factorial.** For $n\ge1$, $\mathfrak F_q(n)\ge1$, so
+(E) at $x=n$ gives $(1-q)(\mathfrak F_q(n)-T(n))=q\bigl(\ln n!-\ln\mathfrak F_q(n)\bigr)\le q\ln n!$,
+while Prop. 1.3 gives $\mathfrak F_q(n)\ge T(n)$ for $n\ge3$. The threshold is $3$ **for every
+$q\in(0,1)$ at once** — no $n_0(q)$ is needed — because it is decided by $\Gamma$ and $T$ alone:
+$\Gamma(n+1)\ge T(n)$ holds exactly for $n\ge3$ among the integers, with $\Gamma(4)=6=T(3)$ and
+$\Gamma(n+1)>T(n)$ for $n\ge4$ (Prop. 1.4: $\Gamma(\cdot+1)>T$ on $(3,\infty)$), so the lower
+barrier of the sandwich is $T(n)$ there. It is also sharp: $n=2$ is the unique integer failure,
+$\Gamma(3)=2<3=T(2)$ forcing $\mathfrak F_q(2)<T(2)$ for every $q$ (the sandwich reverses on
+$(1,3)$), while $n=1$ gives $\mathfrak F_q(1)=T(1)=1$. Hence
+
+$$\frac{n(n+1)}2\ \le\ \mathfrak F_q(n)\ \le\ \frac{n(n+1)}2+\kappa\ln n!\qquad(n\ge3),
+\qquad\text{so}\qquad \mathfrak F_q(n)^{1/n}\longrightarrow1 ,\tag{7.6.1}$$
+
+the last step because $n^2/2\le\mathfrak F_q(n)\le n^2$ for all large $n$ ($\kappa\ln
+n!\le\kappa n\ln n$). Thus $\ln\mathfrak F_q(n)=2\ln n+O(1)$ for every fixed $q\in(0,1)$: the
+deformation destroys factorial growth outright, and the $q\to1^-$ degeneration of Prop. 1.5 is
+**not** uniform in $x$.
+
+**(c) The naive deformed exponential (Open Q1) diverges for every $x$.** Take
+$t_n:=x^n/\mathfrak F_q(n)$, $x>0$ (for $x\le0$ the terms leave $(0,\infty)$ and the fold is
+undefined). By (7.6.1), $\ln t_n=n\ln x-2\ln n+O(1)$, which tends to $+\infty$ if $x>1$ and to
+$-\infty$ if $0<x\le1$ (at $x=1$, $t_n\asymp2/n^2\to0$). In neither case does $t_n\to e_q$, so
+$\sum_n\Phi_q(t_n)$ diverges and the fold diverges — to $\infty$ for $x>1$, to $0$ for
+$0<x\le1$ — **for every $x>0$ and every $q\in(0,1)$**. There is no radius of convergence to
+compute: the set of convergence is empty.
+
+**(d) The same for any fold-based zeta.** With $t_n:=n^{-s}$ one has $t_n\to0$ ($s>0$),
+$t_n\equiv1\neq e_q$ ($s=0$), $t_n\to\infty$ ($s<0$); by (a) the fold diverges for **every**
+$s\in\mathbb R$. Nothing about $\zeta$ is used — only that its terms obey the classical term
+test, which by (a) is precisely the wrong one. The same verdict applies verbatim to any
+fold-Dirichlet or fold-power series with classically convergent terms.
+
+**(e) The *linear* substitute is not entire either.** One may instead put the classical series
+inside the generator, $\widetilde E_q(x):=\Phi_q^{-1}\bigl(\sum_{n\ge0}x^n/\mathfrak
+F_q(n)\bigr)$. This converges, but by (7.6.1) the inner series has radius of convergence
+**exactly $1$ for every $q\in(0,1)$** — and at $q=0$ as well, where $\mathfrak F_0=T$ and
+(7.6.1) holds with equality from $n=1$ on ($\kappa=0$) — jumping to $\infty$ only at $q=1$. So no
+construction whose coefficients are $1/\mathfrak F_q(n)$ can be entire below $q=1$.
+
+**Verdict for §9.1.** The naive form of Open Question 1 is **answered negatively**: neither the
+$A_q$-fold of $x^n/\mathfrak F_q(n)$ (nowhere convergent) nor $\Phi_q^{-1}$ of the classical
+series (radius $1$) yields a deformed exponential in the usual sense. What remains open is
+whether some *other* construction — not a fold of classically-shaped terms, and not linear in
+$1/\mathfrak F_q(n)$ — carries a deformed addition law; see the reformulated §9.1.
+
 
 ## 8. Summary of what is proved, and under what hypotheses
 
@@ -658,6 +811,7 @@ for paper-2 §6, after the referee caught the false sentence.)*
 | **Prop. 1.3**: $\min(T,\Gamma)\le\mathfrak F_q\le\max(T,\Gamma)$ | only $0<q<1$ and the sign structure of (E); no asymptotics | PROVED |
 | **Prop. 1.4**: rank-invariant set $=\{1,3\}$ | strict convexity of $\varphi=\ln\Gamma(x+1)-\ln T$ on $(0,\infty)$; its two known zeros | PROVED |
 | **Prop. 1.5**: $q\to1^-$ gives $\Gamma(\cdot+1)$, $q\to0^+$ gives $T$ | uniform on compacts of $(-1,\infty)$ resp. $(0,\infty)$; **fails** on $(-1,0)$ for $q\to0$ | PROVED |
+| **Prop. 1.6**: $q\mapsto\mathfrak F_q(x)$ strictly $\nearrow$ on $(-1,1)\cup(3,\infty)$, $\searrow$ on $(1,3)$, const on $\{1,3\}$; exact derivative (M) | (E) $+$ Prop. 1.3 sandwich $+$ implicit function theorem ($\partial_y\Phi_q>0$); Prop. 1.5 for the range | PROVED |
 | **Lemma 2.1**: $\Delta g(n)\to1-q\neq0$, $\Delta^2g(n)\to0$; least order is $2$ | $q\in(0,1)$ fixed; explicit bound $q/n(n+2)$ | PROVED |
 | **Thm F**: (R)+(N)+(C$_2$) $\Rightarrow\mathfrak F=\mathfrak F_q$; deformed Gauss limit | [MZ-tutorial] Thm 1.4 at $p=2$ (CITED), hypotheses checked in §3.2. **No** regularity, monotonicity, measurability or growth assumption on $\mathfrak F$ | PROVED (mod. CITED) |
 | **Rem. 3.4**: the $p=1$ limit is $q\ln\Gamma$, not a solution of (K) | $\Delta g(n)\to1-q$; no contradiction with Thm 1.4 | PROVED |
@@ -671,27 +825,52 @@ for paper-2 §6, after the referee caught the false sentence.)*
 | **Prop. 7.1**: $B_q=M_q$ exactly on $\{e_q\}\times(0,\infty)$ | $q>0$ and $\ln b<b$; no exclusion of $b=1$ | PROVED |
 | **Prop. 7.2**: $M^\Phi$ associative $\iff\Phi=k\,\mathrm{id}$ | any generator with $M^\Phi$ everywhere defined | PROVED |
 | **Prop. 7.4**: infinite fold converges $\iff\sum\Phi_q(a_n)$ does; $a_n\to e_q$ | generic transport, true for every generator | PROVED (generic) |
+| **Rem. 7.6**: every fold-series of classically-shaped terms diverges; the naive $E_q$ of §9.1 diverges for all $x>0$; $\mathfrak F_q(n)^{1/n}\to1$ | Prop. 7.4 $+$ (E) $+$ Prop. 1.3; no Stirling needed | PROVED |
 
 **What is *not* claimed.** Theorem F is [MZ-tutorial] Thm 1.4 applied to one worked family, its
 existence half a linear combination of two catalogued examples (Rem. 3.2); Proposition H is an
 elementary re-proof, not a strengthening; the *phenomenon* of Proposition G is Moak's (Rem.
 G.3); the architecture is Suyari's (§9 item 5). Nothing here shows that some axiom *weaker* than
 (C$_2$) fails to select — G rules out only (C$_0$), (C$_1$), (C$_1^{\mathrm{ev}}$) and H.4 only
-(C$_2^{[T]}$). The deformed exponential series remains open (§9.1).
+(C$_2^{[T]}$). The deformed exponential series is now *closed in its naive form* and open only in the
+reformulated one (Rem. 7.6, §9.1).
 
 ---
 
 ## 9. Open questions
 
-1. **A deformed exponential.** Define $E_q$ through $\sum_n\Phi_q(x^n/\mathfrak F_q(n))$: for
-   which $x$ does it converge (Prop. 7.4 makes $x^n/\mathfrak F_q(n)\to e_q$ necessary), and
-   what replaces $E(x+y)=E(x)E(y)$? Checkpoint §70 deforms nothing — it uses $n!$, not
-   $\mathfrak F_q(n)$, and its Cauchy product is classical. **[OPEN]**
-2. **Joint convexity in $(q,x)$.** Is $(q,x)\mapsto\mathfrak F_q(x)$ convex or concave in the
+1. **A deformed exponential — the naive forms are dead.** The construction proposed here was
+   $E_q(x):=\Phi_q^{-1}\bigl(\sum_n\Phi_q(x^n/\mathfrak F_q(n))\bigr)$, i.e. the infinite
+   $A_q$-fold of the classical terms. **[ANSWERED NEGATIVELY — Remark 7.6]**: the series
+   diverges for *every* $x>0$ and every $q\in(0,1)$ (the set of convergence is empty), because
+   the $A_q$ term test demands $t_n\to e_q$ while $\mathfrak F_q(n)$ grows only *quadratically*,
+   $\tfrac{n(n+1)}2\le\mathfrak F_q(n)\le\tfrac{n(n+1)}2+\kappa\ln n!$ and $\mathfrak
+   F_q(n)^{1/n}\to1$ (Rem. 7.6(b),(c)). The linear substitute
+   $\Phi_q^{-1}\bigl(\sum_nx^n/\mathfrak F_q(n)\bigr)$ converges but has radius of convergence
+   exactly $1$ for every $q<1$ (Rem. 7.6(e)), and so does the renormalized fold with
+   $t_n=e_q(1+x^n/\mathfrak F_q(n))$, whose convergence is that of $\sum_nx^n/\mathfrak F_q(n)$
+   by Rem. 7.6(a) — its $\varepsilon_n^2=x^{2n}/\mathfrak F_q(n)^2$ are summable for $|x|\le1$ by
+   (7.6.1), so the proviso there holds, while for $|x|>1$ already $\varepsilon_n\not\to0$. The obstruction is structural — the deformation destroys factorial decay of
+   the coefficients for every $q<1$, and the $q\to1^-$ limit of Prop. 1.5 is not uniform in $x$
+   — not a matter of normalization. Checkpoint §70 deforms nothing: it uses $n!$, not $\mathfrak
+   F_q(n)$, and its Cauchy product is classical. *Reformulated question, still* **[OPEN]**: is
+   there an $E_q$ built **neither** as a fold of classically-shaped terms **nor** linearly from
+   $1/\mathfrak F_q(n)$ — for instance from a rank-$(2+q)$ operation, or from a Krull-type
+   functional equation for $E_q$ itself — which satisfies $E_q\to\exp$ as $q\to1^-$ and some
+   addition law $E_q(x+y)=\mathcal C_q\bigl(E_q(x),E_q(y)\bigr)$? Any answer must evade
+   (7.6.1), so it cannot have $1/\mathfrak F_q(n)$ as its coefficient sequence.
+2. **Joint convexity in $(q,x)$ — the monotonicity half is now proved.**
+   **(a) Monotonicity in $q$: [PROVED], Proposition 1.6.** For fixed $x$, $q\mapsto\mathfrak
+   F_q(x)$ is real-analytic and strictly increasing on $(-1,1)\cup(3,\infty)$, strictly
+   decreasing on $(1,3)$, constant on $\{1,3\}$, with the exact derivative (M) and range the
+   open interval between the Prop. 1.5 endpoints. This was listed here as a hoped-for
+   *consequence* of joint convexity; it turns out to need no convexity at all — only identity
+   (E) and the Prop. 1.3 sandwich.
+   **(b) Joint convexity: [OPEN].** Is $(q,x)\mapsto\mathfrak F_q(x)$ convex or concave in the
    pair? $G_q$ is affine in $q$ for fixed $x$ (that is (E)), so the question is about
-   $\Phi_q^{-1}$, whose $q$-dependence runs through $\alpha$ and the Lambert branch. A positive
-   answer would give monotonicity of $q\mapsto\mathfrak F_q(x)$ on each side of $\{1,3\}$, which
-   the numerics suggest and this file does not prove. **[OPEN]**
+   $\Phi_q^{-1}$, whose $q$-dependence runs through $\alpha$ and the Lambert branch. Nothing in
+   this file now depends on the answer; a natural first step is the sign of
+   $\partial_q^2\mathfrak F_q(x)$, obtainable by differentiating (M) once more.
 3. **An axiom between (C$_2^{[T]}$) and (C$_2$)?** Prop. H.4 kills one bounded interval and
    Theorem F uses a half-line, but the proof of H(c) needs only $2$-concavity on a sequence
    $[T_k,T_k+1]$ with $T_k\to\infty$. Is there a selecting condition *not* of this eventual
@@ -728,7 +907,7 @@ G.3); the architecture is Suyari's (§9 item 5). Nothing here shows that some ax
 ## 10. Numerical verification
 
 `tests/test_deformed_factorial.py` (mpmath, 30 digits;
-`/home/ethos/Math/operator_theory/.venv/bin/python tests/test_deformed_factorial.py`), fifteen
+`/home/ethos/Math/operator_theory/.venv/bin/python tests/test_deformed_factorial.py`), sixteen
 groups, all passing. Groups 1–9 are the source memo's: recurrence, $\mathfrak F_q(0)=e_q$, fold
 agreement; $\mathfrak F_q(1)=1$, $\mathfrak F_q(3)=6$, the two-root scan; endpoint
 degenerations; $\Delta f_q=\Phi_q$; the order count; the deformed Gauss limit and the wrong
@@ -736,4 +915,8 @@ $p=1$ limit; Prop. G's impostor; Prop. H's derivative signs; the Stirling formul
 **10** Prop. 1.3; **11** Prop. 1.4 ($\varphi''>0$, $\varphi<0$ exactly on $(1,3)$); **12** Prop.
 1.5(3); **13** Theorem S (two-sided bound; the $-2\kappa^2\ln x/x$ term); **14** Props.
 H.3(b$'$)/H.4 ($q/T^2$ exact; the witness is $2$-concave on $[T,T+1]$, $\neq f_q$); **15**
-Props. 7.1–7.2 ($B_q=M_q$ only at $a=e_q$; $M_q$ non-associative).
+Props. 7.1–7.2 ($B_q=M_q$ only at $a=e_q$; $M_q$ non-associative); **16** Prop. 1.6
+(sign of $d\mathfrak F_q(x)/dq$ at $16$ points across the four regimes; the exact derivative
+(M) against a central difference to $10^{-8}$; monotone sampling along
+$q\in\{0.05,\dots,0.95\}$; constancy at $x\in\{1,3\}$) and Rem. 7.6 (the fold term test,
+$\mathfrak F_q(n)^{1/n}\to1$, divergence of the naive $E_q$).

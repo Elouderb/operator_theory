@@ -13,7 +13,7 @@ A_q(F_q(x), x+1) is exactly KRULL'S EQUATION with the generator as its own
 inhomogeneity,  Delta f(x) = Phi_q(x),  f(1) = 0,  whose canonical solution is
 f_q(x) = (1-q) x(x-1)/2 + q ln Gamma(x).  See theorems/deformed_factorial.md.
 
-What is verified (15 groups)
+What is verified (16 groups)
 ----------------------------
  1. Recurrence, identity value F_q(0) = e_q, agreement with the finite A_q-fold.
  2. Rank-invariant points: F_q(1)=1, F_q(3)=6 for all q, and no others.
@@ -33,6 +33,10 @@ What is verified (15 groups)
 14. Props H.3(b')/H.4: f_q''(T) - f_q''(T+1) = q/T^2 exactly; the witness f_q +
     eps_T(cos 2pi x - 1), eps_T = q/(8 pi^3 (T+1)^2), is 2-concave on [T,T+1].
 15. Props 7.1-7.2: B_q = M_q exactly on {e_q} x (0,inf); M_q is not associative.
+16. Prop 1.6 (monotonicity in q): the exact derivative (M) against a central
+    difference, its sign on (-1,0], (0,1), (1,3), (3,inf), monotone sampling in q,
+    constancy at x = 1, 3; and Remark 7.6 (F_q(n) is quadratic, so the naive
+    deformed exponential's terms never reach the moving identity e_q).
 
 Run:  .venv/bin/python tests/test_deformed_factorial.py
 """
@@ -314,6 +318,69 @@ def test_fork_lemmas():
     print("15. Props 7.1-7.2: B_q = M_q only at a = e_q; M_q non-associative")
 
 
+def Tri(x):
+    """The triangular function T(x) = x(x+1)/2 of Definition 0.2."""
+    return x * (x + 1) / 2
+
+
+def dFdq(q, x):
+    """Prop 1.6 (M), exact:  dF/dq = (F - T)/(q Phi_q'(F)) = (lnGamma - lnF)/((1-q) Phi_q'(F))."""
+    y = F(q, x)
+    return (y - Tri(x)) / (q * ((1 - q) + q / y))
+
+
+def test_monotonicity_in_q():
+    """Prop 1.6: sign(dF_q(x)/dq) = sign(Gamma(x+1) - T(x)); Rem 7.6: no fold-series converges."""
+    NEG = [mpf('-0.9'), mpf('-0.5'), mpf('-0.1'), mpf(0)]          # (-1,0], T <= 0 < F
+    LOW = [mpf('0.25'), mpf('0.5'), mpf('0.75')]                   # (0,1),  T < F < Gamma
+    MID = [mpf('1.5'), mpf(2), mpf('2.5')]                         # (1,3),  Gamma < F < T
+    HIGH = [mpf('3.5'), mpf(4), mpf(7), mpf(12)]                   # (3,inf),T < F < Gamma
+    h = mpf('1e-10')
+    worst_d, npts = mpf(0), 0
+    for q in QS:
+        for x in NEG + LOW + MID + HIGH:
+            fd = (F(q + h, x) - F(q - h, x)) / (2 * h)             # central difference
+            ex = dFdq(q, x)
+            rel = abs(fd - ex) / max(mpf(1), abs(ex))
+            assert rel < mpf('1e-8'), "(M) vs finite difference: %s at q=%s x=%s" % (rel, q, x)
+            worst_d, npts = max(worst_d, rel), npts + 1
+            want = 1 if (gamma(x + 1) - Tri(x)) > 0 else -1
+            assert (1 if fd > 0 else -1) == want, "wrong sign of dF/dq at q=%s x=%s" % (q, x)
+            assert (1 if ex > 0 else -1) == want, "wrong sign of (M) at q=%s x=%s" % (q, x)
+    # the second closed form of (M), and constancy at the rank-invariant points
+    for q in QS:
+        for x in NEG + LOW + MID + HIGH:
+            y = F(q, x)
+            alt = (loggamma(x + 1) - log(y)) / ((1 - q) * ((1 - q) + q / y))
+            assert abs(alt - dFdq(q, x)) < mpf('1e-20'), "the two forms of (M) disagree"
+        for x in [mpf(1), mpf(3)]:
+            assert abs(dFdq(q, x)) < TOL and abs(F(q, x) - Tri(x)) < TOL, "not constant at x=%s" % x
+    # strict monotone sampling along q, and the Prop 1.6(3) range
+    grid = [mpf(k) / 20 for k in range(1, 20)]                     # q = 0.05, 0.10, ..., 0.95
+    for x, up in [(mpf('-0.5'), True), (mpf('0.5'), True), (mpf(2), False), (mpf(5), True)]:
+        vals = [F(q, x) for q in grid]
+        for a, b in zip(vals, vals[1:]):
+            assert (b > a) if up else (b < a), "not monotone in q at x=%s" % x
+        lo = mpf(0) if x < 0 else min(Tri(x), gamma(x + 1))
+        assert lo < min(vals) and max(vals) < max(Tri(x), gamma(x + 1)), "range violates 1.6(3)"
+    # Rem 7.6(b): T(n) <= F_q(n) <= T(n) + kappa ln n!,  F_q(n)^{1/n} -> 1  (quadratic growth)
+    for q in QS:
+        kap = q / (1 - q)
+        for n in [mpf(3), mpf(10), mpf(200), mpf(2000)]:
+            y = F(q, n)
+            assert Tri(n) - TOL <= y <= Tri(n) + kap * loggamma(n + 1) + TOL, \
+                "(7.6.1) fails at q=%s n=%s" % (q, n)
+        assert abs(F(q, mpf(20000)) ** (1 / mpf(20000)) - 1) < mpf('0.01'), "F_q(n)^{1/n} -> 1 fails"
+    # Rem 7.6(a),(c): the terms x^n/F_q(n) never approach e_q, and |Phi_q(t_n)| diverges
+    for q in QS:
+        for x in [mpf('0.5'), mpf(1), mpf('1.2'), mpf(3)]:
+            r = [abs(Phi(q, x ** n / F(q, mpf(n)))) for n in (1000, 2000)]
+            assert r[0] > 1 and r[1] > r[0], "term test passes?! q=%s x=%s r=%s" % (q, x, r)
+    print("16. Prop 1.6: (M) exact (max rel. err %s over %d pts), signs +/-/0 correct, "
+          "monotone on q=0.05..0.95; Rem 7.6: (7.6.1), F_q(n)^(1/n)->1, naive E_q diverges"
+          % (mp.nstr(worst_d, 3), npts))
+
+
 TESTS = [
     test_recurrence_identity_fold,
     test_rank_invariant_points,
@@ -330,6 +397,7 @@ TESTS = [
     test_stirling_bounds,
     test_period_decrement_and_witness,
     test_fork_lemmas,
+    test_monotonicity_in_q,
 ]
 
 

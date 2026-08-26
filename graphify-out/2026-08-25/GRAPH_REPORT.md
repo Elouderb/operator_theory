@@ -1,7 +1,7 @@
 # Graph Report - operator_theory  (2026-08-25)
 
 ## Corpus Check
-- 62 files · ~181,984 words
+- 62 files · ~182,022 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary

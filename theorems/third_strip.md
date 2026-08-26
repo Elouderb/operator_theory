@@ -691,6 +691,18 @@ degenerates to $0<a<1$ as $q\to0$, and has no counterpart above $a_+(q)$.*
 
 ## 10. Open questions
 
+> *Update 2026-08-26 (card 4561ae2f, `theorems/third_strip_order.md`, refereed):* in the natural
+> coordinates ($h\mapsto T_q(a,h)$ or $\Phi_q\circ T_q$ — equivalent up to a unit shift) **no
+> finite convexity order selects** the Koenigs iterate (Thm. 5.1 there: $T_q$ is the flow of
+> $V=\ln\lambda\cdot\psi/\psi'$, and every $k$-convexity axiom admits an open set of real-analytic
+> impostors, window $\asymp(|\ln\lambda|/2\pi)^{k+1}$); in the Koenigs coordinate the least order is
+> exactly $1$ (Theorem 3.1 above is sharp in that sense). The "order shifts by one under
+> deformation" phenomenon of the factorial is rank-$\le2$ only. Bonus, PROVED: for $1<a<a_+(q)$,
+> $T_q$ is strictly concave on its whole domain (upgrades §7.1's NUMERICAL claim). Caution, from the
+> referee round: $\eta'=(\psi/\psi')'$ does **not** converge at infinity — it is asymptotically
+> periodic in $\ln y$ with mean $\ln\kappa/\ln\lambda$ — and $T_q(a,\cdot)$ is **not** convex on
+> all of $\mathbb R$ for every $e_q<a<1$ (fails at $(q,a)=(0.99,0.999)$).
+
 1. **(Q1, the $q\to0$ gap.)** Prove Prop. 5.3. Either route of Remark 5.4 would do; (a) — a Koenigs
    estimate uniform under $L(q)\to0$, e.g. after the rescaling $y\mapsto y/L(q)$ — looks the more robust,
    and would also yield the right rank-tangent of §6, turning the rank-$3$ kink from NUMERICAL into PROVED.

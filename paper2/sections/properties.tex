@@ -34,6 +34,43 @@ $y = \max(\Tri,\Gamma) > \min(\Tri,\Gamma)$ then one term of (E) vanishes and th
 positive, so equality forces $\Tri = \Gamma$. For $x \in (-1,0]$ we have $\Tri(x) \le 0 < y$.
 \end{proof}
 
+% theorems/deformed_factorial.md Prop. 1.6 [PROVED]
+\begin{proposition}[Monotonicity in $q$]\label{prop:monoq}
+Fix $x > -1$ and write $y(q) := \Fq(x) > 0$. Then $q \mapsto y(q)$ is real-analytic on $(0,1)$,
+with the exact derivative
+\begin{equation}\tag{M}
+  \frac{d}{dq}\Fq(x) = \frac{y-\Tri(x)}{q\,\Phiq'(y)}
+   = \frac{\ln\Gamma(x+1)-\ln y}{(1-q)\,\Phiq'(y)}, \qquad
+  \Phiq'(y) = (1-q)+\frac qy > 0 ,
+\end{equation}
+whose sign is that of $\Gamma(x+1)-\Tri(x)$ and is therefore the same for all $q \in (0,1)$: the
+map $q \mapsto \Fq(x)$ is strictly increasing on $(0,1)$ for $x \in (-1,1) \cup (3,\infty)$,
+strictly decreasing for $x \in (1,3)$, and constant for $x \in \{1,3\}$. For $x \notin \{1,3\}$
+it is thus a real-analytic strictly monotone bijection of $(0,1)$ onto the open interval with
+endpoints $\Tri(x)$ and $\Gamma(x+1)$ --- onto $\bigl(0,\Gamma(x+1)\bigr)$ for
+$x \in (-1,0]$ --- so the
+barriers of Proposition~\ref{prop:sandwich} are attained only in the limit but are otherwise
+sharp, and for $x \notin \{1,3\}$ the single value $\Fq(x)$ determines $q$.
+\end{proposition}
+
+\begin{proof}
+Put $\Psi(q,y) := (1-q)\bigl(y-\Tri(x)\bigr)+q\bigl(\ln y-\ln\Gamma(x+1)\bigr) = \Phiq(y)-G_{q}(x)$,
+real-analytic on $(0,1) \times \Rpos$. Identity (E) says $\Psi(q,y(q)) = 0$, and $\Psi(q,\cdot)$
+is a strictly increasing bijection onto $\R$, so $y(q)$ is its unique zero; since
+$\partial_{y}\Psi = \Phiq'(y) > 0$, the analytic implicit function theorem makes $y$
+real-analytic and gives
+$\frac{dy}{dq} = -\partial_{q}\Psi/\partial_{y}\Psi
+= \bigl[(y-\Tri)-(\ln y-\ln\Gamma(x+1))\bigr]/\Phiq'(y)$. The numerator collapses: writing
+$u := y-\Tri$ and $v := \ln y-\ln\Gamma(x+1)$, (E) reads $(1-q)u+qv = 0$, so
+$u-v = u/q = -v/(1-q)$, which is (M). As $q$, $1-q$ and $\Phiq'(y)$ are positive,
+$\operatorname{sign}\frac{dy}{dq} = \operatorname{sign}u = -\operatorname{sign}v$, and
+Propositions~\ref{prop:sandwich} and~\ref{prop:invariant} locate that sign: $\Tri < y < \Gamma(x+1)$
+on $(0,1) \cup (3,\infty)$, $\Gamma(x+1) < y < \Tri$ on $(1,3)$, $u = v = 0$ at $x \in \{1,3\}$,
+and $\Tri(x) \le 0 < y$ on $(-1,0]$. Finally a continuous strictly monotone function on $(0,1)$
+is a bijection onto the interval between its endpoint limits, which are those of
+Proposition~\ref{prop:degen}.
+\end{proof}
+
 The sandwich holds for every $q$ at once, so $\Fq$ fails to move with $q$ exactly where the
 two envelopes meet --- and those points can be counted.
 
@@ -77,7 +114,8 @@ the only value of $\Fq$ that does not move with $q$. Figure~\ref{fig:Fq} shows t
 between its two envelopes $\Tri(x) = x(x+1)/2$ (the case $q=0$, dashed) and $\Gamma(x+1)$
 (the case $q=1$). Left: $x \in [-0.9,6]$, logarithmic vertical axis; $\Tri$ is drawn only
 where it is positive, being $\le 0$ on $(-1,0]$. Right: the band $x \in [0.8,3.4]$, linear
-vertical axis, where the order of the envelopes is reversed. The marked points $(1,1)$ and
+vertical axis, where the order of the envelopes is reversed --- and with it, by
+Proposition~\ref{prop:monoq}, the direction in which the curves move with $q$. The marked points $(1,1)$ and
 $(3,6)$ are the two rank-invariant points of Proposition~\ref{prop:invariant}: there, and
 only there, all curves of the family meet.}
 \label{fig:Fq}

@@ -50,3 +50,20 @@ the term test is $a_n \to \eq$: convergence \emph{to the moving identity}, not t
 This holds for every generator with $\eq$ replaced by $\Phi^{-1}(0)$; all that is specific to
 $\Phiq$ is where the identity sits, $\eq = \W(\alq)/\alq$ moving from $0$ as $q \to 0^+$
 through $\Om = \W(1) = 0.567143\ldots$ at $q = \frac12$ to $1$ as $q \to 1^-$.
+
+% theorems/deformed_factorial.md Remark 7.6 [PROVED]
+\begin{remark}[no fold-series converges]\label{rem:fold}
+% \looseness=-1: keeps this remark one line shorter, which is what makes the following page
+% (the first page of sec:formal, which carries a four-line footnote) fit exactly; without it the
+% build reports one Overfull \vbox.  Re-check after any edit to this section or to sec:formal.
+\looseness=-1
+That term test is fatal to the naive analytic constructions. For $n \ge 3$ the sandwich gives
+$\Tri(n) \le \Fq(n) \le \Tri(n)+\kappa\ln n!$, so $\ln\Fq(n) = 2\ln n+O(1)$ and
+$\Fq(n)^{1/n} \to 1$: the deformation destroys factorial growth. Hence
+$t_{n} := x^{n}/\Fq(n)$ has $\ln t_{n} = n\ln x-2\ln n+O(1) \to \pm\infty$, never to $\eq$, so
+the fold of $(t_{n})$ diverges --- to $\infty$ for $x > 1$, to $0$ for $0 < x \le 1$ --- for
+every $x > 0$ and $q \in (0,1)$: its set of convergence is empty, as is that of any fold-power
+or fold-Dirichlet series with classically convergent terms. The linear substitute
+$\Phiq^{-1}\bigl(\sum_{n\ge0}x^{n}/\Fq(n)\bigr)$ converges, but with radius exactly $1$ for
+every $q \in [0,1)$, jumping to $\infty$ only at $q = 1$.
+\end{remark}

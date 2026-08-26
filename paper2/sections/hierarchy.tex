@@ -1,0 +1,356 @@
+% Sources: theorems/deformed_hierarchy.md (refereed 2026-08-26; referee report
+% theorems/deformed_hierarchy_REFEREE.md): Defs. 0.1-0.3, Lem. 0.4, Def. 0.5, Lem. 0.6,
+% Thm. 0.7, Rem. 0.8, Lem. 1.1, Lem. 2.3 (Sign Lemma), Cor. 2.4, Thm. A with its hypothesis
+% table, Rem. 3.1, Rem. 3.2, Thm. B, Cor. B.1, Rems. B.2, B.3, Lem. D.0, Thm. D, Rem. D.1,
+% Thm. E, Rem. E.1, Props. 6.1, 6.2, sec. 6.4.
+% Level-k <-> level-1 label map (that file's header): Thm. A <-> thm:F, Thm. B <-> prop:G,
+% Cor. B.1 <-> cor:least-order, Rem. 3.2 <-> sec:rem-p1, Lem. 1.1 <-> sec:lem-inhomog,
+% Cor. 2.4 <-> sec:lem-fq, Props. 6.1-6.2 <-> prop:sandwich, prop:invariant.
+\section{The hierarchy: at level \texorpdfstring{$k$}{k}, order \texorpdfstring{$k$}{k} fails
+and order \texorpdfstring{$k+1$}{k+1} selects}\label{sec:hier}
+
+One family is one data point. But the fold that produced $\Fq$ can be applied again --- to
+$\Fq(1),\Fq(2),\dots$ in place of $1,2,\dots$ --- and again, and the question of
+Section~\ref{sec:main} may be asked at every rung of the ladder so obtained. It has the same
+answer at every rung, one order higher each time.
+
+\subsection{The deformed hierarchy and its two closed forms}
+
+\begin{definition}[the deformed hierarchy]\label{def:Fk}
+Put $\Fhier{0}(x) := x$ and, for $k \ge 1$ and integers $n \ge 1$,
+\[
+  \Fhier{k}(n) := \operatorname{Fold}_{\Aq}\bigl(\Fhier{k-1}(1),\dots,\Fhier{k-1}(n)\bigr),
+  \qquad \Fhier{k}(0) := \eq \ \ \text{(the empty fold)} ,
+\]
+so that $\Fhier{1} = \Fq$. In the generator coordinates $G^{[k]} := \Phiq \circ \Fhier{k}$,
+with $G^{[0]} = \Phiq$, this reads $G^{[k]}(n) = \sum_{j \le n}G^{[k-1]}(j)$, and the
+interpolation problem is
+\begin{equation}\label{eq:Rk}
+  \mathfrak F(x+1) = \Aq\bigl(\mathfrak F(x),\,\Fhier{k-1}(x+1)\bigr) \quad (x > -1),
+  \tag{$\mathrm R_{k}$}
+\end{equation}
+together with $(\mathrm N)$. The interpolant is defined by splitting $G^{[k]}$ into a
+polynomial half and a log half, each iterated separately:
+\[
+  G^{[k]} = (1-q)P_{k} + q\,L_{k}, \qquad P_{0}(x) = x, \quad L_{0}(x) = \ln x,
+\]
+\[
+  P_{k}(x) = \binom{x+k}{k+1}, \qquad
+  L_{k}(x) = \sum_{m=0}^{k-1}c_{k,m}(x)\,\lambda_{m}(x+1) ,
+\]
+where $\lambda_{m}(x) := \zeta'(-m,x)-\zeta'(-m)$ with $\zeta(s,x)$ the Hurwitz zeta function
+and $' = \partial_{s}$, and where the $c_{k,m}$ are the coefficients of
+$\sum_{m<k}c_{k,m}(x)t^{m} = \binom{x-t+k-1}{k-1}$.
+\end{definition}
+
+Here $P_{1} = \Tri$ and $L_{1} = \ln\Gamma(\cdot+1)$, so level $1$ is Definition~\ref{def:Fq}
+and \eqref{eq:Rk} is \eqref{eq:R}; $P_{2}(n) = \binom{n+2}3$ is the tetrahedral number and
+$L_{2} = \ln G(\cdot+2)$ with Barnes' $G$ --- an identification taken from the literature, and
+used only for naming (Section~\ref{sec:intro}) --- so $\Fhier{2}$ is the deformed superfactorial. Both
+closed forms satisfy the summation recursions defining them, by one identity each: Pascal's rule
+$\binom{y+1}{k+1}-\binom y{k+1} = \binom yk$ at $y = x+k$ gives $\Delta P_{k}(x) = P_{k-1}(x+1)$;
+and the same rule for $Q_{k}(x,t) := \binom{x-t+k-1}{k-1} = \sum_{m<k}c_{k,m}(x)t^{m}$, namely
+$Q_{k}(x+1,t)-Q_{k}(x,t) = Q_{k-1}(x+1,t)$, with $\Delta\lambda_{m}(x) = x^{m}\ln x$,
+$\lambda_{m}(1) = 0$ (both immediate from $\zeta(s,x) = x^{-s}+\zeta(s,x+1)$) and
+$Q_{k}(y,y) = 1$, gives $\Delta L_{k}(x) = L_{k-1}(x+1)$, $L_{k}(0) = 0$. Iterating,
+$\Delta^{j}P_{k} = P_{k-j}(\cdot+j)$ and $\Delta^{j}L_{k} = L_{k-j}(\cdot+j)$ for $j \le k$, so
+$\Delta^{k+1}P_{k} \equiv 1$, $\Delta^{k+2}P_{k} \equiv 0$, and summing recovers the defining
+sums. Thus $\Fhier{k} = \Phiq^{-1}\circ G^{[k]}
+= \alq^{-1}\W\bigl(\alq e^{L_{k}}e^{\alq P_{k}}\bigr)$ is real-analytic on $(-1,\infty)$, not
+merely a sequence, degenerating to $P_{k}$ at $q = 0$ and to $e^{L_{k}}$ at $q = 1$.
+
+Transport is Lemma~\ref{lem:transport} with $\Phiq(\Fhier{k-1}(x)) = G^{[k-1]}(x)$ in place of
+$\Phiq(x)$: in the coordinate $f = \Phiq \circ \mathfrak F(\cdot-1)$, and with the same unit
+shift (Remark~\ref{sec:rem-shift}), \eqref{eq:Rk} and $(\mathrm N)$ become
+\begin{equation}\label{eq:Kk}
+  \Delta f = g_{k} := G^{[k-1]} \ \ \text{on } \Rpos, \qquad f(1) = 0 ,
+  \tag{$\mathrm K_{k}$}
+\end{equation}
+whose distinguished solution is $f_{k}(x) := G^{[k]}(x-1) = (1-q)\mathcal P_{k}(x)+q\ell_{k}(x)$,
+with $\mathcal P_{k}(x) := P_{k}(x-1) = \binom{x+k-1}{k+1}$ and $\ell_{k}(x) := L_{k}(x-1)$; at
+$k = 1$ this is \eqref{eq:K} and $f_{1} = f_{q}$.
+
+Adding the two halves computes every difference of the inhomogeneity of \eqref{eq:Kk} exactly:
+$\Delta^{k-1}g_{k}(x) = \Phiq(x+k-1) \to \infty$, then
+$\Delta^{k}g_{k}(x) = (1-q)+q\ln\bigl(1+\frac1{x+k-1}\bigr) \to 1-q \ne 0$, and finally
+$\Delta^{k+1}g_{k}(x) = q\ln\bigl(1-\frac1{(x+k)^{2}}\bigr) \to 0$, of modulus at most
+$q/(x+k-1)(x+k+1) \le q/x^{2}$. So $p = k+1$ is the least integer $p \ge 0$ with $\Delta^{p}g_{k}(n) \to 0$, for every
+$q \in (0,1)$ and every $k \ge 1$: orders $p \le k-1$ fail because $\Delta^{p}g_{k}$ dominates
+the polynomial part $(1-q)P_{k-1-p} \to \infty$, and $p = k$ fails because $1-q \ne 0$. At
+$q = 1$, where $g_{k} = L_{k-1}$, the least such $p$ is $k$; at $q = 0$ it is again $k+1$; at
+$k = 1$ this is Lemma~\ref{sec:lem-inhomog}. The mechanism is the same at every level: the
+deformation adds to $g_{k}$ the polynomial $(1-q)P_{k-1}$ of degree $k$, whose $k$-th difference
+is the constant $1$, and so misses the classical hypothesis by exactly $1-q$ --- the same $1-q$
+that reappears below as the amplitude of an order-$k$ impostor.
+
+\subsection{The sign of the high derivatives, and order \texorpdfstring{$k+1$}{k+1}}
+
+Everything now turns on two derivatives of $\ell_{k}$. At level $1$ they are classical,
+$\ell_{1}'' = \psi' > 0$ and $\ell_{1}''' = \psi'' < 0$ (Lemma~\ref{sec:lem-fq}); at level $k$
+they are not, and their signs must be computed rather than assumed.
+
+\begin{lemma}[Sign Lemma]\label{lem:sign}
+Let $k \ge 1$ and $j \ge k+1$. Then, on $\Rpos$,
+\[
+  \ell_{k}^{(j)}(x) = (-1)^{k+j+1}(j-1)!\sum_{N\ge0}\binom N{k-1}(x+N)^{-j} ,
+\]
+the series converging absolutely and locally uniformly. Consequently
+$\operatorname{sign}\ell_{k}^{(j)} = (-1)^{k+j+1}$ on all of $\Rpos$, $|\ell_{k}^{(j)}|$ is
+strictly decreasing, and $\ell_{k}^{(j)}(x) = (-1)^{k+j+1}(j-k-1)!\,x^{k-j}(1+o(1))$ as
+$x \to \infty$. In particular $\ell_{k}^{(k+1)} > 0$ and $\ell_{k}^{(k+2)} < 0$ on all of
+$\Rpos$, for every $k \ge 1$, with $\ell_{k}^{(k+1)}(x) \sim 1/x$ and
+$\ell_{k}^{(k+2)}(x) \sim -1/x^{2}$.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Leibniz on $\ell_{k} = \sum_{m<k}c_{k,m}(\cdot-1)\lambda_{m}$, with
+$\lambda_{m}^{(i)} = (-1)^{i+m}m!\,(i-m-1)!\,\zeta(i-m,\cdot)$ for $i \ge m+2$ --- itself
+immediate from $\partial_{x}\zeta(s,x) = -s\,\zeta(s+1,x)$ and the vanishing of
+$(s)_{i} = s(s+1)\cdots(s+i-1)$ at $s = -m$ --- makes every term of $\ell_{k}^{(j)}$ an
+$O(x^{k-j})$, since $r \le \deg c_{k,m} \le k-1-m$ forces $j-r \ge m+2$; so
+$\ell_{k}^{(j)}(x) \to 0$, and differentiating $\Delta\ell_{k} = \ell_{k-1}(\cdot+1)$ $j$ times
+and telescoping gives $\ell_{k}^{(j)} = -\sum_{n\ge1}\ell_{k-1}^{(j)}(\cdot+n)$. Induction on
+$k$ closes the formula, the base being the identity above at $m = 0$ and the step the
+substitution $N = n+M$ with the hockey-stick identity $\sum_{M<N}\binom M{k-2} = \binom N{k-1}$;
+the asymptotics follow by rewriting the series, through $\binom N{k-1}$ as a polynomial in
+$x+N$, as a \emph{finite} combination of Hurwitz zetas.
+\end{proof}
+
+Since $\mathcal P_{k}^{(k+1)} \equiv 1$ and $\mathcal P_{k}^{(k+2)} \equiv 0$, this settles the
+two derivatives that decide everything: for $q \in (0,1)$, $k \ge 1$ and all $x > 0$,
+\[
+  f_{k}^{(k+1)}(x) = (1-q)+q\,\ell_{k}^{(k+1)}(x) > 1-q > 0, \qquad
+  f_{k}^{(k+2)}(x) = q\,\ell_{k}^{(k+2)}(x) < 0 ,
+\]
+so $f_{k}$ is globally $k$-convex and globally $(k+1)$-concave on $\Rpos$, while
+$\delta_{k} := -f_{k}^{(k+2)} = q(k+1)!\sum_{N\ge0}\binom N{k-1}(\cdot+N)^{-(k+2)}$ is positive
+and strictly decreasing with $\delta_{k}(x) \sim q/x^{2}$ --- the same rate at every level,
+matching Lemma~\ref{sec:lem-fq}(4) at $k = 1$.
+
+\begin{theorem}[deformed Bohr--Mollerup at level $k$]\label{thm:hierA}
+Let $q \in (0,1)$ and $k \ge 1$. Among all $\mathfrak F \colon (-1,\infty) \to \Rpos$ satisfying
+\eqref{eq:Rk} and $(\mathrm N)$ there is exactly one for which $\Phiq \circ \mathfrak F$ is
+eventually $(k+1)$-convex or eventually $(k+1)$-concave, namely
+$\Fhier{k} = \Phiq^{-1} \circ G^{[k]}$, and it is in fact globally
+$\Phiq$-$(k+1)$-concave and globally $\Phiq$-$k$-convex. No continuity, measurability,
+monotonicity or growth hypothesis is imposed on $\mathfrak F$. Moreover the deformed Gauss
+limit holds at level $k$, uniformly on bounded subsets of $\Rpos$: in the notation of
+Theorem~\textup{\ref{sec:thm-mz}}, $f_{k} = \lim_{n}f^{k+1}_{n}[g_{k}]$.
+\end{theorem}
+
+\begin{proof}
+Let $\mathfrak F$ satisfy \eqref{eq:Rk} and $(\mathrm N)$ and put
+$f := \Phiq \circ \mathfrak F(\cdot-1)$, so that $\Delta f = g_{k}$ and $f(1) = 0$ by
+\eqref{eq:Kk}. The hypotheses of Theorem~\ref{sec:thm-mz} at $p = k+1$, $g = g_{k}$ hold line by
+line, as Table~\ref{tab:hypk} records, so it applies to \emph{both} $f$ and $f_{k}$ and makes
+both equal to their value at $1$ plus $\lim_{n}f^{k+1}_{n}[g_{k}]$; subtracting,
+$f-f_{k} \equiv f(1)-f_{k}(1) = 0$, so $f = f_{k}$ and $\mathfrak F = \Fhier{k}$. Existence
+needs no appeal to the cited theorem: the closed form of Definition~\ref{def:Fk} \emph{is} a
+solution, and the display after Lemma~\ref{lem:sign} verifies the axiom for it, globally and
+together with $k$-convexity; the Gauss limit is the same conclusion at $f = f_{k}$.
+\end{proof}
+
+At $k = 1$ this is Theorem~\ref{thm:F}. As there the disjunction may be replaced by its concave
+branch alone --- existence because $f_{k}^{(k+2)} < 0$, uniqueness a fortiori --- so the axiom
+is one-signed; and two independent facts coincide, both saying ``the polynomial half has degree
+$k$'': the least $p$ with $\Delta^{p}g_{k}(n) \to 0$ is $k+1$, and the least $j$ for which the
+series of Lemma~\ref{lem:sign} converges is $k+1$.
+
+\begin{table}[htbp]
+  \small
+  \caption{The hypotheses of Theorem~\ref{sec:thm-mz} at $p = k+1$, $g = g_{k} = G^{[k-1]}$.}
+  \label{tab:hypk}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}%
+    >{\raggedright\arraybackslash}p{0.60\textwidth}@{}}
+    \toprule
+    Theorem~\ref{sec:thm-mz} asks & here \\
+    \midrule
+    $g \colon \R_{+} \to \R$, and $f \colon \R_{+} \to \R$ with $\Delta f = g$
+      & $g_{k} = (1-q)P_{k-1}+q\,L_{k-1}$, real-analytic on $\Rpos$
+        (Definition~\ref{def:Fk}); $\Delta f = g_{k}$ from \eqref{eq:Rk}
+        (Lemma~\ref{lem:transport}) \\
+    $\Delta^{p}g(n) \to 0$ with $p = k+1$
+      & $\Delta^{k+1}g_{k}(n) = q\ln\bigl(1-(n+k)^{-2}\bigr) \to 0$, of modulus at most
+        $q/n^{2}$ (the order count above) \\
+    $f$ eventually $(k+1)$-convex \emph{or} $(k+1)$-concave
+      & the selection axiom: hypothesis \\
+a solution exists at all, and satisfies the axiom
+      & $f_{k} = (1-q)\mathcal P_{k}+q\ell_{k}$, with $\Delta f_{k} = g_{k}$, $f_{k}(1) = 0$
+        (Definition~\ref{def:Fk}), and $f_{k}^{(k+2)} = q\ell_{k}^{(k+2)} < 0$: globally
+        $(k+1)$-concave (Lemma~\ref{lem:sign}) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{remark}[the wrong order converges, to the wrong function]\label{rem:wrongorder}
+The trap of Remark~\ref{sec:rem-p1} is easier to fall into at higher levels, the naive choice
+being the classical order $p = k$ of the hierarchy (Theorem~\ref{thm:hierD}). Since
+$f^{k}_{n}[g_{k}](x)-f^{k+1}_{n}[g_{k}](x) = -\binom x{k+1}\Delta^{k}g_{k}(n)$ and
+$\Delta^{k}g_{k}(n) \to 1-q$, Theorem~\ref{thm:hierA} gives
+\[
+  \lim_{n\to\infty}f^{k}_{n}[g_{k}](x) = f_{k}(x)-(1-q)\binom x{k+1} .
+\]
+The limit exists and is real-analytic but is \emph{not} a solution of \eqref{eq:Kk}, its
+difference being $g_{k}-(1-q)\binom xk \ne g_{k}$ for every $q < 1$; at $k = 1$ it collapses to
+$q\ln\Gamma$, Remark~\ref{sec:rem-p1}. At $k = 2$, $q = \frac12$, $x = \frac32$ the $p = 2$
+limit is $0.160575\ldots$ against $f_{2}(\frac32) = 0.129324\ldots$: a convergent,
+real-analytic, wrong answer.
+\end{remark}
+
+Order $k$, however, does not select, and fails exactly as it failed at level $1$.
+
+\begin{theorem}[the $k$-convex impostor]\label{thm:hierB}
+Let $q \in (0,1)$, $k \ge 1$, $0 < \varepsilon \le (1-q)(2\pi)^{-(k+1)}$, and put
+$w_{\varepsilon}(x) := \varepsilon(\cos2\pi x-1)$ and
+$\Gimpk := \Phiq^{-1}[f_{k}(\cdot+1)+w_{\varepsilon}(\cdot+1)]$ on $(-1,\infty)$, writing
+$F := f_{k}+w_{\varepsilon}$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $\Gimpk$ satisfies \eqref{eq:Rk} and $(\mathrm N)$;
+  \item $\Gimpk(n) = \Fhier{k}(n)$ for every integer $n \ge 0$: the whole discrete hierarchy
+    cannot see the difference;
+  \item $F^{(k+1)} > 0$ on $\Rpos$, that is, $\Phiq \circ \Gimpk$ is globally $k$-convex --- the
+    literal order-$k$ axiom holds;
+  \item for every $0 \le j \le k$, $\Phiq \circ \Gimpk$ is eventually $j$-convex (for $j = 0$:
+    eventually nondecreasing) --- \emph{eventually only}, for $j < k$;
+  \item yet $\Gimpk \ne \Fhier{k}$, since $w_{\varepsilon}(\frac32) = -2\varepsilon$;
+  \item and, as Theorem~\ref{thm:hierA} requires, $\Phiq \circ \Gimpk$ is neither eventually
+    $(k+1)$-convex nor eventually $(k+1)$-concave: $F^{(k+2)}$ changes sign in every interval
+    $[T,T+1]$ with $T > 1+\bigl(k(k+1)q/(2\varepsilon(2\pi)^{k+2})\bigr)^{1/2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The proof of Proposition~\ref{prop:G} applies with $k+1$ in place of $2$; we indicate the three
+steps where the level enters. (1), (2), (5) are unchanged: $w_{\varepsilon}$ is $1$-periodic
+with $w_{\varepsilon}(1) = 0$ and vanishes at every integer, so $\Delta F = g_{k}$, $F(1) = 0$,
+$F(n+1) = f_{k}(n+1)$, while $w_{\varepsilon}(\frac32) \ne 0$ and $\Phiq^{-1}$ is injective.
+
+(3) Here $w_{\varepsilon}^{(k+1)}(x) = \varepsilon(2\pi)^{k+1}\cos\bigl(2\pi x+\frac{(k+1)\pi}2\bigr)
+\ge -\varepsilon(2\pi)^{k+1} \ge -(1-q)$, so $F^{(k+1)} \ge (1-q)+q\ell_{k}^{(k+1)}-(1-q)
+= q\,\ell_{k}^{(k+1)} > 0$ by the Sign Lemma --- which is also why the endpoint
+$\varepsilon = (1-q)(2\pi)^{-(k+1)}$ is admissible.
+
+(4) For $j \le k$, $F^{(j+1)} = (1-q)\mathcal P_{k}^{(j+1)}+q\ell_{k}^{(j+1)}
++O(\varepsilon(2\pi)^{j+1})$ with $\mathcal P_{k}^{(j+1)}$ a polynomial of exact degree
+$k-j \ge 0$ and positive leading coefficient, while
+$\ell_{k}^{(i)}(x) = O(x^{k-i}\ln^{2}(ex)) = o\bigl(\mathcal P_{k}^{(i)}(x)\bigr)$ for $i \le k$
+--- an induction on $k$ from $\Delta\ell_{k}^{(i)} = \ell_{k-1}^{(i)}(\cdot+1)$, a continuous
+function whose unit difference is $O(x^{a}\ln^{s}(ex))$ being $O(x^{a+1}\ln^{s}(ex))$ for
+$a \ge 0$ and $O(\ln^{s+1}(ex))$ for $a = -1$, the top index $i = k$ coming from
+Lemma~\ref{lem:sign} at level $k-1$. So for $j < k$ the first term dominates and $F^{(j+1)} > 0$
+eventually; for $j = k$ this is (3), globally.
+
+(6) By $\binom N{k-1} \le (x+N)^{k-1}/(k-1)!$ one has
+$0 < \delta_{k}(x) \le qk(k+1)\zeta(3,x) \le qk(k+1)/(2(x-1)^{2})$ for $x > 1$, so the stated $T$
+makes $\delta_{k}(T) < \varepsilon(2\pi)^{k+2}$; as $[T,T+1]$ is a full period of
+$\cos\bigl(2\pi x+\frac{(k+2)\pi}2\bigr)$ and $\delta_{k}$ decreases, $F^{(k+2)}$ is $>0$ at the
+peak of that period and $<0$ at its trough, exactly as in Proposition~\ref{prop:G}(6).
+\end{proof}
+
+So no order $j \le k$ selects $\Fhier{k}$: there is a continuum of counterexamples, one for
+each $\varepsilon$ in the window $0 < \varepsilon \le \varepsilon^{\max}_{k}(q)
+:= (1-q)(2\pi)^{-(k+1)}$; at $k = 1$ this is Corollary~\ref{cor:least-order}. The window is
+again proportional to the deficiency $1-q$ of the order count and again closes as
+$q \to 1^{-}$: the failures of the classical hypothesis and of the classical conclusion are one
+failure, level by level. Its $k$-dependence is a factor $(2\pi)^{-1}$ per level, the budget
+$1-q$ being level-independent while a unit-amplitude wobble costs $(2\pi)^{k+1}$ in the
+$(k+1)$-st derivative. At $k = 1$ it is the $(1-q)/4\pi^{2}$ of
+Proposition~\ref{prop:G}, endpoint included; as there it is sufficient and not necessary, and
+optimal for the profile $\cos2\pi x$ only (Remark~\ref{sec:rem-window}).
+
+One warning has no counterpart at level $1$: for $j < k$ the impostor is $j$-convex only
+eventually, and genuinely fails to be so near the origin. Numerically, at $q = \frac12$ and
+$\varepsilon = \varepsilon^{\max}_{k}$: $F'(0.3) = -0.0388$, $F''(0.1) = -0.655$ at
+$k = 2$ --- against $F'(1) = +0.0875$, $F''(0.6) = +0.185$ --- and $F'(0.2) = -0.0188$,
+$F''(0.2) = -0.0762$ at $k = 3$. The reason is structural: at $k = 1$, $\mathcal P_{1}'' \equiv 1$
+and $\ell_{1}'' = \psi' > 0$, so global convexity is free (Proposition~\ref{prop:G}(3)), whereas
+for $k \ge 2$ the polynomial $\mathcal P_{k}^{(j+1)}$ is small near $0$ while
+$\ell_{k}^{(j+1)}$ is negative there. Theorem~\ref{thm:hierB} must therefore not be paraphrased
+as ``the impostor satisfies the literal Bohr--Mollerup axiom at every lower order'': it
+satisfies the \emph{eventual} axiom at every $j \le k$, and the global one only at $j = k$.
+
+\subsection{The order-shift theorem}
+
+At $q = 1$ the generator is $\ln$, the operation is the product, $\eq = 1$, and \eqref{eq:Kk}
+becomes $\Delta f = L_{k-1}$, $f(1) = 0$: the equation of the multiple gamma ladder, whose
+solution is $\ell_{k}$, with $\ell_{1} = \ln\Gamma$ and $\ell_{2} = \ln G(\cdot+1)$.
+
+\begin{theorem}[classical selection, at order $k$]\label{thm:hierD}
+Let $k \ge 1$. \textup{(a)} $\ell_{k}$ is the unique eventually $k$-convex or eventually
+$k$-concave solution of $\Delta f = L_{k-1}$, $f(1) = 0$; equivalently, $e^{L_{k}}$ is the unique
+solution of $\mathfrak F(x+1) = \mathfrak F(x)e^{L_{k-1}(x+1)}$, $\mathfrak F(0) = 1$ with
+eventually $k$-convex-or-concave logarithm. \textup{(b)} No order $j \le k-1$ selects: for every $0 \le j \le k-1$ and every
+$\varepsilon > 0$ --- with $w_{\varepsilon}(x) = \varepsilon(\cos2\pi x-1)$ as in
+Theorem~\textup{\ref{thm:hierB}}, but now with no window --- the function
+$\ell_{k}+w_{\varepsilon}$ is another solution and is eventually $j$-convex. So $p = k$ is the least selecting order at $q = 1$.
+\end{theorem}
+
+\begin{proof}
+(a) The hypotheses of Theorem~\ref{sec:thm-mz} at $p = k$, $g = L_{k-1}$ hold as in
+Table~\ref{tab:hypk}, one order lower: $\Delta^{k}L_{k-1}(x) = \ln\bigl(1+\frac1{x+k-1}\bigr)
+\to 0$; $\Delta\ell_{k} = L_{k-1}$ with $\ell_{k}(1) = L_{k}(0) = 0$; and $\ell_{k}^{(k+1)} > 0$
+by Lemma~\ref{lem:sign}, so $\ell_{k}$ is globally $k$-convex, which is existence. (b) The
+perturbation is $1$-periodic and vanishes at the integers, so the equation and the normalization
+survive it; and for $j \le k-1$,
+$(\ell_{k}+w_{\varepsilon})^{(j+1)} \ge \ell_{k}^{(j+1)}-\varepsilon(2\pi)^{j+1}$ with
+$1 \le j+1 \le k$, so it is enough that $\ell_{k}^{(i)} \to +\infty$ for every $1 \le i \le k$.
+That is an induction on $k$ along $\Delta\ell_{k}^{(i)} = \ell_{k-1}^{(i)}(\cdot+1)$: at
+$k = 1$, $\psi \to \infty$; for $i \le k-1$ the inductive hypothesis makes the unit difference
+eventually exceed any given $M$; and for $i = k$, Lemma~\ref{lem:sign} at level $k-1$ gives
+$\ell_{k-1}^{(k)}(x) \ge c/x$, whence $\ell_{k}^{(k)}(x) \ge c'\ln x$.
+\end{proof}
+
+At $k = 1$ this is Bohr--Mollerup, and at $k = 2$ the classical order-two characterization of
+Barnes' $G$, whose multiplicative form is Rassias and Trif \cite{rassias2007}; the attribution
+of the general classical order rests on sources we could not consult
+(Section~\ref{sec:intro-notnew}), which is why it is proved here from the cited engine instead.
+Comparing the endpoints gives the statement this section exists for.
+
+\begin{theorem}[the deformation raises the least selecting order by exactly one]\label{thm:hierE}
+For $k \ge 1$ and $q \in [0,1]$, with the endpoint conventions $\Phi_{0} = \mathrm{id}$,
+$\Phi_{1} = \ln$ of Section~\ref{sec:intro}, let $p^{\min}(k,q)$ be the least $p \ge 0$ for
+which eventual $p$-convexity-or-concavity of $\Phiq \circ \mathfrak F$ selects $\Fhier{k}$ among
+the solutions of \eqref{eq:Rk}, $(\mathrm N)$. Then
+\[
+  p^{\min}(k,q) = k+1 \ \text{ for every } q \in [0,1), \qquad p^{\min}(k,1) = k .
+\]
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:hierA} gives $p^{\min} \le k+1$, and Theorem~\ref{thm:hierB} gives
+$p^{\min} > k$ for $q \in (0,1)$ --- part (4) excluding \emph{every} $j \le k$, not merely
+$j = k$. At $q = 0$ the same computation applies with $\ge$ in place of $>$ in (3), the chain
+there ending at $F^{(k+1)} \ge q\,\ell_{k}^{(k+1)} = 0$; non-strict positivity of the
+$(k+1)$-st derivative is still $k$-convexity, so the conclusion is unchanged. At $q = 1$,
+Theorem~\ref{thm:hierD}(a) gives $p^{\min} \le k$ and (b) excludes every $j \le k-1$. There is
+no circularity: Theorem~\ref{thm:hierA} rests on Theorem~\ref{sec:thm-mz} and on the sign of
+$f_{k}^{(k+2)}$, Theorem~\ref{thm:hierB} on Lemma~\ref{lem:sign} and the display after it
+alone.
+\end{proof}
+
+So the deformation costs exactly one order of convexity at every level, paid abruptly at
+$q = 1$, with $\varepsilon^{\max}_{k}(q)$ measuring the distance to the classical regime. It is
+one and no more because the added polynomial has degree exactly $k$, which raises the least $p$
+with $\Delta^{p}g \to 0$ from $k$ to $k+1$ and no further, $\Delta^{k+1}$ annihilating it;
+degree $d > k$ would shift the order to $d+1$, so the deformation is the minimal perturbation
+that shifts it at all, which is why the answer is uniform in $k$.
+
+\begin{remark}[the level-two invariant set]\label{rem:invariant2}
+Propositions~\ref{prop:sandwich} and~\ref{prop:invariant} of the next section lift verbatim:
+subtracting $(1-q)P_{k}(x)+qL_{k}(x)$ from $\Phiq(y) = G^{[k]}(x)$, $y = \Fhier{k}(x)$, gives the
+level-$k$ form of (E), affine in $q$, whence
+$\min\bigl(P_{k},e^{L_{k}}\bigr) \le \Fhier{k} \le \max\bigl(P_{k},e^{L_{k}}\bigr)$ with
+equality on either side only where $P_{k}(x) = e^{L_{k}(x)}$, and $q \mapsto \Fhier{k}(x)$ is
+constant on $(0,1)$ exactly then, with common value $P_{k}(x)$. At level two the invariant set
+again has exactly two points, since $\varphi_{2} := L_{2}-\ln P_{2}$ is strictly convex on
+$\Rpos$ --- $\varphi_{2}'' = \psi(x+1)+(x+1)\psi'(x+1)-1+x^{-2}+(x+1)^{-2}+(x+2)^{-2} > 0$
+because $y\psi'(y) > 1$, while $\psi(x+1) \ge \psi(2) > 0$ for $x \ge 1$ and, for $x < 1$,
+$\psi(x+1) \ge \psi(1) = -\gamma$ against $x^{-2} > 1$ --- and it has the zeros $x = 1$ and,
+numerically, $x_{2}^{\star} = 2.883648084\ldots$, where
+$\Fhier{2}(x_{2}^{\star}) = 9.115389674\ldots$ for every $q$: the count is proved, the location
+is not. Unlike the level-one set
+$\{1,3\}$, \emph{the second point is not an integer}: the coincidence $\Fq(3) = 6$ does not
+propagate up the hierarchy. Numerically these points decrease with the level ---
+$x_{1}^{\star} = 3$, $x_{2}^{\star} = 2.8836\ldots$, $x_{3}^{\star} = 2.8171\ldots$ --- and
+whether the sequence converges, and to what, is open (Section~\ref{sec:open}).
+\end{remark}

@@ -1,16 +1,20 @@
 \section{Open problems}\label{sec:open}
 
-% Source: theorems/deformed_factorial.md Sec. 9 (items 1, 2, 3, 5).
+% Source: theorems/deformed_factorial.md Sec. 9 (items 1 reformulated after Rem. 7.6, 2, 3, 5)
+% and theorems/deformed_hierarchy.md Sec. 8 (items 1, 2, 3, 5).
 
 \begin{openproblem}[A deformed exponential]
-Define $E_q$ through the series $\sum_n \Phiq\bigl(x^n/\Fq(n)\bigr)$. For which $x$ does it
-converge, and what replaces the exponential law $E(x+y) = E(x)E(y)$?
+Is there a construction --- not a fold of classically shaped terms, and not linear in
+$1/\Fq(n)$ --- carrying a deformed addition law in place of $E(x+y) = E(x)E(y)$?
 \end{openproblem}
 
-By the term test of Section~\ref{sec:forks} the necessary condition is $x^n/\Fq(n) \to \eq$,
-not $\to 0$, so even the domain of convergence is not the classical one; and since $\Mq$ is
-not associative (Proposition~\ref{prop:fork2}), the Cauchy-product proof of the exponential
-law has nothing to transport.
+In its naive forms the question is now answered, negatively, by Remark~\ref{rem:fold}: the
+$\Aq$-fold of $x^n/\Fq(n)$ converges for no $x$ at all, and $\Phiq^{-1}$ of the classical series
+has radius of convergence exactly $1$ for every $q < 1$. Both failures are structural --- the
+term test of Section~\ref{sec:forks} asks for $t_n \to \eq$ and not $t_n \to 0$, while $\Fq(n)$
+grows quadratically and not factorially --- and since $\Mq$ is not associative
+(Proposition~\ref{prop:fork2}), the Cauchy-product proof of the exponential law has nothing to
+transport. What remains open is whether some other construction does.
 
 \begin{openproblem}[Joint convexity in $(q,x)$]
 Is $(q,x) \mapsto \Fq(x)$ convex, or concave, in the pair?
@@ -31,6 +35,19 @@ half-line, while the self-contained proof needs $2$-concavity only on $[T_k,T_k+
 $T_k \to \infty$. Whether a genuinely different condition --- finitely many inflections per
 period, total positivity, complete monotonicity --- selects $\Fq$ is open; any such condition
 must fail for the family of Proposition~\ref{prop:H4}.
+
+\begin{openproblem}[The hierarchy]
+At level $k$: \textup{(i)} is the window of Theorem~\ref{thm:hierB} sharp over all $1$-periodic
+profiles, and not merely for $\cos2\pi x$? \textup{(ii)} does the sequence $(x_k^\star)$ of
+second invariant points of Remark~\ref{rem:invariant2} converge, and to what? \textup{(iii)}
+what is the level-$k$ Stirling formula --- the asymptotics of $\zeta'(-m,x)$, $m \le k-1$,
+assembled as in Theorem~\ref{thm:stirling}? \textup{(iv)} if the polynomial half of the
+inhomogeneity has degree $d$ rather than $1$, is the least selecting order $k+d$?
+\end{openproblem}
+
+Question (i) is open already at $k = 1$ (Remark~\ref{sec:rem-window}); (iv) is suggested by the
+proof of Theorem~\ref{thm:hierE}, where the shift is exactly the degree of the added polynomial,
+and would make the present family the case $d = 1$ of a general count.
 
 One bibliographic question is open in the same practical sense. Niven and Suyari
 \cite{niven2009} define their Tsallis $q$-gamma by three axioms described as analogues of the

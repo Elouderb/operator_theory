@@ -424,6 +424,15 @@ In that case \(t\mapsto\Phi_t\) is a continuous path from \(\mathrm{id}\) to \(\
 
 ## 7. What remains open
 
+> *Update 2026-08-26 (card 1994e191):* items 4 and 5 below are addressed in
+> `theorems/characterization_entire.md` (refereed). **Theorem C** there: every entire solution of
+> (F1) of exponential type $<\tau^*=1.2564\ldots$ (root of $e^\tau=1+2\tau$) is $\Phi=Ax$.
+> **Theorem E**: on $H^\infty(D(0,R))$, $R>(1+\sqrt2)/2$, the transfer operator has spectrum
+> $\{0,2\}$ and eigenvalue-$1$ eigenspace $\{0\}$ — so the compact-operator route of item 5
+> cannot decide the entire question (it is settled negatively as a route, not as a counterexample).
+> Numerically, generic formal solutions are Gevrey-1 with $|c_n|\asymp n!\,\pi^{-n}/n$, and no
+> entire solution of type $<2\pi$ is expected. Order $1$ with type $\ge\tau^*$ and order $>1$ remain open.
+
 1. **Reading C — the sharp version of the original conjecture.** *Is the solution space of (F1) among functions real-analytic on all of \((0,\infty)\) exactly \(\operatorname{span}\{x,\ln x\}\)?* Theorem 2 refutes Reading B; Proposition 2.5 shows the counterexamples it produces are singular precisely at \(x=1\) (\(z=-1\)), which is exactly what Reading C adds. In disc coordinates:
 
    > Let \(D\) be holomorphic on \(\mathbb D\) with \(D(z)+D(-z)=D\bigl(\frac{1+z^{2}}{2}\bigr)\), and suppose in addition \(D\) extends holomorphically to a neighbourhood of \(z=-1\) and along \((-\infty,-1)\). Must \(D\in\operatorname{span}\bigl\{\frac{2}{1-z},\ \ln\frac{2}{1-z}\bigr\}\)?
