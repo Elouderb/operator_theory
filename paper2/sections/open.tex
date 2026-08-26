@@ -1,0 +1,40 @@
+\section{Open problems}\label{sec:open}
+
+% Source: theorems/deformed_factorial.md Sec. 9 (items 1, 2, 3, 5).
+
+\begin{openproblem}[A deformed exponential]
+Define $E_q$ through the series $\sum_n \Phiq\bigl(x^n/\Fq(n)\bigr)$. For which $x$ does it
+converge, and what replaces the exponential law $E(x+y) = E(x)E(y)$?
+\end{openproblem}
+
+By the term test of Section~\ref{sec:forks} the necessary condition is $x^n/\Fq(n) \to \eq$,
+not $\to 0$, so even the domain of convergence is not the classical one; and since $\Mq$ is
+not associative (Proposition~\ref{prop:fork2}), the Cauchy-product proof of the exponential
+law has nothing to transport.
+
+\begin{openproblem}[Joint convexity in $(q,x)$]
+Is $(q,x) \mapsto \Fq(x)$ convex, or concave, in the pair?
+\end{openproblem}
+
+The generator coordinate is affine in $q$ for fixed $x$ --- the identity (E) of
+Section~\ref{sec:prop} --- so the question is entirely about $\Phiq^{-1}$, whose
+$q$-dependence runs through $\alq$ and the Lambert branch. A positive answer would give the
+monotonicity of $q \mapsto \Fq(x)$ on each side of $\{1,3\}$ that the numerics suggest.
+
+\begin{openproblem}[An axiom between \textup{(C$_2^{[T]}$)} and \textup{(C$_2$)}]
+Is there a condition selecting $\Fq$ that is not of the eventual shape used in
+Theorem~\ref{thm:F}?
+\end{openproblem}
+
+Proposition~\ref{prop:H4} rules out a single bounded interval and Theorem~\ref{thm:F} uses a
+half-line, while the self-contained proof needs $2$-concavity only on $[T_k,T_k+1]$ with
+$T_k \to \infty$. Whether a genuinely different condition --- finitely many inflections per
+period, total positivity, complete monotonicity --- selects $\Fq$ is open; any such condition
+must fail for the family of Proposition~\ref{prop:H4}.
+
+One bibliographic question is open in the same practical sense. Niven and Suyari
+\cite{niven2009} define their Tsallis $q$-gamma by three axioms described as analogues of the
+Bohr--Mollerup conditions; we were unable to obtain the full text, and the third axiom is the
+one that matters. If it is convexity of $\ln_q\Gamma_q$ --- the order-$1$ condition in their
+generator --- then Proposition~\ref{prop:G} says the corresponding axiom is \emph{false} for
+our family. We flag this rather than assume either way.

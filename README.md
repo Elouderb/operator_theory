@@ -10,10 +10,13 @@ Research project on treating hyperoperation rank as a continuous variable, centr
 | `continuous_hyperoperation_framework_checkpoint.md` | The research checkpoint (Aug 2026). Living note; the source of truth for definitions and provenance labels. |
 | `review_2026-08-25.md` | Independent review of the checkpoint: verification results, critiques, next steps. |
 | `verify_construction_A.py` | Numerical verification of every boxed formula in Construction A (mpmath, 30 digits). |
-| `theorems/` | Formal theorem/proof write-ups (one file per result). |
+| `theorems/` | Formal theorem/proof write-ups (one file per result), each independently refereed. |
+| `research/` | Feasibility memos and prior-art reports for follow-up papers (go/no-go decisions). |
 | `literature/` | Prior-art comparisons and verified source entries. |
 | `tests/` | Symbolic/numeric test scripts supporting the theorems (`scratch_referee_*.py` are referee scratch checks, not part of the suite). |
 | `lean/` | Lean 4 + Mathlib formalizations of the core theorems (machine-checked). See `lean/README.md` for PATH/workflow. |
+| `paper/` | Paper 1 (Construction A: two-strip characterization + no-go; amsart/pdfLaTeX; `main.pdf`, `arxiv-bundle.tar.gz`, referee reports in `reviews/`). |
+| `paper2/` | Paper 2 (deformed factorial 𝔉_q: order-2 Bohr–Mollerup note; same infrastructure; `NOTATION.md` is the editing contract). |
 | `scratch/` | Exploratory scripts from the characterization work; disposable. |
 | `archive/` | Dated pre-revision snapshots of the checkpoint. Never edited; read-only history. |
 | `.agent-os/` | Project-local task cards (work state). |

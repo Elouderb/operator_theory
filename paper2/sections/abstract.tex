@@ -1,0 +1,12 @@
+% Source: theorems/deformed_factorial.md, header and Thm F; NOTATION.md honesty rule 1.
+For a fixed $q \in (0,1)$ the generator $\Phiq(x) = (1-q)x + q\ln x$ deforms addition into
+multiplication through $\Aq(a,b) = \Phiq^{-1}(\Phiq(a)+\Phiq(b))$, and folding $\Aq$ over
+$1,\dots,n$ deforms the factorial, interpolating the triangular numbers ($q = 0$) and $n!$
+($q = 1$). We interpolate that fold in the real variable and prove a Bohr--Mollerup theorem for
+it, the engine being Marichal and Zena\"idi's generalization of Bohr--Mollerup to higher order
+convex functions, used at order $p = 2$: the recurrence $\mathfrak F(x+1) = \Aq(\mathfrak
+F(x),x+1)$ with $\mathfrak F(0) = \eq$ has exactly one solution whose generator transform is
+eventually $2$-convex or $2$-concave, namely $\Fq(x) = \Phiq^{-1}[(1-q)x(x+1)/2 +
+q\ln\Gamma(x+1)]$, a Lambert $\W$ closed form lying between $x(x+1)/2$ and $\Gamma(x+1)$ and
+equal to both at $x = 1$ and $x = 3$. Order two is necessary: explicit convex impostors exist for
+every amplitude up to $(1-q)/4\pi^{2}$.

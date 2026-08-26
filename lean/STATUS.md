@@ -408,3 +408,148 @@ Mathlib (at this pin) has no Lambert `W`, so the branch is constructed from scra
   coefficients `(1−q)` and `q` are never both zero.
 * `A_two_two` / `M_two_two` are the operation-level `2[r]2 = 4`: they feed
   `Degeneracy.two_two_four_first` / `two_two_four_second` through `Φ_injOn`.
+
+---
+
+## Deformed factorial
+
+File: `Hyperops/DeformedFactorial.lean` (imports `Hyperops.ConstructionA` and `Mathlib`).
+Informal source: `theorems/deformed_factorial.md` §0–§5.
+Checked with `lake env lean Hyperops/DeformedFactorial.lean` (clean) and `lake build`
+(green). `#print axioms` on every theorem below: `[propext, Classical.choice, Quot.sound]`
+only — **no `sorry` anywhere in the file**.
+
+Notation: `T x = x(x+1)/2`; `F q x = W(α·Γ(x+1)·e^{α·T(x)})/α` is `𝔉_q` of Definition 0.2;
+`fgen q x = (1-q)x(x-1)/2 + q ln Γ(x)` is the generator coordinate `f_q` of Definition 0.3.
+
+### §0–§1.1 Closed form, recurrence, fold, invariant values
+
+| Informal statement | Lean declaration | Status |
+|---|---|---|
+| **Def. 0.2** `𝔉_q(x) = W(α Γ(x+1) e^{αT(x)})/α`; `T` | `Hyperops.F`, `Hyperops.T` | ✅ |
+| `Γ(x+1) > 0` for `x > −1` | `Hyperops.gamma_succ_pos` | ✅ |
+| `𝔉_q(x) > 0` | `Hyperops.F_pos` | ✅ |
+| **Def. 0.2** `Φ_q(𝔉_q x) = (1−q)T(x) + q ln Γ(x+1)` | `Hyperops.Φ_F` | ✅ |
+| **Prop. 1.2(1)** (R): `𝔉_q(x+1) = A_q(𝔉_q x, x+1)` | `Hyperops.F_succ` | ✅ |
+| **Prop. 1.2(1)** (N): `𝔉_q(0) = e_q` | `Hyperops.F_zero` | ✅ |
+| **Prop. 1.2(2)** fold `Fold_{A_q}(1,…,n)`; `𝔉_q(n) = Fold(n)` | `Hyperops.fold`, `Hyperops.F_nat` | ✅ |
+| **Prop. 1.2(3)** `𝔉_q(1) = 1` | `Hyperops.F_one` | ✅ |
+| `Γ(4) = 6` | `Hyperops.Gamma_four` | ✅ |
+| **Prop. 1.2(3)** `𝔉_q(3) = 6` for every `q ∈ (0,1)` | `Hyperops.F_three` | ✅ |
+
+### §1.2 Sandwich and the rank-invariant set
+
+| Informal statement | Lean declaration | Status |
+|---|---|---|
+| **(E)** `(1−q)(y−T) + q(ln y − ln Γ(x+1)) = 0` at `y = 𝔉_q x` | `Hyperops.F_key` | ✅ |
+| **Prop. 1.3** `𝔉_q ≤ max(T, Γ(·+1))` | `Hyperops.F_le_max` | ✅ |
+| **Prop. 1.3** `min(T, Γ(·+1)) ≤ 𝔉_q` | `Hyperops.min_le_F` | ✅ |
+| **Prop. 1.3** both halves | `Hyperops.F_sandwich` | ✅ |
+| a strictly convex function attains no value three times | `Hyperops.StrictConvexOn.not_eq_three` | ✅ |
+| `φ(x) = ln Γ(x+1) − ln x − ln(x+1)` strictly convex on `(0,∞)` | `Hyperops.φ`, `Hyperops.strictConvexOn_φ` | ✅ |
+| `Γ(x+1) = T(x) ⟺ φ(x) = −ln 2`; `φ(1) = φ(3) = −ln 2` | `Hyperops.φ_eq_iff`, `φ_one`, `φ_three` | ✅ |
+| **Prop. 1.4** `{x > 0 : Γ(x+1) = x(x+1)/2} = {1,3}` | `Hyperops.invariant_set` | ✅ |
+
+### §4 Proposition G — order 1 does not select
+
+| Informal statement | Lean declaration | Status |
+|---|---|---|
+| `f_q`, `p_ε(x) = ε(cos 2πx − 1)`, `F_ε = f_q + p_ε` | `Hyperops.fgen`, `wob`, `Fimp` | ✅ |
+| the non-`Γ` part `g` and its first two derivatives | `Hyperops.gpart`, `gpart'`, `gpart''`, `hasDerivAt_gpart`, `hasDerivAt_gpart'`, `deriv_gpart` | ✅ |
+| `g'' = (1−q) − 4π²ε cos 2πx ≥ 0` ⟹ `g` convex on `ℝ` | `Hyperops.gpart_convexOn` | ✅ |
+| **G(3)** `F_ε` convex on `(0,∞)` for `0 ≤ ε ≤ (1−q)/4π²` (axiom C₁) | `Hyperops.Fimp_convexOn` | ✅ |
+| **G(1)** Krull's equation `F_ε(x+1) − F_ε(x) = Φ_q(x)`, `x > 0` | `Hyperops.Fimp_succ_sub` | ✅ |
+| **G(1)** normalization `F_ε(1) = 0` | `Hyperops.Fimp_one` | ✅ |
+| **G(5)** `F_ε ≠ f_q` (they differ at `x = 1/2`) | `Hyperops.Fimp_ne` | ✅ |
+
+### §5 Proposition H.3 — the Krull-uniqueness ARGUMENT, abstract
+
+Section `AbstractKrull`: pure statements about real functions. `U` plays the role of `u''`
+(second derivative of the particular solution), `P` of `p'' = (v−u)''`, `U + P` of `v''`.
+
+| Informal statement | Lean declaration | Status |
+|---|---|---|
+| **H.3(a′)** `U` strictly decreasing across a period + `P` periodic ⟹ `U+P` not nondecreasing there (2-convexity on length 1 impossible) | `Hyperops.not_monotoneOn_of_periodic_add` | ✅ |
+| **H.3(b′)** oscillation bound `\|P x − P y\| ≤ U T − U(T+1)` on `[T,T+1]` | `Hyperops.sub_le_of_antitoneOn`, `Hyperops.abs_sub_le_of_antitoneOn` | ✅ |
+| every real is congruent mod 1 to a point of `[T,T+1]` | `Hyperops.exists_mem_Icc_periodic` | ✅ |
+| **H.3(c′) core** `P` periodic + `U` strictly anti on every period `≥ B` + `U T − U(T+1) → 0` + `U+P` eventually monotone ⟹ `P` constant | `Hyperops.krull_defect_const` | ✅ |
+| a 1-periodic function has 1-periodic derivative | `Hyperops.periodic_deriv` | ✅ |
+| `p'' ≡ const` + `p` 1-periodic + `p(1) = 0` ⟹ `p ≡ 0` | `Hyperops.eq_zero_of_deriv2_const` | ✅ |
+| **H.3(c′)** full statement about `u`, `p`, `v = u + p` | `Hyperops.krull_unique` | ✅ |
+| the hypothesis bundle of `krull_unique` is satisfiable (`u = e^{−x}`, `p ≡ 0`) | `Hyperops.krull_unique_hypotheses_satisfiable` (with `uwit`, `deriv_uwit`, `deriv2_uwit`) | ✅ |
+
+### Not formalized, and why
+
+* **Theorem F (§3) — the Marichal–Zenaïdi engine.** Cited, not proved, in the informal file;
+  higher-order convexity (`𝒟^p`, `𝒦^p`, divided differences of order `p+1`) has no Mathlib
+  counterpart. Out of scope for this card.
+* **The instantiation of `krull_unique` at `u = f_q` is BLOCKED on Mathlib.** It needs
+  `ψ' > 0` and `ψ'' < 0` (equivalently: `f_q'' = (1−q) + qψ'` strictly decreasing, with
+  period decrement `f_q''(T) − f_q''(T+1) = q/T²·(1+o(1)) → 0`). **Mathlib has no real
+  digamma, no polygamma, no trigamma.** The only thing present is
+  `Complex.digamma := logDeriv Gamma` in
+  `Mathlib/Analysis/SpecialFunctions/Gamma/Digamma.lean`, with `digamma_zero`,
+  `digamma_one`, `digamma_one_half`, `digamma_apply_add_one`, `meromorphic_digamma` — no
+  real restriction, no derivative sign, no series representation. So `krull_unique` is
+  certified as the abstract argument only; its instantiation **awaits polygamma facts in
+  Mathlib** (or a from-scratch development of `ψ'(x) = Σ_{n≥0}(x+n)^{−2}`, which is a card
+  of its own). This is recorded here rather than papered over: the argument is certified,
+  the application to `𝔉_q` is not.
+* **Prop. 1.4's informal proof route is likewise unavailable** (it differentiates twice and
+  uses `ψ'(x+1) > 0`). The Lean proof of `invariant_set` therefore takes a different,
+  derivative-free route to the same statement: `φ` is strictly convex because
+  `Real.convexOn_log_Gamma` (Mathlib's Bohr–Mollerup file) gives convexity of
+  `x ↦ ln Γ(x+1)` and `strictConcaveOn_log_Ioi` gives **strict** convexity of `−ln x`;
+  a strictly convex function attains no value three times. Statement identical, proof
+  independent of the trigamma function.
+* **Prop. G(2), G(4), G(6)** (integer data, monotonicity on `[1,∞)`, third-derivative sign
+  change) are not formalized: (2) needs `F_nat` restated for `F_ε` — routine but not asked
+  for; (4) and (6) need `ψ(2) > 0` and `ψ'' < 0`, i.e. the same missing polygamma facts.
+  G(1), G(3), G(5) — the three that make "order 1 does not select" a theorem — are certified.
+* **Prop. H, H.4, §6 (Stirling), §7 (fork lemmas)** are out of this card's scope.
+
+### Hypotheses added for the formalization (scope notes)
+
+* **`x > −1` throughout.** `F_pos`, `Φ_F`, `F_succ`, `F_key`, `F_sandwich` all carry
+  `hx : -1 < x`. This is not a weakening: `Γ(x+1) > 0` is needed for the principal branch
+  `W` on `[0,∞)` to be applied to a positive argument, and `(-1,∞)` is exactly the domain
+  the informal Definition 0.2 states.
+* **`q ∈ (0,1)` open**, as everywhere in `ConstructionA.lean` (`α q = (1−q)/q`).
+* **`Fimp_convexOn` assumes `0 ≤ q` and `0 ≤ ε ≤ (1−q)/4π²`** — the closed window of Remark
+  G.2, which the informal file notes is admissible (`ε = (1−q)/4π²` still gives `F'' > 0`
+  because `ψ' > 0`; the Lean proof only needs `F'' ≥ 0`, which holds at the endpoint
+  unconditionally). `Fimp_ne` assumes `ε ≠ 0`, weaker than the informal `ε > 0`.
+* **`krull_unique` uses twice-differentiability, not `C²`.** The hypotheses are
+  `Differentiable ℝ u`, `Differentiable ℝ (deriv u)` (and the same for `p`) — weaker than
+  `C²`, so the theorem is stronger. "Eventually 2-convex or 2-concave" is rendered as
+  `∃ C, MonotoneOn v'' (Ici C) ∨ AntitoneOn v'' (Ici C)`, the literal `C²` reading of
+  Definition 0.4. "`u''` eventually strictly decreasing" is
+  `∀ T ≥ B, StrictAntiOn u'' (Icc T (T+1))`, and "`u''(x) − u''(x+1) → 0`" is a `Tendsto …
+  atTop (nhds 0)`. The conclusion is `∀ x, p x = 0` on **all** of `ℝ` (the periodic
+  extension of Lemma 5.1 is built into the hypothesis that `p` is periodic on `ℝ`).
+* **`Function.Periodic p 1` is a hypothesis, not derived.** Lemma 5.1 (the defect of two
+  solutions of Krull's equation is 1-periodic and extends to `ℝ`) is trivial in the
+  direction needed and is folded into the statement; the extension step is what the
+  `ℝ`-valued periodicity hypothesis encodes.
+
+### Proof notes
+
+* `Φ_F` is one application of `ConstructionA.Φ_lambertW_mul` with `u := Γ(x+1)`,
+  `v := T x`, plus `q · α q = 1 − q`. Everything in §1 then goes through `Φ_injOn` on
+  `(0,∞)`: `F_succ` from `Φ_A` + `Real.Gamma_add_one`, `F_zero` from `Φ_e` +
+  `Real.Gamma_one`, `F_one`/`F_three` from `Real.Gamma_two` / `Real.Gamma_nat_eq_factorial`.
+* The sandwich is the sign argument on (E) verbatim: if `y > max(T,Γ)` then both summands of
+  (E) are `> 0` (using `Real.log_lt_log`), contradicting (E) `= 0`; symmetrically below.
+* `gpart_convexOn` uses `convexOn_univ_of_deriv2_nonneg`; the two derivative computations are
+  explicit `HasDerivAt` chains (`Real.hasDerivAt_cos`/`_sin` composed with `y ↦ 2πy`), and
+  `deriv^[2]` is unfolded by `Function.iterate_succ`. `Fimp_convexOn` then adds
+  `q • (log ∘ Γ)` via `ConvexOn.smul` on `Real.convexOn_log_Gamma` and `ConvexOn.add`.
+* `krull_defect_const` splits on the two branches of "eventually monotone". The monotone
+  branch dies immediately (H.3 a′). In the antitone branch the oscillation bound holds on
+  every `[T,T+1]` with `T ≥ max B C`; `exists_mem_Icc_periodic` (built from `Int.ceil` and
+  `Function.Periodic.int_mul`) transports arbitrary reals into that window, and
+  `ge_of_tendsto` against `hUlim` forces `|P a − P b| ≤ 0`.
+* `eq_zero_of_deriv2_const` uses `is_const_of_deriv_eq_zero` twice: once on
+  `y ↦ p'(y) − c·y` to get `p'` affine (periodicity of `p'`, via `periodic_deriv` and
+  `deriv_comp_add_const`, then forces `c = 0`), once on `y ↦ p(y) − k·y` to get `p` affine
+  (periodicity forces `k = 0`); `p(1) = 0` fixes the constant.

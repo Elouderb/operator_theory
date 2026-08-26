@@ -125,8 +125,8 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1787694287.6795645,
-    "ast_hash": "20fcb80c39ab72955db1dd3c63d73e61",
+    "mtime": 1787726298.2476964,
+    "ast_hash": "9f2f83de0a2cae7c01e5ff22f0b34ed5",
     "semantic_hash": ""
   },
   "archive/checkpoint_2026-08-25_pre-revision.md": {
@@ -155,13 +155,13 @@
     "semantic_hash": ""
   },
   "lean/README.md": {
-    "mtime": 1787700241.622615,
-    "ast_hash": "61feba8e04a24ae1b8b66bd5a7ec13c0",
+    "mtime": 1787724202.6249735,
+    "ast_hash": "2f465283c46e2a486a7dce159ed73b57",
     "semantic_hash": ""
   },
   "lean/STATUS.md": {
-    "mtime": 1787700357.6762614,
-    "ast_hash": "4e1f4ee4dae12dbd638ab260b11f2cb5",
+    "mtime": 1787724188.0006409,
+    "ast_hash": "3be99812fd92b195e4ebc8c3ffa23e75",
     "semantic_hash": ""
   },
   "lean/notes_wobble.md": {
@@ -170,8 +170,8 @@
     "semantic_hash": ""
   },
   "paper/NOTATION.md": {
-    "mtime": 1787706625.4888332,
-    "ast_hash": "e8146488f8b041625ea9e5d8557aa30e",
+    "mtime": 1787711897.422166,
+    "ast_hash": "d128299a8d7a390d7d97bd85be9fdb61",
     "semantic_hash": ""
   },
   "paper/README.md": {
@@ -275,8 +275,128 @@
     "semantic_hash": ""
   },
   "paper/main.pdf": {
-    "mtime": 1787706717.433119,
-    "ast_hash": "6e59254c1c183a6988503e0ce777ffa8",
+    "mtime": 1787713776.0732603,
+    "ast_hash": "4b09687e756242168de97a7c0bf3cbcc",
+    "semantic_hash": ""
+  },
+  "paper/make_arxiv.sh": {
+    "mtime": 1787710050.5181346,
+    "ast_hash": "493447ec54866ac794bbd0a053aeb130",
+    "semantic_hash": ""
+  },
+  "paper/REVISION_PLAN.md": {
+    "mtime": 1787711888.2475202,
+    "ast_hash": "769787153dd1bb7d1af6800b218cc9fd",
+    "semantic_hash": ""
+  },
+  "paper/reviews/JOURNAL_REFEREE.md": {
+    "mtime": 1787713704.1657586,
+    "ast_hash": "714d91a0c0473b68287082a77dc60bf2",
+    "semantic_hash": ""
+  },
+  "paper/reviews/BIB_VERIFY.md": {
+    "mtime": 1787713704.1660316,
+    "ast_hash": "03819fcfc3703b2a30c59b742088a222",
+    "semantic_hash": ""
+  },
+  "research/feasibility_factorial.md": {
+    "mtime": 1787716107.5456033,
+    "ast_hash": "e20ce03a2cfaeebfcff2bb5df26be9ef",
+    "semantic_hash": ""
+  },
+  "scratch/strip3.py": {
+    "mtime": 1787715582.6686773,
+    "ast_hash": "a4905fc350568f97e629950f20c46cf0",
+    "semantic_hash": ""
+  },
+  "research/feasibility_third_strip.md": {
+    "mtime": 1787716769.6352365,
+    "ast_hash": "1653a05bf960f9698c095aae43338c27",
+    "semantic_hash": ""
+  },
+  "tests/test_deformed_factorial.py": {
+    "mtime": 1787719587.8433192,
+    "ast_hash": "07d6c5ed28e400a605c48969d9c75287",
+    "semantic_hash": ""
+  },
+  "tests/test_third_strip.py": {
+    "mtime": 1787720699.5589914,
+    "ast_hash": "09426f3999cbb6cbd31192000f1fe09f",
+    "semantic_hash": ""
+  },
+  "research/prior_art_round2.md": {
+    "mtime": 1787718552.9692395,
+    "ast_hash": "3f9a4b77e9b144f6ae8dc42395b211fe",
+    "semantic_hash": ""
+  },
+  "theorems/deformed_factorial.md": {
+    "mtime": 1787726274.4961545,
+    "ast_hash": "c37b0a1e54268785d76a6bf8a4943dc1",
+    "semantic_hash": ""
+  },
+  "theorems/third_strip.md": {
+    "mtime": 1787720764.5099297,
+    "ast_hash": "4fa6f88e9b8e467905d04036bf1a7df6",
+    "semantic_hash": ""
+  },
+  "tests/scratch_referee_strip3.md": {
+    "mtime": 1787720198.19507,
+    "ast_hash": "470a913cb58e10686340c12e68c6cef4",
+    "semantic_hash": ""
+  },
+  "tests/scratch_referee_strip3.py": {
+    "mtime": 1787719935.6568358,
+    "ast_hash": "9c99dca23784c677c891b75af4581f5f",
+    "semantic_hash": ""
+  },
+  "tests/scratch_referee_factorial.md": {
+    "mtime": 1787720591.3494084,
+    "ast_hash": "6ef6f92c9d25ab5df3818ac39ee6d2bf",
+    "semantic_hash": ""
+  },
+  "tests/scratch_referee_factorial.py": {
+    "mtime": 1787720262.2212703,
+    "ast_hash": "c07b5cfbedc07fab8c2242b8dca397e5",
+    "semantic_hash": ""
+  },
+  "paper2/make_arxiv.sh": {
+    "mtime": 1787722644.3348591,
+    "ast_hash": "493447ec54866ac794bbd0a053aeb130",
+    "semantic_hash": ""
+  },
+  "paper2/NOTATION.md": {
+    "mtime": 1787726100.0892668,
+    "ast_hash": "9478c6c8a1d79ebd57717eb3f2eab8a4",
+    "semantic_hash": ""
+  },
+  "paper2/figures/make_figures.py": {
+    "mtime": 1787722935.3210397,
+    "ast_hash": "604327d4d343dd0032e3ec8637c76f9c",
+    "semantic_hash": ""
+  },
+  "paper2/figures/Fq.pdf": {
+    "mtime": 1787722941.615184,
+    "ast_hash": "12cb1364d696c7edcc38c10469b1deb2",
+    "semantic_hash": ""
+  },
+  "scratch/ref_checks.py": {
+    "mtime": 1787723861.28719,
+    "ast_hash": "581c123847a45688b34e9559551a5c9f",
+    "semantic_hash": ""
+  },
+  "scratch/ref_checks2.py": {
+    "mtime": 1787723909.0032787,
+    "ast_hash": "d52149519d9367bab4543868dd12eb30",
+    "semantic_hash": ""
+  },
+  "paper2/reviews/REFEREE.md": {
+    "mtime": 1787724277.735681,
+    "ast_hash": "2c9dd93215e17f0d917b3dc57593742a",
+    "semantic_hash": ""
+  },
+  "paper2/main.pdf": {
+    "mtime": 1787726158.1595013,
+    "ast_hash": "0710c90cb33226e9aa693d66b1b8fce0",
     "semantic_hash": ""
   }
 }

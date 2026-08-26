@@ -9,3 +9,4 @@ import Hyperops.Char.Main
 import Hyperops.RankFlow
 import Hyperops.LambertW
 import Hyperops.ConstructionA
+import Hyperops.DeformedFactorial

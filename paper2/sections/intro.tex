@@ -1,0 +1,120 @@
+% Sources: theorems/deformed_factorial.md sec.0-sec.2 (header, honesty paragraph), sec.9 item 5;
+% research/prior_art_round2.md Part A; research/feasibility_factorial.md sec.6; paper 1 (louderback2026).
+\section{Introduction}\label{sec:intro}
+
+\subsection{A deformed arithmetic and its factorial}
+
+Fix a parameter $q \in [0,1]$ and set
+\[
+  \Phiq(x) = (1-q)x + q\ln x \quad (x > 0), \qquad
+  \Aq(a,b) = \Phiq^{-1}\bigl(\Phiq(a) + \Phiq(b)\bigr) .
+\]
+The generator runs from $\Phi_0 = \mathrm{id}$ to $\Phi_1 = \ln$, so $\Aq$ runs from $a+b$ to
+$ab$; for $q \in (0,1)$ it is associative and commutative on $\Rpos$, with a neutral element
+$\eq = \W(\alq)/\alq$ that moves with $q$, where $\alq = (1-q)/q$ and $\W$ is the principal
+branch of the Lambert function \cite{corless1996}. This is \emph{Construction A} of
+\cite{louderback2026}, where the closed forms, the moving identity and the characterization of
+the generator by the invariant $2\,[r]\,2 = 4$ are proved.\footnote{These facts are
+machine-checked in the Lean development of \cite{louderback2026}: \lean{Phi\_inv},
+\lean{Phi\_A}, \lean{A\_assoc}, \lean{Phi\_e} of its \lean{Hyperops} package, whose Greek
+identifiers we transliterate.}
+
+An operation has a factorial: folding $\Aq$ over the first $n$ positive integers gives
+\[
+  \operatorname{Fold}_{\Aq}(1,\dots,n)
+  = \Aq\bigl(\cdots \Aq(\Aq(1,2),3)\cdots,n\bigr)
+  = \Phiq^{-1}\Bigl(\sum_{k=1}^{n}\Phiq(k)\Bigr),
+\]
+which at $q = 0$ is the triangular number $\Tri(n) = n(n+1)/2$ and at $q = 1$ is $n!$: an
+interpolation between the two most familiar folds of elementary arithmetic. The question of
+this note is whether it has a canonical extension to a real variable, as the factorial has in
+$\Gamma$.
+
+\subsection{The question}
+
+The extension problem is the recurrence
+$\mathfrak F(x+1) = \Aq(\mathfrak F(x), x+1)$ for $x > -1$, with $\mathfrak F(0) = \eq$, which
+reproduces the fold at the integers and, by itself, determines nothing: composing any solution
+with a $1$-periodic perturbation in generator coordinates gives another, as for any difference
+equation of this type \cite{aczel1966,kuczma1968,kcg1990}. An axiom must select.
+At $q = 1$ the answer is Bohr--Mollerup's: among the solutions of $f(x+1) = xf(x)$ with
+$f(1) = 1$, logarithmic convexity singles out $\Gamma$ \cite{artin1964}. The literal
+transcription of that axiom to $q < 1$ is convexity of $\Phiq \circ \mathfrak F$, and the point
+of this note is that it is \emph{false}, for every $q < 1$, while the same statement one order
+higher is true.
+
+The mechanism is visible as soon as the recurrence is transported by $\Phiq$: in the coordinate
+$f = \Phiq \circ \mathfrak F(\cdot-1)$ it becomes $f(x+1)-f(x) = \Phiq(x)$ on $\Rpos$ with
+$f(1) = 0$, Krull's difference equation \emph{with the generator as its own inhomogeneity}. The
+classical Krull--Bohr--Mollerup hypothesis on an inhomogeneity $g$ is $\Delta g(n) \to 0$; here
+$\Delta \Phiq(n) \to 1-q$, which vanishes only at $q = 1$, whereas $\Delta^{2}\Phiq(n) \to 0$ for
+every $q$. The deficiency $1-q$ raises the order of the selection problem from one to two, and it
+also measures, quantitatively, how badly the order-one axiom fails.
+
+\subsection{Results}
+
+That the literal transcription fails is not subtle. Proposition~\ref{prop:G} exhibits, for every
+$q \in (0,1)$ and every $\varepsilon \in \bigl(0,(1-q)/4\pi^{2}\bigr]$, a solution of the
+recurrence and normalization that agrees with $\Fq$ at every nonnegative integer, is strictly
+$\Phiq$-convex on all of $(-1,\infty)$ and strictly increasing on $[1,\infty)$, and is different
+from $\Fq$. So the Bohr--Mollerup analogue fails, order $0$ fails with it, and $p = 2$ is the
+least selecting order (Corollary~\ref{cor:least-order}). The admissible window is proportional to
+the same $1-q$: the failure of the classical hypothesis and the failure of the classical
+conclusion are one failure, measured by one quantity.
+
+The positive half has a self-contained proof in the smooth category.
+Theorem~\ref{thm:F-selfcontained} obtains uniqueness for $C^{3}$ solutions by an elementary
+argument that is quantitative --- it bounds the oscillation of the periodic defect by
+$q/(T-1)^{2}$ when $2$-concavity is available on $[T,T+1]$ --- and that says which half of the
+dichotomy occurs: eventual $2$-convexity is impossible, so the selected solution is globally
+$2$-concave. Proposition~\ref{prop:H4} matches it with a witness, sharp up to a factor $\pi$,
+showing that the passage to $+\infty$ in the axiom is essential --- $2$-concavity on a single
+bounded interval never selects, for any interval --- in contrast with the rank-two selection
+theorem of \cite{louderback2026}, where one interval of length greater than $1$ suffices.
+
+Theorem~\ref{thm:F} organizes all of this into the deformed Bohr--Mollerup theorem: for
+$q \in (0,1)$ there is exactly one solution of the recurrence and normalization whose generator
+transform is eventually $2$-convex or eventually $2$-concave, namely
+\[
+  \Fq(x) = \Phiq^{-1}\Bigl[(1-q)\tfrac{x(x+1)}2 + q\ln\Gamma(x+1)\Bigr]
+  = \frac1{\alq}\W\bigl(\alq\,\Gamma(x+1)e^{\alq x(x+1)/2}\bigr),
+\]
+and no regularity, monotonicity, measurability or growth hypothesis is needed; its proof is a
+check of the hypotheses of the cited engine. Section~\ref{sec:prop} records what the object looks
+like: the sandwich between $\Tri$ and $\Gamma(\cdot+1)$, the fact that $\Fq(x)$ is independent of
+$q$ exactly at $x \in \{1,3\}$, the endpoint degenerations, and a deformed Stirling formula with
+a two-sided error bound.
+
+\subsection{What is not new}
+
+The uniqueness engine is not ours. It is Theorem 1.4 of Marichal and Zena\"idi
+\cite{marichal2024,mzbook2022} at order $p = 2$, itself a generalization of Krull
+\cite{krull1948,krull1949} and, at $p = 1$ with $g = \ln$, of Bohr--Mollerup; the existence half
+is a linear combination of two examples catalogued in their book, $g = \ln x$ with $p = 1$ and
+$g = 2x$ with $p = 2$. The phenomenon is not ours either: it is Moak's, from 1980, for Jackson's
+$\Gamma_{q}$ with base $q > 1$ (Remark~\ref{sec:rem-moak}, which carries the attribution and the
+state of our verification of it). Rassias and Trif \cite{rassias2007} is the order-two
+multiplicative case, for Barnes' $G$. The architecture --- fold a generator-conjugated product,
+then interpolate --- is not ours: it is Suyari's $q$-factorial
+$1 \otimes_{q} \cdots \otimes_{q} n$ \cite{suyari2006} and the axiomatic $q$-gamma of Niven and
+Suyari \cite{niven2009}, built on the Tsallis logarithm $\ln_{q}x = (x^{1-q}-1)/(1-q)$ and the
+associated $q$-product \cite{tsallis1988,borges2004,nivanen2003}; their identity is fixed at $1$,
+their endpoints are $a+b-1$ and $ab$, their factorial is defined on the integers before it is
+interpolated, and their $q$-gamma is characterized by axioms rather than derived from a Krull
+equation. Webster's
+$\Gamma$-type theorem \cite{webster1997} covers the present equation only at $q = 1$, its
+asymptotic hypothesis being the order-one condition that fails here.
+
+What this note adds is the family and its closed form, the reading of its recurrence as Krull's
+equation with the generator as its own inhomogeneity, the explicit convex impostor with its
+window and the resulting statement that $p = 2$ is least, and the self-contained quantitative
+proof with its sharpness. It is an application and a sharpening in one worked family, not a new
+uniqueness theorem and not a new phenomenon.
+
+\begin{remark}\label{sec:rem-qclash}
+Our $q$ is a deformation parameter of the generator, unrelated to the base $q$ of Jackson's
+$\Gamma_{q}$. For $0 < q < 1$ Jackson's inhomogeneity has $\Delta g_{q}(n) \to 0$, so Askey's
+analogue of Bohr--Mollerup for it is Krull's order-one case; the order-two phenomenon appears
+there only for base $q > 1$ \cite{moak1980}. The clash of letters is unfortunate and we flag it
+once here.
+\end{remark}

@@ -1,0 +1,104 @@
+\section{Formal verification}\label{sec:formal}
+
+% Source: lean/STATUS.md, section "Deformed factorial", as of the date of writing.
+% Every declaration named below occurs there; nothing is claimed beyond it.
+
+The ambient objects of this note --- the generator $\Phiq$, its Lambert-$\W$ inverse
+\cite{corless1996}, the operation $\Aq$ with its neutral element $\eq$, and the scalar action
+$\Mq$ --- were formalized in Lean 4 \cite{lean4} against Mathlib \cite{mathlib2020} (pinned at
+\lean{v4.34.0-rc2}) in a package named \lean{Hyperops}, as part of the companion paper
+\cite{louderback2026}. The deformed factorial itself has since been formalized in the same
+package, in the file \lean{Hyperops/DeformedFactorial.lean}, and it is that file which
+Table~\ref{sec:tab-lean} reports, with the scope of each formal statement. Declarations are
+given without their \lean{Hyperops} namespace prefix.\footnote{The
+Lean sources use the Greek letters themselves as identifiers, \lean{Phi} being written $\Phi$
+and \lean{alpha} being written $\alpha$; we transliterate them here. Two names differ from the
+notation of this note: the triangular polynomial $\Tri$ is \lean{T}, and the auxiliary function
+called $\chi$ in the proof of Proposition~\ref{prop:invariant} is \lean{phi}.} The headline
+declarations were checked with \lean{\#print axioms} and depend only on \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}; in \lean{DeformedFactorial.lean} every theorem
+of the table was so checked. None of the files listed contains a \lean{sorry}.
+
+From the companion package this note takes twenty-two certified declarations: the principal
+$\W$ on $[0,\infty)$ (\lean{lambertW}, \lean{lambertW\_spec}, \lean{eq\_lambertW},
+\lean{lambertW\_}\allowbreak\lean{strictMonoOn}), built by the intermediate value theorem with junk value $0$
+below $0$ and without the branches $W_{-1}$, $W_{0}$ on $[-1/e,0)$; the monotonicity of $\Phiq$
+and the closed form of $\Phiq^{-1}$ (\lean{Phi\_strictMonoOn}, \lean{Phi\_injOn},
+\lean{Phi\_inv}, \lean{Phi\_inv\_pos}), for $q \in [0,1]$ and $q \in (0,1)$ respectively, so
+the endpoints are not formalized as limits; $\Aq$ with its closed form, associativity and
+moving identity (\lean{A}, \lean{Phi\_A}, \lean{A\_comm}, \lean{A\_assoc}, \lean{e},
+\lean{Phi\_e}, \lean{A\_e}), $\eq$ proved positive but $\Om$ not evaluated; the scalar action
+and the rank recurrence (\lean{M}, \lean{Phi\_M}, \lean{M\_one}, \lean{M\_succ}), with a real
+exponent through \lean{Real.rpow}; and the order-$1$ selection theorem with its sharpness
+witness, namely \lean{periodic\_}\allowbreak\lean{convexOn\_const} and
+\lean{theoremA\_}\allowbreak\lean{selection} together with
+\lean{exists\_nonzero\_}\allowbreak\lean{wobble\_}\allowbreak\lean{convexOn\_Icc}, no
+order-$2$ analogue being formalized there.
+Table~\ref{sec:tab-lean} lists the thirty declarations about $\Fq$ itself.
+
+\begin{table}[t]
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{tabular}{@{}L{0.27\textwidth}L{0.30\textwidth}L{0.37\textwidth}@{}}
+\toprule
+Informal result & Lean declaration & Scope note \\
+\midrule
+Definition~\ref{def:Fq} and its closed form; \eqref{eq:R}, $(\mathrm N)$, the fold identity;
+$\Fq(1) = 1$, $\Fq(3) = 6$
+(Proposition~\ref{prop:closedform}(1)--(3)) &
+\lean{F}, \lean{T}, \lean{F\_pos}, \lean{Phi\_F}, \lean{F\_succ}, \lean{F\_zero},
+\lean{fold}, \lean{F\_nat}, \lean{F\_one}, \lean{F\_three} &
+Hypothesis $x > -1$ throughout, which is the domain of Definition~\ref{def:Fq};
+$q \in (0,1)$ open. $\Fq(3) = 6$ for every such $q$ \\
+The identity (E) and the sandwich (Proposition~\ref{prop:sandwich}) &
+\lean{F\_key}, \lean{F\_le\_max}, \lean{min\_le\_F}, \lean{F\_sandwich} &
+Both halves, with the same $(-1,\infty)$ domain; the sign argument on (E) verbatim \\
+The rank-invariant set $\{1,3\}$ (Proposition~\ref{prop:invariant}) &
+\lean{phi}, \lean{strictConvexOn\_phi}, \lean{StrictConvexOn.}\allowbreak\lean{not\_eq\_three},
+\lean{invariant\_set} &
+Statement identical; the proof is \emph{not} the one given here, Mathlib having no trigamma:
+strict convexity comes from \lean{Real.convexOn\_log\_Gamma} and
+\lean{strictConcaveOn\_log\_Ioi}, and a strictly convex function attains no value three
+times \\
+The impostor of Proposition~\ref{prop:G}, parts (1), (3), (5) &
+\lean{fgen}, \lean{wob}, \lean{Fimp}, \lean{Fimp\_succ\_sub}, \lean{Fimp\_one},
+\lean{Fimp\_convexOn}, \lean{Fimp\_ne} &
+The closed window $0 \le \varepsilon \le (1-q)/4\pi^{2}$, as in
+Remark~\ref{sec:rem-window}; \lean{Fimp\_ne} assumes only $\varepsilon \ne 0$. Parts (2),
+(4), (6) are not formalized \\
+The uniqueness argument behind
+Theorem~\ref{thm:F-selfcontained}, as a statement about abstract real functions &
+\lean{not\_monotoneOn\_of\_}\allowbreak\lean{periodic\_add},
+\lean{krull\_defect\_const}, \lean{eq\_zero\_of\_deriv2\_const}, \lean{krull\_unique},
+\lean{krull\_unique\_}\allowbreak\lean{hypotheses\_satisfiable} &
+Twice differentiable, not $C^{2}$, so the formal statement is the stronger one;
+$1$-periodicity of the defect is a hypothesis rather than derived; the conclusion is on all
+of $\R$; the last declaration exhibits the hypothesis bundle as satisfiable \\
+\bottomrule
+\end{tabular}
+\caption{The declarations of \lean{DeformedFactorial.lean}: all \lean{sorry}-free, all checked
+with \lean{\#print axioms}.}
+\label{sec:tab-lean}
+\end{table}
+
+What is \emph{not} formalized should be stated as plainly, and one gap in particular must not
+be papered over. \emph{Theorem~\textup{\ref{thm:F-selfcontained}} is not machine-checked; only
+its argument is.} The last row of the table certifies the abstract statement --- if $u''$ is
+strictly decreasing across every period beyond a point, with period decrement tending to $0$,
+and $w$ is $1$-periodic with $(u+w)''$ eventually monotone, then $w \equiv 0$ --- but its
+\emph{instantiation} at $u = f_{q}$ is blocked. That instantiation needs $\psi' > 0$ and
+$\psi'' < 0$, and Mathlib has no real digamma, polygamma or trigamma function: the only thing
+present is \lean{Complex.digamma}, with no real restriction, no derivative sign and no series
+representation. The argument is certified; its application to $\Fq$ is not, and awaits
+polygamma facts in Mathlib.
+
+The other omissions are ordinary. The uniqueness theorem of Marichal--Zena\"idi
+\cite{mzbook2022,marichal2024}, on which Theorem~\ref{thm:F} rests, is out of scope: it would
+require the theory of higher-order convexity, which Mathlib does not have. Parts (2), (4)
+and (6) of Proposition~\ref{prop:G} are unformalized --- (2) is routine, while (4) and (6)
+need the same missing polygamma facts --- although (1), (3) and (5), the three that make
+``order one does not select'' a theorem, are certified. Proposition~\ref{prop:H4},
+Theorem~\ref{thm:stirling}, Proposition~\ref{prop:degen} and Section~\ref{sec:forks} have no
+Lean counterpart.

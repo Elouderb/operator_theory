@@ -1,0 +1,52 @@
+\section{The fork above the additive strip}\label{sec:forks}
+
+% Source: theorems/deformed_factorial.md Sec. 7 (Props. 7.1, 7.2, Cor. 7.3, Prop. 7.4).
+
+One step above $\Aq$ the ladder forks. Two operations compete for the rank $2+q$ slot, both
+defined on $\Rpos^{2}$ because $\Phiq$ is onto $\R$: the \emph{transported field product}
+$B_q(a,b) := \Phiq^{-1}(\Phiq(a)\Phiq(b))$ and the \emph{scalar action}
+$\Mq(a,b) = \Phiq^{-1}(b\,\Phiq(a))$. They agree almost nowhere: by injectivity of $\Phiq$ they
+agree iff $\Phiq(a)(\Phiq(b)-b) = 0$, and $\Phiq(b) = b$ reads $\ln b = b$, which never holds;
+so the agreement set is $\{\eq\}\times(0,\infty)$, where both equal $\eq$, and $B_q \equiv \Mq$
+only for $q = 0$. Exactly one of them is associative --- $B_q$ is, $\Mq$ is not --- which the
+following settles, stated for a general generator with the proviso that makes $M^\Phi$
+everywhere defined.
+
+% theorems/deformed_factorial.md Prop. 7.2 [PROVED]
+\begin{proposition}[$M^\Phi$ is associative only in the degenerate case]\label{prop:fork2}
+Let $\Phi : \Rpos \to I$ be a generator, that is, a continuous strictly monotone bijection
+onto an open interval, such that $M^\Phi(a,b) := \Phi^{-1}\bigl(b\,\Phi(a)\bigr)$ is defined
+for all $a,b > 0$, i.e.\ $b\,\Phi(a) \in I$ throughout. Then $M^\Phi$ is associative on
+$\Rpos^3$ if and only if $\Phi = k\cdot\mathrm{id}$ for some $k \neq 0$, in which case
+$M^\Phi(a,b) = ab$ is ordinary multiplication.
+\end{proposition}
+
+\begin{proof}
+($\Rightarrow$) Since $\Phi(M^\Phi(a,d)) = d\,\Phi(a)$, the two bracketings have transforms
+$\Phi(M^\Phi(M^\Phi(a,b),c)) = cb\,\Phi(a)$ and
+$\Phi(M^\Phi(a,M^\Phi(b,c))) = \Phi^{-1}(c\,\Phi(b))\,\Phi(a)$, so associativity reads
+$cb\,\Phi(a) = \Phi^{-1}(c\,\Phi(b))\,\Phi(a)$ for all $a,b,c > 0$. An injective $\Phi$ vanishes
+at most once, so some $a$ has $\Phi(a) \ne 0$; dividing by it, $\Phi(bc) = c\,\Phi(b)$, and
+$b = 1$ gives $\Phi = k\,\mathrm{id}$ with $k = \Phi(1) \ne 0$. ($\Leftarrow$)
+$M^\Phi(a,b) = (b\,ka)/k = ab$.
+\end{proof}
+
+One step \emph{down}, $A^\Phi(a,b) = \Phi^{-1}(\Phi(a)+\Phi(b))$ is associative and commutative
+for every generator onto $\R$, and for general $I$ under the same proviso. One step \emph{up},
+associativity and the rank recurrence part company. $B_q$ is associative --- it is
+multiplication transported by $\Phiq$, both bracketings having transform
+$\Phiq(a)\Phiq(b)\Phiq(c)$ --- but it is not the successor of $\Aq$: the operation obeying the
+rank recurrence $\Mq(a,b+1) = \Aq(a,\Mq(a,b))$ is $\Mq$, since $B_q$ would obey it only if
+$\Delta\Phiq \equiv 1$; and $\Mq$ is associative for no $q \in (0,1)$, by
+Proposition~\ref{prop:fork2} and $\Phiq \ne k\cdot\mathrm{id}$. So the fold defining $\Fq$ has
+no analogue one rank higher: what is associative is not the successor of $\Aq$, and the
+successor of $\Aq$ is not associative.
+
+The infinite fold is a change of variables and nothing more, but it fixes the correct term
+test: since $\Phiq(\operatorname{Fold}_{\Aq}(a_1,\dots,a_N)) = \sum_{n \le N}\Phiq(a_n)$ and
+$\Phiq$ is a homeomorphism $\Rpos \to \R$, the fold of $(a_n) \subset (0,\infty)$ converges in
+$(0,\infty)$ iff $\sum_n\Phiq(a_n)$ converges, with limit $\Phiq^{-1}(\sum_n\Phiq(a_n))$, and
+the term test is $a_n \to \eq$: convergence \emph{to the moving identity}, not to $0$ or $1$.
+This holds for every generator with $\eq$ replaced by $\Phi^{-1}(0)$; all that is specific to
+$\Phiq$ is where the identity sits, $\eq = \W(\alq)/\alq$ moving from $0$ as $q \to 0^+$
+through $\Om = \W(1) = 0.567143\ldots$ at $q = \frac12$ to $1$ as $q \to 1^-$.

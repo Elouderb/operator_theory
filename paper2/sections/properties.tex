@@ -1,0 +1,196 @@
+\section{Properties of the deformed factorial}\label{sec:prop}
+
+% Sources: theorems/deformed_factorial.md Sec. 1.2 (Props. 1.3, 1.4, 1.5) and Sec. 6
+% (Theorem S).  Figure produced by figures/make_figures.py.
+
+Throughout, $q \in (0,1)$ is fixed. The propositions below all come from one rewriting of
+Definition~\ref{def:Fq}: with $y = \Fq(x)$, subtracting $(1-q)\Tri(x)+q\ln\Gamma(x+1)$ from
+both sides of $\Phiq(y) = (1-q)\Tri(x)+q\ln\Gamma(x+1)$ turns the definition into
+\begin{equation}\tag{E}
+  (1-q)\bigl(y - \Tri(x)\bigr) + q\bigl(\ln y - \ln\Gamma(x+1)\bigr) = 0 ,
+\end{equation}
+an identity \emph{affine in $q$} whose two summands compare $\Fq(x)$ with the triangular
+polynomial and with the factorial. Since $1-q > 0$ and $q > 0$ the two comparisons have
+opposite signs, which is the whole content of the sandwich.
+
+% theorems/deformed_factorial.md Prop. 1.3 [PROVED]
+\begin{proposition}[Sandwich]\label{prop:sandwich}
+For every $q \in (0,1)$ and every $x > -1$,
+\[
+  \min\bigl(\Tri(x),\Gamma(x+1)\bigr) \ \le\ \Fq(x) \ \le\ \max\bigl(\Tri(x),\Gamma(x+1)\bigr),
+\]
+with equality on either side only where $\Tri(x) = \Gamma(x+1)$, that is, only at
+$x \in \{1,3\}$ \textup{(Proposition~\ref{prop:invariant})}. So
+$\Tri \le \Fq \le \Gamma(\cdot+1)$ on $(0,1) \cup (3,\infty)$, $\Gamma(\cdot+1) \le \Fq \le \Tri$
+on $(1,3)$, and $0 < \Fq < \Gamma(\cdot+1)$ on $(-1,0]$, where $\Tri \le 0$.
+\end{proposition}
+
+\begin{proof}
+Write $y = \Fq(x) > 0$, $\Tri = \Tri(x)$ and $\Gamma = \Gamma(x+1) > 0$. If
+$y > \max(\Tri,\Gamma)$ then $y - \Tri > 0$ and $\ln y - \ln\Gamma > 0$, so the left-hand
+side of (E) is positive, which is impossible; if $y < \min(\Tri,\Gamma)$ both terms are
+negative, again impossible. Both steps use only $1-q>0$ and $q>0$. If
+$y = \max(\Tri,\Gamma) > \min(\Tri,\Gamma)$ then one term of (E) vanishes and the other is
+positive, so equality forces $\Tri = \Gamma$. For $x \in (-1,0]$ we have $\Tri(x) \le 0 < y$.
+\end{proof}
+
+The sandwich holds for every $q$ at once, so $\Fq$ fails to move with $q$ exactly where the
+two envelopes meet --- and those points can be counted.
+
+% theorems/deformed_factorial.md Prop. 1.4 [PROVED]
+\begin{proposition}[Rank-invariant set]\label{prop:invariant}
+Fix $x > -1$. Then $q \mapsto \Fq(x)$ is constant on $(0,1)$ if and only if
+$\Tri(x) = \Gamma(x+1)$, if and only if $x \in \{1,3\}$; and then
+$\Fq(x) = \Tri(x) = \Gamma(x+1)$, the common value being $1$ at $x=1$ and $6$ at $x=3$.
+Moreover $\Gamma(x+1) < \Tri(x)$ exactly on $(1,3)$, and $\Gamma(x+1) > \Tri(x)$ exactly on
+$(0,1) \cup (3,\infty)$.
+\end{proposition}
+
+\begin{proof}
+($\Leftarrow$) If $\Tri(x) = \Gamma(x+1) =: c > 0$ then $y = c$ solves (E) for every $q$,
+and (E) has at most one solution because $\Phiq$ is injective.
+
+($\Rightarrow$) Suppose $\Fq(x) = y$ for all $q \in (0,1)$ with $y$ independent of $q$.
+Rewrite (E) as
+$(y - \Tri) + q\bigl[(\ln y - \ln\Gamma(x+1)) - (y - \Tri)\bigr] = 0$: it is affine in $q$
+and vanishes on $(0,1)$, hence identically. Its value at $q=0$ gives $y = \Tri(x)$, and then
+its slope gives $\ln y = \ln\Gamma(x+1)$, so $\Tri(x) = \Gamma(x+1)$. This is impossible for
+$x \in (-1,0]$, where $\Tri(x) \le 0 < y$; there are no invariant points there.
+
+For the root count, $\Tri$ and $\Gamma(\cdot+1)$ are positive on $(0,\infty)$, so
+$\Tri(x) = \Gamma(x+1)$ if and only if $\chi(x) = 0$, where
+$\chi(x) := \ln\Gamma(x+1) - \ln x - \ln(x+1) + \ln 2$. Differentiating twice gives
+$\chi''(x) = \psi'(x+1) + x^{-2} + (x+1)^{-2} > 0$ on $(0,\infty)$, the trigamma function
+$\psi'(x+1) = \sum_{n \ge 1}(x+n)^{-2}$ being positive. So $\chi$ is strictly convex there and
+its zero set has at most two points; it has the two zeros $\chi(1) = \ln\Gamma(2)-\ln1 = 0$ and
+$\chi(3) = \ln6-\ln6 = 0$. Hence the zero set is exactly $\{1,3\}$, and by strict convexity
+$\chi < 0$ on $(1,3)$ and $\chi > 0$ elsewhere on $(0,\infty)$.
+\end{proof}
+
+So $\Fq(3) = 6$ is one of exactly two coincidences: apart from the trivial $\Fq(1) = 1$, it is
+the only value of $\Fq$ that does not move with $q$. Figure~\ref{fig:Fq} shows the family.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{Fq.pdf}
+\caption{The deformed factorial $\Fq$ for $q \in \{0,\tfrac14,\tfrac12,\tfrac34,1\}$,
+between its two envelopes $\Tri(x) = x(x+1)/2$ (the case $q=0$, dashed) and $\Gamma(x+1)$
+(the case $q=1$). Left: $x \in [-0.9,6]$, logarithmic vertical axis; $\Tri$ is drawn only
+where it is positive, being $\le 0$ on $(-1,0]$. Right: the band $x \in [0.8,3.4]$, linear
+vertical axis, where the order of the envelopes is reversed. The marked points $(1,1)$ and
+$(3,6)$ are the two rank-invariant points of Proposition~\ref{prop:invariant}: there, and
+only there, all curves of the family meet.}
+\label{fig:Fq}
+\end{figure}
+
+At the two ends of the deformation the sandwich collapses quantitatively onto one of its
+sides, with one asymmetry that belongs in the statement: on $(-1,0)$ the triangular polynomial
+is negative while $\Fq$ is positive, so no limit can carry $\Fq$ to $\Tri$ there.
+
+% theorems/deformed_factorial.md Prop. 1.5 [PROVED]
+\begin{proposition}[Endpoint degenerations]\label{prop:degen}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item as $q \to 1^-$, that is $\kappa \to \infty$, $\Fq \to \Gamma(\cdot+1)$ uniformly on
+  compact subsets of $(-1,\infty)$, with
+  $\bigl|\ln\Fq(x) - \ln\Gamma(x+1)\bigr| \le \kappa^{-1}\bigl|\Gamma(x+1)-\Tri(x)\bigr|$;
+\item as $q \to 0^+$, $\Fq \to \Tri$ uniformly on compact subsets of $(0,\infty)$, with
+  $\bigl|\Fq(x)-\Tri(x)\bigr| \le \kappa\bigl|\ln \Tri(x)-\ln\Gamma(x+1)\bigr| + o(\kappa)$,
+  and $\Fq(0) = \eq \to 0 = \Tri(0)$;
+\item \textup{(caveat on $(-1,0)$)} there $\Tri(x) < 0$ and $\Fq(x) \to 0$, not $\Tri(x)$:
+  indeed $\Fq(x) \sim \Gamma(x+1)e^{\Tri(x)/\kappa}$, exponentially small in $1/\kappa$. The
+  $q \to 0$ degeneration is a statement about $[0,\infty)$ only.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:sandwich}, $\Fq$ is bounded above on a compact
+$K \subset (-1,\infty)$ by $\max_K\max(\Tri,\Gamma(\cdot+1))$ and, for $K \subset (0,\infty)$,
+below by $\min_K\min(\Tri,\Gamma(\cdot+1)) > 0$, both uniformly in $q$.
+
+(1) With $y = \Fq(x)$, (E) reads $\ln y - \ln\Gamma(x+1) = -\kappa^{-1}(y - \Tri(x))$, and
+$|y - \Tri| \le |\Gamma(x+1) - \Tri|$ by the sandwich; let $\kappa \to \infty$.
+
+(2) Now (E) reads $y - \Tri(x) = -\kappa\bigl(\ln y - \ln\Gamma(x+1)\bigr)$, whose second
+factor is bounded on $K$ uniformly in $q$; so $y \to \Tri$ uniformly and $y = \Tri+O(\kappa)$
+resubstitutes to the first-order form. At $x = 0$, $\eq = \W(\alq)/\alq \to 0$.
+
+(3) Here (E) gives $\ln y = \ln\Gamma(x+1) + \kappa^{-1}(\Tri(x)-y)$ with
+$\Tri(x) < 0 < y < \Gamma(x+1)$, so $y \le \Gamma(x+1)e^{\Tri(x)/\kappa} \to 0$; hence
+$y/\kappa \to 0$ and $\ln y = \ln\Gamma(x+1)+\Tri(x)/\kappa+o(1)$, the asserted asymptotic.
+\end{proof}
+
+Finally, the growth of $\Fq$: because the generator combines a linear and a logarithmic part,
+$\Fq$ is a triangular polynomial plus a $\kappa$-multiple of the classical Stirling expansion,
+with an error bounded explicitly on both sides.
+
+% theorems/deformed_factorial.md Theorem S [PROVED]
+\begin{theorem}[Deformed Stirling formula]\label{thm:stirling}
+Let $q \in (0,1)$ and put
+\[
+  \mathfrak{S}_q(x) := \frac{x(x+1)}{2}
+    + \kappa\Bigl[\bigl(x-\tfrac32\bigr)\ln x - x + \tfrac12\ln(8\pi)\Bigr],
+  \qquad R(x) := \Fq(x) - \mathfrak{S}_q(x) .
+\]
+Let $\mu(x) := \ln\Gamma(x+1) - (x+\tfrac12)\ln x + x - \tfrac12\ln(2\pi)$ be Binet's
+remainder, so that $0 < \mu(x) < \frac{1}{12x}$ for $x>0$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \textup{(exact)} $R(x) = \kappa\bigl[\mu(x) - \ln\frac{2\Fq(x)}{x^2}\bigr]$ for all
+  $x > 0$;
+\item \textup{(explicit two-sided bound)} for all $x \ge 3$,
+  \[
+    -\kappa\,\frac{1+2\kappa\ln x}{x} \ \le\ R(x)
+      \ \le\ -\kappa\Bigl(\frac{11}{12x}-\frac{1}{2x^2}\Bigr) \ <\ 0 ,
+  \]
+  so $|R(x)| \le \kappa(1+2\kappa\ln x)/x = O_q(\ln x/x)$ and the approximation always
+  overshoots.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $y = \Fq(x)$ and $L(x) := \ln\frac{2y}{x^2} = \ln y - 2\ln x + \ln 2$.
+
+(1) Definition~\ref{def:Fq} reads $(1-q)y = (1-q)\Tri(x) + q\ln\Gamma(x+1) - q\ln y$, that
+is, $y = \Tri(x) + \kappa[\ln\Gamma(x+1)-\ln y]$. Insert Binet's expansion
+$\ln\Gamma(x+1) = (x+\tfrac12)\ln x - x + \tfrac12\ln(2\pi) + \mu(x)$ and
+$\ln y = 2\ln x - \ln 2 + L(x)$, and use $\tfrac12\ln(2\pi)+\ln 2 = \tfrac12\ln(8\pi)$:
+then $\ln\Gamma(x+1) - \ln y = (x-\tfrac32)\ln x - x + \tfrac12\ln(8\pi) + \mu - L$, whence
+$y = \mathfrak{S}_q(x) + \kappa[\mu - L]$.
+
+(2) Let $x \ge 3$; then $\Gamma(x+1) > \Tri(x)$ by Proposition~\ref{prop:invariant}, so
+Proposition~\ref{prop:sandwich} gives $y \ge \Tri(x) > x^2/2$, whence
+$u := \frac{2y}{x^2}-1 \ge \frac1x > 0$ and $L = \ln(1+u)$. Upper bound: $L \ge \frac1x -
+\frac1{2x^2}$ and $\mu < \frac1{12x}$, so
+$R = \kappa(\mu-L) \le -\kappa\bigl(\frac{11}{12x}-\frac1{2x^2}\bigr) < 0$. Lower bound: the
+exact relation with $\ln y \ge \ln\Tri(x) \ge 2\ln x-\ln2$ and $\mu < \frac1{12x}$ gives
+\[
+\begin{aligned}
+  y - \frac{x^2}{2} \ &=\ \frac{x}{2} + \kappa\bigl[\ln\Gamma(x+1)-\ln y\bigr] \\
+  &\le\ \frac{x}{2} + \kappa\Bigl[\bigl(x-\tfrac32\bigr)\ln x - x + \tfrac12\ln(8\pi)
+        + \tfrac1{12x}\Bigr]
+  \ \le\ \frac{x}{2} + \kappa x\ln x ,
+\end{aligned}
+\]
+the last step because $-\tfrac32\ln x - x + \tfrac12\ln(8\pi) + \tfrac1{12x} < 0$ for
+$x \ge 3$. Dividing by $x^2/2$ gives $u \le \frac1x + \frac{2\kappa\ln x}{x}$, and since
+$\mu > 0$ and $L \le u$ we get
+$R = \kappa(\mu-L) \ge -\kappa u \ge -\kappa\frac{1+2\kappa\ln x}{x}$.
+
+\end{proof}
+
+\begin{remark}[the expansion, and its non-uniformity in $q$]\label{sec:rem-stirling}
+Resubstituting $\mu - L = O(\ln x/x)$ into the chain just displayed turns it into
+$u = \frac{1-2\kappa}{x} + \frac{2\kappa\ln x}{x} + O\bigl(\frac{\ln x}{x^2}\bigr)$; with
+$L = u + O(u^2)$ and $\mu(x) = \frac1{12x} + O(x^{-3})$ this makes $R = \kappa[\mu-L]$ explicit:
+\[
+  R(x) = -\frac{2\kappa^2\ln x}{x} - \frac{\kappa\bigl(\frac{11}{12}-2\kappa\bigr)}{x}
+   + O_q\Bigl(\frac{\ln^2 x}{x^2}\Bigr) .
+\]
+Every constant here and in (2) carries a factor $\kappa$ or $\kappa^{2}$, and
+$\kappa \to \infty$ as $q \to 1^-$: this expansion and the classical Stirling formula are
+different regimes glued at the endpoint, and nothing here is uniform in $q$ up to $q = 1$ ---
+the same non-uniformity that Proposition~\ref{prop:degen}(3) records at the other end. The
+asymptotic form is nevertheless accurate well before the bound becomes tight: at $q = \frac14$,
+so $\kappa = \frac13$, the exact remainders at $x = 20, 200, 2000$ are $-3.39\cdot10^{-2}$,
+$-6.21\cdot10^{-3}$, $-8.84\cdot10^{-4}$, against $-3.75\cdot10^{-2}$, $-6.30\cdot10^{-3}$,
+$-8.86\cdot10^{-4}$ from the display.
+\end{remark}

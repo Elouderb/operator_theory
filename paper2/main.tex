@@ -1,0 +1,92 @@
+% !TEX program = pdflatex
+% !TEX encoding = UTF-8
+%
+% A Lambert-W deformation of adjacent hyperoperations
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\graphicspath{{figures/}}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---------- macros (see NOTATION.md) ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Phiq}{\Phi_q}
+\newcommand{\Aq}{A_q}
+\newcommand{\Mq}{M_q}
+\newcommand{\alq}{\alpha}
+\newcommand{\W}{W}
+\newcommand{\Om}{\Omega}
+\newcommand{\eq}{e_q}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\Fq}{\mathfrak{F}_q}
+\newcommand{\Tri}{\tau}
+\newcommand{\Gimp}{\mathfrak{G}_\varepsilon}
+\DeclareMathOperator{\osc}{osc}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\begin{document}
+
+\title[A deformed factorial between triangular numbers and $\Gamma$]{A deformed factorial between the triangular numbers and the Gamma function:\\ a second-order Bohr--Mollerup theorem}
+
+\author{Ethan Louderback}
+\address{}
+\email{ethan.louderback@gmail.com}
+
+\date{August 2026}
+
+% MSC 2020: 39B22 functional equations for real functions; 33B15 Gamma and related
+% functions; 26A51 convexity of real functions; 39A06 linear difference equations;
+% 68V20 formalization of mathematics in theorem provers.
+\subjclass[2020]{Primary 39B22; Secondary 33B15, 26A51, 39A06, 68V20}
+\keywords{Gamma function, Bohr--Mollerup theorem, Krull's difference equation, higher-order convexity, deformed arithmetic, Lambert $W$ function, formal verification}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+
+\input{sections/intro}
+\input{sections/prelim}
+\input{sections/main}
+\input{sections/sharpness}
+\input{sections/properties}
+\input{sections/forks}
+\input{sections/formal}
+\input{sections/open}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

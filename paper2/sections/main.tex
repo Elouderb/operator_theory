@@ -1,0 +1,258 @@
+% Sources: theorems/deformed_factorial.md sec.2 (Lemmas 2.1, 2.2), sec.3 (Thm 3.1 verbatim,
+% Thm F with the hypothesis table, Rem. 3.2, Cor. 3.3, Rem. 3.4), sec.5 (Lemma 5.1, Prop. H,
+% Prop. H.3, Rem. H.1).
+\section{The deformed Bohr--Mollerup theorem}\label{sec:main}
+
+\subsection{Why the order is two}
+
+Two computations decide the order of the selection problem: one for the inhomogeneity of
+\eqref{eq:K}, one for the solution \eqref{eq:Fq}.
+
+\begin{lemma}\label{sec:lem-inhomog}
+Let $q \in (0,1)$ and $g = \Phiq$. Then
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $g$ is $0$-convex, $1$-concave and $2$-convex on all of $\Rpos$;
+  \item $g(n) \to \infty$, $\ \Delta g(n) = (1-q)+q\ln(1+\frac1n) \to 1-q \ne 0$, and
+    \[
+      \Delta^{2}g(n) = q\ln\frac{n(n+2)}{(n+1)^{2}}
+      = q\ln\Bigl(1-\frac1{(n+1)^{2}}\Bigr) \to 0,
+      \qquad |\Delta^{2}g(n)| \le \frac q{n(n+2)} \le \frac q{n^{2}};
+    \]
+  \item hence $p = 2$ is the least integer $p \ge 0$ with $\Delta^{p}g(n) \to 0$, for every
+    $q \in (0,1)$; at $q = 1$, where $g = \ln$, the least such $p$ is $1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) is the sign of $g^{(p+1)}$ recorded in Section~\ref{sec:prelim}, read through
+Definition~\ref{sec:def-pconvex}. (2) $\Delta g(x) = (1-q)+q\ln\frac{x+1}x$ and
+$\Delta^{2}g(x) = q\ln\frac{x(x+2)}{(x+1)^{2}}$ directly; for the bound use
+$|\ln(1-t)| \le \frac t{1-t}$ at $t = (n+1)^{-2}$, giving
+$|\Delta^{2}g(n)| \le q/((n+1)^{2}-1) = q/n(n+2)$. (3) $p = 0$ fails because $g \to \infty$;
+$p = 1$ fails because $1-q \ne 0$; $p = 2$ holds. At $q = 1$, $\Delta g(n) = \ln(1+1/n) \to 0$.
+\end{proof}
+
+So the classical hypothesis $\Delta g(n) \to 0$ fails for every $q < 1$ while
+$\Delta^{2}g(n) \to 0$ holds for every $q$; the deficiency is the linear part $1-q$ of the
+generator, which Section~\ref{sec:sharp} turns into a counterexample to order-one selection.
+
+\begin{lemma}\label{sec:lem-fq}
+On $\Rpos$: \textup{(1)} $f_{q}'(x) = (1-q)(x-\frac12)+q\psi(x)$; \textup{(2)}
+$f_{q}''(x) = (1-q)+q\psi'(x) > 0$, so $f_{q}$ is strictly convex; \textup{(3)}
+$f_{q}'''(x) = q\psi''(x) < 0$, so $f_{q}$ is $2$-concave on all of $\Rpos$; \textup{(4)}
+$\delta(x) := -f_{q}'''(x) = -q\psi''(x) = 2q\sum_{n \ge 0}(x+n)^{-3}$ is positive, strictly
+decreasing and tends to $0$, with $q/x^{2} \le \delta(x)$ for $x > 0$ and
+$\delta(x) \le q/(x-1)^{2}$ for $x > 1$; \textup{(5)} the period decrement is exactly $f_{q}''(x)-f_{q}''(x+1) = q/x^{2}$.
+\end{lemma}
+
+\begin{proof}
+(1)--(3) differentiate $f_{q}(x) = (1-q)\frac{x(x-1)}2+q\ln\Gamma(x)$ and use
+$\psi'(x) = \sum_{n\ge0}(x+n)^{-2} > 0$ and $\psi''(x) = -2\sum_{n\ge0}(x+n)^{-3} < 0$. (4) Each
+term $(x+n)^{-3}$ is positive and strictly decreasing in $x$; since $t \mapsto t^{-3}$ decreases,
+$\sum_{n\ge0}(x+n)^{-3} \ge \int_{x}^{\infty}t^{-3}\,dt = \frac1{2x^{2}}$ and, for $x > 1$,
+$\sum_{n\ge0}(x+n)^{-3} \le \int_{x-1}^{\infty}t^{-3}\,dt = \frac1{2(x-1)^{2}}$. (5)
+$\psi'(x+1) = \psi'(x)-x^{-2}$, from $\psi(x+1) = \psi(x)+1/x$.
+\end{proof}
+
+\subsection{The cited engine}
+
+The uniqueness half of Theorem~\ref{thm:F} is the following theorem of Marichal and Zena\"idi,
+quoted verbatim from \cite{marichal2024}, Theorem 1.4; the proofs are in their book
+\cite{mzbook2022}.
+
+\begin{theorem}[Marichal--Zena\"idi]\label{sec:thm-mz}
+Let $p \ge 0$ be an integer and let $g \colon \R_{+} \to \R$ have the property that the sequence
+$n \mapsto \Delta^{p}g(n)$ converges to zero. Suppose that $f \colon \R_{+} \to \R$ is an
+eventually $p$-convex or eventually $p$-concave function satisfying $\Delta f = g$. Then $f$ is
+uniquely determined \textup{(}up to an additive constant\textup{)} by $g$ through
+$f(x) = f(1)+\lim_{n\to\infty}f^{p}_{n}[g](x)$, uniformly on bounded subsets, where
+\[
+  f^{p}_{n}[g](x) = \sum_{k=1}^{n-1}g(k)-\sum_{k=0}^{n-1}g(x+k)
+  +\sum_{j=1}^{p}\binom xj\Delta^{j-1}g(n).
+\]
+\end{theorem}
+
+Their $p = 1$ case is Krull's \cite{krull1948,krull1949} and, with $g = \ln$, Bohr--Mollerup's
+theorem together with Gauss' limit. No regularity whatever is assumed of $f$.
+
+\subsection{Theorem F}
+
+\begin{theorem}[deformed Bohr--Mollerup]\label{thm:F}
+Let $q \in (0,1)$. Among all $\mathfrak F \colon (-1,\infty) \to \Rpos$ satisfying \eqref{eq:R}
+and $(\mathrm N)$ there is exactly one for which $\Phiq \circ \mathfrak F$ is eventually
+$2$-convex or eventually $2$-concave, namely
+\[
+  \Fq(x) = \Phiq^{-1}\Bigl[(1-q)\tfrac{x(x+1)}2+q\ln\Gamma(x+1)\Bigr]
+  = \frac1{\alq}\W\bigl(\alq\,\Gamma(x+1)e^{\alq x(x+1)/2}\bigr),
+\]
+and it is in fact globally $\Phiq$-$2$-concave and globally $\Phiq$-convex. Moreover the
+\emph{deformed Gauss limit} holds, uniformly on bounded subsets of $\Rpos$:
+\begin{multline*}
+  \Phiq\bigl(\Fq(x-1)\bigr) = f_{q}(x) = \lim_{n\to\infty}\Bigl[\sum_{k=1}^{n-1}\Phiq(k)
+  -\sum_{k=0}^{n-1}\Phiq(x+k)\\
+  {}+x\,\Phiq(n)+\tfrac{x(x-1)}2\bigl(\Phiq(n+1)-\Phiq(n)\bigr)\Bigr].
+\end{multline*}
+No continuity, measurability, monotonicity or growth hypothesis is imposed on $\mathfrak F$: the
+selection axiom is $(\mathrm C_{2})$ alone.
+\end{theorem}
+
+\begin{proof}
+Let $\mathfrak F$ satisfy \eqref{eq:R} and $(\mathrm N)$, and put
+$f := \Phiq \circ \mathfrak F(\cdot-1)$, a function $\Rpos \to \R$, real-valued because $\Phiq$
+is onto $\R$. The hypotheses of Theorem~\ref{sec:thm-mz} with $p = 2$ and $g = \Phiq$ hold line
+by line, as Table~\ref{tab:hyp} records. Theorem~\ref{sec:thm-mz} therefore applies to
+\emph{both} $f$ and $f_{q}$, and yields $f(x) = f(1)+\lim_{n}f^{2}_{n}[\Phiq](x)$ and
+$f_{q}(x) = f_{q}(1)+\lim_{n}f^{2}_{n}[\Phiq](x)$. Subtracting,
+$f-f_{q} \equiv f(1)-f_{q}(1)$, and $(\mathrm N)$ with Proposition~\ref{prop:closedform}(1)
+gives $f(1) = 0 = f_{q}(1)$. So $f = f_{q}$ and, applying $\Phiq^{-1}$,
+$\mathfrak F = \Fq$. Existence needs no appeal to the cited theorem: the closed form \emph{is} a
+solution, by Proposition~\ref{prop:closedform}(1), and Lemma~\ref{sec:lem-fq}(3) verifies the
+axiom for it. The Gauss limit is the displayed formula of Theorem~\ref{sec:thm-mz} with
+$f = f_{q}$, $f_{q}(1) = 0$, $\binom x1 = x$ and $\binom x2 = \frac{x(x-1)}2$; global
+$\Phiq$-convexity is Lemma~\ref{sec:lem-fq}(2).
+\end{proof}
+
+\begin{table}[htbp]
+  \small
+  \caption{The hypotheses of Theorem~\ref{sec:thm-mz} at $p = 2$, $g = \Phiq$.}
+  \label{tab:hyp}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}%
+    >{\raggedright\arraybackslash}p{0.60\textwidth}@{}}
+    \toprule
+    Theorem~\ref{sec:thm-mz} asks & here \\
+    \midrule
+    $g \colon \R_{+} \to \R$
+      & $g = \Phiq$, finite on $\Rpos$ (Section~\ref{sec:prelim}) \\
+    $\Delta^{p}g(n) \to 0$ with $p = 2$
+      & $\Delta^{2}\Phiq(n) = q\ln(1-(n+1)^{-2}) \to 0$, of modulus at most $q/n^{2}$
+        (Lemma~\ref{sec:lem-inhomog}(2)) \\
+    $f \colon \R_{+} \to \R$ with $\Delta f = g$
+      & $\Delta f = \Phiq$, from \eqref{eq:R} (Lemma~\ref{lem:transport}) \\
+    $f$ eventually $2$-convex \emph{or} $2$-concave
+      & the selection axiom $(\mathrm C_{2})$: hypothesis \\
+    a solution exists at all
+      & $f_{q}$, with $\Delta f_{q} = \Phiq$, $f_{q}(1) = 0$
+        (Proposition~\ref{prop:closedform}(1)) \\
+    the exhibited solution satisfies the axiom
+      & $f_{q}''' = q\psi'' < 0$, globally $2$-concave (Lemma~\ref{sec:lem-fq}(3)) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{remark}\label{sec:rem-existence}
+The existence half is a linear combination, with coefficients $(1-q)/2$ and $q$, of two examples
+catalogued in \cite{mzbook2022}: $g = 2x$ with $p = 2$, for which $\Sigma g = x^{2}-x$, and
+$g = \ln x$ with $p = 1$, for which $\Sigma g = \ln\Gamma$; $\Delta$ and $\Sigma$ are linear.
+\end{remark}
+
+At the endpoints the theorem degenerates as it should. At $q = 1$ the recurrence is
+$\mathfrak F(x+1) = (x+1)\mathfrak F(x)$, $\mathfrak F(0) = 1$, and by
+Lemma~\ref{sec:lem-inhomog}(3) the least selecting order drops to $p = 1$, where
+Theorem~\ref{sec:thm-mz} with $g = \ln$ is exactly Bohr--Mollerup and
+$\mathfrak F_{1} = \Gamma(\cdot+1)$; at $q = 0$ it is $\mathfrak F(x+1) = \mathfrak F(x)+x+1$,
+solved by $\Tri$. Theorem~\ref{thm:F} interpolates the two at the price of order $2$; for the
+convergence of $\Fq$ itself, see Proposition~\ref{prop:degen}.
+
+\begin{remark}[the order-one limit converges, to the wrong function]\label{sec:rem-p1}
+A reader who reaches for Krull's classical theorem, or for Gauss' limit, gets an answer that is
+not an answer to this question. Since
+$f^{1}_{n}[g](x)-f^{2}_{n}[g](x) = -\binom x2\Delta g(n) \to -(1-q)\frac{x(x-1)}2$,
+Theorem~\ref{thm:F} gives
+\[
+  \lim_{n\to\infty}f^{1}_{n}[\Phiq](x) = f_{q}(x)-(1-q)\tfrac{x(x-1)}2 = q\ln\Gamma(x) .
+\]
+The limit exists and is real-analytic but is \emph{not} a solution of \eqref{eq:K}, since
+$\Delta(q\ln\Gamma) = q\ln x \ne \Phiq$ for $q < 1$; there is no contradiction with
+Theorem~\ref{sec:thm-mz}, whose $p = 1$ hypothesis fails by Lemma~\ref{sec:lem-inhomog}(2).
+It is a trap: the classical limit sees only the $\ln\Gamma$ half of the deformation.
+\end{remark}
+
+\subsection{A self-contained proof in the smooth category}
+
+In the smooth category the citation of Theorem~\ref{sec:thm-mz} can be dropped. What follows
+re-proves, in that smaller category, the uniqueness Theorem~\ref{thm:F} already gives; what it
+adds is that the proof is elementary and quantitative and that it says which half of the
+dichotomy occurs.
+
+\begin{lemma}\label{sec:lem-defect}
+Let $k \in \{0,1,\dots,\infty\}$ and let $f \in C^{k}(\Rpos)$ satisfy \eqref{eq:K}. Then
+$w := f-f_{q}$ is $1$-periodic on $\Rpos$ and extends uniquely to a $1$-periodic
+$w \in C^{k}(\R)$, with every $w^{(j)}$, $j \le k$, again $1$-periodic; and $f(1) = 0$ gives
+$w(1) = 0$.
+\end{lemma}
+
+\begin{proof}
+$\Delta w = \Phiq-\Phiq = 0$ by Proposition~\ref{prop:closedform}(1), i.e.\ $w(x+1) = w(x)$ for
+$x > 0$. Put $w(x) := w(x+n)$ for $x \le 0$ and any integer $n$ with $x+n > 0$: this is
+independent of $n$ by periodicity, and near each point it is a translate of $w|_{\Rpos}$, hence
+$C^{k}$. Differentiating $w(x+1) = w(x)$ gives the periodicity of $w^{(j)}$, and
+$w(1) = f(1)-f_{q}(1) = 0$.
+\end{proof}
+
+\begin{theorem}[self-contained uniqueness in $C^{3}$]\label{thm:F-selfcontained}
+Let $q \in (0,1)$ and let $f \in C^{3}(\Rpos)$ satisfy \eqref{eq:K} and $f(1) = 0$. Put
+$w := f-f_{q}$ and $\delta := -q\psi'' > 0$ as in Lemma~\ref{sec:lem-fq}\textup{(4)}. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $f$ is $2$-convex on \emph{no} interval $J \subseteq \Rpos$ with $|J| > 1$;
+  \item if $f$ is $2$-concave on some $[T,T+1] \subset (1,\infty)$, then
+    \[
+      \osc_{\R}w'' := \sup_{\R}w''-\inf_{\R}w'' \le \delta(T) \le \frac q{(T-1)^{2}} ;
+    \]
+  \item if $f$ is eventually $2$-convex or eventually $2$-concave, then $f = f_{q}$;
+    equivalently $\mathfrak F = \Phiq^{-1}(f(\cdot+1))$ equals $\Fq$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{sec:lem-defect}, $w \in C^{3}(\R)$ is $1$-periodic with $w(1) = 0$, and
+$w''' = f'''-f_{q}''' = f'''+\delta$ on $\Rpos$. For $C^{3}$ functions, $2$-convexity on an
+interval means $f''' \ge 0$ there and $2$-concavity means $f''' \le 0$
+(Definition~\ref{sec:def-pconvex}).
+
+(a) Suppose $f''' \ge 0$ on $J$ with $|J| > 1$ and pick $[c,c+1] \subseteq J$. Then
+$w''' = f'''+\delta \ge \delta > 0$ there, so $w''(c+1)-w''(c) = \int_{c}^{c+1}w''' > 0$, while
+$1$-periodicity of $w''$ gives $w''(c+1) = w''(c)$: a contradiction.
+
+(b) Assume $f''' \le 0$ on $[T,T+1]$ with $T > 1$. Then $w''' \le \delta \le \delta(T) =: d$
+there, $\delta$ being decreasing, and periodicity of $w''$ gives
+$\int_{T}^{T+1}w''' = w''(T+1)-w''(T) = 0$. For $T \le x \le y \le T+1$ we get
+$w''(y)-w''(x) = \int_{x}^{y}w''' \le d(y-x) \le d$ and, splitting the vanishing integral as
+$\int_{T}^{x}+\int_{x}^{y}+\int_{y}^{T+1} = 0$,
+$w''(x)-w''(y) = \int_{T}^{x}w'''+\int_{y}^{T+1}w''' \le d[(x-T)+(T+1-y)] \le d$. So
+$|w''(y)-w''(x)| \le d$ on $[T,T+1]$, an interval of full period; since $w''$ is $1$-periodic,
+every real is congruent modulo $1$ to a point of $[T,T+1]$, whence
+$\osc_{\R}w'' \le d = \delta(T) \le q/(T-1)^{2}$ by Lemma~\ref{sec:lem-fq}(4).
+
+(c) Eventual $2$-convexity is impossible: it means $2$-convexity on some $[B,\infty)$, an
+interval of infinite length, which (a) excludes outright. So the hypothesis forces the second
+branch, $f$ being $2$-concave on some $[B,\infty)$; enlarging $B$, assume $B > 1$. For every
+$T \ge B$ we have $[T,T+1] \subseteq [B,\infty)$, so (b) gives
+$\osc_{\R}w'' \le q/(T-1)^{2}$. The left side does not depend on $T$; letting $T \to \infty$
+gives $\osc_{\R}w'' = 0$, i.e.\ $w'' \equiv c$. Since $w'$ is $1$-periodic and $C^{1}$,
+$c = \int_{0}^{1}w'' = w'(1)-w'(0) = 0$. Hence $w'' \equiv 0$ on $\R$, so $w(x) = ax+b$; a
+$1$-periodic affine function has $a = 0$; so $w$ is constant, and the constant is $w(1) = 0$.
+Thus $w \equiv 0$ and $f = f_{q}$; apply $\Phiq^{-1}$ and Lemma~\ref{lem:transport} for the
+statement about $\mathfrak F$.
+\end{proof}
+
+\begin{remark}[division of labour]\label{sec:rem-division}
+Combining Lemma~\ref{lem:transport} with (c): if $\mathfrak F \in C^{3}$ satisfies \eqref{eq:R},
+$(\mathrm N)$ and $(\mathrm C_{2})$ then $\mathfrak F = \Fq$, with no appeal to
+Theorem~\ref{sec:thm-mz}. The cited theorem buys the same conclusion with no regularity at all;
+the elementary proof buys the quantitative bound (b) and one thing the cited theorem does not
+give: by (a) \emph{no} $C^{3}$ solution of \eqref{eq:K} is eventually $2$-convex, so the
+disjunction in Theorem~\ref{thm:F} is not a genuine alternative here, the selected solution is
+globally $2$-concave (Lemma~\ref{sec:lem-fq}(3)), and $(\mathrm C_{2})$ may be replaced by
+``$f$ is $2$-concave on $\Rpos$''.
+\end{remark}
+
+\begin{remark}[the $C^{2}$ refinement, with the exact constant]\label{sec:rem-c2}
+Theorem~\ref{thm:F-selfcontained} holds verbatim for $f \in C^{2}(\Rpos)$, with $2$-convexity
+read as ``$f''$ nondecreasing'' (Definition~\ref{sec:def-pconvex}), and in the sharper form:
+$f''$ is nondecreasing on no interval of length at least $1$, closed intervals of length exactly
+$1$ included, because $f_{q}''$ is \emph{strictly} decreasing; and if $f''$ is nonincreasing on
+$[T,T+1] \subset \Rpos$ then $\osc_{\R}w'' \le q/T^{2}$, the constant being the exact period
+decrement $f_{q}''(T)-f_{q}''(T+1)$ of Lemma~\ref{sec:lem-fq}(5). The proof of (b) applies
+verbatim with the two bounds on $\int w'''$ replaced by increments of $f_{q}''$ over
+$[T,T+1]$, and (a), (c) run unchanged.
+\end{remark}
