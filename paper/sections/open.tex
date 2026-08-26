@@ -3,41 +3,25 @@
 % Sources: theorems/reading_c_round2.md S5; theorems/wobble_selection.md Sec. 8;
 % theorems/no_go.md Sec. 9; theorems/characterization.md Sec. 7.
 
-\begin{openproblem}[One strip under full analyticity]\label{openp:onestrip}
-Open Problem~\ref{openp:readingC}, restated here for the record: is the solution space of
-\eqref{eq:F1} among functions real-analytic on all of $\Rpos$ exactly
-$\operatorname{span}\{x,\ln x\}$?
+\begin{openproblem}[One strip under full analyticity]\label{openp:onestrip}\label{openp:readingC}
+Is the solution space of \eqref{eq:F1} among functions real-analytic on all of $\Rpos$
+exactly $\operatorname{span}\{x,\ln x\}$? In the disc coordinates of
+Section~\ref{sec:char}: let $D$ be holomorphic on $\disc$, real on $(-1,1)$, satisfy
+\eqref{eq:disc}, and extend holomorphically to a neighbourhood of $z=-1$ and along the ray
+$(-\infty,-1)$. Must $D \in \operatorname{span}\bigl\{\frac{2}{1-z},\
+\ln\frac{2}{1-z}\bigr\}$?
 \end{openproblem}
 
-This is Reading C of the original conjecture. Section~\ref{sec:char} states it in disc
-coordinates and reduces it, in Proposition~\ref{prop:readingC-reduction}, to the three
-conditions (C0), (C1), (C2); we do not repeat that discussion. It is the one form of the
-one-strip statement our counterexamples do not reach: by
-Proposition~\ref{prop:singular-at-one} they are singular exactly at $x=1$, which is what
-Reading C excludes. What (C1) needs is not a theorem about the parabolic germ, whose local
-theory is complete, but a theorem about the disc: that the cocycles the disc produces lie
-in the kernel of the Stokes obstruction.
-
-\begin{openproblem}[Weaker selection axioms for the second strip]\label{openp:wobble}
-Is there a real-variable condition strictly weaker than convexity of
-$b \mapsto \Phiq(\Mq(a,b))$ on an interval of length $>1$ that still forces the wobble to
-vanish?
-\end{openproblem}
-
-Convexity on an interval of length $>1$ is optimal within the family of ``convex on an
-interval'' hypotheses, and the length bound is sharp. It plays the role that
-log-convexity plays for the gamma function \cite{artin1964}, and it is strictly weaker
-than the scalar-action law, which makes the continuation $\Phiq$-affine. Candidate
-weakenings are that the derivative have finitely many local extrema per period, that
-there be at most one inflection per period, or a total-positivity or
-complete-monotonicity condition; any such condition must fail for the family of convex
-wobbles realizing the sharpness of the length bound, and for
-$\varepsilon(\{b\}^2-\{b\})$. Two adjacent questions are open. Does convexity of the pair
-$(a,b) \mapsto \Phiq(\Mq(a,b))$, or convexity in $a$ alone, force anything --- convexity
-in $b$ at a single $a$ already suffices, so the issue is whether an $a$-only hypothesis
-can substitute. And is there a quasi-analytic class between $C^\infty$ and $C^\omega$ in
-which the accumulating zeros produced by locus preservation still kill the wobble: the
-bump constructions that defeat the $C^\infty$ case must die somewhere in that range.
+This is the one form of the one-strip statement our counterexamples do not reach: by
+Proposition~\ref{prop:singular-at-one} they are singular exactly at $x=1$, the point full
+analyticity adds. The obstruction is a Stokes phenomenon at the parabolic fixed point
+$z=1$ of $\zeta$: after subtracting the two known solutions the residual extends across
+$z=1$ only if a cocycle obstruction vanishes, and that obstruction is not identically zero
+on cocycles holomorphic and real along the ray, the Fatou cocycle being a witness. So
+analyticity along the ray, read as a condition on the cocycle alone, cannot force the
+extension; what is missing is a theorem about which cocycles the disc actually produces.
+Appendix~\ref{sec:app-readingc} gives the reduction and what is proved of its three
+conditions.
 
 \begin{openproblem}[The third strip]\label{openp:rank3}
 Does convexity of $h \mapsto \Tq(a,h)$, in a suitable coordinate, select a third strip?
@@ -47,41 +31,45 @@ At rank $2+q$ convexity selects the canonical object because that object is affi
 available coordinate. At rank $3+q$ it does not: for ordinary tetration the unit-interval
 convexity theorem of Hooshmand \cite{hooshmand2006} selects the piecewise-defined ultra
 exponential, which is $C^1$ but not real-analytic, rather than Kneser's real-analytic
-solution \cite{kneser1950}. So the questions here are sharper than ``is tetration
-determined by convexity''. Is there a real-variable axiom at rank $3$ selecting
-\emph{Kneser's} solution --- a higher-order convexity in the sense of Krull
-\cite{krull1948} and Marichal--Zena\"idi \cite{marichal2022}, or convexity in a different
-coordinate, that excludes the non-analytic solution? What is the analogue for the
-intermediate generators $\Phiq$, $0<q<1$, where the object being iterated is neither
+solution \cite{kneser1950}. So the question is sharper than ``is tetration determined by
+convexity''. Is there a real-variable axiom at rank $3$ selecting \emph{Kneser's}
+solution --- a higher-order convexity in the sense of Krull \cite{krull1948} and
+Marichal--Zena\"idi \cite{marichal2022}, or convexity in another coordinate? What is the
+analogue for the intermediate generators $\Phiq$, where the iterated object is neither
 multiplication nor exponentiation, so that neither the classical uniqueness criteria
 \cite{trappmann2011,kouznetsov2009,paulsen2017} nor Hooshmand's apply as stated? And is
-there a single algebraic identity at rank $3$ playing the role the exponent law plays at
-rank $2$, since the doubling law is what makes the rank-$2$ argument cheap? Finally, the
-two-sided rank-$3$ analogue of Theorem \ref{thm:stationary} has not been formulated. It
-requires a canonical fractional iteration scheme, or a replacement for the scalar-action
-law; in the light of the wobble counterexample of Proposition
-\ref{prop:wobble-counterexample} we expect the two-sided statement to be false without an
-extra axiom. The general difficulty --- that continuous rank forces the operand domains
-to be extended --- is surveyed in \cite{mphlee}.
+there an algebraic identity at rank $3$ playing the role the exponent law plays at rank
+$2$, the doubling law being what makes the rank-$2$ argument cheap? The two-sided rank-$3$
+analogue of Theorem~\ref{thm:stationary} has not been formulated at all; by
+Proposition~\ref{prop:wobble-counterexample} we expect it to be false without an extra
+axiom. The general difficulty --- that continuous rank forces the operand domains to be
+extended --- is surveyed in \cite{mphlee}.
 
-\begin{openproblem}[Structure behind the rank-flow obstruction]\label{openp:flow}
-Is there a structural reason, internal to the algebra of hyperoperations, why the
-generator field of a rank flow must satisfy an Osgood condition near $H_2$?
-\end{openproblem}
+\label{openp:wobble}%
+\emph{Weaker selection axioms for the second strip.} Convexity on an interval of length
+$>1$ is optimal within the family of ``convex on an interval'' hypotheses, and the length
+bound is sharp; it plays the role log-convexity plays for the gamma function
+\cite{artin1964}, and is strictly weaker than the scalar-action law. Whether some
+condition strictly weaker than convexity still forces the wobble to vanish is open; the
+candidates (finitely many local extrema of the derivative per period, one inflection per
+period, total positivity, complete monotonicity) must all fail for the convex wobbles
+realizing the length bound and for $\varepsilon(\{b\}^2-\{b\})$. Two adjacent questions:
+whether an $a$-only convexity hypothesis can substitute for convexity in $b$ at a single
+$a$, which already suffices; and whether some quasi-analytic class between $C^\infty$ and
+$C^\omega$ is where the bump constructions defeating the $C^\infty$ case die.
 
-Hypothesis (F4) is an analytic regularity condition imported into an algebraic setting,
-and it is the one hypothesis of Theorem \ref{thm:nogo} that is not visibly forced by the
-hyperoperation structure. The implication it encodes fails in $\R$ --- the flow of
-$(x^{1/3}+s)^3$ is the standard counterexample --- but we do not know whether an analogue
-is realizable by a rank flow on the model space. Settling this would either remove (F4)
-or produce a flow that would be genuinely surprising. Two further questions surround the
-theorem. The scale-free gap: our junction analysis covers every path admitting a
-leading-order profile in some scale, and we do not know whether a generator-strip rank
-curve exists that is differentiable at $r=2$ with non-zero tangent and whose junction
-paths admit no such profile. Such an example would have to vanish identically on the two
-axes and match second-order data on one strip against first-order data on the other; we
-suspect none exists and cannot prove it. And the obstruction has been formulated only for
-the associative, conjugated-addition architecture: the stationarity argument uses only
-elementary algebra, but the uniqueness step behind it uses associativity, so whether an
-analogous no-go holds for the commutative Bennett-type hierarchy \cite{bennett1915}, or
-for other architectures of continuous rank, is open.
+\label{openp:flow}%
+\emph{Structure behind the rank-flow obstruction.} Hypothesis (F4) is an analytic
+regularity condition imported into an algebraic setting, and it is the one hypothesis of
+Theorem~\ref{thm:nogo} not visibly forced by the hyperoperation structure; whether some
+structural reason internal to the algebra requires it is open. The implication it encodes
+fails in $\R$ --- the flow of $(x^{1/3}+\tau)^3$ is the standard counterexample --- but we
+do not know whether an analogue is realizable by a rank flow on the model space. Two gaps
+remain. Our junction analysis covers every path admitting a leading-order profile in some
+scale, and we do not know whether a rank curve exists that is differentiable at $r=2$ with
+non-zero tangent and whose junction paths admit no such profile; such an example would
+have to vanish on the two axes and match second-order data on one strip against
+first-order data on the other. And the obstruction is formulated only for the associative,
+conjugated-addition architecture, since the uniqueness step uses associativity; whether an
+analogue holds for the commutative Bennett-type hierarchy \cite{bennett1915}, or for other
+architectures of continuous rank, is open.

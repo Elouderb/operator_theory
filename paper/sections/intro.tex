@@ -3,51 +3,78 @@
 % theorems/characterization.md sec.0; theorems/no_go.md sec.0, sec.8; lean/STATUS.md.
 \section{Introduction}\label{sec:intro}
 
-\subsection{Hyperoperations and the problem of non-integer rank}
+\subsection{Two conditional Cauchy equations}
 
 Write $H_1(a,b) = a+b$, $H_2(a,b) = ab$, $H_3(a,b) = a^b$ and $H_4(a,b) = {}^{b}a$ for the first
 four members of the hyperoperation hierarchy, tied together by the Goodstein recursion
 \begin{equation}\label{eq:goodstein}
   H_{r+1}(a,b+1) = H_r\bigl(a, H_{r+1}(a,b)\bigr),
 \end{equation}
-with the usual initial values \cite{goodstein1947}.
+with the usual initial values \cite{goodstein1947}. What $H_r$ should mean for non-integer $r$ is
+an old question and remains unsettled, and it is not one the recursion answers:
+\eqref{eq:goodstein} constrains a candidate family only at integer heights, so any continuous-rank
+extension is a choice, and the choices are abundant. A construction is only as interesting as the
+principle that singles it out.
 
-What $H_r$ should mean for non-integer $r$ is an old question and remains unsettled. It is not one
-the recursion answers: \eqref{eq:goodstein} constrains a candidate family only at integer heights,
-so any continuous-rank extension is a choice, and the choices are abundant. Several are on record.
-Bennett's commutative hyperoperations \cite{bennett1915} replace the recursion by a commutativity
-requirement and admit a real-parameter family. Crespo and Mont{\'a}ns \cite{crespo2016} construct an
-``arithmetical continuous spectrum'' and study a specific rank-$3/2$ operation. Urban's
-addiplication \cite{urban2015,urban2018} interpolates $+$ and $\times$ through fractional iteration
-of the exponential, $a \oplus_n b = \exp^{\circ n}(\exp^{\circ(-n)}(a)+\exp^{\circ(-n)}(b))$, and
-Nixon \cite{nixon2022} builds a related family reaching $\wedge$. Rubtsov and Romerio proposed
-systematic terminology for the two operand inverses; a survey of the non-integer rank problem is
-given in \cite{mphlee}. A May 2026 MathOverflow question asked for a continuous real-rank family
-satisfying \eqref{eq:goodstein}, and the posted answer emphasised non-uniqueness, which is the
-correct summary of the situation. Non-uniqueness is the difficulty any proposal must meet head on:
-a construction is only as interesting as the principle that singles it out.
-
-\subsection{The guiding observation}
-
-At the base point $a = b = 2$ the hierarchy collapses, $2+2 = 2\cdot 2 = 2^{2} = {}^{2}2 = 4$, and
-the collapse propagates: since \eqref{eq:goodstein} gives $H_{r+1}(a,2) = H_r(a,a)$ for suitable
-initial values, once $H_r(2,2) = 4$ holds at one rank it holds at every higher one, so
+One candidate principle is visible at the base point $a = b = 2$, where the hierarchy collapses,
+$2+2 = 2\cdot 2 = 2^{2} = {}^{2}2 = 4$. The collapse propagates. For $r \ge 2$ the initial value
+$H_{r+1}(a,1) = a$ turns \eqref{eq:goodstein} at $b = 1$ into $H_{r+1}(a,2) = H_r(a,a)$, so
+$H_r(2,2) = 4$ forces $H_{r+1}(2,2) = 4$; since $H_1(2,2) = H_2(2,2) = 4$ directly, induction gives
 \begin{equation}\label{eq:invariant}
   2\,[n]\,2 = 4 \qquad \text{for every integer } n \ge 1 .
 \end{equation}
 The triple $(2,2;4)$ is rank-fixed. The author noticed \eqref{eq:invariant} independently some
-years before the present work; the literature pass located it in Crespo and Mont{\'a}ns
-\cite{crespo2016}, where it is not an observation but their Condition~11 --- an axiom
-\emph{imposed} on admissible continuous-rank operations. Provenance is therefore settled, and the
-interesting question is a different one:
+years before the present work, and the literature pass located it in Crespo and Mont{\'a}ns
+\cite{crespo2016}, where it is not an observation but their Condition~11, an axiom \emph{imposed}
+on admissible continuous-rank operations. Provenance being settled, the interesting question is a
+different one:
 
 \begin{quote}
   Can \eqref{eq:invariant} be promoted from an imposed axiom to a \emph{selection principle} ---
   a condition determining a continuous-rank family rather than merely constraining it?
 \end{quote}
 
-The answer is a qualified yes. Imposed on one strip the invariant determines nothing; imposed on
-two adjacent strips, of a real-analytic generator, it determines the family completely.
+Made precise, this is a question about two functional equations. A \emph{generator} is a
+continuous strictly increasing $\Phi\colon\Rpos\to\R$, acting by conjugation through
+$A_\Phi(a,b) = \Phi^{-1}(\Phi(a)+\Phi(b))$ and $M_\Phi(a,b) = \Phi^{-1}(b\,\Phi(a))$, so that
+$A_\Phi$ deforms $+$ into $\times$ and $M_\Phi$ deforms $\times$ into $\wedge$ as $\Phi$ runs from
+$\mathrm{id}$ to $\ln$. These reproduce the common integer value on the first \emph{degeneracy
+locus} $\lociA = \{a+b = ab\}$, respectively on the second, $\lociB = \{a^{b} = ab\}$, exactly
+when
+\begin{align}
+  \Phi(a)+\Phi(b) &= \Phi(ab) \qquad \text{for all } (a,b) \text{ with } a+b = ab,
+    \tag{F1}\label{eq:F1}\\
+  b\,\Phi(a) &= \Phi(ab) \qquad \text{for all } (a,b) \text{ with } a^{b} = ab .
+    \tag{F2}\label{eq:F2}
+\end{align}
+The point $(2,2)$ lies on both loci, so \eqref{eq:F1} and \eqref{eq:F2} are exactly the demand
+\eqref{eq:invariant}, made along whole curves rather than at one point. Our main result is that
+they answer the question above: a generator real-analytic on $\Rpos$ satisfying both lies in
+$\operatorname{span}\{x,\ln x\}$ (Theorem~\ref{thm:char}), whereas either equation alone determines
+nothing.
+
+Equations \eqref{eq:F1} and \eqref{eq:F2} are \emph{conditional} Cauchy equations: an additive, or
+homogeneous, relation imposed not on a domain but along a curve on which the arguments are tied
+together. Such equations have been studied systematically since Kuczma's survey of functional
+equations on restricted domains \cite{kuczma1978} and Dhombres and Ger's work on conditional Cauchy
+equations \cite{dhombresger1978}. The behaviour of Theorem~\ref{thm:cinf-fails} --- the curve
+carries a well-founded recursion, which leaves the values on a whole interval free --- is the
+free-choice phenomenon familiar in that tradition. What is specific here is the interaction of two
+such equations on two different curves.
+
+\subsection{Continuous-rank families on record}
+
+Several are. Bennett's commutative hyperoperations \cite{bennett1915} replace the recursion by a
+commutativity requirement; Crespo and Mont{\'a}ns \cite{crespo2016} construct an ``arithmetical
+continuous spectrum'' and study a rank-$3/2$ operation; Urban's addiplication
+\cite{urban2015,urban2018} interpolates $+$ and $\times$ through fractional iteration of the
+exponential, $a \oplus_n b = \exp^{\circ n}(\exp^{\circ(-n)}(a)+\exp^{\circ(-n)}(b))$, and Nixon
+\cite{nixon2022} builds a related family reaching $\wedge$; a survey of the non-integer rank
+problem is \cite{mphlee}, a pseudonymous forum attachment rather than a refereed paper, cited here
+for orientation only. Alongside these, on other generator paths, run the deformed arithmetics of
+Tsallis \cite{tsallis1988}, Nivanen, Le M{\'e}haut{\'e} and Wang \cite{nivanen2003}, Borges
+\cite{borges2004}, Kaniadakis \cite{kaniadakis2002} and Naudts \cite{naudts2002,naudts2011}.
+Section~\ref{sec:comparison} compares them with the family below on computed grounds.
 
 \subsection{Construction A and the results}
 
@@ -57,133 +84,101 @@ All of the paper takes place on $\Rpos$. Set
 \end{equation}
 so that $\Phi_0 = \mathrm{id}$ and $\Phi_1 = \ln$, and define
 \begin{equation}\label{eq:AqMq}
-  \Aq(a,b) = \Phiq^{-1}\bigl(\Phiq(a) + \Phiq(b)\bigr), \qquad
-  \Mq(a,b) = \Phiq^{-1}\bigl(b\,\Phiq(a)\bigr).
+  \Aq = A_{\Phiq}, \qquad \Mq = M_{\Phiq},
 \end{equation}
-We call \eqref{eq:phiq}--\eqref{eq:AqMq} \emph{Construction A}. Here $\Aq$ runs from $+$ to
-$\times$ and $\Mq$ from $\times$ to $\wedge$, at ranks $1+q$ and $2+q$; iterating $\Mq(a,\cdot)$
-gives a third-strip operation $\Tq$ at rank $3+q$. The results are these.
+at ranks $1+q$ and $2+q$; iterating $\Mq(a,\cdot)$ gives a third-strip operation $\Tq$ at rank
+$3+q$. We call \eqref{eq:phiq}--\eqref{eq:AqMq} \emph{Construction A}. The results are these.
 
-\emph{Closed forms} (Theorem~\ref{thm:closedforms}). With $\alq = (1-q)/q$ the generator and both
-operations invert through the Lambert $\W$ function; at the midpoint
-$A_{1/2}(a,b) = \W(ab\,e^{a+b})$. The identity element moves along the explicit curve
-$\eq = \W(\alq)/\alq$, passing through the omega constant at exactly $q = 1/2$
-(Proposition~\ref{prop:identity}), and the rank coordinate inverts rationally
-(Proposition~\ref{prop:rankinverse}).
+\emph{Closed forms and the invariant} (Theorem~\ref{thm:closedforms},
+Propositions~\ref{prop:identity} and \ref{prop:rankinverse}, Lemma~\ref{lem:degeneracy},
+Corollary~\ref{cor:twotwo}). With $\alq = (1-q)/q$ the generator and both operations invert
+through the Lambert $\W$ function; at the midpoint $A_{1/2}(a,b) = \W(ab\,e^{a+b})$, the identity
+element moves along $\eq = \W(\alq)/\alq$, through the omega constant at exactly $q = 1/2$, and
+the rank coordinate inverts rationally. Because $\Phiq$ is a linear combination of $x$ and
+$\ln x$, while \eqref{eq:F1} and \eqref{eq:F2} are affine in the generator, every $\Phiq$
+satisfies both; so $2\,[r]\,2 = 4$ for every real $r \in [1,4]$, and not only at $(2,2)$ but on
+the whole of $\lociA$ and $\lociB$.
 
-\emph{The invariant, as a theorem} (Lemma~\ref{lem:degeneracy},
-Corollary~\ref{cor:twotwo}). Because $\Phiq$ is a linear combination of $x$ and $\ln x$, the
-defining relation of a strip is affine in the generator, so any triple degenerate at both integer
-endpoints of a strip stays degenerate at every rank inside it. In Construction A this gives
-$2\,[r]\,2 = 4$ for every real $r \in [1,4]$ --- and not only at $(2,2)$, but on the whole
-first-strip locus $a+b = ab$ and the whole second-strip locus $a^{b} = ab$.
-
-\emph{Characterization} (Theorem~\ref{thm:char}). Conversely, let $\Phi$ be real-analytic on
-$\Rpos$ and suppose its first-strip operation preserves $a+b=ab$ and its second-strip operation
-preserves $a^b = ab$. Then $\Phi(x) = Ax + B\ln x$, and for a family with $\Phi_0 = \mathrm{id}$,
-$\Phi_1 = \ln$ every member lies in the pencil \eqref{eq:phiq}
+\emph{Characterization} (Theorem~\ref{thm:char}). Conversely, a generator real-analytic on $\Rpos$
+and satisfying \eqref{eq:F1} and \eqref{eq:F2} has the form $\Phi(x) = Ax + B\ln x$; a family with
+$\Phi_0 = \mathrm{id}$ and $\Phi_1 = \ln$ then lies in the pencil \eqref{eq:phiq}
 (Corollary~\ref{cor:constructionA-selected}). The invariant does select the construction ---
 provided one asks for it on two strips.
 
-\emph{Sharpness} (Theorems~\ref{thm:cinf-fails} and \ref{thm:analytic-fails}). One strip is not
-enough. For $C^\infty$ generators the first-strip condition has an explicit strictly increasing
-counterexample family; for generators real-analytic only on $\{\operatorname{Re}x > 1\}$ --- the
-whole region the locus and its image occupy --- the solution space contains a subspace in linear
-bijection with $\ell^\infty$. The second-strip equation alone is solved outright and is weaker
-still (Theorem~\ref{thm:strip2}). The remaining case, one strip with real-analyticity on all of
-$\Rpos$, is open, and we state it as such with the reduction that makes it precise
-(Open Problem~\ref{openp:readingC}, Proposition~\ref{prop:readingC-reduction}).
+\emph{Sharpness} (Theorems~\ref{thm:strip2}, \ref{thm:cinf-fails} and \ref{thm:analytic-fails}).
+One strip is not enough. Equation \eqref{eq:F2} is solved outright, and its solution space is a
+free function's worth of data. For \eqref{eq:F1} with $C^\infty$ generators there is an explicit
+strictly increasing counterexample family; for generators real-analytic only on
+$\{\operatorname{Re}x > 1\}$, the whole region the locus and its image occupy, the solution space
+contains a subspace in linear bijection with $\ell^\infty$. The remaining case, one strip with
+real-analyticity on all of $\Rpos$, is open (Open Problem~\ref{openp:readingC},
+Appendix~\ref{sec:app-readingc}).
 
-\emph{No-go} (Theorems~\ref{thm:stationary} and \ref{thm:nogo}). For any generator-strip rank curve
+\emph{No-go} (Theorems~\ref{thm:stationary} and \ref{thm:nogo}). For a generator-strip rank curve
 whose junction paths admit a leading-order profile at $r = 2$, differentiability at multiplication
-forces the tangent there to vanish identically. A flow orbit is differentiable everywhere and,
-under an Osgood condition, stationary only at equilibria, while multiplication is not an
-equilibrium. Hence no generator-strip architecture --- Construction A included --- is the orbit of
-a global rank flow. Both qualifications matter. The conditional is essential: Construction A in its
-raw parameter is not differentiable at $r=2$ at all, and the smooth clock that repairs the kink is
-exactly what kills the tangent. And the theorem rests not on smoothness but on the
-\emph{scalar-action axiom} $N(a,b+b') = A(N(a,b),N(a,b'))$ for the second-strip continuation: an
-explicit $1$-periodic wobble satisfying the recursion at every integer height yields a $C^1$ rank
-curve with nonzero tangent (Proposition~\ref{prop:wobble-counterexample}).
+forces the tangent there to vanish identically; a flow orbit is differentiable everywhere and,
+under an Osgood condition, stationary only at equilibria, while multiplication is not one. Hence no
+generator-strip architecture --- Construction A included --- is the orbit of a global rank flow.
+Both qualifications matter: Construction A in its raw parameter is not differentiable at $r = 2$ at
+all, and the smooth clock that repairs the kink is exactly what kills the tangent
+(Remark~\ref{rem:nogo-kink}); and the theorem rests not on smoothness but on
+the \emph{scalar-action axiom} $N(a,b+b') = A(N(a,b),N(a,b'))$ for the second-strip continuation,
+an explicit $1$-periodic wobble satisfying the recursion at every integer height giving a $C^1$
+rank curve with nonzero tangent (Proposition~\ref{prop:wobble-counterexample}).
 
-\emph{Selection of the axiom} (Theorem~\ref{thm:bohr-mollerup}). That the wobble must be named
-rather than assumed away raises the question of what excludes it. A Bohr--Mollerup-type argument
-does: convexity of $b \mapsto \Phi(N(a,b))$ on an interval of length greater than $1$ forces the
-wobble to vanish, as log-convexity selects $\Gamma$ among interpolations of the factorial
-\cite{artin1964}; boundedness with a doubling law does the same (Theorem~\ref{thm:doubling}).
-Finally, the fixed-point structure of $x \mapsto \Mq(a,x)$ carries explicit thresholds $\aplus$ and
-$\aminus$ deforming the classical tetration bounds $e^{1/e}$ and $e^{-e}$, recovered at $q=1$
-(Theorems~\ref{thm:aplus} and \ref{thm:aminus}).
+\emph{Selection of the axiom} (Theorem~\ref{thm:bohr-mollerup}). What excludes the wobble is a
+Bohr--Mollerup-type argument: convexity of $b \mapsto \Phi(N(a,b))$ on an interval of length
+greater than $1$ forces it to vanish, as log-convexity selects $\Gamma$ among interpolations of
+the factorial \cite{artin1964}; boundedness with a doubling law does the same
+(Theorem~\ref{thm:doubling}). Appendix~\ref{sec:bifurcation} records the fixed-point thresholds
+$\aplus$ and $\aminus$ of $x \mapsto \Mq(a,x)$, which deform $e^{1/e}$ and $e^{-e}$.
 
 \subsection{What is not new}
 
-The construction sits inside several established literatures, and it is worth being explicit about
-which parts of it are already theirs. The \emph{conjugacy representation} $f^{-1}(f(a)+f(b))$ is
-classical: Aczel-type theorems classify continuous associative monotone operations in this form
-\cite{aczel1966,marichal2022}, and Grossman and Katz's non-Newtonian calculi transport arithmetic
-through a generator the same way \cite{grossman1972,bashirov2008}. \emph{Deformed-logarithm
-calculus} is likewise developed: the Tsallis $q$-logarithm \cite{tsallis1988} and the $q$-algebra
-of Nivanen, Le Mehaute and Wang \cite{nivanen2003} and of Borges \cite{borges2004} already carry
-out the whole program --- deformed sum, product, quotient, power, derivative, integral, fundamental
-theorem --- along a power-law path, with Kaniadakis' $\kappa$-algebra \cite{kaniadakis2002} a
-second such family and Naudts' $\varphi$-logarithms \cite{naudts2002,naudts2011} the framework
-containing both. Construction A belongs to that framework: with $\varphi(t) = t/((1-q)t+q)$ one has
-$\Phiq = \ln_\varphi + (1-q)$, an \emph{un-normalized} $\varphi$-logarithm, the constant being
-exactly the violation of $\ln_\varphi(1) = 0$. \emph{Exact interpolation of $+$ and $\times$} is
-not new either; Urban \cite{urban2015,urban2018} and Nixon \cite{nixon2022} achieve it by
-exponential iteration. That the \emph{identity moves} is forced, not discovered: any family with
-exact endpoints $a+b$ and $ab$ must carry its identity from $0$ to $1$, and moving identities occur
-in Crespo--Mont{\'a}ns, Kaniadakis, Urban and Bennett alike. That \emph{one parameter drives two
-strips} is a tautology, since $\Phi^{-1}(b\Phi(a))$ is the iterate of
-$\Phi^{-1}(\Phi(a)+\Phi(\cdot))$ for any generator path whatsoever; Borges' $q$-power and
-Kaniadakis' $\kappa$-power are that same scalar action on other paths. That $2\,[r]\,2 = 4$ is a
-reasonable demand on continuous-rank operations is Crespo and Mont{\'a}ns' Condition~11
-\cite{crespo2016}. And Lambert $\W$ is long established in the study of exponential towers, from
-the classical two-cycle analysis \cite{corless1996,corless2024} through the hyper-Lambert and
-generalized Lambert functions of Galidakis \cite{galidakis2007} and Mezo and Baricz
-\cite{mezo2017}; the Wright $\wright$ function used below is from Corless and Jeffrey
-\cite{corless2002}.
-
-What remains, and what this paper claims, is narrower: the \emph{linear} generator path and the
-constant that takes it outside Naudts' normalization; the closed forms and the rational rank
-inverse that linearity buys; locus preservation as a \emph{theorem} rather than an axiom, on the
-whole locus and on every strip; and the two structural theorems, each with its hypotheses, its
-sharpness statements and its open case. Section~\ref{sec:comparison} makes the comparison with the
-families above numerical rather than rhetorical.
+The construction sits inside several established literatures, and
+Section~\ref{sec:comparison} sets out the accounting in detail: the conjugacy representation
+$f^{-1}(f(a)+f(b))$ is classical; deformed-logarithm arithmetic is fully developed, and
+Construction A is an un-normalized Naudts $\varphi$-logarithm; exact interpolation of $+$ and
+$\times$ is already achieved by exponential iteration; a moving identity is forced rather than
+discovered; that one parameter drives two strips is a tautology; that $2\,[r]\,2 = 4$ is a
+reasonable demand is Crespo and Mont{\'a}ns' Condition~11 \cite{crespo2016}; and Lambert $\W$ is
+long established in the study of exponential towers. What remains, and what this paper claims, is
+narrower: the \emph{linear} generator path and the constant that takes it outside Naudts'
+normalization; the closed forms and the rational rank inverse that linearity buys; locus
+preservation as a \emph{theorem} rather than an axiom; and the two structural theorems, each with
+its hypotheses, its sharpness statements and its open case.
 
 \subsection{Domain, and what is not recovered}
 
 Construction A lives on $\Rpos$ and nowhere else, and the additive endpoint is singular in a
 structural rather than a numerical sense. For $q > 0$ the generator $\Phiq$ maps $\Rpos$
-\emph{onto} $\R$, so $(\Rpos, \Aq)$ is a group isomorphic to $(\R,+)$, with identity
-$\eq = \W(\alq)/\alq > 0$ inside the domain. At $q = 0$ the generator is the identity, its image is
-$\Rpos$, and $(\Rpos,+)$ is only a semigroup: the identity element has left the domain. Thus
-$\Aq \to a+b$ pointwise and uniformly on compacta, but the algebraic structure jumps at $q = 0$,
-and the identity curve runs to the boundary rather than to a limit inside it. \textbf{Addition on
-all of $\R$ --- negatives and zero --- is never recovered, at any $q$, including $q = 0$.} Every
-statement about ``interpolating addition'' below means interpolating the restriction of addition to
-the positive reals. A second caution belongs here: the raw parameter $q$ is a badly non-uniform
-clock. The value $\Aq(3,5)$ is $8.15$, $8.39$, $8.80$ and $9.73$ at $q = 0.2,0.4,0.6,0.8$, reaching
-$14.9$ only at $q = 0.999$. We therefore never identify $q$ with rank position, and reserve the
-symbol $r$ for rank.
+\emph{onto} $\R$, so $(\Rpos, \Aq)$ is a group isomorphic to $(\R,+)$ with identity $\eq > 0$
+inside the domain; at $q = 0$ the generator is the identity, its image is $\Rpos$, and $(\Rpos,+)$
+is only a semigroup, the identity having left the domain. Thus $\Aq \to a+b$ pointwise and
+uniformly on compacta, but the algebraic structure jumps at $q = 0$. \textbf{Addition on all of
+$\R$ --- negatives and zero --- is never recovered, at any $q$.} Every statement about
+``interpolating addition'' below means interpolating its restriction to the positive reals. A
+second caution: the raw parameter $q$ is a badly non-uniform clock. The value $\Aq(3,5)$ is $8.15$, $8.39$, $8.80$ and $9.73$ at $q = 0.2,0.4,0.6,0.8$, reaching
+$14.9$ only at $q = 0.999$. The reason is that the operation is governed not by $q$ but by
+$\alq = (1-q)/q$, which runs from $\infty$ to $0$ across the strip and is still $1/4$ at
+$q = 0.8$: almost all of the passage from $a+b$ to $ab$ happens in the last few percent of $q$.
+We therefore never identify $q$ with rank position, and reserve the symbol $r$ for rank.
 
 \subsection{Plan of the paper, and formal verification}
 
-Section~\ref{sec:prelim} fixes the rank convention, defines Construction A, and proves the closed
-forms, the moving identity, the rank inverse, the degeneracy lemma and the invariant.
-Section~\ref{sec:char} proves the characterization theorem and its sharpness and states the open
-case; Section~\ref{sec:nogo} proves the stationarity and no-go theorems and isolates the
-scalar-action axiom; Section~\ref{sec:selection} proves the selection theorems that supply that
-axiom. Section~\ref{sec:bifurcation} derives $\aplus$ and $\aminus$, Section~\ref{sec:comparison}
-compares Construction A with the families above on computed grounds,
-Section~\ref{sec:formal} describes the formalization and Section~\ref{sec:open} lists what is open.
+Section~\ref{sec:prelim} defines Construction A and proves the closed forms, the moving identity,
+the rank inverse, the degeneracy lemma and the invariant; it ends with a table of notation.
+Section~\ref{sec:char} solves \eqref{eq:F2}, proves the characterization theorem and establishes
+the sharpness of its hypotheses; Section~\ref{sec:nogo} proves the stationarity and no-go theorems
+and isolates the scalar-action axiom; Section~\ref{sec:selection} proves the selection theorems
+that supply it. Sections~\ref{sec:comparison}--\ref{sec:open} give the comparison with existing
+deformed arithmetics, the formalization, and the open problems; the two appendices treat the
+fixed-point structure of the second strip and what is known about the one-strip problem.
 
 The core of the paper is machine-checked. A Lean~4 development \cite{lean4} against Mathlib
-\cite{mathlib2020} constructs the principal Lambert $\W$ branch on $[0,\infty)$ from scratch,
-proves the closed forms of Theorem~\ref{thm:closedforms} and the operation-level identities of
-Propositions~\ref{prop:identity} and \ref{prop:recurrence}, proves the degeneracy lemma and the
-invariant $2\,[r]\,2 = 4$ at the level of the operations rather than the generators, and proves the
-characterization theorem and the rank-flow no-go theorem in full. Every declaration cited here is
-\texttt{sorry}-free and depends only on Lean's three standard axioms.
+\cite{mathlib2020} constructs the principal Lambert $\W$ branch on $[0,\infty)$ from scratch and
+proves the closed forms, the operation-level identities, the degeneracy lemma with the invariant
+$2\,[r]\,2 = 4$, and the characterization and rank-flow no-go theorems in full; every declaration
+cited is \texttt{sorry}-free and depends only on Lean's three standard axioms.
 Section~\ref{sec:formal} gives the correspondence with the informal statements and records the two
 places where the formalization strengthens or corrects the informal hypotheses.

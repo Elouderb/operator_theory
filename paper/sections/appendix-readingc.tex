@@ -1,0 +1,108 @@
+% Appendix B. Moved from section 3.5 in the round-2 revision.
+% Sources: theorems/reading_c_part1.md Lemma 3; theorems/reading_c.md L6 table P3-P10;
+% theorems/reading_c_round2.md S5 table Q1-Q5, Q7, Q10. Reading C itself stays open.
+\section{What is known about the one-strip problem}\label{sec:app-readingc}
+
+Proposition~\ref{prop:singular-at-one} shows that the half-plane counterexamples of
+Theorem~\ref{thm:analytic-fails} are singular precisely at $x=1$, the one point that full
+analyticity on $\Rpos$ adds, so they do not settle the first-strip question under that
+stronger hypothesis. Open Problem~\ref{openp:readingC} asks it; in the disc coordinates of
+Section~\ref{sec:char} it reads as follows.
+
+\begin{openproblem}\label{openp:readingC-app}
+Is the solution space of \eqref{eq:F1} among functions real-analytic on all of $\Rpos$
+exactly $\operatorname{span}\{x,\ln x\}$? Equivalently, in disc coordinates: let $D$ be
+holomorphic on $\disc$, real on $(-1,1)$, satisfy \eqref{eq:disc}, and extend holomorphically
+to a neighbourhood of $z=-1$ and along the ray $(-\infty,-1)$. Must
+$D\in\operatorname{span}\bigl\{\frac{2}{1-z},\ \ln\frac{2}{1-z}\bigr\}$?
+\end{openproblem}
+
+The hypothesis is strictly stronger than analyticity at $x=1$: it also demands continuation
+of $D$ along the whole ray $(-\infty,-1)$, corresponding to $x\in(0,1)$, an interval
+\eqref{eq:F1} never mentions. Write $D_{1}(z)=\frac{2}{1-z}$ and $D_{2}(z)=\ln\frac{2}{1-z}$
+for the two known solutions, $O$ for the odd part of $D$, $G=D\circ\zeta-D$ for the
+cocycle, $u=1-z$, and $f(u)=u-\frac{u^{2}}{2}$, an exact identity with no higher terms; let
+$\fatou$ be the Fatou coordinate of $f$ at $u=0$, so $\fatou\circ f=\fatou+1$ and
+$\fatou(u)=\frac{2}{u}+\ln u+O(u)$. The following collects what is proved. Its parts (d) and
+(e) are the reason this material sits in an appendix: they are established by an argument we
+give in outline only, and the problem itself remains open.
+
+\begin{proposition}\label{prop:readingC-reduction}
+Let $D$ be holomorphic on $\disc$, real on $(-1,1)$, and satisfy \eqref{eq:disc}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+\item \textup{(Equivalence.)} $D$ extends holomorphically to a domain containing
+  $\disc\cup(-\infty,-1]$ (the hypothesis of Open Problem~\ref{openp:readingC-app})
+  if and only if $G$ extends holomorphically to a domain containing $\disc\cup[1,\infty)$.
+  The two extensions determine one another by $G(z)=D(-z)$, their domains are reflections
+  of one another, and realness on the ray is automatic.
+\item \textup{(Structure.)} \eqref{eq:disc} is equivalent to $D=\frac{1}{2}\,D\circ\zeta+O$: it
+  imposes no condition on the odd part and determines the even part as
+  $\frac{1}{2}D\circ\zeta$. The Fatou coordinate extends to $\disc$ by
+  $\fatou(z)=\fatou\bigl(1-\zeta^{\,n}(z)\bigr)-n$ and is even, $\fatou(-z)=\fatou(z)$;
+  so $D+\Pi\circ\fatou$ solves \eqref{eq:disc} for $1$-periodic $\Pi$ only when
+  $\Pi\circ\fatou\equiv0$, and there is no additive periodic freedom. The genuine
+  homogeneous freedom is multiplicative, $T\circ\zeta=2T$ with $T=2^{\fatou}Q(\fatou)$,
+  $Q$ $1$-periodic; every such $T$ bounded near $z=-1$ vanishes identically.
+\item \textup{(Representation.)} If $D$ is analytic at $z=-1$ then
+  $2^{-N}D\circ\zeta^{\,N}\to0$ and
+  $D(z)=\sum_{n\ge0}2^{-n}O\bigl(\zeta^{\,n}(z)\bigr)$ on $\disc$, locally uniformly; such
+  a $D$ is determined by its odd part.
+\item \textup{(Petal split.)} Put $g_{0}=D(-1)$, $g_{1}=D'(-1)$ and
+  $R=D-g_{0}D_{1}-(2g_{1}-g_{0})D_{2}$. Then $R$ solves \eqref{eq:disc}, is analytic at
+  $z=-1$, and $R(-1)=R'(-1)=0$; on each petal
+  $P_{\theta}=\{\operatorname{Re}(2/u)>\theta\}$ there is an exact split
+  $R(1-u)=\mathcal D_{\mathrm{att}}(u)+\Lambda(\fatou(u))$ with
+  $\mathcal D_{\mathrm{att}}=-\sum_{n\ge0}\mathcal B_{R}\circ f^{\,n}$,
+  $\mathcal B_{R}(u)=R(-1+u)$, where $\mathcal D_{\mathrm{att}}$ is bounded on all of
+  $P_{\theta}$, uniformly in $\operatorname{Im}(2/u)$, and $\Lambda$ is entire and
+  $1$-periodic. The condition \textup{(C0)}, that $R$ be bounded on the petal, holds if
+  and only if $\Lambda$ is constant, and it holds whenever $R$ has tempered boundary
+  growth, $|R|\le C(1-|z|)^{-N}$ on $\disc$.
+\item \textup{(Stokes.)} $R$ extends holomorphically across $z=1$ if and only if
+  \textup{(C0)} holds \emph{and} the obstruction
+  $\mathcal S(\mathcal B_{R})=-\sum_{n\in\Z}\mathcal B_{R}\circ f^{\,n}$, defined on the
+  two overlap sectors, vanishes. The map $\mathcal S$ is linear with kernel the analytic
+  coboundaries, and it is \emph{not} identically zero on the class of cocycles holomorphic
+  and real along the ray, the Fatou cocycle being a witness. So analyticity along the ray,
+  read as a condition on the cocycle alone, cannot force the Stokes condition.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+(a) By \eqref{eq:disc} the cocycle is the reflected solution, $G(z)=D(-z)$, so an extension
+of $G$ past $+1$ is one of $D$ past $-1$ on the reflected domain, and conversely.
+(b) $D(z)+D(-z)=2\operatorname{even}(D)(z)$ turns \eqref{eq:disc} into
+$D\circ\zeta=2\operatorname{even}(D)$. Since $|\zeta(z)-\frac{1}{2}|=|z|^{2}/2<\frac{1}{2}$,
+$\zeta$ maps $\disc$ into itself with $z=1$ as its only fixed point, so $\zeta^{\,n}\to1$
+locally uniformly by the Denjoy--Wolff theorem and $\disc$ lies in the parabolic basin;
+in the coordinate $u$ the germ is exactly $f$, and the Leau--Fatou flower theorem
+\cite{milnor2006} supplies $\fatou$ on an attracting petal. That extension is even
+because $\zeta(-z)=\zeta(z)$, so the two sides of \eqref{eq:disc} for $D+\Pi\circ\fatou$
+differ by $\Pi\circ\fatou$; and a $T$ bounded near $z=-1$ is bounded on a petal at
+$z=+1$, whence $|T(z)|=2^{-n}|T(\zeta^{\,n}z)|\to0$.
+(c) Iterating gives $D=\sum_{n<N}2^{-n}O\circ\zeta^{\,n}+2^{-N}D\circ\zeta^{\,N}$, and
+telescoping with the orbit rate $2/u_{n}=n+\ln n+C+o(1)$ gives
+$D(\zeta^{\,N}z)=g_{0}N+O(\log N)$, so the remainder tends to $0$.
+(d) The subtraction leaves $\mathcal B_{R}(u)=O(|u|^{2})$, and the forward orbit drifts
+right at unit speed in the coordinate $2/u$, so the orbit sum converges and stays bounded
+on $P_{\theta}$; then $R(1-\cdot)-\mathcal D_{\mathrm{att}}$ is invariant under
+$\fatou\mapsto\fatou+1$, hence equal to $\Lambda\circ\fatou$ with $\Lambda$ holomorphic
+in $e^{2\pi i\fatou}$ on $\C^{\ast}$, and boundedness makes $\Lambda$ constant by
+Liouville.
+(e) On the overlap sectors the difference of the attracting and repelling orbit sums is
+$\mathcal S(\mathcal B_{R})$, and $R$ extends across $z=1$ exactly when the periodic part
+is constant and that obstruction vanishes. Non-triviality of $\mathcal S$ on ray-analytic
+cocycles follows from the resurgence and Borel summability of the Fatou coordinate of a
+simple parabolic germ, whose Stokes data sit at $2\pi ik$ \cite{dudko2013fatou} and are
+the Ecalle--Voronin invariants \cite{dudko2013ev}, non-trivial for $v\mapsto v+v^{2}$, to
+which $f$ is conjugate by $u=-2v$.
+\end{proof}
+
+Parts (d) and (e) reduce the problem to three statements: that $\Lambda$ is constant; that
+$\mathcal S(\mathcal B_{R})=0$ for the cocycles that actually arise from solutions on
+$\disc$; and that a solution of \eqref{eq:disc} analytic at both $z=\pm1$ vanishes
+identically. The first is proved for solutions of tempered boundary growth and the third
+for entire solutions; the second is not known, although the ray-analytic witnesses of (e)
+that violate it are provably not of the required form. The reduction does not decide the
+problem, it fixes its shape: the difficulty is not about the germ $f$, whose resurgence is
+computed and generically non-trivial, but about which cocycles the disc produces.

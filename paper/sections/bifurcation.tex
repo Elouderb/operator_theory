@@ -1,74 +1,40 @@
 % Sources: continuous_hyperoperation_framework_checkpoint.md sec.34-41 (fixed points,
-% bifurcation curves, multiplier, period doubling), sec.57-58; numerics
-% verify_construction_A.py. No theorems/*.md or lean/ counterpart: this section is the
-% one whose statements come from the checkpoint alone.
-\section{Fixed points and bifurcation surfaces}\label{sec:bifurcation}
+% bifurcation curves, multiplier, period doubling), sec.57-58. Numerical values quoted
+% were recomputed in 80-digit arithmetic.
+\section{Fixed points and bifurcation curves}\label{sec:bifurcation}
 
-The first two strips are elementary: Theorem~\ref{thm:closedforms} gives them in
-closed form. The third is not. It is defined by iteration, and iterating $\Mq$
-in its second argument produces a family of interval maps whose bifurcations
-deform the classical tetration thresholds $e^{-e}$ and $e^{1/e}$ into curves
-over $q$. We compute those curves in closed form and mark what is proved, what
-is numerical, and what is standard. Unlike the rest of the paper, the statements of this
-section are drawn from the working checkpoint (\S\S34--41) rather than from a refereed
-note or from Lean; the numerical values quoted were recomputed at $80$ digits.
+The third strip is defined by iteration of the generator map $f_{q,a} = \Mq(a,\cdot)$ of
+Section~\ref{sec:prelim}, whose bifurcations deform the classical tetration thresholds
+$e^{-e}$ and $e^{1/e}$ into curves over $q$, computed here in closed form. Nothing below
+is used elsewhere. Throughout $\lambda$ is the multiplier of a fixed point of $f_{q,a}$,
+unrelated to the clock speeds $\lambda,\mu$ of Section~\ref{sec:nogo}.
 
-% source: checkpoint section 34
-\begin{definition}
-For $q \in (0,1)$ and $a \in \Rpos$, the \emph{generator map} of Construction A
-is
-\[
-  f_{q,a}(y) \;=\; \Mq(a,y) \;=\; \Phiq^{-1}\bigl(y\,\Phiq(a)\bigr),
-  \qquad y \in \Rpos ,
-\]
-and the \emph{third strip} is the fractional iterate
-$\Tq(a,h) = f_{q,a}^{\circ h}(1)$, $h \in \R$.
-\end{definition}
-
-At the endpoints $f_{0,a}(y) = ay$ and $f_{1,a}(y) = a^{y}$, so $T_0(a,h) = a^h$
-and $T_1(a,h)$ is a continuous tetration $^{h}a$. For integer $h$ this agrees
-with the recursion of Proposition~\ref{prop:recurrence}; for non-integer $h$ it
-is not well defined, since a fractional iterate exists only after a choice of
-interpolation and different choices give different functions of $h$. We
-therefore treat $\Tq$ as a definition and nothing more; the interpolation
-problem, and the reason the selection principles of
-Section~\ref{sec:selection} do not settle it at rank $3+q$, are discussed in
-Remark~\ref{rem:rank3}. What follows concerns $f_{q,a}$ itself and is
-independent of that choice.
-
-% source: checkpoint sections 35-36; numerics verify_construction_A.py (C, a_plus)
+% source: checkpoint sections 35-36
 \begin{proposition}\label{prop:fixedpoint}
 Let $q \in (0,1)$, $\alq = (1-q)/q$, and set $C_q(a) = \alq(a-1) + \ln a$. A
 point $L \in \Rpos$ satisfies $f_{q,a}(L) = L$ if and only if
 $\ln L / L = C_q(a)$. Writing $C = C_q(a) \neq 0$, the solutions are
-\[
-  L \;=\; e^{-\W_k(-C)} \;=\; -\frac{\W_k(-C)}{C},
-\]
-one for each branch $\W_k$ of the Lambert function at which $-C$ lies.
+$L = e^{-\W_k(-C)} = -\W_k(-C)/C$, one for each branch $\W_k$ of the Lambert
+function at which $-C$ lies.
 \end{proposition}
 
 \begin{proof}
 Applying the increasing bijection $\Phiq$ to $f_{q,a}(L) = L$ gives
 $\Phiq(L) = L\,\Phiq(a)$, i.e. $(1-q)L + q\ln L = L((1-q)a + q\ln a)$; dividing
 by $qL$ and cancelling $\alq L$ leaves $\ln L/L = \alq(a-1) + \ln a$. For the
-second claim put $u = \ln L$, so $u e^{-u} = C$ and $(-u)e^{-u} = -C$, whence
-$-u = \W_k(-C)$ and $L = e^{-u}$; finally $\W_k(-C)e^{\W_k(-C)} = -C$ gives
+second claim put $u = \ln L$, so $(-u)e^{-u} = -C$, whence $-u = \W_k(-C)$ and
+$L = e^{-u}$; finally $\W_k(-C)e^{\W_k(-C)} = -C$ gives
 $e^{-\W_k(-C)} = -\W_k(-C)/C$.
 \end{proof}
 
-The branch bookkeeping is the real content. Since $L \mapsto \ln L/L$ increases
-on $(0,e)$, decreases on $(e,\infty)$ and has maximum $1/e$ at $L = e$: for
-$C < 0$ (that is $a < 1$) there is one real fixed point,
-$L = e^{-\W(-C)} \in (0,1)$, from the principal branch, whose argument $-C$ is
-then positive; for $0 < C < 1/e$ there are two, the principal branch giving
-$L \in (1,e)$ and the other real branch $\W_{-1}$ giving $L > e$; for
-$C > 1/e$ there is none, and $L$ comes only from complex branches. Only the
-principal real branch on $[0,\infty)$ is formalized in Lean
-(Section~\ref{sec:formal}); $\W_{-1}$ and the complex branches are used here at
-the level of the classical Lambert function \cite{corless1996} and are not
-certified.
+Since $L \mapsto \ln L/L$ increases on $(0,e)$, decreases on $(e,\infty)$ and peaks at
+$1/e$, there is one real fixed point for $C<0$ (that is, $a<1$), namely
+$L = e^{-\W(-C)} \in (0,1)$; two for $0<C<1/e$, the principal branch giving $L\in(1,e)$
+and $\W_{-1}$ giving $L>e$; and none for $C>1/e$. Only the principal branch is formalized
+in Lean (Section~\ref{sec:formal}); $\W_{-1}$ is used here at the level of the classical
+Lambert function \cite{corless1996}.
 
-% source: checkpoint section 37; Lean Hyperops.C_a_plus; numerics verify_construction_A.py (a_plus)
+% source: checkpoint section 37; Lean Hyperops.C_a_plus
 \begin{theorem}\label{thm:aplus}
 Let $q \in (0,1)$ and $\alq = (1-q)/q$. The two real fixed points of $f_{q,a}$
 merge, at $L = e$ and with multiplier $1$, exactly when $a = \aplus$, where
@@ -81,17 +47,15 @@ $C_q(\aplus) = 1/e$ is certified in Lean as \lean{Hyperops.C\_a\_plus}.}
 \end{theorem}
 
 \begin{proof}
-By Proposition~\ref{prop:fixedpoint} a real fixed point exists iff
-$C_q(a) \le 1/e$, with equality exactly at the merge point $L = e$, and
-$C_q'(a) = \alq + 1/a > 0$, so $C_q(a) = 1/e$ has a unique solution.
-Exponentiating $\alq a + \ln a = \alq + 1/e$ gives
-$(\alq a)e^{\alq a} = \alq e^{\alq+1/e}$, i.e.
-$\alq a = \W(\alq e^{\alq+1/e})$. As $q \to 1^{-}$, $\alq \to 0^{+}$ and
-$\W(x) = x + O(x^2)$, so $\aplus \to e^{1/e}$. The multiplier at the merge point
-is Proposition~\ref{prop:multiplier} at $L = e$.
+By Proposition~\ref{prop:fixedpoint} a real fixed point exists iff $C_q(a) \le 1/e$, with
+equality exactly at the merge point $L = e$, and $C_q'(a) = \alq + 1/a > 0$, so
+$C_q(a) = 1/e$ has a unique solution. Exponentiating $\alq a + \ln a = \alq + 1/e$ gives
+$(\alq a)e^{\alq a} = \alq e^{\alq+1/e}$, i.e. $\alq a = \W(\alq e^{\alq+1/e})$. As
+$q \to 1^{-}$, $\alq \to 0^{+}$ and $\W(x) = x + O(x^2)$, so $\aplus \to e^{1/e}$. The
+multiplier at the merge point is Proposition~\ref{prop:multiplier} at $L = e$.
 \end{proof}
 
-% source: checkpoint section 38; numerics verify_construction_A.py (lam, f'(L) numeric vs formula)
+% source: checkpoint section 38
 \begin{proposition}\label{prop:multiplier}
 If $f_{q,a}(L) = L$ with $L \in \Rpos$, the multiplier of the fixed point is
 \[
@@ -101,18 +65,15 @@ If $f_{q,a}(L) = L$ with $L \in \Rpos$, the multiplier of the fixed point is
 \end{proposition}
 
 \begin{proof}
-Differentiating $\Phiq(f_{q,a}(y)) = y\,\Phiq(a)$ gives
-$\lambda = \Phiq(a)/\Phiq'(L)$. The fixed-point relation
-$\Phiq(L) = L\Phiq(a)$ replaces $\Phiq(a)$ by $\Phiq(L)/L$, and
-$\Phiq'(L) = (1-q) + q/L$, so $\lambda = \Phiq(L)/(L\Phiq'(L))$, the stated
-quotient.
+Differentiating $\Phiq(f_{q,a}(y)) = y\,\Phiq(a)$ gives $\lambda = \Phiq(a)/\Phiq'(L)$.
+The fixed-point relation $\Phiq(L) = L\Phiq(a)$ replaces $\Phiq(a)$ by $\Phiq(L)/L$, and
+$\Phiq'(L) = (1-q) + q/L$, so $\lambda = \Phiq(L)/(L\Phiq'(L))$, the stated quotient.
 \end{proof}
 
-Both real resonances occur. Here $\lambda = 1$ means $\ln L = 1$, i.e. $L = e$,
-which is Theorem~\ref{thm:aplus}; $\lambda = -1$ is a period-doubling condition
-and gives the lower curve.
+Both real resonances occur: $\lambda = 1$ means $L = e$, Theorem~\ref{thm:aplus}, and
+$\lambda = -1$ is a period doubling, giving the lower curve.
 
-% source: checkpoint section 39; numerics verify_construction_A.py (L_minus, a_minus)
+% source: checkpoint section 39
 \begin{theorem}\label{thm:aminus}
 Let $q \in (0,1)$ and $\alq = (1-q)/q$. The fixed point of $f_{q,a}$ has
 multiplier $\lambda = -1$ exactly when $L = L_-(q)$ and $a = \aminus$, where
@@ -126,110 +87,47 @@ As $q \to 1$, $L_-(q) \to 1/e$ and $\aminus \to e^{-e}$.
 \end{theorem}
 
 \begin{proof}
-By Proposition~\ref{prop:multiplier}, $\lambda = -1$ reads
-$2(1-q)L + q(\ln L + 1) = 0$, i.e. $2\alq L + \ln L + 1 = 0$. With
-$w = 2\alq L$ this is $L = e^{-1-w}$ and $we^{w} = 2\alq/e$, so
-$w = \W(2\alq/e)$ and $L_-(q) = w/(2\alq)$. The base follows from
-Proposition~\ref{prop:fixedpoint}: $C_q(a) = \ln L_-/L_-$, and inverting
-$\alq a + \ln a = \alq + \ln L_-/L_-$ as in Theorem~\ref{thm:aplus} yields
-$\aminus$. As $\alq \to 0^{+}$, $\W(2\alq/e) = 2\alq/e + O(\alq^2)$, so
-$L_-(q) \to 1/e$ and $\aminus \to e^{-e}$.
+By Proposition~\ref{prop:multiplier}, $\lambda = -1$ reads $2\alq L + \ln L + 1 = 0$.
+With $w = 2\alq L$ this is $L = e^{-1-w}$ and $we^{w} = 2\alq/e$, so $w = \W(2\alq/e)$
+and $L_-(q) = w/(2\alq)$. The base follows from Proposition~\ref{prop:fixedpoint}:
+$C_q(a) = \ln L_-/L_-$, and inverting $\alq a + \ln a = \alq + \ln L_-/L_-$ as in
+Theorem~\ref{thm:aplus} yields $\aminus$. As $\alq \to 0^{+}$,
+$\W(2\alq/e) = 2\alq/e + O(\alq^2)$, so $L_-(q) \to 1/e$ and $\aminus \to e^{-e}$.
 \end{proof}
 
-\begin{figure}[t]
+Both curves approach the thresholds from inside: at $q = 0.99$,
+$\aplus = 1.438286\ldots$ and $\aminus = 0.0639818\ldots$ against
+$e^{1/e} = 1.4446679\ldots$ and $e^{-e} = 0.0659880\ldots$
+(Figure~\ref{fig:bifurcation}). The endpoint pair is not new: $[e^{-e},e^{1/e}]$ is
+Euler's convergence interval for the infinite power tower, with the Lambert-$W$
+description of \cite{corless2024}; that is the $q=1$ endpoint of the two curves.
+
+% source: checkpoint sections 39, 57-58
+\begin{remark}\label{prop:period-doubling}
+Period doubling coincides with the birth of a second inverse branch, and not only for
+$\Phiq$: for any conjugated scaling $f = \Phi^{-1}(c\,\Phi(\cdot))$ one has
+$\lambda = \Phi(L)/(L\Phi'(L))$ at a fixed point, so
+$\lambda = -1 \iff (x\Phi(x))'(L) = 0$, which is the turning point at which
+$G = x\Phi(x)$ acquires a second real inverse branch --- the branch carrying the two
+values of a $2$-cycle, since $f(p)=r$ and $f(r)=p$ force $p\Phi(p) = r\Phi(r)$.
+Numerically a stable $2$-cycle appears just below $\aminus$; at $q = 1$ this is the
+classical result of \cite{corless2024}.
+\end{remark}
+
+\begin{figure}[H]
   \centering
-  \includegraphics[width=0.74\linewidth]{bifurcation}
-  \caption{The boundary curves of Theorems~\ref{thm:aplus}
-  and~\ref{thm:aminus} for $q \in [0.05, 0.999]$. Top panel: $\aplus$, where the
-  two real fixed points of $f_{q,a}$ merge at $L = e$ with multiplier $1$.
-  Bottom panel: $\aminus$, where the multiplier reaches $-1$ and a stable
-  $2$-cycle is born (logarithmic scale). The dashed lines are the classical
-  tetration thresholds $e^{1/e}$ and $e^{-e}$, attained only as $q \to 1$.}
+  \includegraphics[width=0.58\linewidth]{bifurcation}
+  \caption{The boundary curves of Theorems~\ref{thm:aplus} and~\ref{thm:aminus} for
+  $q \in [0.05,0.999]$. Top: $\aplus$, where the two real fixed points of $f_{q,a}$ merge
+  at $L=e$ with multiplier $1$. Bottom: $\aminus$, where the multiplier reaches $-1$ and
+  a stable $2$-cycle is born (logarithmic scale). Dashed: the classical thresholds
+  $e^{1/e}$ and $e^{-e}$, attained only as $q \to 1$.}
   \label{fig:bifurcation}
 \end{figure}
 
-Both curves approach the classical thresholds from inside: at $q = 0.99$,
-$\aplus = 1.438286\ldots$ and $\aminus = 0.0639818\ldots$ against
-$e^{1/e} = 1.4446679\ldots$ and $e^{-e} = 0.0659880\ldots$
-(Figure~\ref{fig:bifurcation}). The endpoint pair is not new:
-$[e^{-e}, e^{1/e}]$ is Euler's interval of convergence for the infinite power
-tower, and its Lambert-$W$ description is given in \cite{corless2024}; that
-result is the $q = 1$ endpoint of curves the two theorems define for every
-$q \in (0,1)$, in closed form and by the same $\W$. Crossing $\aminus$ downwards
-is a period doubling, and there we state what we have verified rather than a
-theorem we have proved.
-
-% source: checkpoint sections 39, 57-58; numerics verify_construction_A.py (2-cycle at q=0.7)
-\begin{proposition}\label{prop:period-doubling}
-Fix $q \in (0,1)$. A $2$-cycle $p \leftrightarrow r$ of $f_{q,a}$ satisfies
-$\Phiq(r) = p\,\Phiq(a)$ and $\Phiq(p) = r\,\Phiq(a)$, hence
-$p\,\Phiq(p) = r\,\Phiq(r)$: the cycle values are two real branches of
-$G_q^{-1}$, where $G_q(x) = x\,\Phiq(x) = (1-q)x^2 + qx\ln x$. The second branch
-is born exactly where $G_q'(x) = 2(1-q)x + q(\ln x + 1)$ vanishes, which is the
-equation $\lambda = -1$ of Theorem~\ref{thm:aminus}. Numerically a stable
-$2$-cycle appears immediately below $\aminus$: at $q = 0.7$, where
-$\aminus = 0.01993880\ldots$ and $L_-(q) = 0.2875240\ldots$, the orbit of
-$y_0 = 0.9$ converges to the fixed point $0.288261\ldots$ for
-$a = 1.02\,\aminus$ and to the $2$-cycle
-$\{0.2396503\ldots,\, 0.3376357\ldots\}$ for $a = 0.98\,\aminus$.
-\end{proposition}
-
-\begin{proof}
-The two displayed cycle equations are the definition of $f_{q,a}$ applied twice.
-Multiplying the first by $r$ and the second by $p$ makes both right-hand sides
-$pr\,\Phiq(a)$, so $p\,\Phiq(p) = r\,\Phiq(r)$ and $p \neq r$ are two real preimages of
-one value under $G_q$. A second real branch of $G_q^{-1}$ is born exactly at a turning
-point of $G_q$, that is where $G_q'(x) = 2(1-q)x + q(\ln x + 1)$ vanishes, and by
-Theorem~\ref{thm:aminus} that is the equation $\lambda = -1$. The final sentence is
-numerical, not proved here: the quoted orbits and their limits were computed with
-\texttt{verify\_construction\_A.py} at $80$ digits.
-\end{proof}
-
-\begin{remark}
-The coincidence of period doubling with the birth of a second inverse branch is
-not special to $\Phiq$. For any conjugated scaling $f = \Phi^{-1}(c\,\Phi(\cdot))$
-one has $\lambda = \Phi(L)/(L\Phi'(L))$ at a fixed point $L$, so
-$\lambda = -1 \iff \Phi(L) + L\Phi'(L) = 0 \iff (x\Phi(x))'(L) = 0$, and the
-last condition is exactly the turning point that creates a second real inverse
-branch of $G = x\Phi(x)$. It is thus a property of conjugated scalings in
-general, not of the linear generator path; we record it because it is what makes
-$\aplus$ and $\aminus$ computable in closed form.
-\end{remark}
-
-For $\aminus < a < \aplus$ the fixed point is attracting, and when
-$0 < \lambda < 1$ the Koenigs--Schroeder linearization applies
-\cite{milnor2006}: a unique analytic $\psi$ near $L$ satisfies $\psi(L) = 0$,
-$\psi'(L) = 1$, $\psi(f_{q,a}(y)) = \lambda\psi(y)$, and then
-$f_{q,a}^{\circ h}(y) = \psi^{-1}(\lambda^{h}\psi(y))$ gives the fractional
-iterates locally. With $\psi(L+x) = x + c_2x^2 + c_3x^3 + \cdots$,
-
-% source: checkpoint section 41; numerics verify_construction_A.py (c2 doc formula, c3 doc formula)
-\[
-  c_2 = \frac{\lambda}{2L(1-\ln L)},
-  \qquad
-  c_3 = \frac{\lambda^{2}\,(1+2\ln L)}{6L^{2}(1-\ln L)^{2}(1+\lambda)} ,
-\]
-
-both checked to $15$ digits against independently computed Taylor coefficients
-of $f_{q,a}$: at $q = 0.6$, $a = 1.15$ one has $L = 1.3983040\ldots$,
-$\lambda = 0.6559678\ldots$, $c_2 = 0.3528574\ldots$, $c_3 = 0.0837350\ldots$.
-
-\begin{remark}
-The denominators locate the two curves. In a Schroeder expansion the coefficient
-of $x^{n}$ carries a denominator $\lambda - \lambda^{n}$, vanishing when
-$\lambda^{n-1} = 1$; the real resonances are $\lambda = \pm 1$. Here
-$1 - \ln L$ vanishes exactly at $L = e$, i.e. at $a = \aplus$
-(Theorem~\ref{thm:aplus}), and $1 + \lambda$ exactly at $a = \aminus$
-(Theorem~\ref{thm:aminus}). Linearization therefore degrades exactly at the two
-curves of Figure~\ref{fig:bifurcation}, parabolically at the upper one and
-through orientation reversal at the lower; the resonance phenomenon itself is
-classical \cite{milnor2006}.
-\end{remark}
-
-
-We close by recalling the two curves the construction is built to respect,
-which are unrelated to the bifurcation curves above: the degeneracy loci
-$\lociA$ and $\lociB$ of Lemma~\ref{lem:degeneracy}, drawn in
-Figure~\ref{fig:locus} of Section~\ref{sec:prelim}. They are the constraints
-that single out Construction A among conjugacy interpolations, and their unique common point in $\Rpos^2$ is $(2,2)$, the
-invariant $2\,[r]\,2 = 4$ of Corollary~\ref{cor:twotwo}.
+For $\aminus < a < \aplus$ the fixed point is attracting, and for $0<\lambda<1$ the
+Koenigs--Schroeder linearization \cite{milnor2006} gives the fractional iterates locally
+as $f_{q,a}^{\circ h}(y) = \psi^{-1}(\lambda^{h}\psi(y))$. Its $x^{n}$ coefficient carries
+a denominator $\lambda - \lambda^{n}$, vanishing at the resonances $\lambda = \pm1$, so
+the linearization degrades exactly at the two curves of Figure~\ref{fig:bifurcation},
+parabolically at the upper one and through orientation reversal at the lower.

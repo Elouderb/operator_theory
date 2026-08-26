@@ -97,3 +97,11 @@ mathlib2020 lean4 krull1948 pringsheim`
    `\cite` keys from the registry, `\eqref` for numbered equations (`\begin{equation}\label{eq:...}`).
 7. Length targets (pages): intro 3, prelim 4, char 7, nogo 5, selection 4, bifurcation 3,
    comparison 3, formal 1.5, open 1.5.
+
+## Round-2 additions (see REVISION_PLAN.md)
+- Appendices: `sec:bifurcation` is Appendix A (after `\appendix`); `sec:app-readingc` is Appendix B
+  (file `sections/appendix-readingc.tex`). `openp:readingC` now lives in `sections/open.tex`.
+- New citation keys: `kuczma1978 dhombresger1978 kuczma1968 kcg1990 boas1954 bernsteindoetsch1915
+  gronwall1919 osgood1898 seeley1964`.
+- Notation: flow time `\tau` (§4); Tsallis index `\varsigma` (§7); Naudts' integration variable `v`;
+  multipliers `\lambda` in Appendix A are unrelated to the clock speeds of §4 (say so once).

@@ -4,342 +4,17 @@
 % Lean: lean/STATUS.md, "Part A -- wobble selection".
 \section{Selecting the fractional-repetition continuation}\label{sec:selection}
 
-Proposition~\ref{prop:wobble-counterexample} showed that the hyperoperation recursion
-does not by itself determine the second strip: the freedom is a $1$-periodic wobble, and
-Theorem~\ref{thm:stationary} depends on excluding it. Section~\ref{sec:nogo} excluded it
-by the scalar-action law \eqref{eq:nogo-scalaraction}. This section asks what else will
-do the job. The answer is that four incomparable kinds of axiom succeed --- a
-real-variable convexity axiom, a complex-analytic boundedness axiom, one algebraic
-identity, and locus preservation together with analyticity in the base --- and that
-several plausible candidates fail. The convexity axiom is the cheapest of the four, and
-it is a Bohr--Mollerup theorem for this recursion.
-
-\subsection{Wobble coordinates}
-
-% Source: wobble_selection.md Definitions 0.1-0.3.
-Fix a generator $\Phi:X\to I$ in the sense of Definition~\ref{def:nogo-generator} and
-suppress the strip parameter; everything below is stated for a single fixed $\Phi$, and
-one returns to the family setting by taking $\Phi:=\Phi_t$ and replacing the wobble $p$
-by $t(1-t)p$, a positive constant multiple in $(a,b)$ for $t\in(0,1)$ that preserves
-every hypothesis considered here. A \emph{second-strip continuation} is a map
-$N:X\times X\to X$ with
-\begin{equation}\label{eq:sel-recursion}
-  N(a,b+1)=A^{\Phi}\bigl(a,N(a,b)\bigr)\quad(a,b>0),\qquad N(a,1)=a\quad(a>0).
-\end{equation}
-Writing $F_a(b):=\Phi\bigl(N(a,b)\bigr)$, \eqref{eq:sel-recursion} says
-$F_a(b+1)=F_a(b)+\Phi(a)$, that is
-\begin{equation}\label{eq:sel-wobble}
-  \Phi\bigl(N(a,b)\bigr)=b\,\Phi(a)+p(a,b),\qquad p(a,b+1)=p(a,b),\qquad p(a,1)=0,
-\end{equation}
-and conversely every such $p$ gives a continuation provided the range condition
-$b\Phi(a)+p(a,b)\in I$ holds for all $a,b>0$; for Construction A one has $I=\R$ and the
-condition is automatic. We call $p$ the \emph{wobble}, and $p\equiv0$ the
-\emph{canonical}, or scalar-action, continuation $N=M^{\Phi}$. Since $p(a,\cdot)$ is
-$1$-periodic it extends uniquely to $\R$, and $p(a,n)=0$ for every $n\in\Z$: every
-continuation agrees with $M^{\Phi}$ at every integer height, which is exactly why the
-recursion cannot see the wobble.
-
-Two remarks on the logic. Any two axioms forcing $p\equiv0$ cut out the same singleton on
-the solution set of \eqref{eq:sel-recursion} and so are equivalent \emph{as selection
-axioms}; what distinguishes them is how much side regularity each needs. And a growth
-condition in the real variable $b$ is empty, a continuous $1$-periodic $p(a,\cdot)$ being
-automatically bounded.
-
-\subsection{A Bohr--Mollerup theorem for the second strip}
-
-% Source: wobble_selection.md Lemma 1.1. Lean: Hyperops.periodic_convexOn_const.
-\begin{lemma}\label{lem:sel-periodic}
-Let $p:\R\to\R$ be $1$-periodic and convex on an interval $J\subseteq\R$ of length
-$|J|>1$. Then $p$ is constant.\footnote{Machine-checked as
-\lean{Hyperops.periodic\_convexOn\_const}, on the open interval.}
-\end{lemma}
-
-\begin{proof}
-Convexity on $J$ implies convexity on its interior $(c,c+\ell)$, $\ell=|J|>1$, where a
-convex function has a nondecreasing right derivative $p'_+$. Fix $x\in(c,c+\ell-1)$, an
-interval nonempty because $\ell>1$, so that $x,x+1\in(c,c+\ell)$. Periodicity gives
-$p(x+1+h)-p(x+1)=p(x+h)-p(x)$ for small $h>0$, hence $p'_+(x+1)=p'_+(x)$; but $p'_+$ is
-nondecreasing on $[x,x+1]$ with equal endpoint values, so it is constant there. As $x$
-ranges over $(c,c+\ell-1)$ these intervals form an overlapping chain covering
-$(c,c+\ell)$, so $p$ is affine there, say $p(x)=mx+k$, and $p(x)=p(x+1)$ forces $m=0$.
-Thus $p$ is constant on an interval of length $>1$, into which every real number has an
-integer translate.
-\end{proof}
-
-% Source: wobble_selection.md Theorem A. Lean: Hyperops.theoremA_selection.
-\begin{theorem}\label{thm:bohr-mollerup}
-Let $N$ be a second-strip continuation with wobble $p$, fix $a>0$, and put
-$F_a(b)=\Phi(N(a,b))=b\Phi(a)+p(a,b)$.
-\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em,topsep=2pt]
-  \item If $F_a$ is convex \emph{or} concave on some interval $J\subseteq(0,\infty)$ with
-  $|J|>1$, then $p(a,\cdot)\equiv0$, that is $N(a,b)=\Phi^{-1}(b\Phi(a))$ for every
-  $b>0$.
-  \item If $F_a$ is convex or concave on a closed interval $[c,c+1]\subset(0,\infty)$
-  \emph{and} is differentiable at $c$ or at $c+1$, then $p(a,\cdot)\equiv0$.
-\end{enumerate}
-Consequently the following are equivalent: $p(a,\cdot)\equiv0$; $F_a$ affine; $F_a$
-convex on $(0,\infty)$; $F_a$ concave on $(0,\infty)$; $F_a$ convex on $[B,\infty)$ for
-some $B>0$; $F_a$ convex on some interval of length
-$>1$.\footnote{Machine-checked as \lean{Hyperops.theoremA\_selection}, together with the
-concave case and the wobble form.}
-\end{theorem}
-
-\begin{proof}
-(1) $p(a,\cdot)=F_a-\Phi(a)\,\mathrm{id}$ is a convex, respectively concave, function
-minus an affine one, hence convex or concave on $J$, and it is $1$-periodic; applying
-Lemma~\ref{lem:sel-periodic} to $p$ or to $-p$ makes it constant, and $p(a,1)=0$ makes
-the constant $0$.
-
-(2) Write $p:=p(a,\cdot)$, convex on $[c,c+1]$ and $1$-periodic, and suppose $p$ is
-differentiable at $c+1$. Convexity gives $p'_+(c)\le p'_+(x)\le p'_-(c+1)$ for every
-$x\in(c,c+1)$; periodicity gives $p'_+(c)=p'_+(c+1)$, and differentiability at $c+1$
-gives $p'_+(c+1)=p'_-(c+1)$. Hence $p'_+(c)=p'_-(c+1)$, the sandwich collapses, and
-$p'_+\equiv p'_+(c)=:m$ on $[c,c+1)$ with $m$ finite. So $p$ is affine on $[c,c+1]$, and
-$p(c)=p(c+1)$ forces $m=0$; $p$ is constant on an interval of length $1$, hence on $\R$
-by periodicity, hence $\equiv p(a,1)=0$. Differentiability at $c$ is symmetric, and the
-concave case follows by replacing $p$ with $-p$.
-\end{proof}
-
-\begin{corollary}\label{cor:sel-selection}
-The scalar-action continuation $M^{\Phi}(a,b)=\Phi^{-1}(b\Phi(a))$ is the unique
-$\Phi$-convex solution of the recursion \eqref{eq:sel-recursion} --- equivalently, the
-unique $\Phi$-concave one, equivalently the unique $\Phi$-affine one. Consequently
-Theorem~\ref{thm:stationary} holds for every $\Phi$-convex continuation, provided the
-axiom is imposed for every $t$, or at least for a set of $t$ accumulating at the endpoint
-under study: the repair needs $\dot p\equiv0$, which follows from $p_t\equiv0$ for such a
-set of $t$ and not from a single $t$.
-\end{corollary}
-
-% Source: wobble_selection.md Remarks A.2, A.3.
-\begin{remark}\label{rem:sel-bohr}
-Bohr--Mollerup, in additive form, selects $\ln\Gamma$ as the unique convex solution, up
-to an additive constant, of $\Delta f(x)=\ln x$ \cite{artin1964}. Here the inhomogeneity
-is the \emph{constant} $\Phi(a)$ rather than $\ln x$, so the canonical solution is
-$\Phi$-affine and not merely $\Phi$-convex: convexity is a strictly weaker hypothesis
-than the property the solution actually has, and it still pins the solution down, exactly
-as log-convexity pins down $\Gamma$. The constant-inhomogeneity case is also covered by
-Krull's generalization \cite{krull1948}, in the form surveyed by Marichal and Zena\"idi
-\cite{marichal2022}: for $g$ eventually convex or concave with $g(x+1)-g(x)\to0$, the
-equation $\Delta f=g$ has exactly one eventually concave or convex solution up to an
-additive constant, and $g\equiv\Phi(a)$ satisfies those hypotheses trivially.
-Theorem~\ref{thm:bohr-mollerup}(1) is sharper than the eventual-convexity form in needing
-convexity only on one bounded interval of length $>1$, and part (2) closes the unit-length
-gap under a single point of differentiability. Note what is \emph{not} needed: no sign
-condition on $\Phi(a)$, since subtracting an affine function preserves convexity; no
-orientation condition on $\Phi$; and no regularity of $p$, convexity on an open interval
-supplying its own.
-\end{remark}
-
-\subsection{Sharpness}
-
-% Source: wobble_selection.md Propositions A.4, A.5, A.8, A.9, B and Remark A.10.
-% Lean: Hyperops.exists_nonzero_wobble_convexOn_Icc for part (1).
-\begin{proposition}\label{prop:sharpness}
-Each of the following weakenings of Theorem~\ref{thm:bohr-mollerup} fails.
-\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em,topsep=2pt]
-  \item \emph{Length exactly $1$, without regularity.} For $\varepsilon>0$,
-  $p(b):=\varepsilon\bigl(\{b\}^{2}-\{b\}\bigr)$, with $\{\cdot\}$ the fractional part,
-  is $1$-periodic, vanishes at every integer, is convex on the closed interval $[1,2]$,
-  and is not identically $0$. It is continuous but not differentiable at integers, with
-  $p'(1^-)=+\varepsilon$ and $p'(1^+)=-\varepsilon$ --- exactly the failure that
-  Theorem~\ref{thm:bohr-mollerup}\textup{(2)} excludes.\footnote{Machine-checked as
-  \lean{Hyperops.exists\_nonzero\_wobble\_convexOn\_Icc}.}
-  \item \emph{Length $<1$.} For $K\in\N$ put
-  $p_K(b):=\varepsilon\bigl(\cos^{2K}(\pi b)-1\bigr)$. Then $p_K$ is real-analytic,
-  $1$-periodic, vanishes at every integer, is not identically $0$, and $p_K''(b)\ge0$
-  exactly when $|\sin(\pi b)|\ge(2K)^{-1/2}$, so $p_K$ is convex precisely on
-  $[\delta_K,1-\delta_K]$ modulo $1$, with
-  $\delta_K=\pi^{-1}\arcsin\bigl((2K)^{-1/2}\bigr)$, an interval of length
-  $1-2\delta_K\uparrow1$. Hence for every $\ell<1$ some nonzero wobble is $\Phi$-convex
-  on an interval of length $\ell$.
-  \item \emph{Midpoint convexity.} Let $\eta:\R\to\R$ be a Hamel-additive function with
-  $\eta(1)=0$ and $\eta\not\equiv0$. Then $\eta$ is $1$-periodic, vanishes at every integer, and
-  is midpoint-affine, hence both midpoint-convex and midpoint-concave on $\R$; if $I=\R$
-  it is a legitimate nonzero wobble. The same $\eta$ is additive, hence satisfies the
-  full scalar-action law \eqref{eq:nogo-scalaraction}, so that law too needs a regularity
-  side-condition, whereas genuine convexity needs none. With any one of measurability,
-  continuity at a point, or local boundedness above on a subinterval, midpoint convexity
-  on an interval of length $>1$ becomes convexity by Bernstein--Doetsch and
-  Theorem~\ref{thm:bohr-mollerup}\textup{(1)} applies.
-  \item \emph{Convexity of $N$ itself.} Take $\Phi=\ln$ and
-  \[
-    \varepsilon(a):=\frac1{100}\cdot\frac{(\ln a)^2}{1+(\ln a)^2},
-    \qquad
-    N(a,b)=a^{b}e^{\varepsilon(a)\sin(2\pi b)} .
-  \]
-  Then $N$ is a second-strip continuation with wobble
-  $p(a,b)=\varepsilon(a)\sin(2\pi b)\not\equiv0$, and $b\mapsto N(a,b)$ is convex on all
-  of $\R$ for every $a>0$, while for every $a\neq1$ the map $b\mapsto\Phi(N(a,b))$ is
-  convex on no interval of length $>1$.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-(1) On $[1,2]$ the function equals $\varepsilon\bigl((b-1)^2-(b-1)\bigr)$; the one-sided
-derivatives at integers are as stated. (2) With $g=\cos^{2K}(\pi b)$ one has
-$(\ln g)'=-2K\pi\tan(\pi b)$ and $(\ln g)''=-2K\pi^2\sec^2(\pi b)$, so
-$g''=g\pi^{2}\bigl(4K^{2}\tan^{2}(\pi b)-2K\sec^{2}(\pi b)\bigr)$, and $g\ge0$ gives
-$g''\ge0$ if and only if $2K\sin^{2}(\pi b)\ge1$; for the last clause take
-$K>\bigl(2\sin^{2}(\pi(1-\ell)/2)\bigr)^{-1}$. (3) Such Hamel-additive $\eta$ exist: extend a
-$\Q$-basis of $\R$ containing $1$, send $1\mapsto0$ and another basis vector to $1$
-\cite[\S2.1]{aczel1966}. (4) Write $N=e^{F}$ with $F(b)=bL+\varepsilon\sin(2\pi b)$, $L:=\ln a$, so
-$N''=(F''+F'^{2})N$ and convexity of $N$ is
-$(L+2\pi\varepsilon\cos2\pi b)^{2}\ge4\pi^{2}\varepsilon\sin2\pi b$; when
-$2\pi\varepsilon<|L|$ it suffices that
-$(|L|-2\pi\varepsilon)^{2}\ge4\pi^{2}\varepsilon$, which the stated $\varepsilon(a)$
-gives: for $|L|\le1$ the two sides are $\ge0.87L^{2}$ and $\le0.40L^{2}$, and for $|L|>1$
-they are $\ge0.87$ and $\le0.40$. At $a=1$ the wobble vanishes; for $a\neq1$,
-$F''(b)=-4\pi^{2}\varepsilon\sin(2\pi b)$ changes sign in every period.
-\end{proof}
-
-The threshold is therefore $\ell>1$ and it is not attained: length $>1$ forces
-$p\equiv0$, length exactly $1$ does not, length $<1$ does not, and length exactly $1$
-plus differentiability at one endpoint does. Part (4) also identifies the loophole: with
-$N=\Phi^{-1}\circ F$, the nonlinearity of $\Phi^{-1}$ lets the term $F'^{2}\ge0$ absorb a
-negative $F''$, so the axiom must be imposed in the generator coordinate. At
-$\Phi=\mathrm{id}$, where $N=F$, the two coincide.
-
-\subsection{A Kneser-type theorem, the doubling law, and the locus}
-
-% Source: wobble_selection.md Lemma B.0, Theorem B, Corollary B.1, Remark B.3.
-\begin{theorem}\label{thm:kneser}
-Let $N$ be a second-strip continuation, fix $a>0$, and suppose $p(a,\cdot)$ has a
-$1$-periodic entire extension $g$; write $M(y):=\sup_{0\le x\le1}|g(x+iy)|$ and
-$\bar S:=\{0\le\operatorname{Re}b\le1\}$. Then:
-\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em,topsep=2pt]
-  \item if $g$ is bounded on $\bar S$, then $p(a,\cdot)\equiv0$;
-  \item if $g$ is bounded on the upper half-strip
-  $\bar S^{+}=\bar S\cap\{\operatorname{Im}b\ge0\}$, or on the lower one, then
-  $p(a,\cdot)\equiv0$;
-  \item if $\liminf_{y\to-\infty}M(y)e^{-2\pi|y|}=0$, then $p(a,\cdot)\equiv0$;
-  \item if $M(y)=O\bigl(e^{2\pi|y|}\bigr)$, then
-  $p(a,b)=A(a)\bigl(\cos2\pi b-1\bigr)+B(a)\sin2\pi b$ for real $A(a),B(a)$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-(1) $\C$ is the union of the translates $\bar S+n$ and $|g|$ is $1$-periodic, so a bound on
-$\bar S$ is a bound on $\C$; Liouville makes $g$ constant and $g(1)=p(a,1)=0$ makes it
-$0$. (2) $p(a,\cdot)$ is real on $\R$, so $h(z):=\overline{g(\bar z)}$ is entire and agrees
-with $g$ on $\R$, whence $h\equiv g$ and $|g(\bar z)|=|g(z)|$; a bound on $\bar S^{+}$ is
-therefore a bound on $\bar S$. (3) Since $g$ is entire and $1$-periodic,
-$w\mapsto g\bigl(\tfrac{\log w}{2\pi i}\bigr)$ is holomorphic on $\C^{\ast}$, and its
-Laurent series gives $g(z)=\sum_{n\in\Z}c_ne^{2\pi inz}$ with
-$c_n=\int_0^{1}g(x+iy)e^{-2\pi in(x+iy)}dx$ for every $y$, so $|c_n|\le M(y)e^{2\pi ny}$.
-For $n\ge1$ and $y<0$ this is $\le M(y)e^{-2\pi|y|}$, and the $\liminf$ hypothesis gives
-$c_n=0$ for $n\ge1$; reality of $g$ on $\R$ gives $c_{-n}=\overline{c_n}$, so
-$g\equiv c_0=g(1)=0$. (4) For $n\ge2$ and $y\to-\infty$,
-$|c_n|\le Ce^{-2\pi y}e^{2\pi ny}=Ce^{2\pi(n-1)y}\to0$, so $c_n=0$ for $|n|\ge2$, and
-$g(0)=0$ gives $c_0=-2\operatorname{Re}(c_1)$.
-\end{proof}
-
-The growth order is sharp. For $g(z)=\sin(2\pi z)$ one has
-$|\sin2\pi(x+iy)|^{2}=\sin^{2}(2\pi x)+\sinh^{2}(2\pi y)$, so $M(y)=\cosh(2\pi y)$ and
-$M(y)e^{-2\pi|y|}\to\tfrac12$: this wobble is bounded on $\R$, real-analytic and nonzero,
-and sits exactly at the threshold of part (3), which therefore cannot be weakened to
-$M(y)=O(e^{2\pi|y|})$. By part (4) the wobbles at the threshold are exactly the first
-harmonics, so the counterexample of Proposition~\ref{prop:wobble-counterexample} is
-extremal in this scale. Since $p(a,n)=0$ for all $n\in\N$ one may also bypass periodicity
-and invoke Carlson's theorem, whose sharp type is $\pi$ with $\sin(\pi z)$ extremal;
-periodicity doubles the admissible type to $2\pi$, with $\sin(2\pi z)$ extremal.
-
-% Source: wobble_selection.md Theorem D.3, Corollary D.4, Proposition D.1.
-% Lean: Hyperops.doubling_bounded_zero.
-\begin{theorem}\label{thm:doubling}
-Suppose $p(a,\cdot)$ is bounded --- automatic if it is continuous, since it is
-$1$-periodic --- and that the single identity
-$N(a,2b)=A^{\Phi}\bigl(N(a,b),N(a,b)\bigr)$ holds for all $b>0$. Then
-$p(a,\cdot)\equiv0$.\footnote{Machine-checked as
-\lean{Hyperops.doubling\_bounded\_zero}.}
-\end{theorem}
-
-\begin{proof}
-The identity is the case $b'=b$ of \eqref{eq:nogo-scalaraction}, and in the coordinates
-\eqref{eq:sel-wobble} it reads $p(a,2b)=2p(a,b)$; iterating gives
-$p(a,2^{k}b)=2^{k}p(a,b)$ for every $k\in\N$, which contradicts
-$\sup|p(a,\cdot)|<\infty$ unless $p(a,\cdot)\equiv0$.
-\end{proof}
-
-\begin{corollary}\label{cor:sel-doubling}
-The diagonal instance of the scalar-action law suffices, given boundedness in $b$: the
-identity $a^{2b}=a^{b}\cdot a^{b}$, transported to rank $2+t$, is already the whole
-selection axiom, and the rest of $a^{b+b'}=a^{b}a^{b'}$ is redundant.
-\end{corollary}
-
-% Source: wobble_selection.md Sec. 3: hypothesis (Lambda), written (H) here, Lemmas C.0, C.1,
-% Propositions C.2 and C.3, Remarks C.4, C.5.
-The last axiom is the one that connects this section to
-Section~\ref{sec:char}. It carries a standing hypothesis, which is a genuine restriction
-and not boilerplate:
-\begin{itemize}[leftmargin=2.6em,topsep=2pt]
-  \item[$(\mathrm{H})$] $\Phi(ab)=b\,\Phi(a)$ for every $(a,b)$ with $a^{b}=ab$, that is,
-  the canonical continuation itself preserves the second-strip locus $\lociB$.
-\end{itemize}
-For $\Phiq(x)=(1-q)x+q\ln x$ with $q\in(0,1]$ one has $\Phiq(ab)=b\Phiq(a)$ if and only
-if $\ln(ab)=b\ln a$, that is $a^{b}=ab$, so $(\mathrm{H})$ holds; for a generator outside
-$\operatorname{span}\{x,\ln x\}$ the canonical continuation already fails to preserve
-$\lociB$, and locus preservation is then incompatible with $p\equiv0$ rather than merely
-insufficient for it.
-
-\begin{proposition}\label{prop:locus-analytic}
-Assume $(\mathrm{H})$ and let $N$ satisfy $N(a,b)=ab$ whenever $a^{b}=ab$.
-\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em,topsep=2pt]
-  \item Locus preservation alone does not force $p\equiv0$, even with monotonicity,
-  real-analyticity and boundedness in $b$ and $C^{\infty}$ smoothness in both variables:
-  for a nonzero bump $g\in C^{\infty}(\R)$ with $\operatorname{supp}g\subset(0,1)$ the
-  wobble $p(a,b):=\varepsilon\,g(a)\sin(2\pi b)$ vanishes identically on $\lociB$.
-  \item If $p(\cdot,b)$ is continuous at $a=1$ for each $b$, then $p(1,b)=0$ for all $b$.
-  If $p(\cdot,b)$ is real-analytic on all of $\Rpos$ for each $b$, then $p\equiv0$ and
-  $N=M^{\Phi}$; real-analyticity only near $a=1$ gives $p(\cdot,b)\equiv0$ only on that
-  neighbourhood.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-Write $\lociB=\{b=1\}\cup\{(\ell(b),b):b>0,\ b\neq1\}$, where $\ell(b)=b^{1/(b-1)}$ is the
-unique positive solution of $a^{b-1}=b$. Since $\ln\ell(b)=\ln b/(b-1)>0$ we have
-$\ell(b)>1$ for $b\neq1$; and with $\psi(b)=\ln b/(b-1)$ the numerator of
-$\psi'(b)=\bigl(1-\tfrac1b-\ln b\bigr)/(b-1)^{2}$ is negative for $b\neq1$, so $\psi$
-decreases strictly from $+\infty$ at $0^{+}$ to $0$ at $\infty$. Hence $\ell$ is strictly
-decreasing on each of $(0,1)$ and $(1,\infty)$, with $\ell(0^{+})=\infty$,
-$\ell(1^{\pm})=e$, $\ell(\infty)=1$, so its range is exactly $(1,\infty)\setminus\{e\}$:
-$(e,\infty)$ on $(0,1)$ and $(1,e)$ on $(1,\infty)$, with $e$ the omitted limit. For fixed
-$b>0$ the points $\ell(b+n)$, $n\ge1$, are then distinct, lie in $(1,e)$ and decrease to
-$1$ from above.
-
-(1) Every point of $\lociB$ with $b\neq1$ has $a=\ell(b)>1$, where $g=0$, and on
-$\{b=1\}$ we have $\sin(2\pi b)=0$; so $p=0$ on $\lociB$, and by $(\mathrm{H})$ the
-resulting $N$ equals $ab$ there. For $\varepsilon$ small and $\operatorname{supp}g$
-inside a compact subinterval of $\{\Phi\neq0\}$,
-$\partial_b\Phi(N(a,b))=\Phi(a)+2\pi\varepsilon g(a)\cos(2\pi b)$ is bounded away from
-$0$, so $b\mapsto N(a,b)$ is strictly monotone wherever $\Phi(a)\neq0$.
-
-(2) Fix $b>0$. For every integer $n\ge1$ we have $b+n>1$, so $(\ell(b+n),b+n)\in\lociB$
-and locus preservation with $(\mathrm{H})$ gives $p\bigl(\ell(b+n),b+n\bigr)=0$; periodicity
-in the second argument turns this into $p\bigl(\ell(b+n),b\bigr)=0$. The points
-$\ell(b+n)$ converge to $1$ from above, so continuity at $a=1$ gives $p(1,b)=0$, and if
-$p(\cdot,b)$ is real-analytic its zero set has an accumulation point interior to
-$\Rpos$, so the identity theorem propagates the vanishing along the connected domain of
-analyticity, and no further.
-\end{proof}
-
-The obstruction in part (1) is a smooth-bump phenomenon: locus preservation, read through
-periodicity in $b$, is a sequence of constraints accumulating at $a=1$, and a
-$C^{\infty}$ wobble can vanish on that sequence and nowhere else while a real-analytic one
-cannot. Nothing about the $b$-dependence repairs it --- the counterexample is monotone,
-analytic and bounded in $b$ --- so the repair must constrain the dependence on the base.
-The resulting axiom is global in $a$ and local in $b$, complementary to
-Theorems~\ref{thm:bohr-mollerup} and \ref{thm:kneser}; and the $(\mathrm{H})$ slot is not
-free, restricting the generator to $\operatorname{span}\{x,\ln x\}$, exactly the class
-singled out in Section~\ref{sec:char}.
-
-\subsection{Summary, and what happens one rank higher}
+Proposition~\ref{prop:wobble-counterexample} showed that the hyperoperation recursion does
+not determine the second strip: the freedom is a $1$-periodic wobble, excluded in
+Section~\ref{sec:nogo} by the scalar-action law \eqref{eq:nogo-scalaraction}. What else
+will do the job is answered by Table~\ref{tab:selection}, from which two things should be
+read off first. The cheapest axiom is the diagonal scalar action of
+Theorem~\ref{thm:doubling}, one identity plus boundedness, proved in three lines; and the
+axioms that succeed are of four incomparable kinds --- real-variable, complex-analytic,
+algebraic and geometric --- while several plausible candidates, notably convexity of the
+continuation itself, fail.
 
 % Source: wobble_selection.md Sec. 5 implication diagram and Sec. 7 summary table.
-Table~\ref{tab:selection} collects the outcome. Write $\mathbf 0$ for the conclusion
-$p\equiv0$, and ``reg.'' for any one of: continuous, measurable, locally bounded,
-monotone on an interval.
-
 \begin{table}[htbp]
 \centering\small
 \begin{tabular}{@{}lll@{}}
@@ -368,46 +43,299 @@ the same, plus analyticity in $a$ on $\Rpos$ & yes
   & Prop.~\ref{prop:locus-analytic}(2) \\
 \bottomrule
 \end{tabular}
-\caption{Which axioms select the canonical second-strip continuation.}
+\caption{Which axioms select the canonical second-strip continuation. $\mathbf 0$ is the
+conclusion $p\equiv0$; ``reg.'' is any of continuity, measurability, local boundedness or
+monotonicity on an interval.}
 \label{tab:selection}
 \end{table}
 
+\subsection{Wobble coordinates}
+
+% Source: wobble_selection.md Definitions 0.1-0.3.
+Fix a generator $\Phi:X\to I$ as in Definition~\ref{def:nogo-generator} and suppress the
+strip parameter; one returns to the family setting by taking $\Phi:=\Phi_t$ and replacing
+$p$ by $t(1-t)p$, a positive multiple preserving every hypothesis below. A
+\emph{second-strip continuation} is a map $N:X\times X\to X$ with
+\begin{equation}\label{eq:sel-recursion}
+  N(a,b+1)=A^{\Phi}\bigl(a,N(a,b)\bigr)\quad(a,b>0),\qquad N(a,1)=a\quad(a>0).
+\end{equation}
+Writing $F_a(b):=\Phi\bigl(N(a,b)\bigr)$, this says $F_a(b+1)=F_a(b)+\Phi(a)$, that is
+\begin{equation}\label{eq:sel-wobble}
+  \Phi\bigl(N(a,b)\bigr)=b\,\Phi(a)+p(a,b),\qquad p(a,b+1)=p(a,b),\qquad p(a,1)=0,
+\end{equation}
+and conversely every such $p$ gives a continuation provided $b\Phi(a)+p(a,b)\in I$,
+automatic for Construction A. We call $p$ the \emph{wobble} and $p\equiv0$ the
+\emph{canonical}, or scalar-action, continuation $N=M^{\Phi}$. Since $p(a,\cdot)$ is
+$1$-periodic with $p(a,n)=0$ for $n\in\Z$, all continuations agree with $M^{\Phi}$ at every
+integer height, which is why the recursion cannot see the wobble. Any two axioms forcing
+$p\equiv0$ are therefore equivalent \emph{as selection axioms}, differing only in the side
+regularity they need, and a growth condition in $b$ is empty.
+
+\subsection{Convexity in the generator coordinate}
+
+The engine is the following folklore fact, for which we include the short proof; see
+\cite[Ch.~II]{kuczma1968} for the periodic-convex circle of ideas.
+
+% Source: wobble_selection.md Lemma 1.1. Lean: Hyperops.periodic_convexOn_const.
+\begin{lemma}\label{lem:sel-periodic}
+Let $p:\R\to\R$ be $1$-periodic and convex on an interval $J\subseteq\R$ of length
+$|J|>1$. Then $p$ is constant.\footnote{Machine-checked as
+\lean{Hyperops.periodic\_convexOn\_const}, on the open interval.}
+\end{lemma}
+
+\begin{proof}
+On the interior $(c,c+\ell)$, $\ell=|J|>1$, the right derivative $p'_+$ exists and is
+nondecreasing. Fix $x\in(c,c+\ell-1)$, nonempty as $\ell>1$; periodicity gives
+$p'_+(x+1)=p'_+(x)$, and $p'_+$ nondecreasing on $[x,x+1]$ with equal endpoint values is
+constant there. These intervals form an overlapping chain covering $(c,c+\ell)$, so $p$ is
+affine there, and $p(x)=p(x+1)$ forces the slope to vanish. Thus $p$ is constant on an
+interval of length $>1$, into which every real has an integer translate.
+\end{proof}
+
+Part (1) of the next theorem is then immediate, and the reader should calibrate
+accordingly: it is the constant-inhomogeneity case of Krull's theorem \cite{krull1948}, in
+the form surveyed by Marichal and Zena\"idi \cite{marichal2022} --- for $g$ eventually
+convex or concave with $g(x+1)-g(x)\to0$, $\Delta f=g$ has exactly one eventually convex or
+concave solution up to a constant, and $g\equiv\Phi(a)$ qualifies trivially --- sharper only
+in needing convexity on one bounded interval of length $>1$. The contributions are part
+(2), closing the unit-length gap under a single point of one-sided differentiability, and
+part (4) of Proposition~\ref{prop:sharpness}. We keep the name Bohr--Mollerup for the shape
+of the result alone: in additive form that theorem selects $\ln\Gamma$ as the unique convex
+solution of $\Delta f=\ln x$ \cite{artin1964}, whereas here the inhomogeneity is constant,
+so the canonical solution is $\Phi$-affine, not merely $\Phi$-convex.
+
+% Source: wobble_selection.md Theorem A. Lean: Hyperops.theoremA_selection.
+\begin{theorem}\label{thm:bohr-mollerup}
+Let $N$ be a second-strip continuation with wobble $p$, fix $a>0$, and put
+$F_a(b)=\Phi(N(a,b))=b\Phi(a)+p(a,b)$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em,topsep=2pt]
+  \item If $F_a$ is convex \emph{or} concave on some interval $J\subseteq(0,\infty)$ with
+  $|J|>1$, then $p(a,\cdot)\equiv0$, that is $N(a,b)=\Phi^{-1}(b\Phi(a))$ for every
+  $b>0$.
+  \item If $F_a$ is convex or concave on a closed interval $[c,c+1]\subset(0,\infty)$
+  \emph{and} is differentiable at $c$ or at $c+1$, then $p(a,\cdot)\equiv0$.
+\end{enumerate}
+Consequently the following are equivalent: $p(a,\cdot)\equiv0$; $F_a$ affine; $F_a$
+convex on $(0,\infty)$; $F_a$ concave on $(0,\infty)$; $F_a$ convex on $[B,\infty)$ for
+some $B>0$; $F_a$ convex on some interval of length
+$>1$.\footnote{Machine-checked as \lean{Hyperops.theoremA\_selection}, together with the
+concave case and the wobble form.}
+\end{theorem}
+
+\begin{proof}
+(1) $p(a,\cdot)=F_a-\Phi(a)\,\mathrm{id}$ is convex or concave on $J$, being such a
+function minus an affine one, and is $1$-periodic; Lemma~\ref{lem:sel-periodic} applied to
+$p$ or $-p$ makes it constant, and $p(a,1)=0$ makes the constant $0$. (2) Write
+$p:=p(a,\cdot)$, convex on $[c,c+1]$, and suppose $p$ is differentiable at $c+1$. Convexity
+gives $p'_+(c)\le p'_+(x)\le p'_-(c+1)$ on $(c,c+1)$, periodicity $p'_+(c)=p'_+(c+1)$, and
+differentiability $p'_+(c+1)=p'_-(c+1)$; so the sandwich collapses and $p'_+$ is a finite
+constant on $[c,c+1)$. Then $p$ is affine on $[c,c+1]$ and $p(c)=p(c+1)$ forces slope $0$,
+so $p$ is constant on an interval of length $1$, hence on $\R$, hence $\equiv p(a,1)=0$.
+Differentiability at $c$ is symmetric, and the concave case follows from $p\mapsto-p$.
+\end{proof}
+
+\begin{corollary}\label{cor:sel-selection}
+$M^{\Phi}(a,b)=\Phi^{-1}(b\Phi(a))$ is the unique $\Phi$-convex solution of
+\eqref{eq:sel-recursion}, equivalently the unique $\Phi$-concave, equivalently the unique
+$\Phi$-affine one; and Theorem~\ref{thm:stationary} holds for every $\Phi$-convex
+continuation, provided the axiom is imposed for a set of $t$ accumulating at the endpoint
+under study, since the repair needs $\dot p\equiv0$ and not merely $p_t\equiv0$ for one $t$.
+\end{corollary}
+
+\subsection{Sharpness}
+
+% Source: wobble_selection.md Propositions A.4, A.5, A.8, A.9, B and Remark A.10.
+% Lean: Hyperops.exists_nonzero_wobble_convexOn_Icc for part (1).
+\begin{proposition}\label{prop:sharpness}
+Each of the following weakenings of Theorem~\ref{thm:bohr-mollerup} fails.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em,topsep=2pt]
+  \item \emph{Length exactly $1$, without regularity.} For $\varepsilon>0$,
+  $p(b):=\varepsilon\bigl(\{b\}^{2}-\{b\}\bigr)$, with $\{\cdot\}$ the fractional part,
+  is $1$-periodic, vanishes at every integer, is convex on the closed interval $[1,2]$,
+  and is not identically $0$; it is continuous but not differentiable at integers, with
+  $p'(1^-)=+\varepsilon=-p'(1^+)$, the failure that
+  Theorem~\ref{thm:bohr-mollerup}\textup{(2)} excludes.\footnote{Machine-checked as
+  \lean{Hyperops.exists\_nonzero\_wobble\_convexOn\_Icc}.}
+  \item \emph{Length $<1$.} For $K\in\N$ put
+  $p_K(b):=\varepsilon\bigl(\cos^{2K}(\pi b)-1\bigr)$. Then $p_K$ is real-analytic,
+  $1$-periodic, vanishes at every integer, is not identically $0$, and $p_K''(b)\ge0$
+  exactly when $|\sin(\pi b)|\ge(2K)^{-1/2}$, so $p_K$ is convex precisely on
+  $[\delta_K,1-\delta_K]$ modulo $1$, with
+  $\delta_K=\pi^{-1}\arcsin\bigl((2K)^{-1/2}\bigr)$, an interval of length
+  $1-2\delta_K\uparrow1$. Hence for every $\ell<1$ some nonzero wobble is $\Phi$-convex
+  on an interval of length $\ell$.
+  \item \emph{Midpoint convexity.} Let $\eta:\R\to\R$ be Hamel-additive with $\eta(1)=0$
+  and $\eta\not\equiv0$. Then $\eta$ is $1$-periodic, vanishes at every integer and is
+  midpoint-affine, hence midpoint-convex and midpoint-concave on $\R$; if $I=\R$ it is a
+  legitimate nonzero wobble. Being additive it also satisfies the full scalar-action law
+  \eqref{eq:nogo-scalaraction}, so that law too needs a regularity side-condition, whereas
+  genuine convexity needs none. Under measurability, continuity at a point or local
+  boundedness above on a subinterval, midpoint convexity on an interval of length $>1$
+  becomes convexity by Bernstein--Doetsch \cite{bernsteindoetsch1915}, and
+  Theorem~\ref{thm:bohr-mollerup}\textup{(1)} applies.
+  \item \emph{Convexity of $N$ itself: the axiom must be imposed in the generator
+  coordinate.} Take $\Phi=\ln$ and
+  \[
+    \varepsilon(a):=\frac{1}{100}\cdot\frac{(\ln a)^2}{1+(\ln a)^2},
+    \qquad
+    N(a,b)=a^{b}e^{\varepsilon(a)\sin(2\pi b)} .
+  \]
+  Then $N$ is a second-strip continuation with wobble
+  $p(a,b)=\varepsilon(a)\sin(2\pi b)\not\equiv0$, and $b\mapsto N(a,b)$ is convex on all
+  of $\R$ for every $a>0$, while for every $a\neq1$ the map $b\mapsto\Phi(N(a,b))$ is
+  convex on no interval of length $>1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) On $[1,2]$ the function is $\varepsilon\bigl((b-1)^2-(b-1)\bigr)$. (2) With
+$g=\cos^{2K}(\pi b)$, $(\ln g)'=-2K\pi\tan(\pi b)$ and $(\ln g)''=-2K\pi^2\sec^2(\pi b)$
+give $g''=g\pi^{2}\bigl(4K^{2}\tan^{2}(\pi b)-2K\sec^{2}(\pi b)\bigr)$, so $g''\ge0$ if and
+only if $2K\sin^{2}(\pi b)\ge1$; for the last clause take
+$K>\bigl(2\sin^{2}(\pi(1-\ell)/2)\bigr)^{-1}$. (3) Extend a $\Q$-basis of $\R$ containing
+$1$, send $1\mapsto0$ and another basis vector to $1$ \cite[\S2.1]{aczel1966}. (4) Write
+$N=e^{F}$, $F(b)=bL+\varepsilon\sin(2\pi b)$, $L:=\ln a$, so $N''=(F''+F'^{2})N$ and
+convexity of $N$ reads
+$(L+2\pi\varepsilon\cos2\pi b)^{2}\ge4\pi^{2}\varepsilon\sin2\pi b$; for
+$2\pi\varepsilon<|L|$ it suffices that $(|L|-2\pi\varepsilon)^{2}\ge4\pi^{2}\varepsilon$,
+which the stated $\varepsilon(a)$ gives, the two sides being $\ge0.87L^{2}$ and
+$\le0.40L^{2}$ for $|L|\le1$ and $\ge0.87$, $\le0.40$ for $|L|>1$. At $a=1$ the wobble
+vanishes; for $a\neq1$, $F''(b)=-4\pi^{2}\varepsilon\sin(2\pi b)$ changes sign in every
+period.
+\end{proof}
+
+The threshold $\ell>1$ is therefore not attained, and length exactly $1$ plus
+differentiability at one endpoint is what repairs it. Part (4) is the one to keep in mind:
+with $N=\Phi^{-1}\circ F$, the nonlinearity of $\Phi^{-1}$ lets $F'^{2}\ge0$ absorb a
+negative $F''$, so convexity of the continuation itself is the wrong axiom and convexity
+must be imposed in the generator coordinate; at $\Phi=\mathrm{id}$ the two coincide.
+
+\subsection{A Kneser-type theorem, the doubling law, and the locus}
+
+% Source: wobble_selection.md Lemma B.0, Theorem B, Corollary B.1, Remark B.3.
+\begin{theorem}\label{thm:kneser}
+Let $N$ be a second-strip continuation, fix $a>0$, and suppose $p(a,\cdot)$ has a
+$1$-periodic entire extension $g$; write $M(y):=\sup_{0\le x\le1}|g(x+iy)|$ and
+$\bar S:=\{0\le\operatorname{Re}b\le1\}$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em,topsep=2pt]
+  \item if $g$ is bounded on $\bar S$, then $p(a,\cdot)\equiv0$;
+  \item if $g$ is bounded on the upper half-strip
+  $\bar S^{+}=\bar S\cap\{\operatorname{Im}b\ge0\}$, or on the lower one, then
+  $p(a,\cdot)\equiv0$;
+  \item if $\liminf_{y\to-\infty}M(y)e^{-2\pi|y|}=0$, then $p(a,\cdot)\equiv0$;
+  \item if $M(y)=O\bigl(e^{2\pi|y|}\bigr)$, then
+  $p(a,b)=A(a)\bigl(\cos2\pi b-1\bigr)+B(a)\sin2\pi b$ for real $A(a),B(a)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) and (2) are Liouville and half-strip standards: $\C=\bigcup_n(\bar S+n)$ and $|g|$ is
+$1$-periodic, so a bound on $\bar S$ bounds $g$ on $\C$, Liouville makes it constant and
+$g(1)=0$ makes it $0$; and $h(z):=\overline{g(\bar z)}$ is entire and agrees with $g$ on
+$\R$, so $h\equiv g$ and $|g(\bar z)|=|g(z)|$, whence a bound on $\bar S^{+}$ is one on
+$\bar S$. For (3) and (4), $w\mapsto g\bigl(\tfrac{\log w}{2\pi i}\bigr)$ is holomorphic on
+$\C^{\ast}$, so $g(z)=\sum_{n}c_ne^{2\pi inz}$ with
+$c_n=\int_0^{1}g(x+iy)e^{-2\pi in(x+iy)}dx$ for every $y$ and $|c_n|\le M(y)e^{2\pi ny}$.
+In (3), for $n\ge1$ and $y<0$ the bound is $M(y)e^{-2\pi|y|}$, so the hypothesis gives
+$c_n=0$ for $n\ge1$, and reality gives $c_{-n}=\overline{c_n}$, so $g\equiv c_0=g(1)=0$. In
+(4), $|c_n|\le Ce^{-2\pi y}e^{2\pi ny}=Ce^{2\pi(n-1)y}\to0$ as $y\to-\infty$ for $n\ge2$,
+so $c_n=0$ for $|n|\ge2$ and $g(0)=0$ gives $c_0=-2\operatorname{Re}(c_1)$.
+\end{proof}
+
+The growth order is sharp. For $g(z)=\sin(2\pi z)$ one has $M(y)=\cosh(2\pi y)$, so that
+$M(y)e^{-2\pi|y|}\to\frac12$ and this bounded real-analytic nonzero wobble sits at the
+threshold of part (3), which therefore cannot be weakened to $M(y)=O(e^{2\pi|y|})$; by part
+(4) the threshold wobbles are exactly the first harmonics, so the counterexample of
+Proposition~\ref{prop:wobble-counterexample} is extremal in this scale. Since $p(a,n)=0$
+for $n\in\N$ one may also bypass periodicity and invoke Carlson's theorem
+\cite[Thm.~9.2.1]{boas1954}, of sharp type $\pi$ with $\sin(\pi z)$ extremal; periodicity
+doubles the admissible type to $2\pi$.
+
+% Source: wobble_selection.md Theorem D.3, Corollary D.4, Proposition D.1.
+% Lean: Hyperops.doubling_bounded_zero.
+\begin{theorem}\label{thm:doubling}
+Suppose $p(a,\cdot)$ is bounded --- automatic if it is continuous, since it is
+$1$-periodic --- and that the single identity
+$N(a,2b)=A^{\Phi}\bigl(N(a,b),N(a,b)\bigr)$ holds for all $b>0$. Then
+$p(a,\cdot)\equiv0$.\footnote{Machine-checked as
+\lean{Hyperops.doubling\_bounded\_zero}.}
+\end{theorem}
+
+\begin{proof}
+The identity is the case $b'=b$ of \eqref{eq:nogo-scalaraction}, and in the coordinates
+\eqref{eq:sel-wobble} it reads $p(a,2b)=2p(a,b)$; iterating gives
+$p(a,2^{k}b)=2^{k}p(a,b)$ for every $k\in\N$, which contradicts
+$\sup|p(a,\cdot)|<\infty$ unless $p(a,\cdot)\equiv0$.
+\end{proof}
+
+So the identity $a^{2b}=a^{b}\cdot a^{b}$, transported to rank $2+t$, is already the whole
+selection axiom, and the rest of $a^{b+b'}=a^{b}a^{b'}$ is redundant.
+
+% Source: wobble_selection.md Sec. 3: hypothesis (Lambda), written (H) here, Lemmas C.0, C.1,
+% Propositions C.2 and C.3, Remarks C.4, C.5.
+The last axiom connects this section to Section~\ref{sec:char}. It carries the standing
+hypothesis $(\mathrm{H})$, a genuine restriction: $\Phi(ab)=b\,\Phi(a)$ whenever $a^{b}=ab$,
+that is, the canonical continuation preserves $\lociB$. For $\Phiq$ with $q\in(0,1]$ this
+holds, $\Phiq(ab)=b\Phiq(a)$ being equivalent to $\ln(ab)=b\ln a$; for a generator outside
+$\operatorname{span}\{x,\ln x\}$ it fails, and locus preservation is then incompatible with
+$p\equiv0$ rather than insufficient for it.
+
+\begin{proposition}\label{prop:locus-analytic}
+Assume $(\mathrm{H})$ and let $N$ satisfy $N(a,b)=ab$ whenever $a^{b}=ab$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em,topsep=2pt]
+  \item Locus preservation alone does not force $p\equiv0$, even with monotonicity,
+  real-analyticity and boundedness in $b$ and $C^{\infty}$ smoothness in both variables:
+  for a nonzero bump $g\in C^{\infty}(\R)$ with $\operatorname{supp}g\subset(0,1)$ the
+  wobble $p(a,b):=\varepsilon\,g(a)\sin(2\pi b)$ vanishes identically on $\lociB$.
+  \item If $p(\cdot,b)$ is continuous at $a=1$ for each $b$, then $p(1,b)=0$ for all $b$.
+  If $p(\cdot,b)$ is real-analytic on all of $\Rpos$ for each $b$, then $p\equiv0$ and
+  $N=M^{\Phi}$; real-analyticity only near $a=1$ gives $p(\cdot,b)\equiv0$ only on that
+  neighbourhood.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $\lociB=\{b=1\}\cup\{(\ell(b),b):b\neq1\}$ with $\ell(b)=b^{1/(b-1)}$, the unique
+positive solution of $a^{b-1}=b$. Since $\psi(b):=\ln b/(b-1)>0$ has
+$\psi'(b)=\bigl(1-\frac1b-\ln b\bigr)/(b-1)^{2}<0$ for $b\neq1$, $\ell$ decreases strictly
+on each of $(0,1)$, $(1,\infty)$ with $\ell(0^{+})=\infty$, $\ell(1^{\pm})=e$,
+$\ell(\infty)=1$; so for fixed $b$ the points $\ell(b+n)$, $n\ge1$, are distinct, lie in
+$(1,e)$ and decrease to $1$. (1) Every point of $\lociB$ with $b\neq1$ has $a=\ell(b)>1$,
+where $g=0$, and $\sin(2\pi b)=0$ on $\{b=1\}$; so $p=0$ on $\lociB$ and $N=ab$ there by
+$(\mathrm{H})$. For $\varepsilon$ small and $\operatorname{supp}g$ in a compact subinterval
+of $\{\Phi\neq0\}$, $\partial_b\Phi(N(a,b))=\Phi(a)+2\pi\varepsilon g(a)\cos(2\pi b)$ is
+bounded away from $0$, so $b\mapsto N(a,b)$ is strictly monotone where $\Phi(a)\neq0$.
+(2) Fix $b>0$; each $(\ell(b+n),b+n)$ lies on $\lociB$, so $p(\ell(b+n),b+n)=0$, and
+periodicity gives $p(\ell(b+n),b)=0$. As $\ell(b+n)\to1^{+}$, continuity at $a=1$ gives
+$p(1,b)=0$; and if $p(\cdot,b)$ is real-analytic its zero set has an interior accumulation
+point, so the identity theorem propagates the vanishing along the connected domain of
+analyticity, and no further.
+\end{proof}
+
+The obstruction in part (1) is a smooth-bump phenomenon: locus preservation, read through
+periodicity in $b$, is a sequence of constraints accumulating at $a=1$, and a $C^{\infty}$
+wobble can vanish on that sequence and nowhere else while a real-analytic one cannot. The
+repair must therefore constrain the base. The resulting axiom is global in $a$ and local in
+$b$, complementary to Theorems~\ref{thm:bohr-mollerup} and \ref{thm:kneser}, and
+$(\mathrm{H})$ is not free: it restricts the generator to
+$\operatorname{span}\{x,\ln x\}$, the class of Section~\ref{sec:char}.
+
 % Source: wobble_selection.md Sec. 6 (Remark E), E.1-E.4.
 \begin{remark}\label{rem:rank3}
-At the third strip the freedom reappears in a different form. Let $T$ satisfy
-$T(a,h+1)=N\bigl(a,T(a,h)\bigr)$, $T(a,1)=a$, and write $f_a:=N(a,\cdot)$. Solutions
-correspond to Abel functions of $f_a$: if $\chi$ is injective with
-$\chi(f_a(y))=\chi(y)+1$ then $T(a,h)=\chi^{-1}\bigl(\chi(a)+h-1\bigr)$ solves the
-recursion, and two Abel functions of the same $f_a$ differ by post-composition with a map
-commuting with the unit shift, so $\widetilde T(a,h)=T\bigl(a,h+\sigma_a(h)\bigr)$ with
-$\sigma_a$ $1$-periodic, $\sigma_a(1)=0$, $\sigma_a'>-1$. This is Szekeres's objection to
-Kneser, quoted by Trappmann and Kouznetsov \cite{trappmann2011}; third-strip
-compatibility therefore does not constrain $p$.
-
-Two structural differences explain why the mechanisms above do not transfer. At the
-second strip the freedom is additive in a coordinate handed to us in advance, and the
-canonical solution is $\Phi$-affine, which is exactly what
-Theorem~\ref{thm:bohr-mollerup} exploits; at the third strip the analogous coordinate is
-the Abel function itself, so ``$\chi$-convexity'' is circular, and by
-Proposition~\ref{prop:sharpness}(4) plain convexity is the wrong currency when the
-coordinate change is nonlinear. And at the second strip there is an algebraic selection,
-the scalar action, of which by Theorem~\ref{thm:doubling} only the diagonal is needed;
-tetration satisfies no exponent law, so no algebraic selection is available there. This
-is the structural reason the classical answer at rank $3$ is complex-analytic
-\cite{kneser1950,kouznetsov2009,paulsen2017}.
-
-The situation is nevertheless not that convexity stops working. Hooshmand
-\cite{hooshmand2006} proved that a continuous $f:(-2,\infty)\to\R$ with
-$f(x)=e^{f(x-1)}$ for $x>-1$, $f(0)=1$, differentiable and convex on $(-1,0)$ with
-$f'(0^-)\le f'(0^+)$, is the piecewise ``ultra exponential'' --- which is $C^{1}$ and
-\emph{not} real-analytic. That is precisely the shape of
-Theorem~\ref{thm:bohr-mollerup}(2): unit-interval convexity plus one endpoint-derivative
-condition. The difference is what the axiom selects. At rank $2$ it selects the canonical
-analytic object $M^{\Phi}$; at rank $3$ the same shape of axiom selects a non-analytic
-one. Convexity is thus a good selector exactly when the canonical solution is affine in
-the available coordinate, which is the situation at rank $2$ and not at rank $3$.
-Consequently a Kneser-type normalization is not needed at rank $2+t$, where convexity
-does the job with no complex-analytic machinery, and becomes genuinely necessary only
-from rank $3+t$ --- not because convexity fails to select there, but because it selects
-the wrong branch.
+At the third strip the freedom reappears as Abel-function non-uniqueness: solutions of
+$T(a,h+1)=N(a,T(a,h))$, $T(a,1)=a$ are $T(a,h)=\chi^{-1}(\chi(a)+h-1)$ for $\chi$ an Abel
+function of $N(a,\cdot)$, and two such differ by a unit-shift-commuting map, giving
+$\widetilde T(a,h)=T(a,h+\sigma_a(h))$, $\sigma_a$ $1$-periodic with $\sigma_a(1)=0$,
+$\sigma_a'>-1$ --- Szekeres's objection to Kneser \cite{trappmann2011}. Neither mechanism
+above transfers: the analogous coordinate is now the Abel function itself, so
+``$\chi$-convexity'' is circular and by Proposition~\ref{prop:sharpness}(4) plain convexity
+is the wrong currency, while tetration satisfies no exponent law, so
+Theorem~\ref{thm:doubling} has no analogue; hence the classical answer there is
+complex-analytic \cite{kneser1950,kouznetsov2009,paulsen2017}. Convexity does not stop
+working, though. Hooshmand \cite{hooshmand2006} showed that continuity, $f(x)=e^{f(x-1)}$,
+$f(0)=1$ and convexity on $(-1,0)$ with $f'(0^-)\le f'(0^+)$ select the piecewise ``ultra
+exponential'', $C^1$ and \emph{not} real-analytic --- the shape of
+Theorem~\ref{thm:bohr-mollerup}(2), selecting a non-analytic object. Convexity is a good
+selector exactly when the canonical solution is affine in the available coordinate, as at
+rank $2$ and not at rank $3$.
 \end{remark}

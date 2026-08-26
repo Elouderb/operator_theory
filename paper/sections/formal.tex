@@ -5,70 +5,59 @@
 The results of Sections \ref{sec:prelim}--\ref{sec:selection} that admit a self-contained
 statement have been formalized in Lean 4 \cite{lean4} against Mathlib \cite{mathlib2020}
 (pinned at \lean{v4.34.0-rc2}), in a package named \lean{Hyperops}. Table \ref{tab:lean}
-maps each informal result to its Lean declaration and records the scope of the formal
-statement. Declarations are listed without their namespace prefix: the first two rows
-live in \lean{Hyperops.Char}, the third in \lean{Hyperops.RankFlow}, and the rest in
+maps each theorem-level result to its Lean declaration and records the scope of the formal
+statement; auxiliary lemmas inside those proofs are formalized as well but are not listed.
+Declarations are given without their namespace prefix: the characterization row lives in
+\lean{Hyperops.Char}, the rank-flow row in \lean{Hyperops.RankFlow}, and the rest in
 \lean{Hyperops}.\footnote{The Lean sources use the Unicode identifiers \lean{Phi} and
 \lean{alpha} written as the Greek letters themselves; we transliterate them here.}
-
-Every theorem named in Table \ref{tab:lean} was checked with \lean{\#print axioms} and
-depends only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} --- the
-three standard axioms of Lean's kernel. No file listed as certified contains a
-\lean{sorry}, and no result is proved modulo an unproved auxiliary statement.
+Every theorem named in the table was checked with \lean{\#print axioms} and depends only
+on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. No file listed as
+certified contains a \lean{sorry}, and no result is proved modulo an unproved auxiliary
+statement.
 
 \begin{table}[H]
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}p{0.29\textwidth}p{0.28\textwidth}p{0.37\textwidth}@{}}
+\begin{tabular}{@{}p{0.26\textwidth}p{0.28\textwidth}p{0.40\textwidth}@{}}
 \toprule
 Informal result & Lean declaration & Scope note \\
 \midrule
 Theorem \ref{thm:char} (characterization) &
-\lean{theorem4}, \lean{transport} &
+\lean{theorem4}, \lean{transport}, \lean{residual\_}\allowbreak\lean{ne\_zero} &
 Real-analyticity is assumed on all of $\Rpos$; the variant assuming it only near
 $[1,\infty)$ is not separately formalized \\
-Residual estimate in its proof &
-\lean{residual\_}\allowbreak\lean{ne\_zero} &
-Stated in the $\sigma = \ln x$ variable \\
+Theorem \ref{thm:stationary} (stationarity) &
+\lean{tangent\_}\allowbreak\lean{vanishes}, \lean{L\_eq\_zero\_iff\_log}, \lean{R\_eq\_zero\_iff} &
+Stated with clock speeds $\lambda,\mu$; no regularity on $\Ltan$, $\Rtan$; in the Cauchy
+step only the continuity case \\
 Theorem \ref{thm:nogo} (no rank flow) &
 \lean{no\_rank\_flow} &
 (F4) in Lipschitz form; the model space is an arbitrary normed space with separating
 evaluations \\
-Theorem \ref{thm:stationary} (stationarity) &
-\lean{tangent\_}\allowbreak\lean{vanishes} &
-Stated with clock speeds $\lambda,\mu$; no regularity on $\Ltan$, $\Rtan$ \\
-Tangent kernels; Cauchy step &
-\lean{L\_eq\_zero\_iff\_log}, \lean{R\_eq\_zero\_iff}, \lean{log\_of\_}\allowbreak\lean{continuous} &
-Only the continuity case; the constant is identified as $u(e)$ \\
-Theorem \ref{thm:bohr-mollerup} (convexity selects) &
-\lean{theoremA\_}\allowbreak\lean{selection}, \lean{periodic\_}\allowbreak\lean{convexOn\_const} &
-Pointwise in $a$ (no $q$ occurs); the interval is open of length $>1$ \\
-Proposition \ref{prop:sharpness} (sharpness) &
+Theorem \ref{thm:bohr-mollerup} (convexity selects), Proposition \ref{prop:sharpness} &
+\lean{theoremA\_}\allowbreak\lean{selection}, \lean{periodic\_}\allowbreak\lean{convexOn\_const},
 \lean{exists\_nonzero\_}\allowbreak\lean{wobble\_convexOn\_Icc} &
-Length exactly $1$, closed interval \\
+Pointwise in $a$ (no $q$ occurs); the interval is open of length $>1$, and the sharpness
+example has length exactly $1$ on a closed interval \\
 Theorem \ref{thm:doubling} (doubling law) &
 \lean{doubling\_}\allowbreak\lean{bounded\_zero} &
 Boundedness as $\exists M,\ |p| \le M$ \\
-Lemma \ref{lem:degeneracy} (degeneracy) &
-\lean{first\_strip\_}\allowbreak\lean{degenerate}, \lean{second\_strip\_}\allowbreak\lean{degenerate} &
-Generator level; the second needs only $a>0$ \\
-Corollary \ref{cor:twotwo} ($2\,[r]\,2 = 4$) &
-\lean{two\_two\_four}, \lean{A\_two\_two}, \lean{M\_two\_two} &
-Operation level for $q \in (0,1)$, through injectivity of $\Phiq$ \\
-Theorem \ref{thm:closedforms} (closed forms) &
-\lean{Phi\_inv}, \lean{A}, \lean{M}, \lean{Phi\_A}, \lean{Phi\_M}, \lean{A\_assoc} &
-$q \in (0,1)$ open; the endpoints $q=0,1$ are not formalized as limits \\
-Proposition \ref{prop:identity}, Proposition \ref{prop:recurrence} &
-\lean{e}, \lean{Phi\_e}, \lean{A\_e}, \lean{M\_succ} &
-$\eq = \W(\alq)/\alq$; positivity proved, the value $\Om$ is not evaluated \\
-Lambert $\W$, principal branch &
-\lean{lambertW}, \lean{lambertW\_spec} &
-Built from scratch on $[0,\infty)$ by the intermediate value theorem; junk value $0$
-below $0$ \\
-Theorem \ref{thm:aplus} (upper branch) &
-\lean{a\_plus}, \lean{C\_a\_plus} &
-The limit $a_+(1) = e^{1/e}$ is not formalized \\
+Lemma \ref{lem:degeneracy} (degeneracy), Corollary \ref{cor:twotwo} ($2\,[r]\,2 = 4$) &
+\lean{first\_strip\_}\allowbreak\lean{degenerate}, \lean{second\_strip\_}\allowbreak\lean{degenerate},
+\lean{two\_two\_four} &
+Generator level, the second needing only $a>0$; the corollary at operation level for
+$q \in (0,1)$, through injectivity of $\Phiq$ \\
+Theorem \ref{thm:closedforms} (closed forms), Propositions \ref{prop:identity},
+\ref{prop:recurrence} &
+\lean{Phi\_inv}, \lean{A}, \lean{M}, \lean{A\_assoc}, \lean{e}, \lean{M\_succ} &
+$q \in (0,1)$ open, the endpoints $q=0,1$ not formalized as limits;
+$\eq = \W(\alq)/\alq$ with positivity proved, the value $\Om$ not evaluated \\
+Lambert $\W$ (principal branch); Theorem \ref{thm:aplus} &
+\lean{lambertW}, \lean{lambertW\_spec}, \lean{a\_plus}, \lean{C\_a\_plus} &
+$\W$ built from scratch on $[0,\infty)$ by the intermediate value theorem, junk value $0$
+below $0$; the limit $a_+(1) = e^{1/e}$ is not formalized \\
 \bottomrule
 \end{tabular}
 \caption{Formalized results. All declarations are \lean{sorry}-free and depend only on
@@ -76,21 +65,18 @@ The limit $a_+(1) = e^{1/e}$ is not formalized \\
 \label{tab:lean}
 \end{table}
 
-Four scope restrictions belong in the text rather than in the table. Hypothesis (F4) of
+Three scope restrictions belong in the text rather than in the table. Hypothesis (F4) of
 Theorem \ref{thm:nogo} is formalized in its Lipschitz special case,
-$\omega(\rho) = K\rho$, rather than with a general Osgood modulus: this is the case the
-informal argument singles out as typical, and it is what Gr\"onwall's inequality in
-Mathlib consumes directly, whereas a modulus that is Osgood but not Lipschitz would
-require a comparison lemma Mathlib does not have. In the Cauchy step of Theorem
-\ref{thm:stationary} only the continuity case is formalized, not the measurability, local
-boundedness, monotonicity or Baire alternatives. Mathlib at this pin has no Lambert $\W$,
-so the principal branch was built from scratch on $[0,\infty)$, which is all the closed
-forms of Section \ref{sec:prelim} require; $W_{-1}$ and $W_0$ on $[-1/e,0)$ are absent,
-so the fixed-point formula needing them is not formalized. And none of the
-parabolic-dynamics material of Section \ref{sec:char} --- disc coordinates, Fatou
+$\omega(\rho) = K\rho$, rather than with a general Osgood modulus: that is the case the
+informal argument singles out as typical, and it is what Gr\"onwall's inequality
+\cite{gronwall1919} in Mathlib consumes directly, whereas an Osgood but non-Lipschitz
+modulus \cite{osgood1898} would need a comparison lemma Mathlib does not have. Mathlib at
+this pin has no Lambert $\W$, so the principal branch was built from scratch on
+$[0,\infty)$, which is all the closed forms of Section \ref{sec:prelim} require; $W_{-1}$
+and $W_0$ on $[-1/e,0)$ are absent, so the fixed-point formula needing them is not
+formalized. And none of the parabolic-dynamics material --- disc coordinates, Fatou
 coordinate, the cocycle analysis behind Open problem \ref{openp:onestrip} --- is
-formalized; Lean's role there is limited to the transport and residual steps in the
-table.
+formalized; Lean's role there is limited to the transport and residual steps.
 
 Formalization changed two things in the paper. The first is a correction: (F4) was
 originally written as $\|X(P)\| \le \omega(\|P - H_2\|)$, which is self-defeating, since

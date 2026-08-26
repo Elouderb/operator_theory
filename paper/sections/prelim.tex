@@ -16,11 +16,10 @@ $\Mq$ at rank $2+q$ and $\Tq$ at rank $3+q$, with $q \in [0,1]$ the deformation 
 strip in question. The parameter $q$ is never identified with rank position; the symbol $r$ is
 reserved for rank, and the reparametrization question is taken up in Section~\ref{sec:nogo}.
 
-Three inverse problems attach to $H_r(a,b) = c$: solving for $b$ gives the chain
-$-,\ /,\ \log,\ \slog$, solving for $a$ gives roots and super-roots, and solving for $r$ gives the
-\emph{rank spectrum} $\mathcal{R}(a,b;c) = \{r : H_r(a,b) = c\}$. Only the integer part of
-$\mathcal{R}$ is canonical, since every non-integer element is an artefact of the continuation
-chosen; Corollary~\ref{cor:twotwo} computes it, for Construction A, at the degenerate triple.
+Solving $H_r(a,b) = c$ for $r$ gives the \emph{rank spectrum}
+$\mathcal{R}(a,b;c) = \{r : H_r(a,b) = c\}$, of which only the integer part is canonical, every
+non-integer element being an artefact of the continuation chosen; Corollary~\ref{cor:twotwo}
+computes it, for Construction A, at the degenerate triple.
 
 \subsection{Generators and conjugated operations}
 
@@ -30,20 +29,16 @@ induces
   A_\Phi(a,b) = \Phi^{-1}\bigl(\Phi(a)+\Phi(b)\bigr), \qquad
   M_\Phi(a,b) = \Phi^{-1}\bigl(b\,\Phi(a)\bigr),
 \end{equation}
-defined wherever the arguments lie in the image of $\Phi$. Two remarks fix the provenance. First,
-$f^{-1}(f(a)+f(b))$ is the classical normal form for continuous associative monotone operations
-with an appropriate cancellation property \cite{aczel1966,marichal2022}, used the same way in
-non-Newtonian calculus \cite{grossman1972,bashirov2008}. Second, the pairing of $A_\Phi$ with
-$M_\Phi$ carries no information: for fixed $a$, applying $A_\Phi(a,\cdot)$ is translation by
-$\Phi(a)$ in $\Phi$-coordinates, so its $b$-fold iterate is $\Phi^{-1}(b\Phi(a))$ and the recursion
-\eqref{eq:goodstein} holds at integer heights for \emph{any} generator. That one parameter drives
-both strips is therefore a tautology, not a property of the family below; the deformed powers of
-Borges \cite{borges2004} and Kaniadakis \cite{kaniadakis2002} are the same scalar action on other
-paths. What is specific to Construction A is which path is taken.
+defined wherever the arguments lie in the image of $\Phi$. Here $f^{-1}(f(a)+f(b))$ is the
+classical normal form for continuous associative monotone operations with an appropriate
+cancellation property \cite{aczel1966,marichal2022,grossman1972,bashirov2008}. The pairing of $A_\Phi$ with $M_\Phi$ carries no information: for
+fixed $a$, applying $A_\Phi(a,\cdot)$ is translation by $\Phi(a)$ in $\Phi$-coordinates, so its
+$b$-fold iterate is $\Phi^{-1}(b\Phi(a))$ and \eqref{eq:goodstein} holds at integer heights for
+\emph{any} generator. That one parameter drives both strips is therefore a tautology, not a
+property of the family below. What is specific to Construction A is which path is taken.
 
-The passage from integer to non-integer $b$ in $M_\Phi$ is a genuine choice, and we record it as an
-axiom rather than let it pass unnoticed: taking $M_\Phi(a,b) = \Phi^{-1}(b\Phi(a))$ for all real
-$b$ amounts to demanding
+The passage from integer to non-integer $b$ in $M_\Phi$ is a genuine choice, recorded here as an
+axiom: taking $M_\Phi(a,b) = \Phi^{-1}(b\Phi(a))$ for all real $b$ amounts to demanding
 \begin{equation}\label{eq:scalaraxiom}
   M(a,b+b') = A\bigl(M(a,b), M(a,b')\bigr) \qquad (b,b' > 0),
 \end{equation}
@@ -66,12 +61,11 @@ iterate is the ordinary one at integer $b$.
 
 Since $\Phi_0 = \mathrm{id}$ and $\Phi_1 = \ln$, the endpoint operations are $A_0(a,b) = a+b$,
 $A_1(a,b) = ab$, $M_0(a,b) = ab$ and $M_1(a,b) = a^{b}$, so $\Aq$ interpolates $H_1$ and $H_2$ and
-$\Mq$ interpolates $H_2$ and $H_3$ on $\Rpos$. Note that \eqref{eq:phiqdef} is a \emph{linear}
-interpolation in function space between the identity and logarithmic coordinates; it is not a
-fractional iterate of the exponential, which is the path taken in
-\cite{urban2015,urban2018,nixon2022}. With $\varphi(t) = t/((1-q)t+q)$ one has $\Phiq = \ln_\varphi + (1-q)$, an un-normalized Naudts
-$\varphi$-logarithm \cite{naudts2002,naudts2011}, the additive constant being what produces the
-exact endpoint $a+b$ rather than $a+b-1$; see Section~\ref{sec:comparison}.
+$\Mq$ interpolates $H_2$ and $H_3$ on $\Rpos$. Equation \eqref{eq:phiqdef} is a \emph{linear}
+interpolation in function space, not a fractional iterate of the exponential as in
+\cite{urban2015,urban2018,nixon2022}; with $\varphi(t) = t/((1-q)t+q)$ it is the un-normalized
+Naudts $\varphi$-logarithm $\ln_\varphi + (1-q)$ \cite{naudts2002,naudts2011}, the additive
+constant producing the exact endpoint $a+b$ rather than $a+b-1$ (Section~\ref{sec:comparison}).
 
 \begin{theorem}[Lambert-$\W$ closed forms]\label{thm:closedforms}
 % checkpoint sec.17-sec.20; Lean: Hyperops.A, Hyperops.M, Hyperops.lambertW_spec
@@ -96,33 +90,24 @@ Let $q \in (0,1)$ and $\alq = (1-q)/q$.
 \end{theorem}
 
 \begin{proof}
-(i) For $q \in (0,1)$ both coefficients in \eqref{eq:phiqdef} are positive, so $\Phiq$ is strictly
-increasing; it tends to $-\infty$ as $x \downarrow 0$ and to $+\infty$ as $x \to \infty$, hence is
-a bijection onto $\R$. For the formula, write $\Phiq(x) = q(\alq x + \ln x)$ and solve
-$\Phiq(x) = s$: the equation $\alq x + \ln x = s/q$ exponentiates to $x e^{\alq x} = e^{s/q}$, and
-multiplying by $\alq$ gives $(\alq x)e^{\alq x} = \alq e^{s/q}$. The right-hand side is positive
-and $y \mapsto y e^{y}$ is a strictly increasing bijection of $[0,\infty)$ onto itself, so
-$\alq x = \W(\alq e^{s/q})$, which is \eqref{eq:phiinv}.
+(i) Both coefficients in \eqref{eq:phiqdef} are positive, so $\Phiq$ is strictly increasing; it
+tends to $-\infty$ as $x \downarrow 0$ and to $+\infty$ as $x \to \infty$, hence is a bijection
+onto $\R$. Writing $\Phiq(x) = q(\alq x + \ln x)$, the equation $\Phiq(x) = s$ becomes
+$\alq x + \ln x = s/q$, which exponentiates to $(\alq x)e^{\alq x} = \alq e^{s/q}$; since
+$y \mapsto ye^{y}$ is a strictly increasing bijection of $[0,\infty)$ onto itself and the
+right-hand side is positive, $\alq x = \W(\alq e^{s/q})$, which is \eqref{eq:phiinv}.
 
-(ii) $\Phiq(a)+\Phiq(b) = (1-q)(a+b) + q\ln(ab) = q\bigl(\alq(a+b) + \ln(ab)\bigr)$, so
-$e^{s/q} = ab\,e^{\alq(a+b)}$ with $s = \Phiq(a)+\Phiq(b)$; substitute into \eqref{eq:phiinv}. At
-$q = 1/2$, $\alq = 1$.
-
-(iii) $b\,\Phiq(a) = q\bigl(\alq ab + b\ln a\bigr) = q\bigl(\alq ab + \ln a^{b}\bigr)$, so
-$e^{s/q} = a^{b}e^{\alq ab}$ with $s = b\,\Phiq(a)$; substitute again.
+(ii) and (iii) now follow by computing $e^{s/q}$ in each case:
+$\Phiq(a)+\Phiq(b) = q\bigl(\alq(a+b) + \ln(ab)\bigr)$ gives $e^{s/q} = ab\,e^{\alq(a+b)}$, and
+$b\,\Phiq(a) = q\bigl(\alq ab + \ln a^{b}\bigr)$ gives $e^{s/q} = a^{b}e^{\alq ab}$; substitute
+into \eqref{eq:phiinv}. At $q = 1/2$ one has $\alq = 1$.\footnote{The intermediate equation
+$\alq x + \ln x = s/q$ is, after $y = \alq x$, the defining equation $\wright + \ln\wright = z$ of
+the Wright omega function \cite{corless2002}, so
+$\Phiq^{-1}(s) = \alq^{-1}\wright\bigl(s/q + \ln\alq\bigr)$ and
+$\Phi_{1/2}^{-1}(s) = \wright(2s)$. On the real domain considered here the two forms agree and the
+principal branch of $\W$ suffices; the $\wright$ form is the one to use wherever branch continuity
+matters, in $q$ or on continuation into $\C$.}
 \end{proof}
-
-\begin{remark}
-The intermediate equation $\alq x + \ln x = s/q$ of the proof is, after $y = \alq x$, the defining
-equation $\wright + \ln\wright = z$ of the Wright omega function \cite{corless2002}. Hence
-\[
-  \Phiq^{-1}(s) = \frac{1}{\alq}\,\wright\!\Bigl(\frac{s}{q} + \ln\alq\Bigr),
-  \qquad \Phi_{1/2}^{-1}(s) = \wright(2s).
-\]
-On the real domain considered here the two forms agree and the principal branch of $\W$ suffices.
-The $\wright$ form is the one to use wherever branch continuity matters --- in $q$, or on
-continuation into $\C$ --- since $\wright$ is the unwinding-free companion of $\W$.
-\end{remark}
 
 \begin{proposition}[Moving identity]\label{prop:identity}
 % checkpoint sec.29; Lean: Hyperops.e, Hyperops.e_pos, Hyperops.A_e
@@ -141,11 +126,6 @@ i.e. $(\alq e)e^{\alq e} = \alq$, so $\alq \eq = \W(\alq)$. At $q = 1/2$ we have
 $\eq = \W(1) = \Om$, the omega constant. The endpoint limits are those of $\W(\alq)/\alq$ as
 $\alq \to \infty$ and $\alq \to 0$.
 \end{proof}
-
-A moving identity is forced rather than discovered: any family with exact endpoints $a+b$ and $ab$
-must carry its identity from $0$ to $1$, and moving identities occur in
-\cite{crespo2016,kaniadakis2002,urban2018,bennett1915}. The content of
-Proposition~\ref{prop:identity} is the closed form and the value at the exact midpoint.
 
 \begin{proposition}[Algebraic structure and the recursion]\label{prop:recurrence}
 % checkpoint sec.16, sec.19, sec.21; Lean: Hyperops.A_comm, A_assoc, M_one, M_succ
@@ -167,15 +147,6 @@ $\Phiq(\Mq(a,b+1)) = (b+1)\Phiq(a)$ while
 $\Phiq(\Aq(a,\Mq(a,b))) = \Phiq(a) + b\,\Phiq(a)$, and $\Phiq$ is injective. The case $b=1$
 of $\Phiq(\Mq(a,b)) = b\Phiq(a)$ gives $\Mq(a,1) = a$.
 \end{proof}
-
-\begin{remark}
-The isomorphism in Proposition~\ref{prop:recurrence} holds for every $q > 0$ and fails at $q = 0$,
-where $\Phi_0 = \mathrm{id}$ maps $\Rpos$ onto $\Rpos$ rather than onto $\R$ and $(\Rpos,+)$ is
-only a semigroup, its identity having left the domain. The convergence $\Aq \to a+b$ is pointwise
-and uniform on compacta, but the algebraic structure jumps at the additive endpoint, and the
-identity curve $\eq$ of Proposition~\ref{prop:identity} runs to the boundary. Addition on $\R$ is
-never recovered.
-\end{remark}
 
 \begin{proposition}[Rank inverse]\label{prop:rankinverse}
 % checkpoint sec.23-sec.25
@@ -203,19 +174,19 @@ $(1-q)n + q\ln n = (1-q)(a+b) + q\ln(ab)$, i.e.
 $n - (a+b) = q\bigl(n - (a+b) - \ln(n/(ab))\bigr)$, which is \eqref{eq:rankinv1}. (ii) Likewise
 $\Phiq(n) = b\Phiq(a)$ gives $(1-q)(n-ab) + q\ln(n/a^{b}) = 0$, which is \eqref{eq:rankinv2}.
 (iii) The numerator of \eqref{eq:rankinv1} vanishes iff $n = a+b$, and then the denominator reduces
-to $\ln(n/(ab))$, which vanishes iff $n = ab$; the second strip is identical with $a+b$ replaced by
-$ab$ and $ab$ by $a^{b}$. At $(a,b,n) = (2,2,4)$ both conditions hold.
+to $\ln(n/(ab))$, which vanishes iff $n = ab$; the second strip is the same with $a+b$ replaced by
+$ab$ and $ab$ by $a^{b}$, and at $(2,2,4)$ both conditions hold.
 \end{proof}
 
 That $q$ is recovered by a formula rational in $(a,b,n)$ and a single logarithm is a consequence of
 linearity: $q$ enters $\Phiq(n) = \Phiq(a)+\Phiq(b)$ affinely. No other family in
-Section~\ref{sec:comparison} admits such an inverse; on the Tsallis path the corresponding equation
-$n^{1-q} = a^{1-q}+b^{1-q}-1$ has no elementary solution in $q$.
+Section~\ref{sec:comparison} admits such an inverse.
 
 \subsection{Endpoint degeneracy and the invariant}
 
-The $0/0$ of Proposition~\ref{prop:rankinverse}(iii) is not a defect: it says the whole strip maps
-the triple to the same value. The reason is a single structural fact.
+The $0/0$ of Proposition~\ref{prop:rankinverse}(iii) says that the whole strip maps the triple to
+the same value. The reason is a single structural fact, which is \eqref{eq:F1} and \eqref{eq:F2}
+read for the pencil \eqref{eq:phiqdef}.
 
 \begin{lemma}[Endpoint-degeneracy preservation]\label{lem:degeneracy}
 % checkpoint sec.22.1; Lean: Hyperops.degenerate_of_affine_combination,
@@ -240,32 +211,31 @@ then $\Mq(a,b) = ab$ for every $q \in (0,1)$.
 \begin{proof}
 Both defining relations are affine in the generator: for (i),
 $\Phi(a)+\Phi(b) = (1-q)(f(a)+f(b)) + q(g(a)+g(b)) = (1-q)f(c) + qg(c) = \Phi(c)$, and for (ii),
-$b\Phi(a) = (1-q)b f(a) + q b g(a) = (1-q)f(c) + qg(c) = \Phi(c)$. For the consequence, take
-$c = a+b$ on the first strip: the hypothesis of (i) for $f = \mathrm{id}$ is $a+b = c$ and for
-$g = \ln$ is $\ln a + \ln b = \ln c$, i.e. $ab = c$; both hold exactly on $\lociA$. Applying
-$\Phiq^{-1}$, which exists by Theorem~\ref{thm:closedforms}(i), gives $\Aq(a,b) = c$. On the second
-strip take $c = ab$: the hypothesis of (ii) for $f = \mathrm{id}$ is $ba = c$ and for $g = \ln$ is
-$b\ln a = \ln c$, i.e. $a^{b} = c$; both hold exactly on $\lociB$, and applying $\Phiq^{-1}$ gives
-$\Mq(a,b) = c$.
+$b\Phi(a) = (1-q)b f(a) + q b g(a) = \Phi(c)$ likewise. For the consequence take $c = a+b$ on the
+first strip: the hypothesis of (i) reads $a+b = c$ for $f = \mathrm{id}$ and $ab = c$ for
+$g = \ln$, and both hold exactly on $\lociA$; applying $\Phiq^{-1}$, which exists by
+Theorem~\ref{thm:closedforms}(i), gives $\Aq(a,b) = c$. On the second strip take $c = ab$: the
+hypothesis of (ii) reads $ba = c$ and $a^{b} = c$, holding exactly on $\lociB$, and applying
+$\Phiq^{-1}$ gives $\Mq(a,b) = c$.
 \end{proof}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.55\linewidth]{locus}
+  \includegraphics[width=0.46\linewidth]{locus}
   \caption{The degeneracy loci in the $(a,b)$ plane:
-  $\lociA = \{a + b = ab\}$, equivalently $(a-1)(b-1) = 1$, and
-  $\lociB = \{a^{b} = ab\}$. Every $\Aq$, $q \in [0,1]$, agrees with $a+b$ on
-  $\lociA$ and every $\Mq$ agrees with $ab$ on $\lociB$
-  (Lemma~\ref{lem:degeneracy}); the marked point $(2,2)$ lies on both, which is
-  the invariant $2\,[r]\,2 = 4$.}
+  $\lociA = \{a + b = ab\}$, equivalently $(a-1)(b-1) = 1$, a hyperbola with
+  asymptotes $a = 1$ and $b = 1$; and $\lociB = \{a^{b} = ab\}$, equivalently
+  $a^{b-1} = b$, whose branch $b > 1$ has the asymptote $a = 1$. Every $\Aq$,
+  $q \in [0,1]$, agrees with $a+b$ on $\lociA$ and every $\Mq$ agrees with $ab$
+  on $\lociB$ (Lemma~\ref{lem:degeneracy}); the marked point $(2,2)$ lies on
+  both, which is the invariant $2\,[r]\,2 = 4$.}
   \label{fig:locus}
 \end{figure}
 
-Equivalently: a triple $(a,b;c)$ degenerate at \emph{both} integer endpoints of a strip, in the
-sense $H_n(a,b) = H_{n+1}(a,b) = c$ for $n \in \{1,2\}$, satisfies $H_r(a,b) = c$ for every
-$r \in [n,n+1]$ in Construction A. The locus $\lociA$ is the hyperbola $(a-1)(b-1) = 1$; $\lociB$
-is the curve $a^{b-1} = b$. Both are one-dimensional and unbounded, and $(2,2)$ is the symmetric
-point of each.
+Equivalently: a triple $(a,b;c)$ with $H_n(a,b) = H_{n+1}(a,b) = c$, $n \in \{1,2\}$, satisfies
+$H_r(a,b) = c$ for every $r \in [n,n+1]$ in Construction A. The locus $\lociA$ is the hyperbola
+$(a-1)(b-1) = 1$ and $\lociB$ the curve $a^{b-1} = b$; both are one-dimensional and unbounded, and
+$(2,2)$ is the symmetric point of each.
 
 \begin{corollary}\label{cor:twotwo}
 % checkpoint sec.22.1, sec.25; Lean: Hyperops.A_two_two, Hyperops.M_two_two, Hyperops.two_two_four
@@ -275,33 +245,64 @@ of the strip $[n,n+1]$, $n \in \{1,2\}$; in particular $\mathcal{R}(2,2;4) \sups
 \end{corollary}
 
 \begin{proof}
-The point $(2,2)$ lies on $\lociA$, since $2+2 = 4 = 2\cdot 2$, and on $\lociB$, since
-$2^{2} = 4 = 2\cdot 2$. By Lemma~\ref{lem:degeneracy}, $\Aq(2,2) = 4$ for all $q \in (0,1)$, which
-covers $r \in [1,2]$, and $\Mq(2,2) = 4$ for all $q \in (0,1)$, which covers $r \in [2,3]$. For the
-third strip, $\Tq(2,2) = f_{q,2}(f_{q,2}(1))$ with $f_{q,2} = \Mq(2,\cdot)$; by
-Proposition~\ref{prop:recurrence}, $f_{q,2}(1) = \Mq(2,1) = 2$ and hence
-$\Tq(2,2) = \Mq(2,2) = 4$. Height $2$ is an integer, so no fractional-iteration scheme enters and
-the value is independent of the continuation chosen for $\Tq$. Together with the integer values
-$H_1(2,2) = H_2(2,2) = H_3(2,2) = H_4(2,2) = 4$ this gives the whole of $[1,4]$. The general
-statement is Lemma~\ref{lem:degeneracy} read as a statement about $\mathcal{R}$.
+The point $(2,2)$ lies on $\lociA$ and on $\lociB$, since $2+2 = 2\cdot2 = 2^{2} = 4$. By
+Lemma~\ref{lem:degeneracy}, $\Aq(2,2) = 4$ and $\Mq(2,2) = 4$ for all $q \in (0,1)$, covering
+$r \in [1,3]$. For the third strip, $\Tq(2,2) = f_{q,2}(f_{q,2}(1))$ with
+$f_{q,2} = \Mq(2,\cdot)$; by Proposition~\ref{prop:recurrence}, $f_{q,2}(1) = 2$, so
+$\Tq(2,2) = \Mq(2,2) = 4$, and height $2$ being an integer the value is independent of the
+continuation chosen for $\Tq$. With the integer values $H_1(2,2) = \cdots = H_4(2,2) = 4$ this
+gives the whole of $[1,4]$. The general statement is Lemma~\ref{lem:degeneracy} read as a
+statement about $\mathcal{R}$.
 \end{proof}
 
-Corollary~\ref{cor:twotwo} converts the rank spectrum from a definition into a result, and settles
-the provenance question of Section~\ref{sec:intro}: the invariant Crespo and Mont{\'a}ns impose as
-Condition~11 \cite{crespo2016} is here a theorem, holding not at the single point $(2,2)$ they
-verify but on the entire loci $\lociA$ and $\lociB$. Their $H_{3/2}$ already fails at
-$(3,\tfrac{3}{2})$, and the deformed arithmetics of \cite{tsallis1988,borges2004,kaniadakis2002}
-fail even at $(2,2)$ --- structurally, since a family with endpoints $a+b-1$ and $ab$ admits no
-nontrivial invariant triple at all (Lemma~\ref{lem:endpoint-obstruction}).\footnote{The statements of this section are formalized in
-Lean~4 and Mathlib: \lean{Hyperops.A\_assoc} and \lean{Hyperops.A\_comm} for
-Proposition~\ref{prop:recurrence}, \lean{Hyperops.M\_succ} and \lean{Hyperops.M\_one} for
-\eqref{eq:recur}, \lean{Hyperops.A\_e} for Proposition~\ref{prop:identity},
-\lean{Hyperops.lambertW\_spec} for the Lambert branch underlying Theorem~\ref{thm:closedforms},
-\lean{Hyperops.degenerate\_of\_affine\_combination} and
-\lean{Hyperops.degenerate\_of\_affine\_combination\_smul} for Lemma~\ref{lem:degeneracy},
-\lean{Hyperops.first\_strip\_degenerate} and \lean{Hyperops.second\_strip\_degenerate} for its two
-corollaries, and \lean{Hyperops.A\_two\_two}, \lean{Hyperops.M\_two\_two},
-\lean{Hyperops.two\_two\_four} for Corollary~\ref{cor:twotwo}. See Section~\ref{sec:formal}.}
+So the invariant that Crespo and Mont{\'a}ns impose as Condition~11 \cite{crespo2016} is here a
+theorem, holding not at the single point $(2,2)$ they verify but on the entire loci. Their
+$H_{3/2}$ already fails at $(3,\frac{3}{2})$, and the deformed arithmetics of
+\cite{tsallis1988,borges2004,kaniadakis2002} fail even at $(2,2)$ --- structurally, since a family
+with endpoints $a+b-1$ and $ab$ admits no nontrivial invariant triple at all
+(Lemma~\ref{lem:endpoint-obstruction}). Every statement of this section is formalized in Lean~4 and
+Mathlib; Table~\ref{tab:lean} of Section~\ref{sec:formal} names the declarations.
+Section~\ref{sec:char} takes up the converse question: how much of Construction A is forced by
+\eqref{eq:F1} and \eqref{eq:F2}.
 
-The whole of Section~\ref{sec:char} is devoted to the converse question: how much of Construction A
-is forced by demanding preservation of $\lociA$ and $\lociB$.
+\subsection{Notation}
+
+Table~\ref{tab:notation} collects the symbols used throughout, with the section in which each is
+fixed; $\eta$ and $\lambda$ are the two reused in unrelated roles.
+
+\begin{table}[h]
+\footnotesize
+\caption{Notation, by the section in which it is fixed.}
+\label{tab:notation}
+\begin{tabular}{@{}l@{\quad}p{0.60\textwidth}@{\quad}l@{}}
+\toprule
+Symbol & Meaning & Fixed in \\
+\midrule
+$H_r$, $a\,[r]\,b$ & hyperoperation of rank $r$; $H_1 = {+}$, $H_2 = {\times}$, $H_3 = {}^{\wedge}$
+  & \S\ref{sec:prelim} \\
+$q$ & deformation parameter of a strip, $q \in [0,1]$; never rank & \S\ref{sec:prelim} \\
+$\Phiq$, $\alq$ & $\Phiq(x) = (1-q)x + q\ln x$; $\alq = (1-q)/q$ & \S\ref{sec:prelim} \\
+$\Aq$, $\Mq$, $\Tq$ & operations at ranks $1+q$, $2+q$, $3+q$ & \S\ref{sec:prelim} \\
+$\eq$ & identity of $\Aq$, equal to $\W(\alq)/\alq$ & \S\ref{sec:prelim} \\
+$\W$, $\wright$, $\Om$ & principal Lambert $\W$; Wright omega; $\Om = \W(1)$ & \S\ref{sec:prelim} \\
+$\lociA$, $\lociB$ & degeneracy loci $\{a+b = ab\}$, $\{a^{b} = ab\}$ & \S\ref{sec:prelim} \\
+\eqref{eq:F1}, \eqref{eq:F2} & the two conditional Cauchy equations & \S\ref{sec:intro} \\
+$s$ & $s = \ln x$ & \S\ref{sec:char} \\
+$D$, $\zeta$, $\fatou$, $\Lambda$ & disc coordinate $D(z) = \Phi(2/(1-z))$;
+  $\zeta(z) = (1+z^{2})/2$; Fatou coordinate; periodic defect & \S\ref{sec:char} \\
+$\Phi_t$, $\theta$ & generator family with $\Phi_0 = \mathrm{id}$, $\Phi_1 = \ln$; rank clock
+  & \S\ref{sec:nogo} \\
+$\lambda$, $\mu$ & clock speeds $\theta_1'(1^-)$, $\theta_2'(0^+)$ & \S\ref{sec:nogo} \\
+$\Ltan$, $\Rtan$ & one-sided tangent forms at $r = 2$ & \S\ref{sec:nogo} \\
+$\tau$, $\nu$, $\rho$ & flow time; Gr\"onwall norm $\nu(\tau)$; generator gauge & \S\ref{sec:nogo} \\
+$p(a,b)$ & wobble, $1$-periodic in $b$ with $p(a,1) = 0$ & \S\ref{sec:nogo} \\
+$\eta$ & orbit curve $\tau \mapsto \mathcal S_\tau(H_2)$; Hamel-additive solution
+  & \S\ref{sec:nogo}, \S\ref{sec:selection} \\
+$(H)$ & standing hypothesis of \S\ref{sec:selection} & \S\ref{sec:selection} \\
+$\varsigma$, $\varphi$, $v$ & Tsallis index; Naudts deformation function; its integration variable
+  & \S\ref{sec:comparison} \\
+$\lambda$ & multiplier of a fixed point (unrelated to the clock speeds above)
+  & Appendix~\ref{sec:bifurcation} \\
+\bottomrule
+\end{tabular}
+\end{table}

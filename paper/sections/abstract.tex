@@ -1,16 +1,14 @@
 % Sources: checkpoint sec.0, sec.22.1, sec.91-93; review_2026-08-25.md sec.2-sec.5;
 % theorems/characterization.md sec.0; theorems/no_go.md sec.0, sec.8; lean/STATUS.md.
-We study the generators $\Phiq(x) = (1-q)x + q\ln x$ on $\Rpos$ and the induced operations
-$\Aq(a,b) = \Phiq^{-1}(\Phiq(a)+\Phiq(b))$ and $\Mq(a,b) = \Phiq^{-1}(b\,\Phiq(a))$, which
-interpolate addition to multiplication and multiplication to exponentiation. Both have Lambert-$\W$
-closed forms, as does the identity $\eq = \W(\alq)/\alq$, passing through the omega constant at
-$q = 1/2$. Linearity in $q$ keeps a triple degenerate at both integer endpoints of a strip
-degenerate throughout, so $2\,[r]\,2 = 4$ for every real rank $r \in [1,4]$. Conversely, a
-generator real-analytic on $\Rpos$ whose operations preserve both the first- and second-strip
-degeneracy loci lies in $\operatorname{span}\{x,\ln x\}$. This is sharp: one strip alone fails for
-$C^\infty$ generators and for generators analytic on a half-plane; the fully analytic one-strip
-case is open. We also prove that no generator-strip architecture is the orbit of a rank
-flow with a Lipschitz generator field; the proof rests on a scalar-action axiom, which we isolate
-and which a Bohr--Mollerup-type theorem selects. Everything lives on $\Rpos$, and the limit
-$q\to0$ is structurally singular.
-The core theorems are machine-checked in Lean~4 with Mathlib.
+A generator $\Phi$ on $\Rpos$ interpolates $+$ to $\times$ and $\times$ to $\wedge$ through 
+$A_\Phi(a,b) = \Phi^{-1}(\Phi(a)+\Phi(b))$ and $M_\Phi(a,b) = \Phi^{-1}(b\,\Phi(a))$, and the 
+identity $2+2 = 2\cdot2 = 2^{2} = 4$ propagates to every rank as soon as $\Phi$ satisfies two 
+conditional Cauchy equations, carried by the degeneracy loci $a+b = ab$ and $a^{b} = ab$. We prove 
+that a generator real-analytic on $\Rpos$ satisfying both lies in $\operatorname{span}\{x,\ln 
+x\}$, so the two loci select the pencil $\Phiq(x) = (1-q)x + q\ln x$, whose operations have Lambert-$\W$ closed forms. This is sharp: one locus alone admits $C^\infty$ 
+counterexamples and, under analyticity on the half-plane the locus occupies, a solution space in 
+bijection with $\ell^\infty$; full analyticity on $\Rpos$ is open. The second-locus equation we 
+solve completely. A Bohr--Mollerup-type theorem selects the scalar-action axiom under which no 
+such family is the orbit of a rank flow with a Lipschitz field; without it an explicit periodic 
+wobble is. Everything lives on $\Rpos$. The characterization and no-go theorems are 
+machine-checked in Lean~4.

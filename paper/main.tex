@@ -67,6 +67,8 @@
 
 \begin{document}
 
+% Alternative title suggested in review (author to decide):
+% \title{Degeneracy-locus preservation characterizes a Lambert-$W$ pencil of hyperoperation generators}
 \title[A Lambert-$W$ deformation of adjacent hyperoperations]{A Lambert-$W$ deformation of adjacent hyperoperations:\\ characterization by degeneracy preservation and a no-go theorem for rank flows}
 
 \author{Ethan Louderback}
@@ -74,6 +76,13 @@
 \email{ethan.louderback@gmail.com}
 
 \date{\today}
+
+% MSC 2020 (author's provisional choice -- confirm before submission):
+% 39B22 functional equations for real functions; 26A51 convexity of real functions;
+% 30D05 functional equations in the complex domain, iteration; 37F10 dynamics of complex
+% polynomials, Fatou and Julia sets; 68V20 formalization of mathematics in theorem provers.
+\subjclass[2020]{Primary 39B22; Secondary 26A51, 30D05, 37F10, 68V20}
+\keywords{hyperoperations, fractional rank, functional equations, Lambert $W$ function, Bohr--Mollerup theorem, parabolic dynamics, formal verification}
 
 \begin{abstract}
 \input{sections/abstract}
@@ -87,10 +96,13 @@
 \input{sections/characterization}
 \input{sections/nogo}
 \input{sections/selection}
-\input{sections/bifurcation}
 \input{sections/comparison}
 \input{sections/formal}
 \input{sections/open}
+
+\appendix
+\input{sections/bifurcation}
+\input{sections/appendix-readingc}
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

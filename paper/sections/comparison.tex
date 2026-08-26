@@ -5,146 +5,11 @@
 % checkpoint Part XXXVIII, Sec. 104-110a.
 
 The representation $f^{-1}(f(a)+f(b))$ is old, and several literatures have built
-one-parameter deformations of arithmetic out of it. This section places Construction~A
-among them. We record what the construction shares with its predecessors, what
-separates it from each of them, and one structural obstruction --- Lemma
-\ref{lem:endpoint-obstruction} --- which shows that the invariant locus $\lociA$ is not
-available to the largest of these families at all. Table~\ref{tab:comparison} summarizes
-the comparison; the paragraphs that follow give the details column by column. Throughout
-this section the
-nonextensive deformation index is written $s$, to keep it apart from the strip
-parameter $q$ of Construction~A; numerical values quoted for competing families were
-computed at $30$ significant digits, at the midpoint of each family's parameter range.
-
-\emph{The Tsallis--Borges $s$-product.} From the $s$-logarithm
-$\ln_s x = (x^{1-s}-1)/(1-s)$ of nonextensive statistics \cite{tsallis1988} one obtains
-the $s$-sum $x \oplus_s y = x+y+(1-s)xy$ and the $s$-product
-$x \otimes_s y = [\,x^{1-s}+y^{1-s}-1\,]_+^{1/(1-s)}$, together with an $s$-quotient, an
-$s$-derivative and an $s$-integral \cite{borges2004,nivanen2003}. That family carries
-out, on a power-law generator path, the whole program of building a deformed calculus
-from a deformed logarithm; it even defines the $s$-power
-$x^{\otimes n} = \ln_s^{-1}(n \ln_s x)$, which is the exact analogue of our second-strip
-operation $\Mq$, and it flags the same fork we describe between the iterated sum and the
-scalar action, the former giving a different, non-commutative product. What it does not
-have is the additive endpoint: $\ln_0 x = x-1$, so $x \otimes_0 y = x+y-1$. The
-difference is not cosmetic and cannot be removed by rescaling, since conjugated addition
-is invariant under $\Phi \mapsto c\Phi$ but not under $\Phi \mapsto \Phi + d$, and the
-two endpoint generators $x-1$ and $\ln x$ differ by exactly such a shift. Numerically
-$2 \otimes_{1/2} 2 = 3.343145750\ldots$, and by Lemma \ref{lem:endpoint-obstruction} no
-choice of path can repair this. The Borges $s$-derivative is also a different object
-from a conjugated derivative: it deforms the difference quotient, staying first order in
-$f'$, whereas conjugation by $\ln$ produces $e^{f'/f}$.
-
-\emph{The Kaniadakis $\kappa$-product.} Kaniadakis \cite{kaniadakis2002} deforms by
-$\ln_\kappa x = \sinh(\kappa \ln x)/\kappa$ and transports the whole field, obtaining an
-abelian field $(\R,\oplus,\otimes)$ isomorphic to $(\R,+,\cdot)$. This is the
-transported-field branch rather than the single-operation branch: the $\kappa$-product of
-positive reals is a deformation of multiplication only, equal to $ab$ at $\kappa = 0$,
-with no value of $\kappa$ at which it becomes addition, and
-$2 \otimes_{1/2} 2 = 2+\sqrt{3} = 3.732050807\ldots$. Two features of that construction
-bear directly on ours. Its $\kappa$-\emph{sum}
-$x \oplus y = x\sqrt{1+\kappa^2y^2} + y\sqrt{1+\kappa^2x^2}$ is defined on all of $\R$,
-zero and negatives included, which is exactly the domain completion Construction~A lacks
-(Section \ref{sec:open}); and its number-level product has a moving neutral element
-$I = \sinh(\kappa)/\kappa$, so a moving identity is by itself not a distinguishing
-feature.
-
-\emph{Naudts' $\varphi$-logarithms, and the exact placement of $\Phiq$.} Naudts
-\cite{naudts2002,naudts2011} gives the general theory of which all of the above are
-special cases: $\ln_\varphi(u) = \int_1^u dv/\varphi(v)$ for positive increasing
-$\varphi$, subject to (B1) $\ln_\varphi$ strictly increasing and concave on $\Rpos$,
-(B2) $\ln_\varphi(1) = 0$, and (B3) $\int_0^1 \ln_\varphi$ finite. Construction~A sits
-inside this framework, but not quite: since
-$\Phiq'(x) = (1-q)+q/x = \bigl((1-q)x+q\bigr)/x$, we have
-\begin{equation}\label{eq:naudts-placement}
-  \Phiq = L_q + (1-q), \qquad
-  L_q(x) = (1-q)(x-1) + q\ln x = \ln_\varphi(x), \quad
-  \varphi(t) = \frac{t}{(1-q)t+q},
-\end{equation}
-so $\Phiq$ is an \emph{un-normalized} $\varphi$-logarithm: it satisfies (B1) and (B3) but
-violates (B2), because $\Phiq(1) = 1-q \neq 0$ for $q<1$. Axiom (B2) is not decoration.
-It forces the induced product to have neutral element $1$ for every deformation in the
-nonextensive literature, and it forces the low endpoint to be $a+b-1$ rather than $a+b$.
-The constant $(1-q)$ in \eqref{eq:naudts-placement} is therefore the whole difference
-between Construction~A and the family it lies in, and it buys exactly two things: the
-exact additive endpoint and the moving identity $\eq$. Running the same linear path in
-Naudts-normalized form is a clean control: $L_q$ has endpoints $a+b-1$ and $ab$,
-identity $1$ for every $q$, and $2 \,\square_{1/2}\, 2 = 3.217644\ldots$, so it loses the
-invariant locus. Naudts defines no operation-rank calculus, so the rank-indexed program
-is anticipated by Borges rather than by him.
-
-\emph{Urban's addiplication.} The one published construction with \emph{exactly} the
-endpoints $a+b$ and $ab$ is Urban's
-$x \oplus_n y = \exp^{\circ n}(\exp^{\circ -n}x + \exp^{\circ -n}y)$
-\cite{urban2018,urban2015}, obtained by conjugating addition with a fractional iterate of
-$\exp$. It is commutative and associative once an iteration scheme is fixed, and its
-identity moves from $0$ to $1$ as $e_n = \exp^{\circ n}(0)$. It has three weaknesses
-relative to Construction~A. It is not canonical: $\exp^{\circ n}$ requires a choice of
-Abel function, and two standard schemes give $2 \oplus_{1/2} 2 = 4.355841\ldots$ against
-$4.056508\ldots$, a spread of $0.30$, so the value itself is scheme-dependent. It has no
-closed form, hence no closed-form rank inverse. And it does not preserve $\lociA$ under
-either scheme: preservation of the single point $(2,2)$ requires $\Phi_t(4) = 2\Phi_t(2)$
-for all $t$, and the measured ratio $\exp^{\circ -n}(4)/\bigl(2\exp^{\circ -n}(2)\bigr)$
-is $0.9449$, $0.9421$, $0.9437$ at $n = 0.25, 0.5, 0.75$ --- never $1$.
-
-\emph{Nixon's modified Bennett operators.} A non-peer-reviewed manuscript of Nixon
-\cite{nixon2022} interpolates addition, multiplication \emph{and} exponentiation in a
-single analytic family, the modified Bennett operators
-$x[s]y = \exp^{\circ s}_{y^{1/y}}\bigl(\log^{\circ s}_{y^{1/y}}(x) + y\bigr)$, which hit
-$x+y$, $xy$ and $x^y$ at $s = 0,1,2$, and it solves Goodstein's recursion
-\cite{goodstein1947} perturbatively about a first-order approximation. It is the most
-direct competitor for the interpolation problem itself. It is however restricted to
-$x,y > e$, so $2\,[s]\,2$ lies outside its domain and the construction cannot be tested
-against the invariant locus at all.
-
-\emph{Crespo--Mont\'ans $H_{3/2}$.} Crespo and Mont\'ans \cite{crespo2016} construct a
-rank-$3/2$ operation from means rather than from a generator,
-$x \,\dot{}_{3/2}\, y = \mathrm{agmo}(\mathrm{agm}(x,y),\varepsilon_{3/2})$, with a
-neutral element that moves; we reproduce their published
-$\varepsilon_{3/2} \approx 0.70305193814261$ as $0.703051938142618$. Two points must be
-conceded to them. Their \emph{Condition 11} states $2\,[r]\,2 = 4$ for all $r \in \R$ as
-a requirement on continuous-rank operations, so the invariant as a design criterion is
-prior art; and their neutral element moves, so that is prior art too. Against this,
-their operation is not associative (measured error $1.78 \times 10^{-2}$, as they
-themselves note), it has no closed form, it exists only at $r = 3/2$ so there is no
-family and no rank inverse, and --- the decisive point --- it preserves the \emph{point}
-but not the \emph{locus}: $H_{3/2}(2,2) = 4$ exactly, because it is imposed, while
-$H_{3/2}(3,3/2) = 4.5433544991\ldots$ misses $4.5$ by $0.043$.
-
-\emph{Bennett's third-grade operation and non-Newtonian transport.} Bennett's
-$a \circledast b = e^{\ln a \ln b} = a^{\ln b}$ \cite{bennett1915} heads the commutative
-hierarchy $H_{n+1}(a,b) = \exp H_n(\ln a, \ln b)$, whose fractional members
-$\exp^{\circ t}(\exp^{\circ -t}a \cdot \exp^{\circ -t}b)$ interpolate $\times \to
-\circledast$ rather than $+ \to \times$; the identity again moves, from $1$ to $e$ along
-$e_t = \exp^{\circ t}(1)$. Grossman and Katz's non-Newtonian calculus
-\cite{grossman1972}, its modern revival by Bashirov, M\i s\i rl\i{} and \"Ozyap\i c\i{}
-\cite{bashirov2008}, and Acz\'el-type representation theorems for continuous associative
-operations \cite{aczel1966} are the general form of the same move: fix a generator,
-transport the field, read off a derivative and an integral. That the entire construction
-of a deformed calculus from a deformed logarithm is standard is a concession we make
-without reservation.
-
-The following lemma explains why the whole nonextensive branch of this list fails the
-locus test for a reason that has nothing to do with the particular path chosen.
-
-\begin{lemma}\label{lem:endpoint-obstruction}
-Let $(B_s)_{s \in [0,1]}$ be any family of binary operations on $\Rpos$ with
-$B_0(a,b) = a+b-1$ and $B_1(a,b) = ab$. If a triple $(a,b,c)$ satisfies $B_s(a,b) = c$
-for every $s \in [0,1]$, then $a+b-1 = ab = c$, that is $(a-1)(b-1) = 0$; so $a = 1$ and
-$c = b$, or $b = 1$ and $c = a$.
-\end{lemma}
-
-\begin{proof}
-Evaluating at $s = 0$ and $s = 1$ gives $c = a+b-1$ and $c = ab$; subtracting,
-$ab - a - b + 1 = (a-1)(b-1) = 0$.
-\end{proof}
-
-No continuity, monotonicity or associativity is used: only the two endpoints. Hence a
-deformation whose additive endpoint is $a+b-1$ --- which is every deformation obtained
-from a Naudts-normalized generator, the Tsallis--Borges and Kaniadakis families
-included --- admits no invariant triple beyond the trivial ones, whatever path it
-travels. Only a family with endpoints exactly $a+b$ and $ab$ can have a non-trivial
-invariant locus, and among those, the ones surveyed here do not.
+one-parameter deformations of arithmetic out of it. Table~\ref{tab:comparison} places
+Construction~A among them; three paragraphs and one lemma below give the points on which
+the comparison turns. The nonextensive deformation index is written $\varsigma$
+throughout, to keep it apart from the strip parameter $q$; competing families were
+evaluated at $30$ significant digits, at the midpoint of each parameter range.
 
 \begin{table}[H]
 \small
@@ -154,7 +19,7 @@ invariant locus, and among those, the ones surveyed here do not.
 Family & Path & Endpoints & As. & Identity & Lin./inv. & $\lociA$ & Inv.\ gen. \\
 \midrule
 Constr.\ A $\Aq$ & $(1-q)x+q\ln x$ & $a+b$, $ab$ & Y & $\W(\alq)/\alq$ & Y/Y & Y & $\W$, $\wright$ \\
-Tsallis--Borges & $\ln_s$, power & $a+b-1$, $ab$ & Y & $1$ & N/N & N & elem. \\
+Tsallis--Borges & $\ln_\varsigma$, power & $a+b-1$, $ab$ & Y & $1$ & N/N & N & elem. \\
 Kaniadakis & $\sinh$ path & ---, $ab$ & Y & $1$ & N/N & N & elem. \\
 Naudts $\varphi$-log & $\int_1^u\! dv/\varphi$ & ---, $ab$ & Y & $1$ & N/N & N & none \\
 Urban & $\exp^{\circ -n}$ & $a+b$, $ab$ & Y & $\exp^{\circ n}(0)$ & N/N & N & none \\
@@ -171,37 +36,112 @@ undefined at $(2,2)$, so its locus column is not applicable.}
 \label{tab:comparison}
 \end{table}
 
-\emph{What is and is not new.} Not new: the conjugacy representation
-$f^{-1}(f(a)+f(b))$ itself, which is common to \cite{aczel1966,grossman1972,nivanen2003,
-borges2004,kaniadakis2002,naudts2002}; the derivation of an entire deformed calculus
-from a deformed logarithm, carried out in full by Borges \cite{borges2004} on the
-power-law path; the second-strip scalar action $\Phi^{-1}(b\,\Phi(a))$, which is Borges'
-$s$-power and Kaniadakis' $\kappa$-power; the fork between the iterated sum and the
-scalar action, which Borges states explicitly; exact interpolation of $+$ and $\times$,
-which Urban \cite{urban2018} and Nixon \cite{nixon2022} both achieve; a moving identity,
-which occurs in \cite{crespo2016,kaniadakis2002,urban2018} and which is in any case
-\emph{forced}, since $0$ and $1$ are the identities of the two endpoint operations; and
-$2\,[r]\,2 = 4$ as a design criterion for continuous-rank operations, which is
-Crespo--Mont\'ans' Condition 11.
+\emph{The nonextensive families: normalization.} The $\varsigma$-logarithm
+$\ln_\varsigma x = (x^{1-\varsigma}-1)/(1-\varsigma)$ of nonextensive statistics
+\cite{tsallis1988} yields the $\varsigma$-product
+$x \otimes_\varsigma y = [\,x^{1-\varsigma}+y^{1-\varsigma}-1\,]_+^{1/(1-\varsigma)}$ and
+a full deformed calculus \cite{borges2004,nivanen2003}; Kaniadakis \cite{kaniadakis2002}
+does the same along $\ln_\kappa x = \sinh(\kappa\ln x)/\kappa$; and Naudts
+\cite{naudts2002,naudts2011} gives the theory of which both are cases,
+$\ln_\varphi(u) = \int_1^u dv/\varphi(v)$ subject to (B1) concavity, (B2)
+$\ln_\varphi(1) = 0$, and (B3) integrability at $0$. Since $\Phiq'(x) = ((1-q)x+q)/x$,
+\begin{equation}\label{eq:naudts-placement}
+  \Phiq = L_q + (1-q), \qquad
+  L_q(x) = (1-q)(x-1) + q\ln x = \ln_\varphi(x), \quad
+  \varphi(t) = \frac{t}{(1-q)t+q},
+\end{equation}
+so $\Phiq$ is an \emph{un-normalized} $\varphi$-logarithm: it satisfies (B1) and (B3) but
+violates (B2), since $\Phiq(1) = 1-q \neq 0$ for $q<1$. Axiom (B2) is not decoration: it
+forces the neutral element to be $1$ and the low endpoint to be $a+b-1$ rather than $a+b$
+($\ln_0 x = x-1$), and the shift cannot be absorbed by rescaling, conjugated addition
+being invariant under $\Phi \mapsto c\Phi$ but not under $\Phi \mapsto \Phi+d$. The
+constant $(1-q)$ in \eqref{eq:naudts-placement} is thus the entire difference between
+Construction~A and the family it lies in, and it buys exactly the additive endpoint and
+the moving identity $\eq$. The Naudts-normalized linear path is a clean control: $L_q$
+has endpoints $a+b-1$ and $ab$, identity $1$ for every $q$, and
+$2\,\square_{1/2}\,2 = 3.217644\ldots$, losing the invariant locus just as
+$2 \otimes_{1/2} 2 = 3.343145750\ldots$ and Kaniadakis' $2+\sqrt{3} = 3.732050807\ldots$
+do. In the other direction Kaniadakis' sum is defined on all of $\R$, which is the domain
+completion Construction~A lacks (Section~\ref{sec:open}), and his neutral element moves,
+so a moving identity is not by itself a distinguishing feature.
 
-New, as far as this survey could determine: the generator path itself, a linear
-interpolation between the identity and logarithmic coordinates, which no source was
-found to use --- the nonextensive families travel a power-law or $\sinh$ path and the
-hyperoperation families travel the $\exp$-iteration path; exact endpoints together with a
-closed-form inverse generator, the nonextensive families having the second but not the
-first and Urban and Nixon the first but not the second; the rank inverse in closed form,
-which exists because $q$ enters $\Phiq$ affinely; preservation of the entire locus
-$\lociA$ rather than the single point $(2,2)$, and as a consequence rather than as an
-axiom; the endpoint obstruction of Lemma \ref{lem:endpoint-obstruction}, which converts
-the endpoint difference from a remark into a theorem; the placement
-\eqref{eq:naudts-placement} inside Naudts' framework, which localizes the entire
-difference in one additive constant; the closed form $\eq = \W(\alq)/\alq$ for the
-identity curve, with $e_{1/2} = \Om$; and the characterization of
-Section \ref{sec:char}, which turns locus preservation from a property into a selection
-principle. A separate search found no use of the generator $(1-q)x+q\ln x$ as an
-arithmetic deformation, and no occurrence of $\W(ab\,e^{a+b})$ as an interpolation of
-operations in the Lambert-$W$ literature \cite{corless1996,corless2002,mezo2017,
-galidakis2007,corless2024}. Two items are near misses worth distinguishing: the
-Lambert--Tsallis function $W_s$, which deforms $\W$ itself rather than a generator path,
-and Borges and da Costa's deformed objects, whose ``$_s\!\ln x$'' is subscript notation
-for $\ln_s x$ and involves no affine combination of generators.
+\emph{Urban and Nixon: exact endpoints.} The one published construction with
+\emph{exactly} the endpoints $a+b$ and $ab$ is Urban's
+$x \oplus_n y = \exp^{\circ n}(\exp^{\circ -n}x + \exp^{\circ -n}y)$
+\cite{urban2018,urban2015}. It is not canonical: $\exp^{\circ n}$ requires a choice of
+Abel function, and two standard schemes give $2 \oplus_{1/2} 2 = 4.355841\ldots$ against
+$4.056508\ldots$. It has no closed form, hence no rank inverse in closed form; and it does
+not preserve $\lociA$ under either scheme, since even the point $(2,2)$ demands
+$\Phi_t(4) = 2\Phi_t(2)$, whereas $\exp^{\circ -n}(4)/(2\exp^{\circ -n}(2))$ measures
+$0.9449$, $0.9421$, $0.9437$ at $n = 0.25,0.5,0.75$. Nixon's non-peer-reviewed manuscript \cite{nixon2022} interpolates
+addition, multiplication \emph{and} exponentiation in one analytic family, the modified
+Bennett operators
+$x[\varsigma]y = \exp^{\circ \varsigma}_{y^{1/y}}(\log^{\circ \varsigma}_{y^{1/y}}(x)+y)$,
+hitting $x+y$, $xy$, $x^y$ at $\varsigma = 0,1,2$ and solving Goodstein's recursion
+\cite{goodstein1947} perturbatively; it is the most direct competitor for the
+interpolation problem, but it is restricted to $x,y>e$, so $2\,[\varsigma]\,2$ lies
+outside its domain and it cannot be tested against the invariant locus at all.
+
+\emph{Crespo--Mont\'ans: point versus locus.} Crespo and Mont\'ans \cite{crespo2016}
+build a rank-$3/2$ operation from means rather than from a generator, with a moving
+neutral element $\varepsilon_{3/2} \approx 0.70305193814261$, which we reproduce as
+$0.703051938142618$. Two points are conceded to them: their \emph{Condition 11} demands
+$2\,[r]\,2 = 4$ for all $r \in \R$, so the invariant as a design criterion is prior art,
+and their neutral element moves, so that is prior art too. Against this, their operation
+is not associative (they report a measured associativity defect of
+$1.78 \times 10^{-2}$), it has no closed form, it exists only at $r = 3/2$ so there is no
+family and no rank inverse, and --- the decisive point --- it preserves the \emph{point}
+but not the \emph{locus}: $H_{3/2}(2,2) = 4$ exactly, because it is imposed, while
+$H_{3/2}(3,3/2) = 4.5433544991\ldots$ misses $4.5$ by $0.043$.
+
+The next lemma shows that the failure of the nonextensive branch has nothing to do with
+the path chosen.
+
+\begin{lemma}\label{lem:endpoint-obstruction}
+Let $(B_\varsigma)_{\varsigma \in [0,1]}$ be any family of binary operations on $\Rpos$
+with $B_0(a,b) = a+b-1$ and $B_1(a,b) = ab$. If a triple $(a,b,c)$ satisfies
+$B_\varsigma(a,b) = c$ for every $\varsigma \in [0,1]$, then $a+b-1 = ab = c$, that is
+$(a-1)(b-1) = 0$; so $a = 1$ and $c = b$, or $b = 1$ and $c = a$.
+\end{lemma}
+
+\begin{proof}
+Evaluating at $\varsigma = 0$ and $\varsigma = 1$ gives $c = a+b-1$ and $c = ab$;
+subtracting, $ab - a - b + 1 = (a-1)(b-1) = 0$.
+\end{proof}
+
+No continuity, monotonicity or associativity is used: only the two endpoints. So every
+deformation obtained from a Naudts-normalized generator --- the Tsallis--Borges and
+Kaniadakis families included --- admits no invariant triple beyond the trivial ones,
+whatever path it travels. Only a family with endpoints exactly $a+b$ and $ab$ can have a
+non-trivial invariant locus, and among those, the ones surveyed here do not.
+
+\emph{What is not new.} The conjugacy representation and the calculus transported through
+it \cite{aczel1966,grossman1972,bashirov2008,marichal2022}, of which Bennett's
+$a \circledast b = a^{\ln b}$ \cite{bennett1915} and its commutative hierarchy are the
+same move one rank higher; the construction of a deformed calculus from a deformed
+logarithm, carried out in full by Borges \cite{borges2004} on the power-law path
+\cite{tsallis1988,nivanen2003,kaniadakis2002,naudts2002,naudts2011}; the scalar action
+$\Phi^{-1}(b\,\Phi(a))$, which is Borges' $\varsigma$-power and Kaniadakis'
+$\kappa$-power, together with the fork between it and the iterated sum, which Borges
+states explicitly; exact interpolation of $+$ and $\times$, achieved by Urban
+\cite{urban2018,urban2015} and Nixon \cite{nixon2022}; a moving identity, which occurs in
+\cite{crespo2016,kaniadakis2002,urban2018} and is in any case \emph{forced}, since $0$
+and $1$ are the identities of the endpoint operations; the tautology that one parameter
+drives both strips; $2\,[r]\,2 = 4$ as a design criterion, which is Condition~11 of
+\cite{crespo2016}; and Lambert $\W$ in the study of exponential towers
+\cite{corless1996,corless2002,corless2024,galidakis2007,mezo2017}.
+
+\emph{What is new, so far as this survey determined.} The linear generator path itself,
+the nonextensive families travelling a power-law or $\sinh$ path and the hyperoperation
+families the $\exp$-iteration path; exact endpoints together with a closed-form inverse
+generator and a closed-form rank inverse, the latter existing because $q$ enters $\Phiq$
+affinely; preservation of the entire locus $\lociA$ rather than the point $(2,2)$, and as
+a consequence rather than as an axiom; Lemma~\ref{lem:endpoint-obstruction}, which
+converts the endpoint difference from a remark into a theorem; the placement
+\eqref{eq:naudts-placement}, which localizes the whole difference in one additive
+constant; the closed form $\eq = \W(\alq)/\alq$ with $e_{1/2} = \Om$; and the
+characterization of Section~\ref{sec:char}, which turns locus preservation from a
+property into a selection principle. Two near misses: the Lambert--Tsallis function
+$W_\varsigma$ deforms $\W$ itself rather than a generator path, and Borges and da Costa's
+``$_\varsigma\!\ln x$'' is subscript notation for $\ln_\varsigma x$, with no affine
+combination of generators.
