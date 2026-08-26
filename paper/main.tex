@@ -1,0 +1,98 @@
+% !TEX program = pdflatex
+% !TEX encoding = UTF-8
+%
+% A Lambert-W deformation of adjacent hyperoperations
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\graphicspath{{figures/}}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---------- macros (see NOTATION.md) ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Phiq}{\Phi_q}
+\newcommand{\Aq}{A_q}
+\newcommand{\Mq}{M_q}
+\newcommand{\Tq}{T_q}
+\newcommand{\alq}{\alpha}
+\newcommand{\W}{W}
+\newcommand{\wright}{\omega}
+\newcommand{\Om}{\Omega}
+\newcommand{\lociA}{\mathcal{L}_1}
+\newcommand{\lociB}{\mathcal{L}_2}
+\newcommand{\Ltan}{L_u}
+\newcommand{\Rtan}{R_v}
+\newcommand{\disc}{\mathbb{D}}
+\DeclareMathOperator{\ev}{ev}
+\newcommand{\eq}{e_q}
+\newcommand{\aplus}{a_+(q)}
+\newcommand{\aminus}{a_-(q)}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\fatou}{\vartheta}
+\DeclareMathOperator{\slog}{slog}
+
+\numberwithin{equation}{section}
+
+\begin{document}
+
+\title[A Lambert-$W$ deformation of adjacent hyperoperations]{A Lambert-$W$ deformation of adjacent hyperoperations:\\ characterization by degeneracy preservation and a no-go theorem for rank flows}
+
+\author{Ethan Louderback}
+\address{}
+\email{ethan.louderback@gmail.com}
+
+\date{\today}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/intro}
+\input{sections/prelim}
+\input{sections/characterization}
+\input{sections/nogo}
+\input{sections/selection}
+\input{sections/bifurcation}
+\input{sections/comparison}
+\input{sections/formal}
+\input{sections/open}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

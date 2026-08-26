@@ -1,0 +1,652 @@
+# Graph Report - operator_theory  (2026-08-25)
+
+## Corpus Check
+- 44 files · ~128,897 words
+- Verdict: corpus is large enough that graph structure adds value.
+
+## Summary
+- 1356 nodes · 1740 edges · 122 communities (119 shown, 3 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 35 edges (avg confidence: 0.56)
+- Token cost: 0 input · 0 output
+
+## Community Hubs (Navigation)
+- Part XLII — Research questions ledger
+- Part XLII — Research questions ledger
+- test_no_go.py
+- test_wobble.py
+- test_characterization.py
+- Part XLIII — Equation index
+- Part XLIII — Equation index
+- test_reading_c_round2.py
+- test_reading_c_numerics.py
+- Selecting the second-strip continuation: which axioms kill the periodic wobble
+- 104. Classical and peer-reviewed sources
+- verify_construction_A.py
+- checkpoint_2026-08-25_pre-revision.md
+- continuous_hyperoperation_framework_checkpoint.md
+- 93. Proposed theorem sequence
+- Lean formalization status
+- Stationary multiplication and a no-go theorem for rank flows
+- _mp
+- Referee round 3 — `theorems/reading_c_round2.md`
+- deformed_arithmetic_families.py
+- 4. Where I'd push back on the novelty map
+- test_families_compare.py
+- 1. Provenance labels used in this document
+- exp_iter
+- Family
+- 93. Proposed theorem sequence
+- 91. Strongest potentially novel pieces
+- rc_core.py
+- Degeneracy-locus preservation: one strip does not suffice under $C^\infty$ or half-plane analyticity; two strips characterize Construction A
+- scratch_referee_wobble.py
+- 1. Provenance labels used in this document
+- 104. Classical and peer-reviewed sources
+- 91. Strongest potentially novel pieces
+- kappa_product
+- scratch_referee_readingc3.py
+- Referee scratch — Reading C deliverable (card 035e899b)
+- Reading C, core theory: the parabolic point, the even/odd reduction, and what analyticity at $z=-1$ actually forces
+- Reading C, round 2: the repelling side, the Stokes obstruction, and what the ray hypothesis actually buys
+- 83. Major novelty corrections
+- 83. Major novelty corrections
+- Paper style guide and label registry
+- scratch_referee_nogo.py
+- Referee round 2 — reading_c.md (revised L4.4, L5.3–L5.6, L6)
+- Reading C — numerical evidence
+- Part V — Construction A: a Lambert-W coordinate deformation
+- Part XXXVI — Foundational questions still unresolved
+- Part V — Construction A: a Lambert-W coordinate deformation
+- make_figures.py
+- KaniadakisFieldProduct
+- scratch_referee_readingc2.py
+- Part XLIV — Checkpoint conclusions
+- Part XLIV — Checkpoint conclusions
+- Part A working notes — derivative-free proof of Lemma 1.1
+- crespo_montans_H32
+- KaniadakisKappaSum
+- TsallisQSum
+- Reading C, part 1: the difference cocycle and what the hypothesis actually buys
+- Part XXXVI — Foundational questions still unresolved
+- Part XXXIX — Specialist/community sources
+- Part IV — Known approaches to noninteger rank
+- Part XI — Fixed points and generalized tetration thresholds
+- Part XVI — Swap-matrix phase lift of zero tetration
+- Part XXXI — Other niche corners discovered
+- Part XXXIX — Specialist/community sources
+- Part IV — Known approaches to noninteger rank
+- Part VI — Rank invariants and rank inversion
+- Part XI — Fixed points and generalized tetration thresholds
+- Part XVI — Swap-matrix phase lift of zero tetration
+- Part XXVII — Hierarchy-adapted calculus
+- Part XXXI — Other niche corners discovered
+- rc_stokes.py
+- TsallisQProduct
+- Part VI — Rank invariants and rank inversion
+- Part IX — A structural fork at exponentiation
+- Part XXVII — Hierarchy-adapted calculus
+- 84. Shifa Liu: Operational Mathematics
+- 110. Shifa Liu preprints
+- Part IX — A structural fork at exponentiation
+- 84. Shifa Liu: Operational Mathematics
+- Hyperops — Lean 4 formalizations
+- Paper: A Lambert-W deformation of adjacent hyperoperations
+- Continuous hyperoperation / recursive arithmetic
+- Part XXXVII — Suggested computational program
+- 110. Shifa Liu preprints
+- Part VII — Smoothness in rank
+- Part I — The integer skeleton
+- Part XII — Continuous iteration by Schröder / Koenigs theory
+- Part XIV — Low-base tetration and the period-two cycle
+- Part II — Inverses are not one thing
+- Part XXV — Constructing \(i\), \(\pi\), and trigonometry
+- Part XXXVII — Suggested computational program
+- Part XLI — Key warnings for future writing
+- Part VII — Smoothness in rank
+- Part I — The integer skeleton
+- Part XII — Continuous iteration by Schröder / Koenigs theory
+- Part XIV — Low-base tetration and the period-two cycle
+- Part XIX — Lambert W and higher inverse families
+- Part II — Inverses are not one thing
+- Part XXV — Constructing \(i\), \(\pi\), and trigonometry
+- t2_checks.py
+- urban_addiplication
+- scratch_jets.py
+- Part XLI — Key warnings for future writing
+- Part XIII — Negative multipliers and mandatory phase
+- Part XV — The 2007 cosine-squared antecedent
+- Part XVII — General cycles and roots of unity
+- Part XVIII — Generalized cycle branches inside Construction A
+- Part XXI — Deformed factorial
+- Part XXII — Gamma and canonical continuation
+- Part XXIV — Reconstructing the exponential internally
+- Part XXVI — Calculus reconstructed from difference and fold
+- Part III — The old invariant \(2[r]2=4\)
+- Part XV — The 2007 cosine-squared antecedent
+- Part XVIII — Generalized cycle branches inside Construction A
+- Part XX — Fold as a recursive constructor
+- Part XXIII — Infinite sums and products as one deformed fold
+- Part XXIV — Reconstructing the exponential internally
+- Part XXVIII — Fully transported field calculus
+- Part III — The old invariant \(2[r]2=4\)
+- 94. Phase lift (formerly "a possible second paper")
+
+## God Nodes (most connected - your core abstractions)
+1. `Part XLII — Research questions ledger` - 70 edges
+2. `Part XLII — Research questions ledger` - 70 edges
+3. `_mp()` - 46 edges
+4. `Part XLIII — Equation index` - 42 edges
+5. `Part XLIII — Equation index` - 42 edges
+6. `104. Classical and peer-reviewed sources` - 23 edges
+7. `93. Proposed theorem sequence` - 20 edges
+8. `check()` - 18 edges
+9. `main()` - 18 edges
+10. `Family` - 17 edges
+
+## Surprising Connections (you probably didn't know these)
+- `second_difference()` --calls--> `f()`  [INFERRED]
+  tests/test_wobble.py → verify_construction_A.py
+- `u_of_alpha()` --calls--> `f()`  [INFERRED]
+  scratch/fatou.py → verify_construction_A.py
+- `_B0_accelerated()` --calls--> `hK()`  [INFERRED]
+  tests/test_reading_c_round2.py → scratch/rc_stokes_B0.py
+- `test_fatou_cocycle_stokes_constant_is_nonzero()` --calls--> `G()`  [INFERRED]
+  tests/test_reading_c_round2.py → scratch/rc_stokes_B0.py
+- `dk()` --indirect_call--> `N()`  [INFERRED]
+  tests/scratch_referee_char.py → tests/test_wobble.py
+
+## Import Cycles
+- None detected.
+
+## Communities (122 total, 3 thin omitted)
+
+### Community 0 - "Part XLII — Research questions ledger"
+Cohesion: 0.03
+Nodes (70): Part XLII — Research questions ledger, Q01. Canonical rank coordinate, Q02. Gauge freedom, Q03. C2 matching, Q04. C-infinity matching, Q05. Analytic rank, Q06. Rank monotonicity, Q07. Second-strip monotonicity (+62 more)
+
+### Community 1 - "Part XLII — Research questions ledger"
+Cohesion: 0.03
+Nodes (70): Part XLII — Research questions ledger, Q01. Canonical rank coordinate, Q02. Gauge freedom, Q03. C2 matching, Q04. C-infinity matching, Q05. Analytic rank, Q06. Rank monotonicity, Q07. Second-strip monotonicity (+62 more)
+
+### Community 2 - "test_no_go.py"
+Cohesion: 0.07
+Nodes (41): check(), clock(), _ds(), Family, FamilyA, FamilyB, Gauged, left_tangent_numeric() (+33 more)
+
+### Community 3 - "test_wobble.py"
+Cohesion: 0.08
+Nodes (52): dk(), phi(), phip(), Referee scratch checks for theorems/characterization.md (adversarial review,…, A(), bump(), close(), cos2K() (+44 more)
+
+### Community 4 - "test_characterization.py"
+Cohesion: 0.08
+Nodes (54): alpha(), _bump(), _C(), check(), D_of(), kernel_matrix(), main(), propagate() (+46 more)
+
+### Community 5 - "Part XLIII — Equation index"
+Cohesion: 0.05
+Nodes (42): E10 — Explicit \(A_q\), E11 — Midpoint \(A\), E12 — Explicit \(M_q\), E13 — Midpoint \(M\), E14 — First rank inverse, E15 — Second rank inverse, E16 — Moving identity, E17 — Omega midpoint (+34 more)
+
+### Community 6 - "Part XLIII — Equation index"
+Cohesion: 0.05
+Nodes (42): E10 — Explicit \(A_q\), E11 — Midpoint \(A\), E12 — Explicit \(M_q\), E13 — Midpoint \(M\), E14 — First rank inverse, E15 — Second rank inverse, E16 — Moving identity, E17 — Omega midpoint (+34 more)
+
+### Community 7 - "test_reading_c_round2.py"
+Cohesion: 0.08
+Nodes (34): B0(), G(), hK(), S(B_0) for the Fatou cocycle B_0 = 1 - 1/(1-u/2) - ln(1-u/2) = h o f - h.…, _B0(), _B0_accelerated(), F(), Finv() (+26 more)
+
+### Community 8 - "test_reading_c_numerics.py"
+Cohesion: 0.15
+Nodes (26): Reading C numerics, part 2 (card 035e899b): the singularity at z = +1 and…, Does some combination D_e1 - lam D_e3 become analytic at +-1?, Fit D(1-u) ~ A/u + B ln(1/u) + C (the span shape) and look at what is left., test_4_singularity_at_plus_one(), test_5_combinations(), alpha(), check(), D_closed() (+18 more)
+
+### Community 9 - "Selecting the second-strip continuation: which axioms kill the periodic wobble"
+Cohesion: 0.08
+Nodes (25): 0. Conventions and standing hypotheses, 1.1 The mechanism, 1.2 The theorem, 1.3 Sharpness: the constant $1$ cannot be improved, 1.4 The Jensen (midpoint) version — and where it genuinely fails, 1.5 Convexity of $N$ itself does **not** suffice, 1. Theorem A — the Bohr–Mollerup analogue, 2.1 Getting an entire function out of a strip (+17 more)
+
+### Community 10 - "104. Classical and peer-reviewed sources"
+Cohesion: 0.08
+Nodes (24): 104. Classical and peer-reviewed sources, Abe, Sumiyoshi, Bashirov, Agamirza E.; Mısırlı, Emine; Özyapıcı, Ali, Bennett, Albert A., Borges, Ernesto P., Burgin, Mark; Czachor, Marek, Corless, R. M.; Jeffrey, D. J., Corless, Robert; Jeffrey, David; Joby, Johan (+16 more)
+
+### Community 11 - "verify_construction_A.py"
+Cohesion: 0.14
+Nodes (21): alpha(), alpha_asym(), fatou_coeffs(), orbit_F(), Fatou coordinate: alpha(u - u^2/2) = alpha(u) + 1., a_1..a_K with alpha(u) ~ 2/u + ln u + sum a_i u^i for u -> u - u^2/2., Given z0 in (0,1), returns F_m = D(zeta^m(z0)) and G_m = D(-zeta^m(z0)) for m =…, u_of_alpha() (+13 more)
+
+### Community 12 - "checkpoint_2026-08-25_pre-revision.md"
+Cohesion: 0.09
+Nodes (22): 29. Neutral element of \(A_q\), 34. Generator map for the next operation, 59. Ordinary super-root and Lambert W, 60. Higher super-root inverse functions are not new, 61. Generalized Lambert W is a large existing field, 62. Finite fold, 63. Factorial as changing-input multiplicative fold, 68. Infinite fold (+14 more)
+
+### Community 13 - "continuous_hyperoperation_framework_checkpoint.md"
+Cohesion: 0.09
+Nodes (22): 29. Neutral element of \(A_q\), 34. Generator map for the next operation, 43. Orientation reversal, 44. Complex phase factor, 55. Minimal lift of a two-cycle \(p\leftrightarrow r\), 56. Extension to an \(m\)-cycle, 64. Rank-fold factorial, 65. Lambert-W closed form (+14 more)
+
+### Community 14 - "93. Proposed theorem sequence"
+Cohesion: 0.09
+Nodes (22): §1 of the paper — Construction A and its closed forms, §2 of the paper — The endpoint-degeneracy lemma and the characterization theorem, §3 of the paper — Rank inverse and moving identity, §4 of the paper — Bifurcation surfaces \(a_\pm(q)\), §5 of the paper — Stationarity and the no-go theorem, §6 of the paper — Comparison table, 92. Keep the first paper narrow, 93.1 Original theorem sequence (pre-2026-08-25), retained for reference (+14 more)
+
+### Community 15 - "Lean formalization status"
+Cohesion: 0.10
+Nodes (20): Added / changed hypotheses (scope notes), Construction A closed forms (checkpoint §17–§21, §29, §37) — `Hyperops/ConstructionA.lean`, Endpoint degeneracy (checkpoint §22.1) — `Hyperops/Degeneracy.lean`, Hypotheses added for the formalization, Hypotheses added for the formalization (part 1), Hypotheses added for the formalization (part 2), Hypotheses added for the formalization (scope notes), Lambert W / Construction A (+12 more)
+
+### Community 16 - "Stationary multiplication and a no-go theorem for rank flows"
+Cohesion: 0.10
+Nodes (20): 0. Conventions, 1.1 Generators, generator families, and the two strips, 1.2 Rank curves and tangents, 1. Definitions, 2. The one-sided tangents, 3. Theorem 1: multiplication is stationary, 4. Recovering the generator from the operation, 5.1 The space (+12 more)
+
+### Community 17 - "_mp"
+Cohesion: 0.16
+Nodes (14): A_q(), ConstructionA_M, L_q(), L_q_inv(), M_q(), _mp(), phi(), phi_inv() (+6 more)
+
+### Community 18 - "Referee round 3 — `theorems/reading_c_round2.md`"
+Cohesion: 0.11
+Nodes (17): Citations (verified by fetching the arXiv records), FLAW 4a — the label "PROVED", FLAW 4b — the interpretive overclaim (the important one), Internal tension inside round 2 (FLAW 8a), Item 1 — Q1 / S1.2 (uniform petal bound), Item 2 — the split $R(1-u)=\mathcal D_{\rm att}+\Lambda\circ\alpha$ (S1.3–S1.4), Item 3 — Q2 / S2.1–S2.2, S3.1 (the obstruction $\mathcal S$), Item 4 — Q3/Q7 (S2.3): the headline negative (+9 more)
+
+### Community 19 - "deformed_arithmetic_families.py"
+Cohesion: 0.15
+Nodes (13): A_q_closed(), alpha(), ConstructionA, e_q(), exp_q(), ln_q(), q_power(), Deformed-arithmetic families, implemented on a common interface for comparison.… (+5 more)
+
+### Community 20 - "4. Where I'd push back on the novelty map"
+Cohesion: 0.13
+Nodes (14): 1. Correctness: everything I could test is right, 2. A result the checkpoint under-states: your invariant holds on every strip, 3. §27 is correct, but it is a no-go theorem, not a property of multiplication, 4. Where I'd push back on the novelty map, 4a. §19/§21 "same parameter gives both strips" is a tautology, 4b. Missing prior art: Tsallis / Borges q-algebra, 4c. Domain: the q→0 limit is structurally singular, 4d. Rank spectrum (Candidate 3) is a definition until paired with §2 (+6 more)
+
+### Community 21 - "test_families_compare.py"
+Cohesion: 0.45
+Nodes (14): check(), close(), _fmt(), main(), Comparison suite for deformed-arithmetic families (card c88e0d9b). Checks, for…, test_associativity(), test_commutativity(), test_endpoints() (+6 more)
+
+### Community 22 - "1. Provenance labels used in this document"
+Cohesion: 0.14
+Nodes (14): 0. Executive summary, 1. Provenance labels used in this document, Continuous Hyperoperation / Recursive Arithmetic Framework, Domain limitation, stated up front, [KNOWN], [KNOWN / NICHE], [NEW SYNTHESIS], [OPEN] (+6 more)
+
+### Community 23 - "exp_iter"
+Cohesion: 0.15
+Nodes (10): _base_inverse(), bennett(), BennettFamily, exp_iter(), Inverse of _sexp restricted to the base interval [-1, 0] (range [0, 1])., Exact inverse of _sexp: iterate log/exp into the base interval [0, 1]., exp^{o n}(x) via the chosen super-exponential., exp^{o t}( exp^{o -t}(a) . exp^{o -t}(b) ): multiplication -> a^{ln b}. (+2 more)
+
+### Community 24 - "Family"
+Cohesion: 0.15
+Nodes (7): CrespoMontansH32, Family, NaudtsNormalisedLinear, Control experiment: identical generator path, normalised to L(1) = 0. Shows…, Common interface. ``op(t, a, b)`` the binary operation at parameter ``t``…, Single operation, not a family: only rank 3/2 is constructed., Neutral element e with op(t, a, e) = a, solved numerically.
+
+### Community 25 - "93. Proposed theorem sequence"
+Cohesion: 0.15
+Nodes (13): 92. Keep the first paper narrow, 93. Proposed theorem sequence, Part XXXIII — What would constitute a publishable first paper, Proposition I — Classical endpoint, Proposition J — Two-cycle inverse branches, Theorem A — Associative interpolation, Theorem B — Hyperoperation successor, Theorem C — Lambert-W closed forms (+5 more)
+
+### Community 26 - "91. Strongest potentially novel pieces"
+Cohesion: 0.15
+Nodes (13): 90. High-confidence known material, 91. Strongest potentially novel pieces, Candidate 1 — Construction A itself, Candidate 2 — Explicit first-strip and second-strip rank inverse, Candidate 3 — Rank spectra as a formal object, Candidate 4 — Stationary multiplication theorem, Candidate 5 — Deformed tetration bifurcation curves, Candidate 6 — Field branch versus scalar-action branch (+5 more)
+
+### Community 27 - "rc_core.py"
+Cohesion: 0.21
+Nodes (11): D_closed(), _fft(), jet(), Reading C numerics: core routines (closed form + jets + coefficients)., Evaluate D at z (|z|<=1) by the geometric orbit sum. P: callable odd part., in-place iterative radix-2 FFT, len(a) a power of two, mpmath complex., Taylor coefficients c_0..c_N of each D in Ps (list of odd parts), via DFT of…, Taylor coefficients d_0..d_K of D at z0 (|z0|<1), by summing the jets of… (+3 more)
+
+### Community 28 - "Degeneracy-locus preservation: one strip does not suffice under $C^\infty$ or half-plane analyticity; two strips characterize Construction A"
+Cohesion: 0.15
+Nodes (12): 0. Summary of what is proved, 1. Setting and definitions, 2. Proposition 1 — four equivalent forms, 3. Theorem 1 — the unregularised solution space, 4. Theorem 2 — half-plane analyticity is **not** enough, 5. Theorem 3 — the second strip, solved completely, 6. Theorem 4 — both strips together **do** characterize Construction A, 7. What remains open (+4 more)
+
+### Community 29 - "scratch_referee_wobble.py"
+Cohesion: 0.20
+Nodes (7): convexity_form(), eps_of_L(), h_of_b(), p_cosK_pp(), Adversarial referee scratch checks for theorems/wobble_selection.md. Run:…, F'' + F'^2 ; N convex in b <=> this is >= 0., second derivative of eps*(cos^{2K}(pi b) - 1) by exact formula
+
+### Community 30 - "1. Provenance labels used in this document"
+Cohesion: 0.18
+Nodes (11): 0. Executive summary, 1. Provenance labels used in this document, Continuous Hyperoperation / Recursive Arithmetic Framework, [KNOWN], [KNOWN / NICHE], [NEW SYNTHESIS], [OPEN], [POTENTIALLY NOVEL] (+3 more)
+
+### Community 31 - "104. Classical and peer-reviewed sources"
+Cohesion: 0.18
+Nodes (11): 104. Classical and peer-reviewed sources, Bashirov, Agamirza E.; Mısırlı, Emine; Özyapıcı, Ali, Bennett, Albert A., Corless, Robert; Jeffrey, David; Joby, Johan, Crespo, A. J. and Montáns, F. J., Galidakis, I. N., Goodstein, Reuben L., Grossman and Katz (+3 more)
+
+### Community 32 - "91. Strongest potentially novel pieces"
+Cohesion: 0.18
+Nodes (11): 90. High-confidence known material, 91. Strongest potentially novel pieces, Candidate 1 — Construction A itself, Candidate 2 — Explicit first-strip and second-strip rank inverse, Candidate 3 — Rank spectra as a formal object, Candidate 4 — Stationary multiplication theorem, Candidate 5 — Deformed tetration bifurcation curves, Candidate 6 — Field branch versus scalar-action branch (+3 more)
+
+### Community 33 - "kappa_product"
+Cohesion: 0.20
+Nodes (7): exp_kappa(), KaniadakisKappaProduct, kappa_product(), ln_kappa(), kappa-logarithm (x^k - x^{-k}) / (2k) = sinh(k ln x)/k., kappa-exponential (k x + sqrt(1 + k^2 x^2))^{1/k}., Kaniadakis kappa-product of positive reals: ln_k^{-1}(ln_k x + ln_k y). (Eq.…
+
+### Community 34 - "scratch_referee_readingc3.py"
+Cohesion: 0.31
+Nodes (9): B0(), Epoly(), F(), Finv(), orbit(), Referee round 3 numerics for reading_c_round2.md., rho(), S_B0() (+1 more)
+
+### Community 35 - "Referee scratch — Reading C deliverable (card 035e899b)"
+Cohesion: 0.18
+Nodes (10): Item 1 — part1 Lemma 3 (equivalence) : CONFIRMED (but essentially tautological), Item 1b — Lemma 2 : CONFIRMED except one boundary case, Item 2 — L1 Fatou coordinate : CONFIRMED, Item 3 — L2/L3 : CONFIRMED, Item 4 — L4 representation : CONFIRMED, with a correction to the numerics file, Item 5 / 5b — L5.2 crux : **FLAWED as stated** (and internally inconsistent), Item 6 — (C1)/(C2), Item 7 — numerics : CONFIRMED (independently reproduced) (+2 more)
+
+### Community 36 - "Reading C, core theory: the parabolic point, the even/odd reduction, and what analyticity at $z=-1$ actually forces"
+Cohesion: 0.18
+Nodes (10): Honest final statement, L1. Parabolic normal form and the Fatou coordinate — **PROVED**, L2. The even/odd reduction: $(E)$ is a linear functional equation with the odd part as free datum — **PROVED**, L3. The difference equation at the parabolic point, and why the "$1$-periodic freedom" is **not** free — **PROVED**, L4. Rigidity and the explicit representation $D=\sum 2^{-n}O\circ\zeta^{\,n}$ — **PROVED**, L5. The crux: what Reading C becomes for the odd part $O$, L6. Status: what is proved, what is not, Not proved (the three remaining gaps) (+2 more)
+
+### Community 37 - "Reading C, round 2: the repelling side, the Stokes obstruction, and what the ray hypothesis actually buys"
+Cohesion: 0.18
+Nodes (10): Honest final statement, Proved here (unconditionally, on top of round 1's P1–P13), Reading C, round 2: the repelling side, the Stokes obstruction, and what the ray hypothesis actually buys, S1. The two canonical solutions, and the exact split $R=\mathcal D_{\rm att}+\Lambda\circ\alpha$, S2. The Stokes obstruction, and the exact meaning of (C1), S3. The obstruction map $\mathcal S$, and how far the self-reference closes, S4. (C0$'$): the repelling solution does **not** give it — but tempered growth does, S5. Status (+2 more)
+
+### Community 38 - "83. Major novelty corrections"
+Cohesion: 0.20
+Nodes (10): 83. Major novelty corrections, Correction A — fractional operation rank, Correction B — rank-raising operator iteration, Correction C — addition-to-multiplication interpolation by conjugacy, Correction D — cosine-squared low-base tetration, Correction E — complex phase for low-base tetration, Correction F — higher Lambert inverses / hyper-Lambert functions, Correction G — Lambert-W structure in tetration 2-cycles (+2 more)
+
+### Community 39 - "83. Major novelty corrections"
+Cohesion: 0.20
+Nodes (10): 83. Major novelty corrections, Correction A — fractional operation rank, Correction B — rank-raising operator iteration, Correction C — addition-to-multiplication interpolation by conjugacy, Correction D — cosine-squared low-base tetration, Correction E — complex phase for low-base tetration, Correction F — higher Lambert inverses / hyper-Lambert functions, Correction G — Lambert-W structure in tetration 2-cycles (+2 more)
+
+### Community 40 - "Paper style guide and label registry"
+Cohesion: 0.20
+Nodes (9): Citation keys (bib agent fills; others cite only these), Engine and packages (nothing else), Files, Fixed notation (paper-wide), Label registry (use EXACTLY these; add new ones only with a `sec:`-prefixed unique name), Macros (defined in main.tex — use these, do not redefine), Paper style guide and label registry, Theorem environments (defined in main.tex, numbered `section.n`) (+1 more)
+
+### Community 41 - "scratch_referee_nogo.py"
+Cohesion: 0.36
+Nodes (5): A_q(), invPhiA(), M_q(), PhiA(), Adversarial referee checks for theorems/no_go.md. Scratch only.
+
+### Community 42 - "Referee round 2 — reading_c.md (revised L4.4, L5.3–L5.6, L6)"
+Cohesion: 0.22
+Nodes (8): Item 1 — L4.4 (rigidity) : CONFIRMED with one repairable constant, Item 2 — L5.3 (backward iteration) : FLAWED in the constants/dictionary, statement SURVIVES, Item 2b — is (C0) genuine? : **CONFIRMED, (C0) IS REAL** (cannot be closed cheaply), Item 3 — L5.4 (bounded form) and the Retraction box : CONFIRMED, Item 4 — L5.5 "PROVED modulo (C0)" : CONFIRMED (labelling is right), Item 5 — L5.6 / L6 tables, Item 6 — cross-file notation notes : ONE CONTRADICTION + 2 nits, Referee round 2 — reading_c.md (revised L4.4, L5.3–L5.6, L6)
+
+### Community 43 - "Reading C — numerical evidence"
+Cohesion: 0.22
+Nodes (8): 0. Method, 1. Continuation across $z=-1$: Taylor radius at $z_0=-1+\delta$, 2. Coefficient asymptotics — the constant in Prop. 2.5(ii), 3. Fatou coordinate, 4. The singularity at $z=+1$ is not of span type, 5. Do linear combinations cancel the singularity?, Reading C — numerical evidence, What the numerics indicate
+
+### Community 44 - "Part V — Construction A: a Lambert-W coordinate deformation"
+Cohesion: 0.25
+Nodes (8): 15. Definition of the deformation coordinate, 16. Addition-to-multiplication operation, 17. Lambert-W inversion of \(\Phi_q\), 18. Closed form for \(A_q\), 19. Hyperoperation-recursive successor of \(A_q\), 20. Closed form for \(M_q\), 21. Hyperoperation recurrence compatibility, Part V — Construction A: a Lambert-W coordinate deformation
+
+### Community 45 - "Part XXXVI — Foundational questions still unresolved"
+Cohesion: 0.25
+Nodes (8): 100. Global rank semigroup, 96. Is \(\Phi_q\) canonical?, 97. Is the linear interpolation special?, 98. Domain completion, 99. Global tetration strip, New open questions arising from the two theorem files, Part XXXVI — Foundational questions still unresolved, What the no-go does **not** exclude
+
+### Community 46 - "Part V — Construction A: a Lambert-W coordinate deformation"
+Cohesion: 0.25
+Nodes (8): 15. Definition of the deformation coordinate, 16. Addition-to-multiplication operation, 17. Lambert-W inversion of \(\Phi_q\), 18. Closed form for \(A_q\), 19. Hyperoperation-recursive successor of \(A_q\), 20. Closed form for \(M_q\), 21. Hyperoperation recurrence compatibility, Part V — Construction A: a Lambert-W coordinate deformation
+
+### Community 47 - "make_figures.py"
+Cohesion: 0.46
+Nodes (6): a_minus(), a_plus(), alpha(), bifurcation(), L_minus(), Figures for the paper: bifurcation.pdf and locus.pdf. Run from the paper/…
+
+### Community 48 - "KaniadakisFieldProduct"
+Cohesion: 0.29
+Nodes (4): KaniadakisFieldProduct, kappa_field_product(), Kaniadakis number-level kappa-product: (x (*) y)_{k} = x_{k} . y_{k}, with…, The one deformed product in this literature that has a MOVING identity.
+
+### Community 50 - "Part XLIV — Checkpoint conclusions"
+Cohesion: 0.29
+Nodes (7): 113. What has actually been accomplished, 114. The strongest local mathematical object, 115. The strongest conceptual insight, 116. The strongest dynamical insight, 117. The strongest caution, 118. Immediate next step, Part XLIV — Checkpoint conclusions
+
+### Community 51 - "Part XLIV — Checkpoint conclusions"
+Cohesion: 0.29
+Nodes (7): 113. What has actually been accomplished, 114. The strongest local mathematical object, 115. The strongest conceptual insight, 116. The strongest dynamical insight, 117. The strongest caution, 118. Immediate next step, Part XLIV — Checkpoint conclusions
+
+### Community 52 - "Part A working notes — derivative-free proof of Lemma 1.1"
+Cohesion: 0.29
+Nodes (6): Part A working notes — derivative-free proof of Lemma 1.1, Step 0. Two elementary facts about a convex `f` on a convex set `s ⊆ ℝ`, Step 1. Choice of points, Step 2. `p (x + δ) = p x`, Step 3. Conclusion, Theorem A (T3)
+
+### Community 53 - "crespo_montans_H32"
+Cohesion: 0.33
+Nodes (6): agm_opposite(), crespo_montans_eps(), crespo_montans_H32(), agmo(m, x): the y > 0 with agm(x, y) = m., eps_{3/2} = agmo(2, 4)., x .._{3/2} y = agmo( agm(x, y), eps_{3/2} ).
+
+### Community 54 - "KaniadakisKappaSum"
+Cohesion: 0.33
+Nodes (3): KaniadakisKappaSum, kappa_sum(), Kaniadakis kappa-sum on R: x sqrt(1 + k^2 y^2) + y sqrt(1 + k^2 x^2). This is…
+
+### Community 55 - "TsallisQSum"
+Cohesion: 0.29
+Nodes (3): q_sum(), Borges q-sum x + y + (1-q) x y = ln_q(exp_q(x) exp_q(y))., TsallisQSum
+
+### Community 56 - "Reading C, part 1: the difference cocycle and what the hypothesis actually buys"
+Cohesion: 0.29
+Nodes (6): 0. Setting and standing hypotheses, 1. Lemma 1 — the difference is the reflected function, 2. Lemma 2 — the cocycle \(H\), and propagation along \((1,\infty)\), 3. Lemma 3 — Reading C is exactly a statement about the difference at the parabolic ray, 4. What this reduces the problem to, Reading C, part 1: the difference cocycle and what the hypothesis actually buys
+
+### Community 57 - "Part XXXVI — Foundational questions still unresolved"
+Cohesion: 0.33
+Nodes (6): 100. Global rank semigroup, 96. Is \(\Phi_q\) canonical?, 97. Is the linear interpolation special?, 98. Domain completion, 99. Global tetration strip, Part XXXVI — Foundational questions still unresolved
+
+### Community 58 - "Part XXXIX — Specialist/community sources"
+Cohesion: 0.33
+Nodes (6): 105. MphLee — Introduction to the non-integer ranks problem, 106. JmsNxn — meta-superfunctions, 107. 2007 low-base cosine thread, 108. Wexzal / generalized super-root manuscript, 109. Rubtsov–Romerio hyperoperation reports, Part XXXIX — Specialist/community sources
+
+### Community 59 - "Part IV — Known approaches to noninteger rank"
+Cohesion: 0.33
+Nodes (6): 10. The rank-raising operator \(\Sigma\), 11. Meta-superfunctions, 12. Recent MathOverflow status, 13. Crespo–Montáns 2016, 14. Urban's addiplication, Part IV — Known approaches to noninteger rank
+
+### Community 60 - "Part XI — Fixed points and generalized tetration thresholds"
+Cohesion: 0.33
+Nodes (6): 35. Fixed-point equation, 36. Lambert-W solution for the fixed point, 37. Upper real fixed-point boundary, 38. Fixed-point multiplier, 39. Period-doubling boundary, Part XI — Fixed points and generalized tetration thresholds
+
+### Community 61 - "Part XVI — Swap-matrix phase lift of zero tetration"
+Cohesion: 0.33
+Nodes (6): 50. Two-state swap operator, 51. Complex zero-tetration phase state, 52. Recovery of cosine-squared, 53. Group-homomorphism normalization, 54. First-order complex versus second-order real dynamics, Part XVI — Swap-matrix phase lift of zero tetration
+
+### Community 62 - "Part XXXI — Other niche corners discovered"
+Cohesion: 0.33
+Nodes (6): 85. Bennett's commutative hyperoperations, 86. Hyperoperations in exponential fields, 87. Holomorphic semi-operators / Bennett interpolation, 88. Zeration / negative ranks, 89. Operational Depth preprint, Part XXXI — Other niche corners discovered
+
+### Community 63 - "Part XXXIX — Specialist/community sources"
+Cohesion: 0.33
+Nodes (6): 105. MphLee — Introduction to the non-integer ranks problem, 106. JmsNxn — meta-superfunctions, 107. 2007 low-base cosine thread, 108. Wexzal / generalized super-root manuscript, 109. Rubtsov–Romerio hyperoperation reports, Part XXXIX — Specialist/community sources
+
+### Community 64 - "Part IV — Known approaches to noninteger rank"
+Cohesion: 0.33
+Nodes (6): 10. The rank-raising operator \(\Sigma\), 11. Meta-superfunctions, 12. Recent MathOverflow status, 13. Crespo–Montáns 2016, 14. Urban's addiplication, Part IV — Known approaches to noninteger rank
+
+### Community 65 - "Part VI — Rank invariants and rank inversion"
+Cohesion: 0.33
+Nodes (6): 22.1 The locus is preserved on all three strips, 22. General invariant locus between addition and multiplication, 23. Rank inversion on the first strip, 24. Rank inversion on the second strip, 25. Rank-spectrum singularities, Part VI — Rank invariants and rank inversion
+
+### Community 66 - "Part XI — Fixed points and generalized tetration thresholds"
+Cohesion: 0.33
+Nodes (6): 35. Fixed-point equation, 36. Lambert-W solution for the fixed point, 37. Upper real fixed-point boundary, 38. Fixed-point multiplier, 39. Period-doubling boundary, Part XI — Fixed points and generalized tetration thresholds
+
+### Community 67 - "Part XVI — Swap-matrix phase lift of zero tetration"
+Cohesion: 0.33
+Nodes (6): 50. Two-state swap operator, 51. Complex zero-tetration phase state, 52. Recovery of cosine-squared, 53. Group-homomorphism normalization, 54. First-order complex versus second-order real dynamics, Part XVI — Swap-matrix phase lift of zero tetration
+
+### Community 68 - "Part XXVII — Hierarchy-adapted calculus"
+Cohesion: 0.33
+Nodes (6): 77. Deformed subtraction, 78. Rank-deformed derivative, 79. Deformed integral, 80. Fundamental theorem, Part XXVII — Hierarchy-adapted calculus, Provenance note for the whole Part (added 2026-08-25)
+
+### Community 69 - "Part XXXI — Other niche corners discovered"
+Cohesion: 0.33
+Nodes (6): 85. Bennett's commutative hyperoperations, 86. Hyperoperations in exponential fields, 87. Holomorphic semi-operators / Bennett interpolation, 88. Zeration / negative ranks, 89. Operational Depth preprint, Part XXXI — Other niche corners discovered
+
+### Community 70 - "rc_stokes.py"
+Cohesion: 0.47
+Nodes (5): F(), Finv(), orbit_sum(), Round 2: bi-infinite orbit sums = Stokes obstruction S(B) for…, Sum_{n in Z} u_n^m, u_n = 2/omega_n.
+
+### Community 71 - "TsallisQProduct"
+Cohesion: 0.33
+Nodes (3): q_product(), Borges q-product [x^{1-q} + y^{1-q} - 1]_+^{1/(1-q)} = ln_q^{-1}(ln_q x + ln_q…, TsallisQProduct
+
+### Community 72 - "Part VI — Rank invariants and rank inversion"
+Cohesion: 0.40
+Nodes (5): 22. General invariant locus between addition and multiplication, 23. Rank inversion on the first strip, 24. Rank inversion on the second strip, 25. Rank-spectrum singularities, Part VI — Rank invariants and rank inversion
+
+### Community 73 - "Part IX — A structural fork at exponentiation"
+Cohesion: 0.40
+Nodes (5): 30. Fully transported field multiplication, 31. Hyperoperation scalar action, 32. Exponentiation boundary interpretation, 33. Exponent laws as scalar-action laws, Part IX — A structural fork at exponentiation
+
+### Community 74 - "Part XXVII — Hierarchy-adapted calculus"
+Cohesion: 0.40
+Nodes (5): 77. Deformed subtraction, 78. Rank-deformed derivative, 79. Deformed integral, 80. Fundamental theorem, Part XXVII — Hierarchy-adapted calculus
+
+### Community 75 - "84. Shifa Liu: Operational Mathematics"
+Cohesion: 0.40
+Nodes (5): 84. Shifa Liu: Operational Mathematics, Meta-Operational Mathematics: From Iteration of Operations to Operations on Operations, Operational Mathematics of Differentiation and Integration, Operational Mathematics of Geometric Transformations, Part XXX — 2026 preprints with broad philosophical overlap
+
+### Community 76 - "110. Shifa Liu preprints"
+Cohesion: 0.40
+Nodes (5): 110. Shifa Liu preprints, 110a. Nixon, James David — *Analytically Interpolating Addition, Multiplication, and Exponentiation* (2022), Meta-Operational Mathematics, Operational Mathematics of Differentiation and Integration, Part XL — Current / non-peer-reviewed overlap
+
+### Community 77 - "Part IX — A structural fork at exponentiation"
+Cohesion: 0.40
+Nodes (5): 30. Fully transported field multiplication, 31. Hyperoperation scalar action, 32. Exponentiation boundary interpretation, 33. Exponent laws as scalar-action laws, Part IX — A structural fork at exponentiation
+
+### Community 78 - "84. Shifa Liu: Operational Mathematics"
+Cohesion: 0.40
+Nodes (5): 84. Shifa Liu: Operational Mathematics, Meta-Operational Mathematics: From Iteration of Operations to Operations on Operations, Operational Mathematics of Differentiation and Integration, Operational Mathematics of Geometric Transformations, Part XXX — 2026 preprints with broad philosophical overlap
+
+### Community 79 - "Hyperops — Lean 4 formalizations"
+Cohesion: 0.40
+Nodes (4): Hyperops — Lean 4 formalizations, Layout, Setup (done 2026-08-25), Workflow
+
+### Community 80 - "Paper: A Lambert-W deformation of adjacent hyperoperations"
+Cohesion: 0.40
+Nodes (4): Building (TeXworks), Layout, Paper: A Lambert-W deformation of adjacent hyperoperations, Provenance
+
+### Community 81 - "Continuous hyperoperation / recursive arithmetic"
+Cohesion: 0.40
+Nodes (4): Continuous hyperoperation / recursive arithmetic, Conventions, Layout, Running checks
+
+### Community 82 - "Part XXXVII — Suggested computational program"
+Cohesion: 0.50
+Nodes (4): 101. Symbolic checks, 102. Numerical grids, 103. Comparison suite, Part XXXVII — Suggested computational program
+
+### Community 83 - "110. Shifa Liu preprints"
+Cohesion: 0.50
+Nodes (4): 110. Shifa Liu preprints, Meta-Operational Mathematics, Operational Mathematics of Differentiation and Integration, Part XL — Current / non-peer-reviewed overlap
+
+### Community 84 - "Part VII — Smoothness in rank"
+Cohesion: 0.50
+Nodes (4): 26. The original kink, 27. Stationary multiplication calculation, 28. Smooth rank clocks, Part VII — Smoothness in rank
+
+### Community 85 - "Part I — The integer skeleton"
+Cohesion: 0.50
+Nodes (4): 2. Rank convention, 3. The optional identity rank, 4. Successor as generator rather than binary rank, Part I — The integer skeleton
+
+### Community 86 - "Part XII — Continuous iteration by Schröder / Koenigs theory"
+Cohesion: 0.50
+Nodes (4): 40. Positive multiplier regime, 41. Local series obtained for the deformed map, 42. Root-of-unity resonance, Part XII — Continuous iteration by Schröder / Koenigs theory
+
+### Community 87 - "Part XIV — Low-base tetration and the period-two cycle"
+Cohesion: 0.50
+Nodes (4): 45. Classical low-base behavior, 46. Recent peer-reviewed / journal overlap, 47. Two-cycle equations, Part XIV — Low-base tetration and the period-two cycle
+
+### Community 88 - "Part II — Inverses are not one thing"
+Cohesion: 0.50
+Nodes (4): 5. Right-recursive inverse, 6. Base inverse, 7. Rank inverse, Part II — Inverses are not one thing
+
+### Community 89 - "Part XXV — Constructing \(i\), \(\pi\), and trigonometry"
+Cohesion: 0.50
+Nodes (4): 72. Imaginary unit, 73. Trigonometry from zero-tetration phase, 74. Independent constructions of \(\pi\), Part XXV — Constructing \(i\), \(\pi\), and trigonometry
+
+### Community 90 - "Part XXXVII — Suggested computational program"
+Cohesion: 0.50
+Nodes (4): 101. Symbolic checks, 102. Numerical grids, 103. Comparison suite, Part XXXVII — Suggested computational program
+
+### Community 91 - "Part XLI — Key warnings for future writing"
+Cohesion: 0.50
+Nodes (4): 111. Do not claim the following, 112. Safer novelty language, Part XLI — Key warnings for future writing, The claims that *are* defensible
+
+### Community 92 - "Part VII — Smoothness in rank"
+Cohesion: 0.50
+Nodes (4): 26. The original kink, 27. Stationary multiplication calculation, 28. Smooth rank clocks, Part VII — Smoothness in rank
+
+### Community 93 - "Part I — The integer skeleton"
+Cohesion: 0.50
+Nodes (4): 2. Rank convention, 3. The optional identity rank, 4. Successor as generator rather than binary rank, Part I — The integer skeleton
+
+### Community 94 - "Part XII — Continuous iteration by Schröder / Koenigs theory"
+Cohesion: 0.50
+Nodes (4): 40. Positive multiplier regime, 41. Local series obtained for the deformed map, 42. Root-of-unity resonance, Part XII — Continuous iteration by Schröder / Koenigs theory
+
+### Community 95 - "Part XIV — Low-base tetration and the period-two cycle"
+Cohesion: 0.50
+Nodes (4): 45. Classical low-base behavior, 46. Recent peer-reviewed / journal overlap, 47. Two-cycle equations, Part XIV — Low-base tetration and the period-two cycle
+
+### Community 96 - "Part XIX — Lambert W and higher inverse families"
+Cohesion: 0.50
+Nodes (4): 59. Ordinary super-root and Lambert W, 60. Higher super-root inverse functions are not new, 61. Generalized Lambert W is a large existing field, Part XIX — Lambert W and higher inverse families
+
+### Community 97 - "Part II — Inverses are not one thing"
+Cohesion: 0.50
+Nodes (4): 5. Right-recursive inverse, 6. Base inverse, 7. Rank inverse, Part II — Inverses are not one thing
+
+### Community 98 - "Part XXV — Constructing \(i\), \(\pi\), and trigonometry"
+Cohesion: 0.50
+Nodes (4): 72. Imaginary unit, 73. Trigonometry from zero-tetration phase, 74. Independent constructions of \(\pi\), Part XXV — Constructing \(i\), \(\pi\), and trigonometry
+
+### Community 100 - "urban_addiplication"
+Cohesion: 0.50
+Nodes (3): exp^{o n}( exp^{o -n}(a) + exp^{o -n}(b) ) (Urban 2015/2018)., urban_addiplication(), UrbanAddiplication
+
+### Community 102 - "Part XLI — Key warnings for future writing"
+Cohesion: 0.67
+Nodes (3): 111. Do not claim the following, 112. Safer novelty language, Part XLI — Key warnings for future writing
+
+### Community 103 - "Part XIII — Negative multipliers and mandatory phase"
+Cohesion: 0.67
+Nodes (3): 43. Orientation reversal, 44. Complex phase factor, Part XIII — Negative multipliers and mandatory phase
+
+### Community 104 - "Part XV — The 2007 cosine-squared antecedent"
+Cohesion: 0.67
+Nodes (3): 48. Exact prior mention, 49. Zero-base discrete orbit, Part XV — The 2007 cosine-squared antecedent
+
+### Community 105 - "Part XVII — General cycles and roots of unity"
+Cohesion: 0.67
+Nodes (3): 55. Minimal lift of a two-cycle \(p\leftrightarrow r\), 56. Extension to an \(m\)-cycle, Part XVII — General cycles and roots of unity
+
+### Community 106 - "Part XVIII — Generalized cycle branches inside Construction A"
+Cohesion: 0.67
+Nodes (3): 57. Two-cycle branch equation, 58. Branch birth and period doubling coincide, Part XVIII — Generalized cycle branches inside Construction A
+
+### Community 107 - "Part XXI — Deformed factorial"
+Cohesion: 0.67
+Nodes (3): 64. Rank-fold factorial, 65. Lambert-W closed form, Part XXI — Deformed factorial
+
+### Community 108 - "Part XXII — Gamma and canonical continuation"
+Cohesion: 0.67
+Nodes (3): 66. Gamma as continuous factorial, 67. Continuous rank-fold factorial, Part XXII — Gamma and canonical continuation
+
+### Community 109 - "Part XXIV — Reconstructing the exponential internally"
+Cohesion: 0.67
+Nodes (3): 70. Exponential series, 71. Logarithm from inversion, Part XXIV — Reconstructing the exponential internally
+
+### Community 110 - "Part XXVI — Calculus reconstructed from difference and fold"
+Cohesion: 0.67
+Nodes (3): 75. Ordinary derivative, 76. Ordinary integral, Part XXVI — Calculus reconstructed from difference and fold
+
+### Community 111 - "Part III — The old invariant \(2[r]2=4\)"
+Cohesion: 0.67
+Nodes (3): 8. Integer-rank identity, 9. Structural explanation, Part III — The old invariant \(2[r]2=4\)
+
+### Community 112 - "Part XV — The 2007 cosine-squared antecedent"
+Cohesion: 0.67
+Nodes (3): 48. Exact prior mention, 49. Zero-base discrete orbit, Part XV — The 2007 cosine-squared antecedent
+
+### Community 113 - "Part XVIII — Generalized cycle branches inside Construction A"
+Cohesion: 0.67
+Nodes (3): 57. Two-cycle branch equation, 58. Branch birth and period doubling coincide, Part XVIII — Generalized cycle branches inside Construction A
+
+### Community 114 - "Part XX — Fold as a recursive constructor"
+Cohesion: 0.67
+Nodes (3): 62. Finite fold, 63. Factorial as changing-input multiplicative fold, Part XX — Fold as a recursive constructor
+
+### Community 115 - "Part XXIII — Infinite sums and products as one deformed fold"
+Cohesion: 0.67
+Nodes (3): 68. Infinite fold, 69. Moving convergence identity, Part XXIII — Infinite sums and products as one deformed fold
+
+### Community 116 - "Part XXIV — Reconstructing the exponential internally"
+Cohesion: 0.67
+Nodes (3): 70. Exponential series, 71. Logarithm from inversion, Part XXIV — Reconstructing the exponential internally
+
+### Community 117 - "Part XXVIII — Fully transported field calculus"
+Cohesion: 0.67
+Nodes (3): 81. Non-Newtonian arithmetic overlap, 82. Bigeometric derivative, Part XXVIII — Fully transported field calculus
+
+### Community 118 - "Part III — The old invariant \(2[r]2=4\)"
+Cohesion: 0.67
+Nodes (3): 8. Integer-rank identity, 9. Structural explanation, Part III — The old invariant \(2[r]2=4\)
+
+### Community 119 - "94. Phase lift (formerly "a possible second paper")"
+Cohesion: 0.67
+Nodes (3): 94. Phase lift (formerly "a possible second paper"), Part XXXIV — Phase lift: demoted to an outlook paragraph, The outlook paragraph for Paper 1
+
+## Knowledge Gaps
+- **718 isolated node(s):** `Layout`, `Running checks`, `Conventions`, `Status`, `0. Executive summary` (+713 more)
+  These have ≤1 connection - possible missing edges or undocumented components.
+- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+
+## Suggested Questions
+_Questions this graph is uniquely positioned to answer:_
+
+- **Why does `Part XLII — Research questions ledger` connect `Part XLII — Research questions ledger` to `checkpoint_2026-08-25_pre-revision.md`?**
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
+- **Why does `Part XLIII — Equation index` connect `Part XLIII — Equation index` to `checkpoint_2026-08-25_pre-revision.md`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+- **Why does `Part XLII — Research questions ledger` connect `Part XLII — Research questions ledger` to `continuous_hyperoperation_framework_checkpoint.md`?**
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+- **What connects `Layout`, `Running checks`, `Conventions` to the rest of the system?**
+  _718 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `Part XLII — Research questions ledger` be split into smaller, more focused modules?**
+  _Cohesion score 0.02857142857142857 - nodes in this community are weakly interconnected._
+- **Should `Part XLII — Research questions ledger` be split into smaller, more focused modules?**
+  _Cohesion score 0.02857142857142857 - nodes in this community are weakly interconnected._
+- **Should `test_no_go.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.06830601092896176 - nodes in this community are weakly interconnected._

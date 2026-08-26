@@ -1,0 +1,661 @@
+% Section 3. Sources: theorems/characterization.md (all sections),
+% theorems/reading_c.md (L1-L6), theorems/reading_c_part1.md (Lemma 3),
+% theorems/reading_c_round2.md (S1-S5), lean/STATUS.md ("Theorem 4" parts 1-2).
+% No statement here is new: each is proved in those files or certified in lean/.
+
+\section{Degeneracy loci and the characterization theorem}\label{sec:char}
+
+The identity $2\,[r]\,2 = 4$ holds at every integer rank $r$, and Construction~A
+propagates it across each strip it interpolates. This section turns that observation into
+an axiom and asks what it selects. Imposed on a single strip the axiom selects almost
+nothing: without regularity the solution space is as large as the space of all functions
+on an interval, and even holomorphy on the whole half-plane the locus occupies leaves an
+$\ell^{\infty}$'s worth of freedom. Imposed on \emph{two} adjacent strips at once,
+together with real-analyticity, it forces the Construction-A pencil exactly.
+
+\subsection{The two degeneracy loci}
+
+We work with the functional equations rather than with the operations, so that no
+injectivity is presupposed; for a generator in the sense of Section~\ref{sec:prelim} the
+two readings agree. Recall the loci
+\[
+  \lociA=\{(a,b)\in\Rpos^{2}:\ a+b=ab\},
+  \qquad
+  \lociB=\{(a,b)\in\Rpos^{2}:\ a^{b}=ab\},
+\]
+and that $\Phi$ \emph{preserves} $\lociA$ when $\Phi(a)+\Phi(b)=\Phi(ab)$ on $\lociA$,
+and preserves $\lociB$ when $b\,\Phi(a)=\Phi(ab)$ on $\lociB$. The two integer operations
+$A_{0}(a,b)=a+b$ and $A_{1}(a,b)=ab$ agree on $\lociA$, and $M_{0}(a,b)=ab$ and
+$M_{1}(a,b)=a^{b}$ agree on $\lociB$; preservation says that the deformed operation
+continues to see the coincidence.
+
+Both loci admit a single rational parameter. Writing $a+b=ab$ as $(a-1)(b-1)=1$ shows that
+$a,b>1$ automatically, that $b=a/(a-1)$, that $1/a+1/b=1$, and that
+$a+b=ab=a^{2}/(a-1)=:C(a)$ for $a>1$. Hence $\Phi$ preserves $\lociA$ if and only if
+\begin{equation}\label{eq:F1}
+  \Phi(a)+\Phi\!\Bigl(\frac{a}{a-1}\Bigr)=\Phi\!\Bigl(\frac{a^{2}}{a-1}\Bigr)
+  \qquad\text{for all }a>1 .
+\end{equation}
+Similarly $a^{b}=ab$ with $a,b>0$ means $(b-1)\ln a=\ln b$: the line $b=1$ contributes
+only the vacuous condition $\Phi(a)=\Phi(a)$, and off it the locus is the graph
+$a=b^{1/(b-1)}$, $b\neq1$. The involution $(a,b)\mapsto(ab,1/b)$ maps $\lociB$ to itself,
+exchanges the branches $b>1$ and $b<1$, and carries the condition $b\,\Phi(a)=\Phi(ab)$ to
+itself, so nothing is lost by taking $b>1$; there $a=b^{1/(b-1)}\in(1,e)$ and
+$ab=b^{\,b/(b-1)}\in(e,\infty)$, and $\Phi$ preserves $\lociB$ if and only if
+\begin{equation}\label{eq:F2}
+  b\,\Phi\bigl(b^{1/(b-1)}\bigr)=\Phi\bigl(b^{\,b/(b-1)}\bigr)
+  \qquad\text{for all }b>1 .
+\end{equation}
+Equations \eqref{eq:F1} and \eqref{eq:F2} are the predicates \lean{L1} and \lean{L2} of
+the \lean{Hyperops.Char} namespace of the formalization (Section~\ref{sec:formal}).
+
+Three features govern everything below. Both equations are \emph{linear} in $\Phi$, and
+both are satisfied by $x$ and by $\ln x$ --- for the trivial reason that $a+b=ab$ on
+$\lociA$ and $ab=a^{b}$ on $\lociB$ --- so $\operatorname{span}\{x,\ln x\}$, and in
+particular the pencil $\Phiq(x)=(1-q)x+q\ln x$, solves both. Neither equation constrains
+$\Phi$ on $(0,1]$ at all, since $\lociA$ lives in $\{a,b>1\}$ with $ab\ge4$ and $\lociB$
+in $\{a\in(1,e)\}$ with $ab>e$; anything that pins $\Phi$ down near $0$ does so by
+analytic continuation, never through the equation. And $C$ maps $(1,\infty)$ onto
+$[4,\infty)$, so preservation is a one-way propagation, from small arguments to large
+ones, with no return.
+
+\subsection{The second strip, solved completely}
+
+% theorems/characterization.md Sec. 5, Theorem 3 and Corollaries 3.1-3.3.
+Equation \eqref{eq:F2} has no propagation structure at all: it pairs each small argument
+with exactly one large one, and says only that a ratio is constant on the fibres of that
+pairing. It can therefore be solved in closed form.
+
+\begin{theorem}\label{thm:strip2}
+Let $\Phi\colon\Rpos\to\R$ be any function. Then $\Phi$ preserves $\lociB$ if and only if
+there is a function $h\colon[e,\infty)\to\R$ with
+\begin{equation}\label{eq:strip2form}
+  \Phi(x)=\ln x\cdot h\!\Bigl(\frac{x}{\ln x}\Bigr)\qquad\text{for all }x>1 .
+\end{equation}
+The restriction $\Phi|_{(0,1]}$ is unconstrained.
+\end{theorem}
+
+\begin{proof}
+Parametrise the branch $b>1$ of $\lociB$ by $b=e^{\mu}$, $\mu>0$, and set $y=\ln a$,
+$Y=\ln(ab)$. From $(b-1)\ln a=\ln b$ one gets $y=\mu/(e^{\mu}-1)$, $Y=y+\mu$ and
+$b=e^{\mu}=1+\mu/y=Y/y$; thus $0<y<1<Y$, and \eqref{eq:F2} reads
+$\Phi(e^{Y})=\frac{Y}{y}\Phi(e^{y})$, that is, with $\chi(y):=\Phi(e^{y})/y$, simply
+$\chi(y)=\chi(Y)$. Now put $v(y)=e^{y}/y$ on $(0,\infty)$. Then
+\[
+  v(Y)=v(y)
+  \iff e^{Y-y}=\frac{Y}{y}
+  \iff e^{\mu}=1+\frac{\mu}{y}
+  \iff y\,(e^{\mu}-1)=\mu ,
+\]
+which is exactly the relation linking $y$ and $Y$. Since $v$ decreases strictly on
+$(0,1)$, increases strictly on $(1,\infty)$, and has minimum $v(1)=e$, each level set
+$\{v=w\}$ with $w>e$ consists of exactly one such pair $\{y,Y\}$, and $w$ runs over
+$(e,\infty)$ as $\mu$ runs over $(0,\infty)$. So \eqref{eq:F2} says precisely that
+$\chi$ is constant on the level sets of $v$, i.e.\ $\chi=h\circ v$ for some $h$ on
+$[e,\infty)$; the level set at $w=e$ is the singleton $\{1\}$, so $h(e)$ is free.
+Undoing $y=\ln x$ gives \eqref{eq:strip2form}. Finally $a\in(1,e)$ and $ab\in(e,\infty)$
+for every $b>1$, so \eqref{eq:F2} never mentions $x\le1$.
+\end{proof}
+
+Taking $h(v)=v^{-k}$ in \eqref{eq:strip2form} gives $\Phi(x)=(\ln x)^{k+1}x^{-k}$, so the
+solution space of \eqref{eq:F2} contains the whole scale
+$\Phi(x)=\sum_{k\ge-1}h_{k}(\ln x)^{k+1}x^{-k}$, wherever it converges, of which
+$\operatorname{span}\{x,\ln x\}$ is the two-term truncation $h(v)=h_{-1}v+h_{0}$. A single
+further term already produces a counterexample that no regularity hypothesis removes.
+
+\begin{corollary}
+The function $\Phi(x)=x-(\ln x)^{2}/x$ is real-analytic on $\Rpos$, is a strictly
+increasing bijection $\Rpos\to\R$, preserves $\lociB$, and does not lie in
+$\operatorname{span}\{x,\ln x\}$. Consequently, for $t\in[0,1]$,
+\[
+  \Phi_{t}(x)=(1-t)x+t\ln x-t(1-t)\frac{(\ln x)^{2}}{x}
+\]
+is a family of real-analytic strictly increasing generators on $\Rpos$ with
+$\Phi_{0}=\mathrm{id}$ and $\Phi_{1}=\ln$, each preserving $\lociB$, with
+$\Phi_{t}\notin\operatorname{span}\{x,\ln x\}$ for $t\in(0,1)$.
+\end{corollary}
+
+\begin{proof}
+Preservation holds by Theorem~\ref{thm:strip2} with $h(v)=v-1/v$. Writing $\sigma=\ln x$,
+\[
+  \Phi'(x)=1-\frac{2\ln x-(\ln x)^{2}}{x^{2}}=1-f(\sigma),
+  \qquad f(\sigma)=(2\sigma-\sigma^{2})e^{-2\sigma},
+\]
+and $f'(\sigma)=2e^{-2\sigma}(\sigma^{2}-3\sigma+1)$ vanishes at
+$\sigma=\frac{3\pm\sqrt5}{2}$, the global maximum being at
+$\sigma_{\ast}=\frac{3-\sqrt5}{2}$ with $f(\sigma_{\ast})=0.287899\ldots$; hence
+$\Phi'\ge0.7121>0$, and $\Phi\to-\infty$ at $0^{+}$, $\Phi\to+\infty$ at $\infty$. For the
+family, $\Phi_{t}'(x)=(1-t)+t/x-t(1-t)f(\ln x)$, which is at least $(1-t)+t/x>0$ when
+$f(\ln x)\le0$, i.e.\ for $x\le1$ or $x\ge e^{2}$; and for $1<x<e^{2}$ one has
+$1/x>e^{-2}$ and $f\le0.2879$, so
+$\Phi_{t}'\ge1-1.15256\,t+0.2879\,t^{2}$, a quadratic with vertex at $t=2.002>1$ whose
+minimum on $[0,1]$ is $0.1353>0$.
+\end{proof}
+
+So the second strip alone is very far from enough, and the failure is not a regularity
+artefact: it survives real-analyticity on all of $\Rpos$. The reason is visible in
+Theorem~\ref{thm:strip2}. Equation \eqref{eq:F2} leaves a free function's worth of data,
+namely $h$, because the level-set pairing $y\leftrightarrow Y$ is a single bijection
+$(0,1)\to(1,\infty)$ and not a recursion.
+
+\subsection{Two strips characterize Construction A}
+
+% theorems/characterization.md Sec. 6, Theorem 4, Corollaries 4.1-4.2, Remark 4.3.
+% Certified: lean/STATUS.md "Theorem 4 - part 1" and "part 2 (Lemma R)".
+The first strip alone is also insufficient (Theorems~\ref{thm:cinf-fails} and
+\ref{thm:analytic-fails} below). The two strips together are not, and the proof shows
+why: the second-strip equation forces a Laurent-type expansion whose coefficients are
+transported from the germ of $\Phi$ at $x=1$ out to $x=\infty$ along the level sets of
+$x/\ln x$, and the first-strip equation then annihilates every coefficient beyond the
+first two.
+
+\begin{theorem}\label{thm:char}
+Let $\Phi$ be real-analytic on $\Rpos$ and preserve both $\lociA$ and $\lociB$. Then
+there are constants $A,B\in\R$ with
+\[
+  \Phi(x)=Ax+B\ln x\qquad\text{for all }x\in\Rpos .
+\]
+\end{theorem}
+
+\begin{remark}\label{sec:char-rem-sharp}
+The hypothesis actually consumed is weaker: if $\Phi$ is real-analytic merely on a
+neighbourhood of $[1,\infty)$ and preserves both loci, then $\Phi(x)=Ax+B\ln x$ on
+$[1,\infty)$. That is the version proved below, and Theorem~\ref{thm:char} follows from it
+by the identity theorem on the connected set $\Rpos$.\footnote{Theorem~\ref{thm:char} is
+certified in Lean as \lean{Hyperops.Char.theorem4}, with the residual estimate of Step~4
+as \lean{Hyperops.Char.residual\_ne\_zero}; both are \texttt{sorry}-free and use only the
+standard axioms.} Within the proof, analyticity \emph{at the single point} $x=1$ produces
+the expansion, analyticity on $(1,\infty)$ transports and propagates it, and analyticity
+on all of $\Rpos$ enters only in the last line. Nothing stronger is available on $(0,1)$
+without a regularity hypothesis, since neither equation mentions that interval.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:char} and Remark~\ref{sec:char-rem-sharp}]
+Assume $\Phi$ real-analytic on a neighbourhood of $[1,\infty)$.
+
+\emph{Step 1 (form, from the second strip).} By Theorem~\ref{thm:strip2},
+$\Phi(x)=\ln x\cdot h(x/\ln x)$ on $(1,\infty)$. The map $x\mapsto v=x/\ln x$ is a
+real-analytic diffeomorphism of $(e,\infty)$ onto $(e,\infty)$, its derivative being
+$(\ln x-1)/(\ln x)^{2}>0$, and $\ln x\neq0$ there; hence $h$ is real-analytic on
+$(e,\infty)$.
+
+\emph{Step 2 (expansion at $v=\infty$, from analyticity at $x=1$).} Let
+$F(s)=\Phi(e^{s})$, holomorphic on $|s|<\tau$ because $\Phi$ is real-analytic at $x=1$,
+and put $w(s)=se^{-s}$, so that $w(0)=0$ and $w'(0)=1$; thus $w$ is a biholomorphism of a
+neighbourhood of $0$ onto a neighbourhood of $0$, with inverse
+$s(w)=-\W(-w)=w+w^{2}+\tfrac32w^{3}+\cdots$ given by the principal branch of Lambert
+$\W$, the argument $-w$ lying in $(-e^{-1},0)$ for small $w>0$. Since
+$x/\ln x=e^{s}/s=1/w(s)$, Step 1 says $F(s)=s\,h\bigl(1/w(s)\bigr)$, so
+$G(w):=F(s(w))/s(w)$ is holomorphic on a punctured disc $0<|w|<r$ with a simple pole at
+$w=0$ of residue $F(0)=\Phi(1)$, because $s(w)=w+O(w^{2})$ and $F(s(w))=F(0)+O(w)$. By
+construction $G(1/v)=h(v)$ on an interval, and both sides are
+real-analytic on the connected set $\{v>\max(e,1/r)\}$, so they agree there by the
+identity theorem. Writing $G(w)=\sum_{k\ge-1}h_{k}w^{k}$ and substituting
+$w=(\ln x)/x$, $s=\ln x$,
+\begin{equation}\label{eq:laurent}
+  \Phi(x)=s\,G(w)=\sum_{k\ge-1}h_{k}\,(\ln x)^{k+1}x^{-k},
+  \qquad h_{-1}=\Phi(1),
+\end{equation}
+valid whenever $(\ln x)/x<r$, hence for all $x\ge X_{0}$ and for all $x$ near $1$. This is
+the transport: analyticity at the single point $x=1$ reaches $x=\infty$ because the level
+sets of $x/\ln x$ pair a neighbourhood of $1$ with a neighbourhood of $\infty$.
+
+\emph{Step 3 (normalisation).} Put $\widetilde\Phi=\Phi-h_{-1}x-h_{0}\ln x$; since $x$ and
+$\ln x$ preserve both loci, so does $\widetilde\Phi$, and by \eqref{eq:laurent}
+\begin{equation}\label{eq:laurent-res}
+  \widetilde\Phi(x)=\sum_{k\ge1}h_{k}(\ln x)^{k+1}x^{-k}
+  \qquad\text{for }x\ge X_{0}\text{ and for }x\text{ near }1 .
+\end{equation}
+Each term vanishes to order $k+1\ge2$ at $x=1$.
+
+\emph{Step 4 (the residual estimate).} Suppose $h_{1}=\cdots=h_{K-1}=0$ for some $K\ge1$,
+the hypothesis being vacuous when $K=1$; we show $h_{K}=0$. Fix $\rho<r$, so that
+$|h_{k}|\le C\rho^{-k}$, write $s=\ln x$, and take the locus point $a=x$, $b=x/(x-1)$,
+$c=a+b=ab=x^{2}/(x-1)$, so that \eqref{eq:F1} reads
+$\widetilde\Phi(a)+\widetilde\Phi(b)-\widetilde\Phi(c)=0$.
+
+(a) Near $x=1$, \eqref{eq:laurent-res} gives
+$\widetilde\Phi(x)=O\bigl((x-1)^{K+1}\bigr)$; since $b-1=1/(x-1)$, this yields
+$\widetilde\Phi(b)=O\bigl(x^{-(K+1)}\bigr)$ as $x\to\infty$.
+(b) For $u\ge X_{1}$, with $\sigma=\ln u$, termwise differentiation of
+\eqref{eq:laurent-res} gives
+\[
+  \begin{aligned}
+    \widetilde\Phi'(u)
+      &=\frac1u\sum_{k\ge K}h_{k}\,\sigma^{k}\bigl[(k+1)-k\sigma\bigr]e^{-k\sigma}\\
+      &=h_{K}\,\sigma^{K}\bigl[(K+1)-K\sigma\bigr]u^{-(K+1)}
+        +O\!\bigl(\sigma^{K+2}u^{-(K+2)}\bigr),
+  \end{aligned}
+\]
+the $k$-th term being $O(\sigma^{k+1}u^{-(k+1)})$ uniformly.
+(c) Since $c-a=b\in(1,2]$, the interval $[a,c]$ lies in $[x,x+2]$, on which
+$\sigma=s+O(1/x)$ and $u^{-(K+1)}=x^{-(K+1)}\bigl(1+O(1/x)\bigr)$. Hence
+\[
+  \widetilde\Phi(c)-\widetilde\Phi(a)=\int_{a}^{c}\widetilde\Phi'(u)\,du
+  =h_{K}\,s^{K}\bigl[(K+1)-Ks\bigr]x^{-(K+1)}+O\!\bigl(s^{K+2}x^{-(K+2)}\bigr).
+\]
+Substituting into \eqref{eq:F1} and multiplying by $x^{K+1}/s^{K+1}$,
+\[
+  0=\underbrace{O\bigl(s^{-(K+1)}\bigr)}_{\text{from }\widetilde\Phi(b)}
+   \;-\;h_{K}\Bigl(\frac{K+1}{s}-K\Bigr)\;+\;O\Bigl(\frac{s}{x}\Bigr)
+   \;\xrightarrow[\ x\to\infty\ ]{}\;K\,h_{K},
+\]
+so $h_{K}=0$. By induction $h_{k}=0$ for all $k\ge1$.
+
+\emph{Step 5 (identity theorem).} By \eqref{eq:laurent-res}, $\widetilde\Phi\equiv0$ on
+$[X_{0},\infty)$; being real-analytic on the connected set $(1,\infty)$ and vanishing on a
+subinterval, it vanishes on $(1,\infty)$ and, by continuity, on $[1,\infty)$. That proves
+Remark~\ref{sec:char-rem-sharp}. If $\Phi$ is real-analytic on all of $\Rpos$, the identity
+theorem gives $\widetilde\Phi\equiv0$ there, which is Theorem~\ref{thm:char} with
+$A=h_{-1}$ and $B=h_{0}$.
+\end{proof}
+
+The engine of Step~4 can be isolated. Write $R_{1}[\Phi](x)=\Phi(a)+\Phi(b)-\Phi(c)$ at
+the locus point $a=x$, $b=x/(x-1)$, $c=x^{2}/(x-1)$, and $\Phi_{k}(x)=(\ln x)^{k+1}x^{-k}$.
+With $s=\ln x$,
+\begin{multline}\label{eq:engine}
+  R_{1}[\Phi_{k}](x)=x^{-(k+1)}\bigl[k\,s^{k+1}-(k+1)s^{k}+1\bigr]
+   +O\!\bigl(s^{k+2}x^{-(k+2)}\bigr),\\
+  \text{so}\qquad
+  R_{1}[\Phi_{k}](x)\sim k\,\frac{(\ln x)^{k+1}}{x^{k+1}}\quad(k\ge1).
+\end{multline}
+The leading coefficient is $k$, which vanishes exactly for $k=0$, i.e.\ $\ln x$, and,
+with $\Phi_{-1}=x$, for $k=-1$: the two-dimensionality of the answer is the vanishing set
+of a single integer, not an accident of the argument.
+
+\begin{corollary}\label{cor:constructionA-selected}
+Let $\Phi_{t}$, $t\in[0,1]$, be generators on $\Rpos$, each real-analytic, with
+$\Phi_{0}=\mathrm{id}$ and $\Phi_{1}=\ln$, such that every $\Phi_{t}$ preserves both
+$\lociA$ and $\lociB$. Then, after the gauge normalisation $\Phi_{t}'(1)=1$,
+\[
+  \Phi_{t}(x)=\bigl(1-q(t)\bigr)x+q(t)\ln x
+  \qquad\text{for some }q(t)\in[0,1],\qquad q(0)=0,\quad q(1)=1 .
+\]
+That is, every member of the family lies in the Construction-A pencil
+$\{\Phiq:q\in[0,1]\}$, with the correct endpoints. If moreover $t\mapsto\Phi_{t}(x)$ is
+continuous for each $x$ --- in fact for the two values $x=e$ and $x=e^{2}$ alone --- then
+$q$ is continuous.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:char} gives $\Phi_{t}=A(t)x+B(t)\ln x$. If $A+B=0$ then
+$\Phi_{t}=A(x-\ln x)$, whose derivative $A(1-1/x)$ changes sign at $x=1$, contradicting
+strict monotonicity; so $A+B=\Phi_{t}'(1)\neq0$, and the gauge $\Phi\mapsto c\Phi$, which
+changes neither $A_{\Phi}$ nor $M_{\Phi}$, may be used to set $A+B=1$, i.e.\ $A=1-q$,
+$B=q$. Then $\Phi_{t}'(x)=(1-q)+q/x>0$ on $\Rpos$ if and only if $q\in[0,1]$: for $q>1$
+the derivative vanishes at $x=q/(q-1)$, and for $q<0$ it is negative near $0$. The
+endpoints give $q(0)=0$ and $q(1)=1$. For the last clause,
+$\Phi_{t}(e)=Ae+B$ and $\Phi_{t}(e^{2})=Ae^{2}+2B$, and the determinant of
+$\bigl(\begin{smallmatrix}e&1\\ e^{2}&2\end{smallmatrix}\bigr)$ is $e(2-e)\neq0$, so
+$A(t)$ and $B(t)$ are continuous linear functionals of
+$\bigl(\Phi_{t}(e),\Phi_{t}(e^{2})\bigr)$, and $q=B/(A+B)$ is continuous because
+$A+B\neq0$.
+\end{proof}
+
+\begin{remark}
+No regularity in $t$ is assumed, so $q$ need not be monotone or even measurable, and the
+family need not be a reparametrisation of Construction~A in the strict sense. Under the
+pointwise continuity of the last clause, $t\mapsto\Phi_{t}$ is a continuous path from
+$\mathrm{id}$ to $\ln$ inside the pencil, surjective onto $\{q\in[0,1]\}$ by the
+intermediate value theorem, and a reparametrisation in the strict sense precisely when
+$q$ is in addition injective.
+\end{remark}
+
+\begin{remark}
+The formalization of Step~4 is shorter than the argument above, for a reason worth
+recording. Because $c=ab$, the three arguments at which $\widetilde\Phi$ is evaluated have
+logarithms $s$, $\eta$ and $s+\eta$, with $s=\ln x$ and $\eta=\ln\bigl(x/(x-1)\bigr)$, so
+no separate expansion of $\ln c$ is needed and $\eta$ is squeezed between $e^{-s}$ and
+$2e^{-s}$ for $x\ge2$ by $\ln y\le y-1$ applied to $x/(x-1)$ and to $(x-1)/x$. The
+integral $\int_{a}^{c}\widetilde\Phi'$ of part (c) is then replaced by one application of
+the mean value theorem on $[s,s+\eta]$; since only the crude bounds $s\le\xi\le s+1$ on
+the intermediate point are used, no second-derivative estimate appears anywhere, and the
+induction on $k$ becomes a single order-of-vanishing argument.
+\end{remark}
+
+\subsection{Sharpness: what one strip does not do}
+
+% theorems/characterization.md Sec. 3, Theorem 1, Corollaries 1.1-1.2.
+Preservation on the first strip alone constrains $\Phi$ far less than the two-strip
+condition. Without any regularity the constraint is a one-way recursion with a whole
+interval of free data.
+
+\begin{theorem}\label{thm:cinf-fails}
+Let $\mathcal S_{1}$ be the set of \emph{all} functions $\Phi\colon\Rpos\to\R$ preserving
+$\lociA$, with no regularity assumed, and put
+$\kappa(x)=\tfrac12\bigl(x+\sqrt{x^{2}-4x}\bigr)$ for $x\ge4$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+\item The restriction map $\mathcal S_{1}\to\R^{(0,4)}$, $\Phi\mapsto\Phi|_{(0,4)}$, is a
+  linear bijection: $\Phi$ is free on $(0,4)$, and on $[4,\infty)$ it is determined by the
+  well-founded recursion
+  \begin{equation}\label{eq:recursion}
+    \Phi(x)=\Phi\bigl(\kappa(x)\bigr)+\Phi\bigl(x-\kappa(x)\bigr),\qquad x\ge4 .
+  \end{equation}
+  In particular $(0,4)$ is exactly the free set, and $\mathcal S_{1}$ has the dimension of
+  $\R^{(0,4)}$.
+\item There is a $\Theta\in C^{\infty}(\Rpos)$ preserving $\lociA$, with $\Theta\equiv0$
+  on $(0,\tfrac52]$, $\Theta\not\equiv0$, and $\|\Theta'\|_{\infty}<\infty$. Consequently,
+  with $\varepsilon>0$ small enough and $\lambda(t)=\varepsilon\,t(1-t)^{2}$, the family
+  \[
+    \Phi_{t}(x)=(1-t)x+t\ln x+\lambda(t)\,\Theta(x),\qquad t\in[0,1],
+  \]
+  consists of strictly increasing $C^{\infty}$ generators on $\Rpos$ with
+  $\Phi_{0}=\mathrm{id}$ and $\Phi_{1}=\ln$, each preserving $\lociA$, and
+  $\Phi_{t}\notin\operatorname{span}\{x,\ln x\}$ for $t\in(0,1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $C'(a)=(a^{2}-2a)/(a-1)^{2}$, the map $C$ decreases on $(1,2]$, increases on
+$[2,\infty)$, has $C(2)=4$ and tends to $\infty$ at both ends, so
+$C\colon[2,\infty)\to[4,\infty)$ is an increasing bijection whose inverse is $\kappa$,
+obtained by solving $a^{2}-xa+x=0$. The two roots of that quadratic are $\kappa(x)$ and
+$x-\kappa(x)$, with sum and product both equal to $x$ --- exactly the locus relation ---
+so $x-\kappa(x)=\kappa(x)/(\kappa(x)-1)\in(1,2]$; and $\kappa(x)<x-1$, because
+$\sqrt{x^{2}-4x}<x-2$ reduces to $x^{2}-4x<x^{2}-4x+4$. The involution $\iota(a)=a/(a-1)$
+of $(1,\infty)$ fixes $2$, exchanges $(1,2)$ with $(2,\infty)$, and satisfies
+$C\circ\iota=C$, so the conditions \eqref{eq:F1} indexed by $a>1$ are the same as those
+indexed by $a\in[2,\infty)$: one condition for each $x=C(a)\in[4,\infty)$, namely
+\eqref{eq:recursion}. Distinct $x$ give distinct left-hand sides, so no value is
+over-determined, and values on $(0,4)$ occur only on right-hand sides. The recursion is
+well founded, since $x-\kappa(x)\in(1,2]\subset(0,4)$ is always base data and
+$\kappa(x)<x-1$, so iterating $x\mapsto\kappa(x)$ reaches $(0,4)$ in at most
+$\lceil x\rceil$ steps. Hence each $\Phi_{0}\colon(0,4)\to\R$ has exactly one extension.
+
+(ii) Let $\psi\in C_{c}^{\infty}\bigl((\tfrac52,\tfrac72)\bigr)$ with $\psi\ge0$,
+$\psi\not\equiv0$, and let $\Theta$ be the solution with seed $\psi$. Since
+$x-\kappa(x)\in(1,2]$, where $\psi$ vanishes, \eqref{eq:recursion} reduces to
+$\Theta(x)=\Theta(\kappa(x))$ for $x\ge4$; so $\Theta=\psi\circ\kappa^{\circ k}$ on
+$C^{\circ k}\bigl([\tfrac52,\tfrac72]\bigr)$ and $\Theta=0$ elsewhere. Those sets are
+pairwise disjoint: $C^{\circ j}(a)\ge4$ for $a\ge\tfrac52$, $j\ge1$, so
+$\kappa^{\circ k}\circ C^{\circ k}=\mathrm{id}$ on $[\tfrac52,\tfrac72]$, and if
+$x\in C^{\circ k}([\tfrac52,\tfrac72])$ then $\kappa^{\circ k}(x)\in(0,4)$, so
+$\kappa^{\circ(k+1)}(x)$ is undefined and $x$ lies in no later generation. Moreover
+$\Theta\equiv0$ on $[4,C(\tfrac52)]$ and $\kappa$ is real-analytic on $(4,\infty)$, so
+$\Theta\in C^{\infty}(\Rpos)$.
+
+For the derivative, $(\kappa^{\circ k})'=\prod_{j}1/C'(a_{j})$ along the orbit, with
+$1/C'(a)=1+\frac{1}{a(a-2)}$; the orbit points satisfy $a_{j}\ge\tfrac52+j$ because
+$C(a)-a=a/(a-1)>1$, so by $\log(1+u)\le u$ the supremum $M$ of $(\kappa^{\circ k})'$ over
+all generations is at most
+$\exp\bigl(\sum_{j\ge0}\bigl((\tfrac52+j)(\tfrac12+j)\bigr)^{-1}\bigr)=e^{4/3}=3.7937\ldots$
+(numerically $M=2.4983\ldots$), whence $\|\Theta'\|_{\infty}\le M\|\psi'\|_{\infty}$.
+Now take $0<\varepsilon<1/(M\|\psi'\|_{\infty})$, so that
+$|\lambda(t)|\le\varepsilon(1-t)$. Off $\operatorname{supp}\Theta'$ we have
+$\Phi_{t}'=(1-t)+t/x>0$; on $\operatorname{supp}\Theta'\subset[\tfrac52,\infty)$,
+\[
+  \Phi_{t}'\ \ge\ (1-t)+\frac tx-|\lambda(t)|\,M\|\psi'\|_{\infty}
+  \ \ge\ (1-t)\bigl(1-\varepsilon M\|\psi'\|_{\infty}\bigr)>0\qquad(t<1),
+\]
+and $\Phi_{1}=\ln$ because $\lambda(1)=0$. Finally $\Theta\equiv0$ on $(0,\tfrac52]$ while
+$\Theta\not\equiv0$, and no non-zero element of $\operatorname{span}\{x,\ln x\}$ vanishes
+on an interval.
+\end{proof}
+
+\begin{remark}
+The weight condition $|\lambda(t)|\le\varepsilon(1-t)$ is sharp and cannot be relaxed to,
+say, $\varepsilon t\sqrt{1-t}$: $\|\Theta'\|_{\infty}$ does not decay at infinity, since
+$(\kappa^{\circ k})'$ increases to $M$, so late generations carry
+$|\Theta'|\approx M\|\psi'\|_{\infty}$ at points $x\to\infty$, precisely where
+$(1-t)+t/x\to(1-t)$. For $\psi(x)=e\exp\bigl(-1/(1-4(x-3)^{2})\bigr)$ and
+$\varepsilon=0.999/(M\|\psi'\|_{\infty})$ the inadmissible weight
+$\varepsilon t\sqrt{1-t}$ gives $\Phi_{0.9}'(47.1955)=-0.0587<0$, whereas
+$\varepsilon t(1-t)^{2}$ gives $\min_{t}\Phi_{t}'=+0.0686>0$ on the same scan.
+\end{remark}
+
+% theorems/characterization.md Sec. 2 (Prop. 1) and Sec. 4 (Thm. 2, Cor. 2.2, Cor. 2.3).
+Regularity does not repair this. The natural regularity hypothesis here is analyticity on
+the whole region that $\lociA$ and its image occupy, namely $\{\operatorname{Re}x>1\}$,
+and it is best expressed in disc coordinates. The Moebius map $z\mapsto2/(1-z)$ is a
+conformal bijection of $\disc$ onto $\{\operatorname{Re}x>1\}$ with $0\mapsto2$,
+$-1\mapsto1$ and $1\mapsto\infty$; it conjugates $a\mapsto a/(a-1)$ to $z\mapsto-z$ and
+$a\mapsto a^{2}/(a-1)$ to $z\mapsto\zeta(z)$, where $\zeta(z)=(1+z^{2})/2$. Setting
+$D(z)=\Phi\bigl(2/(1-z)\bigr)$, equation \eqref{eq:F1} becomes
+\begin{equation}\label{eq:disc}
+  D(z)+D(-z)=D\bigl(\zeta(z)\bigr) .
+\end{equation}
+Since $\zeta(z)=u$ has the two roots $z=\pm\sqrt{2u-1}$, counted with multiplicity at
+$u=\tfrac12$, equation \eqref{eq:disc} says that $D$ is a fixed point of the unweighted
+transfer operator of $\zeta$, which after $z=2w$ is the parabolic quadratic map
+$w\mapsto w^{2}+\tfrac14$. Its parabolic fixed point $z=1$ is $x=\infty$ and the other
+real boundary point $z=-1$ is $x=1$; all the delicacy sits at those two points.
+
+\begin{theorem}\label{thm:analytic-fails}
+Let $\mathcal A$ be the set of functions $\Phi$ holomorphic on $\{\operatorname{Re}x>1\}$,
+real on $(1,\infty)$, and preserving $\lociA$ there; write
+$D(z)=\Phi\bigl(2/(1-z)\bigr)=\sum_{n\ge0}c_{n}z^{n}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+\item $\Phi\in\mathcal A$ if and only if
+  \begin{equation}\label{eq:coeff}
+    \sum_{n\ge m}\binom{n}{m}2^{-n}c_{n}=2\,c_{2m}\qquad(m\ge0).
+  \end{equation}
+\item Let $\mathcal A_{b}\subset\mathcal A$ consist of those $\Phi$ whose coefficient
+  sequence is bounded. Then
+  $\mathcal A_{b}\to\ell^{\infty}_{\R}(\{1,3,5,\dots\})$,
+  $\Phi\mapsto(c_{1},c_{3},c_{5},\dots)$, is a linear bijection. In particular
+  $\mathcal A$ contains a subspace in linear bijection with $\ell^{\infty}$, and strictly
+  contains $\operatorname{span}\{x,\ln x\}$.
+\item If the odd data $(c_{1},c_{3},\dots)$ has finite support, then
+  $\sum_{n}n^{p}|c_{n}|<\infty$ for every $p\ge0$; consequently $D\in C^{\infty}(\overline\disc)$
+  and $\Phi$ extends to a $C^{\infty}$ function on $[1,\infty)$ with all derivatives
+  bounded.
+\item The member $\Phi_{\star}$ with $c_{1}=1$ and $c_{3}=c_{5}=\cdots=0$ has $c_{n}\ge0$
+  for all $n$, with $c_{0}=0.5892836537\ldots$, $c_{2}=0.3429835769\ldots$,
+  $c_{4}=0.0542483836\ldots$,\footnote{These three decimals are numerical: they are output
+  of the Neumann iteration of part (i), computed to $60$ digits, and are not needed for
+  any other assertion.} and does not lie in $\operatorname{span}\{x,\ln x\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i).} By the change of variables above, $\Phi\in\mathcal A$ iff $D$ is holomorphic
+on $\disc$, real on $(-1,1)$, and satisfies \eqref{eq:disc} on $(-1,1)$, hence on all of
+$\disc$ by the identity theorem. Put $u=z^{2}$: then
+$D(z)+D(-z)=2\sum_{m\ge0}c_{2m}u^{m}$, while for $|u|<1$ we have $\tfrac{1+|u|}{2}<1$, so
+$\sum_{n}|c_{n}|2^{-n}(1+|u|)^{n}<\infty$ and the rearrangement
+\[
+  D\Bigl(\frac{1+u}{2}\Bigr)=\sum_{n\ge0}c_{n}2^{-n}(1+u)^{n}
+  =\sum_{m\ge0}u^{m}\sum_{n\ge m}\binom{n}{m}2^{-n}c_{n}
+\]
+is legitimate. Comparing coefficients gives \eqref{eq:coeff}.
+
+\emph{(ii).} Separate \eqref{eq:coeff} into even and odd indices: with $x_{j}=c_{2j}$ and
+$y_{n}=c_{n}$ for $n$ odd,
+\[
+  2x_{m}-\sum_{j\ge0}K_{m,j}x_{j}=r_{m},\qquad
+  K_{m,j}=\binom{2j}{m}4^{-j},\qquad
+  r_{m}=\sum_{n\ \mathrm{odd},\,n\ge m}\binom{n}{m}2^{-n}y_{n}.
+\]
+Evaluating $\sum_{n\ge m}\binom{n}{m}\xi^{n}=\xi^{m}(1-\xi)^{-m-1}$ at $\xi=\pm\tfrac12$
+and taking even and odd parts gives $\sum_{j\ge0}K_{m,j}=1+(-1)^{m}3^{-m-1}$ and
+$\sum_{n\ \mathrm{odd},\,n\ge m}\binom{n}{m}2^{-n}=1-(-1)^{m}3^{-m-1}$. All entries
+$K_{m,j}$ are non-negative, so
+$\|K\|_{\ell^{\infty}\to\ell^{\infty}}=\sup_{m}\bigl(1+(-1)^{m}3^{-m-1}\bigr)=\tfrac43<2$
+and $|r_{m}|\le\tfrac43\|y\|_{\infty}$. Hence $2I-K$ is invertible on $\ell^{\infty}$ by
+the Neumann series, with inverse of norm at most $\tfrac32$: for every bounded real odd
+sequence $y$ there is a unique bounded even sequence $x$. The resulting map
+$y\mapsto D\mapsto\Phi$ is linear, injective because $y$ is part of the data, and
+surjective onto $\mathcal A_{b}$ by construction.
+
+\emph{(iii), in outline.} Fix $p$ and work on $\ell^{1}(w)$ with
+$w_{m}=(2m+1+p^{2})^{p}$. The relevant operator norm is the weighted column sum
+$R_{p}(j)=w_{j}^{-1}\sum_{m}K_{m,j}w_{m}
+=\mathbb E\bigl[(2N+1+p^{2})^{p}\bigr]/(2j+1+p^{2})^{p}$ with
+$N\sim\mathrm{Bin}(2j,\tfrac12)$, because $4^{-j}\binom{2j}{m}$ is that binomial mass
+function. Writing $c=2j+1+p^{2}$ and using $(1+u)^{p}\le e^{pu}$,
+$\mathbb E\,e^{\theta(N-j)}=\cosh(\theta/2)^{2j}$, $\cosh v\le e^{v^{2}/2}$ and
+$j\le c/2$, one gets
+$R_{p}(j)\le\cosh(p/c)^{2j}\le e^{\,p^{2}/(2c)}\le e^{1/2}<2$, so $2I-K$ is invertible on
+$\ell^{1}(w)$ as well. For finitely supported $y$ the datum $r$ is finitely supported, so
+the $\ell^{1}(w)$ solution exists, and since $w_{m}\ge1$ it coincides with the
+$\ell^{\infty}$ solution of (ii). Absolute convergence of $\sum_{n}n^{p}|c_{n}|$ for
+every $p$ gives $D\in C^{\infty}(\overline\disc)$, which $\Phi(x)=D(1-2/x)$ inherits on
+$[1,\infty)$.
+
+\emph{(iv).} For $y=e_{1}$ one has $r=(\tfrac12,\tfrac12,0,0,\dots)\ge0$, and $K\ge0$
+entrywise, so the Neumann iteration $x\leftarrow\tfrac12(Kx+r)$ started at $0$ preserves
+non-negativity; its limit is the unique solution, and the computation of $(c_{n})$ is
+therefore free of cancellation. If $\Phi=Ax+B\ln x$ then $c_{n}=2A+B/n$ for $n\ge1$, and
+$c_{1}=1$, $c_{3}=0$ force $A=-\tfrac14$, $B=\tfrac32$, whence $c_{5}=-\tfrac15\ne0$.
+\end{proof}
+
+\begin{remark}
+Summing \eqref{eq:coeff} over $m$, using the column sums $\sum_{m}K_{m,j}=1$ and
+$\sum_{m\le n}\binom{n}{m}2^{-n}=1$, gives $D(-1)=0$, i.e.\ $\Phi(1)=0$: this is
+\eqref{eq:F1} in the limit $a\to1^{+}$, forced for every solution continuous up to the
+boundary. There is no conflict with Theorem~\ref{thm:cinf-fails}(i): analyticity does tie
+the values on $(0,4)$ to those on $[4,\infty)$, so infinitely many genuine conditions must
+hold, and the content here is that they are nevertheless solvable, with half of a
+function's worth of freedom left over.
+\end{remark}
+
+\begin{remark}\label{sec:char-rem-family}
+Part (iii) upgrades $\Phi_{\star}$ to a counterexample family of the shape considered in
+Corollary~\ref{cor:constructionA-selected}: a Whitney--Seeley extension followed by a
+cut-off gives $\Theta_{\star}\in C^{\infty}(\Rpos)$ agreeing with $\Phi_{\star}$ on
+$[1,\infty)$, constant on $(0,\tfrac12]$, with $M':=\|\Theta_{\star}'\|_{\infty}<\infty$,
+and for $0<\varepsilon<1/M'$ and $\lambda(t)=\varepsilon t(1-t)^{2}$ the family
+$\Phi_{t}(x)=(1-t)x+t\ln x+\lambda(t)\Theta_{\star}(x)$ consists of strictly increasing
+$C^{\infty}$ generators on $\Rpos$, holomorphic on $\{\operatorname{Re}x>1\}$, with
+$\Phi_{0}=\mathrm{id}$ and $\Phi_{1}=\ln$, each preserving $\lociA$, and none in
+$\operatorname{span}\{x,\ln x\}$ for $t\in(0,1)$.
+\end{remark}
+
+% theorems/characterization.md Prop. 2.5 (proved modulo one numerical input).
+\begin{proposition}\label{prop:singular-at-one}
+Assume the numerical input that the Neumann coefficients $(c_{n})$ of $D$ for
+$\Phi_{\star}$ decay subexponentially, so that $D$ has radius of convergence exactly $1$;
+this is the one non-rigorous ingredient below, and it has been checked for $\Phi_{\star}$
+only. Then $D$ is singular at $z=+1$ and at $z=-1$; equivalently $\Phi_{\star}$ of
+Theorem~\ref{thm:analytic-fails}(iv) is not real-analytic at $x=1$, and neither is
+$\Phi_{t}$ of Remark~\ref{sec:char-rem-family} for $t\in(0,1)$. Unconditionally, every
+member with non-negative finitely supported odd data satisfies the dichotomy that its $D$
+is analytic at $z=+1$ if and only if it is analytic at $z=-1$.
+\end{proposition}
+
+\begin{proof}
+All coefficients satisfy $c_{n}\ge0$, by the Neumann iteration in the proof of
+Theorem~\ref{thm:analytic-fails}(iv). The radius of convergence of $D$ is at least $1$
+because the coefficients are bounded. That it is exactly $1$ is the numerical input
+assumed in the statement: the computed coefficients decay subexponentially,
+$\log c_{n}\approx a-b\sqrt n$, with $b$ stable across windows (a $60$-digit fit gives
+$-1.08-2.485\sqrt n$ on $n=200,\dots,418$ and $-1.90-2.442\sqrt n$ on
+$n=200,\dots,1400$). By the non-negativity just recalled the computation of $(c_{n})$
+involves no cancellation, so it is well conditioned in relative error, but it is a
+numerical input nonetheless. Granting it, $z=+1$ is singular by the Pringsheim--Vivanti
+theorem \cite{pringsheim}, a power series with non-negative coefficients being singular at
+the positive real point of its circle of convergence. Finally the odd part of $D$ is the
+single term $c_{1}z=z$, so $D(z)-z$ is even and $D$ is analytic at $z_{0}$ if and only if
+it is analytic at $-z_{0}$; hence $z=-1$, which corresponds to $x=1$, is singular too. For
+non-negative finitely supported odd data the odd part is a polynomial, so the same parity
+argument gives the stated dichotomy, and it needs no numerical input.
+\end{proof}
+
+
+\subsection{The remaining case, and what is known about it}
+
+Proposition~\ref{prop:singular-at-one} shows that the counterexamples of
+Theorem~\ref{thm:analytic-fails} are singular precisely at $x=1$, the one point that full
+analyticity on $\Rpos$ adds. They therefore do not settle the first-strip question under
+that stronger hypothesis, which we state as open.
+
+\begin{openproblem}\label{openp:readingC}
+Is the solution space of \eqref{eq:F1} among functions real-analytic on all of $\Rpos$
+exactly $\operatorname{span}\{x,\ln x\}$? Equivalently, in disc coordinates: let $D$ be
+holomorphic on $\disc$, real on $(-1,1)$, satisfy \eqref{eq:disc}, and extend holomorphically
+to a neighbourhood of $z=-1$ and along the ray $(-\infty,-1)$. Must
+$D\in\operatorname{span}\bigl\{\tfrac{2}{1-z},\ \ln\tfrac{2}{1-z}\bigr\}$?
+\end{openproblem}
+
+The hypothesis is strictly stronger than analyticity at $x=1$: it also demands
+continuation of $D$ along the whole ray $(-\infty,-1)$, corresponding to $x\in(0,1)$, an
+interval \eqref{eq:F1} never mentions. We record what is proved about it. Write
+$D_{1}(z)=\frac{2}{1-z}$, $D_{2}(z)=\ln\frac{2}{1-z}$ for the two known solutions, $O$ for
+the odd part of $D$, $G=D\circ\zeta-D$ for the cocycle, $u=1-z$, and
+$f(u)=u-\tfrac{u^{2}}{2}$, an exact identity with no higher terms; and let $\fatou$ be
+the Fatou coordinate of $f$ at $u=0$, so $\fatou\circ f=\fatou+1$ and
+$\fatou(u)=\frac2u+\ln u+O(u)$. The Fatou coordinate is written $\fatou$ to avoid a clash
+with $\alq$.
+
+% theorems/reading_c_part1.md Lemma 3; theorems/reading_c.md L6 table P3-P10;
+% theorems/reading_c_round2.md S5 table Q1-Q5, Q7, Q10. Reading C itself stays open.
+\begin{proposition}\label{prop:readingC-reduction}
+Let $D$ be holomorphic on $\disc$, real on $(-1,1)$, and satisfy \eqref{eq:disc}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+\item \textup{(Equivalence.)} $D$ extends holomorphically to a domain containing
+  $\disc\cup(-\infty,-1]$ --- the hypothesis of Open Problem~\ref{openp:readingC} --- if
+  and only if $G$ extends holomorphically to a domain containing $\disc\cup[1,\infty)$.
+  The two extensions determine one another by $G(z)=D(-z)$, their domains are reflections
+  of one another, and realness on the ray is automatic.
+\item \textup{(Structure.)} \eqref{eq:disc} is equivalent to $D=\tfrac12\,D\circ\zeta+O$: it
+  imposes no condition on the odd part and determines the even part as
+  $\tfrac12D\circ\zeta$. The Fatou coordinate extends to $\disc$ by
+  $\fatou(z)=\fatou\bigl(1-\zeta^{\,n}(z)\bigr)-n$ and is even, $\fatou(-z)=\fatou(z)$;
+  so $D+\Pi\circ\fatou$ solves \eqref{eq:disc} for $1$-periodic $\Pi$ only when
+  $\Pi\circ\fatou\equiv0$, and there is no additive periodic freedom. The genuine
+  homogeneous freedom is multiplicative, $T\circ\zeta=2T$ with $T=2^{\fatou}Q(\fatou)$,
+  $Q$ $1$-periodic; every such $T$ bounded near $z=-1$ vanishes identically.
+\item \textup{(Representation.)} If $D$ is analytic at $z=-1$ then
+  $2^{-N}D\circ\zeta^{\,N}\to0$ and
+  $D(z)=\sum_{n\ge0}2^{-n}O\bigl(\zeta^{\,n}(z)\bigr)$ on $\disc$, locally uniformly; such
+  a $D$ is determined by its odd part.
+\item \textup{(Petal split.)} Put $g_{0}=D(-1)$, $g_{1}=D'(-1)$ and
+  $R=D-g_{0}D_{1}-(2g_{1}-g_{0})D_{2}$. Then $R$ solves \eqref{eq:disc}, is analytic at
+  $z=-1$, and $R(-1)=R'(-1)=0$; on each petal
+  $P_{\theta}=\{\operatorname{Re}(2/u)>\theta\}$ there is an exact split
+  $R(1-u)=\mathcal D_{\mathrm{att}}(u)+\Lambda(\fatou(u))$ with
+  $\mathcal D_{\mathrm{att}}=-\sum_{n\ge0}\mathcal B_{R}\circ f^{\,n}$,
+  $\mathcal B_{R}(u)=R(-1+u)$, where $\mathcal D_{\mathrm{att}}$ is bounded on all of
+  $P_{\theta}$, uniformly in $\operatorname{Im}(2/u)$, and $\Lambda$ is entire and
+  $1$-periodic. The condition \textup{(C0)}, that $R$ be bounded on the petal, holds if
+  and only if $\Lambda$ is constant, and it holds whenever $R$ has tempered boundary
+  growth, $|R|\le C(1-|z|)^{-N}$ on $\disc$.
+\item \textup{(Stokes.)} $R$ extends holomorphically across $z=1$ if and only if
+  \textup{(C0)} holds \emph{and} the obstruction
+  $\mathcal S(\mathcal B_{R})=-\sum_{n\in\Z}\mathcal B_{R}\circ f^{\,n}$, defined on the
+  two overlap sectors, vanishes. The map $\mathcal S$ is linear with kernel the analytic
+  coboundaries, and it is \emph{not} identically zero on the class of cocycles holomorphic
+  and real along the ray, the Fatou cocycle being a witness. So analyticity along the ray,
+  read as a condition on the cocycle alone, cannot force the Stokes condition.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+(a) By \eqref{eq:disc} the cocycle is the reflected solution, $G(z)=D(-z)$, so an extension
+of $G$ past $+1$ is one of $D$ past $-1$ on the reflected domain, and conversely.
+(b) $D(z)+D(-z)=2\operatorname{even}(D)(z)$ turns \eqref{eq:disc} into
+$D\circ\zeta=2\operatorname{even}(D)$. Since $|\zeta(z)-\tfrac12|=|z|^{2}/2<\tfrac12$,
+$\zeta$ maps $\disc$ into itself with $z=1$ as its only fixed point, so $\zeta^{\,n}\to1$
+locally uniformly by the Denjoy--Wolff theorem and $\disc$ lies in the parabolic basin;
+in the coordinate $u$ the germ is exactly $f$, and the Leau--Fatou flower theorem
+\cite{milnor2006} supplies $\fatou$ on an attracting petal. That extension is even
+because $\zeta(-z)=\zeta(z)$, so the two sides of \eqref{eq:disc} for $D+\Pi\circ\fatou$
+differ by $\Pi\circ\fatou$; and a $T$ bounded near $z=-1$ is bounded on a petal at
+$z=+1$, whence $|T(z)|=2^{-n}|T(\zeta^{\,n}z)|\to0$.
+(c) Iterating gives $D=\sum_{n<N}2^{-n}O\circ\zeta^{\,n}+2^{-N}D\circ\zeta^{\,N}$, and
+telescoping with the orbit rate $2/u_{n}=n+\ln n+C+o(1)$ gives
+$D(\zeta^{\,N}z)=g_{0}N+O(\log N)$, so the remainder tends to $0$.
+(d) The subtraction leaves $\mathcal B_{R}(u)=O(|u|^{2})$, and the forward orbit drifts
+right at unit speed in the coordinate $2/u$, so the orbit sum converges and stays bounded
+on $P_{\theta}$; then $R(1-\cdot)-\mathcal D_{\mathrm{att}}$ is invariant under
+$\fatou\mapsto\fatou+1$, hence equal to $\Lambda\circ\fatou$ with $\Lambda$ holomorphic
+in $e^{2\pi i\fatou}$ on $\C^{\ast}$, and boundedness makes $\Lambda$ constant by
+Liouville.
+(e) On the overlap sectors the difference of the attracting and repelling orbit sums is
+$\mathcal S(\mathcal B_{R})$, and $R$ extends across $z=1$ exactly when the periodic part
+is constant and that obstruction vanishes. Non-triviality of $\mathcal S$ on ray-analytic
+cocycles follows from the resurgence and Borel summability of the Fatou coordinate of a
+simple parabolic germ, whose Stokes data sit at $2\pi ik$ \cite{dudko2013fatou} and are
+the Ecalle--Voronin invariants \cite{dudko2013ev}, non-trivial for $v\mapsto v+v^{2}$, to
+which $f$ is conjugate by $u=-2v$.
+\end{proof}
+
+Parts (d) and (e) reduce Open Problem~\ref{openp:readingC} to three statements: that
+$\Lambda$ is constant; that $\mathcal S(\mathcal B_{R})=0$ for the cocycles that actually
+arise from solutions on $\disc$; and that a solution of \eqref{eq:disc} analytic at both
+$z=\pm1$ vanishes identically. The first is proved for solutions of tempered boundary
+growth and the third for entire solutions, while the second is not known, although the
+ray-analytic witnesses of (e) that violate it are provably not of the required form. The
+reduction does not decide the problem; it fixes the problem's shape. The difficulty is not
+a question about the germ $f$, whose resurgence is computed and generically non-trivial,
+but about which cocycles the disc produces.

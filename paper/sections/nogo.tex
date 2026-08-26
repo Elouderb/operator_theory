@@ -1,0 +1,456 @@
+% Section 4. Source: theorems/no_go.md (Sec. 1 definitions, Sec. 2 tangents, Sec. 3
+% Theorem 1, Sec. 5 rank flows, Sec. 7 Remarks (a)-(c), Sec. 8 summary).
+% Lean: lean/STATUS.md, "No-go Theorem 1 and the tangent kernels" and
+% "Theorem 2 (rank-flow no-go)".
+\section{Stationarity at multiplication and a no-go theorem for rank flows}\label{sec:nogo}
+
+Construction A joins two conjugacy strips at rank $2$. This section asks what happens at
+that junction, and the answer has two halves. The first is a rigidity statement: if the
+rank curve is differentiable at $r=2$ at all, its tangent there vanishes identically
+(Theorem~\ref{thm:stationary}). The second converts that rigidity into an obstruction: a
+one-parameter flow whose orbit is the rank curve would be stationary at $H_2={}\times{}$,
+and a flow stationary at a point stays there, whereas the rank curve must move from $H_2$
+to $H_3$ (Theorem~\ref{thm:nogo}). Both statements are conditional. Construction A in its
+raw clock is not differentiable at $r=2$ and is not stationary either
+(Remark~\ref{rem:nogo-kink}); and the second strip is assumed to continue repeated
+conjugated addition by the scalar-action rule, without which
+Theorem~\ref{thm:stationary} is false
+(Proposition~\ref{prop:wobble-counterexample}). Throughout, $X:=\Rpos$, every operation
+is a map $X\times X\to X$ defined on all of $X\times X$, and $H_1(a,b)=a+b$,
+$H_2(a,b)=ab$, $H_3(a,b)=a^{b}$, $H_4(a,b)={}^{b}a$.
+
+\subsection{Generator families and the two strips}
+
+% Source: no_go.md Definitions 1.1-1.3, hypotheses (G1), (G2), (G2').
+\begin{definition}\label{def:nogo-generator}
+A \emph{generator} is a strictly monotone $C^1$ bijection $\Phi:X\to I$ onto an open
+interval $I\subseteq\R$ with $\Phi'(x)\neq0$ on $X$; two generators are
+\emph{gauge-equivalent} if they differ by a nonzero scalar. A \emph{generator family} is
+a map $\Phi:[0,1]\times X\to\R$, written $\Phi_t(x)$, such that (G1) each $\Phi_t$ is a
+generator onto an interval $I_t$, with $\Phi_0=\mathrm{id}_X$ and $\Phi_1=\ln$. For such
+a family put
+\[
+  A^{\Phi}_t(a,b):=\Phi_t^{-1}\bigl(\Phi_t(a)+\Phi_t(b)\bigr),
+  \qquad
+  M^{\Phi}_t(a,b):=\Phi_t^{-1}\bigl(b\,\Phi_t(a)\bigr),
+\]
+\emph{conjugated addition} and \emph{conjugated scaling}, with endpoint values
+$A^{\Phi}_0=H_1$, $A^{\Phi}_1=H_2$, $M^{\Phi}_0=H_2$, $M^{\Phi}_1=H_3$.
+\end{definition}
+
+Definition~\ref{def:nogo-generator} carries no regularity in $t$; regularity in $t$ is
+imposed separately, as (G3) or (G3$'$) below. The two strips may be built from different
+families, the first from $\Phi$ and the second from a possibly unrelated $\Psi$ with
+ranges $J_t$; this costs nothing in the proofs, and we record it because taking
+$\Psi=\Phi$ is a genuine extra assumption. Two domain hypotheses are used: the local
+(G2), that for each $(a,b)$ there is $\delta>0$ with $\Phi_t(a)+\Phi_t(b)\in I_t$ for
+$t\in[1-\delta,1]$ and $b\,\Psi_t(a)\in J_t$ for $t\in[0,\delta]$; and the global
+(G2$'$), the same for all $t\in[0,1]$. Both hold when $I_t=J_t=\R$ for $t\in(0,1]$, which
+is the case for Construction A.
+
+% Source: no_go.md Remark 1.4.
+\begin{remark}\label{rem:nogo-continuation}
+The recursion $M(a,b+1)=A\bigl(a,M(a,b)\bigr)$ with $M(a,1)=a$ determines $M(a,n)$ only
+for $n\in\N$, where it equals $\Phi^{-1}(n\Phi(a))$. Definition~\ref{def:nogo-generator}
+takes $\Phi^{-1}(b\Phi(a))$ as \emph{the} continuation in $b$: an assumption, not a
+consequence. See Proposition~\ref{prop:wobble-counterexample} and
+Section~\ref{sec:selection}.
+\end{remark}
+
+% Source: no_go.md Definitions 1.5, 1.8, 1.9.
+\begin{definition}\label{def:nogo-rankcurve}
+A curve $r\mapsto H_r$ of functions $X\times X\to\R$ is \emph{pointwise differentiable}
+at $r_0$ if $r\mapsto H_r(a,b)$ is differentiable at $r_0$ for every $(a,b)$, the
+\emph{tangent} being $\partial_rH_r(a,b)|_{r=r_0}$; where the curve is given by different
+formulas on the two sides this means that both one-sided derivatives exist and agree. A
+\emph{rank clock} is a pair of continuous nondecreasing surjections
+$\theta_1,\theta_2:[0,1]\to[0,1]$. Given families $\Phi,\Psi$ satisfying (G1), (G2$'$)
+and a clock, the \emph{generator-strip rank curve} on $[1,3]$ is
+$H_r:=A^{\Phi}_{\theta_1(r-1)}$ for $r\in[1,2]$ and $H_r:=M^{\Psi}_{\theta_2(r-2)}$ for
+$r\in[2,3]$; it is well defined at $r=2$ because $A^{\Phi}_1=M^{\Psi}_0=H_2$, and takes
+the values $H_1,H_2,H_3$ at $r=1,2,3$. The clock is \emph{regular at the junction} if
+$\lambda:=\theta_1'(1^-)$ and $\mu:=\theta_2'(0^+)$ exist and are finite; they may
+vanish.
+\end{definition}
+
+The technically primary object is not the pair (family, clock) but the pair of paths of
+generators through the junction. A \emph{left path} is a family
+$(G_r)_{r\in[2-\delta,2]}$ of generators with $G_2=\ln$, a \emph{right path} a family
+$(\widetilde G_r)_{r\in[2,2+\delta]}$ with $\widetilde G_2=\mathrm{id}$; they induce
+$H_r:=A^{G_r}$ for $r\le2$ and $H_r:=M^{\widetilde G_r}$ for $r\ge2$, both giving
+$H_2=ab$. A generator-strip rank curve with a clock regular at the junction induces
+junction paths by $G_r:=\Phi_{\theta_1(r-1)}$ and
+$\widetilde G_r:=\Psi_{\theta_2(r-2)}$. Working with junction paths absorbs the clock, so
+no clock appears in the hypotheses below.
+
+\begin{remark}\label{rem:nogo-domain}
+Let $E$ be a locally convex space of functions defined on \emph{all} of $X\times X$ whose
+point evaluations $\ev_{a,b}:f\mapsto f(a,b)$ are continuous, linear and separate points.
+If $r\mapsto H_r\in E$ is differentiable at $r_0$ in $E$, then applying $\ev_{a,b}$ shows
+it is pointwise differentiable with the same tangent, and the $E$-tangent vanishes
+exactly when the pointwise one does. That $E$ consist of functions on all of
+$X\times X$ is not a technicality: the proof of Theorem~\ref{thm:stationary} evaluates at
+$b=1$ and at $a=1$, and on a compact rectangle missing those slices the conclusion fails.
+On $K=[1.9,3.1]^2$, whose product set is disjoint from $[1.9,3.1]$, take $u\equiv1$ and
+$v$ continuous with $v(x)=x$ for $x\le3.2$, $v(x)=0$ for $x\ge3.6$: then
+$\Ltan=\Rtan=ab$ on $K$, nowhere zero, while $\Ltan(2,1)=2\neq0=\Rtan(2,1)$.
+\end{remark}
+
+\subsection{The one-sided tangents}
+
+% Source: no_go.md Hypothesis (T), Lemma 2.1, Corollary 2.2, Remark 2.3.
+\textbf{Hypothesis (T).} There are $u,v:X\to\R$ such that for every $(a,b)\in X\times X$
+the one-sided derivatives below exist and equal
+\begin{equation}\label{eq:nogo-tangents}
+\begin{aligned}
+  \partial_rH_r(a,b)\big|_{r=2^-}&=\Ltan(a,b):=ab\bigl[u(a)+u(b)-u(ab)\bigr],\\
+  \partial_rH_r(a,b)\big|_{r=2^+}&=\Rtan(a,b):=b\,v(a)-v(ab).
+\end{aligned}
+\end{equation}
+
+\begin{lemma}\label{lem:nogo-tangent}
+Let $(G_r)$, $(\widetilde G_r)$ be junction paths satisfying \textup{(G2)} and
+\begin{itemize}[leftmargin=2.4em,topsep=2pt]
+  \item[\textup{(G3)}] for each $x\in X$ the one-sided derivatives
+  $u(x):=\partial_rG_r(x)|_{r=2^-}$, $v(x):=\partial_r\widetilde G_r(x)|_{r=2^+}$ exist,
+  and the corresponding difference quotients converge \emph{uniformly on compact subsets
+  of $X$},
+\end{itemize}
+and suppose $r\mapsto H_r(a,b)$ is one-sidedly differentiable at $r=2$ from each side.
+Then \textup{(T)} holds with these $u,v$, and $u,v$ are continuous on $X$.
+\end{lemma}
+
+\begin{proof}
+Continuity: $g_r:=(G_r-\ln)/(r-2)$ is continuous and $g_r\to u$ locally uniformly by (G3),
+so $u$ is continuous; likewise $v$. Fix $(a,b)$, put $F(r):=A^{G_r}(a,b)$, so $F(2)=ab$
+and $G_r(F(r))=G_r(a)+G_r(b)$. Subtracting $\ln(ab)=\ln a+\ln b$ and dividing by $r-2$,
+\[
+  \underbrace{\frac{G_r(F(r))-\ln F(r)}{r-2}}_{(\mathrm i)}
+  +\underbrace{\frac{\ln F(r)-\ln F(2)}{r-2}}_{(\mathrm{ii})}
+  =\frac{G_r(a)-\ln a}{r-2}+\frac{G_r(b)-\ln b}{r-2},
+\]
+whose right side tends to $u(a)+u(b)$. Term $(\mathrm i)$ is $g_r(F(r))\to u(ab)$, since
+one-sided differentiability makes $F$ continuous at $2$ and the convergence is locally
+uniform; term $(\mathrm{ii})$ tends to $F'(2^-)/(ab)$, since $\ln$ is differentiable at
+$ab$ and $F(r)-ab=O(r-2)$. Hence $F'(2^-)=\Ltan(a,b)$. On the right,
+$\widetilde G_r(G(r))=b\,\widetilde G_r(a)$ with $G(r):=M^{\widetilde G_r}(a,b)$;
+subtracting the instance $ab=b\cdot a$ and arguing identically gives
+$v(ab)+G'(2^+)=b\,v(a)$, that is $G'(2^+)=\Rtan(a,b)$.
+\end{proof}
+
+Two consequences are recorded for later use. First, if $\Phi,\Psi$ are jointly $C^1$ on
+$[0,1]\times X$, one-sided in $t$ at the endpoints --- call this (G3$'$) --- and the clock
+is regular at the junction, then the induced junction paths satisfy (G3) with
+$u=\lambda u_1$ and $v=\mu v_0$, where $u_1:=\partial_t\Phi_t|_{t=1^-}$,
+$v_0:=\partial_t\Psi_t|_{t=0^+}$, so (T) holds with $\Ltan=\lambda L_{u_1}$,
+$\Rtan=\mu R_{v_0}$; the strip derivatives exist by the implicit function theorem applied
+to $\Phi_t(F)-\Phi_t(a)-\Phi_t(b)=0$, extended past the endpoint by
+$\Phi_t(x):=\ln x+(t-1)u_1(x)$ to make the one-sided application literal. Second, both
+$u\mapsto\Ltan$ and $v\mapsto\Rtan$ are linear.
+
+% Source: no_go.md Lemmas 2.4, 2.5, Corollary 2.6.
+\begin{lemma}\label{lem:nogo-gauge}
+Let $\rho:[0,1]\to(0,\infty)$ be differentiable with $\rho(0)=\rho(1)=1$ and set
+$\widetilde\Phi_t:=\rho(t)\Phi_t$. Then $A^{\widetilde\Phi}_t=A^{\Phi}_t$ and
+$M^{\widetilde\Phi}_t=M^{\Phi}_t$ for all $t$, while $\widetilde u_1=u_1+\rho'(1)\ln$ and
+$\widetilde v_0=v_0+\rho'(0)\,\mathrm{id}$; consequently $L_{\widetilde u_1}=L_{u_1}$ and
+$R_{\widetilde v_0}=R_{v_0}$.
+\end{lemma}
+
+\begin{proof}
+The scalar cancels in $(\rho\Phi)^{-1}(\rho\Phi(a)+\rho\Phi(b))$ and
+$(\rho\Phi)^{-1}(b\rho\Phi(a))$; differentiating $\rho(t)\Phi_t(x)$ at $t=1$ and $t=0$ gives
+$\widetilde u_1,\widetilde v_0$; and $L_{\ln}=0$, $R_{\mathrm{id}}=0$ by inspection.
+\end{proof}
+
+\begin{lemma}\label{lem:nogo-kernels}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em,topsep=2pt]
+  \item $\Rtan\equiv0$ if and only if $v(x)=Dx$ for a constant $D$; no regularity
+  assumption on $v$ is needed.
+  \item $\Ltan\equiv0$ if and only if $u(ab)=u(a)+u(b)$ for all $a,b\in X$. If in
+  addition $u$ satisfies any one of: continuity at a single point; Lebesgue
+  measurability; boundedness above, or below, on a set of positive measure; monotonicity
+  on some interval; the Baire property --- then $u(x)=C\ln x$. Without such a condition
+  the conclusion is false, assuming the axiom of choice.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $R_{Dx}(a,b)=bDa-Dab=0$; conversely $a=1$ gives $0=\Rtan(1,b)=b\,v(1)-v(b)$.
+(2) Since $ab>0$, $\Ltan\equiv0$ is the logarithmic Cauchy equation; with $a=e^{s}$,
+$b=e^{r}$, $w(s):=u(e^{s})$ it becomes $w(s+r)=w(s)+w(r)$ on $\R$, and the listed
+conditions are the classical ones forcing $w(s)=Cs$ \cite[\S2.1]{aczel1966}. Hamel's
+construction supplies discontinuous additive $w$, hence a $u$ with $\Ltan\equiv0$ that is
+not a multiple of $\ln$.
+\end{proof}
+
+By Lemma~\ref{lem:nogo-gauge} the kernels are exactly the infinitesimal generator
+rescalings: $\ker(v\mapsto\Rtan)=\R\cdot\mathrm{id}=\R\cdot\Phi_0$ unconditionally, and
+$\ker(u\mapsto\Ltan)=\R\cdot\ln=\R\cdot\Phi_1$ under any regularity condition of
+Lemma~\ref{lem:nogo-kernels}(2). This is the precise content of ``modulo the generator
+gauge''.
+
+\subsection{Multiplication is stationary}
+
+% Source: no_go.md Theorem 1 (Sec. 3). Lean: Hyperops.tangent_vanishes.
+\begin{theorem}\label{thm:stationary}
+Let $r\mapsto H_r$ be a rank curve on $[2-\delta,2+\delta]$ satisfying hypothesis
+\textup{(T)} with functions $u,v$, and suppose there are finite $\lambda,\mu\in\R$ with
+\begin{equation}\label{eq:nogo-star}
+  \lambda\,\Ltan(a,b)=\mu\,\Rtan(a,b)\qquad\text{for all }a,b>0 .
+\end{equation}
+Then $\lambda\,\Ltan\equiv0$ and $\mu\,\Rtan\equiv0$ on $X\times X$. In particular, if
+$r\mapsto H_r$ is pointwise differentiable at $r=2$ --- the case $\lambda=\mu=1$ of
+\eqref{eq:nogo-star}, the two one-sided derivatives agreeing --- then its tangent there is
+zero: $\partial_rH_r(a,b)|_{r=2}=0$ for all $(a,b)\in X\times X$. No regularity assumption
+on $u$ or $v$ beyond \textup{(T)} is used, and no assumption relating the left and right
+paths.\footnote{Machine-checked as \lean{Hyperops.tangent\_vanishes}, in exactly this
+clock-speed form.}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 ($b=1$).} $\Ltan(a,1)=a[u(a)+u(1)-u(a)]=a\,u(1)$ while
+$\Rtan(a,1)=1\cdot v(a)-v(a)=0$, so \eqref{eq:nogo-star} gives $\lambda\,a\,u(1)=0$ for
+every $a>0$, hence $\lambda\,u(1)=0$.
+\emph{Step 2 ($a=1$).} $\Ltan(1,b)=b[u(1)+u(b)-u(b)]=b\,u(1)$, so
+$\lambda\,\Ltan(1,b)=b\,\lambda\,u(1)=0$ by Step 1, while $\Rtan(1,b)=b\,v(1)-v(b)$;
+hence \eqref{eq:nogo-star} gives $\mu\bigl[b\,v(1)-v(b)\bigr]=0$ for every $b>0$.
+\emph{Step 3 (case split on $\mu$).} If $\mu=0$ then $\mu\,\Rtan\equiv0$ outright, and
+$\lambda\,\Ltan\equiv0$ by \eqref{eq:nogo-star}. If $\mu\neq0$ then Step 2 gives $v(b)=Db$
+with $D:=v(1)$, whence $\Rtan(a,b)=b(Da)-D(ab)=0$ for all $a,b>0$; so $\mu\,\Rtan\equiv0$
+and, again by \eqref{eq:nogo-star}, $\lambda\,\Ltan\equiv0$.
+\end{proof}
+
+Step 1 is more robust than it looks: for \emph{every} generator $\widetilde G$ one has
+$M^{\widetilde G}(a,1)=a$, so $H_r(a,1)=a$ identically on the whole right strip --- for
+any family, any clock and any continuation of that form --- and the right tangent
+vanishes on $X\times\{1\}$ unconditionally, even where the rank speed is infinite. That is
+also why the rectangle of Remark~\ref{rem:nogo-domain}, which misses that slice, destroys
+the conclusion. Note also what the proof does \emph{not} use: the Cauchy equation
+$u(ab)=u(a)+u(b)$ and its regularity hypotheses play no role. They enter only in the
+description of the endpoint perturbations, where under (G1), (G2), (G3$'$) and a regular
+clock differentiability at $r=2$ forces $v(x)=Dx$ unconditionally and $u(x)=C\ln x$ under
+any regularity condition of Lemma~\ref{lem:nogo-kernels}(2), automatic under (G3): both
+perturbations are pure gauge. The conclusion is unaffected by any reparametrization of
+rank regular at the junction, by different families on the two strips, and by the gauge
+$\Phi_t\mapsto\rho(t)\Phi_t$.
+
+% Source: no_go.md Remark 3.2 (kink) and Remark (c) of Sec. 7 (the clock is forced).
+\begin{remark}\label{rem:nogo-kink}
+Theorem~\ref{thm:stationary} does not say that every generator-strip rank curve is
+stationary at multiplication. Construction A traversed in its raw parameter, that is with
+$\theta_1=\theta_2=\mathrm{id}$ and hence $\lambda=\mu=1$, is a jointly $C^1$ family with
+a $C^1$ clock; since $\partial_q\Phiq(x)=\ln x-x$ for every $q$ we have
+$u_1=v_0=\ln x-x$ and
+\begin{equation}\label{eq:nogo-rawtangents}
+  L(a,b)=ab\,(ab-a-b),\qquad R(a,b)=(b-1)\ln a-\ln b .
+\end{equation}
+These are unequal --- at $(a,b)=(2,3)$ they are $6$ and $0.2876\ldots$ --- so that curve
+is simply not differentiable at $r=2$: it is the kink at multiplication, about which
+Theorem~\ref{thm:stationary} says nothing. As a check, $L$ vanishes exactly on $\lociA$
+and $R$ vanishes exactly on $\lociB$.
+\end{remark}
+
+\begin{remark}\label{rem:nogo-clock}
+For Construction A the smooth rank clock is forced, not chosen. Suppose $\lambda L=\mu R$
+with $L,R$ as in \eqref{eq:nogo-rawtangents} and $(\lambda,\mu)\neq(0,0)$. If
+$\lambda\neq0$ then $L=(\mu/\lambda)R$; at $(a,b)=(3,\tfrac32)$, which lies on $\lociA$,
+this gives $L=0$ while $R=\tfrac12\ln3-\ln\tfrac32=0.143841\ldots\neq0$, forcing $\mu=0$
+and hence $L\equiv0$, false since $L(2,3)=6$. So $\lambda=0$, and then $\mu R\equiv0$
+forces $\mu=0$. Any rank clock making Construction A's rank curve differentiable at $r=2$
+therefore satisfies $\theta_1'(1^-)=\theta_2'(0^+)=0$; the clock $q(t)=\sin^2(\pi t/2)$ is
+one such, as is any smoothstep or regularized-beta clock, and what is forced is the
+vanishing of the endpoint derivatives, not the particular function. The consequence is
+worth stating: the clock that repairs the kink is exactly the clock that makes the tangent
+vanish, which is exactly the clock that puts the construction in conflict with
+Theorem~\ref{thm:nogo}. The smoothness repair and the no-go are the same fact seen twice.
+\end{remark}
+
+\subsection{Rank flows}
+
+We now formalize the idea that rank is the time of a one-parameter group of
+transformations of operations. The setting is the one certified in Lean: a real normed
+space $E$ of functions on $X\times X$ carrying continuous linear point evaluations
+$\ev_{a,b}:E\to\R$, $a,b>0$, which \emph{separate points}. Concretely, take the weighted
+sup-norm space $E_w$ of those $f$ with $\|f\|_w:=\sup_{X\times X}w|f|<\infty$, where
+$w(a,b):=\bigl(1+\sum_{k=1}^{4}|H_k(a,b)-H_2(a,b)|\bigr)^{-1}$; then
+$|f(a,b)|\le\|f\|_w/w(a,b)$, so evaluations are continuous and separate points, and
+$\|H_k-H_2\|_w\le1$, so all four integer hyperoperations lie in $\mathcal A:=H_2+E_w$. A
+seminorm on a compact rectangle would not do: it is a locality assumption as well as a
+regularity one, and by Remark~\ref{rem:nogo-domain} the conclusion of
+Theorem~\ref{thm:stationary} is then false.
+
+% Source: no_go.md Definition 5.3, with (F4) in the corrected difference form.
+\begin{definition}\label{def:nogo-flow}
+Let $\mathcal O\subseteq\mathcal A$. A \emph{rank flow} on $\mathcal O$ is a family
+$(\mathcal S_t)_{t\in\R}$ of maps $\mathcal S_t:\mathcal O\to\mathcal O$ with:
+\begin{itemize}[leftmargin=2.6em,topsep=2pt]
+  \item[\textup{(F1)}] $\mathcal S_0=\mathrm{id}$ and
+  $\mathcal S_{s+t}=\mathcal S_s\circ\mathcal S_t$ for all $s,t$;
+  \item[\textup{(F2)}] $H_1,H_2,H_3\in\mathcal O$, $\mathcal S_1(H_1)=H_2$ and
+  $\mathcal S_1(H_2)=H_3$;
+  \item[\textup{(F3)}] with $\mathcal O_{\mathrm{orb}}:=\{\mathcal S_t(H_1):t\in\R\}$,
+  for every $P\in\mathcal O_{\mathrm{orb}}$ the limit
+  $X(P):=\lim_{s\to0}\bigl(\mathcal S_s(P)-P\bigr)/s$ exists in $E$;
+  \item[\textup{(F4)}] \emph{(Lipschitz at $H_2$, difference form)} there are
+  $\delta,K>0$ with $\|X(P)-X(H_2)\|\le K\|P-H_2\|$ for every
+  $P\in\mathcal O_{\mathrm{orb}}$ with $\|P-H_2\|<\delta$;
+  \item[\textup{(F5)}] \emph{(the orbit is a generator-strip rank curve at the junction)}
+  there are $u,v:X\to\R$ and $\lambda,\mu\in\R$ with
+  $\ev_{a,b}\bigl(X(H_2)\bigr)=\lambda\,\Ltan(a,b)=\mu\,\Rtan(a,b)$ for all $a,b>0$.
+\end{itemize}
+\end{definition}
+
+Hypothesis (F5) is what the generator-strip structure supplies. If the orbit coincides on
+$t\in[0,2]$, under $r=1+t$, with a generator-strip rank curve built from families
+satisfying (G1), (G2$'$), (G3$'$) and a clock regular at the junction, then the first
+consequence of Lemma~\ref{lem:nogo-tangent} gives (F5) with $u=u_1$, $v=v_0$ and
+$\lambda,\mu$ the clock speeds; if instead the junction-normalized, rank-parametrized
+paths are one-sidedly differentiable at $r=2$ locally uniformly in $x$, then
+Lemma~\ref{lem:nogo-tangent} itself gives (F5) with $\lambda=\mu=1$.\footnote{The last
+step of that derivation --- an $E$-derivative at the junction together with the two
+one-sided real tangents forces (F5) --- is machine-checked as
+\lean{Hyperops.tangent\_of\_strips}.}
+
+% Source: no_go.md Lemmas 5.5, 5.6, 5.8 and Theorem 2.
+\begin{theorem}\label{thm:nogo}
+No rank flow exists: hypotheses \textup{(F1)--(F5)} of Definition~\ref{def:nogo-flow} are
+contradictory.\footnote{Machine-checked as \lean{Hyperops.RankFlow.no\_rank\_flow}, with
+\textup{(F4)} in the Lipschitz form stated here.}
+\end{theorem}
+
+\begin{proof}
+Put $\gamma(t):=\mathcal S_t(H_1)$. By (F1),
+$\bigl(\gamma(t+s)-\gamma(t)\bigr)/s=\bigl(\mathcal S_s(P)-P\bigr)/s$ with
+$P=\gamma(t)\in\mathcal O_{\mathrm{orb}}$, which converges to $X(P)$ by (F3); so $\gamma$
+is differentiable in $E$ at every $t$ with $\gamma'(t)=X(\gamma(t))$. In particular it is
+differentiable at $t=1$, where $\gamma(1)=H_2$ by (F2), so $r\mapsto\gamma(r-1)$ is
+pointwise differentiable at $r=2$ with tangent $\ev_{a,b}(X(H_2))$; by (F5) that tangent
+equals both $\lambda\Ltan(a,b)$ and $\mu\Rtan(a,b)$; in particular \eqref{eq:nogo-star}
+holds with these clock speeds, so Theorem~\ref{thm:stationary} gives
+$\mu\,\Rtan\equiv0$, that is $\ev_{a,b}(X(H_2))=0$ for all $a,b>0$, and hence, the
+evaluations separating points, $X(H_2)=0$.
+
+Now let $\eta(t):=\mathcal S_t(H_2)=\gamma(1+t)$, so $\eta'(t)=X(\eta(t))$ and
+$\eta(0)=H_2$; put $f(t):=\eta(t)-H_2$ and $\nu(t):=\|f(t)\|$. Then $f(0)=0$ and,
+while $\nu(t)<\delta$, (F4) with $X(H_2)=0$ gives
+$\|f'(t)\|=\|X(\eta(t))-X(H_2)\|\le K\nu(t)$. Gr\"onwall's inequality with vanishing
+initial datum forces $\nu\equiv0$ on $[0,\infty)$ --- the bound $\|f'\|\le K\|f\|$
+keeps $\nu$ below $\delta$, so the estimate never expires --- whence
+$\mathcal S_t(H_2)=H_2$ for every $t\ge0$. Taking $t=1$ and using (F2),
+$H_3=\mathcal S_1(H_2)=H_2$, whereas $H_3(2,3)=8\neq6=H_2(2,3)$.
+\end{proof}
+
+Only $\mathcal S_{s+t}=\mathcal S_s\circ\mathcal S_t$ for $s,t\ge0$ and the two-sided limit
+in (F3) are used, so Theorem~\ref{thm:nogo} holds verbatim for a semigroup; and
+completeness of $E$ is not used, Gr\"onwall's inequality being a comparison argument
+rather than an existence theorem.
+
+% Source: no_go.md (F4), the correction box in Sec. 5.2, Remarks 5.7 and 5.11.
+\begin{remark}\label{rem:F4}
+Two comments on (F4). First, it can be weakened to an Osgood condition: it suffices that
+there be $\delta>0$ and a continuous $\omega:[0,\delta)\to[0,\infty)$ with $\omega(0)=0$,
+$\omega(\rho)>0$ for $\rho>0$ and $\int_0^{\delta/2}d\rho/\omega(\rho)=+\infty$, such that
+$\|X(P)-X(H_2)\|\le\omega(\|P-H_2\|)$ on the orbit near $H_2$; the proof then runs with an
+Osgood comparison in place of Gr\"onwall, $\nu$ being Lipschitz by the mean value
+inequality, hence absolutely continuous with $|\nu'|\le\omega(\nu)$ almost
+everywhere. Some such condition is needed: the group $\mathcal S_s(x)=(x^{1/3}+s)^3$ on
+$\R$ has continuous generator field $X(x)=3x^{2/3}$ with $X(0)=0$ yet
+$\mathcal S_s(0)=s^{3}\neq0$, and $\omega(\rho)=3\rho^{2/3}$ violates exactly the Osgood
+integral condition. That example lives in $\R$, not in a space of binary operations; we do
+not claim such a pathology is realizable by a rank flow, and (F4) is imposed because we
+cannot settle that.
+
+Second, the difference form $\|X(P)-X(H_2)\|$ used above is not the form we first wrote;
+the formalization forced the correction, and Section~\ref{sec:formal} records why the
+earlier version was self-defeating. Note finally that (F4) is automatic whenever $X$ is
+$C^{1}$ into $E$, in particular for any $C^{1}$ flow on a Banach manifold modelled on
+$E_w$, where the equilibrium step is Picard--Lindel\"of uniqueness.
+\end{remark}
+
+\subsection{The scalar-action axiom is load-bearing}
+
+% Source: no_go.md Remark (a) of Sec. 7, with the numerics of Sec. 7(d), group 7.
+A general continuation $N_t$ of the recursion with the same integer values satisfies, in
+generator coordinates,
+\begin{equation}\label{eq:nogo-wobble}
+  \Phi_t\bigl(N_t(a,b)\bigr)=b\,\Phi_t(a)+p_t(a,b),
+\end{equation}
+where the recursion forces $p_t(a,\cdot)$ to be $1$-periodic and $N_t(a,1)=a$ forces
+$p_t(a,1)=0$, hence $p_t(a,n)=0$ for every $n\in\N$. The endpoint requirements
+$N_0(a,b)=ab$, $N_1(a,b)=a^{b}$ force $p_0\equiv p_1\equiv0$, but they do not force
+$\dot p:=\partial_tp_t|_{t=0}$ to vanish; it is constrained only to be $1$-periodic and
+to vanish at positive integers. Repeating Lemma~\ref{lem:nogo-tangent} with the extra
+term gives the general right tangent $\widetilde R(a,b)=b\,v_0(a)-v_0(ab)+\dot p(a,b)$:
+Step 1 of Theorem~\ref{thm:stationary} survives, since $\dot p(a,1)=0$, and Step 2 does
+not.
+
+\begin{proposition}\label{prop:wobble-counterexample}
+Let $s(x):=\sin(2\pi x)$, let $\varepsilon:=1/50$, and set
+\[
+  q(t)=3t^2-2t^3,\quad m(t)=\varepsilon\,t^2(t-1),\quad n(t)=\varepsilon\,t(1-t)^2,
+  \quad p_t(a,b)=\varepsilon\,t(1-t)\,a\,s(b),
+\]
+\[
+  \Phi_t(x)=\bigl(1-q(t)\bigr)x+q(t)\ln x+m(t)\frac{s(x)}{x}+n(t)\,s(x),
+\]
+with $N_t$ defined by \eqref{eq:nogo-wobble} and the first strip by $A^{\Phi}_t$. Then
+$\Phi$ is a generator family satisfying \textup{(G1)} and \textup{(G3$'$)}, one and the
+same family is used for both strips, the clock is the identity so that $\lambda=\mu=1$,
+and $N_t$ agrees with the hyperoperation recursion at every integer height. Both
+one-sided tangents at $r=2$ exist and are equal, so the rank curve is $C^1$ there, with
+common value
+\[
+  T(a,b)=\varepsilon\bigl[b\,s(a)+a\,s(b)-s(ab)\bigr],
+  \qquad T\bigl(\tfrac12,\tfrac12\bigr)=-\varepsilon\neq0 .
+\]
+Theorem~\ref{thm:stationary} is therefore false for continuations that do not obey the
+scalar-action law.
+\end{proposition}
+
+\begin{proof}
+$\Phi_0=\mathrm{id}$ and $\Phi_1=\ln$ because $q(0)=m(0)=n(0)=0$, $q(1)=1$ and
+$m(1)=n(1)=0$. Using $1-q=(1-t)^2(1+2t)$, $q=t^2(3-2t)$, $|s'|\le2\pi$ and
+$|(s/x)'|\le4\pi/x$,
+\[
+  \Phi_t'(x)\ \ge\ (1-t)^2\bigl[(1+2t)-2\pi\varepsilon t\bigr]
+  +\frac{t^{2}}{x}\bigl[(3-2t)-4\pi\varepsilon(1-t)\bigr]\ >\ 0
+\]
+for all $t\in[0,1]$, $x>0$ whenever $\varepsilon<1/(4\pi)$. Since $q'(0)=q'(1)=0$,
+$m'(1)=\varepsilon$, $m'(0)=0$, $n'(0)=\varepsilon$, $n'(1)=0$, the endpoint
+perturbations are $u_1=\varepsilon s(x)/x$ and $v_0=\varepsilon s(x)$; and
+$p_t(a,\cdot)$ is $1$-periodic with $p_t(a,n)=0$, $p_0=p_1=0$, so the endpoints and all
+integer heights are correct and $\dot p(a,b)=\varepsilon\,a\,s(b)$. Hence
+\[
+\begin{aligned}
+  L_{u_1}(a,b)&=ab\Bigl[\tfrac{\varepsilon s(a)}{a}+\tfrac{\varepsilon s(b)}{b}
+  -\tfrac{\varepsilon s(ab)}{ab}\Bigr]
+  =\varepsilon\bigl[b\,s(a)+a\,s(b)-s(ab)\bigr]\\
+  &=b\,\varepsilon s(a)-\varepsilon s(ab)+\varepsilon\,a\,s(b)=\widetilde R(a,b),
+\end{aligned}
+\]
+and $T(\tfrac12,\tfrac12)
+=\varepsilon\bigl[\tfrac12s(\tfrac12)+\tfrac12s(\tfrac12)-s(\tfrac14)\bigr]
+=-\varepsilon$.
+\end{proof}
+
+Consistently with the analysis, $T(a,1)=T(1,b)=0$: Steps 1 and 2 survive and Step 3
+fails, because $v_0=\varepsilon s$ is not of the form $Dx$. What singles out
+$\Phi^{-1}(b\Phi(a))$ is the scalar-action, or distributive, law
+\begin{equation}\label{eq:nogo-scalaraction}
+  N_t\bigl(a,\,b+b'\bigr)=A^{\Phi_t}\bigl(N_t(a,b),\,N_t(a,b')\bigr)\qquad(b,b'>0),
+\end{equation}
+the rank-$(2+t)$ form of $a^{b+b'}=a^{b}a^{b'}$. In the coordinates
+\eqref{eq:nogo-wobble} this says exactly that $p_t(a,\cdot)$ is additive; additive
+together with continuity, or measurability, or monotonicity forces
+$p_t(a,b)=\kappa_t(a)b$, and $p_t(a,1)=0$ then gives $p_t\equiv0$
+\cite[\S2.1]{aczel1966}. The family above breaks \eqref{eq:nogo-scalaraction} by a
+measurable amount: at $t=\tfrac12$, $a=\tfrac74$, $b=\tfrac12$, $b'=\tfrac34$ the two
+sides differ by $0.0236\ldots$. Theorem~\ref{thm:stationary} is thus a theorem about the
+continuation satisfying the scalar-action law, and continuations evading it are exactly
+those breaking that law by a $1$-periodic wobble --- the classical Abel--Schr\"oder
+non-uniqueness of fractional iteration, one rank earlier than usual. This is the most
+attackable hypothesis in the section, and it is attackable.
+Section~\ref{sec:selection} identifies the axioms that exclude the wobble, of which the
+scalar-action law is only the algebraic one, and shows that a convexity axiom weaker than
+\eqref{eq:nogo-scalaraction} already suffices.

@@ -1,0 +1,80 @@
+
+== 1. coefficients (N=2000, M=4096, 80 dps) ==
+PASS  1a  c_0,c_2,c_4,c_6,c_8 (e1) match characterization.md   max dev 3.88e-11
+PASS  1b  odd part reproduced exactly (e1: z, e3: z^3)   max dev 5.52e-82
+PASS  1c  Taylor system (*) holds for m = 0..30   max |res| 8.15e-68
+PASS  1d  (E) from the series, |z| <= 0.9   max |res| 3.26e-67
+PASS  1e  series == closed form (CF)   max dev 3.4e-67
+     e1: ln c_n = 2.9987 -2.354388 sqrt(n) -1.1130 ln n   (rms 2.2e-06)
+PASS  1f  e1: sqrt(n) rate matches -2*sqrt(2 ln 2) = -2.354820   fitted 2.354388
+     e3: ln c_n = 5.3743 -2.354388 sqrt(n) -1.1130 ln n   (rms 2.2e-06)
+PASS  1f  e3: sqrt(n) rate matches -2*sqrt(2 ln 2) = -2.354820   fitted 2.354388
+
+== 2. Taylor radius at z0 = -1+delta (K=140, 60 dps) ==
+PASS  2a  calibration: e1 at z0 = 0 gives R = 1   R = 1.000398
+PASS  2b  control D2 at z0 = -1+0.20: R = 2-delta = 1.80   R = 1.800000
+PASS  2b  control D2 at z0 = -1+0.05: R = 2-delta = 1.95   R = 1.950000
+PASS  2b  control D2 at z0 = -1+0.01: R = 2-delta = 1.99   R = 1.990000
+     solution   delta      R(delta)     R/delta   fit resid
+     e1         0.200   0.1999288   0.9996    2.4e-05
+     e1         0.100   0.0998073   0.9981    1.2e-04
+     e1         0.050   0.0497079   0.9942    3.3e-04
+     e1         0.020   0.0196486   0.9824    6.9e-04
+     e1         0.010   0.0097195   0.9720    3.1e-04
+     e3         0.200   0.1999288   0.9996    2.4e-05
+     e3         0.100   0.0998073   0.9981    1.2e-04
+     e3         0.050   0.0497079   0.9942    3.3e-04
+     e3         0.020   0.0196486   0.9824    6.9e-04
+     e3         0.010   0.0097195   0.9720    3.1e-04
+PASS  2c  R(delta)/delta = 1 +- 3%% for e1, e3 (z = -1 is singular)   max dev 0.028
+
+== 3. Fatou coordinate (a_1..a_3 = ['0.25', '0.0833333', '0.0451389']) ==
+PASS  3a  alpha(zeta) = alpha + 1   max |res| 9.56e-36
+     alpha    D1=2/u      D2=ln(2/u)   F_e1          dF_e1        F_e3          dF_e3
+        10   11.723084    2.461560   1.684005503  0.0252126  1.195177742  0.0540967
+        11   12.816341    2.550721   1.709218153  0.0213197  1.249274479  0.0470683
+        12   13.900969    2.631959   1.730537872  0.0182876  1.296342826  0.0413485
+        13   14.978483    2.706615   1.748825465  0.0158752  1.337691372  0.0366285
+        14   16.050021    2.775710   1.764700674  0.0139215  1.37431983  0.0326857
+        15   17.116466    2.840041   1.778622201  0.0123153  1.407005511  0.0293567
+PASS  3b  F(a+1) - F(a) = G(z(a)) = D(-z(a))   max |res| 1.15e-41
+PASS  3c  same for the span member D1   max |res| 1.38e-39
+     Fourier coefficients of F over one period [beta, beta+1]:
+     beta= 20  D1 |c1|=1.677e-01 |c2|=8.548e-02  D2 |c1|=7.328e-03 |c2|=3.736e-03  e1 |c1|=1.182e-03 |c2|=6.024e-04  e3 |c1|=2.972e-03 |c2|=1.515e-03
+     beta= 40  D1 |c1|=1.640e-01 |c2|=8.360e-02  D2 |c1|=3.767e-03 |c2|=1.920e-03  e1 |c1|=3.312e-04 |c2|=1.688e-04  e3 |c1|=9.061e-04 |c2|=4.620e-04
+     beta= 80  D1 |c1|=1.621e-01 |c2|=8.265e-02  D2 |c1|=1.925e-03 |c2|=9.815e-04  e1 |c1|=8.936e-05 |c2|=4.556e-05  e3 |c1|=2.556e-04 |c2|=1.303e-04
+     beta=160  D1 |c1|=1.612e-01 |c2|=8.216e-02  D2 |c1|=9.775e-04 |c2|=4.983e-04  e1 |c1|=2.343e-05 |c2|=1.195e-05  e3 |c1|=6.861e-05 |c2|=3.498e-05
+PASS  3d  |c1| ~ beta^-2 for e1 (smooth trend only, no periodic part)   ratios per doubling ['3.57', '3.71', '3.81'] -> 4
+PASS  3d  |c1| ~ beta^-2 for e3 (smooth trend only, no periodic part)   ratios per doubling ['3.28', '3.54', '3.73'] -> 4
+PASS  3e  |c1| -> 1/(2pi) for D1, ~1/beta for D2 (span members grow)   D1 0.16116 vs 0.15915
+
+== 4. nature of the singularity at z = +1 ==
+     sol  u-window     A            B            C
+     e1   1e-1..1e-3   -1.890e-04    8.163e-02  1.623069027
+     e1   1e-2..1e-4   -1.988e-06    8.552e-03  1.940915417
+     e1   1e-3..1e-5   -1.999e-08    8.594e-04  1.992084280
+     e1   1e-4..1e-6   -2.000e-10    8.599e-05  1.999010054
+     e1   1e-5..1e-7   -2.000e-12    8.599e-06  1.999881201
+     e3   1e-1..1e-3   -5.028e-04    2.196e-01  0.979934354
+     e3   1e-2..1e-4   -5.892e-06    2.537e-02  1.824632436
+     e3   1e-3..1e-5   -5.989e-08    2.575e-03  1.976278514
+     e3   1e-4..1e-6   -5.999e-10    2.579e-04  1.997030484
+     e3   1e-5..1e-7   -6.000e-12    2.580e-05  1.999643606
+PASS  4a  pole/log coefficients A, B -> 0 and C -> D(1) = 2 (no span-type blow-up)   |A|,|B|,|C-2| = 2.0e-12/8.6e-06/1.2e-04, 6.0e-12/2.6e-05/3.6e-04
+     residual 2 - D(1-u) and 2 - D(1-u) - 2 P'(1) u:
+     e1   u=1e-1: 0.190858 / -0.00914228  u=1e-2: 0.019901 / -9.90171e-5  u=1e-3: 0.001999 / -9.99002e-7  u=1e-4: 0.00019999 / -9.999e-9  u=1e-5: 1.99999e-5 / -9.9999e-11
+     e3   u=1e-1: 0.519477 / -0.0805227  u=1e-2: 0.0591108 / -0.000889183  u=1e-3: 0.00599101 / -8.98902e-6  u=1e-4: 0.00059991 / -8.9989e-8  u=1e-5: 5.99991e-5 / -8.99989e-10
+PASS  4b  2 - D(1-u) = 2 P'(1) u + O(u^2), one sign, no oscillation
+     e1: g_k^(1/k) = ['1.00', '1.15', '1.54', '1.98', '2.44', '2.92', '3.40', '3.89', '4.38', '4.88', '5.38', '5.88', '6.39', '6.90', '7.40', '7.92', '8.43', '8.94', '9.45']
+     e3: g_k^(1/k) = ['3.00', '2.08', '2.29', '2.66', '3.10', '3.55', '4.03', '4.51', '5.00', '5.49', '5.99', '6.50', '7.00', '7.51', '8.02', '8.53', '9.04', '9.55', '10.06']
+PASS  4c  D is C^infty at z=1 (all g_k finite) but g_k^(1/k) grows linearly in k  =>  Taylor radius 0 at z=1   slopes ['0.254', '0.254'] (predicted 1/(2e ln 2) = 0.265)
+
+== 5. linear combinations: is the singularity ever cancelled? ==
+     c_n(e1)/c_n(e3) = 0.09295565690643877031269675 (constant to 2.1e-34 over n = 1000..2000)
+PASS  5a  leading singular amplitudes are proportional: c_n(e1)/c_n(e3) -> lam   spread 2.10e-34
+     |c_n(e1) - lam c_n(e3)|: sqrt(n)-fit maxres 4.24, geometric-fit maxres 16.92
+     sign changes of the difference at n = [66, 76, 86, 98, 110, 122, 136, 150, 164, 180, 196, 214] ...
+PASS  5b  the difference still decays sub-exponentially (radius stays 1): sqrt(n) model beats a geometric one   4.24 vs 16.92
+PASS  5c  the difference oscillates in sign (a second, complex singular mode)   36 sign changes
+
+24/24 checks passed
