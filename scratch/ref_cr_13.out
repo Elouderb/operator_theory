@@ -1,0 +1,13 @@
+-- (2,3), |q-1|=0.05 (branch point q_0=1.113850 is OUTSIDE) --
+   k0=  0 |y0|=6.4196338 -> k_end=  0 res=1.1e-30 shift=+0 maxstep=0.000312
+Traceback (most recent call last):
+  File "/home/ethos/Math/operator_theory/scratch/ref_cr_13.py", line 20, in <module>
+    y0,y,kend,res,mj=run(a,b,mpf(rho),k0,12000)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ethos/Math/operator_theory/scratch/ref_cr_13.py", line 11, in run
+    yn=findroot(lambda t: al(q)*t+log(t)-rhsA(q,a,b), y)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ethos/Math/operator_theory/.venv/lib/python3.12/site-packages/mpmath/calculus/optimization.py", line 985, in findroot
+    raise ValueError('Could not find root within given tolerance. '
+ValueError: Could not find root within given tolerance. (0.000128296076784643054762696882447688078 > 1.92592994438723585305597794258492732e-34)
+Try another starting point or tweak arguments.

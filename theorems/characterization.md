@@ -422,6 +422,15 @@ In that case \(t\mapsto\Phi_t\) is a continuous path from \(\mathrm{id}\) to \(\
 
 ---
 
+> *Scope note on $\mathcal L_2$ (2026-08-26, card c749c6f2):* this file's definition of the
+> second-strip locus builds in $b>1$. The full zero set of $a^b-ab$ in the positive quadrant has a
+> second branch with $b\in(0,1)$, $a\in(e,\infty)$ (e.g. $(4,\tfrac12)$: $4^{1/2}=2=4\cdot\tfrac12$), on
+> which $M_q(a,b)\equiv ab$ and the rank velocity vanishes for every $q$ just as on the $b>1$ branch.
+> `theorems/rank_velocity.md` (Theorem 2.1, "stationary set $=$ locus") is stated for the **full**
+> curve $\mathcal L_2^{\rm full}$ and is false for the $b>1$ half alone. Everything in this file that
+> uses $\mathcal L_2$ with $b>1$ is unaffected; the two definitions should be reconciled before the
+> loci are cited together in a paper.
+
 ## 7. What remains open
 
 > *Update 2026-08-26 (card 1994e191):* items 4 and 5 below are addressed in
@@ -432,6 +441,15 @@ In that case \(t\mapsto\Phi_t\) is a continuous path from \(\mathrm{id}\) to \(\
 > cannot decide the entire question (it is settled negatively as a route, not as a counterexample).
 > Numerically, generic formal solutions are Gevrey-1 with $|c_n|\asymp n!\,\pi^{-n}/n$, and no
 > entire solution of type $<2\pi$ is expected. Order $1$ with type $\ge\tau^*$ and order $>1$ remain open.
+> *Round 2 (2026-08-27, card 74dd10b4, `theorems/characterization_entire_round2.md`, refereed):*
+> the threshold $\tau^*$ is sharp for every majorant-type argument (Theorem J there), so
+> route (R1) is closed; the empirical $2\pi$ is the first fixed mode of the descent symbol
+> $\lambda(s)=(e^{-s}-1+s)/s$ (Prop. 1.1), and "type $<2\pi\Rightarrow\Phi=Ax$" is reduced to one
+> uniform kernel bound (Theorem K, conditional; the certified profile grows slowly with $M$,
+> sup $\approx1098$ over $M\le599$). The imaginary-axis estimate of (R2) is obstructed by a
+> translation-cocycle witness (Prop. 2.2). Resurgent form: $\Phi=Ax\Rightarrow$ all Stokes data
+> of the parabolic cocycle at $x=\infty$ vanish (Theorem 3.1, forward direction only); the converse
+> is exactly (C1b) plus an Écalle–Voronin gluing across the repelling petal — **open**.
 
 1. **Reading C — the sharp version of the original conjecture.** *Is the solution space of (F1) among functions real-analytic on all of \((0,\infty)\) exactly \(\operatorname{span}\{x,\ln x\}\)?* Theorem 2 refutes Reading B; Proposition 2.5 shows the counterexamples it produces are singular precisely at \(x=1\) (\(z=-1\)), which is exactly what Reading C adds. In disc coordinates:
 

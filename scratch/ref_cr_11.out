@@ -1,0 +1,5 @@
+branch sample counts: {0: 8001, 1: 4239}
+roots of the C^2 second branch on a in [1e-8,1e8]:
+   branch 0: a=0.3632487581858842 b=1.296444894726699 p=0.4709319981 Lu=-0.5598259013 lam=-0.5598259013 h=-5.72e-30
+  branch 0: a in [1.0e-8,1.0e+8], b ends 14140.1..2.0e-16, h ends -2.6046e+5..19.728, sign flips=1
+  branch 1: a in [0.3342,1.0e+8], b ends 1675.21..0.333333, h ends 6.2278e+5..2.2222e+15, sign flips=0

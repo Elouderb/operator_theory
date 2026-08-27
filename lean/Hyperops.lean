@@ -10,3 +10,4 @@ import Hyperops.RankFlow
 import Hyperops.LambertW
 import Hyperops.ConstructionA
 import Hyperops.DeformedFactorial
+import Hyperops.Inverse

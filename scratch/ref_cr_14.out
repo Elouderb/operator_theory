@@ -1,0 +1,16 @@
+-- (2,3), centre 1.0, rho=0.05: pure q=1 loop (q_0=1.11385 outside)
+   k0=  0 -> k_end=  0 res=1.45e-31 shift=+0 maxstep=0.000251
+   k0= -1 -> k_end=  1 res=2.01e-31 shift=+2 maxstep=0.00115
+   k0=  1 -> k_end=  2 res=9.76e-31 shift=+1 maxstep=0.00107
+   k0=  2 -> k_end=  3 res=4.76e-31 shift=+1 maxstep=0.00106
+   k0= -2 -> k_end= -1 res=5.74e-31 shift=+1 maxstep=0.00115
+   k0=  3 -> k_end=  4 res=1.36e-30 shift=+1 maxstep=0.00105
+   k0= -3 -> k_end= -2 res=4.84e-31 shift=+1 maxstep=0.00107
+-- (2,3), centre 1.0, rho=0.2: q=1 AND q_0 both inside
+   k0=  0 -> k_end=  1 res=1.53e-31 shift=+1 maxstep=0.00216
+   k0= -1 -> k_end=  0 res=1.32e-31 shift=+1 maxstep=0.00127
+   k0=  1 -> k_end=  2 res=4.73e-31 shift=+1 maxstep=0.00221
+   k0=  2 -> k_end=  3 res=3.81e-31 shift=+1 maxstep=0.00221
+   k0= -2 -> k_end= -1 res=1.13e-31 shift=+1 maxstep=0.00216
+   k0=  3 -> k_end=  4 res=1.12e-30 shift=+1 maxstep=0.00221
+   k0= -3 -> k_end= -2 res=1.43e-31 shift=+1 maxstep=0.00221

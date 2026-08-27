@@ -1,0 +1,22 @@
+== loop |q-1|=0.20, (2,3), starting on sheet k0 ==
+  k0= -1: y0=(5.3308515 + 3.432119j) -> k_end=  0 (res 5.4e-31)  shift=+1
+  k0=  1: y0=(17.499593 - 44.893796j) -> k_end=  0 (res 5.4e-31)  shift=-1
+  k0=  2: y0=(20.971475 - 83.343953j) -> k_end=  0 (res 5.4e-31)  shift=-2
+  k0= -3: y0=(20.971475 + 83.343953j) -> k_end=  0 (res 5.4e-31)  shift=+3
+  k0=  0: y0=(5.3308515 - 3.432119j) -> k_end=  0 (res 5.4e-31)  shift=+0
+
+== Gamma: is there really no solution for a in (0.4725,1.02)? ==
+  a=   0.40: sign changes of Lu-Rv over b in [1e-3,1e3]: 2
+  a=   0.45: sign changes of Lu-Rv over b in [1e-3,1e3]: 2
+  a=   0.47: sign changes of Lu-Rv over b in [1e-3,1e3]: 2
+  a=  0.472: sign changes of Lu-Rv over b in [1e-3,1e3]: 2
+  a= 0.4725: sign changes of Lu-Rv over b in [1e-3,1e3]: 0
+  a=  0.473: sign changes of Lu-Rv over b in [1e-3,1e3]: 0
+  a=   0.48: sign changes of Lu-Rv over b in [1e-3,1e3]: 0
+  a=   0.55: sign changes of Lu-Rv over b in [1e-3,1e3]: 0
+  a=    0.7: sign changes of Lu-Rv over b in [1e-3,1e3]: 0
+  a=    0.9: sign changes of Lu-Rv over b in [1e-3,1e3]: 0
+  a=    1.0: sign changes of Lu-Rv over b in [1e-3,1e3]: 0
+  a=   1.02: sign changes of Lu-Rv over b in [1e-3,1e3]: 1
+  a=  1.025: sign changes of Lu-Rv over b in [1e-3,1e3]: 1
+  a=   1.03: sign changes of Lu-Rv over b in [1e-3,1e3]: 1

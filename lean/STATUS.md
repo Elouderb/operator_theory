@@ -553,3 +553,50 @@ Section `AbstractKrull`: pure statements about real functions. `U` plays the rol
   `y ↦ p'(y) − c·y` to get `p'` affine (periodicity of `p'`, via `periodic_deriv` and
   `deriv_comp_add_const`, then forces `c = 0`), once on `y ↦ p(y) − k·y` to get `p` affine
   (periodicity forces `k = 0`); `p(1) = 0` fixes the constant.
+
+---
+
+## Inverse structure (`Hyperops/Inverse.lean`)
+
+Machine-checked core of `theorems/inverse_structure.md` (card `be34ac36`).
+File: `Hyperops/Inverse.lean` (imports `Hyperops.ConstructionA` only). Standing
+hypotheses `0 < q`, `q < 1` and positivity of the carrier arguments, as everywhere in
+`ConstructionA.lean`.
+
+| Informal statement | Lean declaration | Status |
+|---|---|---|
+| `Φ_q⁻¹` as a function, `Φ_q(Φ_q⁻¹ s) = s`, `Φ_q⁻¹ s > 0` | `Hyperops.Φinv`, `Φ_Φinv`, `Φinv_pos` | ✅ |
+| two positive reals with equal `Φ_q` are equal (`Φ_injOn` packaged) | `Hyperops.eq_of_Φ_eq` | ✅ |
+| **Thm 1.1** group inverse `ι_q b = Φ_q⁻¹(−Φ_q b)`, positive, `Φ_q(ι_q b) = −Φ_q b` | `Hyperops.ι`, `ι_pos`, `Φ_ι` | ✅ |
+| **Thm 1.1** `A_q(a, ι_q a) = e_q` — every element has an inverse | `Hyperops.A_ι` | ✅ |
+| **Thm 1.1 in full**: `(X, A_q)` abelian group for `q ∈ (0,1)` — `A_ι` here plus `A_comm`, `A_assoc`, `A_e` in `ConstructionA.lean` | (composite) | ✅ |
+| **Thm 1.2** `ι_q b = M_q(b, −1)` | `Hyperops.ι_eq_M_neg_one` | ✅ |
+| **Def 1.3** `S_q(a,b) = Φ_q⁻¹(Φ_q a − Φ_q b)`, positive, `Φ_q(S_q(a,b)) = Φ_q a − Φ_q b` | `Hyperops.S`, `S_pos`, `Φ_S` | ✅ |
+| **Thm 2.4 (the user's pattern at `n = 1+q`)** `S_q(a,b) = A_q(a, M_q(b,−1))` | `Hyperops.S_eq_A_M_neg_one` | ✅ |
+| **Thm 2.1(1)** `S_q(A_q(a,b), b) = a` and `A_q(S_q(a,b), b) = a` | `Hyperops.S_A_cancel`, `A_S_cancel` | ✅ |
+| **Thm 3.2(1)** identity profile at rank `1+q`: `S_q(a,a) = e_q` | `Hyperops.S_self_eq_e` | ✅ |
+| **Thm 2.1(4)** scalar action `M_q(M_q(a,s),t) = M_q(a, s·t)` | `Hyperops.M_scalar_action` | ✅ |
+| **Thm 2.1(2)** first-slot cancellation `M_q(M_q(a,b), b⁻¹) = a` (`b ≠ 0`) | `Hyperops.M_M_inv_cancel` | ✅ |
+| **Cor 2.2 / Rem 2.8** `M_q(a,0) = e_q` — `m_0` is the constant map, the non-invertible scalar; classical `a^0 = 1` | `Hyperops.M_zero` | ✅ |
+
+`lake build` green; **no `sorry`**. `#print axioms` on every theorem above returns
+`[propext, Classical.choice, Quot.sound]` only.
+
+### Scope notes
+
+* **`M_zero` is Corollary 2.2, not Theorem 2.6(3).** `M q a 0 = e q` says `m_0 ≡ e_q` is the
+  constant map (Cor. 2.2 / Rem. 2.8 of the note). Theorem 2.6(3) — `M_q(1,·)` is a bijection
+  for `q < 1` and collapses to the constant `1` at `q = 1` — is a different statement and is
+  **not** formalized. (Corrected after referee round 1, defect W2.)
+* **Second-slot inverse not formalized.** `y ⊘_R a = Φ_q y / Φ_q a` (Prop. 2.3(2) of the
+  note) needs the side condition `Φ_q a ≠ 0`, i.e. `a ≠ e_q`, and the non-existence
+  results built on it (Thm 2.7) are statements about *all* functions `β`, i.e. second-order
+  — deliberately left informal.
+* **Nothing from the third strip.** `T_q`, the Koenigs function `ψ_a`, Theorem 2.5
+  (`T_q(b,−1) = (1−q)/Φ_q b`), and all of §4 (non-commutation, no exponent law) require the
+  Koenigs linearization, which is not part of this development. `M_zero` is the one
+  rank-`(2+q)` fact that carries the §2 punchline into Lean.
+* **`q ∈ (0,1)` open**, as in `ConstructionA.lean`; the endpoint statements of Thm 1.4
+  (`S_q → max(a−b,0)` as `q → 0`, `S_1 = a/b`) are limits and are not formalized.
+* `M_M_inv_cancel` is derived from `M_scalar_action` + `M_one`, not proved separately —
+  which is the note's point that the "root" at rank `2+q` is a fractional scalar.
