@@ -570,6 +570,9 @@ range of $\psi_5$: **the domain is all of $\mathbb R$.** $y\mapsto\lambda_5^y\ps
 increasing (as $\psi_5(1)<0$), and $\psi_5^{-1}$ is analytic and increasing on $\psi_5(J_5)$; the limits
 follow from $\lambda_5^y\psi_5(1)\to0=\psi_5(p_1)$ and $\to-\infty$. (4) is (1) rewritten. $\square$
 
+> *(2026-08-27: the domain/range trade below is exactly what forbids concavity at rank 4 — a strictly increasing
+> flow with bounded range cannot be concave on $\mathbb R$, `pentation_concavity.md` Thm. 2.1.)*
+
 **Remark C.4a (the domain/range trade at rank $4$).** The third strip has a **bounded domain**
 $(h_{\min},\infty)$ and an unbounded-below range that exits the carrier at finite backward height; the fourth
 strip has an **unbounded domain** $\mathbb R$ and a **bounded range** $(p_0,p_1)$. The singularity has not
@@ -591,6 +594,16 @@ its height. *Proof.* Verbatim `third_strip_order.md` Prop. 2.1 with $(\psi,\lamb
 (\psi_5,\lambda_5,g_a,J_5)$: differentiate $\psi_5(T^{(4)}(y))=\lambda_5^y\psi_5(1)$ and divide by
 $\psi_5'>0$. $\square$
 
+> **Resolved 2026-08-27, negatively** (`pentation_concavity.md`, card 87e2dad6). $T^{(4)}_q(a,\cdot)$ is **not**
+> concave on $\mathbb R$: it is a strictly increasing bijection $\mathbb R\to(p_0,p_1)$, and a concave function
+> bounded below on all of $\mathbb R$ is constant (op. cit. Thm. 2.1). It is an S-curve: strictly concave on a
+> half-line $(y^*,\infty)$ with $T''(y^*)=0$ (Prop. 3.2), strictly convex at $\{y^*-n:n\ge1\}$ and at points
+> arbitrarily close to $-\infty$ (Prop. 3.3), $\partial_yT^{(4)}\to0$ at both ends, growth-rate peak at an
+> inflection (Cor. 3.4) — all [PROVED]. Uniqueness of the inflection is [OPEN] (Q. 7.1). The [NUMERICAL]
+> observation in the remark below stands but does not extrapolate: the 25 sample points of §C.6 all have
+> $y\in[0.5,3]$, whereas $y^*\in[-1.63,-0.96]$ on every pair tested. The comparison "exactly as tetration is"
+> is withdrawn: tetration is concave on its whole domain (`third_strip_order.md` Thm. 3.1), pentation is not.
+
 **Remark C.5a (the second derivative: the sign machinery *flips*, and gives nothing — [OPEN]/[NUMERICAL]).**
 At rank $3$ the sign of $T_q''$ was settled by the telescoping Lem. 3.0 of `third_strip_order.md`,
 $\eta'(y)=1-\sum_{n\ge0}\frac{f''(y_n)}{f'(y_n)}\eta(y_n)$, whose summands had a **constant** sign because
@@ -603,6 +616,9 @@ $$\partial_y^2T^{(4)}=\ln^2\!\lambda_5\,(\eta_5\eta_5')(T^{(4)})$$
 has the sign of $-\eta_5'$, and *whether $T^{(4)}_q(a,\cdot)$ is concave is* **[OPEN]**. **[NUMERICAL]:**
 $\partial_y^2T^{(4)}<0$ at every one of the $25$ sample points of §C.6 (5 pairs $\times$ 5 heights), i.e.
 pentation looks strictly concave, exactly as tetration is; group 7 of the tests.
+
+> *(2026-08-27: in the $T^{(4)}$ table below, $\partial_y^2T^{(4)}<0$ at every tabulated height only because every
+> tabulated height lies **above** the inflection $y^*\approx-1$; see `pentation_concavity.md` §6.)*
 
 ### C.6 Numerics [NUMERICAL]
 
@@ -702,7 +718,7 @@ automatic at rank $4$, because the marked point $1$ is separated from $p_1$ by $
 $1<a<a_+(q)$ throughout, so $a=1$ is out of scope either way (referee round 1, C-4). The same is true of the
 domain proviso in C.7(1), which binds at rank $3$ and is vacuous at rank $4$. (iv) One tool *degrades*: the convexity of $f_{q,a}$ that
 drove `third_strip_order.md` §3 becomes the **concavity** of $g_a$, and the sign of $\partial_y^2T^{(4)}$
-becomes [OPEN] (Rem. C.5a).
+becomes [OPEN] (Rem. C.5a). *(2026-08-27: resolved negatively — not concave; the open question is now uniqueness of the inflection of the fourth strip, equivalently whether $\eta_5'$ has a single zero on $(p_0,p_1)$ / $V^{(5)}$ is unimodal, `pentation_concavity.md` Q. 7.1.)*
 
 ### C.8 $2[5]2=4$, and the regime
 
@@ -756,7 +772,7 @@ treated here.
 | 12 | all six Koenigs hypotheses hold for $(g_a,p_1)$; $\psi_5$ exists, is increasing on $J_5$, $\psi_5(J_5)=(-\infty,\lambda_5^{-1}\psi_5(L))$ | Prop. C.3 | **[PROVED]** (none [NUMERICAL]) |
 | 13 | $T^{(4)}_q(a,y)=\psi_5^{-1}(\lambda_5^y\psi_5(1))$: $T^{(4)}(a,0)=1$, $T^{(4)}(a,1)=a$, $T^{(4)}(a,y+1)=g_a(T^{(4)}(a,y))$, $T^{(4)}(a,2)=T_q(a,a)$; domain $\mathbb R$, range $(p_0,p_1)$ | Def. C.4, Prop. C.4 | **[PROVED]** |
 | 14 | $\partial_yT^{(4)}=\ln\lambda_5\cdot\psi_5(T^{(4)})/\psi_5'(T^{(4)})>0$; all orders $(V^{(5)}\partial)^{k-1}V^{(5)}$ | Prop. C.5 | **[PROVED]** |
-| 15 | sign of $\partial_y^2T^{(4)}$ (concavity of pentation) | Rem. C.5a | **[OPEN]**; **[NUMERICAL]** $<0$ at 25 sample points |
+| 15 | $T^{(4)}_q(a,\cdot)$ is **not** concave on $\mathbb R$; strictly concave exactly on a half-line $(y^*,\infty)$, convex arbitrarily far to the left | Rem. C.5a $\to$ `pentation_concavity.md` Thm. 2.1, Props. 3.2–3.3, Cor. 3.4, Thm. 4.4 | **[PROVED]** (uniqueness of $y^*$: **[OPEN]**, Q. 7.1) |
 | 16 | selection: Koenigs-convexity on an interval of length $>1$ picks $T^{(4)}$; no non-degeneracy hypothesis on $a$ is needed, and the wobble proviso is automatic | Thm. C.7, Cor. C.7.1 | **[PROVED]** |
 | 17 | numerics: $p_0,p_1,\lambda_5,T^{(4)}$, recurrence and derivative residuals $\le4\cdot10^{-35}$ | §C.6 | **[NUMERICAL]** |
 | 18 | $2[5]2=4$ as the fold identity; base $2$ outside regime (A) at every $q$ | Rem. C.8 | **[PROVED]** (both halves) |

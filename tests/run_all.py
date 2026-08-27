@@ -39,6 +39,8 @@ TIMEOUT_SECONDS = 30 * 60
 # time on an otherwise idle machine); --fast skips exactly these.
 SLOW = {
     "test_base_monotonicity.py",     # 213 s
+    "test_higher_strip_locus.py",    # 301 s
+    "test_pentation_concavity.py",   # 1028 s
     "test_complex_rank.py",          # 335 s
     "test_rank_velocity.py",         # 610 s
     "test_reading_c_numerics.py",    # 197 s  (also drives test_reading_c_numerics2.py)

@@ -581,3 +581,17 @@ p. 68 and §23 p. 89 quoted verbatim; **Ritt imposes no injectivity hypothesis**
 Srinivasan arXiv:0811.3004 Thm. 2.3 for Kolchin–Ostrowski; Bronstein–Corless–Davenport–Jeffrey
 (2008), "$W$ is not Liouvillian" — the single external input that makes
 $\mathcal E\subsetneq\mathcal E(W)$ a theorem (`inverse_structure.md` §6).
+
+
+## Addendum 2026-08-27
+
+**Closed this round.** Rung (C) of the transcendence ladder ($W_2\notin\mathcal E(W)$) — `W2_in_EW.md` Thm. 3.3, unconditional. Pentation concavity in the height — false as posed (`pentation_concavity.md`). Third-strip sign law at integer heights and the sandwich half at all real heights (`higher_strip_locus.md`).
+
+**Opened / sharpened.**
+- (A.10) `higher_strip_locus.md`: $\partial_q\Upsilon_q$ has a single sign change $+\to-$ on $(0,L)$ — would give the full real-height stationary-set theorem on strip 3. Lower-window hump bound (A.5′).
+- Conjecture B.6: at every rank $k$ the stationary set of the rank velocity is $\mathcal L_k\cap\mathcal W_k$.
+- Q7.1 `pentation_concavity.md`: uniqueness of the inflection of $T^{(4)}$ (reduces to bounding a 1-periodic wobble of $\eta_5'$ near $p_0$).
+- Kneser-type extension of the third strip to $a>a_+(q)$ on $\{r(q,a)<1\}$ (`research/feasibility_parabolic.md` §6, GO); parabolic bullet of `third_strip.md` §8 dischargeable now; the region $r\ge1$ is a no-go for the candidate selection.
+- Ax 1971 Theorem 3 at source (bibliographic; `W2_in_EW.md` relies on Kirby's rendering).
+- Analytic-in-rank families: any family real-analytic in the rank cannot keep the loci stationary on a rank interval nor be commutative on the first strip (identity theorem, lead note 2026-08-27, not yet a file); the analytic general solution is an Abel equation for the iteration operator — formulate as a card.
+- Base-monotonicity region: referee pass still owed for `base_monotonicity_region.md`; then extend to $L\in(1.85,e)$, $q\in(0,0.3)$ (cost only), $q\in(0.96,1)$ (cheap), $L\in(1,1.02)$ (needs round 2's Thm 4.1 made effective); $q=1$ not reachable by this method.

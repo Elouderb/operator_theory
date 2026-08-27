@@ -580,3 +580,25 @@ $\ell(h)$ = the rung of the height-$h$ super-root.
 | Transcendence is not monotone in the height (the $h\in\{1,2,\infty\}$ column at $q=1$) | super_root_path.md Thm. 5.2 | PROVED **at $q=1$, for $h\in\{1,2,\infty\}$ only** | – | – |
 | Theorem 2.7 of `third_superroot_transcendence.md` restated in the super-root-path language | super_root_path.md §5 | PROVED (cross-reference) | – | – |
 | $\mathcal K_r=\mathcal E(W)$ for every $r\in(1,3]$ | inverse_structure.md Thm. 5.5 | PROVED | – | – |
+
+
+## Addendum 2026-08-27 (round: region / W₂ / parabolic / pentation / higher loci)
+
+| Statement | File & label | Status | Lean | Paper |
+|---|---|---|---|---|
+| $W_2\notin\mathcal E(W)$; $\ell(3)\ge2$; $\mathrm{sroot}_3\notin\mathcal K_3$ (supersedes the OPEN rung (C) row above) | W2_in_EW.md Thm. 3.3 | **PROVED (unconditional)**; absolute Ax [CITED at secondary source] | – | – |
+| $W_2$ not algebraic over $F(W(g))$ for any elementary $F$, $g$ ("smallest open case" closed) | W2_in_EW.md Cor. 3.3.2 | PROVED | – | – |
+| Rosenlicht's Proposition cannot be relaxed to admit $W$-steps (explicit counterexample) | W2_in_EW.md Thm. 1.7 | PROVED | – | – |
+| Growth cannot separate $W_2$ from $W(\ln x)$ (first difference $-\ln\ln\ln x/\ln x$) | W2_in_EW.md Cor. 2.4.1 | PROVED | – | – |
+| $\operatorname{sign}(T_q(a,h)-a^h)$: $0$ at $h\in\{0,1\}$, $+$ on $(0,1)$, $-$ elsewhere, all $q\in(0,1]$, $1<a<a_+(q)$ | higher_strip_locus.md Thm. A.6 | PROVED | – | – |
+| Classical: $a\uparrow\uparrow h>a^h$ on $(0,1)$, $<$ on $(-1,0)\cup(1,\infty)$, $1<a<e^{1/e}$ | higher_strip_locus.md Cor. A.6.1 | PROVED | – | – |
+| $\mathcal L_3\cap\{1<a<a_+(q)\}=\{h=0\}\cup\{h=1\}$; stationary set $=\mathcal L_3$ on regime A $\times\mathbb N_0$ | higher_strip_locus.md Thm. A.7, A.11(1) | PROVED | – | – |
+| At fixed $a\ne1$ the third strip's $q$-interval reaches at most one classical endpoint | higher_strip_locus.md Thm. A.1 | PROVED | – | – |
+| Endpoint agreement $\not\Rightarrow$ stationarity for Koenigs families | higher_strip_locus.md Prop. A.3 | PROVED (counterexample) | – | – |
+| Real-height sign law at $k=3$ reduces to single crossing of $\partial_q\Upsilon$ (A.10) | higher_strip_locus.md Thm. A.9′ | PROVED reduction; (A.10) NUMERICAL | – | – |
+| $\mathcal L_4\cap\mathcal W_4=\{y=0,1\}$; $k=4$ sign law | higher_strip_locus.md §B | NUMERICAL | – | – |
+| Fourth strip $T^{(4)}_q$ is a sigmoid, not concave; concave exactly on $(y^*,\infty)$ | pentation_concavity.md Thm. 2.1, Prop. 3.1 | PROVED (retracts tetration_derivatives.md Rem. C.5a's [OPEN] as posed) | – | – |
+| Koenigs function of an increasing concave map is concave | pentation_concavity.md Thm. 4.1 | PROVED | – | – |
+| Beyond $a_+(q)$: fixed points of $M_q(a,\cdot)$ are the classical ones for base $e^{C_q(a)}$; $f_0(L)=L\iff r(q,a)<1$; GO region $\{r<1\}$, $q_c=0.434015$ | research/feasibility_parabolic.md §1, Prop. 1.5, §6 | PROVED / feasibility | – | – |
+| $T_q(a,h)\to T_{a_+}(h)$ at first order in $a_+-a$; parabolic modulus $\beta=\tfrac13+\tfrac43\alpha_q e$ | research/feasibility_parabolic.md §3 | NUMERICAL / PROVED (jet) | – | – |
+| $\partial_aT_q(a,h)>0$ for all real $h>0$ on the region $q\in[0.3,0.96]$, $L\in[1.02,1.85]$ ($D\ge0.7$ on the fundamental domain, $D\ge0.075132$ on $\mathcal O_+$); 10 804 leaves, 400 bits, 3 009 s | base_monotonicity_region.md Thm. 4.1 / Cor. 4.2 | **PROVED (computer-assisted)** — **not yet refereed** (round wound down 2026-08-27) | – | – |

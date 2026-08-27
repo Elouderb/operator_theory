@@ -634,6 +634,9 @@ $k$ in place of $\mathbb C(x)$ — note $x\in\mathbb C(x)\subseteq k$, so the th
 $k(z_*),k(y_*),k(y_*,z_*)$ all equal $k(y,E_1,\dots,E_n)$ as before. Rosenlicht's Proposition gives
 $y$ algebraic over $k$. $\blacksquare$
 
+
+> **Update 2026-08-27 (lead).** The question below is now settled: `W2_in_EW.md` Theorem 3.3 proves $W_2\notin\mathcal E(W)$ **unconditionally** (minimal-tower count against absolute Ax, with the Möbius branch killed by its Thm. 2.8), and its Cor. 3.3.2 closes the “smallest open case” for **any** elementary $F$ and any elementary datum $g$. Problem 3.6 is no longer needed for this conclusion; Cor. 4.3/4.4 below are superseded in strength (not in method). The verdict row of §0 and the summary in §5 should be read with this update.
+
 **Remark 3.7.1.** Proposition 3.7 reduces Problem 3.6 to towers *ending* in a $W$-step, and in
 particular reduces the $W$-depth-$1$ case to: *is $W_2$ algebraic over $F(\theta)$, where $F$ is an
 elementary field and $\theta=W(g)$ with $g\in F$?* Corollary 4.3 excludes the sub-shape
@@ -742,6 +745,9 @@ elementary [PROVED]**; membership in $\mathcal E(W)$ **[OPEN]**", and §5.2's $\
 narrowed to $\ell(3)\in\{1\}\cup\{\ge2\}$ with $\ell(3)\ge1$ proved. *(That file is not edited from
 here; this is the statement to propagate.)*
 
+
+> **Update 2026-08-27 (lead).** Superseded in strength by `W2_in_EW.md` Thm. 3.3 / Cor. 3.3.2 ($W_2$ not algebraic over $F(W(g))$ for any elementary $F$, $g$).
+
 **Corollary 4.3 (the cheap route to $\ell(3)=1$ is provably unavailable) [PROVED].** There is **no**
 elementary $g$ with $W_2=W\circ g$ — equivalently, no elementary $g$ with
 $\mathrm{sroot}_3=\exp\circ W\circ g\circ\ln$.
@@ -818,6 +824,9 @@ Koenigs function $\psi_a$ and the Abel function $\alpha_{\mathrm{Ab}}$. What §�
    $\exp$ by $\Phi_q^{-1}$ and Theorem 2.1's dominance lemma would have to be redone. **[OPEN]**
 
 ---
+
+
+> **Update 2026-08-27 (lead).** Rung (C) of the ladder is closed: $W_2\notin\mathcal E(W)$ [PROVED, unconditional] — `W2_in_EW.md` Thm. 3.3; hence $\ell(3)\ge2$ and “(O1) $\Rightarrow\mathcal K_3\subsetneq\mathcal K_4$” hold unconditionally. Absolute Ax is [CITED at a secondary source] there (Kirby arXiv:0708.1352 Thm. 1.1); Ax 1971 primary unread.
 
 ## 5. Summary: the ladder, and the open problems
 

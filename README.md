@@ -32,7 +32,7 @@ Research project on treating hyperoperation rank as a continuous variable, centr
 | `review_2026-08-25.md` | Independent review of the checkpoint: verification results, critiques, next steps. |
 | `verify_construction_A.py` | Numerical verification of every boxed formula in Construction A (mpmath, 30 digits). |
 | `theorems/` | 21 theorem/proof write-ups (table below) plus 12 `*_REFEREE.md` adversarial reports. |
-| `research/` | Feasibility memos and prior-art reports that gate new theorem work: `feasibility_complex_rank.md`, `feasibility_factorial.md`, `feasibility_third_strip.md`, `prior_art_round2.md`, `figures/`. |
+| `research/` | Feasibility memos and prior-art reports that gate new theorem work: `feasibility_complex_rank.md`, `feasibility_factorial.md`, `feasibility_third_strip.md`, `feasibility_parabolic.md` (beyond $a_+(q)$: GO on $r(q,a)<1$), `prior_art_round2.md`, `figures/`. |
 | `literature/` | `citation_verification.md` (sources verified at publisher/arXiv level, with a patch list) and `deformed_arithmetic_prior_art.md`. |
 | `lean/` | Lean 4 + Mathlib formalization, package `Hyperops` (file list below). Status and per-file scope notes: `lean/STATUS.md`. Toolchain/PATH: `lean/README.md`. |
 | `tests/` | 18 `test_*.py` files (17 standalone numerical suites + `test_reading_c_numerics2.py`, a helper module driven by `test_reading_c_numerics.py`) and the runner `tests/run_all.py`. `scratch_referee_*.py` are referee scratch checks, not part of the suite. |
@@ -73,6 +73,14 @@ convention it uses. Files marked † have an adversarial referee report beside t
 | `reading_c.md` | Reading C, core theory: the parabolic point, the even/odd reduction, and what analyticity at z = −1 forces. |
 | `reading_c_round2.md` | Reading C, round 2: the repelling side, the Stokes obstruction, and what the ray hypothesis buys. |
 | `reading_c_numerics.md` | Reading C — the numerical evidence behind the above (scripts `tests/test_reading_c_numerics*.py`). |
+| `pencil.md` † | The pencil theorem: for any pencil of generators the stationary set equals the endpoint agreement set at every $t$; a pencil can never wobble; inversion covariance. |
+| `window_sharpness.md` † | Sharpness of the selection windows in the hierarchy: Bernoulli-monospline extremals, cosine profile = $4/\pi^2$ of the true supremum. |
+| `tetration_derivatives.md` † | Height/base derivatives of the third strip, and the **fourth strip** (deformed pentation) $T^{(4)}_q$ as the Koenigs iterate of the height map. |
+| `tower_integrals.md` † | $\int x\uparrow\uparrow n\,dx$ is non-elementary for every $n\ge2$; convergent series for $\int_0^1 x^{x^x}dx$; the deformed sophomore's dream. |
+| `W2_in_EW.md` † | **$W_2\notin\mathcal E(W)$, unconditionally** (Thm. 3.3): the third super-root lies in no $W$-elementary tower; $\ell(3)\ge2$; the Rosenlicht fold-in route refuted. |
+| `higher_strip_locus.md` † | The locus story one rank up: third-strip sign law $\operatorname{sign}(T_q-a^h)$ for all heights, $\mathcal L_3\cap$window trivial, stationary set $=\mathcal L_3$ at integer heights, $\mathcal L_4$ located; new classical corollary $a\uparrow\uparrow h$ vs $a^h$. |
+| `pentation_concavity.md` † | Pentation is **not** concave in the height: $T^{(4)}$ is a sigmoid $\mathbb R\to(p_0,p_1)$ with one inflection; the Koenigs function of a concave map is concave. |
+| `base_monotonicity_region.md` | Base-monotonicity of the third strip as a **region**: Taylor-model certificate $D\ge0.7$ on $q\in[0.3,0.96]$, $L\in[1.02,1.85]$ (η² scaling achieved); **not yet refereed**. |
 
 ### `lean/` — files
 

@@ -1,16 +1,16 @@
 # Graph Report - operator_theory  (2026-08-27)
 
 ## Corpus Check
-- 303 files · ~531,128 words
+- 341 files · ~594,707 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 3890 nodes · 5610 edges · 322 communities (299 shown, 23 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 300 edges (avg confidence: 0.59)
+- 4287 nodes · 6452 edges · 342 communities (318 shown, 24 thin omitted)
+- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 605 edges (avg confidence: 0.69)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `72c3b1c5`
+- Built from commit: `fffc819d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,7 +19,7 @@
 - Part XLII — Research questions ledger
 - test_no_go.py
 - test_wobble.py
-- check
+- Path
 - Part XLIII — Equation index
 - Part XLIII — Equation index
 - test_reading_c_round2.py
@@ -44,7 +44,7 @@
 - 91. Strongest potentially novel pieces
 - ref_entire_7.py
 - Degeneracy-locus preservation: one strip does not suffice under $C^\infty$ or half-plane analyticity; two strips characterize Construction A
-- ref_hier_5.py
+- check
 - 1. Provenance labels used in this document
 - 104. Classical and peer-reviewed sources
 - 91. Strongest potentially novel pieces
@@ -62,7 +62,7 @@
 - Part V — Construction A: a Lambert-W coordinate deformation
 - Part XXXVI — Foundational questions still unresolved
 - Part V — Construction A: a Lambert-W coordinate deformation
-- make_figures.py
+- paper/figures/make_figures.py
 - KaniadakisFieldProduct
 - scratch_referee_readingc2.py
 - Part XLIV — Checkpoint conclusions
@@ -79,9 +79,9 @@
 - Part XVI — Swap-matrix phase lift of zero tetration
 - Part XXXI — Other niche corners discovered
 - Part XXXIX — Specialist/community sources
-- Part IV — Known approaches to noninteger rank
+- test_third_strip_order.py
 - Part VI — Rank invariants and rank inversion
-- Part XI — Fixed points and generalized tetration thresholds
+- bern_ext
 - Part XVI — Swap-matrix phase lift of zero tetration
 - Part XXVII — Hierarchy-adapted calculus
 - Part XXXI — Other niche corners discovered
@@ -108,11 +108,11 @@
 - series_sign_lemma
 - Part XLI — Key warnings for future writing
 - 110. Shifa Liu preprints
-- test_third_strip_order.py
+- test_third_strip.py
 - Feasibility: the third strip — fractional iteration of $f_{q,a}$, selection in the Koenigs coordinate, and the low-base phase
-- Part XII — Continuous iteration by Schröder / Koenigs theory
+- E
 - Referee report — `theorems/pencil.md` (round 1)
-- ref_rig_5.py
+- ref_cr_6.py
 - t2_checks.py
 - urban_addiplication
 - test_complex_rank.py
@@ -124,7 +124,7 @@
 - strip3.py
 - ref_sr_3.py
 - scratch_referee_factorial.py
-- ref_cr_6.py
+- ref_cr_9.py
 - Part IX — A structural fork at exponentiation
 - The attracting-regime third strip: Koenigs selection, and the endpoints in $q$
 - test_window_sharpness.py
@@ -133,13 +133,13 @@
 - make_arxiv.sh
 - ref_cr_13.py
 - The third strip in its natural coordinates: no finite selecting order
-- ref_s3o_14.py
-- E
+- fatou.py
+- test_pentation_concavity.py
 - ref_hier_11.py
 - test_self_root.py
 - ref_cr_8.py
 - test_reading_c_numerics.py
-- ref_cr_11.py
+- ref_rig_5.py
 - The deformed factorial $\mathfrak F_q$: a higher-order Bohr–Mollerup theorem, and why order one fails
 - Adversarial referee report — `theorems/third_strip_order.md`
 - Adversarial referee: theorems/third_strip.md  (2026-08-25)
@@ -156,16 +156,16 @@
 - ref_rig_common.py
 - ref_sr_1.py
 - ref_checks.py
-- ref_checks2.py
+- a_plus
 - Adversarial referee report — `theorems/rank_velocity.md`
-- Part IX — A structural fork at exponentiation
+- parabolic_figs.py
 - rc_core.py
 - certify_base_monotonicity.py
 - scratch_referee_wobble.py
 - ref_hier_2.py
 - Adversarial referee report — `third_superroot_transcendence.md`
-- f_k
-- f
+- bern_critical
+- ref_s3o_14.py
 - entire_transfer_fft.py
 - test_rank_velocity.py
 - Part 1 — `theorems/deformed_hierarchy.md`
@@ -174,7 +174,7 @@
 - ref_td_A7.py
 - Feasibility: complex rank $a[c+di]b$ — analytic continuation of Construction A in $q$, Lambert-W branches, and hyperoperation monodromy
 - Part XXXVII — Suggested computational program
-- test_third_strip.py
+- Part A — the third strip
 - Part VII — Smoothness in rank
 - test_base_monotonicity_round2.py
 - entire_descent_fast.py
@@ -200,18 +200,18 @@
 - ref_sr_4.py
 - ref_sr_7.py
 - ref_vel_2.py
-- bern_ext
+- f_k
 - ref_td_C.py
 - The super-root path: $\mathrm{sroot}_h$ for real height $h\in(0,\infty]$, its endpoints, and non-monotone transcendence
-- Part XIX — Lambert W and higher inverse families
+- test_theorem3_second_strip_family
 - entire2_t1.py
 - Complex rank on the first two strips: branch points, the principal domain $D(a,b)$, the monodromy dichotomy, and the corner-free points
 - 2. Holds with fix
 - ref_cr_14.py
 - The pencil theorem: the agreement set of the endpoints *is* the stationary set of the pencil
 - ref_hier_3.py
-- Part XIV — Low-base tetration and the period-two cycle
-- ref_vel_3.py
+- Is $W_2\in\mathcal E(W)$? The last rung: what a $W$-step does to Rosenlicht's configuration
+- test_characterization.py
 - ref_p3_numerics.py
 - test_tower_integrals.py
 - scratch_referee_char.py
@@ -227,68 +227,86 @@
 - ref_cr_10.py
 - entire2_t2.py
 - paper3/figures/make_figures.py
-- Path
+- ref_checks2.py
 - entire2_symbol.py
 - Base-monotonicity of the Koenigs third strip: the translation-family reduction of (O1)
 - 3. (T3) The resurgent dictionary and a conjecture
-- ref_rig_3.py
+- parabolic_fixedpoints.py
 - complex_rank_corner.py
 - run_all.py
 - entire2_checks.py
-- fatou.py
+- TM
 - Paper 3 — style guide and label registry
 - ref_hier_4.py
 - Referee report — `theorems/characterization_entire_round2.md`
-- test_characterization.py
+- Part II — Inverses are not one thing
 - RESULTS — index of every numbered statement in `theorems/`
 - ref_bm_3.py
-- test_theorem3_second_strip_family
-- entire2_t2b.py
-- polymul
+- ref_rig_3.py
+- .log
+- 84. Shifa Liu: Operational Mathematics
 - 1. Route R1: what the one-sign structure does and does not give
 - Canonical definitions and notation
-- ref_s3o_12.py
-- Part XXV — Constructing \(i\), \(\pi\), and trigonometry
+- Part XXI — Deformed factorial
+- strip1
 - Part XIX — Lambert W and higher inverse families
-- rig_rev_thm2.py
-- Part XX — Fold as a recursive constructor
+- parabolic_limit2.py
+- parabolic_branch.py
 - Part XXXVII — Suggested computational program
 - Part II — Inverses are not one thing
-- Part XII — Continuous iteration by Schröder / Koenigs theory
+- Feasibility: the third strip beyond the parabolic boundary $a_+(q)$
 - entire2_scan_summary.py
-- Part XXI — Deformed factorial
+- Referee report — `theorems/higher_strip_locus.md`
 - Part III — The old invariant \(2[r]2=4\)
-- bern_critical
+- parabolic_branch2.py
+- P
 - Part XXV — Constructing \(i\), \(\pi\), and trigonometry
 - Window sharpness over all profiles: the sharp one-sided periodic extremal problem behind Prop. G, Theorem B and Theorem 4.1
 - OPEN — consolidated open problems
-- ref_s3o_2.py
-- Part VII — Smoothness in rank
+- L
+- Part I — The integer skeleton
+- Part XXII — Gamma and canonical continuation
 - Referee report (round 2, adversarial): `complex_rank.md` §5.4′ and its certificate
-- K
-- Part XXVI — Calculus reconstructed from difference and fold
+- scratch_jets.py
+- Part XXIV — Reconstructing the exponential internally
 - paper3/make_arxiv.sh
 - Adversarial referee report — `theorems/window_sharpness.md`
-- 84. Shifa Liu: Operational Mathematics
+- Part XXVIII — Fully transported field calculus
+- Part IV — Known approaches to noninteger rank
 - Part C — the fourth strip: pentation as the Koenigs iterate of the height map
 - 3. Must-fix list
 - 2. Per-claim verdicts
-- Part XIII — Negative multipliers and mandatory phase
-- solution_from_odd_part
-- P
+- parabolic_fatou.py
+- ref_hier_5.py
+- Part IX — A structural fork at exponentiation
+- ref_win_2.py
 - 1. Part A — no power tower has an elementary antiderivative
 - build.sh
-- ref_ti_5.py
-- L
-- delta_n
-- Part XLI — Key warnings for future writing
-- Part XXVI — Calculus reconstructed from difference and fold
-- Part XXIII — Infinite sums and products as one deformed fold
-- Part XXIV — Reconstructing the exponential internally
-- Part XVIII — Generalized cycle branches inside Construction A
+- ref_s3o_12.py
+- parabolic_strip_check.py
+- polymul
+- test_reading_c_numerics2.py
+- 2. The Taylor-model evaluation
+- Part XII — Continuous iteration by Schröder / Koenigs theory
+- B. Claims that are wrong, or overstated
+- Part XI — Fixed points and generalized tetration thresholds
 - 2. The must-fix list
-- Part XXII — Gamma and canonical continuation
+- test_order_count
+- Part VII — Smoothness in rank
+- Part XXV — Constructing \(i\), \(\pi\), and trigonometry
+- ref_cr_11.py
+- parabolic_base2.py
+- Part III — The old invariant \(2[r]2=4\)
+- Part XXVI — Calculus reconstructed from difference and fold
+- 94. Phase lift (formerly "a possible second paper")
+- ref_ti_7.py
+- Pentation is **not** concave: the fourth strip is a sigmoid, and its inflection point
+- t6b_window_ends
+- Adversarial referee report on `theorems/W2_in_EW.md`
+- Referee report — `theorems/pentation_concavity.md`
+- Part XX — Fold as a recursive constructor
 - Part XXIV — Reconstructing the exponential internally
+- Phi
 
 ## God Nodes (most connected - your core abstractions)
 1. `Part XLII — Research questions ledger` - 70 edges
@@ -296,8 +314,8 @@
 3. `_mp()` - 46 edges
 4. `Part XLIII — Equation index` - 42 edges
 5. `Part XLIII — Equation index` - 42 edges
-6. `f()` - 31 edges
-7. `Phi()` - 28 edges
+6. `f()` - 32 edges
+7. `Phi()` - 29 edges
 8. `T()` - 27 edges
 9. `ok()` - 27 edges
 10. `104. Classical and peer-reviewed sources` - 23 edges
@@ -317,7 +335,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (322 total, 23 thin omitted)
+## Communities (342 total, 24 thin omitted)
 
 ### Community 0 - "Part XLII — Research questions ledger"
 Cohesion: 0.03
@@ -335,9 +353,9 @@ Nodes (51): u0(), B0(), Epoly(), F(), Finv(), orbit(), Referee round 3 numerics 
 Cohesion: 0.09
 Nodes (49): p(), A(), bump(), close(), cos2K(), d2_p_cosK(), delta_K(), dPhi() (+41 more)
 
-### Community 4 - "check"
-Cohesion: 0.16
-Nodes (18): check(), main(), Summing the coefficient system with the exact column sums (=1) gives sum_even…, Prop 2.5: c_n >= 0 (cancellation-free), radius = 1 (numerical input), so by…, (b, c) with (a-1)(b-1)=1 and c = a+b = ab., Phi_t = (1-t)x + t ln x - t(1-t)(ln x)^2/x : Phi_0=id, Phi_1=ln, each solves…, R_k(x) ~ x^-(k+1) [ k t^(k+1) - (k+1) t^k + 1 ], t = ln x, for Phi_k=(ln…, Rem. 4.3: A(t), B(t) are continuous linear functionals of (Phi_t(e),… (+10 more)
+### Community 4 - "Path"
+Cohesion: 0.26
+Nodes (5): D1(), _f_N(), Path, object, Phi_t(x) = (1-t)x + t ln x + lam(t) Theta(x); u_t = d/dt Phi_t.
 
 ### Community 5 - "Part XLIII — Equation index"
 Cohesion: 0.05
@@ -360,20 +378,20 @@ Cohesion: 0.08
 Nodes (25): 0. Conventions and standing hypotheses, 1.1 The mechanism, 1.2 The theorem, 1.3 Sharpness: the constant $1$ cannot be improved, 1.4 The Jensen (midpoint) version — and where it genuinely fails, 1.5 Convexity of $N$ itself does **not** suffice, 1. Theorem A — the Bohr–Mollerup analogue, 2.1 Getting an entire function out of a strip (+17 more)
 
 ### Community 10 - "104. Classical and peer-reviewed sources"
-Cohesion: 0.09
-Nodes (23): 104. Classical and peer-reviewed sources, Abe, Sumiyoshi, Bashirov, Agamirza E.; Mısırlı, Emine; Özyapıcı, Ali, Bennett, Albert A., Borges, Ernesto P., Burgin, Mark; Czachor, Marek, Corless, R. M.; Jeffrey, D. J., Corless, Robert; Jeffrey, David; Joby, Johan (+15 more)
+Cohesion: 0.08
+Nodes (24): 104. Classical and peer-reviewed sources, Abe, Sumiyoshi, Bashirov, Agamirza E.; Mısırlı, Emine; Özyapıcı, Ali, Bennett, Albert A., Borges, Ernesto P., Burgin, Mark; Czachor, Marek, Corless, R. M.; Jeffrey, D. J., Corless, Robert; Jeffrey, David; Joby, Johan (+16 more)
 
 ### Community 11 - "verify_construction_A.py"
 Cohesion: 0.26
-Nodes (13): A(), A_cf(), a_minus(), a_plus(), alpha(), C(), f(), L_minus() (+5 more)
+Nodes (14): A(), A_cf(), a_minus(), a_plus(), alpha(), C(), f(), L_minus() (+6 more)
 
 ### Community 12 - "checkpoint_2026-08-25_pre-revision.md"
 Cohesion: 0.05
-Nodes (37): 29. Neutral element of \(A_q\), 34. Generator map for the next operation, 43. Orientation reversal, 44. Complex phase factor, 48. Exact prior mention, 49. Zero-base discrete orbit, 55. Minimal lift of a two-cycle \(p\leftrightarrow r\), 56. Extension to an \(m\)-cycle (+29 more)
+Nodes (41): 111. Do not claim the following, 112. Safer novelty language, 29. Neutral element of \(A_q\), 34. Generator map for the next operation, 40. Positive multiplier regime, 41. Local series obtained for the deformed map, 42. Root-of-unity resonance, 43. Orientation reversal (+33 more)
 
 ### Community 13 - "continuous_hyperoperation_framework_checkpoint.md"
 Cohesion: 0.06
-Nodes (30): 29. Neutral element of \(A_q\), 2. Rank convention, 34. Generator map for the next operation, 3. The optional identity rank, 48. Exact prior mention, 49. Zero-base discrete orbit, 4. Successor as generator rather than binary rank, 55. Minimal lift of a two-cycle \(p\leftrightarrow r\) (+22 more)
+Nodes (35): 29. Neutral element of \(A_q\), 34. Generator map for the next operation, 43. Orientation reversal, 44. Complex phase factor, 45. Classical low-base behavior, 46. Recent peer-reviewed / journal overlap, 47. Two-cycle equations, 48. Exact prior mention (+27 more)
 
 ### Community 14 - "93. Proposed theorem sequence"
 Cohesion: 0.09
@@ -431,9 +449,9 @@ Nodes (13): 90. High-confidence known material, 91. Strongest potentially novel 
 Cohesion: 0.15
 Nodes (12): 0. Summary of what is proved, 1. Setting and definitions, 2. Proposition 1 — four equivalent forms, 3. Theorem 1 — the unregularised solution space, 4. Theorem 2 — half-plane analyticity is **not** enough, 5. Theorem 3 — the second strip, solved completely, 6. Theorem 4 — both strips together **do** characterize Construction A, 7. What remains open (+4 more)
 
-### Community 29 - "ref_hier_5.py"
-Cohesion: 0.53
-Nodes (4): f(), Feps(), L(), lam()
+### Community 29 - "check"
+Cohesion: 0.15
+Nodes (21): check(), D_of(), kernel_matrix(), main(), Prop 1(4): the root sum is with multiplicity; at u=1/2 the double root z=0…, Summing the coefficient system with the exact column sums (=1) gives sum_even…, Prop 2.5: c_n >= 0 (cancellation-free), radius = 1 (numerical input), so by…, Phi_t = (1-t)x + t ln x - t(1-t)(ln x)^2/x : Phi_0=id, Phi_1=ln, each solves… (+13 more)
 
 ### Community 30 - "1. Provenance labels used in this document"
 Cohesion: 0.18
@@ -503,7 +521,7 @@ Nodes (8): 100. Global rank semigroup, 96. Is \(\Phi_q\) canonical?, 97. Is the 
 Cohesion: 0.25
 Nodes (8): 15. Definition of the deformation coordinate, 16. Addition-to-multiplication operation, 17. Lambert-W inversion of \(\Phi_q\), 18. Closed form for \(A_q\), 19. Hyperoperation-recursive successor of \(A_q\), 20. Closed form for \(M_q\), 21. Hyperoperation recurrence compatibility, Part V — Construction A: a Lambert-W coordinate deformation
 
-### Community 47 - "make_figures.py"
+### Community 47 - "paper/figures/make_figures.py"
 Cohesion: 0.46
 Nodes (6): a_minus(), a_plus(), alpha(), bifurcation(), L_minus(), Figures for the paper: bifurcation.pdf and locus.pdf. Run from the paper/…
 
@@ -567,17 +585,17 @@ Nodes (6): 85. Bennett's commutative hyperoperations, 86. Hyperoperations in exp
 Cohesion: 0.33
 Nodes (6): 105. MphLee — Introduction to the non-integer ranks problem, 106. JmsNxn — meta-superfunctions, 107. 2007 low-base cosine thread, 108. Wexzal / generalized super-root manuscript, 109. Rubtsov–Romerio hyperoperation reports, Part XXXIX — Specialist/community sources
 
-### Community 64 - "Part IV — Known approaches to noninteger rank"
-Cohesion: 0.33
-Nodes (6): 10. The rank-raising operator \(\Sigma\), 11. Meta-superfunctions, 12. Recent MathOverflow status, 13. Crespo–Montáns 2016, 14. Urban's addiplication, Part IV — Known approaches to noninteger rank
+### Community 64 - "test_third_strip_order.py"
+Cohesion: 0.12
+Nodes (30): ok(), dpsi(), Lemma 1.2: Phi_q(T(h)) = Phi_q(a) T(h-1) for every solution of (R3); hence…, Thm 3.1 / Prop 3.2: sign T_q'' = sigma on the LOCAL grid h in [-2,5], at 8…, Thm 3.1: eta' > 1 on (0,L) when a>1. Prop 3.2(1): eta' < 1 on (L,inf) when a<1.…, Lemma 1.1 for a perturbed solution: T_eps solves (R3), T_eps(0)=1, T_eps(1)=a,…, Thm 4.1 on the LOCAL grid h in [-2,5]: at eps = eps_* = m l^2/(4 pi…, Sharpness where the estimate of Thm 4.1 is actually saturated (eta'(T) ~ m): h… (+22 more)
 
 ### Community 65 - "Part VI — Rank invariants and rank inversion"
 Cohesion: 0.33
 Nodes (6): 22.1 The locus is preserved on all three strips, 22. General invariant locus between addition and multiplication, 23. Rank inversion on the first strip, 24. Rank inversion on the second strip, 25. Rank-spectrum singularities, Part VI — Rank invariants and rank inversion
 
-### Community 66 - "Part XI — Fixed points and generalized tetration thresholds"
-Cohesion: 0.33
-Nodes (6): 35. Fixed-point equation, 36. Lambert-W solution for the fixed point, 37. Upper real fixed-point boundary, 38. Fixed-point multiplier, 39. Period-doubling boundary, Part XI — Fixed points and generalized tetration thresholds
+### Community 66 - "bern_ext"
+Cohesion: 0.24
+Nodes (10): bern_ext(), ell_deriv(), monospline(), monospline_deriv(), w*^{(j)}(x) = -(A/(r-j)!) B_{r-j}({x-t0}), 0 <= j <= r (B_r^{(j)} = r!/(r-j)!…, ell_k^{(k+1)}(x), k = 1, 2 (Sign Lemma 2.3, summed in closed form)., ((sup B_r, argsup), (inf B_r, arginf)) over the circle, exactly. r = 1 is…, w*(x) with knot placed so that w* has the sign convention of p_eps (sign=-1:… (+2 more)
 
 ### Community 67 - "Part XVI — Swap-matrix phase lift of zero tetration"
 Cohesion: 0.33
@@ -604,8 +622,8 @@ Cohesion: 0.40
 Nodes (5): 22. General invariant locus between addition and multiplication, 23. Rank inversion on the first strip, 24. Rank inversion on the second strip, 25. Rank-spectrum singularities, Part VI — Rank invariants and rank inversion
 
 ### Community 73 - "test_tetration_derivatives.py"
-Cohesion: 0.11
-Nodes (30): complete_bell(), fixed_points(), fourth_strip(), ok(), P_ring(), All third-strip data at (q,a) in regime (A), plus the extended height map g_a., Prop. A.1: t_n' = t_n (t_{n-1}' ln x + t_{n-1}/x) against mpmath.diff, n<=5., Prop. A.2 / Cor. A.2.1: Bell form for (x^x)^(n), n<=8, and A005727 for n<=11. (+22 more)
+Cohesion: 0.05
+Nodes (59): kap(), a_plus(), e_of(), kappa(), ok(), q_minus(), q_star(), tests/test_higher_strip_locus.py -- companion to… (+51 more)
 
 ### Community 74 - "Part XXVII — Hierarchy-adapted calculus"
 Cohesion: 0.40
@@ -621,7 +639,7 @@ Nodes (5): 110. Shifa Liu preprints, 110a. Nixon, James David — *Analytically 
 
 ### Community 77 - "ref_sr_2.py"
 Cohesion: 0.33
-Nodes (9): al(), astar(), count_roots(), eq(), mq(), nmin(), Phi(), Phiinv() (+1 more)
+Nodes (10): al(), astar(), count_roots(), eq(), mq(), nmin(), Phi(), Phiinv() (+2 more)
 
 ### Community 78 - "complex_rank_c2_certificate.py"
 Cohesion: 0.19
@@ -665,7 +683,7 @@ Nodes (4): 45. Classical low-base behavior, 46. Recent peer-reviewed / journal o
 
 ### Community 88 - "ref_cr_2.py"
 Cohesion: 0.27
-Nodes (5): al(), germ_newton(), loop_return(), Referee check 2: Thm 2.6 (contraction/radius), Rem 2.7 (loop, index swing), Thm…, zA()
+Nodes (7): al(), germ_newton(), loop_return(), r0(), Referee check 2: Thm 2.6 (contraction/radius), Rem 2.7 (loop, index swing), Thm…, Tfix(), zA()
 
 ### Community 89 - "ref_cr_1.py"
 Cohesion: 0.38
@@ -683,25 +701,25 @@ Nodes (4): 111. Do not claim the following, 112. Safer novelty language, Part XL
 Cohesion: 0.50
 Nodes (4): 110. Shifa Liu preprints, Meta-Operational Mathematics, Operational Mathematics of Differentiation and Integration, Part XL — Current / non-peer-reviewed overlap
 
-### Community 93 - "test_third_strip_order.py"
-Cohesion: 0.12
-Nodes (32): ok(), dpsi(), eta(), etap(), Lemma 1.2: Phi_q(T(h)) = Phi_q(a) T(h-1) for every solution of (R3); hence…, Thm 3.1 / Prop 3.2: sign T_q'' = sigma on the LOCAL grid h in [-2,5], at 8…, Thm 3.1: eta' > 1 on (0,L) when a>1. Prop 3.2(1): eta' < 1 on (L,inf) when a<1.…, Lemma 1.1 for a perturbed solution: T_eps solves (R3), T_eps(0)=1, T_eps(1)=a,… (+24 more)
+### Community 93 - "test_third_strip.py"
+Cohesion: 0.08
+Nodes (24): corner(), fp(), Adversarial referee numerics for theorems/third_strip.md., Tlin_up(), f(), finv(), K_of(), psi o f = lam psi; c2,c3 vs the closed forms; T(0)=1, T(1)=a, T(h+1)=f(T(h)). (+16 more)
 
 ### Community 94 - "Feasibility: the third strip — fractional iteration of $f_{q,a}$, selection in the Koenigs coordinate, and the low-base phase"
 Cohesion: 0.12
 Nodes (15): 1.1 Exact statements, 1.2 Numerics (mpmath, 30 dps; `tests/test_third_strip.py`), 1. The regime map, 2.1 Existence and the definition of $T_q$, 2.2 The selection theorem, 2.3 What the RAW coordinate selects instead (the Hooshmand analogue), 2.4 Endpoints in $q$, 2. Regime (A), $0<\lambda<1$: the Koenigs third strip and its selection theorem (+7 more)
 
-### Community 95 - "Part XII — Continuous iteration by Schröder / Koenigs theory"
-Cohesion: 0.50
-Nodes (4): 40. Positive multiplier regime, 41. Local series obtained for the deformed map, 42. Root-of-unity resonance, Part XII — Continuous iteration by Schröder / Koenigs theory
+### Community 95 - "E"
+Cohesion: 0.29
+Nodes (4): E, fp(), object, Exact-ish eta, eta' via the Schroeder series near L + the telescoping of Lemma…
 
 ### Community 97 - "Referee report — `theorems/pencil.md` (round 1)"
 Cohesion: 0.08
 Nodes (24): 1.1 Independent re-derivation (agrees with the file), 1.2 The two attacks the task named, and why they fail, 1.3 The one real gap in §2: Theorem 2.1 is **not** cited "verbatim" — HOLDS WITH FIX, 1.4 Standing hypotheses under which Thm 3.1 is citable as PROVED, 1. Core: Theorem 2.5 and Theorem 3.1 — **HOLDS** (with one citation fix at Thm 2.1), 2.1 Prop. 4.1 (the $t$-independent Wronskian) — **HOLDS**, 2.2 Thm. 4.4 — **HOLDS WITH FIX** (three items), 2.3 Thm. 4.6, Lem. 4.7, Cor. 4.8 (+16 more)
 
-### Community 98 - "ref_rig_5.py"
-Cohesion: 0.25
-Nodes (8): alpha(), N(), phi(), Phit_inv(), ThA(), psi(), Tinv(), Tser()
+### Community 98 - "ref_cr_6.py"
+Cohesion: 0.26
+Nodes (8): al(), Referee check 6: loops about BOTH simple branch points (rectangular, avoiding…, rhsA(), rhsM(), track_circ(), track_path(), zA(), zM()
 
 ### Community 100 - "urban_addiplication"
 Cohesion: 0.50
@@ -729,23 +747,23 @@ Nodes (14): combo(), Falsification test (referee §6.2b, reproduced): the leadin
 
 ### Community 106 - "test_stationary_rigidity.py"
 Cohesion: 0.10
-Nodes (18): _A(), alpha(), bump(), D2(), _f_bump(), _f_ThA(), _f_ThB(), _N() (+10 more)
+Nodes (19): _A(), alpha(), bump(), D2(), _f_bump(), _f_ThA(), _f_ThB(), _N() (+11 more)
 
 ### Community 107 - "strip3.py"
-Cohesion: 0.06
-Nodes (40): F(), Lu(), Referee check 9: Thm 5.1-5.7 (corner). Taylor coefficients by Cauchy integral…, Rv(), taylor(), alpha(), C(), e_q() (+32 more)
+Cohesion: 0.07
+Nodes (36): taylor(), alpha(), C(), e_q(), f(), finv(), g(), ginv() (+28 more)
 
 ### Community 108 - "ref_sr_3.py"
 Cohesion: 0.32
-Nodes (10): al(), astar(), eqv(), mq(), nmin(), Phi(), Phiinv(), Phip() (+2 more)
+Nodes (11): al(), astar(), eqv(), mq(), nmin(), Phi(), Phiinv(), Phip() (+3 more)
 
 ### Community 109 - "scratch_referee_factorial.py"
 Cohesion: 0.16
 Nodes (13): alpha(), Aq(), eq(), F(), f1n(), f2n(), G(), kappa() (+5 more)
 
-### Community 110 - "ref_cr_6.py"
-Cohesion: 0.26
-Nodes (8): al(), Referee check 6: loops about BOTH simple branch points (rectangular, avoiding…, rhsA(), rhsM(), track_circ(), track_path(), zA(), zM()
+### Community 110 - "ref_cr_9.py"
+Cohesion: 0.28
+Nodes (7): closed(), F(), Lu(), Referee check 9: Thm 5.1-5.7 (corner). Taylor coefficients by Cauchy integral…, Rv(), yA(), yM()
 
 ### Community 111 - "Part IX — A structural fork at exponentiation"
 Cohesion: 0.40
@@ -775,17 +793,17 @@ Nodes (5): al(), Pure loop about q=1 (radius 0.05 excludes q_0=1.11385 for (2,3)
 Cohesion: 0.15
 Nodes (12): 0. Standing hypotheses and notation, 10. Open questions, 1. The defect, and why the two natural coordinates are one, 2. The generator, and the transport identity, 3. Convexity of $T_q$ itself in the natural coordinates, 4. Order $1$ in the natural coordinate fails, with an explicit window, 5. No finite order selects in the natural coordinate, 6. Where Krull and Marichal–Zenaïdi apply, and what "order" means here (+4 more)
 
-### Community 119 - "ref_s3o_14.py"
-Cohesion: 0.40
-Nodes (3): dpsi(), etap_back(), eta'(y) for y>L via the stable backward recursion, walking out to just past…
+### Community 119 - "fatou.py"
+Cohesion: 0.28
+Nodes (8): alpha(), alpha_asym(), fatou_coeffs(), orbit_F(), Fatou coordinate: alpha(u - u^2/2) = alpha(u) + 1., a_1..a_K with alpha(u) ~ 2/u + ln u + sum a_i u^i for u -> u - u^2/2., Given z0 in (0,1), returns F_m = D(zeta^m(z0)) and G_m = D(-zeta^m(z0)) for m =…, u_of_alpha()
 
-### Community 122 - "E"
-Cohesion: 0.29
-Nodes (4): E, fp(), object, Exact-ish eta, eta' via the Schroeder series near L + the telescoping of Lemma…
+### Community 122 - "test_pentation_concavity.py"
+Cohesion: 0.19
+Nodes (20): ok(), Thm. 4.1: psi5 is concave on J5 (psi'' < 0), and psi5(x) <= x - p1., Sec. 3/6: eta5' < 0 deep down (Prop. 3.3), eta5' in (0,1) up top (Prop. 3.2,…, Thm. 2.1 / Cor. 3.4: T4'' > 0 low, < 0 high, with a sign change at y* in…, (1.3)/(1.4): T4''(y+1) = g''(T4)T4'^2 + g'(T4)T4''; concave forward, convex…, Sec. 6 table 2: the 84 entries of d^2/dy^2 T4 across (p_0,p_1), all seven pairs., Rem. 5.1 / Q. 7.3: eta5' is 1-periodic in y near p_0, about ln(mu)/ln(lam5),…, psi, psi', psi'' at x by the exact chain rule through the g-iterates. (+12 more)
 
 ### Community 123 - "ref_hier_11.py"
 Cohesion: 0.43
-Nodes (4): Fk(), L(), lam(), Phiinv()
+Nodes (5): Fk(), L(), lam(), Phi(), Phiinv()
 
 ### Community 124 - "test_self_root.py"
 Cohesion: 0.13
@@ -796,8 +814,12 @@ Cohesion: 0.38
 Nodes (4): al(), (10,10): does a loop about both simple branch points still return, though Thm…, rhsA(), zA()
 
 ### Community 126 - "test_reading_c_numerics.py"
-Cohesion: 0.15
-Nodes (26): Reading C numerics, part 2 (card 035e899b): the singularity at z = +1 and…, Does some combination D_e1 - lam D_e3 become analytic at +-1?, Fit D(1-u) ~ A/u + B ln(1/u) + C (the span shape) and look at what is left., test_4_singularity_at_plus_one(), test_5_combinations(), alpha(), check(), D_closed() (+18 more)
+Cohesion: 0.20
+Nodes (21): alpha(), check(), D_closed(), fatou_coeffs(), _fft(), fit_R(), jet(), main() (+13 more)
+
+### Community 127 - "ref_rig_5.py"
+Cohesion: 0.25
+Nodes (9): alpha(), N(), phi(), Phit_inv(), ThA(), closed(), psi(), Tinv() (+1 more)
 
 ### Community 128 - "The deformed factorial $\mathfrak F_q$: a higher-order Bohr–Mollerup theorem, and why order one fails"
 Cohesion: 0.12
@@ -841,23 +863,27 @@ Nodes (15): 1. The Taylor system (E_k) — independent re-derivation, 2. Proposi
 
 ### Community 148 - "ref_rig_common.py"
 Cohesion: 0.13
-Nodes (8): minW(), Ainv(), d2Th_B(), dTh_B(), make(), N_of(), Th_B(), d2Phi()
+Nodes (9): minW(), Ainv(), d2Th_B(), dTh_B(), make(), N_of(), Phi_q(), Th_B() (+1 more)
 
 ### Community 151 - "ref_sr_1.py"
 Cohesion: 0.54
 Nodes (7): A(), al(), M(), Phi(), Phiinv(), rho1(), rho1W()
 
-### Community 153 - "ref_checks2.py"
-Cohesion: 0.38
-Nodes (4): F(), Feps(), Fq(), Phinv()
+### Community 152 - "ref_checks.py"
+Cohesion: 0.33
+Nodes (3): Fq(), Phi(), Phinv()
+
+### Community 153 - "a_plus"
+Cohesion: 0.14
+Nodes (23): Lemma 4.4 (L_a strictly increasing), Thm 4.5 (no g), Cor 4.6 (a-dependence)., test_no_exponent_law(), a_minus(), a_plus(), C(), L_minus(), lam(), Lfix() (+15 more)
 
 ### Community 155 - "Adversarial referee report — `theorems/rank_velocity.md`"
 Cohesion: 0.08
 Nodes (25): 10. Final verdict — what is citable as PROVED, 1.1 Independent re-derivation, 1.2 Numerics (`scratch/ref_vel_1.py`, mp.dps = 40), 1.3 Removable singularities and Remark 1.7 — **HOLDS**, 1.4 Prop. 1.6 endpoint reductions — **HOLDS**, factor conventions verified, 1. The closed forms (V1), (V2) — **HOLDS**, 2.1 The sign bookkeeping, re-derived from scratch, 2.2 Numerics (+17 more)
 
-### Community 156 - "Part IX — A structural fork at exponentiation"
-Cohesion: 0.40
-Nodes (5): 30. Fully transported field multiplication, 31. Hyperoperation scalar action, 32. Exponentiation boundary interpretation, 33. Exponent laws as scalar-action laws, Part IX — A structural fork at exponentiation
+### Community 156 - "parabolic_figs.py"
+Cohesion: 0.48
+Nodes (6): a_plus(), al(), C(), L0(), lam(), Phi()
 
 ### Community 157 - "rc_core.py"
 Cohesion: 0.21
@@ -865,11 +891,11 @@ Nodes (11): D_closed(), _fft(), jet(), Reading C numerics: core routines (closed
 
 ### Community 158 - "certify_base_monotonicity.py"
 Cohesion: 0.08
-Nodes (35): orbit(), v_lim(), Binf(), eps(), L_of(), orbit(), PHI(), PHIinv() (+27 more)
+Nodes (30): Cert, certify_orbit(), certify_Qbracket(), dPHI(), hull(), isect(), n_for(), PHI() (+22 more)
 
 ### Community 160 - "scratch_referee_wobble.py"
 Cohesion: 0.22
-Nodes (7): convexity_form(), eps_of_L(), h_of_b(), p_cosK_pp(), Adversarial referee scratch checks for theorems/wobble_selection.md. Run:…, F'' + F'^2 ; N convex in b <=> this is >= 0., second derivative of eps*(cos^{2K}(pi b) - 1) by exact formula
+Nodes (8): convexity_form(), eps_of_L(), h_of_b(), p_cosK_pp(), Phi(), Adversarial referee scratch checks for theorems/wobble_selection.md. Run:…, F'' + F'^2 ; N convex in b <=> this is >= 0., second derivative of eps*(cos^{2K}(pi b) - 1) by exact formula
 
 ### Community 161 - "ref_hier_2.py"
 Cohesion: 0.83
@@ -879,13 +905,13 @@ Nodes (3): cpoly(), L(), lam()
 Cohesion: 0.10
 Nodes (19): §1 — the Ritt route, §2 — the differential equations, §3 — $\mathcal E(W)$ as a tower, §4 — uniformity and consequences, A. Independent re-derivations performed, Adversarial referee report — `third_superroot_transcendence.md`, B. Per-claim verdicts, C.1 Ritt 1925 — **statement VERIFIED**. Upgrade Thm 1.2 from [CITED-unverified] to [CITED]. (+11 more)
 
-### Community 164 - "f_k"
-Cohesion: 0.22
-Nodes (10): f_k(), g_k(), Gk(), G^[k] = (1-q) P_k + q L_k; G^[0] = Phi_q., generator coordinate with the unit shift: f_k(x) = G^[k](x-1)., the inhomogeneity of (K_k): g_k = G^[k-1]., 7. (K_k): Delta f_k = g_k, f_k(1) = 0; the impostor solves it too., 11. Remark 3.2: the MZ limit at the WRONG order p = k converges, to f_k -… (+2 more)
+### Community 164 - "bern_critical"
+Cohesion: 0.50
+Nodes (4): bern_critical(), Both classical zero counts (Lem. 3.2'): B_{2m+1} vanishes on [0,1] exactly at…, Exact critical set of B_r on the circle: {0} together with the zeros of B_{r-1}…, test_bernoulli_zero_counts()
 
-### Community 165 - "f"
-Cohesion: 0.12
-Nodes (20): corner(), fp(), Adversarial referee numerics for theorems/third_strip.md., Tlin_up(), f(), finv(), K_of(), psi o f = lam psi; c2,c3 vs the closed forms; T(0)=1, T(1)=a, T(h+1)=f(T(h)). (+12 more)
+### Community 165 - "ref_s3o_14.py"
+Cohesion: 0.40
+Nodes (3): dpsi(), etap_back(), eta'(y) for y>L via the stable backward recursion, walking out to just past…
 
 ### Community 167 - "test_rank_velocity.py"
 Cohesion: 0.10
@@ -896,8 +922,8 @@ Cohesion: 0.11
 Nodes (17): 10. Remark 7.6, 1. Definitions, indexing, the unit shift, the $k=1$ degeneration, 2. The log half: $\lambda$-family, $L_k$, the Pascal kernel identity, 3. The Sign Lemma (§2), 4. Theorem A (§3), 5. Theorem B (§4) — the impostor and the window, 6. Theorems D and E (§5) — the endpoints and the order shift, 7. Propositions C and C.1 (§3.2) (+9 more)
 
 ### Community 169 - "test_super_root_path.py"
-Cohesion: 0.14
-Nodes (38): ap_(), Dgen(), eq_(), Lq(), Mq(), N_def(), ok(), Ph() (+30 more)
+Cohesion: 0.11
+Nodes (43): Prop 2.8 third box: R(h) = V_a(T)[d_a alpha_a(1) - d_a alpha_a(T)]. The…, t8_abel_dependence(), ap_(), Dgen(), eq_(), fiq(), K(), Lq() (+35 more)
 
 ### Community 173 - "ref_hier_8.py"
 Cohesion: 0.27
@@ -915,9 +941,9 @@ Nodes (23): 0. Verdict first, 1.1 The one algebraic observation that organises e
 Cohesion: 0.50
 Nodes (4): 101. Symbolic checks, 102. Numerical grids, 103. Comparison suite, Part XXXVII — Suggested computational program
 
-### Community 178 - "test_third_strip.py"
-Cohesion: 0.11
-Nodes (28): a_minus(), a_plus(), al(), C(), e_q(), L_minus(), lam(), Lfix() (+20 more)
+### Community 178 - "Part A — the third strip"
+Cohesion: 0.10
+Nodes (20): 0. Objects this file needs that are not yet central, A.0 What "the endpoints of the third strip" actually are, A.1 Why the pencil argument cannot be imported, A.2 The monotonicity lemma: $\Upsilon=V_{q,a}(z)/z$ is strictly decreasing, A.3 The sandwich half of the $k=3$ sign law, A.4 The agreement set, and the stationary set at integer heights, A.5 The derivative half at real heights: the exact reduction, and the gap, A.6 The stationary-set theorem (+12 more)
 
 ### Community 179 - "Part VII — Smoothness in rank"
 Cohesion: 0.50
@@ -935,9 +961,13 @@ Nodes (3): krow(), Lam(), Descent kernel by DUAL substitution -- O(M^2) instead 
 Cohesion: 0.50
 Nodes (7): A(), AB(), al(), e_q(), M(), Phi(), PhiInv()
 
+### Community 183 - "ref_hier_10.py"
+Cohesion: 0.67
+Nodes (3): F(), Phi(), Phiinv()
+
 ### Community 184 - "test_base_monotonicity.py"
-Cohesion: 0.15
-Nodes (43): bases(), D(), D_rep(), data(), dPh(), eps(), fp(), hgrid() (+35 more)
+Cohesion: 0.16
+Nodes (41): bases(), D(), D_rep(), data(), dPh(), eps(), fp(), hgrid() (+33 more)
 
 ### Community 185 - "ref_cr_7.py"
 Cohesion: 0.67
@@ -960,8 +990,8 @@ Cohesion: 0.15
 Nodes (12): 0. Conventions and the problem, 1. The first strip: $\rho_{1+q}=M_q(\cdot,\tfrac12)$, 2.6 Is the second-strip self-root a Lambert-type function? An honest verdict, 2. The second strip: a fold, an exact domain, and a new transcendental equation, 3. Regularity and monotonicity in $q$, 4. Asymptotics of $\rho_{2+q}$, 5. The universal self-root theorem, 6. Root $=$ the next rank at scalar $\tfrac12$, and the two partial inverses of $M_q$ (+4 more)
 
 ### Community 191 - "test_inverse_structure.py"
-Cohesion: 0.14
-Nodes (36): A(), check(), check_ne(), first_strip_ab(), iota(), M(), osl(), osr() (+28 more)
+Cohesion: 0.15
+Nodes (37): A(), check(), check_ne(), first_strip_ab(), iota(), M(), osl(), osr() (+29 more)
 
 ### Community 192 - "ref_inv_1.py"
 Cohesion: 0.42
@@ -973,19 +1003,19 @@ Nodes (7): al(), G(), Lu(), q=1 loop index shift (Thm 2.8(3)(ii), Rem 4.8) + the
 
 ### Community 195 - "test_pencil.py"
 Cohesion: 0.08
-Nodes (28): bisect(), G(), Gpp(), _invP2(), L1(), L2(), ok(), Pencil (+20 more)
+Nodes (29): bisect(), G(), Gp(), Gpp(), _invP2(), L1(), L2(), ok() (+21 more)
 
 ### Community 196 - "ref_s3o_1.py"
-Cohesion: 0.60
-Nodes (3): dpsi(), eta(), etap()
+Cohesion: 0.21
+Nodes (9): dpsi(), eta(), etap(), dpsi(), eta(), etap(), Dn(), dqM() (+1 more)
 
 ### Community 197 - "ref_sr_5.py"
 Cohesion: 0.30
-Nodes (11): al(), astar(), eqv(), mq(), nmin(), Phi(), Phiinv(), Phip() (+3 more)
+Nodes (12): al(), astar(), eqv(), mq(), nmin(), Phi(), Phiinv(), Phip() (+4 more)
 
 ### Community 198 - "ref_sr_6.py"
 Cohesion: 0.32
-Nodes (10): A(), al(), astar(), eqv(), M(), Phi(), Phiinv(), rho1() (+2 more)
+Nodes (11): A(), al(), astar(), eqv(), M(), Phi(), Phiinv(), rho1() (+3 more)
 
 ### Community 199 - "Adversarial referee report — `theorems/inverse_structure.md` + `lean/Hyperops/Inverse.lean`"
 Cohesion: 0.15
@@ -997,7 +1027,7 @@ Nodes (11): 10. Verdict — what is citable as PROVED, 1. Strip 1 — Thm 1.1, P
 
 ### Community 201 - "ref_sr_4.py"
 Cohesion: 0.29
-Nodes (10): al(), astar(), eqv(), mq(), nmin(), Phi(), Phiinv(), Phip() (+2 more)
+Nodes (12): a1(), al(), astar(), eqv(), mq(), nmin(), Phi(), Phiinv() (+4 more)
 
 ### Community 202 - "ref_sr_7.py"
 Cohesion: 0.42
@@ -1007,9 +1037,9 @@ Nodes (7): al(), astar(), eqv(), Phi(), Phiinv(), rho2(), S()
 Cohesion: 0.39
 Nodes (4): A(), inv(), M(), Phi()
 
-### Community 204 - "bern_ext"
-Cohesion: 0.24
-Nodes (10): bern_ext(), ell_deriv(), monospline(), monospline_deriv(), w*^{(j)}(x) = -(A/(r-j)!) B_{r-j}({x-t0}), 0 <= j <= r (B_r^{(j)} = r!/(r-j)!…, ell_k^{(k+1)}(x), k = 1, 2 (Sign Lemma 2.3, summed in closed form)., ((sup B_r, argsup), (inf B_r, arginf)) over the circle, exactly. r = 1 is…, w*(x) with knot placed so that w* has the sign convention of p_eps (sign=-1:… (+2 more)
+### Community 204 - "f_k"
+Cohesion: 0.22
+Nodes (10): f_k(), g_k(), Gk(), G^[k] = (1-q) P_k + q L_k; G^[0] = Phi_q., generator coordinate with the unit shift: f_k(x) = G^[k](x-1)., the inhomogeneity of (K_k): g_k = G^[k-1]., 7. (K_k): Delta f_k = g_k, f_k(1) = 0; the impostor solves it too., 11. Remark 3.2: the MZ limit at the WRONG order p = k converges, to f_k -… (+2 more)
 
 ### Community 205 - "ref_td_C.py"
 Cohesion: 0.40
@@ -1019,9 +1049,9 @@ Nodes (9): alpha(), aplus(), C(), e_q(), f(), finv(), Lfix(), Phi() (+1 more)
 Cohesion: 0.11
 Nodes (18): 0. Conventions and the object, 1.1 The classical nesting, 1.2 The infinite nesting inverts *elementarily*, 1. Log coordinates: the nested-$W$ family, and why the $\infty$-th super-root is elementary, 2. Base-monotonicity (question A), 3. Existence, uniqueness, domain, continuity (question B), 4.4 The deformed nesting: $\ln\rightsquigarrow\Phi_q$, $\exp\rightsquigarrow\Phi_q^{-1}$, 4. The endpoints, and the deformed nesting (question C) (+10 more)
 
-### Community 207 - "Part XIX — Lambert W and higher inverse families"
-Cohesion: 0.50
-Nodes (4): 59. Ordinary super-root and Lambert W, 60. Higher super-root inverse functions are not new, 61. Generalized Lambert W is a large existing field, Part XIX — Lambert W and higher inverse families
+### Community 207 - "test_theorem3_second_strip_family"
+Cohesion: 0.21
+Nodes (11): A(), Ainv(), M(), mk(), R2(), (F2) <=> Phi(x) = ln x * h(x/ln x) for an arbitrary h., (a, c) with a^(b-1)=b and c = ab = a^b., Second-strip residual. (+3 more)
 
 ### Community 208 - "entire2_t1.py"
 Cohesion: 0.15
@@ -1047,13 +1077,13 @@ Nodes (26): 0. Setting, 1. The base-locus lemma, 2.1 The velocity (cited and spe
 Cohesion: 0.47
 Nodes (3): ell(), L(), lam()
 
-### Community 214 - "Part XIV — Low-base tetration and the period-two cycle"
-Cohesion: 0.50
-Nodes (4): 45. Classical low-base behavior, 46. Recent peer-reviewed / journal overlap, 47. Two-cycle equations, Part XIV — Low-base tetration and the period-two cycle
+### Community 214 - "Is $W_2\in\mathcal E(W)$? The last rung: what a $W$-step does to Rosenlicht's configuration"
+Cohesion: 0.09
+Nodes (22): 0. The verdict table of this file, 1.1 The two theorems of Rosenlicht 1969, at source, 1.2 The configuration of a tower with one $W$-step, written out, 1.3 The structure of a $W$-elementary tower: alternating blocks, 1.4 The R1 no-go: (H1) cannot be relaxed to admit $W$-steps, 1. (R1) Folding a $W$-step into Rosenlicht's configuration, 2.1 Two descent lemmas, 2.2 Growth at $+\infty$: why the asymptotic route does not separate at depth 1 (+14 more)
 
-### Community 215 - "ref_vel_3.py"
-Cohesion: 0.83
-Nodes (3): Dn(), dqM(), Phip()
+### Community 215 - "test_characterization.py"
+Cohesion: 0.21
+Nodes (15): alpha(), _bump(), _C(), propagate(), Numerical verification for theorems/characterization.md (card 617911f9). Run:…, alpha(x) in [2, x-1) and x-alpha(x) in (1,2]: the recursion is well-founded., phi(x) = e*exp(-1/(1-4(x-3)^2)) on (2.5,3.5), 0 elsewhere., The propagated bump: Theta(x) = Theta(alpha(x)) for x >= 4. (+7 more)
 
 ### Community 216 - "ref_p3_numerics.py"
 Cohesion: 0.60
@@ -1104,12 +1134,12 @@ Cohesion: 0.33
 Nodes (7): al(), H(), Lu(), Referee check 10: attack 'exactly two C^2 points' outside (0,60]^2 (log grid,…, rhsA(), Rv(), zA()
 
 ### Community 231 - "paper3/figures/make_figures.py"
-Cohesion: 0.14
+Cohesion: 0.21
 Nodes (16): check(), draw(), figure(), gamma_contour(), gap(), grid(), loci_one(), loci_two() (+8 more)
 
-### Community 232 - "Path"
-Cohesion: 0.26
-Nodes (5): D1(), _f_N(), Path, object, Phi_t(x) = (1-t)x + t ln x + lam(t) Theta(x); u_t = d/dt Phi_t.
+### Community 232 - "ref_checks2.py"
+Cohesion: 0.38
+Nodes (5): chi(), F(), Feps(), Fq(), Phinv()
 
 ### Community 234 - "Base-monotonicity of the Koenigs third strip: the translation-family reduction of (O1)"
 Cohesion: 0.13
@@ -1119,9 +1149,9 @@ Nodes (14): 0. Conventions, 1. The exact statement, and the reductions taken ove
 Cohesion: 0.09
 Nodes (21): 1.1 The symbol $\lambda(s)$ and where $2\pi$ comes from **[PROVED]** (Prop. 1.1) **/ [HEURISTIC]** (the prose after it), 1.2 No-go: majorant descent cannot pass $\tau^\*$ **[PROVED]**, 1.3 Certified numerics **[PROVED (computer-assisted)]**, 1.4 The conditional theorem, and the certified threshold, 1. (T1) The descent symbol, a no-go for majorants, and what a certificate of $2\pi$ needs, 2.1 (F1) at $x=iy$, and at the two companion points **[PROVED]**, 2.2 What Phragmén–Lindelöf gives, and that it is sharp **[PROVED]**, 2.3 The dynamical obstruction: no orbit connects $\mathbb R$ to $i\mathbb R$ **[PROVED]** (+13 more)
 
-### Community 236 - "ref_rig_3.py"
-Cohesion: 0.83
-Nodes (3): N(), Phiq_inv(), Phit_inv()
+### Community 236 - "parabolic_fixedpoints.py"
+Cohesion: 0.38
+Nodes (9): a_plus(), al(), brpt(), C(), f(), lam_closed(), lam_num(), Lfix() (+1 more)
 
 ### Community 238 - "run_all.py"
 Cohesion: 0.33
@@ -1131,13 +1161,13 @@ Nodes (8): discover(), last_line(), main(), Every tests/test_*.py, in alphabetic
 Cohesion: 0.40
 Nodes (3): R(), Verification of the identities used in section 1 of…, A_m = |kappa_{n,m}| n!/(n-1+m)! = C(k,m)(k-1)!/(k+m-1)!; R_n = sum_{m=2}^{k}…
 
-### Community 241 - "fatou.py"
-Cohesion: 0.28
-Nodes (8): alpha(), alpha_asym(), fatou_coeffs(), orbit_F(), Fatou coordinate: alpha(u - u^2/2) = alpha(u) + 1., a_1..a_K with alpha(u) ~ 2/u + ln u + sum a_i u^i for u -> u - u^2/2., Given z0 in (0,1), returns F_m = D(zeta^m(z0)) and G_m = D(-zeta^m(z0)) for m =…, u_of_alpha()
+### Community 241 - "TM"
+Cohesion: 0.07
+Nodes (34): box_data(), _centre_halfwidth(), certify_domain(), certify_region(), certify_tiles(), _lin(), n_for(), _phiinv_thin() (+26 more)
 
 ### Community 242 - "Paper 3 — style guide and label registry"
-Cohesion: 0.12
-Nodes (15): Citation keys, Deliberately dropped from paper 2's block, Files, Fixed notation, Honesty rules (binding; a referee pass will check each one), Inherited and kept, Known phase-1 build condition, Label registry (use EXACTLY these; new labels only with the lead's agreement) (+7 more)
+Cohesion: 0.09
+Nodes (22): Citation keys, Deliberately dropped from paper 2's block, Figure, Files, Fixed notation, Honesty rules (binding; a referee pass will check each one), Inherited and kept, Known phase-1 build condition (+14 more)
 
 ### Community 243 - "ref_hier_4.py"
 Cohesion: 0.33
@@ -1147,49 +1177,57 @@ Nodes (8): D(), f(), G(), gauss(), gaussp(), L(), lam(), P()
 Cohesion: 0.07
 Nodes (29): 10. Verdict — what is citable as PROVED, 1. Proposition 1.1 — **HOLDS**, 2. §1.1 prose after the proof — **HOLDS WITH FIX (labelling)**, 3.1 The logic is sound, 3.2 MUST-FIX 1 — Corollary (b), l. 110–112, is **false as written**, 3.3 MUST-FIX 2 — the measured `n₀` values (l. 96–98) are **wrong**, 3.4 Fix 3 — the class "majorant argument" is under-specified, 3. Theorem J (no-go for majorants), l. 88–113 — **HOLDS WITH FIX** (+21 more)
 
-### Community 245 - "test_characterization.py"
-Cohesion: 0.21
-Nodes (15): alpha(), _bump(), _C(), propagate(), Numerical verification for theorems/characterization.md (card 617911f9). Run:…, alpha(x) in [2, x-1) and x-alpha(x) in (1,2]: the recursion is well-founded., phi(x) = e*exp(-1/(1-4(x-3)^2)) on (2.5,3.5), 0 elsewhere., The propagated bump: Theta(x) = Theta(alpha(x)) for x >= 4. (+7 more)
+### Community 245 - "Part II — Inverses are not one thing"
+Cohesion: 0.50
+Nodes (4): 5. Right-recursive inverse, 6. Base inverse, 7. Rank inverse, Part II — Inverses are not one thing
 
 ### Community 247 - "RESULTS — index of every numbered statement in `theorems/`"
-Cohesion: 0.20
-Nodes (9): 1. Characterization and the no-go, 2. Wobble and the selection axioms, 3. Reading C and entire solutions of the one-strip equation, 4. The deformed factorial and the deformed hierarchy, 5. The third strip: Koenigs selection, convexity order, the super-root path, base-monotonicity, 6. Rank as a variable: velocity, rank inverse, self-roots, inverse structure, complex rank, stationary rigidity, 7. The transcendence ladder, Label legend (+1 more)
+Cohesion: 0.18
+Nodes (10): 1. Characterization and the no-go, 2. Wobble and the selection axioms, 3. Reading C and entire solutions of the one-strip equation, 4. The deformed factorial and the deformed hierarchy, 5. The third strip: Koenigs selection, convexity order, the super-root path, base-monotonicity, 6. Rank as a variable: velocity, rank inverse, self-roots, inverse structure, complex rank, stationary rigidity, 7. The transcendence ladder, Addendum 2026-08-27 (round: region / W₂ / parabolic / pentation / higher loci) (+2 more)
 
 ### Community 248 - "ref_bm_3.py"
 Cohesion: 0.32
 Nodes (5): Dfd(), row(), Dfd(), probe(), K()
 
-### Community 249 - "test_theorem3_second_strip_family"
-Cohesion: 0.21
-Nodes (11): A(), Ainv(), M(), mk(), R2(), (F2) <=> Phi(x) = ln x * h(x/ln x) for an arbitrary h., (a, c) with a^(b-1)=b and c = ab = a^b., Second-strip residual. (+3 more)
+### Community 249 - "ref_rig_3.py"
+Cohesion: 0.83
+Nodes (3): N(), Phiq_inv(), Phit_inv()
 
-### Community 251 - "polymul"
-Cohesion: 0.33
-Nodes (6): polymul(), qkernel_t(), qkernel_u(), coefficients c_{k,m}(x), m = 0..k-1, of binom(x-t+k-1, k-1) in powers of t., coefficients a_i of binom(N, k-1) written as a polynomial in u = x + N., multiply two coefficient lists (index = power).
+### Community 250 - ".log"
+Cohesion: 0.16
+Nodes (20): h(), Referee fix 3/6: indicators h(theta) = limsup log|F(r e^{i theta})|/r for F =…, orbit(), v_lim(), Binf(), eps(), L_of(), orbit() (+12 more)
+
+### Community 251 - "84. Shifa Liu: Operational Mathematics"
+Cohesion: 0.40
+Nodes (5): 84. Shifa Liu: Operational Mathematics, Meta-Operational Mathematics: From Iteration of Operations to Operations on Operations, Operational Mathematics of Differentiation and Integration, Operational Mathematics of Geometric Transformations, Part XXX — 2026 preprints with broad philosophical overlap
 
 ### Community 253 - "1. Route R1: what the one-sign structure does and does not give"
 Cohesion: 0.12
 Nodes (16): 1.1 Koenigs-free representations of $v$, $v'$, $\delta$ (the enabling step for R3), 1.2 The defect inequality is *exactly critical* on the geometric profile, 1.3 The second-order coefficient: a closed form, and the classical case, 1.4 What R1 does **not** give, stated exactly, 1. Route R1: what the one-sign structure does and does not give, 2.1 The lemma that would close (M), stated exactly, 2.2 Literature: verified status, 2. Route R2: Abel-function convexity in the translation parameter (+8 more)
 
 ### Community 254 - "Canonical definitions and notation"
-Cohesion: 0.08
-Nodes (25): 10. Reading C and entire solutions, 11. Notation translation table, 12. Reserved letters and known clashes, 1. Provenance label legend, 2. Construction A: the core objects, 3.1 Generators and families, 3.2 The loci and the functional equations, 3.3 Which file uses which $\mathcal L_2$ — the resolution (+17 more)
+Cohesion: 0.07
+Nodes (27): 10. Reading C and entire solutions, 11. Notation translation table, 12. Reserved letters and known clashes, 1. Provenance label legend, 2. Construction A: the core objects, 3.1 Generators and families, 3.2 The loci and the functional equations, 3.3 Which file uses which $\mathcal L_2$ — the resolution (+19 more)
 
-### Community 256 - "Part XXV — Constructing \(i\), \(\pi\), and trigonometry"
-Cohesion: 0.50
-Nodes (4): 72. Imaginary unit, 73. Trigonometry from zero-tetration phase, 74. Independent constructions of \(\pi\), Part XXV — Constructing \(i\), \(\pi\), and trigonometry
+### Community 255 - "Part XXI — Deformed factorial"
+Cohesion: 0.67
+Nodes (3): 64. Rank-fold factorial, 65. Lambert-W closed form, Part XXI — Deformed factorial
+
+### Community 256 - "strip1"
+Cohesion: 0.40
+Nodes (5): (b, c) with (a-1)(b-1)=1 and c = a+b = ab., Sec. 7.4: with p_n the power sums of the roots of z^2 - xz + x, q_n = p_n - x^n…, strip1(), test_loci(), test_sec74_entire_system()
 
 ### Community 257 - "Part XIX — Lambert W and higher inverse families"
 Cohesion: 0.50
 Nodes (4): 59. Ordinary super-root and Lambert W, 60. Higher super-root inverse functions are not new, 61. Generalized Lambert W is a large existing field, Part XIX — Lambert W and higher inverse families
 
-### Community 258 - "rig_rev_thm2.py"
-Cohesion: 0.22
-Nodes (13): A(), dPhi(), Nv(), Phi(), Z_t cap [1,inf)^2 = L1 for the Theorem-2 (Reading-B) family. Only needs Theta…, u(), D(), D1() (+5 more)
+### Community 258 - "parabolic_limit2.py"
+Cohesion: 0.07
+Nodes (52): a_plus(), al(), C(), Lf(), lm_(), maps(), Phi(), T_att() (+44 more)
 
-### Community 259 - "Part XX — Fold as a recursive constructor"
-Cohesion: 0.67
-Nodes (3): 62. Finite fold, 63. Factorial as changing-input multiplicative fold, Part XX — Fold as a recursive constructor
+### Community 259 - "parabolic_branch.py"
+Cohesion: 0.53
+Nodes (5): a_plus(), al(), C(), Lfix(), Phi()
 
 ### Community 261 - "Part XXXVII — Suggested computational program"
 Cohesion: 0.50
@@ -1199,21 +1237,25 @@ Nodes (4): 101. Symbolic checks, 102. Numerical grids, 103. Comparison suite, Pa
 Cohesion: 0.50
 Nodes (4): 5. Right-recursive inverse, 6. Base inverse, 7. Rank inverse, Part II — Inverses are not one thing
 
-### Community 264 - "Part XII — Continuous iteration by Schröder / Koenigs theory"
-Cohesion: 0.50
-Nodes (4): 40. Positive multiplier regime, 41. Local series obtained for the deformed map, 42. Root-of-unity resonance, Part XII — Continuous iteration by Schröder / Koenigs theory
+### Community 264 - "Feasibility: the third strip beyond the parabolic boundary $a_+(q)$"
+Cohesion: 0.08
+Nodes (24): 1.1 A $W$-form for $f_{q,a}$ itself [PROVED], 1.2 The fixed-point equation is the *classical* one with $\ln a$ replaced by $C_q(a)$ [PROVED], 1.3 Fixed-point table [NUMERICAL, from PROVED closed forms], 1.4 Where $f_{q,a}$ fails to be holomorphic: $f$ is **not entire** for $q<1$ [PROVED], 1.5 What $r<1$ actually means: $r<1\iff f_0(L)=L$ [PROVED], 1. The map in closed form, its fixed points, and where it is not holomorphic, 2.1 The Kneser-type construction, step by step [CITED / CITED-unverified], 2.2 What is generic, and what is not [PROVED / OPEN] (+16 more)
 
-### Community 266 - "Part XXI — Deformed factorial"
-Cohesion: 0.67
-Nodes (3): 64. Rank-fold factorial, 65. Lambert-W closed form, Part XXI — Deformed factorial
+### Community 266 - "Referee report — `theorems/higher_strip_locus.md`"
+Cohesion: 0.22
+Nodes (8): 1. R1 (major) — the key lemma is already in the repository, 2. R2–R5 (labelling and domains), 3. What survives, with exact domains, 4. Minor points (R6–R12), 5. Two suggestions for the [OPEN] items, 6. Tests, reproduction, and hygiene, 7. Ranked fix list, Referee report — `theorems/higher_strip_locus.md`
 
 ### Community 267 - "Part III — The old invariant \(2[r]2=4\)"
 Cohesion: 0.67
 Nodes (3): 8. Integer-rank identity, 9. Structural explanation, Part III — The old invariant \(2[r]2=4\)
 
-### Community 269 - "bern_critical"
-Cohesion: 0.50
-Nodes (4): bern_critical(), Both classical zero counts (Lem. 3.2'): B_{2m+1} vanishes on [0,1] exactly at…, Exact critical set of B_r on the circle: {0} together with the zeros of B_{r-1}…, test_bernoulli_zero_counts()
+### Community 269 - "parabolic_branch2.py"
+Cohesion: 0.60
+Nodes (5): al(), C(), f(), L0(), Phi()
+
+### Community 273 - "P"
+Cohesion: 0.29
+Nodes (8): R1(), Prop. 1: (F1) <=> Psi(al)+Psi(1-al)=Psi(al(1-al)) <=> D(z)+D(-z)=D((1+z^2)/2)., Phi(x) = x - (ln x)^2/x : analytic, strictly increasing bijection (0,oo)->R,…, First-strip residual., test_reformulations(), test_theorem3_explicit_generator(), P(), P_k(x) = binom(x+k, k+1).
 
 ### Community 274 - "Part XXV — Constructing \(i\), \(\pi\), and trigonometry"
 Cohesion: 0.50
@@ -1224,36 +1266,40 @@ Cohesion: 0.11
 Nodes (17): 0. What this file adds, in one paragraph, 1. The extremal problem, exactly formulated, 2. The reduction: the constraint at infinity is the whole constraint, 3.1 The kernel, 3.2 The three sharp constants, 3.3 Level $k=1$ from scratch: the parabola arc, 3.4 Smooth approximants: the $\mu$-family, and sup versus max, 3.5 Closed forms, and exactly how much the cosine leaves on the table (+9 more)
 
 ### Community 276 - "OPEN — consolidated open problems"
-Cohesion: 0.18
-Nodes (10): 1. Characterization and the no-go, 2. Wobble and the selection axioms, 3. Reading C and entire solutions, 4. The deformed factorial and the hierarchy, 5. The third strip, 6. Rank as a variable, 7. The transcendence ladder, Known dead ends (+2 more)
+Cohesion: 0.17
+Nodes (11): 1. Characterization and the no-go, 2. Wobble and the selection axioms, 3. Reading C and entire solutions, 4. The deformed factorial and the hierarchy, 5. The third strip, 6. Rank as a variable, 7. The transcendence ladder, Addendum 2026-08-27 (+3 more)
 
-### Community 280 - "ref_s3o_2.py"
-Cohesion: 0.83
-Nodes (3): dpsi(), eta(), etap()
+### Community 280 - "L"
+Cohesion: 0.29
+Nodes (7): L(), lam(), L_k, the k-fold iterated log-gamma (Theorem 0.7). L_0 = ln., 9. q -> 1 gives the superfactorial (Barnes G), q -> 0 the tetrahedral numbers., lam_m(x) = zeta'(-m,x) - zeta'(-m); Delta lam_m = x^m ln x, lam_m(1) = 0., test_endpoints_barnes(), test_lambda_calculus()
 
-### Community 282 - "Part VII — Smoothness in rank"
+### Community 281 - "Part I — The integer skeleton"
 Cohesion: 0.50
-Nodes (4): 26. The original kink, 27. Stationary multiplication calculation, 28. Smooth rank clocks, Part VII — Smoothness in rank
+Nodes (4): 2. Rank convention, 3. The optional identity rank, 4. Successor as generator rather than binary rank, Part I — The integer skeleton
+
+### Community 282 - "Part XXII — Gamma and canonical continuation"
+Cohesion: 0.67
+Nodes (3): 66. Gamma as continuous factorial, 67. Continuous rank-fold factorial, Part XXII — Gamma and canonical continuation
 
 ### Community 283 - "Referee report (round 2, adversarial): `complex_rank.md` §5.4′ and its certificate"
 Cohesion: 0.13
 Nodes (14): 1. The branch algebra (Prop. 5.6a, Lem. 5.6c) — **HOLDS**, 2. Is $g_\pm$ exactly the residual $\Gamma$/$C^2$ condition? — **HOLDS**, 3. Lemma 5.6e — the four hand thresholds, 4. The certificate (`scratch/complex_rank_c2_certificate.py`, Prop. 5.6f) — **HOLDS**, 5. The conclusion (Thm. 5.6g) — **HOLDS**, 6. Test group 9 and the label edits, Must-fix list, Referee report (round 2, adversarial): `complex_rank.md` §5.4′ and its certificate (+6 more)
 
-### Community 285 - "K"
-Cohesion: 0.25
-Nodes (7): jet_D(), sq(), Referee round 1: the reported 'worst margins' were an artefact of stopping the…, t6b_window_ends(), fiq(), K(), Koenigs object for f_{q,a}, cached (construction is the expensive step).
-
-### Community 286 - "Part XXVI — Calculus reconstructed from difference and fold"
+### Community 286 - "Part XXIV — Reconstructing the exponential internally"
 Cohesion: 0.67
-Nodes (3): 75. Ordinary derivative, 76. Ordinary integral, Part XXVI — Calculus reconstructed from difference and fold
+Nodes (3): 70. Exponential series, 71. Logarithm from inversion, Part XXIV — Reconstructing the exponential internally
 
 ### Community 290 - "Adversarial referee report — `theorems/window_sharpness.md`"
 Cohesion: 0.06
 Nodes (31): 10.1 Per-claim table, 10.2 Must-fix list (in priority order), 10.3 What is citable as PROVED, after the fixes, 10. Verdict, 1.1 Lemma 2.1 — HOLDS WITH FIX (D4: missing citation), 1.2 Lemma 2.2(1) — sufficiency — **HOLDS**, 1.3 Lemma 2.2(2) — necessity — **HOLDS** (the limit argument *is* rigorous), 1.4 Class question: does $\mathcal R=\mathrm{BV}^k$ match Prop. G / Thm. B? — **HOLDS** (+23 more)
 
-### Community 293 - "84. Shifa Liu: Operational Mathematics"
-Cohesion: 0.40
-Nodes (5): 84. Shifa Liu: Operational Mathematics, Meta-Operational Mathematics: From Iteration of Operations to Operations on Operations, Operational Mathematics of Differentiation and Integration, Operational Mathematics of Geometric Transformations, Part XXX — 2026 preprints with broad philosophical overlap
+### Community 292 - "Part XXVIII — Fully transported field calculus"
+Cohesion: 0.67
+Nodes (3): 81. Non-Newtonian arithmetic overlap, 82. Bigeometric derivative, Part XXVIII — Fully transported field calculus
+
+### Community 293 - "Part IV — Known approaches to noninteger rank"
+Cohesion: 0.33
+Nodes (6): 10. The rank-raising operator \(\Sigma\), 11. Meta-superfunctions, 12. Recent MathOverflow status, 13. Crespo–Montáns 2016, 14. Urban's addiplication, Part IV — Known approaches to noninteger rank
 
 ### Community 294 - "Part C — the fourth strip: pentation as the Koenigs iterate of the height map"
 Cohesion: 0.08
@@ -1267,78 +1313,118 @@ Nodes (29): 0. Mechanical state of the document, 1. Numerical spot-checks (Hat 1
 Cohesion: 0.08
 Nodes (24): 1. What I ran, 2. Per-claim verdicts, 3.1 What is rigorous, and I confirmed it, 3.2 Independent validation (the real test of the certificate), 3. The certificate (`tests/certify_base_monotonicity.py`) — rigour audit, 4. Code findings (`tests/certify_base_monotonicity.py`), 5. Verdict table, 6. Must-fix list, in priority order (+16 more)
 
-### Community 298 - "Part XIII — Negative multipliers and mandatory phase"
-Cohesion: 0.67
-Nodes (3): 43. Orientation reversal, 44. Complex phase factor, Part XIII — Negative multipliers and mandatory phase
+### Community 298 - "parabolic_fatou.py"
+Cohesion: 0.70
+Nodes (4): a_plus(), al(), mkf(), Phi()
 
-### Community 301 - "solution_from_odd_part"
-Cohesion: 0.29
-Nodes (8): D_of(), kernel_matrix(), Prop 1(4): the root sum is with multiplicity; at u=1/2 the double root z=0…, K[m,j] = C(2j,m) 4^-j, 0 <= m,j <= J., Given the odd Taylor coefficients of D (dict n->value, n odd, finite support),…, solution_from_odd_part(), test_prop1_multiplicity(), test_theorem2_explicit_counterexample()
+### Community 301 - "ref_hier_5.py"
+Cohesion: 0.53
+Nodes (4): f(), Feps(), L(), lam()
 
-### Community 302 - "P"
-Cohesion: 0.29
-Nodes (8): R1(), Prop. 1: (F1) <=> Psi(al)+Psi(1-al)=Psi(al(1-al)) <=> D(z)+D(-z)=D((1+z^2)/2)., Phi(x) = x - (ln x)^2/x : analytic, strictly increasing bijection (0,oo)->R,…, First-strip residual., test_reformulations(), test_theorem3_explicit_generator(), P(), P_k(x) = binom(x+k, k+1).
+### Community 302 - "Part IX — A structural fork at exponentiation"
+Cohesion: 0.40
+Nodes (5): 30. Fully transported field multiplication, 31. Hyperoperation scalar action, 32. Exponentiation boundary interpretation, 33. Exponent laws as scalar-action laws, Part IX — A structural fork at exponentiation
 
 ### Community 305 - "1. Part A — no power tower has an elementary antiderivative"
 Cohesion: 0.10
 Nodes (19): 1.1 Liouville's theorem, at source, 1.2 The tower field: algebraic independence and the exponents, 1.3 $\int x^x\,dx$ is not elementary — the case $n=2$ in full, 1.4 The general tower, 1.5 The deformed integrand $\int M_q(x,x)\,dx$, 1. Part A — no power tower has an elementary antiderivative, 2.1 Height 2 (Bernoulli), 2.2 Height 3: the naive expansion **diverges** (+11 more)
 
-### Community 309 - "L"
-Cohesion: 0.29
-Nodes (7): L(), lam(), L_k, the k-fold iterated log-gamma (Theorem 0.7). L_0 = ln., 9. q -> 1 gives the superfactorial (Barnes G), q -> 0 the tetrahedral numbers., lam_m(x) = zeta'(-m,x) - zeta'(-m); Delta lam_m = x^m ln x, lam_m(1) = 0., test_endpoints_barnes(), test_lambda_calculus()
+### Community 309 - "parabolic_strip_check.py"
+Cohesion: 0.83
+Nodes (3): al(), C(), L0()
 
-### Community 310 - "delta_n"
-Cohesion: 0.40
-Nodes (5): delta_n(), n-th forward difference of fun at x., 4. Lemma 1.1: least MZ order is k+1, and Delta^k g_k -> 1-q != 0., test_iterated_loggamma(), test_order_count()
+### Community 310 - "polymul"
+Cohesion: 0.33
+Nodes (6): polymul(), qkernel_t(), qkernel_u(), coefficients c_{k,m}(x), m = 0..k-1, of binom(x-t+k-1, k-1) in powers of t., coefficients a_i of binom(N, k-1) written as a polynomial in u = x + N., multiply two coefficient lists (index = power).
 
-### Community 311 - "Part XLI — Key warnings for future writing"
-Cohesion: 0.67
-Nodes (3): 111. Do not claim the following, 112. Safer novelty language, Part XLI — Key warnings for future writing
+### Community 311 - "test_reading_c_numerics2.py"
+Cohesion: 0.33
+Nodes (5): Reading C numerics, part 2 (card 035e899b): the singularity at z = +1 and…, Does some combination D_e1 - lam D_e3 become analytic at +-1?, Fit D(1-u) ~ A/u + B ln(1/u) + C (the span shape) and look at what is left., test_4_singularity_at_plus_one(), test_5_combinations()
 
-### Community 313 - "Part XXVI — Calculus reconstructed from difference and fold"
-Cohesion: 0.67
-Nodes (3): 75. Ordinary derivative, 76. Ordinary integral, Part XXVI — Calculus reconstructed from difference and fold
+### Community 313 - "2. The Taylor-model evaluation"
+Cohesion: 0.22
+Nodes (8): 1.1 What is the fixed point in the $s$-chart, 1.2 Closed forms, 1. The parametrisation $(q,L)$, and the fixed-point identification, 2.1 What is carried, 2.2 The three things that an order-1 Taylor model does *not* fix by itself, 2.3 Truncation and the tails, 2. The Taylor-model evaluation, Base-monotonicity as a REGION: a Taylor-model certificate for $D\ge c>0$ on $(q,L)$-parameter boxes
 
-### Community 314 - "Part XXIII — Infinite sums and products as one deformed fold"
-Cohesion: 0.67
-Nodes (3): 68. Infinite fold, 69. Moving convergence identity, Part XXIII — Infinite sums and products as one deformed fold
+### Community 314 - "Part XII — Continuous iteration by Schröder / Koenigs theory"
+Cohesion: 0.50
+Nodes (4): 40. Positive multiplier regime, 41. Local series obtained for the deformed map, 42. Root-of-unity resonance, Part XII — Continuous iteration by Schröder / Koenigs theory
 
-### Community 316 - "Part XXIV — Reconstructing the exponential internally"
-Cohesion: 0.67
-Nodes (3): 70. Exponential series, 71. Logarithm from inversion, Part XXIV — Reconstructing the exponential internally
+### Community 316 - "B. Claims that are wrong, or overstated"
+Cohesion: 0.08
+Nodes (23): A. What I reproduced, independently and exactly, (a) Wrong / overstated, ranked by consequence, B0. (1.1) is not new to this memo — it is already in `DEFINITIONS.md` §2 [presentation], B10. The $\sup_ar=1$ pinch is buried [OVERSTATED headline], B11. The two "flag to Ethan" claims, B1. $\mathbb C\setminus\bigcup_kR_k$ is **connected** — so (K4) as literally written is vacuous [WRONG], B2. §4's "[PROVED, given the definitions] (K3)+(K4) become contradictory when $r>1$" is **false as stated** [WRONG], B3. The sheet index is not always $W_{-1}$ [WRONG, minor] (+15 more)
 
-### Community 317 - "Part XVIII — Generalized cycle branches inside Construction A"
-Cohesion: 0.67
-Nodes (3): 57. Two-cycle branch equation, 58. Branch birth and period doubling coincide, Part XVIII — Generalized cycle branches inside Construction A
+### Community 317 - "Part XI — Fixed points and generalized tetration thresholds"
+Cohesion: 0.33
+Nodes (6): 35. Fixed-point equation, 36. Lambert-W solution for the fixed point, 37. Upper real fixed-point boundary, 38. Fixed-point multiplier, 39. Period-doubling boundary, Part XI — Fixed points and generalized tetration thresholds
 
 ### Community 318 - "2. The must-fix list"
 Cohesion: 0.10
 Nodes (20): 0. Verdict table, 1. Part C — the attack, item by item, 2. The must-fix list, 3. What I could **not** break, 4. Verdict on citability, 5. Reproduction, **[A-1] HOLDS WITH FIX — line 132: the $(1+o(1))$ asymptotic in Thm. A.3(3) is not implied by the degree statement, and its hedge is undefined.**, Adversarial referee report — `theorems/tetration_derivatives.md` (+12 more)
 
-### Community 320 - "Part XXII — Gamma and canonical continuation"
-Cohesion: 0.67
-Nodes (3): 66. Gamma as continuous factorial, 67. Continuous rank-fold factorial, Part XXII — Gamma and canonical continuation
+### Community 321 - "test_order_count"
+Cohesion: 0.40
+Nodes (5): delta_n(), n-th forward difference of fun at x., 4. Lemma 1.1: least MZ order is k+1, and Delta^k g_k -> 1-q != 0., test_iterated_loggamma(), test_order_count()
 
-### Community 321 - "Part XXIV — Reconstructing the exponential internally"
+### Community 322 - "Part VII — Smoothness in rank"
+Cohesion: 0.50
+Nodes (4): 26. The original kink, 27. Stationary multiplication calculation, 28. Smooth rank clocks, Part VII — Smoothness in rank
+
+### Community 323 - "Part XXV — Constructing \(i\), \(\pi\), and trigonometry"
+Cohesion: 0.50
+Nodes (4): 72. Imaginary unit, 73. Trigonometry from zero-tetration phase, 74. Independent constructions of \(\pi\), Part XXV — Constructing \(i\), \(\pi\), and trigonometry
+
+### Community 326 - "parabolic_base2.py"
+Cohesion: 0.60
+Nodes (5): a_plus(), al(), M(), Phi(), PhiInv()
+
+### Community 327 - "Part III — The old invariant \(2[r]2=4\)"
+Cohesion: 0.67
+Nodes (3): 8. Integer-rank identity, 9. Structural explanation, Part III — The old invariant \(2[r]2=4\)
+
+### Community 328 - "Part XXVI — Calculus reconstructed from difference and fold"
+Cohesion: 0.67
+Nodes (3): 75. Ordinary derivative, 76. Ordinary integral, Part XXVI — Calculus reconstructed from difference and fold
+
+### Community 329 - "94. Phase lift (formerly "a possible second paper")"
+Cohesion: 0.67
+Nodes (3): 94. Phase lift (formerly "a possible second paper"), Part XXXIV — Phase lift: demoted to an outlook paragraph, The outlook paragraph for Paper 1
+
+### Community 331 - "Pentation is **not** concave: the fourth strip is a sigmoid, and its inflection point"
+Cohesion: 0.15
+Nodes (12): 10. Referee round 1 — changes, 11. For the lead: pointer text, 1. Setting, 2. The soft obstruction: a bounded increasing flow is never concave, 3. The two ends, and the existence of the inflection point, 4. The general lemma that is true, and why it does not settle the sign, 5. The sanity case $g=\sqrt{\,\cdot\,}$: everything in closed form, 6. Numerics [NUMERICAL] (+4 more)
+
+### Community 333 - "Adversarial referee report on `theorems/W2_in_EW.md`"
+Cohesion: 0.12
+Nodes (15): 0. Verdict in one paragraph, A. Rosenlicht 1969: transcription audit — the file is faithful, Adversarial referee report on `theorems/W2_in_EW.md`, B. Theorem 1.7 — is it really a counterexample? **Yes. Is it worth much? Only barely.**, C. §2.1 descent, and attempts to break Theorem 2.3, D. Theorem 2.5 (order drop) — correct, E. Theorems 2.7 and 2.8 — independent recomputation, F.1 What AX-rel is, and whether the file states it honestly (+7 more)
+
+### Community 334 - "Referee report — `theorems/pentation_concavity.md`"
+Cohesion: 0.10
+Nodes (20): 10. Verdict, 1. §§1–2 — the setting and the soft obstruction, 2. §3 — the two ends and the inflection, 3.1 Theorem 4.1 (Koenigs function of an increasing concave map is concave), 3.2 Remark 4.2 — correct, 3.3 Proposition 4.3 — the equivalence is right; the asymptotics inside it are not [PROVED], 3. §4 — the general lemmas, 3.4 Theorem 4.4 (the corrected general lemma) — true, but the hypothesis list needs three repairs (+12 more)
+
+### Community 337 - "Part XX — Fold as a recursive constructor"
+Cohesion: 0.67
+Nodes (3): 62. Finite fold, 63. Factorial as changing-input multiplicative fold, Part XX — Fold as a recursive constructor
+
+### Community 339 - "Part XXIV — Reconstructing the exponential internally"
 Cohesion: 0.67
 Nodes (3): 70. Exponential series, 71. Logarithm from inversion, Part XXIV — Reconstructing the exponential internally
 
 ## Knowledge Gaps
-- **1473 isolated node(s):** `make_arxiv.sh script`, `make_arxiv.sh script`, `make_arxiv.sh script`, `build.sh script`, `PATH` (+1468 more)
+- **1606 isolated node(s):** `make_arxiv.sh script`, `make_arxiv.sh script`, `make_arxiv.sh script`, `build.sh script`, `PATH` (+1601 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **23 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **24 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `f()` connect `f` to `test_pencil.py`, `test_wobble.py`, `test_complex_rank.py`, `test_rank_velocity.py`, `Path`, `test_super_root_path.py`, `test_stationary_rigidity.py`, `bern_critical`, `test_third_strip.py`, `test_base_monotonicity.py`, `test_tower_integrals.py`, `test_third_strip_order.py`, `test_inverse_structure.py`?**
-  _High betweenness centrality (0.043) - this node is a cross-community bridge._
-- **Why does `t06_sharpness_non_concave_pencil()` connect `test_pencil.py` to `test_base_monotonicity.py`, `test_no_go.py`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
-- **Why does `rho()` connect `test_no_go.py` to `test_pencil.py`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+- **Why does `P()` connect `P` to `f_k`, `ref_hier_8.py`, `test_deformed_hierarchy.py`, `test_theorem3_second_strip_family`, `L`, `test_pentation_concavity.py`, `check`, `test_reading_c_numerics.py`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
+- **Why does `f()` connect `test_third_strip.py` to `test_third_strip_order.py`, `test_pencil.py`, `Path`, `test_complex_rank.py`, `test_tower_integrals.py`, `test_rank_velocity.py`, `bern_critical`, `test_super_root_path.py`, `test_stationary_rigidity.py`, `test_wobble.py`, `test_base_monotonicity.py`, `a_plus`, `test_pentation_concavity.py`, `test_inverse_structure.py`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
+- **Why does `t06_sharpness_non_concave_pencil()` connect `test_pencil.py` to `test_base_monotonicity.py`, `.log`, `test_no_go.py`?**
+  _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **What connects `make_arxiv.sh script`, `make_arxiv.sh script`, `make_arxiv.sh script` to the rest of the system?**
-  _1473 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _1606 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Part XLII — Research questions ledger` be split into smaller, more focused modules?**
   _Cohesion score 0.02857142857142857 - nodes in this community are weakly interconnected._
 - **Should `Part XLII — Research questions ledger` be split into smaller, more focused modules?**

@@ -226,6 +226,17 @@ flags this as "a *different* $\mathcal L_1\cap\mathcal L_2$" (its Rem. 5.9).
 
 ---
 
+### 3.4 Higher loci (added 2026-08-27; source `higher_strip_locus.md` §0, §C.1)
+
+$\mathcal L_k:=\{(a,b):a[k]b=a[k{+}1]b\}$. Beyond $\mathcal L_1,\mathcal L_2$ of §3.2:
+$\mathcal L_3=\{a^h=a\!\uparrow\!\uparrow\!h\}$ (`rank_velocity.md` §5.5) and
+$\mathcal L_4=\{a\!\uparrow\!\uparrow\!y=a[5]y\}$ (`higher_strip_locus.md` §B.0), with $\uparrow\uparrow$
+= regular tetration $=T_1(a,\cdot)$ and $a[5]\cdot=T^{(4)}_1(a,\cdot)$ = regular pentation. Real heights
+require $1<a\le e^{1/e}$; on $0<a<1$ each $\mathcal L_k$, $k\ge3$, means its integer-height slice. Known
+members inside the respective admissible windows: only the trivial ones ($b\in\{0,1\}$, $a=1$) for
+$k=3,4$ (`higher_strip_locus.md` Thm. A.7, §B.1); the nontrivial branches all lie above
+$e^{1/e}>a_+(q)$, in particular $(2,2)\in\mathcal L_3\cap\mathcal L_4$ is outside every window.
+
 ## 4. Tangent kernels, hypothesis (T), and rank flows
 
 *Source: `no_go.md` §2–§3, §5; `rank_velocity.md` §0, §1.3; `complex_rank.md` §5.2;
@@ -558,6 +569,22 @@ $H_\tau(s)=e^s+\tau$ with $\tau=\ln\ln a\in(-\infty,-1)$.
 
 ---
 
+### 7.5 Window and strip coordinates (added 2026-08-27; source `higher_strip_locus.md` §0, §C.1)
+
+$\mathcal W:=\{(q,a):q\in(0,1],\ e_q<a<a_+(q)\}$ (regime (A) as a plane set; calligraphic
+$\mathcal W$ ≠ Lambert $W$); $\mathcal I_q:=(e_q,a_+(q))$; $Q(a):=\{q:(q,a)\in\mathcal W\}$ — at fixed
+$a\ne1$ this interval reaches at most one classical endpoint (`higher_strip_locus.md` Thm. A.1);
+$\mathcal W_k$ = the admissible window of strip $k$ ($\mathcal W_1=\mathcal W_2=X^2$,
+$\mathcal W_3=\mathcal W$, $\mathcal W_4=\{q\in(0,1],\,1<a<a_+(q)\}$). On $\mathcal W$:
+$\Upsilon(z):=V_a(z)/z=\ln\lambda\cdot\eta(z)/z$ (strictly decreasing on $(0,L)$ for $1<a<a_+(q)$,
+`higher_strip_locus.md` Lem. A.4 = corollary of `third_strip_order.md` Thm. 3.1), $\Omega:=\ln|\Upsilon|$,
+$\kappa(w):=\Phi_q(w)/(w\Phi_q'(w))$ (so $\Upsilon\circ f=\kappa(f)\Upsilon$ and $\kappa(L)=\lambda$), and
+$\mathsf A_q(y):=\int_1^y dt/V_q(t)=\alpha(y)-\alpha(1)$ the Abel function of `third_strip.md` §2.4
+normalised at $1$. The fourth strip (rank $4+q$, `tetration_derivatives.md` Part C) is
+$T^{(4)}_q(a,y)=\psi_5^{-1}(\lambda_5^y\psi_5(1))$, the Koenigs iterate of the height map
+$g_a=T_q(a,\cdot)$ at its attracting fixed point $p_1$; it is a strictly increasing bijection
+$\mathbb R\to(p_0,p_1)$ and is **not** concave (`pentation_concavity.md` Thm. 2.1).
+
 ## 8. Rank velocity, the rank inverse, and inverse structure
 
 ### 8.1 The rank inverse
@@ -819,3 +846,8 @@ governing file's §0 before importing a symbol.
 | $\mathcal E$, $\mathcal E(W)$, $\mathcal K_r$ | one meaning each (§8.2) | — | but $\mathcal E$ also appears as an integrating kernel $E(\tau,h)$ in `super_root_path.md` Prop. 2.6 and as $E_i$ in `third_superroot_transcendence.md` Def. 0.2 |
 | $t$ | generator-family parameter (`no_go.md`, `stationary_rigidity.md`) | the log coordinate $\ln a$ (`super_root_path.md` §1) | **never** the Construction-A strip parameter (`paper/NOTATION.md`) |
 | $q$ | the Construction-A parameter | also $q_n=p_n-x^n$ in `characterization_entire.md` §1, and $Q_k(x,t)$ in `deformed_hierarchy.md` Thm. 0.7 | and $Q=\ln\circ\Phi_q^{-1}\circ\exp$ in `base_monotonicity.md` Def. 2.1 |
+
+**Added 2026-08-27.** $\Lambda$ is `pencil.md`'s $q$-independent combinator in
+$\Phi(c)=\Lambda(\Phi(a),\Phi(b))$; it is **not** the Abel function, which is $\alpha$ (`third_strip.md`
+§2.4) / $\mathsf A_q$ (`higher_strip_locus.md`). Also $e_q=e^{-W(\alpha_q)}=W(\alpha_q)/\alpha_q$ —
+§2 and `third_strip.md` write the same number two ways. $\mathcal W$ (window, §7.5) vs $W$ (Lambert).

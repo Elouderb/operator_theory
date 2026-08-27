@@ -593,6 +593,9 @@ $$x=e^{W(\ln y)}=\frac{\ln y}{W(\ln y)}\in\mathcal E(W),$$
 using $e^{W(z)}=z/W(z)$. Equivalently: the rank-$3$ diagonal $a[3]a$ is invertible inside
 $\mathcal E(W)$.
 
+
+> **Update 2026-08-27 (lead).** `W2_in_EW.md` Thm. 3.3 proves $W_2\notin\mathcal E(W)$ unconditionally: wish-list item (2) below is discharged and item (3) (Hardy-field closure) is not needed for that conclusion; “(O1) $\Rightarrow\mathcal K_3\subsetneq\mathcal K_4$” is now unconditional (Rem. 5.6).
+
 ### 5.3 (iii) The third super-root — [OPEN]
 
 $x^{x^x}=y$: substituting $t=\ln x$ gives $x^x=e^{te^t}$ and hence

@@ -481,6 +481,9 @@ that rules out the $r$-Lambert family and the generalized-$W$ (rational-multipli
 > $\ell(1)=0,\ \ell(2)=1,\ \ell(\infty)=0$ at $q=1$ is unaffected; the "drop at $\infty$" now sits
 > below a proved floor $\ell(h)\ge1$ for every finite $h\ge2$.
 
+
+> **Update 2026-08-27 (lead).** $\ell(3)\ge2$ is now **[PROVED, unconditional]** (`W2_in_EW.md` Thm. 3.3: $\mathrm{sroot}_3\notin\mathcal E(W)$); the table in §5.1 should carry that label for $h=3$. Note `W2_in_EW.md` §4.1 corrects an earlier conflation of “$\ell(3)=1$” with “$W$-depth $1$”.
+
 ### 5.2 Non-monotonicity — the claim of this file
 
 Grade $\mathrm{sroot}_h$ by $\ell(h):=0$ if it lies in $\mathcal E$, $1$ if in $\mathcal E(W)\setminus\mathcal E$,

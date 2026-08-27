@@ -125,8 +125,8 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1787800865.3621058,
-    "ast_hash": "3a8315e2bad21c0060c9ed52f3879c2a",
+    "mtime": 1787823280.7880116,
+    "ast_hash": "c83915baa40982258b76313cc461a4d0",
     "semantic_hash": ""
   },
   "archive/checkpoint_2026-08-25_pre-revision.md": {
@@ -775,8 +775,8 @@
     "semantic_hash": ""
   },
   "theorems/inverse_structure.md": {
-    "mtime": 1787795949.6371355,
-    "ast_hash": "a6f256b49419f01c1ab4ddf9bdb3c924",
+    "mtime": 1787823227.390387,
+    "ast_hash": "a3506740804db10e70f3e887d03131e9",
     "semantic_hash": ""
   },
   "scratch/complex_rank_corner.py": {
@@ -890,8 +890,8 @@
     "semantic_hash": ""
   },
   "theorems/super_root_path.md": {
-    "mtime": 1787796931.2979949,
-    "ast_hash": "343bdbb872319d9f605c37de1a6c237b",
+    "mtime": 1787823227.391386,
+    "ast_hash": "92c066af770ebfc01b0be93f579e535b",
     "semantic_hash": ""
   },
   "theorems/complex_rank.md": {
@@ -1105,8 +1105,8 @@
     "semantic_hash": ""
   },
   "theorems/third_superroot_transcendence.md": {
-    "mtime": 1787796980.89213,
-    "ast_hash": "6b974815dc730f28a54325cf8c9e4bb5",
+    "mtime": 1787823227.3893113,
+    "ast_hash": "f1c8523ddf397b72cde8cdeeb3a7c349",
     "semantic_hash": ""
   },
   "theorems/base_monotonicity.md": {
@@ -1315,8 +1315,8 @@
     "semantic_hash": ""
   },
   "tests/run_all.py": {
-    "mtime": 1787800876.770916,
-    "ast_hash": "45d713588d06231e01ec48fda92ed98d",
+    "mtime": 1787823299.9321184,
+    "ast_hash": "eef133e205e8cf628b0c1fcd688a0794",
     "semantic_hash": ""
   },
   "literature/citation_verification.md": {
@@ -1325,18 +1325,18 @@
     "semantic_hash": ""
   },
   "theorems/DEFINITIONS.md": {
-    "mtime": 1787797568.2711136,
-    "ast_hash": "67f5dd20564a6d7e0f2462a798fb79b0",
+    "mtime": 1787823227.3851871,
+    "ast_hash": "466882a788043c6a145ad40e5e82cc61",
     "semantic_hash": ""
   },
   "RESULTS.md": {
-    "mtime": 1787802817.484872,
-    "ast_hash": "df08a84933dccbab1541e149e54356aa",
+    "mtime": 1787823280.7880116,
+    "ast_hash": "5dee1c87542cdc66c1f49a9738301abc",
     "semantic_hash": ""
   },
   "OPEN.md": {
-    "mtime": 1787802799.458512,
-    "ast_hash": "8619bea422349f0bfa5edcc9bb22ac94",
+    "mtime": 1787823280.7880116,
+    "ast_hash": "146fe61ca3bfe1f91d58717f0ee584c5",
     "semantic_hash": ""
   },
   "scratch/complex_rank_c2_certificate.py": {
@@ -1460,8 +1460,8 @@
     "semantic_hash": ""
   },
   "paper3/make_arxiv.sh": {
-    "mtime": 1787809599.7161653,
-    "ast_hash": "6515f2ff45ad8c0ff3001c2f13274442",
+    "mtime": 1787815291.878258,
+    "ast_hash": "1162f7888d409af293d70579884e5d1b",
     "semantic_hash": ""
   },
   "scratch/ref_bm2_run3.py": {
@@ -1480,8 +1480,8 @@
     "semantic_hash": ""
   },
   "paper3/NOTATION.md": {
-    "mtime": 1787810000.8865323,
-    "ast_hash": "0fa88d032e165a4f8afcc50f5d5e63ae",
+    "mtime": 1787815235.0039647,
+    "ast_hash": "bf13f065e96b6570acd8cd8ecf7096ab",
     "semantic_hash": ""
   },
   "scratch/ref_bm2_break.py": {
@@ -1504,24 +1504,9 @@
     "ast_hash": "13e6ee3c3f01ad23effcede287157a51",
     "semantic_hash": ""
   },
-  "paper3/build_a1/main.pdf": {
-    "mtime": 1787811229.726533,
-    "ast_hash": "ca80b5cbc704db7c86e359f2aeb47a78",
-    "semantic_hash": ""
-  },
-  "paper3/build_a2/main.pdf": {
-    "mtime": 1787811418.8558393,
-    "ast_hash": "8b70f216d79264df5b00b42e657409d1",
-    "semantic_hash": ""
-  },
-  "paper3/build_ref/main.pdf": {
-    "mtime": 1787811612.387246,
-    "ast_hash": "54cd829953cc6e3d663927d4ee8fa721",
-    "semantic_hash": ""
-  },
   "theorems/tetration_derivatives.md": {
-    "mtime": 1787814931.1430643,
-    "ast_hash": "9b80b0a39339463a28474c4378dba65c",
+    "mtime": 1787823319.5930414,
+    "ast_hash": "6acb646e6fbc7c74302da14fa1435c6f",
     "semantic_hash": ""
   },
   "scratch/ref_p3_numerics.py": {
@@ -1572,11 +1557,6 @@
   "scratch/ref_td_A.py": {
     "mtime": 1787813158.013573,
     "ast_hash": "734c1b1450ef9e60a7f8815fc9a50578",
-    "semantic_hash": ""
-  },
-  "paper3/scratch/locus_preview.png": {
-    "mtime": 1787813160.9826407,
-    "ast_hash": "0521cf647ea193ebc942325566e43f36",
     "semantic_hash": ""
   },
   "scratch/ref_td_A3.py": {
@@ -1664,14 +1644,209 @@
     "ast_hash": "f2969ba9c1502416b01b1cc920934760",
     "semantic_hash": ""
   },
-  "paper3/scratch/pg10.png": {
-    "mtime": 1787814556.4005544,
-    "ast_hash": "35164e96ce9e4271bee9f2537daba0e7",
+  "paper3/main.pdf": {
+    "mtime": 1787815298.1692061,
+    "ast_hash": "e6e2ae82b6ed27b4eb4cc16ab135b278",
     "semantic_hash": ""
   },
-  "paper3/scratch/pg30.png": {
-    "mtime": 1787814900.479368,
-    "ast_hash": "8db9cf13509a39d2881968134678c390",
+  "scratch/parabolic_fixedpoints.py": {
+    "mtime": 1787817572.5741405,
+    "ast_hash": "0cd36b23dc7ede100984618042979fa3",
+    "semantic_hash": ""
+  },
+  "scratch/parabolic_branch.py": {
+    "mtime": 1787817696.3079567,
+    "ast_hash": "dba1495c583b69bd7c068c628cc6e584",
+    "semantic_hash": ""
+  },
+  "scratch/parabolic_strip_check.py": {
+    "mtime": 1787817722.0485425,
+    "ast_hash": "7a7108f07e76d9bcf71ad5527a1d0123",
+    "semantic_hash": ""
+  },
+  "scratch/parabolic_branch2.py": {
+    "mtime": 1787817745.5590775,
+    "ast_hash": "f84497281035029f7c6f0f9f4a3c557b",
+    "semantic_hash": ""
+  },
+  "research/feasibility_parabolic.md": {
+    "mtime": 1787820805.7946646,
+    "ast_hash": "496fa4e18d9037be7d85df8022479ed7",
+    "semantic_hash": ""
+  },
+  "scratch/parabolic_fatou.py": {
+    "mtime": 1787817884.8332474,
+    "ast_hash": "3dbfd6014cc38747e412a33605827317",
+    "semantic_hash": ""
+  },
+  "scratch/parabolic_limit.py": {
+    "mtime": 1787818091.910353,
+    "ast_hash": "a5abf24cabfb58745ffa186e77cb1a2d",
+    "semantic_hash": ""
+  },
+  "tests/certify_base_monotonicity_region.py": {
+    "mtime": 1787819360.9424582,
+    "ast_hash": "32d919c2a7cd680aa4700d3a518f3ea7",
+    "semantic_hash": ""
+  },
+  "theorems/pentation_concavity.md": {
+    "mtime": 1787823242.796279,
+    "ast_hash": "e02c37fbf2834cf274eb782acf5bc4db",
+    "semantic_hash": ""
+  },
+  "scratch/parabolic_limit2.py": {
+    "mtime": 1787818196.3133366,
+    "ast_hash": "a5bd50b8d3e165cca7737c0ad1722301",
+    "semantic_hash": ""
+  },
+  "tests/test_pentation_concavity.py": {
+    "mtime": 1787822124.095215,
+    "ast_hash": "4d523a8604df3a64f0c5834405393de6",
+    "semantic_hash": ""
+  },
+  "tests/test_higher_strip_locus.py": {
+    "mtime": 1787819475.6205256,
+    "ast_hash": "8270736c5961eaa174b261918aaaa818",
+    "semantic_hash": ""
+  },
+  "scratch/parabolic_figs.py": {
+    "mtime": 1787818450.4121256,
+    "ast_hash": "d40b0674112415fadbc3316372fe8550",
+    "semantic_hash": ""
+  },
+  "research/figures/parabolic_fixedpoints.png": {
+    "mtime": 1787818456.3871748,
+    "ast_hash": "46f99648050385dfd01ee13ebe1665ed",
+    "semantic_hash": ""
+  },
+  "scratch/parabolic_figs2.py": {
+    "mtime": 1787818489.901027,
+    "ast_hash": "23516b431cb0cdf89bc25090d71b96e7",
+    "semantic_hash": ""
+  },
+  "research/figures/parabolic_limit.png": {
+    "mtime": 1787818521.345388,
+    "ast_hash": "15060887420c6576991e266bdd08b7a0",
+    "semantic_hash": ""
+  },
+  "scratch/parabolic_base2.py": {
+    "mtime": 1787818642.6965141,
+    "ast_hash": "a27c9ac9b3b4bcb7d09f9c45655238c5",
+    "semantic_hash": ""
+  },
+  "theorems/higher_strip_locus.md": {
+    "mtime": 1787821408.063396,
+    "ast_hash": "f33026a047d96a1a86ead97f855e4c2c",
+    "semantic_hash": ""
+  },
+  "scratch/parabolic_qc.py": {
+    "mtime": 1787820314.4451714,
+    "ast_hash": "63c10765ad8b15083bd7d261675a6e95",
+    "semantic_hash": ""
+  },
+  "theorems/W2_in_EW.md": {
+    "mtime": 1787821373.3549266,
+    "ast_hash": "6e185191db134239170a910d65befecf",
+    "semantic_hash": ""
+  },
+  "theorems/base_monotonicity_region.md": {
+    "mtime": 1787819250.311381,
+    "ast_hash": "42d719818307b7ad9840d52c9c6bd967",
+    "semantic_hash": ""
+  },
+  "theorems/pentation_concavity_REFEREE.md": {
+    "mtime": 1787820861.0671997,
+    "ast_hash": "eb0315617c164a3569aef7d5bf89fc6f",
+    "semantic_hash": ""
+  },
+  "scratch/w2_in_ew_asym.py": {
+    "mtime": 1787819731.9735022,
+    "ast_hash": "6c598ea10cb0e20ec0490db180aa8658",
+    "semantic_hash": ""
+  },
+  "scratch/w2_in_ew_w2check.py": {
+    "mtime": 1787819731.9733353,
+    "ast_hash": "816b860d0bfc5050846dc92d01d55aab",
+    "semantic_hash": ""
+  },
+  "scratch/w2_in_ew_w2check2.py": {
+    "mtime": 1787819731.9725225,
+    "ast_hash": "7f7c3fdcc15d0a8f749063def1a9eadb",
+    "semantic_hash": ""
+  },
+  "scratch/w2_in_ew_w2check3.py": {
+    "mtime": 1787819731.972785,
+    "ast_hash": "32eded93b21b01322c003adf055e25f3",
+    "semantic_hash": ""
+  },
+  "scratch/w2_in_ew_w2check4.py": {
+    "mtime": 1787819731.9729674,
+    "ast_hash": "2af4ead540230d19f3fba0140be417ce",
+    "semantic_hash": ""
+  },
+  "scratch/w2_in_ew_w2check5.py": {
+    "mtime": 1787819731.9731514,
+    "ast_hash": "3384fa25faba908d3997fec60b040147",
+    "semantic_hash": ""
+  },
+  "research/feasibility_parabolic_REFEREE.md": {
+    "mtime": 1787820177.179555,
+    "ast_hash": "45121c72c7a58cab23230917f6eb37ef",
+    "semantic_hash": ""
+  },
+  "scratch/ref_hsl_1.py": {
+    "mtime": 1787820221.60557,
+    "ast_hash": "6acc82185070d79ea601ae91c48012d1",
+    "semantic_hash": ""
+  },
+  "scratch/ref_hsl_2.py": {
+    "mtime": 1787820239.029968,
+    "ast_hash": "fe712de1c8ca1675437cca8bb5185bbb",
+    "semantic_hash": ""
+  },
+  "scratch/ref_hsl_3.py": {
+    "mtime": 1787820255.5923464,
+    "ast_hash": "329e0886d78501511f0a8fadeddc41d0",
+    "semantic_hash": ""
+  },
+  "scratch/ref_hsl_4.py": {
+    "mtime": 1787820276.1668167,
+    "ast_hash": "1b4b9a615c226f1b8d1b194d0be6cfc3",
+    "semantic_hash": ""
+  },
+  "scratch/ref_hsl_5.py": {
+    "mtime": 1787820341.1203008,
+    "ast_hash": "bd58f3b90de08a46f84600979ec9209a",
+    "semantic_hash": ""
+  },
+  "scratch/ref_hsl_6.py": {
+    "mtime": 1787820447.5147328,
+    "ast_hash": "f5cb124c2ec4bedf6e189251cbe12f69",
+    "semantic_hash": ""
+  },
+  "theorems/W2_in_EW_REFEREE.md": {
+    "mtime": 1787820867.9029527,
+    "ast_hash": "f8ee59c69a33315f21daca9fd028efbf",
+    "semantic_hash": ""
+  },
+  "scratch/w2_in_ew_referee_asym.py": {
+    "mtime": 1787820867.8961895,
+    "ast_hash": "43c3f1ddc7ac8ae1f52a0a2b6e146d47",
+    "semantic_hash": ""
+  },
+  "scratch/w2_in_ew_referee_spade.py": {
+    "mtime": 1787820867.8903558,
+    "ast_hash": "b1005a6f9abee4966c751c10f79c11f5",
+    "semantic_hash": ""
+  },
+  "theorems/higher_strip_locus_REFEREE.md": {
+    "mtime": 1787820973.268768,
+    "ast_hash": "465be2f5ccf72f2577f87f2739479490",
+    "semantic_hash": ""
+  },
+  "tests/test_base_monotonicity_region.py": {
+    "mtime": 1787823274.6238766,
+    "ast_hash": "f87bc0a1af2d1043738a4836a7986fd5",
     "semantic_hash": ""
   }
 }
