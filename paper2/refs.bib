@@ -40,6 +40,17 @@
   doi     = {10.1007/BF02190519}
 }
 
+@misc{elguindy2013,
+  author = {El-Guindy, Ahmad and Mansour, Zeinab S. I.},
+  title  = {Functional definitions for {$q$}-analogues of {E}ulerian functions
+            and applications},
+  year   = {2013},
+  eprint = {1309.4585},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.CA},
+  note   = {Preprint arXiv:1309.4585}
+}
+
 @article{niven2009,
   author  = {Niven, Robert K. and Suyari, Hiroki},
   title   = {The {$q$}-gamma and {$(q,q)$}-polygamma functions of {T}sallis statistics},
@@ -116,9 +127,7 @@
   number  = {6},
   year    = {1948},
   pages   = {365--376},
-  doi     = {10.1002/mana.19480010607},
-  note    = {Part II: Math. Nachr. \textbf{2} (1949), no.~5, 251--262,
-             \textsc{doi}:10.1002/mana.19490020503}
+  doi     = {10.1002/mana.19480010607}
 }
 
 @book{artin1964,
@@ -192,7 +201,9 @@
   number  = {1},
   year    = {1996},
   pages   = {329--359},
-  doi     = {10.1007/BF02124750}
+  doi     = {10.1007/BF02124750},
+  note    = {Eq.~(4.20) is quoted in the authors' corrected form; the
+             published text carries a typographical error}
 }
 
 @inproceedings{mathlib2020,
@@ -226,18 +237,22 @@
   year      = {1966}
 }
 
-% LEAD: barnes1900 and vigneras1979 were NOT verified at source in this session (no network
-% access from the writing agent); the data below is the standard bibliographic record for both,
-% and matches theorems/deformed_hierarchy.md Remark 0.8, which itself labels the identification
-% of e^{L_k} with the Barnes/Vigneras multiple gamma functions [CITED-unverified].  The paper
-% says so in Section sec:intro.  If either entry fails verification before submission, delete it
-% and cite the classical hierarchy via mzbook2022 alone (nothing in the paper depends on them).
+% LEAD: barnes1900 and vigneras1979 were VERIFIED AT SOURCE on 2026-08-26 --- see
+% literature/citation_verification.md Sections 5 and 6.  Barnes' record (author, title, journal,
+% volume, pages) is confirmed by four independent bibliographies; Vigneras' paper was read in
+% full on Numdam (id AST_1979__61__235_0), and her Proposition 2.8 (p. 239) is the multiple-gamma
+% characterization.  The identification of e^{L_k} with the Barnes/Vigneras multiple gamma
+% functions is accordingly [CITED], sourced at mzbook2022 Section 5.2 (which carries the division
+% form Gamma_{p+1}(x+1) = Gamma_{p+1}(x)/Gamma_p(x) with the (-1)^{p+1}-signed convexity, and
+% attributes it to Barnes) together with Vigneras Prop. 2.8 (whose own normalization is the
+% G-ladder G_n(z+1) = G_{n-1}(z) G_n(z), Gamma_n = G_n^{(-1)^n}, with an UNSIGNED convexity
+% condition on G_n).  Nothing in the paper depends on either entry.
 @article{barnes1900,
   author  = {Barnes, E. W.},
   title   = {The theory of the {$G$}-function},
   journal = {Quart. J. Pure Appl. Math.},
   volume  = {31},
-  year    = {1900},
+  year    = {1899--1900},
   pages   = {264--314}
 }
 

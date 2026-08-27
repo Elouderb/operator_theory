@@ -1,5 +1,7 @@
 # The third strip in its natural coordinates: no finite selecting order
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — $\mathcal L_2$ is **not used** in this file.
+
 **Card:** 4561ae2f  **Date:** 2026-08-26 (revised after referee round 1)
 **Referee round 1 (2026-08-26).** `theorems/third_strip_order_REFEREE.md`, verdict: *the spine is sound and the
 headline claim survives intact in both halves of the regime; **BROKEN** were the identification of $m=\inf\eta'$

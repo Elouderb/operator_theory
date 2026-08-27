@@ -1,5 +1,7 @@
 # Self-roots $a[r]a=n$ across the strips: closed forms, the multiplicative-strip special function, and *2 is the unique universal self-root of 4*
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — $\mathcal L_2$ is **not** the degeneracy locus here — Def. 5.0's $\mathcal L_1,\mathcal L_2$ are the universal-self-root loci in $(a,n)$-coordinates (DEFINITIONS.md §3.3).
+
 **Card:** 13cfdf65 · **Date:** 2026-08-26 · **Sources:** `theorems/deformed_factorial.md` §0
 (Construction A, $\Phi_q^{-1}$ via $W$) and Prop. 1.6 (the implicit-function template),
 `theorems/third_strip.md` / `tests/test_third_strip.py` (Koenigs harness), `lean/STATUS.md`
@@ -276,15 +278,16 @@ reversible on $a>0$. $\blacksquare$
 **The verdict.** **[CITED]** + **[OPEN]**. Two named generalizations of $W$ are on the table.
 
 1. **The $r$-Lambert function $W_r$** of Mező–Baricz, *On the generalization of the Lambert $W$
-   function*, Trans. Amer. Math. Soc. **369** (2017) 7917–7934: the inverse of
-   $x\mapsto x e^x+rx$, i.e. the solver of $xe^x+rx=t$. **[CITED-unverified]** (bibliographic
-   data from a web search; the statement of the defining equation is standard and was found in
-   two independent sources, but the page range was not verified against the published article.)
+   function*, Trans. Amer. Math. Soc. **369** (2017) 7917–7934, doi:10.1090/tran/6911: the
+   inverse of $x\mapsto x e^x+rx$, i.e. the solver of $xe^x+rx=t$. **[CITED]** (volume, year
+   and page range confirmed against the AMS DOI record.)
 2. **The generalized Lambert function** $W(t_1,\dots,t_n;s_1,\dots,s_m;a)$ of Mező–Keady and
    Scott–Mann–Martinez, the solver of
    $e^x\prod_i(x-t_i)\big/\prod_j(x-s_j)=a$ — a *rational* multiplier of $e^x$; see Mező–Keady,
    *Some physical applications of generalized Lambert functions*, Eur. J. Phys. **37** (2016)
-   065802 (arXiv:1505.01555), and Scott–Mann–Martinez (2006). **[CITED-unverified]**
+   065802, doi:10.1088/0143-0807/37/6/065802 (arXiv:1505.01555) — **[CITED]**, title, authors,
+   journal, volume and arXiv id confirmed at the DOI record — and Scott–Mann–Martinez (2006),
+   for which no journal record is supplied here and none was checked **[CITED-unverified]**.
 3. A third, unrelated deformation exists — the **Lambert–Tsallis** $W_q$, solving
    $W_q\exp_q(W_q)=z$ with the Tsallis $q$-exponential $\exp_q(z)=[1+(1-q)z]^{1/(1-q)}$ (da
    Silva et al., *Physica A* **525** (2019) 164–170). It deforms the *exponential*; (2.5)

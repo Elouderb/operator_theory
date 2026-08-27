@@ -1,0 +1,119 @@
+\section{The transcendence ladder}\label{sec:ladder}
+% Source: theorems/inverse_structure.md Sec. 5 (5.1, 5.2, 5.5, 5.6); RESULTS.md Sec. 7.
+% third_superroot_transcendence.md is CONTEXT only (one remark; the third super-root is OPEN).
+
+The rank line carries a transcendence question of its own. The equation $ye^{y}=x$ is the
+standard example of an equation with no elementary solution: by a theorem of Rosenlicht,
+transported to the Lambert function by Bronstein, Corless, Davenport and Jeffrey, $\W$ lies in
+no Liouvillian extension of $\C(x)$, so $\W\notin\Elem$, where $\Elem$ denotes the elementary
+(Liouville) functions in the sense of \cite{ritt1925} \cite{rosenlicht1969} \cite{bronstein2008}.
+At the integer ranks $1,2,3$ the operations of Construction A are $+$, $\times$ and $\uparrow$,
+all elementary, so no single operation on elementary operands can solve it there. At every
+non-integer rank of $(1,3)$, on both strips, a single operation does.
+
+% Source: inverse_structure.md Thm. 5.1 (W as a single second-strip operation).
+\begin{theorem}\label{thm:Wsecond}
+Let $q\in(0,1)$ and let $a>0$ with $a\neq\eq$. Then for every $z>0$
+\[
+  \W(z)=\alq\cdot\Mq\Bigl(a,\ \frac{q\ln(z/\alq)}{\Phiq(a)}\Bigr)
+       =\alq\cdot\bigl(a\,[2{+}q]\,s\bigr),\qquad s=\frac{q\ln(z/\alq)}{\Phiq(a)} .
+\]
+\end{theorem}
+
+\begin{proof}
+Put $t:=q\ln(z/\alq)$, so that $\alq e^{t/q}=z$ and hence
+$\W(z)=\alq\,\Phiq^{-1}(t)$, by the closed form $\Phiq^{-1}(t)=\W(\alq e^{t/q})/\alq$.
+Separately $\Phiq(\Mq(a,s))=s\,\Phiq(a)=t$ for $s=t/\Phiq(a)$, and $\Mq(a,s)>0$, so
+$\Mq(a,s)=\Phiq^{-1}(t)$ by injectivity of $\Phiq$ on $\Rpos$.
+\end{proof}
+
+% Source: inverse_structure.md Thm. 5.2 (W as a single FIRST-strip operation; Vieta) and
+% Rem. 5.2.1 (the freedom in c).
+\begin{theorem}\label{thm:Wfirst}
+Fix $q\in(0,1)$. For $z>0$ put
+\[
+  c:=2\sqrt{z/\alq}+1,\qquad P:=\frac z{\alq}e^{-\alq c},\qquad D:=\sqrt{c^{2}-4P},
+\]
+\[
+  a(z):=\frac{c+D}2,\qquad b(z):=\frac{P}{a(z)}=\frac{c-D}2 .
+\]
+Then $a$ and $b$ are elementary in $z$, strictly positive, and
+\[
+  \W(z)=\alq\cdot\Aq\bigl(a(z),b(z)\bigr)=\alq\cdot\bigl(a(z)\,[1{+}q]\,b(z)\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+$e^{-\alq c}<1$ and $c>2\sqrt{z/\alq}$ give $4P<c^{2}$, so $D$ is real; $a,b$ are the roots of
+$x^{2}-cx+P=0$, with $a+b=c>0$ and $ab=P>0$, so both are positive. Using $q\alq=1-q$,
+\[
+  \Phiq a+\Phiq b=(1-q)c+q\ln(z/\alq)-q\alq c=q\ln(z/\alq),
+\]
+the terms in $c$ cancelling identically, whence $\Aq(a,b)=\W(z)/\alq$ as in the previous proof.
+\end{proof}
+
+\begin{remark}\label{rem:vieta}
+That cancellation is identical in $c$, so any elementary $c(z)>0$ with
+$c^{2}\ge4(z/\alq)e^{-\alq c}$ serves. The freedom is Vieta's: one equation
+$\Phiq a+\Phiq b=t$ in two unknowns with $(a+b,ab)$ free, so
+$\{\Phiq a+\Phiq b:a,b\in\Elem,\ a,b>0\}$ is all of $\Elem$ and the first strip is not short of
+room --- which is why $\W$ is reachable there as well as on the second.
+\end{remark}
+
+\begin{corollary}\label{cor:solveW}
+The equation $y\,e^{y}=x$, $x>0$, is solved by a single operation of Construction A on
+elementary operands at every non-integer rank $r\in(1,2)\cup(2,3)$: by
+$y=\alq\,(a\,[2{+}q]\,s)$ with $s=q\ln(x/\alq)/\Phiq(a)$ at $r=2+q$, and by
+$y=\alq\,(a(x)\,[1{+}q]\,b(x))$ at $r=1+q$. At the integer ranks $1,2,3$ no such expression
+exists, since the operations there are elementary and $\W\notin\Elem$.
+\end{corollary}
+
+% Source: inverse_structure.md Def. 5.4 (rank-closed forms); DEFINITIONS.md Sec. 8.2.
+\begin{definition}\label{def:rankclosed}
+Fix $n\ge1$ and $r\ge1$, and let $\Elem^{(n)}$ be the elementary functions of $n$ real
+variables. Let $\Kr^{(n)}_r$ be the smallest class of partial functions
+$U\subseteq\R^{n}\to\R$ containing $\Elem^{(n)}$ and closed under composition and under the
+rule: if $a,b\in\Kr^{(n)}_r$ and $s\in\Elem^{(n)}$ with $s(U)\subseteq[1,r]$, then
+$x\mapsto a(x)\,[s(x)]\,b(x)$ belongs, on the subdomain where the slot conditions hold, namely
+$a(x)>0$ and $b(x)>0$ where $s(x)\in[1,2]$, and $a(x)>0$ with $b(x)\in\R$ unrestricted where
+$s(x)\in(2,3]$. Write $\Kr_r:=\bigcup_n\Kr^{(n)}_r$ for the class of \emph{rank-$r$ closed
+forms}. No excision of $[0,1)$ is needed, since $[1,r]\cap[0,1)=\varnothing$ and, by
+\S\ref{sec:inverse}, there is nothing below $r=1$ to excise.
+\end{definition}
+
+% Source: inverse_structure.md Thm. 5.5 (K_r = E(W) for every r in (1,3]).
+\begin{theorem}\label{thm:ladder}
+$\Kr_1=\Elem$, and $\Kr_r=\ElemW$ for every $r\in(1,3]$. Moreover $\W\in\Kr_r$ for every $r>1$.
+\end{theorem}
+
+\begin{proof}
+For $r=1$ only $s\equiv1$ is admissible and $a\,[1]\,b=a+b$ is elementary. For the inclusion
+$\Kr_r\subseteq\ElemW$ when $r\le3$: each generating step is elementary at $s\in\{1,2,3\}$, and
+at $s=1+q$ or $s=2+q$ it is one application of $\W$ to elementary data, since
+$\alq=(1-q)/q$ is elementary in the data; and $\ElemW$ is closed under composition by
+definition. For the reverse inclusion, $\Elem\subseteq\Kr_r$ by definition, and $\W\in\Kr_r$ by
+Theorem \ref{thm:Wfirst} applied at the constant rank $s\equiv1+q$ with
+$q:=\min\{(r-1)/2,\ 1/2\}\in(0,1)$, so that $s\in(1,r]$.
+\end{proof}
+
+\begin{remark}\label{rem:ladder-flat}
+The class does not stratify anywhere inside $(1,3]$: $\Kr_2=\Kr_3=\ElemW$. It jumps once,
+immediately above $r=1$, and is constant thereafter, so the statement worth keeping is not that
+some rank is a rung but Corollary \ref{cor:solveW}: $\W$ is a single operation on elementary
+operands at every non-integer rank of $(1,3)$, on both strips, and at no integer rank. The
+transcendence needed is not monotone in the rank; it is concentrated off the integers. One
+inverse here is easier than the operations it inverts: given $y=a\,[1{+}q]\,b$ or
+$y=a\,[2{+}q]\,b$, the rank parameter is the \emph{rational} $q=P/(P-Q)$ of
+Theorem \ref{thm:rankinv-rational}, so $\Kr_r$ contains the rank inverse and inverting the rank
+is elementary even though the operation is not. It is not closed under inverting arbitrary
+compositions, $x^{x^{x}}=y$ being the first example and open. Nothing further about ``solving
+equations with operands'' is claimed here.
+\end{remark}
+
+\begin{remark}\label{rem:Wn}
+The exclusion quoted at the start of this section is the case $n=1$ of a family. Writing $\W_n$
+for the solution of the $n$-fold nested exponential equation, forthcoming work of the author
+argues from Rosenlicht's criterion \cite{rosenlicht1969} that $\W_n$ lies in no Liouvillian
+extension of $\C(x)$ with constant field $\C$ for every $n\ge1$. Only the case $n=1$ is used
+above, and it is the cited one.
+\end{remark}

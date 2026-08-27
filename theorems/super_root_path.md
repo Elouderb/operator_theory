@@ -1,5 +1,7 @@
 # The super-root path: $\mathrm{sroot}_h$ for real height $h\in(0,\infty]$, its endpoints, and non-monotone transcendence
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — $\mathcal L_2$ is **not used** in this file.
+
 **Card:** 271aca42  **Date:** 2026-08-26 (revised after referee round 1)
 **Referee round 1 (2026-08-26).** `theorems/super_root_path_REFEREE.md`, verdict: *all four headline results
 survive; four breakages, all in commentary rather than in a headline.* **BROKEN** were Prop. 2.6's "$R<0$ for
@@ -11,7 +13,8 @@ the $t>0$ scope of Thm. 1.2, Lemma 2.3's uniformity presented as proved *here*, 
 Rem. 4.7(1)'s conditionality, §5.1's $\lambda\ne0$ proviso, and §6.1's "growth, not shrinking". Every referee
 number quoted below was independently reproduced before being quoted.
 **Status.** §1 (log coordinates, the nested-$W$ family, $W_\infty$, $y^{1/y}$) **PROVED** (with one
-**[CITED-unverified]** classical attribution for Euler's tower). §2 (base-monotonicity): $\partial_aM_q>0$ and the
+**[CITED]** classical attribution for Euler's tower — record corrected at the Euler Archive
+(E489); the Eisenstein lower-endpoint attribution remains **[CITED-unverified]**). §2 (base-monotonicity): $\partial_aM_q>0$ and the
 ordering of *integer* iterates **PROVED**; the reduction of the real-$h$ statement to the unit window $h\in(0,1]$
 **PROVED**; the failure at $h<0$ **PROVED** at $h=-1$ (explicit counterexample) and at $h=-2,-3,\dots$ for
 $q<1$, **[NUMERICAL]** at non-integer $h<0$; the negative result Rem. 2.6a ($D$ is not positive on the whole
@@ -100,13 +103,17 @@ $(-T)e^{-T}=-t$ has two real roots, and the tower's limit is the one with $T\le1
 exactly the range of $W_0$. The other root is the *repelling* fixed point: at $t=0.2$,
 $-W_0(-0.2)=0.2591711018$ while $-W_{-1}(-0.2)=2.542641358>1$. $\blacksquare$
 
-**Convergence range [CITED-unverified].** The tower $a\uparrow\uparrow\infty$ converges exactly for
+**Convergence range [CITED] (Euler half) / [CITED-unverified] (Eisenstein half).** The tower $a\uparrow\uparrow\infty$ converges exactly for
 $a\in[e^{-e},e^{1/e}]$, with limit $L\in[1/e,e]$, and $a\mapsto L$ is an increasing bijection between those
 intervals; $\mathrm{sroot}_\infty=y^{1/y}$ maps $[1/e,e]$ onto $[e^{-e},e^{1/e}]$. Attribution: L. Euler, *De
-formulis exponentialibus replicatis*, Acta Acad. Sci. Petropolitanae **1** (1778, publ. 1783), 38–60 (Eneström
-E489), for the upper endpoint $e^{1/e}$ and the value $y^{1/y}$; the lower endpoint $e^{-e}$ is usually credited to
-Eisenstein (1844). **We did not access either source**, and the bibliographic data here comes from secondary
-literature, so the attribution — not the mathematics — is tagged **[CITED-unverified]**. The mathematics needed
+formulis exponentialibus replicatis*, Acta Academiae Scientiarum Imperialis Petropolitanae, vol. **1777:I**
+(volume year 1777, published 1778), 38–60 (Eneström E489; presented to the St. Petersburg Academy 12 June 1777,
+answering a question of Condorcet), for the upper endpoint $e^{1/e}$ and the value $y^{1/y}$; the lower endpoint
+$e^{-e}$ is usually credited to Eisenstein (1844), commonly cited as J. Reine Angew. Math. (Crelle) **28** (1844),
+49–52. The Euler attribution and record are now verified at the Euler Archive (E489,
+`scholarlycommons.pacific.edu/euler-works/489`; see `literature/citation_verification.md` §5); the Eisenstein
+volume and pages could not be confirmed, so that lower-endpoint attribution — not the mathematics — remains
+**[CITED-unverified]**. The mathematics needed
 downstream is *not* taken on trust: on the sub-range $1<a<e^{1/e}$ used in this file it is `third_strip.md`
 Lemma 2.1(3) + Prop. 2.5(1) at $q=1$, which is **PROVED** there. (Only the half $a\in(1,e^{1/e})$, i.e. the
 orientation-preserving regime (A), is used; $[e^{-e},1)$ is regime (B) and out of scope.)

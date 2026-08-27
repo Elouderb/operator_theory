@@ -1,5 +1,7 @@
 # Entire solutions of the one-strip equation, round 2
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — $\mathcal L_2$ is **not used** in this file.
+
 *Companion to `theorems/characterization_entire.md` (round 1) and `theorems/reading_c_round2.md`.
 Card `74dd10b4`, author `opus-entire2`, 2026-08-26.*
 

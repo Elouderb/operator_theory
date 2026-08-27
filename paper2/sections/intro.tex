@@ -58,8 +58,8 @@ $q \in (0,1)$ and every $\varepsilon \in \bigl(0,(1-q)/4\pi^{2}\bigr]$, a soluti
 recurrence and normalization that agrees with $\Fq$ at every nonnegative integer, is strictly
 $\Phiq$-convex on all of $(-1,\infty)$ and strictly increasing on $[1,\infty)$, and is different
 from $\Fq$. So the Bohr--Mollerup analogue fails, order $0$ fails with it, and $p = 2$ is the
-least selecting order (Corollary~\ref{cor:least-order}). The admissible window is proportional to
-the same $1-q$: the failure of the classical hypothesis and the failure of the classical
+least selecting order (Corollary~\ref{cor:least-order}); the admissible window is proportional
+to the same $1-q$, so the failure of the classical hypothesis and the failure of the classical
 conclusion are one failure, measured by one quantity.
 
 The positive half has a self-contained proof in the smooth category.
@@ -80,22 +80,22 @@ transform is eventually $2$-convex or eventually $2$-concave, namely
   = \frac1{\alq}\W\bigl(\alq\,\Gamma(x+1)e^{\alq x(x+1)/2}\bigr),
 \]
 and no regularity, monotonicity, measurability or growth hypothesis is needed; its proof is a
-check of the hypotheses of the cited engine. Section~\ref{sec:prop} records what the object looks
-like: the sandwich between $\Tri$ and $\Gamma(\cdot+1)$, the fact that $\Fq(x)$ is independent of
-$q$ exactly at $x \in \{1,3\}$, the monotonicity in $q$ with its exact derivative, the endpoint
-degenerations, and a deformed Stirling formula with a two-sided error bound.
+check of the hypotheses of the cited engine. Section~\ref{sec:prop} records what the object
+looks like: the sandwich between $\Tri$ and $\Gamma(\cdot+1)$, the independence of $\Fq(x)$
+from $q$ exactly at $x \in \{1,3\}$, the monotonicity in $q$ with its exact derivative, the
+endpoint degenerations, and a deformed Stirling formula with a two-sided error bound.
 
 None of this is special to the first fold. Section~\ref{sec:hier} iterates it: folding $\Aq$
 over $\Fq(1),\dots,\Fq(n)$, and again, gives a hierarchy $\Fhier{k}$ interpolating the iterated
 triangular numbers $\binom{x+k}{k+1}$ and an iterated log-gamma $e^{L_{k}}$ --- Barnes' $G$ at
 $k = 2$, the multiple gamma functions beyond, with the caveat of Section~\ref{sec:intro-notnew}
-below --- and the whole story repeats one order higher at each rung. Theorem~\ref{thm:hierE} is the resulting
-statement: the least selecting order is $k+1$ for every $q \in [0,1)$ and $k$ at $q = 1$, so the
-deformation raises it by exactly one at every level, uniformly in $k$. Its two halves are
-Theorem~\ref{thm:hierA}, the cited engine at $p = k+1$, and Theorem~\ref{thm:hierB}, an impostor
-with window $(1-q)/(2\pi)^{k+1}$; the technical core is Lemma~\ref{lem:sign}, which computes the
-sign of every high derivative of the iterated log-gamma --- in particular
-$\ell_{k}^{(k+1)} > 0$ on all of $\Rpos$, which is what makes the window endpoint admissible.
+--- and the whole story repeats one order higher at each rung. Theorem~\ref{thm:hierE} is the
+resulting statement: the least selecting order is $k+1$ for every $q \in [0,1)$ and $k$ at
+$q = 1$, so the deformation raises it by exactly one at every level, uniformly in $k$. Its two
+halves are Theorem~\ref{thm:hierA}, the cited engine at $p = k+1$, and
+Theorem~\ref{thm:hierB}, an impostor with window $(1-q)/(2\pi)^{k+1}$; the technical core is
+Lemma~\ref{lem:sign}, which signs every high derivative of the iterated log-gamma --- in
+particular $\ell_{k}^{(k+1)} > 0$ on all of $\Rpos$, making the window endpoint admissible.
 
 \subsection{What is not new}\label{sec:intro-notnew}
 
@@ -121,19 +121,19 @@ the multiple gamma functions of Vign\'eras \cite{vigneras1979}, and their charac
 successive orders of convexity is classical, appearing among the worked examples of
 \cite{mzbook2022}; Theorem~\ref{thm:hierD} \emph{is} that classical statement, which we prove
 from the same cited engine at $p = k$ so that nothing here rests on the attribution.
-\emph{Honesty about those two references:} we were unable to consult
-\cite{barnes1900,vigneras1979} at source, so the identification of the log half $e^{L_{k}}$ with
-the multiple gamma functions past $k = 2$, and the Lerch--Barnes identity
-$\lambda_{1} = (x-1)\ln\Gamma-\ln G$ by which $\ell_{2} = \ln G(\cdot+1)$ is named, are cited but
-unverified; nothing in Section~\ref{sec:hier} depends on either, the closed form of
+\emph{On those two references:} both records are verified at source; Vign\'eras'
+\cite[Prop.~2.8]{vigneras1979} is the \emph{unsigned} $G$-ladder, the division form and its
+$(-1)^{p+1}$-signed convexity being Barnes', quoted from \cite[Section 5.2]{mzbook2022}. The
+Lerch--Barnes identity $\lambda_{1} = (x-1)\ln\Gamma-\ln G$ naming $\ell_{2} = \ln G(\cdot+1)$
+remains unchecked; nothing in Section~\ref{sec:hier} depends on it, the closed form of
 Definition~\ref{def:Fk} being constructed and proved from scratch.
 
 What this note adds is the family and its closed form, the reading of its recurrence as Krull's
 equation with the generator as its own inhomogeneity, the explicit convex impostor with its
 window and the resulting statement that $p = 2$ is least, the self-contained quantitative proof
-with its sharpness, and the deformed hierarchy with its order-shift theorem. It is an
-application and a sharpening in one worked ladder of families, not a new uniqueness theorem and
-not a new phenomenon.
+with its sharpness, and the deformed hierarchy with its order-shift theorem: an application and
+a sharpening in one worked ladder of families, not a new uniqueness theorem and not a new
+phenomenon.
 
 \begin{remark}\label{sec:rem-qclash}
 Our $q$ is a deformation parameter of the generator, unrelated to the base $q$ of Jackson's

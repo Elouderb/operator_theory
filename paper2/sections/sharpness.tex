@@ -103,15 +103,13 @@ Remark~\ref{sec:rem-c2} cannot be replaced by anything smaller than $q/\pi(T+1)^
 are sharp up to the factor $\pi(T+1)^{2}/T^{2} \to \pi$.
 \end{proposition}
 
-\begin{proof}
+% Proof sketch; the full argument is deformed_factorial.md Prop. 4.4 (H4).
+\begin{proof}[Proof sketch]
 Here $w$ is $1$-periodic with $w(1) = 0$, so $\Delta f = \Phiq$ and $f(1) = 0$ as in
-Proposition~\ref{prop:G}(1), and $f \ne f_{q}$ since $w(\frac32) = -2\varepsilon_{T} \ne 0$. On $[T,T+1]$, using
-$\delta(x) \ge q/x^{2} \ge q/(T+1)^{2}$ from Lemma~\ref{sec:lem-fq}(4),
-\[
-  f'''(x) = -\delta(x)+8\pi^{3}\varepsilon_{T}\sin 2\pi x
-  \le -\frac q{(T+1)^{2}}+8\pi^{3}\varepsilon_{T} = 0 .
-\]
-Finally $w'' = -4\pi^{2}\varepsilon_{T}\cos 2\pi x$ has range
+Proposition~\ref{prop:G}(1), and $f \ne f_{q}$ since $w(\frac32) = -2\varepsilon_{T} \ne 0$. On
+$[T,T+1]$, using $\delta(x) \ge q/x^{2} \ge q/(T+1)^{2}$ from Lemma~\ref{sec:lem-fq}(4),
+$f'''(x) = -\delta(x)+8\pi^{3}\varepsilon_{T}\sin 2\pi x \le -q/(T+1)^{2}+8\pi^{3}
+\varepsilon_{T} = 0$. Finally $w'' = -4\pi^{2}\varepsilon_{T}\cos 2\pi x$ has range
 $[-4\pi^{2}\varepsilon_{T},4\pi^{2}\varepsilon_{T}]$.
 \end{proof}
 
@@ -127,16 +125,17 @@ $2$-concavity on a sequence $[T_{k},T_{k}+1]$ with $T_{k} \to \infty$.
 
 \begin{remark}[prior art: the phenomenon is precedented, the witness is not]\label{sec:rem-moak}
 ``Order one does not select, an order-two condition does'' is not new here. For Jackson's
-$\Gamma_{q}$ with base $q > 1$, Moak \cite{moak1980} proved that log-convexity together with the
-recurrence and the normalization no longer forces the solution to be $\Gamma_{q}$, and that a
-third-order condition restores uniqueness; Marichal and Zena\"idi read this characterization as
-their $p = 2$ theorem \cite[Remark 10.3]{mzbook2022}, observing that the corresponding
-inhomogeneity satisfies $\Delta g_{q}(x) \to \ln q \ne 0$ --- structurally our
+$\Gamma_{q}$ with base $q > 1$, Moak \cite[Thms.~1 and~2]{moak1980} characterized $\Gamma_{q}$
+among positive solutions of $f(x+1) = [x]_{q}f(x)$, $f(1) = 1$ under either $(\ln f)''' \le 0$
+or $(\ln f)'' \ge \ln q$ --- strictly stronger than the log-convexity that suffices for
+$0 < q < 1$ (Askey); Marichal and Zena\"idi read this characterization as their $p = 2$ theorem
+\cite[Remark 10.3]{mzbook2022}, observing that the corresponding inhomogeneity satisfies
+$\Delta g_{q}(x) \to \ln q \ne 0$ --- structurally our
 $\Delta\Phiq(n) \to 1-q \ne 0$ of Lemma~\ref{sec:lem-inhomog}(2). Rassias and Trif
 \cite{rassias2007} is the order-two multiplicative case, for Barnes' $G$. \emph{Honesty about
-the reference:} we were unable to obtain the full text of \cite{moak1980}, and the account above
-is taken from \cite[Remark 10.3]{mzbook2022} and from secondary summaries; nothing here is
-quoted from Moak's paper, and the attribution should be checked at source. What
+the reference:} we were unable to obtain the full text of \cite{moak1980}; the conditions above
+are as stated in \cite[Thm.~1.2]{elguindy2013}, which attributes them to
+\cite[Thms.~1 and~2]{moak1980}; \cite[Remark~10.3]{mzbook2022} is quoted at source. What
 Proposition~\ref{prop:G} adds is therefore not the phenomenon but a new family exhibiting it, an
 explicit $1$-periodic convex impostor with the window of Remark~\ref{sec:rem-window}, the
 failure of $p = 0$, and $p = 2$ as the least selecting order.

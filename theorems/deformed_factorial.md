@@ -1,5 +1,7 @@
 # The deformed factorial $\mathfrak F_q$: a higher-order Bohr–Mollerup theorem, and why order one fails
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — $\mathcal L_2$ is **not used** in this file.
+
 **Card:** bdfa18f8 · **Date:** 2026-08-26 · **Sources:** `research/feasibility_factorial.md`
 (card 7009b0b2), `research/prior_art_round2.md` (card 8dfbaf14), checkpoint §64–§70,
 `theorems/wobble_selection.md` §1, `paper/NOTATION.md` · **Numerics:**
@@ -501,17 +503,19 @@ admissible, since $\varepsilon=(1-q)/4\pi^2$ still gives $F''=(1-q)(1-\cos2\pi x
 the exact admissible set for this profile is $\bigl(0,(1-q)/4\pi^2\bigr]$. What is sharp is Cor.
 G.1. *(Numerics: group 7; at $q=0.4$, $\varepsilon=(1-q)/8\pi^2$, $\min_{(0,100)}F''=0.304$.)*
 
-**Remark G.3 (prior art: the phenomenon is precedented, the witness is not).** **[CITED —
-Marichal–Zenaïdi half verbatim; Moak half NOT yet verified at source]** "Order $1$ does not
+**Remark G.3 (prior art: the phenomenon is precedented, the witness is not).** **[CITED]** "Order $1$ does not
 select, an order-$2$ condition does" is **not** new here. For Jackson's $\Gamma_q$ with base
 $q>1$, Moak [moak1980] (*The $q$-gamma function for $q>1$*, Aequationes Math. **20** (1980)
-278–285, doi:10.1007/BF02190519) proved that log-convexity plus the recurrence and $f(1)=1$ no
-longer force $f=\Gamma_q$, and that $D^3\ln f\le0$ (or $D^2\ln f\ge\ln q$) restores uniqueness;
+278–285, doi:10.1007/BF02190519), Theorems 1 and 2, characterized $\Gamma_q$ by the recurrence,
+$f(1)=1$ and either $D^3\ln f\le0$ or $D^2\ln f\ge\ln q$ — conditions strictly stronger than the
+log-convexity that suffices for $0<q<1$ (Askey);
 Marichal–Zenaïdi read this as their $p=2$ theorem (book, Remark 10.3), noting $\Delta
 g_q(x)\to\ln q\neq0$ — structurally our $\Delta\Phi_q(n)\to1-q\neq0$. Rassias–Trif (J. Math.
 Anal. Appl. **331** (2007) 1440–1451) is the $p=2$ multiplicative case for Barnes' $G$.
-**Caveat, from `research/prior_art_round2.md`:** the Moak content above is a publisher/secondary
-summary — the full text was *not* retrieved and must be verified at source before submission;
+**Caveat, from `research/prior_art_round2.md` and `literature/citation_verification.md` §3:** the
+Moak content above is quoted from El-Guindy–Mansour, arXiv:1309.4585, p. 2, which cites Moak by
+theorem number — the full text was *not* retrieved and should still be checked at source before
+submission;
 only the Marichal–Zenaïdi Remark 10.3 half is verbatim there. Proposition G therefore adds not
 the phenomenon but: a new family exhibiting it, an *explicit* $1$-periodic convex impostor with
 the window $\varepsilon<(1-q)/4\pi^2$, the failure of $p=0$, and $p=2$ as the least selecting
@@ -896,7 +900,10 @@ reformulated one (Rem. 7.6, §9.1).
    distinguished: `suyari2006`/`niven2009` (Tsallis $n!_q=1\otimes_q\cdots\otimes_qn$ and its
    axiomatic $\Gamma_q$ — same architecture, generator $\ln_q$, identity fixed at $1$, endpoints
    $a+b-1$/$ab$, no Krull-type derivation), and `moak1980` with MZ Remark 10.3 (Rem. G.3).
-   **Open action:** obtain Niven–Suyari 2009 and check their third axiom — if it is
+   **Open action (still open, and hard):** obtain Niven–Suyari 2009 and check their third axiom.
+   The article is closed access (Elsevier), has no arXiv preprint and no OA copy (Unpaywall:
+   none); it requires a ScienceDirect subscription or an interlibrary copy — see
+   `literature/citation_verification.md` §4. If the third axiom is
    "$\ln_q\Gamma_q$ is convex", Proposition G says the analogue is false for our family. Add
    `rassias2007` and the MZ book, upgrade `marichal2022` to the journal version, add `krull1949`
    (Math. Nachr. **1** (1948) 365–376; **2** (1949) 251–262 — the pages flagged in

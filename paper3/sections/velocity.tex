@@ -1,0 +1,282 @@
+\section{The locus as stationary set of the rank velocity, and the rank inverse}\label{sec:velocity}
+% Source inventory for this section (kept from the phase-1 stub): rank_velocity.md Secs. 1, 2,
+% 4, 6 -- Lem. 1.1, Thms. 1.2, 1.3, Prop. 1.6, Rem. 1.7, Thm. 2.1, Cors. 2.3, 2.4, Rem. 2.6,
+% Thm. 4.1, Cors. 4.2, 4.3, 4.4, Def. 6.1, Thms. 6.2, 6.3, 6.4, Rem. 6.5, Sec. 5.7.
+% Sec. 3 is handled in sec:corner; Sec. 5 (third strip) is out of scope.
+
+On each open strip the rank $r$ and the strip parameter $q$ differ by a constant, so
+$\partial_r = \partial_q$ there; we write $\partial_q$ from now on and reserve $\partial_r$
+for statements that cross the junction.
+
+\subsection{The two closed forms}
+
+% Source: rank_velocity.md Lem. 1.1, which RESULTS.md Sec. 6 assigns to paper 1: cited, not
+% reproved here (referee item T6a).
+For fixed $(a,b)$, both $q\mapsto\Aq(a,b)$ and $q\mapsto\Mq(a,b)$ are real-analytic on $(0,1)$
+and are the unique solutions of their defining identities; this is proved in
+\cite{louderback2026a} by the analytic implicit function theorem applied to
+$\Psi_1(q,y):=\Phiq(y)-\Phiq(a)-\Phiq(b)$ and $\Psi_2(q,y):=\Phiq(y)-b\,\Phiq(a)$, whose
+$y$-derivative $\Phiq'(y)=(1-q)+q/y$ is everywhere positive, so that each has exactly one zero.
+Differentiating there, with $\partial_q\Phiq=u:=\ln-\mathrm{id}$,
+\begin{equation}\label{eq:naive}
+  \partial_q\Aq(a,b) = \frac{u(a)+u(b)-u(y)}{\Phiq'(y)}, \qquad
+  \partial_q\Mq(a,b) = \frac{b\,u(a)-u(y)}{\Phiq'(y)},
+\end{equation}
+with $y$ the corresponding value.
+
+Formula \eqref{eq:naive} is exact but useless for sign analysis: the numerator is a
+difference of transcendental terms at the unknown $y$. Substituting the defining identity
+into it collapses it --- this is Theorem~\ref{thm:twodefect} for the pencil
+$\Phi_0 = \mathrm{id}$, $\Phi_1 = \ln$, written out.
+
+% Source: rank_velocity.md Thm. 1.2.
+\begin{theorem}[First-strip velocity]\label{thm:vel1}
+Fix $(a,b) \in \Rpos^2$, $q \in (0,1)$, and let $y := \Aq(a,b)$, with $S_1,P_1$ as in
+\eqref{eq:defects}. Then $(1-q)S_1 = q\,P_1$ and
+\begin{equation}\label{eq:V1}
+  \partial_q\Aq(a,b) \;=\; \frac{y-(a+b)}{q\,\Phiq'(y)} \;=\; \frac{\ln\bigl(ab/y\bigr)}{(1-q)\,\Phiq'(y)},
+  \qquad \Phiq'(y) = (1-q)+\frac{q}{y} > 0 .
+\end{equation}
+Both expressions are exact identities.
+\end{theorem}
+
+\begin{proof}
+The defining identity reads $(1-q)y+q\ln y=(1-q)(a+b)+q\ln(ab)$, i.e.\ $(1-q)S_1=q\,P_1$,
+which is \eqref{eq:twodefect} with $D_0=-S_1$, $D_1=P_1$. The numerator of \eqref{eq:naive} is
+$u(a)+u(b)-u(y)=P_1+S_1$, which $(1-q)S_1=q\,P_1$ turns into $S_1/q$ and equally into
+$P_1/(1-q)$; divide by $\Phiq'(y)>0$.
+\end{proof}
+
+% Source: rank_velocity.md Thm. 1.3.
+\begin{theorem}[Second-strip velocity]\label{thm:vel2}
+Fix $(a,b) \in \Rpos^2$, $q \in (0,1)$, and let $y := \Mq(a,b)$, with $S_2,P_2$ as in
+\eqref{eq:defects}. Then $(1-q)S_2 = q\,P_2$ and
+\begin{equation}\label{eq:V2}
+  \partial_q\Mq(a,b) \;=\; \frac{y-ab}{q\,\Phiq'(y)} \;=\; \frac{b\ln a-\ln y}{(1-q)\,\Phiq'(y)}
+  \;=\; \frac{\ln\bigl(a^b/y\bigr)}{(1-q)\,\Phiq'(y)} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Identical in shape: $\Phiq(y)=b\,\Phiq(a)$ reads $(1-q)S_2 = q\,P_2$, and the numerator of the
+second formula in \eqref{eq:naive} is $b\,u(a)-u(y)=P_2+S_2=S_2/q=P_2/(1-q)$.
+\end{proof}
+
+Each form degenerates at exactly one end --- the $S$-form carries $q$ in its denominator, the
+$P$-form carries $1-q$ --- and $(1-q)S=q\,P$ is precisely the statement that the two removable
+singularities cancel.
+
+% Source: rank_velocity.md Prop. 1.6.
+\begin{proposition}[Endpoint reductions]\label{prop:endpoints}
+Fix $(a,b) \in \Rpos^2$. Then, with $u = v = \ln - \mathrm{id}$,
+\begin{align*}
+  \lim_{q\to0^+}\partial_q\Aq(a,b) &= \ln\frac{ab}{a+b}, &
+  \lim_{q\to1^-}\partial_q\Aq(a,b) &= ab\,(ab-a-b) = \Ltan(a,b), \\
+  \lim_{q\to0^+}\partial_q\Mq(a,b) &= \Rtan(a,b), &
+  \lim_{q\to1^-}\partial_q\Mq(a,b) &= a^b\,(a^b-ab),
+\end{align*}
+where $\Rtan(a,b) = (b-1)\ln a-\ln b$.
+The four right-hand sides are, in order, the $r \to 1^+$ tangent of strip 1, the $r \to 2^-$
+tangent $\Ltan$, the $r \to 2^+$ tangent $\Rtan$, and the $r \to 3^-$ tangent of strip 2.
+\end{proposition}
+
+\begin{proof}
+As $q\to0^+$, $\Aq\to a+b$, $\Mq\to ab$ and $\Phiq'(y)\to1$; as $q\to1^-$, $\Aq\to ab$,
+$\Mq\to a^b$ and $q\Phiq'(y)\to1/(ab)$ resp.\ $a^{-b}$, all uniformly on compacta. Use the
+$P$-form at $q\to0$ and the $S$-form at $q\to1$; that the middle two limits are $\Ltan,\Rtan$
+is the computation $\Ltan = ab[(\ln a-a)+(\ln b-b)-(\ln(ab)-ab)]$,
+$\Rtan = b(\ln a-a)-(\ln(ab)-ab)$.
+\end{proof}
+
+\subsection{The stationary set}
+
+% Source: rank_velocity.md Thm. 2.1 (equivalently pencil.md Thms. 3.1-3.2 with Rem. 3.6).
+\begin{corollary}[Stationary set equals degeneracy locus]\label{thm:stationary}
+For every $q \in (0,1)$,
+\[
+  \bigl\{(a,b) \in \Rpos^2 : \partial_q\Aq(a,b) = 0\bigr\} = \lociA,
+  \qquad
+  \bigl\{(a,b) \in \Rpos^2 : \partial_q\Mq(a,b) = 0\bigr\} = \lociB .
+\]
+Moreover on $\lociA$ the value is $\Aq(a,b) = ab = a+b$ and on $\lociB$ it is
+$\Mq(a,b) = ab = a^b$, for every $q \in [0,1]$: the zero set does not depend on $q$, and
+neither does the value there.
+\end{corollary}
+
+\begin{proof}
+This is Theorems~\ref{thm:pencil1} and~\ref{thm:pencil2} for the pencil $\Phi_0=\mathrm{id}$,
+$\Phi_1=\ln$, whose base loci are $\lociA$ and $\lociB$; it uses nothing about Construction A
+beyond its being a pencil. Directly: if $a+b=ab$ then $y_0:=ab$ has
+$\Phiq(y_0)=(1-q)(a+b)+q\ln(ab)=\Phiq(a)+\Phiq(b)$, so $\Aq(a,b)=y_0$ for every $q$ by
+uniqueness, and the velocity vanishes; conversely $\partial_q\Aq=0$ forces $S_1=P_1=0$ in
+\eqref{eq:V1}, i.e.\ $y=a+b$ and $y=ab$. Strip 2 is the same with
+$\Phiq(ab)=b\,\Phiq(a)$ and \eqref{eq:V2}. The inclusions $\lociA\subseteq\{\partial_q\Aq=0\}$
+and $\lociB\subseteq\{\partial_q\Mq=0\}$ are soft; the reverse ones need the collapse of
+\eqref{eq:V1}--\eqref{eq:V2}, and are what make the velocity sign-definite off the locus.
+\end{proof}
+
+% Source: rank_velocity.md Cor. 2.3 and Cor. 2.4. Demoted to a remark at integration: the
+% same fact is Corollary 3.10 (pencil) and RESULTS.md Sec. 6 assigns Cor. 2.3 to paper 1.
+\begin{remark}\label{cor:twotwo-vel}
+$(2,2)\in\lociA\cap\lociB$, so by Corollary~\ref{thm:stationary} the rank velocity vanishes at
+$(2,2)$ on both strips for every $q$ and the value is constant; hence $2\,[r]\,2 = 4$ on
+$[1,3]$, and by Lemma~\ref{lem:intersection} $(2,2)$ is the only such pair. Reading
+$r\mapsto a\,[r]\,b$ as the flow of the field
+$V_1(q,y) := (y-(a+b))/(q\Phiq'(y))$ on strip 1, and $V_2$ on strip 2, the fixed points in the
+parameter $(a,b)$ are exactly $\lociA$ and $\lociB$.
+\end{remark}
+
+% Source: rank_velocity.md Rem. 2.6.
+The line $\{b=1\}$ is a branch of $\lociB$ and nothing more: $\Mq(a,1)=a$ for every generator
+and every $q$. Strip 1 has no analogue, since $\Aq(a,b)=a$ forces $b=\eq$, which moves with
+$q$.
+
+\subsection{Sign and monotonicity}
+
+% Source: rank_velocity.md Thm. 4.1 (sign), Cor. 4.2 (monotonicity), Cor. 4.3 (sandwich).
+\begin{theorem}[The unified sign law]\label{thm:signlaw}
+For every $q \in (0,1)$ and $(a,b) \in \Rpos^2$,
+\[
+  \operatorname{sign}\partial_q\Aq(a,b) = \operatorname{sign}\bigl(ab-(a+b)\bigr),
+  \qquad
+  \operatorname{sign}\partial_q\Mq(a,b) = \operatorname{sign}\bigl(a^b-ab\bigr) ;
+\]
+in particular the sign does not depend on $q$. Consequently:
+\begin{enumerate}
+\item on strip 1, $r \mapsto a\,[r]\,b$ is strictly increasing if $ab > a+b$, strictly
+  decreasing if $ab < a+b$, and constant $= ab = a+b$ on $\lociA$; on strip 2 it is strictly
+  increasing if $a^b > ab$, strictly decreasing if $a^b < ab$, and constant $= ab = a^b$ on
+  $\lociB$;
+\item $\Aq(a,b)$ lies strictly between $a+b$ and $ab$, and $\Mq(a,b)$ strictly between $ab$
+  and $a^b$, unless the pair lies on the corresponding locus, in which case all three
+  coincide; and $q \mapsto \Aq(a,b)$ is a real-analytic strictly monotone bijection of $(0,1)$
+  onto the open interval with endpoints $a+b$ and $ab$, likewise for $\Mq$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:V1}, $\operatorname{sign}\partial_q\Aq=\operatorname{sign}S_1=
+\operatorname{sign}P_1$, the two agreeing since $(1-q)S_1=q\,P_1$ with $q,1-q>0$; and
+$\operatorname{sign}S_1=\operatorname{sign}(y-(a+b))$, $\operatorname{sign}P_1=
+\operatorname{sign}(ab-y)$. If $ab>a+b$ and $y\le a+b$ then $S_1\le0$, so $P_1\le0$, so
+$y\ge ab>a+b\ge y$: contradiction, and $y>a+b$. Symmetrically for $ab<a+b$, while $ab=a+b$
+gives $S_1=0$ by Corollary~\ref{thm:stationary}; strip 2 replaces $(a+b,ab)$ by $(ab,a^b)$.
+Part (1) is a derivative of one strict sign on an open interval, and part (2) is the same
+contradiction argument together with Proposition~\ref{prop:endpoints} and the intermediate
+value theorem.
+\end{proof}
+
+\begin{remark}[The four shapes]
+% Source: rank_velocity.md Cor. 4.4; the tabulated witnesses are in that file.
+Put $\sigma_1 := \operatorname{sign}(ab-a-b)$ and $\sigma_2 := \operatorname{sign}(a^b-ab)$.
+By Theorem~\ref{thm:signlaw} the curve on $[1,3]$ is increasing if $(\sigma_1,\sigma_2)=(+,+)$,
+decreasing if $(-,-)$, V-shaped with minimum $ab$ at $r=2$ if $(-,+)$ and $\Lambda$-shaped if
+$(+,-)$, and is constant on the relevant strip when a $\sigma_i$ vanishes. All four occur, at
+$(3,4)$, $(0.3,5)$, $(3,\tfrac12)$ and $(1.2,7)$: the rank curve is in general not monotone on
+$[1,3]$, though it is strictly monotone on each open strip.
+\end{remark}
+
+\begin{remark}
+% Source: rank_velocity.md Sec. 5.7 (the unified sign law, k = 1, 2 -- PROVED).
+Both halves of Theorem~\ref{thm:signlaw} are one statement: for $k=1,2$,
+\[
+  \operatorname{sign}\partial_q\bigl(a\,[k{+}q]\,b\bigr)
+  =\operatorname{sign}\bigl(a\,[k{+}q]\,b-a\,[k]\,b\bigr)
+  =\operatorname{sign}\bigl(a\,[k{+}1]\,b-a\,[k{+}q]\,b\bigr),
+\]
+so each strip moves away from its rank-$k$ endpoint and toward its rank-$(k{+}1)$ one, the zero
+set being Corollary~\ref{thm:stationary}.
+\end{remark}
+
+\subsection{The rank inverse}
+
+% Source: rank_velocity.md Def. 6.1.
+For $i\in\{1,2\}$ let $\rankinv_i(a,b,n)$ be the rank $r$ in strip $i$ with $a\,[r]\,b=n$, and
+let $I_1(a,b)$, $I_2(a,b)$ be the closed intervals with endpoints $a+b,ab$ and $ab,a^b$.
+
+% Source: rank_velocity.md Thm. 6.2.
+\begin{theorem}[Existence, uniqueness, domain, analyticity]\label{thm:rankinv}
+Fix $(a,b) \in \Rpos^2$ and $i \in \{1,2\}$, and suppose $(a,b) \notin \loci_i$, where
+$\loci_1 := \lociA$ and $\loci_2 := \lociB$.
+\begin{enumerate}
+\item $\rankinv_i(a,b,n)$ exists if and only if $n \in I_i(a,b)$, and is then unique;
+  $\rankinv_i(a,b,\cdot) : I_i(a,b) \to [i,i+1]$ is a strictly monotone homeomorphism,
+  increasing exactly when the velocity is positive, with
+  $\rankinv_1(a,b,a+b) = 1$, $\rankinv_1(a,b,ab) = 2 = \rankinv_2(a,b,ab)$ and
+  $\rankinv_2(a,b,a^b) = 3$.
+\item $\rankinv_i$ is real-analytic on the open set
+  $\Omega_i := \{(a,b,n) : (a,b) \notin \loci_i,\ n \in \operatorname{int}I_i(a,b)\}$, and,
+  writing $q = \rankinv_i - i$,
+  \[
+    \partial_n\rankinv_1 = \frac{q\,\Phiq'(n)}{n-(a+b)} = \frac{(1-q)\,\Phiq'(n)}{\ln(ab/n)},
+    \qquad
+    \partial_n\rankinv_2 = \frac{q\,\Phiq'(n)}{n-ab} = \frac{(1-q)\,\Phiq'(n)}{\ln(a^b/n)} ,
+  \]
+  the reciprocals of \eqref{eq:V1} and \eqref{eq:V2} evaluated at $y = n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof \textup{(}see \cite{louderback2026a}\textup{)}]
+(1) is Theorem~\ref{thm:signlaw}(2): off $\loci_i$ the velocity has one strict sign, so
+$q\mapsto a\,[i+q]\,b$ is a strictly monotone real-analytic bijection of $(0,1)$ onto
+$\operatorname{int}I_i$, extended to the closed intervals by
+Proposition~\ref{prop:endpoints}; invert it. (2) is the implicit function theorem in $q$
+applied to $F_1:=\Phiq(n)-\Phiq(a)-\Phiq(b)$ and $F_2:=\Phiq(n)-b\Phiq(a)$, whose
+$q$-derivatives are $-\bigl(n-(a+b)\bigr)/q$ and $-(n-ab)/q$, nonzero exactly off $\loci_i$ by
+Corollary~\ref{thm:stationary}.
+\end{proof}
+
+% Source: rank_velocity.md Thm. 6.3.
+\begin{theorem}[The singular set of the rank inverse]\label{thm:rankinv-sing}
+For $(a,b) \in \loci_i$ the map $\rankinv_i(a,b,\cdot)$ fails to be a function: by
+Corollary~\ref{thm:stationary}, $a\,[r]\,b \equiv c$ on the whole strip, where $c = ab$, so
+\[
+  \{r \in [i,i+1] : a\,[r]\,b = n\} =
+  \begin{cases} [i,i+1] & (n = c), \\ \varnothing & (n \neq c). \end{cases}
+\]
+Conversely, by Theorem~\ref{thm:rankinv} the fibre is a single point for every admissible $n$
+whenever $(a,b) \notin \loci_i$. So $\loci_i$ is precisely the set where $\rankinv_i$
+degenerates, and precisely where the hypothesis of the implicit function theorem fails. At
+$(2,2)$ both strips degenerate: $\{r \in [1,3] : 2\,[r]\,2 = n\}$ is all of $[1,3]$ for
+$n = 4$ and empty otherwise.
+\end{theorem}
+
+% Source: rank_velocity.md Thm. 6.4 (formula cited there from inverse_structure.md Sec. 5.6).
+\begin{theorem}[Rational closed form and sharp domain criterion]\label{thm:rankinv-rational}
+Write, on strip 1 resp.\ strip 2,
+\[
+  P := a+b-y, \quad Q := \ln\frac{ab}{y}
+  \qquad\text{resp.}\qquad
+  P := ab-y, \quad Q := b\ln a-\ln y
+\]
+(so $P = -S_i$ and $Q = P_i$ in the notation \eqref{eq:defects}). Because $\Phiq$ is affine in
+$q$, each defining identity is linear in $q$ and reads $(1-q)P+qQ = 0$, whence, as observed in
+\cite{louderback2026a},
+\begin{equation}\label{eq:rankinv}
+  q = \frac{P}{P-Q}, \qquad \rankinv_i(a,b,y) = i + \frac{P}{P-Q} \qquad (P \neq Q).
+\end{equation}
+Consequently:
+\begin{enumerate}
+\item \eqref{eq:rankinv} is the unique real solution of the defining identity when $P\neq Q$,
+  and conversely; whenever $PQ<0$ that $q$ lies in $(0,1)$, where $\Phiq$ is a bijection
+  $\Rpos\to\R$, so $y$ is the value of the operation and there is no second branch to exclude.
+  What disqualifies a $q$ outside $(0,1)$ is admissibility, not a branch choice.
+\item The domain is $\{PQ<0\}$, which is the sandwich: $1-q = -Q/(P-Q)$, so $q\in(0,1)$ iff $P$
+  and $Q$ have opposite strict signs; $P=0$ gives $q=0$ and $Q=0$ gives $q=1$.
+\item On $\loci_i$, $P=Q=0$ and \eqref{eq:rankinv} reads $0/0$: every $q$ solves it, the full
+  fibre of Theorem~\ref{thm:rankinv-sing}. If $P=Q\neq0$ the equation reads $P=0$ and the fibre
+  is empty. The trichotomy --- unique point, full strip, empty --- is visible in one rational
+  expression, and $\{P=Q=0\}$ is exactly the indeterminacy set.
+\end{enumerate}
+\end{theorem}
+
+Part (3) is equivalent to Corollary~\ref{thm:stationary}: the rank inverse is $0/0$ exactly on
+the degeneracy loci, and at $(2,2,4)$ the fibre is all of $[1,3]$.
+
+\begin{remark}
+% Source: rank_velocity.md Rem. 6.5.
+The rank inverse is not single-valued across the junction: $\rankinv_1,\rankinv_2$ agree at
+$n=ab$, but $I_1,I_2$ overlap whenever the curve is V- or $\Lambda$-shaped --- at
+$(3,\tfrac12)$, $I_1=[1.5,3.5]$ and $I_2=[1.5,1.732\ldots]$ --- so a global rank inverse on
+$[1,3]$ exists exactly in the monotone cases $(\sigma_1,\sigma_2)\in\{(+,+),(-,-)\}$.
+\end{remark}

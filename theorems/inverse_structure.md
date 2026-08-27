@@ -1,5 +1,7 @@
 # Inverse structure and negative rank in Construction A
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — $\mathcal L_2$ is **not used** in this file.
+
 **Card:** be34ac36 · **Date:** 2026-08-26 · **Sources:** `theorems/deformed_factorial.md` §0
 (generator, $A_q$, $M_q$, $e_q$), `theorems/no_go.md` §1.1, §7(a) (the two strips, the
 scalar-action axiom), `theorems/third_strip.md` §1–§3 (regime map, Koenigs coordinate,

@@ -1,5 +1,7 @@
 # Stationary multiplication and a no-go theorem for rank flows
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — $\mathcal L_2$ is **not used** in this file.
+
 **Card:** 84b33479
 **Date:** 2026-08-25 (rev. 2, after adversarial referee report)
 **Status:** Theorem 1 and Theorem 2 proved under explicitly stated hypotheses. Remark (a)

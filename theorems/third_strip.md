@@ -1,5 +1,7 @@
 # The attracting-regime third strip: Koenigs selection, and the endpoints in $q$
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — this file uses $\mathcal L_2=\mathcal L_2^{\mathrm{full}}=\{(a,b)\in X^2:a^b=ab\}$, the **full** zero set (both branches and the line $b=1$).
+
 **Card:** 5a69218c  **Date:** 2026-08-25 **Status.** §1 (regime map) and §2 (Koenigs linearization, basin, exact
 $h$-domain) are **PROVED**. §3 (selection) is **PROVED**, by applying Lemma 1.1 of `wobble_selection.md` and repeating
 the argument of its Theorem A(2). §4 ($q\to1$) is **PROVED**, including the $O(1-q)$ rate (constant not explicit; its
@@ -336,8 +338,14 @@ present Theorem 3.1 as "the same conclusion from a shorter interval". Honest cla
 regime — convexity on one bounded interval, in a canonically supplied coordinate, and symmetric in convex/concave;
 Kuczma covers $\lambda=1$, where our argument has no analogue because $\psi$ does not exist.* Provenance
 (`research/prior_art_round2.md` Part B): the 1965 paper is not digitised and was **not obtained at source** (statement
-quoted via S. Finch, arXiv:2503.00579v2, p. 1); the KCG 1990 convex-solution material is **Ch. 2** (pp. 51–95), not an
-Abel chapter; **Kuczma 1968, pp. 163–174 could not be accessed** and may hold a hyperbolic version — see Q4.
+quoted via S. Finch, arXiv:2503.00579v3 (18 Mar 2025), p. 1, verified word-for-word against v3; Finch cites the
+statement to [1,2,3] jointly = Kuczma 1965 (MR0199587), Kuczma 1968 pp. 163–174 (MR0228862), KCG 1990 pp. 67,
+69–74, 93); the KCG 1990 convex-solution material is **Ch. 2** (pp. 51–95), not an
+Abel chapter; **Kuczma 1968, pp. 163–174 could not be accessed.** That page range is *Finch's own citation for the
+parabolic statement* ($\lim_{x\to0^+}f(x)/x=1$), alongside Kuczma 1965 and KCG 1990, so it is most likely the book's
+treatment of the *same* theorem; no source advertises a hyperbolic version there. **Q4 remains open** — the pages
+were not opened. (Independently, MZ, `mzbook2022` §3.3, cite the same book at pp. 114–118 and 118–121 for the
+*difference-equation* material, a different part.) See Q4.
 
 *Numerics (group 5).* At $(q,a)\in\{(0.5,0.8),(0.5,1.15),(0.75,1.2)\}$: $u$ affine to $10^{-20}$; for $T_{\mathrm{lin}}$
 (§7.1) the defect $p$ is $1$-periodic to $10^{-18}$ with $p(0)=0$, $|p(0.5)|>10^{-4}$ — a solution whose Koenigs
@@ -713,7 +721,10 @@ degenerates to $0<a<1$ as $q\to0$, and has no counterpart above $a_+(q)$.*
    substitute for regime (B). Theorem 3.1 provably has none.
 4. **(Q4, Kuczma 1968 at source.)** Kuczma 1965 is settled (parabolic; Remark 3.4). What is **not**
    settled is whether **Kuczma 1968, pp. 163–174** contains a *hyperbolic* ($0<f'(0)<1$) convex-solution
-   theorem; `research/prior_art_round2.md` could not obtain those pages. **If one exists it is the real
+   theorem; `research/prior_art_round2.md` could not obtain those pages, and neither did the 2026-08-26
+   verification pass. Evidence to date points the other way: that page range is Finch's own citation for the
+   *parabolic* statement, alongside Kuczma 1965 and KCG 1990, and no source advertises a hyperbolic version
+   there (`literature/citation_verification.md` §9). **If one exists it is the real
    competitor for Theorem 3.1** and must be checked before submission.
 5. **(Q5, regime (C).)** Is there a canonical odd half-step joining the two branches of the $2$-cycle?
    Checkpoint Candidate 7 calls the swap-matrix derivation "a formal object", and that judgement stands.

@@ -2,6 +2,11 @@
 
 ## Research Checkpoint — August 2026
 
+> **Status note (2026-08-27).** Definitions and provenance are now maintained in
+> `theorems/DEFINITIONS.md` and `RESULTS.md`; open problems in `OPEN.md`. The provenance
+> labels in this document are frozen as of the 2026-08-25 revision and may lag the
+> theorem files.
+
 ### Status
 
 Working synthesis document.

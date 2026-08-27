@@ -1,0 +1,135 @@
+\section{Introduction}\label{sec:intro}
+% Source inventory (kept from the phase-1 stub): this section states the organizing theorem
+% informally and forward-references, by label, the numbered statements it advertises.
+%   - the rank line r in [1,3] (DEFINITIONS.md Sec. 2; self_root.md Def. 0.2);
+%   - the locus L = L_1 u L_2, L_2 the FULL curve (DEFINITIONS.md Sec. 3.2-3.3;
+%     rank_velocity.md Rem. 0.1-0.2);
+%   - the five descriptions, each cited to its section;
+%   - what is inherited from paper 1: the characterization Theorem 4 and the no-go, CITED;
+%   - what is not here: third strip, Koenigs, super-root path, base-monotonicity.
+
+\subsection{Rank as a variable}
+
+Addition, multiplication and exponentiation on $\Rpos$ are the first three members of a
+discrete ladder. Construction A of \cite{louderback2026a} makes the rung index a real
+variable. Its generator is
+\[
+  \Phiq(x) = (1-q)x + q\ln x \qquad (x > 0,\ q \in (0,1)),
+\]
+a strictly increasing real-analytic bijection $\Rpos \to \R$ running from $\Phi_0 =
+\mathrm{id}$ to $\Phi_1 = \ln$, and its two induced operations are
+$\Aq(a,b) = \Phiq^{-1}(\Phiq a + \Phiq b)$ and $\Mq(a,b) = \Phiq^{-1}(b\,\Phiq a)$. Writing
+$q = r - \lfloor r\rfloor$ and
+\[
+  a\,[r]\,b := \Aq(a,b) \ \ (r \in [1,2]), \qquad a\,[r]\,b := \Mq(a,b) \ \ (r \in [2,3]),
+\]
+one obtains a curve $r \mapsto a\,[r]\,b$ on $[1,3]$ interpolating $a+b$, $ab$ and $a^b$ at
+the integers, real-analytic on each open strip and continuous across the junction $r = 2$.
+The rank is now a coordinate, and one may differentiate in it. This paper is about what that
+coordinate sees.
+
+The answer is a single set. Let
+\[
+  \lociA = \{(a,b) \in \Rpos^2 : a+b = ab\}, \qquad \lociB = \{(a,b) \in \Rpos^2 : a^b = ab\},
+\]
+the second taken as the \emph{full} zero set --- both halves of the curve
+$a = b^{1/(b-1)}$, the line $b = 1$ and the point $(1,1)$ --- and put
+$\loci := \lociA \cup \lociB$. These are the pairs at which two consecutive rungs of the
+ladder already agree, so that the interpolation between them has nothing to do. The pairs at
+which \emph{all three} agree form $\lociA \cap \lociB$, which is the single point $(2,2)$:
+this is the invariant $2\,[r]\,2 = 4$.
+
+\subsection{The theorem}
+
+The organizing result of the paper is that $\loci$ admits five descriptions, drawn from four
+unrelated-looking parts of the theory, and that they coincide. Two of the five are formal
+consequences of a third, and we say below which: the substantive content is the pencil
+description, the monodromy dichotomy and the corner.
+
+\begin{quote}
+\emph{For Construction A, and for every rank in the open strips, the following four sets are
+equal, and their common value is $\lociA$ on the first strip and $\lociB$ on the second:}
+\begin{enumerate}
+\item[(i)] \emph{the base locus of the pencil} --- the set where the two endpoint operations
+  of the strip already agree (Section~\ref{sec:pencil});
+\item[(ii)] \emph{the stationary set of the rank velocity} --- where
+  $\partial_r\bigl(a\,[r]\,b\bigr)$ vanishes (Section~\ref{sec:velocity});
+\item[(iii)] \emph{the locus of trivial rank-monodromy} --- the set of pairs whose germ,
+  continued in complex rank, comes back to itself (Section~\ref{sec:complexrank});
+\item[(iv)] \emph{the singular set of the rank inverse} --- the set where the map
+  $n \mapsto \{r : a\,[r]\,b = n\}$ fails to be a function (Section~\ref{sec:velocity}).
+\end{enumerate}
+\emph{The fifth description is the corner. The rank curve is $C^1$ at $r = 2$ on a curve
+$\corner \supsetneq \{(2,2)\}$, is $C^2$ there at exactly two points, and is $C^3$ ---
+equivalently real-analytic --- exactly at $(2,2) = \lociA \cap \lociB$
+(Section~\ref{sec:corner}).}
+\end{quote}
+
+The first description is the explanation, and it is what makes (ii) and (iv) formal. That the
+stationary set is the base locus is the pencil theorem itself, the velocity being a positive
+multiple of the base-locus defect; that the singular set of the rank inverse is the stationary
+set is the inverse function theorem. Descriptions (iii) and the corner are independent of the
+pencil and of each other, and they are what make $\loci$ an invariant rather than a
+coincidence of two formulas. Construction A is a \emph{pencil} of generators:
+an affine line $\Phi_t = (1-t)\Phi_0+t\Phi_1$ in the space of generators. For any such line
+the condition ``$\Phi$ is additive at $(a,b)$ with value $y$'' is linear in $\Phi$, so it
+holds at every member of the line as soon as it holds at two of them; the velocity of the
+induced operation is a positive multiple of a single defect, and its zero set is therefore the
+base locus, for every $t$, with no concavity, analyticity, end condition or domain hypothesis
+(Theorems~\ref{thm:pencil1} and~\ref{thm:pencil2}). Under a junction hypothesis that
+Construction A satisfies and that we state explicitly, the two strips combine
+(Theorem~\ref{thm:bothstrips}), and $2\,[r]\,2 = 4$ becomes the statement that $(2,2)$ lies in
+the base locus on both strips (Corollary~\ref{cor:twotwo}). It is not a coincidence of the
+endpoints; it is a fixed point of the rank flow.
+
+\subsection{What is proved here}
+
+Section~\ref{sec:prelim} fixes notation and proves $\lociA \cap \lociB = \{(2,2)\}$
+(Lemma~\ref{lem:intersection}). Section~\ref{sec:pencil} proves the pencil theorem on both
+strips, together with the two-defect identity behind it
+(Theorem~\ref{thm:twodefect}) and the fact that a pencil cannot wobble
+(Corollary~\ref{cor:nowobble}). Section~\ref{sec:velocity} gives the two closed forms
+\eqref{eq:V1}--\eqref{eq:V2} for the rank velocity, identifies its stationary set with
+$\loci$ (Corollary~\ref{thm:stationary}), proves that the sign of the velocity does not depend
+on the rank (Theorem~\ref{thm:signlaw}), and constructs the rank inverse, which has the
+rational closed form \eqref{eq:rankinv} and is $0/0$ exactly on $\loci$
+(Theorems~\ref{thm:rankinv}--\ref{thm:rankinv-rational}). Section~\ref{sec:corner} settles the
+smoothness of the rank curve at the junction (Theorems~\ref{thm:C1}--\ref{thm:C3}).
+Section~\ref{sec:complexrank} continues the rank into the complex plane and locates the branch
+points and the monodromy. Sections~\ref{sec:inverse}, \ref{sec:selfroot} and~\ref{sec:ladder}
+treat the inverse structure of the deformed operations, the self-roots, and the position of
+the rank-$r$ closed forms in the tower of elementary functions.
+Section~\ref{sec:rigidity} records what the locus data do \emph{not} determine,
+Section~\ref{sec:formal} what is machine-checked, and Section~\ref{sec:open} what is open.
+
+\subsection{What is not proved here}
+
+Two results of \cite{louderback2026a} are used and not reproved. The first is its
+characterization theorem (Theorem~4 there): a generator real-analytic on a neighbourhood of
+$[1,\infty)$ and satisfying both locus equations is $Ax+B\ln x$ on $[1,\infty)$, and is that
+on all of $\Rpos$ as soon as it is analytic on all of $\Rpos$. It is what selects
+Construction A, and it is the analytic ingredient in the pencil-theoretic statement at the end
+of Section~\ref{sec:pencil}. The second is its no-go theorem: a rank curve satisfying a mild
+regularity hypothesis and differentiable at $r = 2$ for every pair has tangent identically
+zero there. Construction A has non-zero tangents, so it must have a corner, and
+Section~\ref{sec:corner} says exactly where the corner is absent and where the no-go theorem's
+conclusion is instead realised.
+
+The distinction matters for reading Section~\ref{sec:pencil}: the pencil theorem is about a
+family already assumed affine in its parameter, so it explains the phenomenon without
+characterizing the family. Section~\ref{sec:rigidity} makes this precise by exhibiting
+$C^\infty$ non-pencil families on all of $\Rpos^2$ preserving both loci and having stationary
+set exactly $\lociA$ at every parameter (Theorems~\ref{thm:rigidity-false}
+and~\ref{thm:rigidity-B}): the locus data cannot replace analyticity.
+
+One result here is computer-assisted and is labelled as such in its statement --- the count of
+points at which the rank curve is twice differentiable at $r=2$ (Theorem~\ref{thm:C2}), with a
+ball-arithmetic certificate named in the adjacent remark. Statements verified only numerically
+appear as remarks and are never numbered: the component count of $\corner$, and in
+Section~\ref{sec:complexrank} the accumulation rate of the branch points.
+
+Finally, the scope. This is the third paper of a series: \cite{louderback2026a} proves the
+characterization and no-go theorems quoted above, and \cite{louderback2026b} runs the analogous
+programme one level down, for a deformed factorial interpolating the triangular numbers and the
+Gamma function. The third strip $r\in[3,4]$, its Koenigs coordinates, the super-root path,
+base-monotonicity and the third super-root belong to a fourth paper; this one stops at $r=3$.

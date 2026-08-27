@@ -58,17 +58,14 @@ Put $\Psi(q,y) := (1-q)\bigl(y-\Tri(x)\bigr)+q\bigl(\ln y-\ln\Gamma(x+1)\bigr) =
 real-analytic on $(0,1) \times \Rpos$. Identity (E) says $\Psi(q,y(q)) = 0$, and $\Psi(q,\cdot)$
 is a strictly increasing bijection onto $\R$, so $y(q)$ is its unique zero; since
 $\partial_{y}\Psi = \Phiq'(y) > 0$, the analytic implicit function theorem makes $y$
-real-analytic and gives
-$\frac{dy}{dq} = -\partial_{q}\Psi/\partial_{y}\Psi
-= \bigl[(y-\Tri)-(\ln y-\ln\Gamma(x+1))\bigr]/\Phiq'(y)$. The numerator collapses: writing
-$u := y-\Tri$ and $v := \ln y-\ln\Gamma(x+1)$, (E) reads $(1-q)u+qv = 0$, so
-$u-v = u/q = -v/(1-q)$, which is (M). As $q$, $1-q$ and $\Phiq'(y)$ are positive,
+real-analytic and gives $\frac{dy}{dq} = -\partial_{q}\Psi/\partial_{y}\Psi
+= \bigl[(y-\Tri)-(\ln y-\ln\Gamma(x+1))\bigr]/\Phiq'(y)$. The numerator collapses: with
+$u := y-\Tri$, $v := \ln y-\ln\Gamma(x+1)$, (E) reads $(1-q)u+qv = 0$, so
+$u-v = u/q = -v/(1-q)$, which is (M). As $q$, $1-q$, $\Phiq'(y)$ are positive,
 $\operatorname{sign}\frac{dy}{dq} = \operatorname{sign}u = -\operatorname{sign}v$, and
-Propositions~\ref{prop:sandwich} and~\ref{prop:invariant} locate that sign: $\Tri < y < \Gamma(x+1)$
-on $(0,1) \cup (3,\infty)$, $\Gamma(x+1) < y < \Tri$ on $(1,3)$, $u = v = 0$ at $x \in \{1,3\}$,
-and $\Tri(x) \le 0 < y$ on $(-1,0]$. Finally a continuous strictly monotone function on $(0,1)$
-is a bijection onto the interval between its endpoint limits, which are those of
-Proposition~\ref{prop:degen}.
+Propositions~\ref{prop:sandwich} and~\ref{prop:invariant} locate that sign. Finally a continuous
+strictly monotone function on $(0,1)$ is a bijection onto the interval between its endpoint
+limits, which are those of Proposition~\ref{prop:degen}.
 \end{proof}
 
 The sandwich holds for every $q$ at once, so $\Fq$ fails to move with $q$ exactly where the
@@ -84,24 +81,22 @@ $(0,1) \cup (3,\infty)$.
 \end{proposition}
 
 \begin{proof}
-($\Leftarrow$) If $\Tri(x) = \Gamma(x+1) =: c > 0$ then $y = c$ solves (E) for every $q$,
-and (E) has at most one solution because $\Phiq$ is injective.
-
-($\Rightarrow$) Suppose $\Fq(x) = y$ for all $q \in (0,1)$ with $y$ independent of $q$.
-Rewrite (E) as
-$(y - \Tri) + q\bigl[(\ln y - \ln\Gamma(x+1)) - (y - \Tri)\bigr] = 0$: it is affine in $q$
-and vanishes on $(0,1)$, hence identically. Its value at $q=0$ gives $y = \Tri(x)$, and then
-its slope gives $\ln y = \ln\Gamma(x+1)$, so $\Tri(x) = \Gamma(x+1)$. This is impossible for
+($\Leftarrow$) If $\Tri(x) = \Gamma(x+1) =: c > 0$ then $y = c$ solves (E) for every $q$, and
+(E) has at most one solution because $\Phiq$ is injective. ($\Rightarrow$) Suppose $\Fq(x) = y$
+for all $q \in (0,1)$ with $y$ independent of $q$. Rewritten as
+$(y - \Tri) + q\bigl[(\ln y - \ln\Gamma(x+1)) - (y - \Tri)\bigr] = 0$, (E) is affine in $q$ and
+vanishes on $(0,1)$, hence identically: its value at $q=0$ gives $y = \Tri(x)$, and then its
+slope gives $\ln y = \ln\Gamma(x+1)$, so $\Tri(x) = \Gamma(x+1)$. This is impossible for
 $x \in (-1,0]$, where $\Tri(x) \le 0 < y$; there are no invariant points there.
 
 For the root count, $\Tri$ and $\Gamma(\cdot+1)$ are positive on $(0,\infty)$, so
 $\Tri(x) = \Gamma(x+1)$ if and only if $\chi(x) = 0$, where
-$\chi(x) := \ln\Gamma(x+1) - \ln x - \ln(x+1) + \ln 2$. Differentiating twice gives
-$\chi''(x) = \psi'(x+1) + x^{-2} + (x+1)^{-2} > 0$ on $(0,\infty)$, the trigamma function
-$\psi'(x+1) = \sum_{n \ge 1}(x+n)^{-2}$ being positive. So $\chi$ is strictly convex there and
-its zero set has at most two points; it has the two zeros $\chi(1) = \ln\Gamma(2)-\ln1 = 0$ and
-$\chi(3) = \ln6-\ln6 = 0$. Hence the zero set is exactly $\{1,3\}$, and by strict convexity
-$\chi < 0$ on $(1,3)$ and $\chi > 0$ elsewhere on $(0,\infty)$.
+$\chi(x) := \ln\Gamma(x+1) - \ln x - \ln(x+1) + \ln 2$. Differentiating twice,
+$\chi''(x) = \psi'(x+1) + x^{-2} + (x+1)^{-2} > 0$ on $(0,\infty)$, so $\chi$ is strictly convex
+there and its zero set has at most two points; it has the two zeros
+$\chi(1) = \ln\Gamma(2)-\ln1 = 0$ and $\chi(3) = \ln6-\ln6 = 0$. Hence the zero set is exactly
+$\{1,3\}$, and by strict convexity $\chi < 0$ on $(1,3)$ and $\chi > 0$ elsewhere on
+$(0,\infty)$.
 \end{proof}
 
 So $\Fq(3) = 6$ is one of exactly two coincidences: apart from the trivial $\Fq(1) = 1$, it is
@@ -199,20 +194,13 @@ Proposition~\ref{prop:sandwich} gives $y \ge \Tri(x) > x^2/2$, whence
 $u := \frac{2y}{x^2}-1 \ge \frac1x > 0$ and $L = \ln(1+u)$. Upper bound: $L \ge \frac1x -
 \frac1{2x^2}$ and $\mu < \frac1{12x}$, so
 $R = \kappa(\mu-L) \le -\kappa\bigl(\frac{11}{12x}-\frac1{2x^2}\bigr) < 0$. Lower bound: the
-exact relation with $\ln y \ge \ln\Tri(x) \ge 2\ln x-\ln2$ and $\mu < \frac1{12x}$ gives
-\[
-\begin{aligned}
-  y - \frac{x^2}{2} \ &=\ \frac{x}{2} + \kappa\bigl[\ln\Gamma(x+1)-\ln y\bigr] \\
-  &\le\ \frac{x}{2} + \kappa\Bigl[\bigl(x-\tfrac32\bigr)\ln x - x + \tfrac12\ln(8\pi)
-        + \tfrac1{12x}\Bigr]
-  \ \le\ \frac{x}{2} + \kappa x\ln x ,
-\end{aligned}
-\]
-the last step because $-\tfrac32\ln x - x + \tfrac12\ln(8\pi) + \tfrac1{12x} < 0$ for
-$x \ge 3$. Dividing by $x^2/2$ gives $u \le \frac1x + \frac{2\kappa\ln x}{x}$, and since
-$\mu > 0$ and $L \le u$ we get
+exact relation of (1) with $\ln y \ge \ln\Tri(x) \ge 2\ln x-\ln2$ and $\mu < \frac1{12x}$ gives
+$y-\frac{x^{2}}2 = \frac x2+\kappa\bigl[\ln\Gamma(x+1)-\ln y\bigr]
+\le \frac x2+\kappa\bigl[(x-\tfrac32)\ln x-x+\tfrac12\ln(8\pi)+\tfrac1{12x}\bigr]
+\le \frac x2+\kappa x\ln x$, the last step because
+$-\tfrac32\ln x-x+\tfrac12\ln(8\pi)+\tfrac1{12x} < 0$ for $x \ge 3$. Dividing by $x^{2}/2$
+gives $u \le \frac1x+\frac{2\kappa\ln x}{x}$, and since $\mu > 0$ and $L \le u$,
 $R = \kappa(\mu-L) \ge -\kappa u \ge -\kappa\frac{1+2\kappa\ln x}{x}$.
-
 \end{proof}
 
 \begin{remark}[the expansion, and its non-uniformity in $q$]\label{sec:rem-stirling}

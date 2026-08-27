@@ -1,5 +1,7 @@
 # Degeneracy-locus preservation: one strip does not suffice under $C^\infty$ or half-plane analyticity; two strips characterize Construction A
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — this file uses $\mathcal L_2=\mathcal L_2^{+}=\{a^{\,b-1}=b,\ b>1\}$, the **upper half only** — widen it to $\mathcal L_2^{\mathrm{full}}$ before importing the symbol elsewhere (DEFINITIONS.md §3.3).
+
 **Card:** 617911f9 · **Date:** 2026-08-25 (rev. 2, after adversarial referee report)
 **Numerical verification:** `tests/test_characterization.py`
 **Sources:** `continuous_hyperoperation_framework_checkpoint.md` §15–25, §96–97; `review_2026-08-25.md` §2

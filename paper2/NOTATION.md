@@ -54,7 +54,11 @@ Hierarchy statements (2026-08 addition): `def:Fk lem:sign thm:hierA thm:hierB th
 rem:wrongorder rem:invariant2`
 (retired in the 2026-08 revision: `prop:fork1` and `prop:fold`, whose content is now unnumbered
 prose in `sec:forks`; do not reintroduce the labels.)
-Tables/figures: `tab:hyp tab:hypk fig:Fq`
+Tables/figures: `tab:hyp fig:Fq`
+(retired 2026-08-27: `tab:hypk`. The `p = 2` and `p = k+1` hypothesis tables are now one
+three-column table, `tab:hyp`, sited in `sec:main` — columns "Theorem 3.3 asks | at `p = 2`,
+`g = \Phiq` | at `p = k+1`, `g = g_k`" — and `sec:hier` refers to its right-hand column from
+`thm:hierA` and to it "one order lower" from `thm:hierD`. Do not reintroduce `tab:hypk`.)
 Equations: `eq:Fq eq:R eq:K eq:Rk eq:Kk` (the displays `(E)` in `sec:prop` and `(M)` in
 `prop:monoq` carry a `\tag` only, no label)
 
@@ -71,6 +75,33 @@ forks 1; formal 1.5; open 1.5. Total ≈ 24. (Revised 2026-08: the note was 17 p
 hierarchy section, `prop:monoq` and `rem:fold` were added. The hierarchy section overshoots the
 3–3.5 pp it was scoped at, because it carries five numbered statements with proofs, the MZ
 hypothesis table and two remarks; trim there first if length must come down.)
+
+**trimmed 2026-08-27 (consolidation).** Actual, from `build/main.aux` after the clean rebuild —
+first page of each section, so a section's length is the gap to the next entry:
+
+| section | before | after |
+|---|---|---|
+| front matter + `sec:intro` | 1–3 (3.0) | 1–3 (3.0) |
+| `sec:prelim` | 4 (1.0) | 4 (1.0) |
+| `sec:main` | 5–8 (4.0) | 5–8 (4.0) |
+| `sec:sharp` | 9–10 (2.0) | 9–10 (2.0) |
+| `sec:hier` | 11–15 (5.0) | 11–15 (5.0) |
+| `sec:prop` | 16–19 (4.0) | 16–18 (3.0) |
+| `sec:forks` | 20 (1.0) | 19 (1.0) |
+| `sec:formal` | 21–22 (2.0) | 20–21 (2.0) |
+| `sec:open` | 23 (1.0) | 22 (1.0) |
+| references | 24 (1.0) | 23 (1.0) |
+| **total** | **24** | **23** |
+
+The trim was compression only: no numbered statement was deleted and no hypothesis or conclusion
+was reworded. The proofs of `thm:hierA`, `thm:hierB`, `thm:hierD` and `prop:H4` are now
+`\begin{proof}[Proof sketch]`, each preceded by a `%` comment naming the full argument in
+`../theorems/` (Thm. A, Thm. B, Lem. D.0 + Thm. D of `deformed_hierarchy.md`; Prop. 4.4 of
+`deformed_factorial.md`) — a source comment, not a printed citation, because this note may not
+cite the `theorems/` files and `refs.bib` has no entry for them. `≤ 20 pp` was **not** reached:
+the remaining body is at the compression floor, and closing the last 3 pp would require either
+deleting numbered statements or shortening the sketches past the point where the paper still
+carries its own arguments. See the card 9458edd4 log (author `opus-consol-C`) for the options.
 
 ## Page-fit note (2026-08)
 `rem:fold` in `sec:forks` carries a `\looseness=-1` with an explanatory comment: it is what

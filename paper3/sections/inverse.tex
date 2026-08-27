@@ -1,0 +1,224 @@
+\section{Inverse structure: the group, deformed subtraction, and the identity profile}\label{sec:inverse}
+% Source: theorems/inverse_structure.md Secs. 1-4. (Sec. 5 belongs to \ref{sec:ladder}.)
+
+Throughout this section $q\in(0,1)$ is fixed unless stated otherwise. We use a feature of
+Construction A that has been implicit so far: the slots of the two strip operations differ in
+type. In $\Aq(a,b)$ both arguments are carrier points; in $\Mq(a,b)$ the first is a carrier
+point and the second a real scalar, any $b\in\R$ being allowed, with $\Mq(a,b)>0$ always.
+Almost everything below follows from that change of type at rank $2$.
+
+% Source: inverse_structure.md Thm. 1.1 (the group).
+\begin{theorem}\label{thm:group}
+For every $q\in(0,1]$ the pair $(\Rpos,\Aq)$ is an abelian group and
+$\Phiq:(\Rpos,\Aq)\to(\R,+)$ is a group isomorphism, with neutral element $\eq=\Phiq^{-1}(0)$
+and inverse map $\iq(b)=\Phiq^{-1}(-\Phiq b)$. For $q\in(0,1)$,
+\[
+  \eq=\frac{\W(\alq)}{\alq},\qquad \iq(b)=\frac{\W\bigl(\alq\,b^{-1}e^{-\alq b}\bigr)}{\alq};
+\]
+at $q=1$ both displays are of the form $0/0$ and are replaced by $\Phi_1=\ln$, $e_1=1$ and
+$\iota_1(b)=1/b$, the theorem becoming $(\Rpos,\times)\cong(\R,+)$.
+\end{theorem}
+
+\begin{proof}
+$\Phiq$ is a bijection $\Rpos\to\R$ for $q\in(0,1)$, and $\ln$ is one at $q=1$; $\Aq$ transports
+$+$ along it, and transport along a bijection is a group structure whose neutral element and
+inverse are the images of $0$ and $-\Phiq b$. For the closed forms,
+$\Phiq^{-1}(s)=\W(\alq e^{s/q})/\alq$ with $s=-(1-q)b-q\ln b$, which needs $q<1$.
+\end{proof}
+
+% Source: inverse_structure.md Thm. 1.2 (inverse = the (-1)-st scalar multiple).
+\begin{theorem}\label{thm:iota}
+For all $b>0$ and $q\in(0,1)$, $\ \iq(b)=\Mq(b,-1)=b\,[2{+}q]\,(-1)$.
+\end{theorem}
+
+\begin{proof}
+$\Phiq(\Mq(b,-1))=-\Phiq(b)=\Phiq(\iq b)$, and $\Phiq$ is injective on $\Rpos$ while
+$\Mq(b,-1)>0$.
+\end{proof}
+
+This is the content of the classical $-b=b\cdot(-1)$, one rank down, and the first case of the
+pattern of Theorem \ref{thm:pattern1}.
+
+% Source: inverse_structure.md Def. 1.3 (deformed subtraction) and Thm. 1.4 (endpoints).
+\begin{definition}\label{def:dsub}
+\emph{Deformed subtraction} is
+\[
+  a\dsub b:=\Aq\bigl(a,\iq(b)\bigr)=\Phiq^{-1}\bigl(\Phiq a-\Phiq b\bigr)
+  =\frac{\W\bigl(\alq\,\tfrac ab\,e^{\alq(a-b)}\bigr)}{\alq},
+\]
+a real-analytic map $\Rpos\times\Rpos\to\Rpos$; we write $a\,[-(1{+}q)]\,b:=a\dsub b$. The
+source calls this $S_q$, a symbol reserved in \S\ref{sec:selfroot} for an unrelated function.
+\end{definition}
+
+\begin{remark}\label{rem:dsub-endpoints}
+At $q=1$, $a\ominus_1b=a/b$. As $q\to0^{+}$ the value tends to $\max(a-b,0)$, truncated
+subtraction, not subtraction; the limit value $0$ is outside the carrier and the convergence
+cannot be uniform, the branch $a<b$ decaying like $e^{-c/q}$ against $O(q\ln\tfrac1q)$ for
+$a>b$. At $q=0$ exactly, $(\Rpos,A_0)$ is a cancellative commutative semigroup without neutral
+element or inverses, while for every $q>0$ it is a group; the term $q\ln x$ is what extends the
+range of $\Phiq$ to all of $\R$. Under $\Phiq$ the negative half-line is $(0,\eq)$, so the
+``negative numbers'' of rank $1+q$ are that interval, and $a\dsub b<\eq$ iff $a<b$.
+\end{remark}
+
+% Source: inverse_structure.md Thm. 2.1 (four cancellation laws) and Cor. 2.2 (scalar monoid).
+\begin{theorem}\label{thm:cancellation}
+Let $q\in(0,1)$, $a,b>0$ and $s,t\in\R$. Then
+\[
+  \bigl(\Aq(a,b)\bigr)\dsub b=a,\quad \Aq\bigl(a\dsub b,b\bigr)=a;\qquad
+  \Mq\bigl(\Mq(a,b),1/b\bigr)=a\ \ (b\neq0);
+\]
+\[
+  \frac{\Phiq\bigl(\Mq(a,b)\bigr)}{\Phiq(a)}=b\ \ (a\neq\eq);\qquad
+  \Mq\bigl(\Mq(a,s),t\bigr)=\Mq(a,st),\quad \Mq(a,1)=a .
+\]
+Consequently, with $m_s(x):=\Mq(x,s)$, one has $m_s\circ m_t=m_{st}$ and $m_1=\mathrm{id}$, so
+$s\mapsto m_s$ is an injective monoid homomorphism $(\R,\cdot)\to(\mathrm{Maps}(\Rpos,\Rpos),
+\circ)$; $m_s$ is a bijection of $\Rpos$ exactly for $s\neq0$, with inverse $m_{1/s}$, while
+$m_0\equiv\eq$ is constant. Thus $\{m_s\}_{s\neq0}\cong(\R^{\times},\cdot)$ is a group and the
+full family is a monoid with one non-invertible element.
+\end{theorem}
+
+\begin{proof}
+Each identity is one line in generator coordinates, by injectivity of $\Phiq$:
+$(\Phiq a+\Phiq b)-\Phiq b=\Phiq a$; $\tfrac1b\cdot b\,\Phiq a=\Phiq a$;
+$\Phiq(\Mq(a,b))=b\,\Phiq a$ with $\Phiq a\neq0$; and
+$\Phiq(\Mq(\Mq(a,s),t))=ts\,\Phiq a$, which is the homomorphism property. Injectivity of
+$s\mapsto m_s$ follows since $m_s(x)=m_t(x)$ at any $x\neq\eq$ forces $s=t$.
+\end{proof}
+
+Most of these are machine-checked; see \S\ref{sec:formal}. The scalar action is the axiom that
+the characterization theorem of \cite{louderback2026a} isolates as singling out
+$\Phi^{-1}(b\,\Phi(a))$, and it is why the pattern below fails one strip up: a monoid action
+has no inverse elements for the points it acts on.
+
+% Source: inverse_structure.md Prop. 2.3 (both inverses at rank 2+q).
+\begin{proposition}\label{prop:twoinverses}
+Fix $q\in(0,1)$ and $a,y>0$. For $b\neq0$ the equation $\Mq(x,b)=y$ has the unique solution
+$y\oslash_{\!L}b:=\Mq(y,1/b)$ in $\Rpos$, and for $b=0$ it has no solution when $y\neq\eq$ and
+every solution when $y=\eq$. For $a\neq\eq$ the equation $\Mq(a,x)=y$ has the unique real
+solution $y\oslash_{\!R}a:=\Phiq(y)/\Phiq(a)$, and for $a=\eq$ it has no solution when
+$y\neq\eq$ and every real solution when $y=\eq$. The two have different types,
+$\oslash_{\!L}:\Rpos\times\R^{\times}\to\Rpos$ and $\oslash_{\!R}:\Rpos\times\Rpos\to\R$, so
+they are not comparable as functions; the comparable objects are the formulas
+$\Phiq^{-1}(\Phiq y/b)$ and $\Phiq y/\Phiq b$, which agree identically at $q=0$, both being
+$y/b$, and at no $q\in(0,1]$.
+\end{proposition}
+
+\begin{proof}
+$\Mq(x,b)=y$ says $b\,\Phiq x=\Phiq y$, solvable exactly when $b\neq0$ or $\Phiq y=0$, and then
+$x=\Mq(y,1/b)$; the second statement is the same equation solved for the scalar. For the last
+clause, $\Phiq^{-1}(\Phiq y/b)$ lands in $\Rpos$ always, whereas $\Phiq y/\Phiq b$ is unbounded
+near $b=\eq$.
+\end{proof}
+
+The pattern this section is named for is the proposal
+$a\,[-n]\,b=a\,[n]\bigl(b\,[n{+}1]\,(-1)\bigr)$: to undo an operation of rank $n$, apply it to
+the $(-1)$-st multiple of $b$ one rank up. At the bottom of the first strip it is a theorem.
+
+% Source: inverse_structure.md Thm. 2.4 (the pattern at n = 1+q).
+\begin{theorem}\label{thm:pattern1}
+For every $q\in(0,1)$ and $a,b>0$,
+\[
+  a\,[-(1{+}q)]\,b=a\dsub b=\Aq\bigl(a,\Mq(b,-1)\bigr)=a\,[1{+}q]\bigl(b\,[2{+}q]\,(-1)\bigr),
+\]
+and $\Mq(b,-1)=\iq(b)$ is the unique $c\in\Rpos$ with $\Aq(a,c)=a\dsub b$ for one, equivalently
+for every, $a$.
+\end{theorem}
+
+\begin{proof}
+Definition \ref{def:dsub} and Theorem \ref{thm:iota}; uniqueness because $\Aq(a,\cdot)$ is
+injective. Specialising $q\to0$ gives $a-b=a+b\cdot(-1)$ and $q\to1$ gives $a/b=a\cdot b^{-1}$.
+\end{proof}
+
+One strip up the pattern breaks, and the failure can be computed exactly. The correction the
+pattern asks for is the single number
+\[
+  c_q(b) := \frac{\Phiq(1)}{\Phiq(b)} = \frac{1-q}{\Phiq(b)} > 0 \qquad (b>\eq),
+\]
+and everything below is a statement about $c_q(b)$ and the second strip. Here $a_+(q)$ is the
+Construction-A quantity determined by $\Phiq(a_+(q)) = (1-q)+q/e$; it increases from $1$ to
+$e^{1/e}$ as $q$ runs over $(0,1)$.
+
+% Source: inverse_structure.md Thm. 2.5 (correction term at n = 2+q), Thm. 2.6 (exact failure),
+% Thm. 2.7 (no correction whatsoever fixes the second slot).
+\begin{theorem}\label{thm:pattern2}
+Let $q\in(0,1)$, let $\eq<b<a_+(q)$ with $b\neq1$, and let $a>0$. Then $c_q(b)=1/b$ if and only
+if $b=1$; so, writing $P_q(a,b):=\Mq\bigl(a,c_q(b)\bigr)$ for the value the pattern proposes for
+$a\,[-(2{+}q)]\,b$,
+\[
+  P_q(a,b)=\Mq\bigl(1,\ a\oslash_{\!R}b\bigr),\qquad \Mq(1,t)=\Phiq^{-1}\bigl((1-q)t\bigr),
+\]
+and consequently $P_q(a,b)\neq a\oslash_{\!R}b$ for every $q\in(0,1)$ and every $a\neq\eq$,
+while $P_q(a,b)=a\oslash_{\!L}b$ would force $b=1$: the pattern returns neither inverse of
+Proposition \ref{prop:twoinverses}. No information is destroyed, since $\Mq(1,\cdot):\R\to\Rpos$
+is a bijection for every $q\in(0,1)$, so $P_q(a,b)$ determines $a\oslash_{\!R}b$. Moreover, for
+fixed $q\in(0,1)$ there is no function $\beta:\Rpos\to\R$ with
+$\Mq\bigl(a,\beta(y)\bigr)=y\oslash_{\!R}a$ for all $y>0$ and all $a\in\Rpos\setminus\{\eq\}$.
+\end{theorem}
+
+\begin{proof}
+$\Phiq(b)>\Phiq(\eq)=0$, so $c_q(b)>0$, and $(1-q)/\Phiq(b)=1/b$ says $q\ln b=0$. Then
+$\Phiq(P_q(a,b))=c_q(b)\Phiq(a)=\Phiq(1)(a\oslash_{\!R}b)$, both sides in $\Rpos$ where $\Phiq$
+is injective; $\Mq(1,t)\equiv t$ would force $q\ln t\equiv0$, and $\Mq(a,c_q(b))=\Mq(a,1/b)$
+with $\Phiq(a)\neq0$ would force $c_q(b)=1/b$, excluded. Bijectivity of $\Mq(1,\cdot)$ is that
+of $\Phiq^{-1}\circ((1-q)\cdot)$. The last clause has two obstructions: the left side is in
+$\Rpos$ for every $a,\beta$ while the right side is negative when $y<\eq<a$; and $a\to\eq$ at
+fixed $y\neq\eq$ sends $\Phiq^{-1}(\beta(y)\Phiq a)\to\eq$ while $|\Phiq y/\Phiq a|\to\infty$.
+\end{proof}
+
+\begin{remark}\label{rem:typed}
+The failure is typed. At rank $1+q$ both arguments are carrier points and the inverse of $b$ is
+again one, so ``replace $b$ by its inverse element'' is available; at rank $2+q$ the second
+argument is a scalar, the correct inverses leave the operation, and the pattern's insistence on
+landing back in the carrier costs exactly one application of $\Mq(1,\cdot)$. That map is
+invertible for $q<1$ and constant at $q=1$, where $P_1(a,b)=1$: the classical collapse $a^{0}=1$
+is the endpoint of a defect present, and measurable, at every $q>0$.
+\end{remark}
+
+% Source: inverse_structure.md Def. 3.1, Thm. 3.2 (the identity profile), Prop. 3.3 (no rank-0
+% operation of either strip form).
+For a rank $r$ at which $[r]$ is defined and an admissible $a$, let
+$\mathcal I_r(a):=\{x:a\,[r]\,x=a\}$, the right-neutral element seen from $a$. Sampled at
+integer ranks with $a=2$ this gives $2,0,1,1,1,\dots$, whose first entry is a convention and
+whose step from $0$ to $1$ looks like a jump. It is not one.
+
+\begin{theorem}\label{thm:profile}
+Let $q\in(0,1)$. For every $a>0$, $\mathcal I_{1+q}(a)=\{\eq\}$ and $a\dsub a=\eq$; in
+particular $2\,[-(1{+}q)]\,2=\eq$, independently of the base. Here $\eq=e^{-\W(\alq)}$, and
+$q\mapsto\eq$ is a real-analytic, strictly increasing bijection of $(0,1)$ onto $(0,1)$, with
+$\eq\to0$ as $q\to0^{+}$ and $\eq\to1$ as $q\to1^{-}$. For $a\neq\eq$,
+$\mathcal I_{2+q}(a)=\{1\}$ and $a\oslash_{\!R}a=1$, while $\mathcal I_{2+q}(\eq)=\R$. At
+integer ranks
+$\mathcal I_1(a)=\{0\}$, $\mathcal I_2(a)=\{1\}$, $\mathcal I_3(a)=\{1\}$ for $a\neq1$, and
+$\mathcal I_4(a)=\{1\}$.
+\end{theorem}
+
+\begin{proof}
+$\Aq(a,x)=a$ says $\Phiq x=0$, so $x=\eq$, and $a\dsub a=\Phiq^{-1}(0)$. From
+$\W(\alq)e^{\W(\alq)}=\alq$ we get $\W(\alq)/\alq=e^{-\W(\alq)}$; on $(0,1)$, $\alq$ is a
+real-analytic strictly decreasing bijection onto $(0,\infty)$ and $\W$ is real-analytic and
+strictly increasing with $\W(0^{+})=0$, $\W(+\infty)=+\infty$. Next, $\Mq(a,x)=a$ says
+$x\,\Phiq a=\Phiq a$; divide by $\Phiq a\neq0$, and if $\Phiq a=0$ every $x$ works. The integer
+cases are one line each, and are computed directly rather than as limits, a limit of solution
+sets not being a proof about the endpoint solution set --- though here the limits agree.
+\end{proof}
+
+\begin{remark}\label{rem:profile-reading}
+The discrete profile is the integer sampling of a curve with no jump in it: between ranks $1$
+and $2$ it is the single continuous, strictly increasing, real-analytic arc $q\mapsto\eq$ from
+$0$ to $1$, and from rank $2$ onwards it is identically $1$. Below rank $2$ the second argument
+is a carrier point, so the neutral element is whatever $\Phiq$ sends to $0$ and it moves with
+$q$; at and above rank $2$ it is a scalar or a height, and $1$ is the neutral element of the
+acting monoid of Theorem \ref{thm:cancellation}. The profile is a diagnostic for the change of
+type: non-constant exactly on the strip where the operation is a group law. Rank $0$ lies
+outside the construction --- no generator satisfies $\Phi^{-1}(\Phi a+\Phi b)=b+1$ or
+$\Phi^{-1}(b\,\Phi a)=b+1$ --- so the entry $2$ is a reading, not a theorem.
+\end{remark}
+
+\begin{remark*}
+The third strip is deferred. For $\eq<b<a_+(q)$ the number $c_q(b)$ above is exactly
+$b\,[3{+}q]\,(-1)$ for the rank-$(3{+}q)$ operation obtained by Koenigs linearization of the
+base map $\Mq(b,\cdot)$; that operation, the failure of the exponent law at rank $3{+}q$, and
+the third super-root are the subject of a companion paper, and no statement of the present one
+depends on them.
+\end{remark*}

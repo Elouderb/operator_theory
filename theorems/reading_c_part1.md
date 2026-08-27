@@ -1,5 +1,7 @@
 # Reading C, part 1: the difference cocycle and what the hypothesis actually buys
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — $\mathcal L_2$ is **not used** in this file.
+
 **Card:** 035e899b · sub-task T1 (theory) · **Date:** 2026-08-25
 **Reads:** `theorems/characterization.md` §2 (Prop. 1), §4 (Thm. 2), §7.1 (open problem 1)
 

@@ -1,5 +1,7 @@
 # Complex rank on the first two strips: branch points, the principal domain $D(a,b)$, the monodromy dichotomy, and the corner-free points
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — this file uses $\mathcal L_2=\mathcal L_2^{\mathrm{full}}=\{(a,b)\in X^2:a^b=ab\}$, the **full** zero set (both branches and the line $b=1$).
+
 **Card:** 97c1d019 · **Date:** 2026-08-26 · **Author:** opus-complexrank-thm
 **Proves:** the candidate statement (a)–(d) of `research/feasibility_complex_rank.md` §7 (card 946b86ef, verdict GO).
 **Sources.** `research/feasibility_complex_rank.md` (all; T1–T9, the two recorded corrections in its §0, and the
@@ -54,7 +56,7 @@ curve $\Gamma=\{L_u=R_v\}$, which strictly contains $\mathcal L_1\cap\mathcal L_
 exactly the parenthetical of `rank_velocity.md` Prop. 3.2, here made explicit (Thm. 5.4, with its two components tabulated). What is true only at $(2,2)$ is that both derivatives **vanish** — which is the statement
 that meets `no_go.md` Theorem 1 (Cor. 5.10). Beyond that, §5.3 is new: closed forms for the two one-sided
 *second* derivatives, and the fact that the corner is $C^2$ at **exactly two** points of $(0,\infty)^2$
-(point count **[NUMERICAL]**; see Thm. 5.5, §5.4 and §6.1), namely $(2,2)$ and
+(point count **[PROVED (computer-assisted)]** — certified in §5.4′, Thm. 5.6g; see also Thm. 5.5 and §5.4), namely $(2,2)$ and
 $(a_2,b_2)=(0.3632487581858842\ldots,\ 1.2964448947266986\ldots)$, and $C^3$ (indeed $C^\omega$) at
 $(2,2)$ only — the last by the closed form $c_3=\tfrac{4(p-1)^5(2p+1)}{3p^2}\ne0=d_3$ on the second
 $C^2$ branch (Thm. 5.6), so it needs no numerical input.
@@ -193,7 +195,9 @@ q_k=\frac{s}{2\pi i k}\Bigl(1+O\bigl(\tfrac{\ln|k|}{|k|}\bigr)\Bigr),\qquad
 *and $\arg q_k\to\mp\pi/2$. In particular $q_k\to0$: the branch points accumulate at $q=0$, and only there
 (the $q_k$ have no other finite accumulation point).*
 
-*Proof.* The asymptotic form of $W_k$ is Corless et al. 1996 eq. (4.20) **[CITED]**:
+*Proof.* The asymptotic form of $W_k$ is Corless et al. 1996 eq. (4.20) **[CITED]** (quoted in the
+authors' corrected form; the published equation carries a typographical error — see
+`literature/citation_verification.md` §7):
 $W_k(\zeta)=L_1+2\pi ik-L_2+o(1)$ with $L_1=\ln\zeta$, $L_2=\ln(L_1+2\pi ik)$; for fixed $\zeta\ne0$ and
 $|k|\to\infty$ this is $2\pi ik-\ln(2\pi ik)+\ln\zeta+o(1)=2\pi ik\bigl(1+O(\ln|k|/|k|)\bigr)$. Substituting
 into (BP-A), $q_k=s/(s+W_k)=s/\bigl(2\pi ik(1+O(\ln|k|/|k|))\bigr)$, whence the boxed rate and
@@ -742,14 +746,15 @@ the component count; the defining equation and the "strictly contains" are **[PR
 is in $\Gamma$ and not in $\mathcal L_1$ (where $L_u=0$). This is exactly the parenthetical of
 `rank_velocity.md` Prop. 3.2 — sharpening (S3). $\blacksquare$
 
-**Theorem 5.5 ($C^2$: exactly two points) [PROVED, with the point count NUMERICAL].** *$r\mapsto a[r]b$ is
+**Theorem 5.5 ($C^2$: exactly two points) [PROVED (computer-assisted)] — the point count is certified in §5.4′ (Thm. 5.6g).** *$r\mapsto a[r]b$ is
 twice differentiable at $r=2$ iff $c_1=d_1$ and $c_2=d_2$, iff*
 
 $$L_u=R_v=\lambda\quad\text{and}\quad \lambda\bigl(2(p-1)^2+\lambda\bigr)=0 .$$
 
 *Hence either $\lambda=0$ — which with $c_1=\lambda=0$ forces $p=s$ **and** $a^b=ab$, i.e.
-$(a,b)\in\mathcal L_1\cap\mathcal L_2=\{(2,2)\}$ — or $\lambda=-2(p-1)^2$ together with $c_1=\lambda$. A
-global grid scan of $(0,60]^2$ (group 7) finds exactly one solution of the second kind:*
+$(a,b)\in\mathcal L_1\cap\mathcal L_2=\{(2,2)\}$ — or $\lambda=-2(p-1)^2$ together with $c_1=\lambda$. The second
+kind has **exactly one** solution — proved in §5.4′ (Lem. 5.6c–5.6e + Prop. 5.6f, certificate: group 9);
+the original global grid scan of $(0,60]^2$ (group 7) locates it:*
 
 $$\boxed{\ (a_2,b_2)=\bigl(0.363248758185884\ldots,\ 1.2964448947267\ldots\bigr),\quad
 L_u=R_v=-0.5598259013\ldots,\quad p=0.4709319981\ldots\ }$$
@@ -825,7 +830,7 @@ and $R_v=-2(p-1)^2$ (transcendental). For the first: $p(p-s)+2(p-1)^2=p^2-ps+2p^
 substituting $p=ab$, $s=a+b$ and collecting in $b$, $3a^2b^2-a^2b-ab^2-4ab+2=b^2(3a^2-a)-b(a^2+4a)+2$,
 whose roots are $b_\pm(a)$. For the second: $R_v+2(p-1)^2=h_\pm(a)$ once $b=b_\pm(a)$. $\blacksquare$
 
-**Corollary 5.6b (evidence for "exactly two") [NUMERICAL].** *Scanning $a\in[10^{-8},10^{8}]$ on $8001$
+**Corollary 5.6b (evidence for "exactly two") [NUMERICAL; superseded by §5.4′, Thm. 5.6g, which proves it].** *Scanning $a\in[10^{-8},10^{8}]$ on $8001$
 log-spaced points (group 7): branch $b_-$ has **exactly one** sign change of $h_-$, refining to*
 
 $$a_2=0.363248758185884207\ldots,\qquad b_2=b_-(a_2)=1.29644489472669865\ldots,$$
@@ -833,12 +838,76 @@ $$a_2=0.363248758185884207\ldots,\qquad b_2=b_-(a_2)=1.29644489472669865\ldots,$
 *and branch $b_+$ (real and positive only for $a\gtrsim0.3342$) has **none**, with $h_+>0$ throughout
 (e.g. $h_+=473.4$ at $a=a_2$, $85.97$ at $a=0.4$, $1.31$ at $a=1$, $2.00$ at $a=2$).*
 
-**What would make this a proof.** One needs: (i) $h_+>0$ on its whole domain, and (ii) $h_-$ has exactly
+**What would make this a proof** — carried out in §5.4′ below. One needs: (i) $h_+>0$ on its whole domain, and (ii) $h_-$ has exactly
 one zero. Both are one-variable statements about explicit elementary functions, of exactly the kind
 `rank_velocity.md` Lem. 2.5 already carries out for $g(t)=(\tfrac1t-1)\ln(1+t)+\ln t$ (monotone up, then
 monotone down, unique crossing). This is a strictly better route than the grid scan of $(0,60]^2$ that
 Thm. 5.5 currently rests on, and it is the recommended way to close the first **[OPEN]** item of §6.1.
 *(Due to the referee; reproduced here independently.)*
+
+### 5.4′ The count **is** two: a certified one-variable analysis (closes §6.1's first [OPEN])
+
+Throughout, $p=ab$, $s=a+b$, and — by Prop. 5.6a — the second $C^2$ branch is
+$\{L_u=-2(p-1)^2\}\cap\{R_v=-2(p-1)^2\}$, the first condition being the quadratic
+$Q_a(b):=a(3a-1)\,b^2-a(a+4)\,b+2=0$.
+
+**Lemma 5.6c (the two algebraic branches, rationalised) [PROVED].** *Put*
+$$P(a):=a^3+8a^2-8a+8,\qquad \Delta(a):=a\,P(a)=\bigl(a^2+4a\bigr)^2-8\bigl(3a^2-a\bigr).$$
+*Then for every $a>0$:*
+
+1. **$P(a)\ge6$ and $\Delta(a)>0$.** *The identity $P(a)-8\bigl(1-a+a^2\bigr)=a^3$ gives, for every $a\ge0$,*
+   $$P(a)=a^3+8\Bigl(\bigl(a-\tfrac12\bigr)^2+\tfrac34\Bigr)\ \ge\ 6 .$$ *Hence $\Delta>0$ on $(0,\infty)$: **the discriminant never vanishes and the two branches never meet.***
+2. **The branch $b_-$ is regular everywhere** (it is the smaller root only for $a>\tfrac13$; for $a<\tfrac13$ it is the larger, and the only positive, root). *Rationalising the numerator,*
+$$b_-(a)=\frac{(a^2+4a)-\sqrt{\Delta(a)}}{2a(3a-1)}=\boxed{\ \frac{4}{a^2+4a+\sqrt{a\,(a^3+8a^2-8a+8)}}\ }$$
+   *— manifestly real-analytic and **positive on all of $(0,\infty)$**, with no exception at $a=\tfrac13$ (there $Q_a$ degenerates to the linear $-\tfrac{13}9b+2$, whose single root $b=\tfrac{18}{13}$ is exactly $b_-(\tfrac13)$).*
+3. **The upper branch is positive exactly on $(\tfrac13,\infty)$.** *$b_+(a)=\dfrac{(a^2+4a)+\sqrt{\Delta(a)}}{2a(3a-1)}$. For $a>\tfrac13$ the quadratic has $A_2=a(3a-1)>0$, product of roots $2/A_2>0$ and sum $(a+4)/(3a-1)>0$, so $0<b_-<b_+$. For $a<\tfrac13$ the product is $<0$: one root is negative, and since $\Delta>(a^2+4a)^2$ there, it is the "$+$" root — so $b_+(a)<0$ and only $b_-$ survives in the open quadrant. At $a=\tfrac13$, $b_+$ is not defined (degree drop).*
+4. **Useful two-sided bounds.** *$\sqrt{\Delta}\le a^2+4a\iff a\ge\tfrac13$ (it reduces to $8a\le24a^2$), and $\sqrt\Delta\ge a^2$ always (it reduces to $8a(a^2-a+1)\ge0$), so*
+$$a\ge\tfrac13:\quad \frac{2}{a^2+4a}\ \le\ b_-(a)\ \le\ \frac{2}{a^2+2a};\qquad
+0<a\le\tfrac45:\quad b_-(a)\ \ge\ \frac{4}{a^2+4a+2\sqrt{2a}},\quad b_-(a)\le\sqrt{\frac{2}{a(1-a)}}\,,$$
+   *the last two from $P\le8$ ($\iff a^2+8a\le8$, true for $a\le\tfrac45$) resp. $P\ge8(1-a)$ ($\iff a^3+8a^2\ge0$, always). Also $b_+(a)\ge\dfrac{a+4}{2(3a-1)}$ for $a>\tfrac13$ (drop $\sqrt\Delta\ge0$).* $\blacksquare$
+
+**Definition 5.6d.** *The remaining (transcendental) condition, restricted to each branch, is the single-variable function of Prop. 5.6a — equivalently $R_v-L_u$, i.e. the defining function of $\Gamma$ (Thm. 5.4) —*
+$$\boxed{\ g_\pm(a):=\bigl(b_\pm(a)-1\bigr)\ln a-\ln b_\pm(a)+2\bigl(a\,b_\pm(a)-1\bigr)^2\ },\qquad
+\operatorname{dom}g_-=(0,\infty),\quad \operatorname{dom}g_+=\bigl(\tfrac13,\infty\bigr).$$
+*Both are real-analytic on their (open) domains: $\Delta>0$ and $b_\pm>0$ there, and $a>0$. No further points need be excluded. In particular $a=1$ is **not** degenerate ($g_-(1)=\ln2+\tfrac12>0$, $g_+(1)=2-\ln2>0$), and the two points where $b_\pm=1$ — namely $b_-(\tfrac12)=1$ and $b_+(2)=1$, the two roots of $Q_a(1)=2a^2-5a+2=(2a-1)(a-2)$ — are **not** roots of $g_\pm$: there $\lambda=(b-1)\ln a-\ln b=0$ while the branch requires $\lambda=-2(p-1)^2$, which equals $-\tfrac12$ resp. $-2$; indeed $g_-(\tfrac12)=\tfrac12$, $g_+(2)=2$. (This is the only place where the two alternatives of Thm. 5.5, $\lambda=0$ and $\lambda=-2(p-1)^2$, could have collided; they do not, because $p\ne1$ at both points.)*
+
+**Lemma 5.6e (the four tails, with explicit thresholds) [PROVED].**
+$$\textbf{(T1)}\ \ g_-(a)\le-\tfrac{237}{100}<0\ \ \text{on }(0,\tfrac18];\qquad
+\textbf{(T2)}\ \ g_-(a)\ \ge\ \ln\tfrac a2\ \ge\ \ln\tfrac32>0\ \ \text{on }[3,\infty);$$
+$$\textbf{(T3)}\ \ g_+(a)\ \ge\ \tfrac{4}{5}>0\ \ \text{on }(\tfrac13,\tfrac25];\qquad
+\textbf{(T4)}\ \ g_+(a)\ \ge\ 2\bigl(\tfrac a3-1\bigr)^2-\ln a\ \ge\ 2-\ln6>\tfrac15\ \ \text{on }[6,\infty).$$
+
+*Proof.* **(T1)** For $a\le\tfrac18$: Lem. 5.6c(4) gives $b_-(a)\ge4/(a^2+4a+2\sqrt{2a})$, whose right side is decreasing, so $b_-\ge4/(\tfrac1{64}+\tfrac12+1)=\tfrac{256}{97}$ and $b_--1\ge\tfrac{159}{97}$; also $\ln a\le-\ln8$, so $(b_--1)\ln a\le-\tfrac{159}{97}\ln 8<-3.40856$. Next $-\ln b_-\le-\ln\tfrac{256}{97}<-0.97046$. Finally $p=ab_-\le\sqrt{2a/(1-a)}\le\sqrt{2/7}<1$, so $0<(p-1)^2<1$ and $2(p-1)^2<2$. Summing, $g_-<-3.40856-0.97046+2<-2.379<-2.37$. (Referee round 2 corrected the rounding: the chain delivers $-2.379$, not $-2.38$; only $g_-<0$ is used downstream.)
+**(T2)** For $a\ge3$: $b_-\le 2/(a^2+2a)\le\tfrac2{15}<1$, so $(b_--1)\ln a\ge-\ln a$ (as $b_->0$, $\ln a>0$) and $-\ln b_-\ge\ln\frac{a^2+2a}2\ge\ln\frac{a^2}2$; with $2(p-1)^2\ge0$, $g_-\ge\ln\frac{a^2}{2}-\ln a=\ln\frac a2$.
+**(T3)** For $\tfrac13<a\le\tfrac25$: $b_+\ge\frac{a+4}{2(3a-1)}\ge\frac{4.4}{2\cdot0.2}=11$ (the bound is decreasing in $a$). Since $a\ge\tfrac13$, $\ln a\ge-\ln3$ and $p-1\ge\tfrac b3-1>0$, so with $b:=b_+\ge11$,
+$g_+\ \ge\ \varphi(b):=2\bigl(\tfrac b3-1\bigr)^2-(b-1)\ln3-\ln b$. Now $\varphi(11)=\tfrac{128}9-10\ln3-\ln11>0.838$ and $\varphi'(b)=\tfrac49(b-3)-\ln3-\tfrac1b\ge\tfrac{32}9-\ln3-\tfrac1{11}>2.3>0$ for $b\ge11$, so $\varphi>0.838$ there.
+**(T4)** For $a\ge6$: $Q_a(1)=2a^2-5a+2=(2a-1)(a-2)>0$ and $Q_a(\tfrac13)=2-\tfrac{13a}9<0$, so (with $A_2>0$) $\tfrac13$ separates the roots and $1$ lies outside: $b_-<\tfrac13<b_+<1$. Hence $(b_+-1)\ln a\ge-\ln a$, $-\ln b_+>0$, and $p=ab_+>\tfrac a3\ge2$, giving $g_+\ge2(\tfrac a3-1)^2-\ln a$; that expression is $2-\ln6>0.208$ at $a=6$ and has derivative $\tfrac43(\tfrac a3-1)-\tfrac1a>0$ for $a\ge6$. $\blacksquare$
+
+**Proposition 5.6f (the compact middles) [PROVED (computer-assisted)].** *Let $W:=[\tfrac9{25},\tfrac{37}{100}]=[0.36,0.37]$. With `arb` ball arithmetic at $256$ bits (python-flint 0.9.0) and adaptive bisection to depth $\le45$, `scratch/complex_rank_c2_certificate.py` certifies:*
+
+| claim | region | intervals | max depth |
+|---|---|---|---|
+| $g_+>0$ | $[\tfrac25,6]$ | 57 | 8 |
+| $g_-<0$ | $[\tfrac18,0.36]$ | 8 | 6 |
+| $g_->0$ | $[0.37,3]$ | 12 | 9 |
+
+*plus, on the root window $W$, the **monotonicity certificate** $g_-'\big|_W\subseteq[4.47,5.53]$, so $g_-'>0$ on all of $W$, together with $g_-(0.36)=-0.0168102\ldots<0<0.0339254\ldots=g_-(0.37)$. Total: $77$ certified intervals, runtime $0.01$ s. Each leaf is a ball evaluation of the closed forms of Lem. 5.6c–5.6d (and, for $g_-'$, of $b_-'=-4E'/E^2$, $E=a^2+4a+\sqrt\Delta$, $E'=2a+4+\frac{4a^3+24a^2-16a+8}{2\sqrt\Delta}$) on an exact dyadic/rational interval; a ball not containing $0$ certifies the sign on the whole interval. Bisecting $W$ $110$ times against certified midpoint signs gives*
+$$\boxed{\ a_2\in0.363248758185884206674568137902407\,50\pm6.2\cdot10^{-36},\qquad
+b_2=b_-(a_2)\in1.296444894726698647286682101072310\,6\pm4.5\cdot10^{-35}\ }$$
+*and $p_2=a_2b_2\in0.4709319980659026638207337267363781\pm1.8\cdot10^{-35}$ — $34$ certified digits, well past the $20$ requested.*
+
+**Theorem 5.6g ($C^2$ at exactly two points) [PROVED (computer-assisted)].** *$r\mapsto a[r]b$ is twice differentiable at $r=2$ at **exactly two** points of $(0,\infty)^2$, namely $(2,2)$ and $(a_2,b_2)$ of Prop. 5.6f.*
+
+*Proof.* By Thm. 5.5 the $C^2$ locus is $\{\lambda=0,\ c_1=0\}\ \sqcup\ \{\lambda=-2(p-1)^2,\ c_1=\lambda\}$.
+
+*First alternative.* $\lambda=0$ and $c_1=\lambda=0$ read $a^b=ab$ and $p=s$, i.e. $(a,b)\in\mathcal L_1\cap\mathcal L_2=\{(2,2)\}$ by Thm. 5.7 = `rank_velocity.md` Lem. 2.5 (**[CITED]**, re-verified in group 8). So this alternative contributes exactly the point $(2,2)$, and $2[r]2\equiv4$ is there even $C^\omega$ (Thm. 5.6).
+
+*Second alternative.* $c_1=-2(p-1)^2$ is $Q_a(b)=0$ (Prop. 5.6a). For $a>0$, $b>0$ its solution set is exactly the graph of $b_-$ over $(0,\infty)$ together with the graph of $b_+$ over $(\tfrac13,\infty)$ — Lem. 5.6c(2),(3), including the degenerate $a=\tfrac13$, where $b_-(\tfrac13)=\tfrac{18}{13}$ is the only root. The residual condition $\lambda=-2(p-1)^2$ is $g_\pm(a)=0$. By Lem. 5.6e(T3),(T4) and Prop. 5.6f, $g_+>0$ on $(\tfrac13,\tfrac25]\cup[\tfrac25,6]\cup[6,\infty)=\operatorname{dom}g_+$: **no root on $b_+$**. By (T1) $g_-<0$ on $(0,\tfrac18]$, by Prop. 5.6f $g_-<0$ on $[\tfrac18,0.36]$ and $g_->0$ on $[0.37,3]$, by (T2) $g_->0$ on $[3,\infty)$; and on the remaining window $W=[0.36,0.37]$, $g_-'>0$ throughout, so $g_-$ is strictly increasing there and its certified sign change gives **exactly one** root $a_2\in W$. Hence the second alternative contributes exactly the point $(a_2,b_2)=(a_2,b_-(a_2))$.
+
+*The two alternatives are disjoint.* $Q_2(2)=2\cdot5\cdot2^2-2\cdot6\cdot2+2=18\ne0$, so $(2,2)$ is not on the algebraic branch; conversely $\lambda=-2(p_2-1)^2=-0.5598\ldots\ne0$ at $(a_2,b_2)$. And the two algebraic branches are themselves disjoint by Lem. 5.6c(1) ($\Delta>0$, so $b_-<b_+$ wherever both are positive), so no point is counted twice. Total: two points. $\blacksquare$
+
+**Remark 5.6h.** *This supersedes Cor. 5.6b's log-scan and closes the first **[OPEN]** item of §6.1. What remains **[NUMERICAL]** in §5 is only the **component count** of $\Gamma$ in Thm. 5.4 (two components in $(0,60]^2$), which is a statement about the full curve $\Gamma$, not about the $C^2$ points. Reproduce with `.venv/bin/python scratch/complex_rank_c2_certificate.py [prec] [maxdepth]` (defaults $256$, $45$); test group 9 of `tests/test_complex_rank.py` re-runs a reduced certificate ($128$ bits, depth $\le28$, $60$ bisections).*
+
 
 ---
 
@@ -883,8 +952,8 @@ $W_k(z_A)/\alpha$, and the monodromy of §4 only permutes those branches; it nev
 Moreover only $k=0$ is finite at the corner, since $z_A(1)=0$ (Thm. 2.1(1)) and $W_k(0)=\infty$ for
 $k\ne0$ — so no non-principal branch can even be attached at $r=2$. $\blacksquare$
 
-**Corollary 5.12 (the rank axis) [PROVED, except the $C^2$ point count, which is [NUMERICAL] — see
-Thm. 5.5 and §5.4].** The rank axis of Construction A is not one analytic curve
+**Corollary 5.12 (the rank axis) [PROVED (computer-assisted); the $C^2$ point count is certified in
+§5.4′, Thm. 5.6g].** The rank axis of Construction A is not one analytic curve
 through $r=2$; it is a chain of analytic arcs, one per strip (Thm. 5.1 and `rank_velocity.md` Lem. 1.1),
 glued $C^0$ always, $C^1$ exactly on $\Gamma$, $C^2$ at exactly $(2,2)$ and $(a_2,b_2)$, and $C^\omega$
 exactly at $(2,2)$. In particular the corner is not an artefact of the parametrisation
@@ -917,12 +986,12 @@ tangents agree everywhere, which is `no_go.md` Thm. 1 again from the parametrisa
 | Thm. 5.1, Rem. 5.2 | $A$ holomorphic at $q=1$, $M$ at $q=0$; the $\ln\alpha$ terms cancel, no $q^2\ln q$ | **[PROVED]** |
 | Thm. 5.3 | $c_1=ab(ab-a-b)$, $d_1=(b-1)\ln a-\ln b$, and closed forms for $c_2,d_2,c_3,d_3$ | **[PROVED]** ($c_1,d_1$ **[CITED]**) |
 | **Thm. 5.4** | $C^1$ at $r=2$ $\iff(a,b)\in\Gamma=\{L_u=R_v\}$, a curve **strictly containing** $\{(2,2)\}$ | **[PROVED]** (components **[NUMERICAL]**) |
-| **Thm. 5.5** | $C^2$ at exactly $(2,2)$ and $(a_2,b_2)=(0.363248758185884\ldots,1.296444894726699\ldots)$ | criterion **[PROVED]**, point count **[NUMERICAL]** |
-| **Prop. 5.6a, Cor. 5.6b** | the second $C^2$ branch is the algebraic curve $3p^2-ps-4p+2=0$, a quadratic in $b$; "exactly two" reduces to one 1-variable equation on two explicit branches | reduction **[PROVED]**, count **[NUMERICAL]** |
+| **Thm. 5.5, Thm. 5.6g** | $C^2$ at exactly $(2,2)$ and $(a_2,b_2)=(0.363248758185884\ldots,1.296444894726699\ldots)$ | criterion **[PROVED]**, point count **[PROVED (computer-assisted)]** (§5.4′) |
+| **Prop. 5.6a, §5.4′** | the second $C^2$ branch is the algebraic curve $3p^2-ps-4p+2=0$, a quadratic in $b$; "exactly two" reduces to one 1-variable equation on two explicit branches $g_\pm$, whose tails are handled analytically and whose compact middles are certified with `arb` balls | reduction **[PROVED]**, count **[PROVED (computer-assisted)]** |
 | **Thm. 5.6** | $C^3\iff C^\omega\iff(a,b)=(2,2)$; on the second $C^2$ branch $c_3=\tfrac{4(p-1)^5(2p+1)}{3p^2}\ne0=d_3$ | **[PROVED]** (no numerical input) |
 | Thm. 5.7, Rem. 5.9 | $\mathcal L_1\cap\mathcal L_2=\{(2,2)\}$ in $(a,b)$-coordinates; `self_root.md`'s $\{(2,4)\}$ is the same fact in $(a,n)$-coordinates | **[CITED]** / **[PROVED]** |
 | Cor. 5.10 | corner-free $=\Gamma$; **Theorem 1's conclusion realised** $=\{L_u=R_v=0\}=\mathcal L_1\cap\mathcal L_2$ | **[PROVED]** |
-| Thm. 5.11–5.12 | no holomorphic bypass of $r=2$ off $(2,2)$; the rank axis is a $C^0$ chain of analytic arcs | **[PROVED]** (Cor. 5.12's $C^2$ count inherits **[NUMERICAL]**) |
+| Thm. 5.11–5.12 | no holomorphic bypass of $r=2$ off $(2,2)$; the rank axis is a $C^0$ chain of analytic arcs | **[PROVED]** (Cor. 5.12's $C^2$ count inherits **[PROVED (computer-assisted)]**, §5.4′) |
 
 ### 6.0 Map to the memo's T1–T9
 
@@ -955,10 +1024,12 @@ Thm. 5.4's "variety", the monodromy table's $\rho$). Plus the referee's bonus: �
 * **[OPEN]** The exact radius of holomorphy of the germ at $q=0$ (Thm. 2.6 gives a lower bound only), and
   the location of the nearest genuine singularity of that germ.
 * **[OPEN]** Off-locus $D(a,b)$ in closed form (Rem. 3.7) — probably does not exist.
-* **[OPEN]** A *proof* that $(a_2,b_2)$ is the only non-$(2,2)$ solution of $\{L_u=R_v,\ \lambda=-2(p-1)^2\}$,
-  and of the two-component structure of $\Gamma$. **§5.4 reduces the first to one variable**
-  (Prop. 5.6a): show $h_+>0$ on its domain and $h_-$ has a unique zero. *Note this is the only remaining
-  numerical input in §5, and Thms. 5.6 and 5.11 do **not** depend on it.*
+* **[CLOSED — §5.4′]** ~~A *proof* that $(a_2,b_2)$ is the only non-$(2,2)$ solution of
+  $\{L_u=R_v,\ \lambda=-2(p-1)^2\}$~~ — done in §5.4′ (Thm. 5.6g) **[PROVED (computer-assisted)]**:
+  $g_+>0$ on all of $(\tfrac13,\infty)$ and $g_-$ has exactly one zero, by analytic tails
+  (Lem. 5.6e) plus a $256$-bit `arb` certificate on the two compact middles (Prop. 5.6f, group 9).
+* **[OPEN]** The two-component structure of $\Gamma$ (Thm. 5.4) — *the only remaining numerical input in
+  §5; Thms. 5.6, 5.6g and 5.11 do **not** depend on it.*
 * **[OPEN]** Thm. 4.5 under the weaker hypothesis "$\gamma$ does not enclose $q=1$" instead of
   $|z_A+\tfrac1e|<1/e$ on $\Omega$ — this would make Rem. 4.5a's "loop about both returns" unconditional
   (it currently fails to have an admissible $\Omega$ at $(10,10)$, though the conclusion holds there).
@@ -974,7 +1045,8 @@ Thm. 5.4's "variety", the monodromy table's $\rho$). Plus the referee's bonus: �
 ### 6.2 Reproduction
 
 ```
-.venv/bin/python tests/test_complex_rank.py         # all 8 groups   (~30 min; groups 5-6 dominate)
+.venv/bin/python tests/test_complex_rank.py         # all 9 groups   (~30 min; groups 5-6 dominate)
+.venv/bin/python scratch/complex_rank_c2_certificate.py  # sec. 5.4' certificate (0.01 s)
 .venv/bin/python scratch/complex_rank_domain.py     # memo sec. 2-3  (~40 s)
 .venv/bin/python scratch/complex_rank_monodromy.py  # memo sec. 4     (~6 min)
 .venv/bin/python scratch/complex_rank_corner.py     # memo sec. 5     (~30 s)

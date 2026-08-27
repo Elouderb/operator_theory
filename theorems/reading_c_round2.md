@@ -1,5 +1,7 @@
 # Reading C, round 2: the repelling side, the Stokes obstruction, and what the ray hypothesis actually buys
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — $\mathcal L_2$ is **not used** in this file.
+
 **Card:** a832d32c · round 2 · **Date:** 2026-08-25
 **Reads:** `theorems/reading_c.md` (L1–L6, gaps (C0),(C1),(C2)), `theorems/reading_c_part1.md` (Lemma 3, §0), `theorems/reading_c_numerics.md` §3–§4, `tests/scratch_referee_readingc2.md` (referee round 2).
 **Scope:** round 1 used the *ray* half of Reading C nowhere. This file uses it, and reports honestly where it helps and where it cannot.

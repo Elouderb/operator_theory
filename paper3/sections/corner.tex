@@ -1,0 +1,207 @@
+\section{The locus as smoothness locus at the corner
+\texorpdfstring{$r = 2$}{r = 2}}\label{sec:corner}
+% Source inventory for this section (kept from the phase-1 stub): complex_rank.md Sec. 5
+% (5.1-5.4, 5.4', 5.5) -- Thms. 5.1, 5.3, 5.4, 5.5, 5.6, Prop. 5.6a, Lems. 5.6c, 5.6e,
+% Prop. 5.6f, Thm. 5.6g, Cor. 5.10; rank_velocity.md Sec. 3 -- Props. 3.1, 3.2, Cor. 3.3.
+
+Each strip carries a real-analytic rank curve (\S\ref{sec:velocity}) and the two arcs
+meet at $r = 2$ with the common value $ab$, but they need not meet smoothly. This section
+determines exactly where they do: $C^1$ on a real-analytic variety $\corner$ through $(2,2)$,
+$C^2$ at two points, and $C^3$ --- equivalently analytic --- at $(2,2)$ alone, which is
+$\lociA \cap \lociB$.
+
+\subsection{The one-sided derivatives}
+
+% Source: rank_velocity.md Prop. 3.1 (restatement of the no-go remark).
+\begin{proposition}[The mismatch]\label{prop:mismatch}
+In the rank parametrisation $r = 1+q$ on strip 1 and $r = 2+q$ on strip 2, the two one-sided
+rank tangents at $r = 2$ are
+\begin{align*}
+  \partial_r\bigl(a\,[r]\,b\bigr)\big|_{r=2^-} &= \Ltan(a,b) = ab\,(ab-a-b), \\
+  \partial_r\bigl(a\,[r]\,b\bigr)\big|_{r=2^+} &= \Rtan(a,b) = (b-1)\ln a-\ln b .
+\end{align*}
+At $(a,b) = (2,3)$ these are $6$ and $0.2876820\ldots$, so $r \mapsto a\,[r]\,b$ is not
+differentiable at $r = 2$ there: the two strips arrive at multiplication with different
+speeds.
+\end{proposition}
+
+\begin{proof}
+This is Proposition~\ref{prop:endpoints}, read at the two ends adjacent to $r = 2$.
+\end{proof}
+
+% Source: rank_velocity.md Prop. 3.2.
+\begin{proposition}[The corner closes exactly on the loci]\label{prop:corner-loci}
+$\Ltan(a,b) = 0$ if and only if $(a,b) \in \lociA$, and $\Rtan(a,b) = 0$ if and only if
+$(a,b) \in \lociB$. Hence $r \mapsto a\,[r]\,b$ is differentiable at $r = 2$ at a given
+$(a,b)$ if and only if $\Ltan(a,b) = \Rtan(a,b)$, and the set where both tangents
+\emph{vanish} is $\lociA \cap \lociB = \{(2,2)\}$.
+\end{proposition}
+
+\begin{proof}
+Proposition~\ref{prop:endpoints} and Corollary~\ref{thm:stationary}: $\Ltan$ and $\Rtan$ are
+the $q\to1^-$ and $q\to0^+$ limits of the two velocities, whose zero sets are $\lociA$ and
+$\lociB$ at every interior $q$. The last claim is Lemma~\ref{lem:intersection}.
+\end{proof}
+
+% Source: complex_rank.md Thm. 5.1 (analyticity at the corner) and Thm. 5.3 (coefficients).
+\begin{theorem}[Both germs are analytic at the corner]\label{thm:corner-analytic}
+Fix $a,b > 0$ and define, on $\C \times \{\Re y > 0\}$, the jointly holomorphic functions
+\[
+  F(q,y) := (1-q)\bigl(y-(a+b)\bigr) + q\ln\frac{y}{ab}, \qquad
+  G(q,y) := (1-q)(y-ab) + q\bigl(\ln y - b\ln a\bigr),
+\]
+so that $F(q,y) = \Phiq(y)-\Phiq(a)-\Phiq(b)$ and $G(q,y) = \Phiq(y)-b\Phiq(a)$; the factor of
+$q$ removes the pole of $\alq$ at $q=0$ and makes $q=1$ an ordinary point. Since
+$F(1,ab)=G(0,ab)=0$ with $\partial_yF(1,ab),\partial_yG(0,ab)\neq0$, the analytic implicit
+function theorem gives unique holomorphic $y_A$ near $q=1$ and $y_M$ near $q=0$ with
+$y_A(1)=y_M(0)=ab$: the apparent singularities $\alq=0,\infty$ of the Lambert form are
+removable. Writing $\varepsilon := q-1$ on strip 1 and $q$ on strip 2,
+\[
+  y_A = ab + c_1\varepsilon + c_2\varepsilon^2 + c_3\varepsilon^3 + \cdots, \qquad
+  y_M = ab + d_1q + d_2q^2 + d_3q^3 + \cdots ,
+\]
+the coefficients are
+\begin{equation}\label{eq:corner-coeffs}
+\begin{gathered}
+  c_1 = \Ltan(a,b) = ab(ab-a-b), \qquad d_1 = \Rtan(a,b) = (b-1)\ln a - \ln b, \\
+  c_2 = c_1(ab-1) + \frac{c_1^2}{2ab}, \qquad d_2 = \frac{\Rtan\,(ab-1)}{ab}, \\
+  c_3 = c_2(ab-1) + \frac{c_1c_2}{ab} - \frac{c_1^3}{3(ab)^2} + \frac{c_1^2}{2ab}, \qquad
+  d_3 = \frac{\Rtan}{2(ab)^2}\bigl(2(ab-1)^2 + \Rtan\bigr),
+\end{gathered}
+\end{equation}
+and $\partial_r^{\,n}\bigl(a\,[r]\,b\bigr)|_{r=2^\mp} = n!\,c_n$ resp.\ $n!\,d_n$.
+\end{theorem}
+
+\begin{proof}
+$\partial_yF = \partial_yG = (1-q)+q/y$ at $(1,ab)$ and $(0,ab)$; joint holomorphy is clear with
+$y$ in the right half-plane, and uniqueness of the zero near $y=ab$ identifies $y_A,y_M$ with
+the two germs. For \eqref{eq:corner-coeffs}, substitute the ansatz into $F=0$ resp.\ $G=0$ and
+expand $\ln(1+\delta)$ to third order; matching powers gives two triangular systems, the first
+three equations of the second being $d_1=\Rtan$, $(d_2-d_1)+d_1/(ab)=0$ and
+$(d_3-d_2)+d_2/(ab)-d_1^2/(2(ab)^2)=0$.
+\end{proof}
+
+\subsection{Corner-free points}
+
+% Source: complex_rank.md Thm. 5.4 (the defining equation and "strictly contains" are PROVED;
+% the component count is NUMERICAL and appears only in the remark below).
+\begin{theorem}[$C^1$: the corner-free curve]\label{thm:C1}
+$r \mapsto a\,[r]\,b$ is differentiable at $r = 2$ if and only if $(a,b)$ lies on
+\[
+  \corner : \qquad \Ltan(a,b) = \Rtan(a,b), \quad\text{that is}\quad
+  ab(ab-a-b) = (b-1)\ln a-\ln b .
+\]
+$\corner$ is a real-analytic variety in $\Rpos^2$ containing $(2,2)$ --- a curve wherever
+$\nabla(\Ltan-\Rtan) \neq 0$, which holds at $(2,2)$ --- and it strictly contains
+$\lociA \cap \lociB = \{(2,2)\}$; see Figure~\ref{fig:locus}.
+\end{theorem}
+
+\begin{proof}
+The criterion is $c_1 = d_1$, i.e.\ Proposition~\ref{prop:corner-loci}. For the strict
+inclusion, $(1.5,\,2.861835089\ldots) \in \corner$ with
+$\Ltan = \Rtan = -0.2965\ldots \neq 0$, so it lies on $\corner$ but not on $\lociA$, where
+$\Ltan = 0$.
+\end{proof}
+
+\begin{remark}
+% Source: complex_rank.md Thm. 5.4, component count [NUMERICAL] -- stated only as a remark.
+Numerically $\corner$ has exactly two connected components in $(0,60]^2$, drawn in
+Figure~\ref{fig:locus}: a closed lens contained in $a \lesssim 0.4725$, whose branches merge
+in a fold there, and an unbounded branch through $(2,2)$. Both lie off $\lociA$ except at
+$(2,2)$. Only the component count is numerical; the defining equation and the strict
+inclusion of Theorem~\ref{thm:C1} are not.
+\end{remark}
+
+% Source: complex_rank.md Thm. 5.5 (criterion) with the count certified in Sec. 5.4',
+% Thm. 5.6g (computer-assisted), via Prop. 5.6a, Lem. 5.6c, Lem. 5.6e and Prop. 5.6f.
+\begin{theorem}[$C^2$: exactly two points; computer-assisted]\label{thm:C2}
+$r \mapsto a\,[r]\,b$ is twice differentiable at $r = 2$ if and only if $c_1 = d_1$ and
+$c_2 = d_2$, if and only if
+\[
+  \Ltan = \Rtan \qquad\text{and}\qquad \Rtan\bigl(2(ab-1)^2+\Rtan\bigr) = 0 .
+\]
+Hence either $\Rtan = 0$, which with $c_1 = \Rtan = 0$ forces
+$(a,b)\in\lociA\cap\lociB = \{(2,2)\}$, or $\Rtan = -2(ab-1)^2$ with $\Ltan = \Rtan$. The
+second alternative has exactly one solution; this part is \emph{computer-assisted}, the count
+and the enclosure being certified by ball arithmetic in the script named in
+Remark~\ref{rem:certificate}. That solution is
+\[
+  (a_2,b_2) = \bigl(0.363248758186\ldots,\ 1.296444894727\ldots\bigr),
+\]
+with $\Ltan = \Rtan = -0.5598259013\ldots$ there.
+So the corner is $C^2$ at exactly two points of $\Rpos^2$: $(2,2)$ and $(a_2,b_2)$, the two
+marked points of Figure~\ref{fig:locus}.
+\end{theorem}
+
+\begin{proof}[Proof of the criterion]
+Substituting $c_1 = d_1 = \Rtan$ into $c_2 = d_2$ from \eqref{eq:corner-coeffs} gives
+$\tfrac{\Rtan}{2ab}[2(ab-1)^2+\Rtan] = 0$. If $\Rtan = 0$ then $c_1 = 0$, i.e.\
+$(a,b)\in\lociA$, while $\Rtan = 0$ is $a^b = ab$, i.e.\ $(a,b)\in\lociB$; the intersection is
+$\{(2,2)\}$ by Lemma~\ref{lem:intersection}.
+\end{proof}
+
+\begin{remark}[The certificate]\label{rem:certificate}
+% Source: complex_rank.md Lem. 5.6c, Def. 5.6d, Lem. 5.6e, Prop. 5.6f, Thm. 5.6g.
+The second alternative reduces to one variable: $\Ltan = -2(ab-1)^2$ is the quadratic
+$a(3a-1)b^2-a(a+4)b+2 = 0$ in $b$, whose discriminant $a(a^3+8a^2-8a+8)$ is positive on
+$\Rpos$, so its two roots $b_\pm(a)$ never meet and are real-analytic where positive. The
+residual condition is
+$g_\pm(a) := \bigl(b_\pm(a)-1\bigr)\ln a-\ln b_\pm(a)+2\bigl(a\,b_\pm(a)-1\bigr)^2 = 0$, and
+four explicit tail bounds leave two compact middles. Those, and $g_-' > 0$ on the root window
+$[0.36,0.37]$, are certified in $77$ intervals of \texttt{arb} ball arithmetic at $256$ bits by
+\texttt{scratch/}\allowbreak\texttt{complex\_rank\_c2\_certificate.py}, which returns $34$
+certified digits of $a_2$ and $b_2$; we quote twelve.
+\end{remark}
+
+% Source: complex_rank.md Thm. 5.6 (uses no numerical input).
+\begin{theorem}[$C^3$, hence analytic: only $(2,2)$]\label{thm:C3}
+$r \mapsto a\,[r]\,b$ is three times differentiable at $r = 2$ if and only if
+$(a,b) = (2,2)$, and then it is real-analytic there --- indeed constant, equal to $4$. Thus
+being $C^3$ at $r = 2$, being $C^\omega$ at $r = 2$, and being the pair $(2,2)$ are the same
+condition.
+\end{theorem}
+
+\begin{proof}
+Suppose $c_1 = d_1$ and $c_2 = d_2$. By Theorem~\ref{thm:C2} either $\Rtan = 0$, giving
+$(a,b) = (2,2)$, where both germs are the constant $4$ and $c_n = d_n = 0$ for all $n$; or
+$\Rtan = -2(ab-1)^2$. In the latter case put $v := ab-1$ and substitute $c_1 = \Rtan = -2v^2$
+and $c_2 = \Rtan v/(ab) = -2v^3/(ab)$ into \eqref{eq:corner-coeffs}:
+\[
+  d_3 = \frac{\Rtan}{2(ab)^2}\bigl(2v^2+\Rtan\bigr) = 0, \qquad
+  c_3 = -\frac{2v^4}{ab}+\frac{4v^5}{(ab)^2}+\frac{8v^6}{3(ab)^2}+\frac{2v^4}{ab}
+      = \frac{4v^5(2ab+1)}{3(ab)^2} .
+\]
+Now $c_3 = 0$ would force $v = 0$, i.e.\ $ab = 1$ and hence $\Rtan = -2v^2 = 0$, the excluded
+case, or $ab = -\tfrac12 < 0$, impossible. So $c_3 \neq 0 = d_3$ at every point of the second
+alternative, whatever the number of such points; the count of Theorem~\ref{thm:C2} is not used
+here. Finally, if the curve is $C^\omega$ at $r = 2$ it is $C^3$ there, and at $(2,2)$ it is
+constant.
+\end{proof}
+
+\begin{remark}[Reconciliation with the no-go theorem]
+% Source: complex_rank.md Cor. 5.10, Thm. 5.11, Cor. 5.12; rank_velocity.md Cor. 3.3. The
+% no-go theorem itself is CITED to paper 1 and is not reproved here.
+The no-go theorem of \cite{louderback2026a} says that a rank curve satisfying its hypothesis
+and pointwise differentiable at $r = 2$ for every $(a,b)$ has tangent identically zero there.
+Construction A satisfies that hypothesis with $u = v = \ln-\mathrm{id}$, and $\Ltan,\Rtan$
+are not identically zero, so the theorem forces $\corner \neq \Rpos^2$, which
+Theorem~\ref{thm:C1} confirms and quantifies. Pointwise,
+\[
+  \underbrace{\{\Ltan = \Rtan\}}_{\corner}
+  \;\supsetneq\; \underbrace{\{\Ltan = \Rtan = 0\}}_{\text{zero tangent}}
+  = \underbrace{\{\Ltan = 0\}}_{\lociA} \cap \underbrace{\{\Rtan = 0\}}_{\lociB}
+  = \{(2,2)\} ,
+\]
+by Proposition~\ref{prop:corner-loci}: the corner-free points are $\corner$, and the points
+where the no-go theorem's conclusion is \emph{realised} --- differentiable with zero tangent
+--- are exactly $\lociA \cap \lociB = \{(2,2)\}$. Construction A escapes the conclusion the only way available, by having a corner at all but
+one point of any curve transverse to $\corner$; the extra $C^2$ point $(a_2,b_2)$ is no
+counterexample, both tangents being non-zero and equal there and the third derivatives already
+disagreeing. Nor is there an analytic bypass, since a function holomorphic near $r = 2$
+restricting to both germs would force $c_n = d_n$ for all $n$ by the identity theorem,
+contradicting Theorem~\ref{thm:C3}. The rank axis is a chain of two analytic arcs, glued $C^0$
+always, $C^1$ exactly on $\corner$, $C^2$ at two points (computer-assisted) and $C^\omega$ only at $(2,2)$; and
+this is not an artefact of the clock, since $r = \kappa(q)$ with $\kappa'\neq0$ multiplies
+$\Ltan/\Rtan$ by the single constant $\kappa'(2^+)/\kappa'(2^-)$, the same for every $(a,b)$,
+while that ratio is $20.856\ldots$ at $(2,3)$ and $34.856\ldots$ at $(1.7,4.1)$.
+\end{remark}

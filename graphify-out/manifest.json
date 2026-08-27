@@ -125,8 +125,8 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1787726298.2476964,
-    "ast_hash": "9f2f83de0a2cae7c01e5ff22f0b34ed5",
+    "mtime": 1787800865.3621058,
+    "ast_hash": "3a8315e2bad21c0060c9ed52f3879c2a",
     "semantic_hash": ""
   },
   "archive/checkpoint_2026-08-25_pre-revision.md": {
@@ -135,8 +135,8 @@
     "semantic_hash": ""
   },
   "continuous_hyperoperation_framework_checkpoint.md": {
-    "mtime": 1787658202.1192381,
-    "ast_hash": "575bda4bb35b6d8a5b2f1c3d8f58add3",
+    "mtime": 1787798455.1953511,
+    "ast_hash": "51e95bbb33280ffe62fdf141b2963cd5",
     "semantic_hash": ""
   },
   "lean/.github/workflows/create-release.yml": {
@@ -160,8 +160,8 @@
     "semantic_hash": ""
   },
   "lean/STATUS.md": {
-    "mtime": 1787782358.1530304,
-    "ast_hash": "abe508567f1dea500f6068e2a0add7b5",
+    "mtime": 1787798443.0850773,
+    "ast_hash": "01ef8b81d0d37c9070fcd5ea4076d3c4",
     "semantic_hash": ""
   },
   "lean/notes_wobble.md": {
@@ -225,38 +225,38 @@
     "semantic_hash": ""
   },
   "theorems/characterization.md": {
-    "mtime": 1787792936.7360609,
-    "ast_hash": "fd0c68b3e34ccb0aab243a1b4d60d2e1",
+    "mtime": 1787795949.4367244,
+    "ast_hash": "b8bca40b50b5f58edb8f8f22b4c7d335",
     "semantic_hash": ""
   },
   "theorems/no_go.md": {
-    "mtime": 1787700196.965597,
-    "ast_hash": "0a7b4b79d35e9397dbe18d2c1c3c2281",
+    "mtime": 1787795949.6394591,
+    "ast_hash": "4626a6aa702a5c93a893f15daa6712d9",
     "semantic_hash": ""
   },
   "theorems/reading_c.md": {
-    "mtime": 1787697068.2475593,
-    "ast_hash": "a4c271fe6247b497479c4c12d8cdb36b",
+    "mtime": 1787795949.642729,
+    "ast_hash": "8c346bc5316112e8cf05317317cc6ccb",
     "semantic_hash": ""
   },
   "theorems/reading_c_numerics.md": {
-    "mtime": 1787689149.242078,
-    "ast_hash": "f275ce5a75bbc66ac113d8fb76d2f2d0",
+    "mtime": 1787795949.6441462,
+    "ast_hash": "0871e2577344c19952fbee57a2816f7a",
     "semantic_hash": ""
   },
   "theorems/reading_c_part1.md": {
-    "mtime": 1787688158.8809497,
-    "ast_hash": "f5ce1c0d1b1478f0272008cb19037d7b",
+    "mtime": 1787795949.6446538,
+    "ast_hash": "b1f999afbb1aaac5944336dead3218ba",
     "semantic_hash": ""
   },
   "theorems/reading_c_round2.md": {
-    "mtime": 1787697068.246911,
-    "ast_hash": "b03066897525abac4779ed907bdf44f4",
+    "mtime": 1787795949.663029,
+    "ast_hash": "9a17f42a4643316d91e5b3930170e634",
     "semantic_hash": ""
   },
   "theorems/wobble_selection.md": {
-    "mtime": 1787681880.882039,
-    "ast_hash": "0b422947a42c1bdf3ddbc88745a0f2d1",
+    "mtime": 1787795949.6831386,
+    "ast_hash": "654c2a687e8a34998afcb9c880b3542d",
     "semantic_hash": ""
   },
   "literature/deformed_arithmetic_prior_art.md": {
@@ -330,13 +330,13 @@
     "semantic_hash": ""
   },
   "theorems/deformed_factorial.md": {
-    "mtime": 1787730855.7074513,
-    "ast_hash": "143220a495389bfc88ab545b2d9b027d",
+    "mtime": 1787797028.0821686,
+    "ast_hash": "91fb33fa275ab3b82c1c840e1da3d355",
     "semantic_hash": ""
   },
   "theorems/third_strip.md": {
-    "mtime": 1787731860.9162474,
-    "ast_hash": "4b6ea3368160009b9ee227ad6871737a",
+    "mtime": 1787797070.1981146,
+    "ast_hash": "a6d202c608441e616384fd944cb25442",
     "semantic_hash": ""
   },
   "tests/scratch_referee_strip3.md": {
@@ -365,8 +365,8 @@
     "semantic_hash": ""
   },
   "paper2/NOTATION.md": {
-    "mtime": 1787733919.2415385,
-    "ast_hash": "61d538e8af2929f7ca3ac75810dd1e7e",
+    "mtime": 1787796709.442012,
+    "ast_hash": "7ab646cfd888a77d9ad90bd56ab87d93",
     "semantic_hash": ""
   },
   "paper2/figures/make_figures.py": {
@@ -395,8 +395,8 @@
     "semantic_hash": ""
   },
   "paper2/main.pdf": {
-    "mtime": 1787733948.974605,
-    "ast_hash": "026af22925ec5383e5e2a50687b49392",
+    "mtime": 1787797341.6143374,
+    "ast_hash": "761ed037c511438b98addb5555e9062f",
     "semantic_hash": ""
   },
   "scratch/entire_system.py": {
@@ -415,13 +415,13 @@
     "semantic_hash": ""
   },
   "theorems/deformed_hierarchy.md": {
-    "mtime": 1787731517.5742412,
-    "ast_hash": "3f9e530d0c9af065920b804e13f08844",
+    "mtime": 1787796885.513125,
+    "ast_hash": "8d0732435089aa1b3cd3c84dc63b2d52",
     "semantic_hash": ""
   },
   "theorems/third_strip_order.md": {
-    "mtime": 1787731670.6310813,
-    "ast_hash": "28ae2f4aff97eabb8b7a1385e2b83b20",
+    "mtime": 1787795949.6761565,
+    "ast_hash": "3fc6de0de081834bbfac015dbbe94768",
     "semantic_hash": ""
   },
   "scratch/entire_threshold.py": {
@@ -465,8 +465,8 @@
     "semantic_hash": ""
   },
   "theorems/characterization_entire.md": {
-    "mtime": 1787730946.5598674,
-    "ast_hash": "e969b10efa3d4879b324b87bc464a371",
+    "mtime": 1787795949.4382598,
+    "ast_hash": "5aa7cdd11dae90303cb514b312071736",
     "semantic_hash": ""
   },
   "tests/test_third_strip_order.py": {
@@ -770,13 +770,13 @@
     "semantic_hash": ""
   },
   "theorems/rank_velocity.md": {
-    "mtime": 1787783168.9838977,
-    "ast_hash": "d87ffaccfaa05dbfe17c50400ed186a5",
+    "mtime": 1787795949.641729,
+    "ast_hash": "62758e2c5d275e626c180c4d93f540f9",
     "semantic_hash": ""
   },
   "theorems/inverse_structure.md": {
-    "mtime": 1787782466.170926,
-    "ast_hash": "0e1850c6c3fa352ae52e7262bf11db01",
+    "mtime": 1787795949.6371355,
+    "ast_hash": "a6f256b49419f01c1ab4ddf9bdb3c924",
     "semantic_hash": ""
   },
   "scratch/complex_rank_corner.py": {
@@ -785,8 +785,8 @@
     "semantic_hash": ""
   },
   "theorems/self_root.md": {
-    "mtime": 1787782136.4744015,
-    "ast_hash": "30c46fc9a9e628d2bc24c97e63aafb93",
+    "mtime": 1787796958.6032956,
+    "ast_hash": "a1bbbafc7ba20acc5df411265e5060f4",
     "semantic_hash": ""
   },
   "scratch/complex_rank_figures.py": {
@@ -890,13 +890,13 @@
     "semantic_hash": ""
   },
   "theorems/super_root_path.md": {
-    "mtime": 1787792257.4623911,
-    "ast_hash": "ba7e3a0aa035e2eba3d3bdae17ce1782",
+    "mtime": 1787796931.2979949,
+    "ast_hash": "343bdbb872319d9f605c37de1a6c237b",
     "semantic_hash": ""
   },
   "theorems/complex_rank.md": {
-    "mtime": 1787787743.8242507,
-    "ast_hash": "9f96340dec853c8d411d5a2ad6a63ea3",
+    "mtime": 1787804077.1973512,
+    "ast_hash": "9a6ad5d675835c14a94c05f19033d808",
     "semantic_hash": ""
   },
   "scratch/ref_vel_1.py": {
@@ -945,8 +945,8 @@
     "semantic_hash": ""
   },
   "tests/test_complex_rank.py": {
-    "mtime": 1787787549.7717247,
-    "ast_hash": "697038909c39e09a2151246fe64de31e",
+    "mtime": 1787802698.9954708,
+    "ast_hash": "789a59868aa0f6d992695155d723556d",
     "semantic_hash": ""
   },
   "scratch/ref_srp_1.py": {
@@ -1080,8 +1080,8 @@
     "semantic_hash": ""
   },
   "theorems/stationary_rigidity.md": {
-    "mtime": 1787794563.8492525,
-    "ast_hash": "edf05c9c00c506bd13920f0dfcbd8d02",
+    "mtime": 1787795949.6647687,
+    "ast_hash": "365480ff74f0b41c1ad0dbcba2fefe2d",
     "semantic_hash": ""
   },
   "scratch/entire2_t1c.py": {
@@ -1100,18 +1100,18 @@
     "semantic_hash": ""
   },
   "theorems/characterization_entire_round2.md": {
-    "mtime": 1787792873.7347856,
-    "ast_hash": "0d6427bc4ffc6f105bf50b19a297a8c3",
+    "mtime": 1787795949.444534,
+    "ast_hash": "5f603940545a6f732d6a8f3199dcfc30",
     "semantic_hash": ""
   },
   "theorems/third_superroot_transcendence.md": {
-    "mtime": 1787792178.2048938,
-    "ast_hash": "867436a464d82286be13b252ab2d63d3",
+    "mtime": 1787796980.89213,
+    "ast_hash": "6b974815dc730f28a54325cf8c9e4bb5",
     "semantic_hash": ""
   },
   "theorems/base_monotonicity.md": {
-    "mtime": 1787793424.0834641,
-    "ast_hash": "2996e9a861847ae0a4713f8e6d7e330d",
+    "mtime": 1787795949.4357245,
+    "ast_hash": "7ec1cdf05807a8bd87dc5590921b514d",
     "semantic_hash": ""
   },
   "scratch/entire2_t2.py": {
@@ -1312,6 +1312,341 @@
   "scratch/rig_rev_out.txt": {
     "mtime": 1787794484.9923873,
     "ast_hash": "ca0ec3bed24b3c899a1dc6ea4becfd43",
+    "semantic_hash": ""
+  },
+  "tests/run_all.py": {
+    "mtime": 1787800876.770916,
+    "ast_hash": "45d713588d06231e01ec48fda92ed98d",
+    "semantic_hash": ""
+  },
+  "literature/citation_verification.md": {
+    "mtime": 1787796650.6311483,
+    "ast_hash": "4c22dbef3388f145c283aefad98ccbbe",
+    "semantic_hash": ""
+  },
+  "theorems/DEFINITIONS.md": {
+    "mtime": 1787797568.2711136,
+    "ast_hash": "67f5dd20564a6d7e0f2462a798fb79b0",
+    "semantic_hash": ""
+  },
+  "RESULTS.md": {
+    "mtime": 1787802817.484872,
+    "ast_hash": "df08a84933dccbab1541e149e54356aa",
+    "semantic_hash": ""
+  },
+  "OPEN.md": {
+    "mtime": 1787802799.458512,
+    "ast_hash": "8619bea422349f0bfa5edcc9bb22ac94",
+    "semantic_hash": ""
+  },
+  "scratch/complex_rank_c2_certificate.py": {
+    "mtime": 1787802312.5036194,
+    "ast_hash": "050ca99d7c42fcea6d0ccff6085d6ba0",
+    "semantic_hash": ""
+  },
+  "theorems/window_sharpness.md": {
+    "mtime": 1787806801.6640358,
+    "ast_hash": "5d6e9c05f398ac470f46a129d15c5a07",
+    "semantic_hash": ""
+  },
+  "theorems/pencil.md": {
+    "mtime": 1787804791.6434333,
+    "ast_hash": "daa449a9fad5c6c395d2c18c7c6b6e93",
+    "semantic_hash": ""
+  },
+  "theorems/base_monotonicity_round2.md": {
+    "mtime": 1787811762.232245,
+    "ast_hash": "3b2eb4e3812fa515fff92ead77439242",
+    "semantic_hash": ""
+  },
+  "tests/test_pencil.py": {
+    "mtime": 1787804718.81747,
+    "ast_hash": "477a59d4af199eafbcaf7995384dea6f",
+    "semantic_hash": ""
+  },
+  "tests/test_window_sharpness.py": {
+    "mtime": 1787806420.9038525,
+    "ast_hash": "ba49763355da43adf81a286cc3c89385",
+    "semantic_hash": ""
+  },
+  "tests/certify_base_monotonicity.py": {
+    "mtime": 1787810594.137966,
+    "ast_hash": "355ef4ae08cfcd3d338143253fe26c36",
+    "semantic_hash": ""
+  },
+  "scratch/ref_pencil_1.py": {
+    "mtime": 1787803765.435726,
+    "ast_hash": "3a30fd21ae632cb552b038e8854c8e06",
+    "semantic_hash": ""
+  },
+  "scratch/ref_pencil_2.py": {
+    "mtime": 1787803786.949216,
+    "ast_hash": "577288b6385b1ce1f11f1aa968adb3d5",
+    "semantic_hash": ""
+  },
+  "scratch/ref_pencil_3.py": {
+    "mtime": 1787803818.7209396,
+    "ast_hash": "362fa8e7f3245cd08d6485832d391d4e",
+    "semantic_hash": ""
+  },
+  "scratch/ref_pencil_4.py": {
+    "mtime": 1787803838.144382,
+    "ast_hash": "b72837004d3392294f7155fef22dc8d0",
+    "semantic_hash": ""
+  },
+  "theorems/complex_rank_c2_REFEREE.md": {
+    "mtime": 1787803991.8063378,
+    "ast_hash": "9d147c955b89cdc8ebc2a8b4467de195",
+    "semantic_hash": ""
+  },
+  "theorems/pencil_REFEREE.md": {
+    "mtime": 1787804215.7509944,
+    "ast_hash": "b8a1d46d11052630cf959cb6898f78e9",
+    "semantic_hash": ""
+  },
+  "tests/test_base_monotonicity_round2.py": {
+    "mtime": 1787811709.3213494,
+    "ast_hash": "b6a90962fe2fab9214e630cbe906df56",
+    "semantic_hash": ""
+  },
+  "scratch/ref_win_1.py": {
+    "mtime": 1787804547.5915642,
+    "ast_hash": "209e2d54f65a0318c922b8be440dbee4",
+    "semantic_hash": ""
+  },
+  "scratch/ref_win_2.py": {
+    "mtime": 1787804616.67314,
+    "ast_hash": "a49a5502da189e373d1a1e6eb1ee7db0",
+    "semantic_hash": ""
+  },
+  "scratch/ref_win_3.py": {
+    "mtime": 1787804721.924541,
+    "ast_hash": "3ccd9a2aa486146149bc921d8f792529",
+    "semantic_hash": ""
+  },
+  "theorems/window_sharpness_REFEREE.md": {
+    "mtime": 1787806740.3314252,
+    "ast_hash": "b9038769d7f68909a8dd847c547fa5d8",
+    "semantic_hash": ""
+  },
+  "scratch/ref_win_3b.py": {
+    "mtime": 1787804928.3332481,
+    "ast_hash": "8cbfbfcb976575bcd535332a0e68466f",
+    "semantic_hash": ""
+  },
+  "scratch/ref_win_4.py": {
+    "mtime": 1787804953.0998106,
+    "ast_hash": "65913b1df1e81ea8b3d9702a6e0b22ee",
+    "semantic_hash": ""
+  },
+  "scratch/ref_win_5.py": {
+    "mtime": 1787805054.4231126,
+    "ast_hash": "f679620a9a6a7d6fd0633e46708023db",
+    "semantic_hash": ""
+  },
+  "scratch/ref_win_6.py": {
+    "mtime": 1787805326.911303,
+    "ast_hash": "c258301db66a7a3b39bd96a51f794810",
+    "semantic_hash": ""
+  },
+  "scratch/ref_bm2_run1.py": {
+    "mtime": 1787809539.3980331,
+    "ast_hash": "9fa6b58d883cbbfa5750956360987a7d",
+    "semantic_hash": ""
+  },
+  "scratch/ref_bm2_run2.py": {
+    "mtime": 1787809560.4575124,
+    "ast_hash": "73084a75d5299e7fad6415ea119dffc6",
+    "semantic_hash": ""
+  },
+  "paper3/make_arxiv.sh": {
+    "mtime": 1787815291.878258,
+    "ast_hash": "1162f7888d409af293d70579884e5d1b",
+    "semantic_hash": ""
+  },
+  "scratch/ref_bm2_run3.py": {
+    "mtime": 1787809572.4567852,
+    "ast_hash": "0007dd0415d1d60b0a973605e6083991",
+    "semantic_hash": ""
+  },
+  "paper3/figures/README.md": {
+    "mtime": 1787809589.8021798,
+    "ast_hash": "5ed06597ab47f687a951f8c4e14e4e32",
+    "semantic_hash": ""
+  },
+  "scratch/ref_bm2_num.py": {
+    "mtime": 1787809804.8110714,
+    "ast_hash": "1ba201c5e9354cf4c3a6f6d28409a0d0",
+    "semantic_hash": ""
+  },
+  "paper3/NOTATION.md": {
+    "mtime": 1787815235.0039647,
+    "ast_hash": "bf13f065e96b6570acd8cd8ecf7096ab",
+    "semantic_hash": ""
+  },
+  "scratch/ref_bm2_break.py": {
+    "mtime": 1787809937.2400842,
+    "ast_hash": "a8a78cfa8cd635d04f8ff180b2b43bf1",
+    "semantic_hash": ""
+  },
+  "scratch/ref_bm2_cross.py": {
+    "mtime": 1787810043.079492,
+    "ast_hash": "08e149b5d81e887c4b9ed749766dc887",
+    "semantic_hash": ""
+  },
+  "theorems/base_monotonicity_round2_REFEREE.md": {
+    "mtime": 1787810407.8668048,
+    "ast_hash": "e1f4274102a4e07b8c53555af981c11f",
+    "semantic_hash": ""
+  },
+  "scratch/ref_bm2_boxes.py": {
+    "mtime": 1787810283.653974,
+    "ast_hash": "13e6ee3c3f01ad23effcede287157a51",
+    "semantic_hash": ""
+  },
+  "theorems/tetration_derivatives.md": {
+    "mtime": 1787814931.1430643,
+    "ast_hash": "9b80b0a39339463a28474c4378dba65c",
+    "semantic_hash": ""
+  },
+  "scratch/ref_p3_numerics.py": {
+    "mtime": 1787811752.321432,
+    "ast_hash": "97d0ec1591f746ffc6d00457e418a3ad",
+    "semantic_hash": ""
+  },
+  "scratch/ref_p3_numerics2.py": {
+    "mtime": 1787811779.1680434,
+    "ast_hash": "8e38bd751856e2376abccaa100d8a0b7",
+    "semantic_hash": ""
+  },
+  "paper3/reviews/REFEREE.md": {
+    "mtime": 1787812301.9339666,
+    "ast_hash": "29d5abc449a7cc63e76096a003ea13e1",
+    "semantic_hash": ""
+  },
+  "theorems/tower_integrals.md": {
+    "mtime": 1787814407.556358,
+    "ast_hash": "bcf170426c0aa10117eba115a28927ee",
+    "semantic_hash": ""
+  },
+  "paper3/scratch/build.sh": {
+    "mtime": 1787812558.3093507,
+    "ast_hash": "f4953c9146060cdd8da245cc8357971c",
+    "semantic_hash": ""
+  },
+  "tests/test_tetration_derivatives.py": {
+    "mtime": 1787814906.2075458,
+    "ast_hash": "b5623b2c7be1b2b816b4edc83ef390f6",
+    "semantic_hash": ""
+  },
+  "tests/test_tower_integrals.py": {
+    "mtime": 1787812959.2780213,
+    "ast_hash": "59a341befbd4ffde55e0e43a20f7d5c9",
+    "semantic_hash": ""
+  },
+  "paper3/figures/make_figures.py": {
+    "mtime": 1787813182.084124,
+    "ast_hash": "4cd28ad4bccee520da27b169780a032d",
+    "semantic_hash": ""
+  },
+  "paper3/figures/locus.pdf": {
+    "mtime": 1787813185.0262527,
+    "ast_hash": "d709c48753a6a5d73b34721a64eb7416",
+    "semantic_hash": ""
+  },
+  "scratch/ref_td_A.py": {
+    "mtime": 1787813158.013573,
+    "ast_hash": "734c1b1450ef9e60a7f8815fc9a50578",
+    "semantic_hash": ""
+  },
+  "scratch/ref_td_A3.py": {
+    "mtime": 1787813176.3219922,
+    "ast_hash": "22b5cfc4484269b8779ae2fb98df8e29",
+    "semantic_hash": ""
+  },
+  "scratch/ref_td_A3b.py": {
+    "mtime": 1787813195.42043,
+    "ast_hash": "59a99114ae44f2456c94a1fabb20f6d1",
+    "semantic_hash": ""
+  },
+  "scratch/ref_td_C.py": {
+    "mtime": 1787813246.8466089,
+    "ast_hash": "11bacb18b3cb7fe78a79ae02f9a5f6a6",
+    "semantic_hash": ""
+  },
+  "scratch/ref_td_C2.py": {
+    "mtime": 1787813416.8705065,
+    "ast_hash": "4f8c5d0161d3b26e0e7d7a70617d7736",
+    "semantic_hash": ""
+  },
+  "scratch/ref_ti_1.py": {
+    "mtime": 1787813319.2032676,
+    "ast_hash": "daa01c171b1e3cb8905e0213c1ba57e7",
+    "semantic_hash": ""
+  },
+  "scratch/ref_ti_2.py": {
+    "mtime": 1787813337.759693,
+    "ast_hash": "63092dacc68040cd67d05568c3782bbf",
+    "semantic_hash": ""
+  },
+  "scratch/ref_ti_3.py": {
+    "mtime": 1787813373.2125058,
+    "ast_hash": "5f4818eea49826e1484e27852464a75e",
+    "semantic_hash": ""
+  },
+  "scratch/ref_ti_4.py": {
+    "mtime": 1787813387.2018266,
+    "ast_hash": "e5fa4b62619834d7857a091b7cf0beee",
+    "semantic_hash": ""
+  },
+  "scratch/ref_ti_5.py": {
+    "mtime": 1787813410.6743646,
+    "ast_hash": "22b0ddd8249f30efbe90f0eb3c3d1b69",
+    "semantic_hash": ""
+  },
+  "scratch/ref_ti_6.py": {
+    "mtime": 1787813478.5179198,
+    "ast_hash": "bb1bf7b69f263fbbcbe557b7e4fa9a74",
+    "semantic_hash": ""
+  },
+  "scratch/ref_ti_7.py": {
+    "mtime": 1787813521.794912,
+    "ast_hash": "f9c881c09105796cc2e28dbb3c75b890",
+    "semantic_hash": ""
+  },
+  "theorems/tetration_derivatives_REFEREE.md": {
+    "mtime": 1787814097.4401085,
+    "ast_hash": "b1e051d7a2b2b7c150d0a8c7c5363038",
+    "semantic_hash": ""
+  },
+  "scratch/ref_td_A4.py": {
+    "mtime": 1787813629.934391,
+    "ast_hash": "2294eecc115c5bf5ce749a2ff7ee1eb6",
+    "semantic_hash": ""
+  },
+  "theorems/tower_integrals_REFEREE.md": {
+    "mtime": 1787814045.3879154,
+    "ast_hash": "c48256e0438e50a7da8a1f8b3bb7c908",
+    "semantic_hash": ""
+  },
+  "scratch/ref_ti_8.py": {
+    "mtime": 1787813837.5371504,
+    "ast_hash": "4cd61f2bd33da9cb0a50b0ee16bf3527",
+    "semantic_hash": ""
+  },
+  "scratch/ref_td_A6.py": {
+    "mtime": 1787813939.59449,
+    "ast_hash": "0f0fa5f2433e3a8347855252ff312b1f",
+    "semantic_hash": ""
+  },
+  "scratch/ref_td_A7.py": {
+    "mtime": 1787813969.4511745,
+    "ast_hash": "f2969ba9c1502416b01b1cc920934760",
+    "semantic_hash": ""
+  },
+  "paper3/main.pdf": {
+    "mtime": 1787815298.1692061,
+    "ast_hash": "e6e2ae82b6ed27b4eb4cc16ab135b278",
     "semantic_hash": ""
   }
 }

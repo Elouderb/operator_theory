@@ -1,5 +1,7 @@
 # Rank velocity on the two strips: closed forms, and "the degeneracy loci are exactly the stationary sets of the rank flow"
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — this file uses $\mathcal L_2=\mathcal L_2^{\mathrm{full}}=\{(a,b)\in X^2:a^b=ab\}$, the **full** zero set (both branches and the line $b=1$).
+
 **Card:** c749c6f2 · **Date:** 2026-08-26 · **Sources restated (not reproved):**
 `theorems/no_go.md` §2 (hypothesis (T), the tangent maps $L_u,R_v$, Lemma 2.5), §3 (Theorem 1,
 Remarks 3.2 and 3.7), `theorems/characterization.md` §1 (the loci $\mathcal L_1,\mathcal L_2$

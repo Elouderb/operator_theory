@@ -99,42 +99,55 @@ selection axiom is $(\mathrm C_{2})$ alone.
 \begin{proof}
 Let $\mathfrak F$ satisfy \eqref{eq:R} and $(\mathrm N)$, and put
 $f := \Phiq \circ \mathfrak F(\cdot-1)$, a function $\Rpos \to \R$, real-valued because $\Phiq$
-is onto $\R$. The hypotheses of Theorem~\ref{sec:thm-mz} with $p = 2$ and $g = \Phiq$ hold line
-by line, as Table~\ref{tab:hyp} records. Theorem~\ref{sec:thm-mz} therefore applies to
-\emph{both} $f$ and $f_{q}$, and yields $f(x) = f(1)+\lim_{n}f^{2}_{n}[\Phiq](x)$ and
-$f_{q}(x) = f_{q}(1)+\lim_{n}f^{2}_{n}[\Phiq](x)$. Subtracting,
-$f-f_{q} \equiv f(1)-f_{q}(1)$, and $(\mathrm N)$ with Proposition~\ref{prop:closedform}(1)
-gives $f(1) = 0 = f_{q}(1)$. So $f = f_{q}$ and, applying $\Phiq^{-1}$,
-$\mathfrak F = \Fq$. Existence needs no appeal to the cited theorem: the closed form \emph{is} a
-solution, by Proposition~\ref{prop:closedform}(1), and Lemma~\ref{sec:lem-fq}(3) verifies the
-axiom for it. The Gauss limit is the displayed formula of Theorem~\ref{sec:thm-mz} with
-$f = f_{q}$, $f_{q}(1) = 0$, $\binom x1 = x$ and $\binom x2 = \frac{x(x-1)}2$; global
-$\Phiq$-convexity is Lemma~\ref{sec:lem-fq}(2).
+is onto $\R$. The hypotheses of Theorem~\ref{sec:thm-mz} at $p = 2$, $g = \Phiq$ hold line by
+line, as Table~\ref{tab:hyp} records, so it applies to \emph{both} $f$ and $f_{q}$ and makes
+each equal to its value at $1$ plus $\lim_{n}f^{2}_{n}[\Phiq]$; subtracting,
+$f-f_{q} \equiv f(1)-f_{q}(1) = 0$, since $(\mathrm N)$ with
+Proposition~\ref{prop:closedform}(1) gives $f(1) = 0 = f_{q}(1)$. So $f = f_{q}$ and, applying
+$\Phiq^{-1}$, $\mathfrak F = \Fq$. Existence needs no appeal to the cited theorem: the closed
+form \emph{is} a solution, by Proposition~\ref{prop:closedform}(1), and
+Lemma~\ref{sec:lem-fq}(3) verifies the axiom for it. The Gauss limit is the displayed formula of
+Theorem~\ref{sec:thm-mz} at $f = f_{q}$, with $\binom x1 = x$ and $\binom x2 = \frac{x(x-1)}2$;
+global $\Phiq$-convexity is Lemma~\ref{sec:lem-fq}(2).
 \end{proof}
 
 \begin{table}[htbp]
-  \small
-  \caption{The hypotheses of Theorem~\ref{sec:thm-mz} at $p = 2$, $g = \Phiq$.}
+  \footnotesize
+  \caption{The hypotheses of Theorem~\ref{sec:thm-mz}, checked once for both levels: at
+    $p = 2$, $g = \Phiq$ (Theorem~\ref{thm:F}) and at $p = k+1$, $g = g_{k} = G^{[k-1]}$
+    (Theorem~\ref{thm:hierA} of Section~\ref{sec:hier}, which specializes to the middle
+    column at $k = 1$).}
   \label{tab:hyp}
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}%
-    >{\raggedright\arraybackslash}p{0.60\textwidth}@{}}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.215\textwidth}%
+    >{\raggedright\arraybackslash}p{0.345\textwidth}%
+    >{\raggedright\arraybackslash}p{0.345\textwidth}@{}}
     \toprule
-    Theorem~\ref{sec:thm-mz} asks & here \\
+    Theorem~\ref{sec:thm-mz} asks & at $p = 2$, $g = \Phiq$ & at $p = k+1$, $g = g_{k}$ \\
     \midrule
     $g \colon \R_{+} \to \R$
-      & $g = \Phiq$, finite on $\Rpos$ (Section~\ref{sec:prelim}) \\
-    $\Delta^{p}g(n) \to 0$ with $p = 2$
-      & $\Delta^{2}\Phiq(n) = q\ln(1-(n+1)^{-2}) \to 0$, of modulus at most $q/n^{2}$
-        (Lemma~\ref{sec:lem-inhomog}(2)) \\
+      & finite on $\Rpos$ (Section~\ref{sec:prelim})
+      & $g_{k} = (1-q)P_{k-1}+q L_{k-1}$, real-analytic on $\Rpos$
+        (Definition~\ref{def:Fk}) \\
+    $\Delta^{p}g(n) \to 0$
+      & $\Delta^{2}\Phiq(n) = q\ln(1-(n+1)^{-2}) \to 0$, of modulus $\le q/n^{2}$
+        (Lemma~\ref{sec:lem-inhomog}(2))
+      & $\Delta^{k+1}g_{k}(n) = q\ln(1-(n+k)^{-2}) \to 0$, of modulus $\le q/n^{2}$
+        (the order count in Section~\ref{sec:hier}) \\
     $f \colon \R_{+} \to \R$ with $\Delta f = g$
-      & $\Delta f = \Phiq$, from \eqref{eq:R} (Lemma~\ref{lem:transport}) \\
-    $f$ eventually $2$-convex \emph{or} $2$-concave
-      & the selection axiom $(\mathrm C_{2})$: hypothesis \\
+      & from \eqref{eq:R} (Lemma~\ref{lem:transport})
+      & from \eqref{eq:Rk} (Lemma~\ref{lem:transport}) \\
+    $f$ eventually $p$-convex \emph{or} $p$-concave
+      & the selection axiom $(\mathrm C_{2})$: hypothesis
+      & the selection axiom: hypothesis \\
     a solution exists at all
       & $f_{q}$, with $\Delta f_{q} = \Phiq$, $f_{q}(1) = 0$
-        (Proposition~\ref{prop:closedform}(1)) \\
+        (Proposition~\ref{prop:closedform}(1))
+      & $f_{k} = (1-q)\mathcal P_{k}+q\ell_{k}$, with $\Delta f_{k} = g_{k}$, $f_{k}(1) = 0$
+        (Definition~\ref{def:Fk}) \\
     the exhibited solution satisfies the axiom
-      & $f_{q}''' = q\psi'' < 0$, globally $2$-concave (Lemma~\ref{sec:lem-fq}(3)) \\
+      & $f_{q}''' = q\psi'' < 0$, globally $2$-concave (Lemma~\ref{sec:lem-fq}(3))
+      & $f_{k}^{(k+2)} = q\ell_{k}^{(k+2)} < 0$, globally $(k+1)$-concave
+        (Lemma~\ref{lem:sign}) \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -158,9 +171,7 @@ A reader who reaches for Krull's classical theorem, or for Gauss' limit, gets an
 not an answer to this question. Since
 $f^{1}_{n}[g](x)-f^{2}_{n}[g](x) = -\binom x2\Delta g(n) \to -(1-q)\frac{x(x-1)}2$,
 Theorem~\ref{thm:F} gives
-\[
-  \lim_{n\to\infty}f^{1}_{n}[\Phiq](x) = f_{q}(x)-(1-q)\tfrac{x(x-1)}2 = q\ln\Gamma(x) .
-\]
+$\lim_{n\to\infty}f^{1}_{n}[\Phiq](x) = f_{q}(x)-(1-q)\tfrac{x(x-1)}2 = q\ln\Gamma(x)$.
 The limit exists and is real-analytic but is \emph{not} a solution of \eqref{eq:K}, since
 $\Delta(q\ln\Gamma) = q\ln x \ne \Phiq$ for $q < 1$; there is no contradiction with
 Theorem~\ref{sec:thm-mz}, whose $p = 1$ hypothesis fails by Lemma~\ref{sec:lem-inhomog}(2).
@@ -170,9 +181,8 @@ It is a trap: the classical limit sees only the $\ln\Gamma$ half of the deformat
 \subsection{A self-contained proof in the smooth category}
 
 In the smooth category the citation of Theorem~\ref{sec:thm-mz} can be dropped. What follows
-re-proves, in that smaller category, the uniqueness Theorem~\ref{thm:F} already gives; what it
-adds is that the proof is elementary and quantitative and that it says which half of the
-dichotomy occurs.
+re-proves there the uniqueness Theorem~\ref{thm:F} already gives; what it adds is that the proof
+is elementary and quantitative and that it says which half of the dichotomy occurs.
 
 \begin{lemma}\label{sec:lem-defect}
 Let $k \in \{0,1,\dots,\infty\}$ and let $f \in C^{k}(\Rpos)$ satisfy \eqref{eq:K}. Then
@@ -223,11 +233,10 @@ $|w''(y)-w''(x)| \le d$ on $[T,T+1]$, an interval of full period; since $w''$ is
 every real is congruent modulo $1$ to a point of $[T,T+1]$, whence
 $\osc_{\R}w'' \le d = \delta(T) \le q/(T-1)^{2}$ by Lemma~\ref{sec:lem-fq}(4).
 
-(c) Eventual $2$-convexity is impossible: it means $2$-convexity on some $[B,\infty)$, an
-interval of infinite length, which (a) excludes outright. So the hypothesis forces the second
-branch, $f$ being $2$-concave on some $[B,\infty)$; enlarging $B$, assume $B > 1$. For every
-$T \ge B$ we have $[T,T+1] \subseteq [B,\infty)$, so (b) gives
-$\osc_{\R}w'' \le q/(T-1)^{2}$. The left side does not depend on $T$; letting $T \to \infty$
+(c) Eventual $2$-convexity is impossible: it means $2$-convexity on some $[B,\infty)$, which (a)
+excludes outright. So the hypothesis forces $f$ to be $2$-concave on some $[B,\infty)$;
+enlarging $B$, assume $B > 1$. For every $T \ge B$, $[T,T+1] \subseteq [B,\infty)$, so (b) gives
+$\osc_{\R}w'' \le q/(T-1)^{2}$; the left side does not depend on $T$, so letting $T \to \infty$
 gives $\osc_{\R}w'' = 0$, i.e.\ $w'' \equiv c$. Since $w'$ is $1$-periodic and $C^{1}$,
 $c = \int_{0}^{1}w'' = w'(1)-w'(0) = 0$. Hence $w'' \equiv 0$ on $\R$, so $w(x) = ax+b$; a
 $1$-periodic affine function has $a = 0$; so $w$ is constant, and the constant is $w(1) = 0$.

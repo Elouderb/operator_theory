@@ -1,5 +1,7 @@
 # Stationary rigidity: is "the stationary set of the rank flow is exactly $\mathcal L_1$, for every $t$" enough to force the linear pencil?
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — this file uses $\mathcal L_2=\mathcal L_2^{\mathrm{full}}=\{(a,b)\in X^2:a^b=ab\}$, the **full** zero set (both branches and the line $b=1$).
+
 **Card:** a6e81b6d · **Date:** 2026-08-26 · **Author:** opus-rigidity
 · **Sources restated (not reproved):** `theorems/rank_velocity.md` §0–§2 (the velocity formulas
 (V1)–(V2), Theorem 2.1, the *full* $\mathcal L_2$ of Rem. 0.1–0.2), `theorems/characterization.md`

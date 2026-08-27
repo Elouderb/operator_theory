@@ -1,0 +1,242 @@
+\section{The locus as base locus of the pencil}\label{sec:pencil}
+% Source inventory for this section (kept from the phase-1 stub): theorems/pencil.md,
+% Defs. 0.1-0.2, 2.2, 2.4; Thms. 2.1, 2.5, 3.1, 3.2, 5.3; Cors. 3.3, 3.4, 5.4, 7.1; Lem. 6.2.
+
+Construction A is a straight line in the space of generators: $\Phiq = (1-q)\,\mathrm{id} +
+q\ln$. For any such line the stationary set of the induced flow of operations is exactly the
+set on which the two \emph{endpoint} operations already agree --- the base locus of the line
+--- and no concavity, analyticity, end condition or domain hypothesis is involved. For
+Construction A the base locus is $\loci$, and $2\,[r]\,2 = 4$ follows.
+
+\subsection{Pencils and their base loci}
+
+Throughout this section $X \subseteq \Rpos$ is an open interval and we assume:
+
+\begin{itemize}
+\item[(P1)] $\Phi_0,\Phi_1 : X \to \R$ are $C^2$ with $\Phi_i' > 0$, hence strictly increasing
+  bijections onto open intervals $I_i := \Phi_i(X)$. Surjectivity onto $\R$ is \emph{not}
+  assumed.
+\item[(P2)] $\Phi_t := (1-t)\Phi_0 + t\Phi_1$ for $t\in[0,1]$, so $\Phi_t' > 0$ and every member
+  is a generator onto $I_t := \Phi_t(X)$. Put
+  $A_t(a,b) := \Phi_t^{-1}(\Phi_t(a)+\Phi_t(b))$ and $M_t(a,b) := \Phi_t^{-1}(b\,\Phi_t(a))$ on
+  $\operatorname{dom}A_t := \{(a,b)\in X^2 : \Phi_t(a)+\Phi_t(b)\in I_t\}$ and
+  $\operatorname{dom}M_t := \{(a,b) : b\,\Phi_t(a)\in I_t\}$.
+\item[(P3)] $u := \Phi_1 - \Phi_0 \in C^2(X)$, so $\partial_t\Phi_t = u$ independently of $t$.
+\end{itemize}
+
+A family satisfying (P1)--(P3) is a \emph{pencil}; $t$ is the pencil parameter and never the
+rank. Construction A is the pencil with $\Phi_0 = \mathrm{id}$, $\Phi_1 = \ln$, $u = \ln x-x$.
+
+% Source: pencil.md Defs. 0.1 and 0.2.
+The \emph{agreement sets}, or \emph{base loci}, of the pencil are
+\begin{align*}
+  \Agr(A) &:= \{(a,b) \in \operatorname{dom}A_0 \cap \operatorname{dom}A_1 : A_0(a,b) = A_1(a,b)\}, \\
+  \Agr(M) &:= \{(a,b) \in \operatorname{dom}M_0 \cap \operatorname{dom}M_1 : M_0(a,b) = M_1(a,b)\},
+\end{align*}
+and its \emph{stationary sets}, for $t \in [0,1]$ with $\partial_t$ one-sided at the ends, are
+\begin{align*}
+  \Zt &:= \{(a,b) \in \operatorname{dom}A_t : \partial_tA_t(a,b) = 0\}, \\
+  \Ztwo &:= \{(a,b) \in \operatorname{dom}M_t : \partial_tM_t(a,b) = 0\}.
+\end{align*}
+
+For Construction A these are the degeneracy loci of Definition~\ref{def:loci}: $a+b$ and $ab$
+agree exactly on $\lociA$, and $ab$ and $a^b$ exactly on $\lociB$ --- the \emph{full} curve,
+the agreement set never seeing a restriction on $b$.
+
+% Source: pencil.md Thm. 2.1 (velocity; cited there from stationary_rigidity.md Thm. 1.1
+% with Rem. 2.7) and Def. 2.2.
+For $(a,b) \in \operatorname{dom}A_t$ put $y := A_t(a,b)$ and $z := M_t(a,b)$. The maps
+$t \mapsto A_t(a,b)$ and $t \mapsto M_t(a,b)$ are $C^1$, with
+\begin{equation}\label{eq:V}
+  \partial_tA_t(a,b) = \frac{u(a)+u(b)-u(y)}{\Phi_t'(y)},
+  \qquad
+  \partial_tM_t(a,b) = \frac{b\,u(a)-u(z)}{\Phi_t'(z)} ,
+\end{equation}
+one-sidedly at the endpoints, by the $C^1$ implicit function theorem applied to
+$\Phi_t(y)-\Phi_t(a)-\Phi_t(b)$, resp.\ $\Phi_t(z)-b\Phi_t(a)$, whose $y$-derivative is
+$\Phi_t' > 0$ \textup{(}\cite{louderback2026a}; the statement is a theorem, not part of the
+definition\textup{)}. The \emph{velocity numerators} are the numerators of \eqref{eq:V},
+\[
+  N_t(a,b) := u(a)+u(b)-u\bigl(A_t(a,b)\bigr), \qquad
+  N^{(2)}_t(a,b) := b\,u(a)-u\bigl(M_t(a,b)\bigr),
+\]
+so that $\Zt = \{N_t = 0\}$ and $\Ztwo = \{N^{(2)}_t = 0\}$. The \emph{endpoint defects} of
+$(a,b)$ at a point $y \in X$ are
+\[
+  D_0(y) := \Phi_0(a)+\Phi_0(b)-\Phi_0(y), \qquad D_1(y) := \Phi_1(a)+\Phi_1(b)-\Phi_1(y),
+\]
+and $D^{(2)}_i(z) := b\,\Phi_i(a)-\Phi_i(z)$ on the second strip.
+
+\subsection{The two-defect identity and the pencil theorem}
+
+% Source: pencil.md Thm. 2.5.
+\begin{theorem}\label{thm:twodefect}
+Fix $t \in [0,1]$ and $(a,b) \in \operatorname{dom}A_t$, and let $y = A_t(a,b)$. Then
+\begin{equation}\label{eq:twodefect}
+  (1-t)\,D_0(y) + t\,D_1(y) = 0, \qquad N_t(a,b) = D_1(y) - D_0(y),
+\end{equation}
+and consequently, for $t \in (0,1)$,
+\[
+  N_t(a,b) = \frac{D_1(y)}{1-t} = -\frac{D_0(y)}{t},
+\]
+while $N_0 = D_1\bigl(A_0(a,b)\bigr)$ and $N_1 = -D_0\bigl(A_1(a,b)\bigr)$.
+The same three identities hold on the second strip with $D^{(2)}_i$, $z = M_t(a,b)$ and
+$N^{(2)}_t$.
+\end{theorem}
+
+\begin{proof}
+The first identity is $\Phi_t(y) = \Phi_t(a)+\Phi_t(b)$ rewritten with
+$\Phi_t = (1-t)\Phi_0+t\Phi_1$; the second is the definition of $u$. Solving the first,
+$D_0 = -\tfrac{t}{1-t}D_1$ for $t<1$ gives $N_t = D_1/(1-t)$, and symmetrically
+$N_t = -D_0/t$ for $t>0$; at $t=0$, $D_0(A_0(a,b))=0$ so $N_0=D_1$, and at $t=1$
+symmetrically. On the second strip replace the linear functional
+$\Phi\mapsto\Phi(a)+\Phi(b)-\Phi(y)$ by $\Phi\mapsto b\Phi(a)-\Phi(z)$; linearity in $\Phi$
+is all that was used.
+\end{proof}
+
+\begin{remark}
+% Source: pencil.md Rem. 2.6 -- the two defects of Construction A.
+For Construction A, $D_0(y) = a+b-y = -S_1$ and $D_1(y) = \ln(ab)-\ln y = P_1$ in the
+notation \eqref{eq:defects}, so \eqref{eq:twodefect} is the proportionality
+$(1-q)S_1 = q\,P_1$ and the two endpoint defects of the pencil are exactly the two defects of
+Section~\ref{sec:prelim}. The same reading applies on the second strip.
+\end{remark}
+
+% Source: pencil.md Thm. 3.1 (with Rem. 3.1' for the absence of a domain hypothesis).
+\begin{theorem}[The pencil theorem, first strip]\label{thm:pencil1}
+Let $(\Phi_t)_{t\in[0,1]}$ be a pencil (P1)--(P3). Then for every $t \in [0,1]$
+\[
+  \Zt = \Agr(A),
+\]
+and on that set $A_t(a,b)$ is independent of $t$. No hypothesis beyond (P1)--(P3) is used: no
+concavity, no analyticity, no end conditions, and no domain hypothesis beyond the pointwise $(a,b) \in \operatorname{dom}A_t$ built into the definitions above.
+\end{theorem}
+
+\begin{proof}
+$(\supseteq)$ Let $(a,b) \in \Agr(A)$ and $c := A_0(a,b) = A_1(a,b)$. The map
+$\Phi \mapsto \Phi(c)-\Phi(a)-\Phi(b)$ is linear in $\Phi$ and vanishes at $\Phi_0$ and at
+$\Phi_1$, hence at every $\Phi_t$. Since $c \in X$, the value $\Phi_t(a)+\Phi_t(b) =
+\Phi_t(c)$ lies in $I_t$ automatically, and $\Phi_t$ is injective, so
+$(a,b) \in \operatorname{dom}A_t$ with $A_t(a,b) = c$ for every $t$; in particular
+$\partial_tA_t(a,b) \equiv 0$.
+
+$(\subseteq)$ Let $(a,b) \in \Zt$ and $y := A_t(a,b)$. By Theorem~\ref{thm:twodefect},
+$N_t(a,b) = 0$ forces $D_0(y) = D_1(y) = 0$. Now $D_0(y)=0$ asserts that the specific point
+$y\in X$ satisfies $\Phi_0(y)=\Phi_0(a)+\Phi_0(b)$, which by itself certifies
+$\Phi_0(a)+\Phi_0(b)\in I_0$; so $(a,b)\in\operatorname{dom}A_0$ with $A_0(a,b)=y$ --- a
+conclusion here, never a hypothesis --- and likewise $A_1(a,b)=y$.
+\end{proof}
+
+The one-line reason: since $\Phi_s = \Phi_t+(s-t)u$, ``$\Phi_t$ is additive at $(a,b)$ with
+value $y$'' and ``$u$ is additive at $(a,b)$ with value $y$'' are two linear conditions on
+$\operatorname{span}\{\Phi_0,\Phi_1\}$, the first true by definition of $y$ and the second being
+$N_t=0$; two independent members determine the plane, so stationarity at one $t$ propagates
+along the whole line.
+
+% Source: pencil.md Thm. 3.2.
+\begin{theorem}[The pencil theorem, second strip]\label{thm:pencil2}
+For every $t \in [0,1]$, $\Ztwo = \Agr(M)$, and $M_t(a,b)$ is independent of $t$ there.
+\end{theorem}
+
+\begin{proof}
+Verbatim that of Theorem~\ref{thm:pencil1}, with $D^{(2)}_i$ in place of $D_i$ and the linear
+functional $\Phi \mapsto b\Phi(a)-\Phi(z)$ in place of
+$\Phi \mapsto \Phi(a)+\Phi(b)-\Phi(y)$.
+\end{proof}
+
+% Source: pencil.md Cor. 3.3 and Cor. 3.4.
+\begin{corollary}[A pencil cannot wobble]\label{cor:nowobble}
+$\Zt$ and $\Ztwo$ are independent of $t$. Moreover, let
+$(a,b) \in \bigcap_t\operatorname{dom}A_t$. Then either $(a,b) \in \Agr(A)$ and
+$t \mapsto A_t(a,b)$ is constant, or $t \mapsto A_t(a,b)$ is strictly monotone on $[0,1]$,
+with $\operatorname{sign}\partial_tA_t = \operatorname{sign}\bigl(A_1(a,b)-A_0(a,b)\bigr)$ for
+every $t$. The same holds for $M_t$.
+\end{corollary}
+
+\begin{proof}
+Independence of $t$ is Theorems~\ref{thm:pencil1} and~\ref{thm:pencil2}, whose right-hand sides
+do not mention $t$; off $\Agr(A)$ the continuous $t\mapsto\partial_tA_t(a,b)$ therefore never
+vanishes on $[0,1]$, so it has one sign, that of $A_1-A_0$.
+\end{proof}
+
+A rank curve that leaves a value and returns to it --- a wobble --- is thus a non-pencil
+phenomenon, whatever the endpoints; this is why the counterexample paths of
+Section~\ref{sec:rigidity} carry a $t$-dependent bump weight, for which $u_t$ moves with $t$ and
+\eqref{eq:twodefect} fails.
+
+\subsection{Both strips, and \texorpdfstring{$2\,[r]\,2 = 4$}{2[r]2 = 4}}
+
+% Source: pencil.md Thm. 5.3, including the junction hypothesis (J).
+\begin{theorem}[Both strips]\label{thm:bothstrips}
+Let $(\Phi_t)$ be a pencil. Then, unconditionally, for $(a,b) \in X \times X$:
+\[
+  \bigl[\,\partial_tA_t(a,b) = \partial_tM_t(a,b) = 0 \ \text{for every } t \in [0,1]\,\bigr]
+  \iff (a,b) \in \Agr(A) \cap \Agr(M),
+\]
+and there $A_t(a,b)$ and $M_t(a,b)$ are each constant in $t$. Assume in addition that the
+junction is consistent:
+\begin{equation}\label{eq:J}
+  \textbf{(J)} \qquad A_1 = M_0 \quad\text{on } \operatorname{dom}A_1 \cap \operatorname{dom}M_0 .
+\end{equation}
+Then, with the glued rank curve $H_{1+t} := A_t$, $H_{2+t} := M_t$ on $[1,3]$,
+\[
+  \partial_r\bigl(a\,[r]\,b\bigr) = 0 \ \text{ for every } r \in [1,3]
+  \iff (a,b) \in \Agr(A) \cap \Agr(M),
+\]
+and on that set $a\,[r]\,b$ is constant in $r$, equal to the common endpoint value.
+\end{theorem}
+
+\begin{proof}
+The unconditional display is Theorems~\ref{thm:pencil1} and~\ref{thm:pencil2} together with
+the constancy proved in each. Under \eqref{eq:J} the two constant values agree at $r = 2$, so
+the glued curve is constant on $[1,3]$.
+\end{proof}
+
+Hypothesis \eqref{eq:J} makes the glued curve well defined, and it is a hypothesis, not a
+formality: it holds for Construction A, where $A_1 = M_0 = ab$, and fails for the pencil
+$\Phi_0 = -1/x$, $\Phi_1 = \ln x$, where $A_1 = ab$ but $M_0 = a/b$; without it the glued curve
+jumps at $r=2$ even at a pair stationary on both strips.
+
+% Source: pencil.md Cor. 5.4.
+\begin{corollary}[{Construction A: $2\,[r]\,2 = 4$}]\label{cor:twotwo}
+For $\Phi_0 = \mathrm{id}$, $\Phi_1 = \ln$ one has
+$\Agr(A) \cap \Agr(M) = \lociA \cap \lociB = \{(2,2)\}$, so $(2,2)$ is the unique pair whose
+rank curve is constant on all of $[1,3]$, and $2\,[r]\,2 = 4$.
+\end{corollary}
+
+\begin{proof}
+$\Agr(A) = \lociA$ and $\Agr(M) = \lociB$ as noted above;
+\eqref{eq:J} holds since $A_1 = M_0 = ab$; the intersection is $\{(2,2)\}$ by
+Lemma~\ref{lem:intersection}. Apply Theorem~\ref{thm:bothstrips}.
+\end{proof}
+
+So $2+2 = 2\cdot2 = 2^2 = 4$ says exactly that $(2,2)$ lies in the base locus on both strips,
+and Theorem~\ref{thm:bothstrips} says base locus equals stationary set: the invariant is not a
+coincidence of the endpoints but the statement that the rank flow fixes $(2,2)$.
+
+\begin{remark}[Inversion covariance]
+% Source: pencil.md Lem. 6.2.
+For $\iota(x)=1/x$ and $\Phi = -\Psi\circ\iota$ one has $A_\Phi(a,b) = 1/A_\Psi(1/a,1/b)$ and
+$M_\Phi(a,b) = 1/M_\Psi(1/a,b)$, the second slot riding through untouched precisely because it
+is a scalar. So $\Agr(A)$ is conjugated by the \emph{full} inversion and $\Agr(M)$ by the
+\emph{half} inversion $(a,b)\mapsto(1/a,b)$; the charts differ, so $\Agr(A)\cap\Agr(M)$ is the
+image of $\lociA\cap\lociB$ under neither --- the same failure of alignment that breaks
+\eqref{eq:J} for $\Phi_0 = -1/x$.
+\end{remark}
+
+\begin{remark}[Construction A among analytic pencils based at the identity]
+% Source: pencil.md Cor. 7.1, whose analytic ingredient is Theorem 4 of paper 1
+% (\cite{louderback2026a}), cited and not reproved.
+Theorems~\ref{thm:pencil1} and~\ref{thm:pencil2} turn locus data into an agreement statement,
+and the characterization theorem of \cite{louderback2026a} then pins the endpoint down. Let
+$X=\Rpos$, $\Phi_0 = c\,\mathrm{id}$ with $c>0$, and $\Phi_1$ a generator real-analytic on
+$\Rpos$; suppose at one single $t\in[0,1]$ that $\partial_tA_t = 0$ on $\lociA$ and
+$\partial_tM_t = 0$ on $\lociB$. Then $\Phi_1(x) = Ax+B\ln x$ with $A\ge0$ and $B>0$, the signs
+forced; and with $\mu_t := c(1-t)+tA$ and $q(t) := tB/(tB+\mu_t)$ one has
+$\Phi_t/\mu_t = \Phi_{q(t)}/(1-q(t))$, so $\{A_t\}_{t\in[0,1]} = \{\Aq\}_{q\in[0,B/(A+B)]}$ as
+families of \emph{operations} --- not of generators, $\mu_t$ depending on $t$ --- a sub-arc of
+Construction A, proper whenever $A>0$. The division by $\mu_t$ is legitimate on $[0,1)$ always
+and at $t=1$ only when $A>0$; if $A=0$ then $\mu_1 = 0$, $q(t)\to1$, and the identification is
+of the open arc $t\in[0,1)$ with $q\in[0,1)$, the endpoint $\Phi_1 = B\ln$ being $\Phi_1$ up to
+scale in any case.
+\end{remark}

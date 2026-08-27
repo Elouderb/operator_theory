@@ -14,11 +14,14 @@ Groups: 1 branch-point formulas (BP-A)/(BP-M) vs root-finding, >=10 pairs (Thm 2
       | 6 M-monodromy on the FULL locus {a^b=ab}, both branches incl. b<1 witnesses (Def 1.3, Cor 4.6)
       | 7 corner Taylor coefficients c1..c3, d1..d3; Gamma; the two C^2 points; the algebraic reduction
           3p^2-ps-4p+2=0 of the second branch (Thms 5.3-5.6, Prop 5.6a, Cor 5.6b)
-      | 8 L1 cap L2 = {(2,2)} in (a,b)-coordinates (Thm 5.7, Rem 5.8).
+      | 8 L1 cap L2 = {(2,2)} in (a,b)-coordinates (Thm 5.7, Rem 5.8)
+      | 9 REDUCED interval-arithmetic certificate of "exactly two C^2 points": g_+ > 0 on (1/3,inf),
+          g_- has exactly one zero, enclosure of (a2,b2)  (sec 5.4': Lem 5.6c-5.6e, Prop 5.6f, Thm 5.6g).
 Statement numbers refer to theorems/complex_rank.md (revised after referee round 1, 2026-08-26).
 Run: .venv/bin/python tests/test_complex_rank.py
 """
 import sys
+from fractions import Fraction as F
 import numpy as np
 from mpmath import mp, mpf, mpc, lambertw, log, exp, pi, findroot, nstr, nint, im, re, sqrt
 
@@ -440,9 +443,104 @@ def t08_L1_cap_L2():
     ok(abs(a + b - a * b) < mpf('1e-30') and abs(a ** b - a * b) < mpf('1e-30'), 'group8 (2,2) fails')
     return 'group 8: g has exactly 1 positive zero (t=1); L1 cap L2 = {(2,2)} in (a,b)-coordinates'
 
+# ============================================================ group 9
+# Certified count of the C^2 points (complex_rank.md 5.4', Lem 5.6c-5.6e, Prop 5.6f, Thm 5.6g).
+# Reduced re-run of scratch/complex_rank_c2_certificate.py: 128 bits (vs 256), depth <= 28 (vs 45),
+# 60 bisections (vs 110).  Interval backend: python-flint arb, else mpmath.iv.
+try:
+    from flint import arb as _arb, fmpq as _fmpq, ctx as _fctx
+    _fctx.prec = 128
+    def _pt(x):  x = F(x); return _arb(_fmpq(x.numerator, x.denominator))
+    def _iv(l, h): return _pt(l).union(_pt(h))
+    _ispos = lambda x: x.lower() > 0; _isneg = lambda x: x.upper() < 0
+    _lo = lambda x: mpf(x.lower().str(28, radius=False))
+    _hi = lambda x: mpf(x.upper().str(28, radius=False))
+    _log = lambda x: x.log(); _sqrt = lambda x: x.sqrt(); _num = lambda k: _arb(k)
+    _BACKEND = 'python-flint arb, 128 bits'
+except ImportError:                                            # pragma: no cover
+    from mpmath import iv as _ivmod
+    _ivmod.dps = 40
+    def _pt(x):  x = F(x); return _ivmod.mpf(x.numerator) / _ivmod.mpf(x.denominator)
+    def _iv(l, h): a, b = _pt(l), _pt(h); return _ivmod.mpf([a.a, b.b])
+    _ispos = lambda x: x.a > 0; _isneg = lambda x: x.b < 0
+    _lo = lambda x: mpf(x.a); _hi = lambda x: mpf(x.b)
+    _log = _ivmod.log; _sqrt = _ivmod.sqrt; _num = lambda k: _ivmod.mpf(k)
+    _BACKEND = 'mpmath.iv, 40 dps'
+
+def _P(a):  return ((a + 8) * a - 8) * a + 8
+def _sD(a): return _sqrt(a * _P(a))
+def _bm(a): return _num(4) / (a * a + 4 * a + _sD(a))
+def _bp(a): return ((a * a + 4 * a) + _sD(a)) / (2 * a * (3 * a - 1))
+def _g(a, b): return (b - 1) * _log(a) - _log(b) + 2 * (a * b - 1) ** 2
+def _gm(a): return _g(a, _bm(a))
+def _gp(a): return _g(a, _bp(a))
+def _dbm(a):
+    s = _sD(a); E = a * a + 4 * a + s
+    dE = 2 * a + 4 + (_P(a) + a * ((3 * a + 16) * a - 8)) / (2 * s)
+    return -_num(4) * dE / (E * E)
+def _dgm(a):
+    b, bp = _bm(a), _dbm(a)
+    return bp * _log(a) + (b - 1) / a - bp / b + 4 * (a * b - 1) * (b + a * bp)
+
+def _certify(f, lo, hi, want, tag, maxdep=28):
+    """adaptive bisection: sign(f) == want on [lo,hi]; returns (#leaves, max depth)."""
+    stack, leaves, dmax = [(lo, hi, 0)], 0, 0
+    while stack:
+        l, h, d = stack.pop(); dmax = max(dmax, d)
+        try:                                   # a backend that refuses a wide interval (e.g. sqrt of
+            v = f(_iv(l, h))                   # a range touching 0) is simply "undecided" -> subdivide
+        except (ValueError, ArithmeticError):
+            v = None
+        if v is not None and ((want > 0 and _ispos(v)) or (want < 0 and _isneg(v))):
+            leaves += 1; continue
+        ok(d < maxdep, '%s undecided on [%s,%s] at depth %d' % (tag, float(l), float(h), d))
+        m = (l + h) / 2; stack.append((l, m, d + 1)); stack.append((m, h, d + 1))
+    return leaves, dmax
+
+def t09_c2_certificate():
+    """5.4' Thm 5.6g: g_+ > 0 on its domain; g_- has exactly one zero; enclose (a2,b2)."""
+    W0, W1 = F(9, 25), F(37, 100)                       # root window [0.36, 0.37]
+    # (a) analytic tails (Lem 5.6e) -- spot-check the four proved bounds at their thresholds
+    _certify(_gm, F(1, 1000), F(1, 8), -1, '(T1) g_- on [1e-3,1/8]')
+    _certify(_gm, F(3), F(1000), +1, '(T2) g_- on [3,1000]')
+    _certify(_gp, F(101, 300), F(2, 5), +1, '(T3) g_+ on (1/3,2/5]')
+    _certify(_gp, F(6), F(1000), +1, '(T4) g_+ on [6,1000]')
+    _certify(lambda a: _P(a) - 6, F(0), F(100), +1, 'P(a) >= 6 (Lem 5.6c(1))')
+    # (b) compact middles (Prop 5.6f)
+    n1 = _certify(_gp, F(2, 5), F(6), +1, 'g+ on [2/5,6]')
+    n2 = _certify(_gm, F(1, 8), W0, -1, 'g- on [1/8,0.36]')
+    n3 = _certify(_gm, W1, F(3), +1, 'g- on [0.37,3]')
+    # (c) monotonicity certificate + sign change on the window => exactly one root
+    ok(_ispos(_dgm(_iv(W0, W1))), "group9 g_-' not certified > 0 on the root window")
+    ok(_isneg(_gm(_pt(W0))) and _ispos(_gm(_pt(W1))), 'group9 no certified sign change on window')
+    # (d) certified bisection to the enclosure of (a2,b2)
+    lo, hi = W0, W1
+    for _ in range(60):
+        m = (lo + hi) / 2; v = _gm(_pt(m))
+        if _isneg(v): lo = m
+        elif _ispos(v): hi = m
+        else: break
+    A2 = _iv(lo, hi); B2 = _bm(A2); P2 = A2 * B2
+    a2, b2 = mpf('0.363248758185884206674568137902407'), mpf('1.296444894726698647286682101072311')
+    ok(_lo(A2) < a2 < _hi(A2), 'group9 a2 outside its enclosure [%s,%s]' % (_lo(A2), _hi(A2)))
+    ok(_lo(B2) < b2 < _hi(B2), 'group9 b2 outside its enclosure [%s,%s]' % (_lo(B2), _hi(B2)))
+    ok(_hi(A2) - _lo(A2) < mpf('1e-16'), 'group9 a2 enclosure too wide')
+    ok(_lo(P2) < mpf('0.4709319980659026638207337267364') < _hi(P2), 'group9 p2 outside its enclosure')
+    # (e) the two alternatives are disjoint: (2,2) is not on the algebraic branch
+    Q = lambda a, b: a * (3 * a - 1) * b ** 2 - a * (a + 4) * b + 2
+    ok(abs(Q(mpf(2), mpf(2)) - 18) < mpf('1e-25'), 'group9 Q_2(2) != 18')
+    ok(abs(Q(a2, b2)) < mpf('1e-28'), 'group9 (a2,b2) not on Q_a(b)=0')
+    ok(abs(b2 * log(a2) - log(a2 * b2) + 2 * (a2 * b2 - 1) ** 2) < mpf('1e-28'), 'group9 lambda cond')
+    ok(abs(_lo(_bm(_pt(F(1, 3)))) - mpf(18) / 13) < mpf('1e-25'), 'group9 b_-(1/3) != 18/13')
+    return ('group 9 [%s]: certified g_+>0 on (1/3,inf) and exactly one zero of g_- ; '
+            '%d+%d+%d intervals (max depth %d); a2 in [%s, %s], b2 in [%s, %s]'
+            % (_BACKEND, n1[0], n2[0], n3[0], max(n1[1], n2[1], n3[1]),
+               nstr(_lo(A2), 22), nstr(_hi(A2), 22), nstr(_lo(B2), 22), nstr(_hi(B2), 22)))
+
 # --------------------------------------------------------------------------- driver
 GROUPS = [t01_branch_point_formulas, t02_accumulation_rate, t03_germ_holomorphic_at_zero,
-          t04_domain_D22, t05_monodromy_A, t06_monodromy_M, t07_corner, t08_L1_cap_L2]
+          t04_domain_D22, t05_monodromy_A, t06_monodromy_M, t07_corner, t08_L1_cap_L2,
+          t09_c2_certificate]
 
 def main():
     only = sys.argv[1:]; fails = []

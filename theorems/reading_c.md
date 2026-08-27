@@ -1,5 +1,7 @@
 # Reading C, core theory: the parabolic point, the even/odd reduction, and what analyticity at $z=-1$ actually forces
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — $\mathcal L_2$ is **not used** in this file.
+
 **Companion files.** `theorems/reading_c_part1.md` (rigorous equivalence "$D$ analytic at $-1$ $\iff$ $G:=D\circ\zeta-D$ continues across $+1$", and the reduction to a statement at the parabolic point) and `theorems/reading_c_numerics.md` (numerics on the Theorem-2 solutions). This file is the structural/dynamical core and does not repeat either. Source facts used: `theorems/characterization.md` §2 (Prop 1), §4 (Thm 2, Cor 2.2, Prop 2.5).
 
 **Standing setup.** $\mathbb D=\{|z|<1\}$, $\zeta(z)=\frac{1+z^2}{2}$, and

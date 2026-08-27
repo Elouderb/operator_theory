@@ -1,5 +1,7 @@
 # Transcendence of the third super-root: $W_2$ against $\mathcal E$, the Liouvillian class, and $\mathcal E(W)$
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — $\mathcal L_2$ is **not used** in this file.
+
 **Card 996ea378. — Referee round 1 (2026-08-27): rungs (A) and (B) closed.**
 
 Companion to `inverse_structure.md` §5 (the transcendence ladder, $\mathcal E(W)$,
@@ -655,7 +657,8 @@ The three sub-ingredients, in the language of `inverse_structure.md` §5.3 items
   verified 2026-08-26 unless marked): Rosenlicht, Publ. Math. IHÉS **36** (1969), 15–22, and Pacific
   J. Math. **65** (1976), 485–492 — elementary/Liouvillian towers only, types (a)–(c); M. Rosenlicht
   and M. F. Singer, *On elementary, generalized elementary, and Liouvillian extension fields*, in
-  *Contributions to Algebra* (Academic Press, 1977), 329–342 **[CITED-unverified]** — extends to
+  *Contributions to Algebra (a collection of papers dedicated to Ellis Kolchin)*, Academic Press,
+  New York, 1977, 329–342 **[CITED]** (record verified 2026-08-26; content not read) — extends to
   *generalized elementary* towers (algebraic + exp/log of algebraic combinations), still not (d);
   M. J. Prelle and M. F. Singer, *Elementary first integrals of differential equations*, Trans. Amer.
   Math. Soc. **279** (1983), no. 1, 215–229; M. F. Singer, *Liouvillian first integrals of differential
@@ -924,7 +927,7 @@ correct summary is the opposite:
   Theorem 2.1 is proved from scratch.
 * M. Rosenlicht, M. F. Singer, *On elementary, generalized elementary, and Liouvillian extension
   fields*, in *Contributions to Algebra*, Academic Press (1977), 329–342. **[CITED-unverified]**;
-  record not verified.
+  record verified 2026-08-26 (`literature/citation_verification.md` §14.4, P16); content not read.
 
 *Round 1 correction: the earlier disclaimer that "no source PDF in this session yielded
 machine-readable text" was accurate for the session in which it was written but wrong as a claim

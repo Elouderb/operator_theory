@@ -1,5 +1,7 @@
 # Base-monotonicity of the Koenigs third strip: the translation-family reduction of (O1)
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — this file uses $\mathcal L_2=\mathcal L_2^{\mathrm{full}}=\{(a,b)\in X^2:a^b=ab\}$, the **full** zero set (both branches and the line $b=1$).
+
 **Card** e6778c2d. **Target.** `theorems/super_root_path.md` open point **(O1)**: for $q\in(0,1]$ and
 $e_q<a<a_+(q)$, prove $D:=\partial_aV_a>0$ on the **forward** orbit $\{T_q(a,\tau):\tau\ge0\}$, which by
 Prop. 2.6 there gives $\partial_aT_q(a,h)>0$ for every real $h>0$ (Thm. 2.8, currently **[NUMERICAL]** on the

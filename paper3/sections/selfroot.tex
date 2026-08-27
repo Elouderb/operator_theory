@@ -1,0 +1,208 @@
+\section{Self-roots and the universal self-root}\label{sec:selfroot}
+% Source: theorems/self_root.md Secs. 1-6. (Sec. 7, the third strip, is out of scope.)
+% Notation: the self-root is sigma_r(n) here, not rho; rho is the rank inverse of sec:velocity.
+
+% Source: self_root.md Def. 0.3 (self-root), renamed.
+For a rank $r$ at which $[r]$ is defined, $\sroot_r(n)$ denotes a positive solution $a$ of
+$a\,[r]\,a=n$; classically $\sroot_1(n)=n/2$, $\sroot_2(n)=\sqrt n$, and $\sroot_3(n)$ solves
+$a^{a}=n$. The source file writes $\rho$ for this function, a symbol reserved here for the rank
+inverse of \S\ref{sec:velocity}.
+
+% Source: self_root.md Thm. 1.1 (existence, uniqueness, closed form, domain), Prop. 1.3 (the
+% sandwich and the invariant fibre n = 4), Cor. 1.4 (asymptotics on strip 1).
+\begin{theorem}\label{thm:selfroot1}
+Fix $q\in(0,1)$. The diagonal $D_q:a\mapsto\Aq(a,a)$ is a real-analytic strictly increasing
+bijection of $\Rpos$ onto itself, so $a\,[1{+}q]\,a=n$ has exactly one positive solution for
+every $n>0$, namely
+\[
+  \sroot_{1+q}(n)=\Phiq^{-1}\bigl(\tfrac12\Phiq(n)\bigr)=\Mq\bigl(n,\tfrac12\bigr)
+  =\frac1{\alq}\,\W\Bigl(\alq\sqrt n\,e^{\alq n/2}\Bigr),
+\]
+and $\sroot_{1+q}$ is a real-analytic strictly increasing bijection of $\Rpos$ onto itself with
+$\sroot_{1+q}'(n)=\Phiq'(n)/\bigl(2\Phiq'(\sroot_{1+q}(n))\bigr)>0$. For fixed $n$ it tends to
+$n/2$ as $q\to0^{+}$ and to $\sqrt n$ as $q\to1^{-}$. Moreover, with $a=\sroot_{1+q}(n)$,
+\[
+  n>4\ \Rightarrow\ \sqrt n<a<\tfrac n2,\qquad
+  n<4\ \Rightarrow\ \tfrac n2<a<\sqrt n,
+\]
+and $a=2$ for every $q$ when $n=4$.
+\end{theorem}
+
+\begin{proof}
+$D_q=\Phiq^{-1}\circ(2\Phiq)$ is a composition of real-analytic strictly increasing bijections,
+and $D_q(a)=n$ says $2\Phiq(a)=\Phiq(n)$, with unique solution
+$\Phiq^{-1}(\tfrac12\Phiq(n))=\Mq(n,\tfrac12)$; putting $s=\tfrac12\Phiq(n)$ in
+$\Phiq^{-1}(s)=\W(\alq e^{s/q})/\alq$ gives the Lambert form. The derivative is the
+inverse-function theorem, and the endpoints follow from $\Phiq\to\mathrm{id}$ and
+$\Phiq/q\to\ln$. For the sandwich, $h(a):=2\Phiq(a)-\Phiq(n)$ increases strictly with unique
+zero $\sroot_{1+q}(n)$, and $h(n/2)=q\ln(n/4)$, $h(\sqrt n)=(1-q)\sqrt n(2-\sqrt n)$: for $n>4$
+the first is positive and the second negative, for $n<4$ the signs reverse, and for $n=4$ both
+vanish with $h(2)=0$.
+\end{proof}
+
+By Theorem \ref{thm:group}, $\Phiq$ carries $(\Rpos,\Aq)$ to $(\R,+)$, so $\sroot_{1+q}(n)$ is
+the $\Phiq$-mean of $n$ with itself, a quasi-arithmetic mean with generator $\Phiq$; what is
+special is not the mean but the generator, the same formula reading ``halve'' at $q=0$ and
+``take the square root'' at $q=1$. For fixed $q$,
+$\sroot_{1+q}(n)=\tfrac n2-\tfrac{\kappa}2\ln n+\kappa\ln2+o(1)$ as $n\to\infty$, with
+$\kappa=q/(1-q)$.
+
+The second strip behaves differently, and the difference is a fold. Write
+$a\,[2{+}q]\,a=\Mq(a,a)=\Phiq^{-1}\bigl(a\,\Phiq(a)\bigr)$, so that the self-root equation is
+\begin{equation}\label{eq:strip2self}
+  a\,\Phiq(a)=(1-q)a^{2}+q\,a\ln a=\Phiq(n),
+\end{equation}
+which interpolates $a^{2}=n$ at $q=0$ and $a^{a}=n$ at $q=1$. The left-hand side is strictly
+convex, vanishes as $a\to0^{+}$, is negative exactly on $(0,\eq)$, and has a unique critical
+point, a strict global minimum, at
+\[
+  a^{*}_q=\frac{\W(2\alq/e)}{2\alq}\in\bigl(0,\tfrac1e\bigr),
+  \qquad m_q:=a^{*}_q\Phiq(a^{*}_q)=-(a^{*}_q)^{2}\Phiq'(a^{*}_q)<0 ,
+\]
+with $a^{*}_q<\eq$; as $q\to0^{+}$ one has $a^{*}_q\to0$ and $m_q\to0^{-}$, and as $q\to1^{-}$,
+$a^{*}_q\to1/e$ and $m_q\to-1/e$.
+
+% Source: self_root.md Prop. 2.2 (shape), Thm. 2.3 (existence, multiplicity, exact domain),
+% Cor. 2.4 (the domain shrinks with q).
+\begin{theorem}\label{thm:selfroot2}
+Fix $q\in(0,1)$ and put $n^{\min}_q:=\Phiq^{-1}(m_q)\in(0,\eq)$. Equation \eqref{eq:strip2self}
+has no solution for $n<n^{\min}_q$; a single double solution $a=a^{*}_q$ at $n=n^{\min}_q$; two
+solutions, one in $(0,a^{*}_q)$ and one in $(a^{*}_q,\eq)$, for $n^{\min}_q<n<\eq$; and one
+solution for $n\ge\eq$. The principal self-root $\sroot_{2+q}$, the branch with $a\ge a^{*}_q$,
+therefore has exact domain $[n^{\min}_q,\infty)$ and is a strictly increasing bijection onto
+$[a^{*}_q,\infty)$, real-analytic on the open part, with
+$\sroot_{2+q}'(n)=\Phiq'(n)/\bigl(a\,\Phiq(a)\bigr)'\big|_{a=\sroot_{2+q}(n)}>0$; the secondary
+branch is a strictly decreasing bijection $(n^{\min}_q,\eq)\to(0,a^{*}_q)$. Moreover
+$q\mapsto n^{\min}_q$ is real-analytic and strictly increasing on $(0,1)$, with
+\[
+  \frac{d\,n^{\min}_q}{dq}
+  =\frac{(1+\alq)\bigl(n^{\min}_q-(a^{*}_q)^{2}\bigr)}{\Phiq'(n^{\min}_q)}>0,
+\]
+and $n^{\min}_q\to0$ as $q\to0^{+}$ while $n^{\min}_q\to e^{-1/e}$ as $q\to1^{-}$.
+In particular $\sroot_{2+q}(n)$ exists for all $q\in(0,1)$ if and only if $n\ge e^{-1/e}$, and
+for $n<e^{-1/e}$ exactly for $q$ below the unique threshold solving $n^{\min}_q=n$.
+\end{theorem}
+
+\begin{proof}
+The left-hand side of \eqref{eq:strip2self} decreases bijectively $(0,a^{*}_q]\to[m_q,0)$ and
+then increases bijectively $[a^{*}_q,\infty)\to[m_q,\infty)$, attaining $0$ only at $a=\eq$;
+counting preimages of $\Phiq(n)$ in the four cases $\Phiq(n)<m_q$, $=m_q$, $\in(m_q,0)$, $\ge0$
+gives the list, the root at $\Phiq(n)=m_q$ being double since the second derivative is positive
+there, and the derivative formula is the inverse-function theorem. Next, $n^{\min}_q$ is the
+unique zero of $\Psi(q,N):=\Phiq(N)-a^{*}_q\Phiq(a^{*}_q)$ with $\partial_N\Psi>0$; the envelope
+theorem gives $\partial_q$ of the second term as $a^{*}_q(\ln a^{*}_q-a^{*}_q)$, and the
+defining identities $\ln a^{*}_q=-1-2\alq a^{*}_q$, $\Phiq(N)=m_q$ collapse the difference to
+$(1+\alq)(N-(a^{*}_q)^{2})>0$, since $0<a^{*}_q<1/e$. The limits follow from those of
+$a^{*}_q$ and $m_q$.
+\end{proof}
+
+At $q=1$ this is the classical statement that $a^{a}=n$ is solvable exactly for $n\ge e^{-1/e}$,
+with a double root at $a=1/e$; at $q=0$ the fold degenerates and $a^{2}=n$ is uniquely solvable
+on all of $\Rpos$. The content of the last display is that the fold turns on continuously and
+monotonically as soon as $q>0$: the second strip is never uniformly invertible except in the
+limit.
+
+% Source: self_root.md Thm. 3.1 (strip 1) and Thm. 3.2 (strip 2, principal branch).
+\begin{remark}\label{thm:selfroot-q}
+Fix $n>0$. On the first strip $q\mapsto\sroot_{1+q}(n)$ is real-analytic on $(0,1)$ with
+\[
+  \frac{d}{dq}\sroot_{1+q}(n)=\frac{2a-n}{2q\,\Phiq'(a)}=\frac{\ln(n/a^{2})}{2(1-q)\Phiq'(a)},
+  \qquad a=\sroot_{1+q}(n),
+\]
+whose sign is that of $4-n$ for every $q$: the map is strictly increasing for $n<4$, strictly
+decreasing for $n>4$, and constant equal to $2$ for $n=4$; its range is the open interval
+between $n/2$ and $\sqrt n$, the barriers being attained only in the limits. On the second
+strip, for $q$ in the interval where $n>n^{\min}_q$, the principal branch is real-analytic with
+\[
+  \frac{d}{dq}\sroot_{2+q}(n)=\frac{a^{2}-n}{q\,\bigl(a\Phiq(a)\bigr)'}
+  =\frac{\ln n-a\ln a}{(1-q)\bigl(a\Phiq(a)\bigr)'},\qquad a=\sroot_{2+q}(n),
+\]
+whose sign is that of $\ln n\cdot(2-\sqrt n)$: strictly decreasing for $n>4$, strictly increasing
+for $1<n<4$, and constant for $n=1$ and $n=4$, with values $1$ and $2$. Both are the implicit
+function theorem applied to the defining relation, whose $a$-derivative is strictly positive on
+the relevant branch, with the signs read off the sandwiches; the details are in the source file.
+\end{remark}
+
+% Source: self_root.md Thm. 4.1 (large n). The sharpened three-term form is NUMERICAL and is
+% deliberately not stated.
+\begin{remark}\label{thm:selfroot-asym}
+Fix $q\in(0,1)$ and put $\kappa=q/(1-q)$. As $n\to\infty$,
+\[
+  \sroot_{2+q}(n)=\sqrt n-\frac{\kappa}4\ln n+O\!\Bigl(\frac{(\ln n)^{2}}{\sqrt n}\Bigr),
+\]
+so $\sroot_{2+q}(n)/\sqrt n\to1$: for every $q<1$ the second-strip self-root is a square root to
+leading order, with a logarithmic $q$-dependent correction, and only at $q=1$ does the order
+change, to $e^{\W(\ln n)}$. Dividing \eqref{eq:strip2self} by $1-q$ gives
+$a^{2}+\kappa a\ln a=n+\kappa\ln n$; the sandwich gives $0<a<\sqrt n$ for $n>4$ and
+$t\mapsto t\ln t$ increases on $[1/e,\infty)$, so $\delta:=a-\sqrt n\in[-\tfrac\kappa2\ln n,0]$,
+and expanding about $\sqrt n$ gives $2\sqrt n\,\delta=-\tfrac\kappa2\sqrt n\ln n+O((\ln n)^{2})$.
+A three-term refinement has been verified numerically at $30$ to $60$ digits for
+$q\in\{0.3,0.6\}$ and $n$ up to $10^{24}$, the residual falling like $n^{-1}$ up to logarithms;
+only the two-term form has been written out, so the refinement is not asserted.
+\end{remark}
+
+% Source: self_root.md Sec. 2.6 (the W-expressibility verdict) and Prop. 2.6.1, incl. the e_q
+% fibre. Stated as a remark: the negative part is about the equation, not the function.
+\begin{remark}\label{rem:Wexpressible}
+Is $\sroot_{2+q}$ a Lambert-type function? With $u:=\alq a$ and $\lambda:=(1-q)\Phiq(n)/q^{2}$,
+\eqref{eq:strip2self} is \emph{equivalent} to $u\,e^{\,u-\lambda/u}=\alq$, i.e.\
+$u=\W(\alq e^{\lambda/u})$; $\lambda$ vanishes exactly at $n=\eq$, where the equation
+degenerates to $u\,e^{u}=\alq$ and $\sroot_{2+q}(\eq)=\eq$, as it must, $\eq$ being neutral.
+One fibre does not make the function $\W$-expressible. What is settled concerns the
+\emph{equation}: it is not an instance of the $r$-Lambert or rational-multiplier generalised
+Lambert defining equations. We do not claim no closed form exists --- ``Lambert-type'' is not a
+closed class and no differential-Galois theorem is attempted. See \S\ref{sec:open}.
+\end{remark}
+
+% Source: self_root.md Def. 5.0 and Thm. 5.1 (2 is the unique universal self-root), Cor. 5.3.
+\begin{theorem}\label{thm:universal}
+For $a,n\in\Rpos$,
+\[
+  \bigl(a\,[r]\,a=n\ \text{ for every }r\in[1,3]\bigr)\iff(a,n)=(2,4).
+\]
+\end{theorem}
+
+\begin{proof}
+Sufficiency is the identity $2\Phiq(2)=4(1-q)+q\ln4=\Phiq(4)$, valid for every $q\in[0,1]$;
+applying $\Phiq^{-1}$ gives $\Aq(2,2)=\Mq(2,2)=4$, the same computation twice since
+$\Aq(a,a)=\Mq(a,2)$. Necessity needs only two ranks and no deformation: $r=1$ gives $2a=n$ and
+$r=2$ gives $a^{2}=n$, so $a=2$, $n=4$.
+\end{proof}
+
+\begin{remark}\label{rem:universal-scope}
+The hypothesis is overdetermined, and that is the point: necessity uses only $r\in\{1,2\}$,
+while sufficiency needs the whole continuum and gets it from a single identity linear in
+$\Phiq$ and therefore free of $q$. The pairs $(a,n)$ that are self-root pairs at every rank of
+one strip are $\{(2,4)\}$ on the first and $\{(1,1),(2,4)\}$ on the second, $(1,1)$ dying
+because $1+1\neq1$; these live in the $(a,n)$ plane, not the $(a,b)$ plane of the degeneracy
+locus. The sufficiency half is machine-checked; see \S\ref{sec:formal}.
+\end{remark}
+
+% Source: self_root.md Prop. 6.1 (deformed power law), Prop. 6.2 (two partial inverses),
+% Cor. 6.3 (root = fractional power one rank down), Prop. 6.4 (where the shape breaks).
+\begin{corollary}\label{cor:root-rankdown}
+For $a>0$ and $b,c\in\R$ one has $\Mq(\Mq(a,b),c)=\Mq(a,bc)$, $\Mq(a,1)=a$ and
+$\Aq(a,a)=\Mq(a,2)$. Consequently the first-strip self-root is the second-strip operation at the
+scalar $\tfrac12$,
+\[
+  \sroot_{1+q}(n)=\Mq\bigl(n,\tfrac12\bigr),
+\]
+the deformed form of $a\,[r]\,a=a\,[r{+}1]\,2$ at $r=1+q$.
+\end{corollary}
+
+\begin{proof}
+The power law is $\Phiq(\Mq(\Mq(a,b),c))=cb\,\Phiq(a)$, and the other two identities are the
+cases $b=1$ and $\Phiq(a)+\Phiq(a)=2\Phiq(a)$. Inverting the diagonal of the first strip is
+therefore inverting $\Mq(\cdot,2)$ in its first slot, which the power law does at the reciprocal
+scalar.
+\end{proof}
+
+\begin{remark}\label{rem:shape-breaks}
+The classical shadows are $\sroot_1(n)=n\cdot\tfrac12$ and $\sroot_2(n)=n^{1/2}$, and the
+corollary says these are not a coincidence of the endpoints but an identity along the whole
+first strip. The mechanism does not survive: $\Mq$ satisfies the power law, so its first-slot
+inverse at the scalar $2$ is the same operation at $\tfrac12$, whereas the next rank up
+satisfies no such law already classically, and what replaces it is \eqref{eq:strip2self}. That
+is the structural reason the second strip needs a new transcendental function and the first
+does not.
+\end{remark}

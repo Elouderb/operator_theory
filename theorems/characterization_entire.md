@@ -1,5 +1,7 @@
 # Entire solutions of the one-strip degeneracy equation
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — $\mathcal L_2$ is **not used** in this file.
+
 *Companion to `characterization.md` §7, items 4 and 5. Card `1994e191`.*
 
 *__Referee round 1__ (2026-08-26, `characterization_entire_REFEREE.md`): Theorem C holds as stated;

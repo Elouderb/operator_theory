@@ -1,5 +1,7 @@
 # Reading C — numerical evidence
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — $\mathcal L_2$ is **not used** in this file.
+
 *Card 035e899b, numerical sub-task. Scripts:* `tests/test_reading_c_numerics.py` *(parts 1–3),*
 `tests/test_reading_c_numerics2.py` *(parts 4–5); run the first with* `--full` *(24/24 checks pass,
 ~10 min).* For $D$ holomorphic on $\mathbb D$ obeying (E), $D(z)+D(-z)=D(\zeta(z))$ with

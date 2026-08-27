@@ -1,5 +1,7 @@
 # Selecting the second-strip continuation: which axioms kill the periodic wobble
 
+> *Definitions and notation:* `theorems/DEFINITIONS.md` — $\mathcal L_2$ is **not used** as a named symbol; axiom (L) quantifies over $\{a^b=ab\}$, i.e. $\mathcal L_2^{\mathrm{full}}$.
+
 **Card:** a884b3a7
 **Date:** 2026-08-25 (rev. 2, after adversarial referee report — minor revision:
 hypothesis ($\Lambda$) made explicit throughout §3, the local/global split in Prop. C.3(2)

@@ -1,0 +1,132 @@
+% !TEX program = pdflatex
+% !TEX encoding = UTF-8
+%
+% Paper 3 -- Rank as a variable: the degeneracy locus of a deformed arithmetic
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+% Engine note: TL=$(ls -d ~/.TinyTeX/bin/*/); export PATH="$TL:$PATH"
+%              pdflatex -interaction=nonstopmode -output-directory=build main.tex
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[section]{placeins}  % floats may not cross a section boundary
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\graphicspath{{figures/}}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; do not redefine in section files) ----------
+% -- inherited from papers 1 and 2 (house style) --
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Phiq}{\Phi_q}
+\newcommand{\Aq}{A_q}
+\newcommand{\Mq}{M_q}
+\newcommand{\alq}{\alpha}
+\newcommand{\W}{W}
+\newcommand{\Om}{\Omega}
+\newcommand{\eq}{e_q}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\Ltan}{L_u}
+\newcommand{\Rtan}{R_v}
+% -- new in paper 3 --
+\newcommand{\lociA}{\mathcal{L}_1}
+\newcommand{\lociB}{\mathcal{L}_2}
+\newcommand{\loci}{\mathcal{L}}
+\newcommand{\Agr}{\operatorname{Agr}}
+\newcommand{\Zt}[1][t]{\mathcal{Z}_{#1}}
+\newcommand{\Ztwo}[1][t]{\mathcal{Z}^{(2)}_{#1}}
+\newcommand{\rankinv}{\rho}
+\newcommand{\sroot}{\sigma}
+\newcommand{\dsub}{\mathbin{\ominus_{q}}}
+\newcommand{\iq}{\iota_q}
+\newcommand{\corner}{\Gamma}
+\newcommand{\Elem}{\mathcal{E}}
+\newcommand{\ElemW}{\mathcal{E}(\W)}
+\newcommand{\Kr}{\mathcal{K}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\begin{document}
+
+% LEAD: title left in the long form at integration. The referee's tighter alternative, kept
+% here for the submission decision, is
+%   \title[Rank as a variable]{Rank as a variable:\\ one degeneracy locus, five descriptions}
+% which fits a truncated table of contents and does not promise a list the title cannot finish.
+% The skeleton's earlier "four descriptions" variant is withdrawn: it contradicts the abstract.
+\title[Rank as a variable]{Rank as a variable: the degeneracy locus of a deformed
+arithmetic as base locus, stationary set,\\ smoothness locus and monodromy locus}
+
+\author{Ethan Louderback}
+\address{}
+\email{ethan.louderback@gmail.com}
+
+\date{August 2026}
+
+% LEAD: MSC settled at integration (referee report Sec. 5.6). Primary 39B22 (functional
+% equations for real functions) -- every numbered statement here is about a functional
+% equation in the rank parameter. DROPPED at the referee's instruction: 26A51 (convexity),
+% which advertises exactly the concavity hypothesis Theorem 3.1 disclaims, and 33B15 (Gamma
+% and related functions), which does not contain Lambert W. PROPOSED secondaries, to be
+% confirmed with the editor: 26E60 (means -- A_q is a quasi-arithmetic mean); 30D05
+% (functional equations in the complex domain, iteration and composition of analytic
+% functions -- Sec. 8); 33E20 (other special functions -- the usual berth for Lambert W);
+% 26A24 (differentiation -- the corner section). The referee preferred 30B40 (analytic
+% continuation) to 30D05; both are defensible and 30D05 is retained because Sec. 8 is as much
+% about iteration of the germ as about continuing it.
+\subjclass[2020]{Primary 39B22; Secondary 26E60, 30D05, 33E20, 26A24}
+\keywords{hyperoperation, deformed arithmetic, quasi-arithmetic mean, rank interpolation,
+degeneracy locus, Lambert $W$ function, rank velocity, pencil of generators, analytic
+continuation in a parameter, monodromy, elementary functions}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+
+\input{sections/intro}
+\input{sections/prelim}
+\input{sections/pencil}
+\input{sections/velocity}
+\input{sections/corner}
+\input{sections/complexrank}
+\input{sections/inverse}
+\input{sections/selfroot}
+\input{sections/ladder}
+\input{sections/rigidity}
+\input{sections/formal}
+\input{sections/open}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

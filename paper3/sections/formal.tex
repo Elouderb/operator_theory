@@ -1,0 +1,59 @@
+\section{Machine-checked statements}\label{sec:formal}
+% Source: lean/STATUS.md -- the Hyperops/Inverse.lean, Hyperops/ConstructionA.lean and
+% Hyperops/Degeneracy.lean tables.
+
+Part of the algebra of \S\ref{sec:inverse} is formalized in Lean 4 \cite{lean4} against Mathlib
+\lean{v4.34.0-rc2} \cite{mathlib2020}, in a package \lean{Hyperops} accompanying
+\cite{louderback2026a}; Table \ref{tab:lean} maps statements of this paper to its declarations,
+namespace prefix omitted.\footnote{Greek identifiers are transliterated: \lean{Phi} is $\Phi$,
+\lean{iota} is $\iota$; deformed subtraction, written $\dsub$ above, is \lean{S} in Lean.} No
+file listed contains a \lean{sorry}, the package declares no \lean{axiom}, and
+\lean{\#print axioms} on every declaration returns \lean{propext}, \lean{Classical.choice} and
+\lean{Quot.sound} only.
+
+
+
+What is not formalized matters as much. The last clause of Theorem \ref{thm:pattern2} and its
+bijectivity clause are informal; nothing from the third strip is formalized; Lean's Lambert
+function is the principal branch on $[0,\infty)$ only, with no complex $\W$ and no $\W_{-1}$,
+so \S\ref{sec:complexrank} is out of reach, as are the derivative results of
+\S\ref{sec:velocity} and \S\ref{sec:corner}. And the computer-assisted count in
+Theorem \ref{thm:C2} rests on an interval-arithmetic certificate checked at $256$ bits in a
+script: it is not a Lean proof and is not claimed as one.
+
+\begin{table}[!ht]
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}
+                >{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+\toprule
+statement of this paper & Lean declarations \\
+\midrule
+Theorem \ref{thm:group}, the abelian group &
+\lean{A\_iota} with \lean{A\_comm}, \lean{A\_assoc}, \lean{A\_e}; the inverse map
+\lean{iota}, \lean{iota\_pos}, \lean{Phi\_iota} \\
+Theorem \ref{thm:iota}, $\iq(b)=\Mq(b,-1)$ &
+\lean{iota\_eq\_M\_neg\_one} \\
+Definition \ref{def:dsub}, deformed subtraction &
+\lean{S}, \lean{S\_pos}, \lean{Phi\_S} \\
+Theorem \ref{thm:cancellation}: first-strip cancellation; the scalar action and first-slot
+cancellation; the non-invertible scalar $m_0\equiv\eq$ &
+\lean{S\_A\_cancel}, \lean{A\_S\_cancel}; \lean{M\_scalar\_action}, \lean{M\_M\_inv\_cancel},
+\lean{M\_one}; \lean{M\_zero} \\
+Theorem \ref{thm:pattern1}, the pattern at $n=1+q$; Theorem \ref{thm:profile}, the identity
+profile at rank $1+q$ &
+\lean{S\_eq\_A\_M\_neg\_one}; \lean{S\_self\_eq\_e} \\
+Theorem \ref{thm:universal}, sufficiency; the invariant $2\,[r]\,2=4$ &
+\lean{A\_two\_two}, \lean{M\_two\_two}, \lean{two\_two\_four}, with
+\lean{first\_strip\_degenerate}, \lean{second\_strip\_degenerate} \\
+The characterization theorem of \cite{louderback2026a}, cited and not proved here, in its
+real-analytic-on-$\Rpos$ form &
+\lean{Char.theorem4} \\
+\bottomrule
+\end{tabular}
+\caption{Machine-checked counterparts. Every Construction-A declaration listed assumes
+$0<q<1$: the endpoints $q=0,1$ --- including the endpoint clause of Theorem \ref{thm:group} and
+the endpoint cases of $2\,[r]\,2=4$ --- are \emph{not} machine-checked, and the last row
+certifies Theorem 4 in its analytic-on-$\Rpos$ form, not the neighbourhood-of-$[1,\infty)$
+form quoted in \S\ref{sec:intro} and \S\ref{sec:rigidity}.}
+\label{tab:lean}
+\end{table}

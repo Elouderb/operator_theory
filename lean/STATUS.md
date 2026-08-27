@@ -2,6 +2,36 @@
 
 Mapping: informal theorem → Lean declaration → status. Package `Hyperops`, Mathlib `v4.34.0-rc2`.
 
+## Summary (generated 2026-08-26)
+
+Counts are `grep`-level over `lean/Hyperops/**/*.lean`: `#thm/lem` = lines matching
+`^(theorem|lemma)`, `#def` = lines matching `^(noncomputable )?def`, `sorry` = whole-word
+occurrences. The axiom column records what `#print axioms` reports for that file's headline
+declarations, as documented in the per-file sections below. **The per-file sections are
+authoritative**; this table is a navigation aid only and does not restate any hypothesis.
+
+| File | Informal source | #thm/lem | #def | `sorry` | Axioms |
+|---|---|---:|---:|---:|---|
+| `Hyperops/Basic.lean` | — (package stub) | 0 | 1 | 0 | — |
+| `Hyperops/Char/Interfaces.lean` | `theorems/characterization.md` §5–§6 (shared interfaces) | 10 | 3 | 0 | standard |
+| `Hyperops/Char/Main.lean` | `theorems/characterization.md` §6 (Theorem 4) | 1 | 0 | 0 | standard |
+| `Hyperops/Char/Residual.lean` | `theorems/characterization.md` §6 (Lemma R) | 10 | 3 | 0 | standard |
+| `Hyperops/Char/Strip2.lean` | `theorems/characterization.md` §5 (Thm 3 mechanism) | 5 | 0 | 0 | standard |
+| `Hyperops/Char/Transport.lean` | `theorems/characterization.md` §5–§6 (transport step) | 8 | 1 | 0 | standard |
+| `Hyperops/ConstructionA.lean` | checkpoint §17–§21, §29, §37 | 25 | 5 | 0 | standard |
+| `Hyperops/DeformedFactorial.lean` | `theorems/deformed_factorial.md` §0–§5 | 41 | 11 | 0 | standard |
+| `Hyperops/Degeneracy.lean` | checkpoint §22.1 (endpoint degeneracy) | 9 | 1 | 0 | standard |
+| `Hyperops/Inverse.lean` | `theorems/inverse_structure.md` | 16 | 3 | 0 | standard |
+| `Hyperops/LambertW.lean` | Lambert `W` principal branch on `[0,∞)` | 17 | 2 | 0 | standard |
+| `Hyperops/NoGo.lean` | `theorems/no_go.md` §2–§3 | 10 | 2 | 0 | standard |
+| `Hyperops/RankFlow.lean` | `theorems/no_go.md` §5 (Theorem 2) | 7 | 1 | 0 | standard |
+| `Hyperops/Wobble.lean` | `theorems/wobble_selection.md` §1, §4 | 14 | 1 | 0 | standard |
+| `Hyperops.lean` | — (root import module) | 0 | 0 | 0 | — |
+| **total** | | **173** | **34** | **0** | no `axiom` declarations anywhere |
+
+"standard" = `#print axioms` returns `[propext, Classical.choice, Quot.sound]`.
+
+
 ## Part B
 
 Files: `Hyperops/Degeneracy.lean`, `Hyperops/NoGo.lean`.
