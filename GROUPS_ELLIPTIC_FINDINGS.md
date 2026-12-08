@@ -23,6 +23,7 @@ All compile with 0 `sorry`, and `#print axioms` gives only `propext, Classical.c
 | `HomGmGa.lean` | There is no polynomial logarithm or exponential between G_m and G_a (`poly_log_eq_zero`, `poly_exp_trivial`). |
 | `DeqBoxplus.lean` | The dequantized endpoint u ⊞ v (max if max>0, else u+v) is a commutative monoid (`boxplus_assoc`, `smul_boxplus`, `zero_boxplus`). |
 | `BoxplusSpectral.lean` | The leaky-ReLU scalar action w⋆u = u⁺ + w·u⁻ makes (ℝ, ⊞) a semimodule over (ℝ≥0, +, ·). Lemmas: `star_mul`, `star_boxplus`, `star_add`, `star_mono`. |
+| `EllipticStrip2.lean` | Corner order count, cube-root-factor lemmas (6∤n; value −1 at n=6q), bracket inequality, real-ratio lemma for the strip-2 rigidity proof. |
 | `EllipticChar.lean` | The Vieta identities on a horizontal-chord fibre: x+y+z=0 and x²+y²+z²=g₂/2. These give the trace kernel used by the elliptic F1 analysis. |
 
 ## 1. Construction A in group terms (`operator_theory_groups.md`, `algebraic_track.md`)
@@ -78,7 +79,29 @@ The pencil is Φ_s(u) = (1−s)u − sζ(u) on the real identity branch of a rea
 
 ## 5. Open targets
 
-1. **Elliptic strip-2 rigidity.** Show that F2 alone forces Φ ∈ span{u, ζ} for all analytic generators, not just the ring class. Prove the irreducibility lemma. (In progress.)
+1. **Elliptic rigidity for merely real-analytic generators.** For meromorphic Φ it is now PROVED (§6). Open: Φ only real-analytic on I (the proofs need the germ at the lattice point 1+iT).
 2. A compactified moduli space of (curve, differential, base point) in which Construction A is a regular point.
 3. Higher-order terms of the elliptic deformation of Lambert W, and the double-scaling regime β ~ α.
 4. Before any novelty claim: read Buchstaber–Bunkova (arXiv 1010.0944) and the Klement–Mesiar–Pap ordinal-sum chapter.
+
+## 6. Later results (2026-12-08)
+
+**Elliptic analogue of Thm 4 (`elliptic_strip2_rigidity.md`).**
+- **Main theorem (PROVED).** Let 0 < T < 1/√3, with Φ real-analytic on (0,2) and meromorphic near the rectangle [0,2]×[0,2T]. Then F1 + F2 ⇒ Φ = αu + βζ.
+- **The method.** A corner lemma continues the k-fibre to c → ∞, where b₁ → 0 and b₂ → 1+iT. This replaces the earlier irreducibility conjecture. Laurent coefficients are then killed by cube-root-of-unity factors, with a next-order argument when 6 | n.
+- **F2 alone, for Φ′ elliptic (PROVED).** It forces the pencil on the whole L₂ chamber, including 1/√3 ≤ T < 0.709, where L₁ = ∅.
+- **Sharpness (PROVED).** F1 alone and F2 alone are each non-rigid, even among meromorphic generators. For F2 alone the counterexample is Φ_s + εu/(1+k²), which is also monotone and bijective (checked numerically).
+- **Open.** Generators that are only real-analytic on the interval.
+
+**Solvability with Lambert W (`solvability_rung4.md`).**
+- **Main result (PROVED, via Ax 1971 + Chow–Richardson).** Radicals + exp + log + W solve no polynomial equation beyond radicals. So the Bring radical and the general quintic stay unsolvable. The obstruction is transcendence, not monodromy: W's monodromy contains every Sₙ.
+- **What one W-step solves.** Exactly the relations (pθ+q)^m e^{cθ} = d. Construction A's identity equation is one of them: x = W(αe^{α+c})/α.
+- **The trinomial limit.** The trinomials x^{n+1} − x^n = z/n satisfy n(x_n − 1) → W(z). The n = 4 member is Bring–Jerrard.
+
+**Rank-q rationals (`rank_q_rationals.md`).**
+- **Definition and type (PROVED).** ℚ_q is the closure of ℚ_{>0} under A_q. Its image is G_q = (1−q)ℚ + q·ln ℚ_{>0} ≅ ℚ ⊕ ℤ^(ℵ₀), the same abstract type for every q ∈ (0,1).
+- **Exceptional q.** These are α = (1−q)/q in the ℚ-span of {ln p}, a countable dense set. They change the embedding (extra identities), not the type.
+- **Ordered type (PROVED).** It varies: G_q and G_q′ are isomorphic as ordered groups iff α′/α ∈ ℚ.
+- **Rational and algebraic elements (PROVED).** ℚ_q ∩ ℚ = ℚ_{>0} always. ℚ_q ∩ ℚ̄ = ℚ_{>0} for algebraic q. It fails on an explicit countable dense set of transcendental q.
+- **Uniform identities (PROVED).** An identity holds for every q iff the inputs have equal sums and equal products, e.g. A_q(2+√2, 2−√2) = A_q(2,1,1). The 2[q]2 = 4 fact is the simplest case.
+- **Conditional (Schanuel).** For algebraic q, e, π, ln 2 ∉ ℚ_q.
