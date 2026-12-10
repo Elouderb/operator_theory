@@ -174,13 +174,85 @@ elliptic (non-split torus) branch of that sl₂ system.
    scale, mixed noise, and mean interpolation.
 6. **A tradeoff.** Degeneracy plus climbing (Construction A) versus Lie structure plus analyticity (sl₂, Bennett).
 
-## Still in progress at time of writing
+## 13. The ambient structure: where everything lives
 
-- the 3→4 strip in the Kneser regime;
-- the (s,q) power-mean surface (s=1 Construction A, s=0 Box–Cox, s=−1 sl₂);
-- quaternion means and the Weyl phase;
-- p-adic integrality;
-- the ambient structure: the classification of 1-D group laws, with Weierstrass cubics as the algebraic locus.
+- **Construction A is algebraic one dimension up (PROVED).** It is the pencil of invariant differentials of
+  the 2-dim group G_a×G_m. The algebraic members of such a pencil are its 1-dim quotients (Rosenlicht/Serre).
+  G_a×G_m is split, so there are exactly two: + and ×. That is *why* the rungs are where they are. The
+  space of all analytic laws has no moduli (Aczél), so it is the wrong ambient space.
+- **One family holds all three systems.** It is ω = (x−p)dx/√(4x³−g₂x−g₃), a Weierstrass type plus the zero p of ω.
+  - The elliptic version is the generic fibre.
+  - The sl₂ system is the zero-free section over singular cubics.
+  - Construction A is the exceptional curve of the blow-up where the zero of ω, the identity and the split
+    node collide (PROVED; law-level error O(ε)).
+  - Rank is the cross-ratio p_q/e_q = −1/W(α).
+- **Properties as incidences.** A rung is where the zero of ω hits a pole. Bijectivity means the zero is off
+  the carrier; that zero is the off-carrier pole of §3. The degeneracy locus is {AJ(a)+AJ(b) ∈ AJ(C)}, the
+  same for every member of a fibre.
+- **Ghost rung (NUMERICAL; bijectivity CONJECTURE).** On smooth curves the weight line W₀ survives as a
+  transcendental third distinguished member, α = η₃/ω₃.
+- **Chromatic height is orthogonal to rank (CITED + NULL).** Height lives on the base, and rank lives in the fibre.
+
+## 14. p-adic integrality explained
+
+- **The framework supplies its own isomorphism to Ĝ_m (PROVED; 200/200 checks).**
+  ψ_μ(t) = (1+t)e^{wt} − 1, via σ_q = x e^{αx}. The obstruction is the factor e^{wt}. The true criterion is
+  v(1−μ) ≥ 1/(p−1), the integrality disc of exp; 1+pℤ_p is what that disc looks like inside ℚ_p. Over
+  ramified extensions there are integral laws that are not strictly ≅ Ĝ_m, e.g. μ = 1+√3 at p = 3.
+- **Reachable ranks are automatically integral (PROVED, via Mező's p-adic Lambert W).** Rational q = a/b lives
+  at the odd p | b−a, and at p = 2 when 4 | b−a. The product formula then gives "never ℤ-integral" adelically.
+- **p-adic Construction A (PROVED).** It is a group iff q ∈ 1+pℤ_p, and then A_q(a,b) ≡ ab mod p^{v(1−q)}.
+  p-adic rank is continuous but does not interpolate hyperoperations (NULL).
+- **Pole criterion (PROVED).** Integral ⇔ the pole −q/(1−q) lies p-adically outside the closed unit disc.
+  So all the rigidity results, archimedean and p-adic, trace to the one pole (the zero of ω).
+
+## 15. The (s,q) generator surface
+
+- **1/Φ′_{s,q} = M_{−s}(1, x) (PROVED).** s is form/field duality.
+  - s = 1 interpolates the 1-forms linearly: Construction A.
+  - s = −1 interpolates the vector fields linearly: the sl₂/aff(1) line.
+  - s = 0 is the self-dual Box–Cox/Tsallis midpoint.
+- **2∘2 = 4 at a single point is a gauge choice (PROVED, Lean).** Whole-locus degeneracy holds only on s = 1.
+  Lie-finiteness with both + and × holds only on s = −1.
+- **Tradeoff theorem (PROVED, Lean core).** A generator that is Lie-compatible with + and × *and* preserves
+  the whole degeneracy locus is + or ×.
+- **s = 0 slice.** The pair (q,q′) is Lie-finite iff q′ = 1 or q+q′ = 2. The triple {0,1,2} gives sl₂ as
+  (sum, product, parallel sum).
+- **FGL integrality.** It holds for s = −2, −1, 0, never for s = 1/m. For s = −n it holds at p ≡ 1 mod n
+  (NUMERICAL; Fermat-curve pattern CONJECTURE).
+- **The Bennett ladder is off the surface (NUMERICAL).**
+- **Self-similarity (s as a rank one level up): hand calculation only, not yet confirmed numerically.**
+- **Prior art.** Two-parameter deformed logs (Kaniadakis–Lissia–Scarfone, Borges–Roditi) contain s = 0 but not s = ±1.
+
+## 16. Strip 3→4 in the Kneser regime
+
+- **Paulsen–Cowgill adapted to rank q (NUMERICAL).** It reproduces Kneser tetration to 33 digits at base e
+  and 30 at base 2, and reaches 22–24 digits for q < 1. As q → 1 it tends to Kneser linearly.
+- **Branch points (PROVED, given one numerically verified orbit fact).** For every q < 1, the critical point
+  at x = −q/(1−q) creates square-root branch points reaching +i∞. Rank 4 alone has none.
+- **A second canonical solution T^Ξ (PROVED selection theorem).** It is built by Koenigs linearization at ∞
+  and joins up with rank 3. It differs from the Kneser-type solution by an exponentially small wobble.
+- **Parabolic wall.** The strip is numerically C² across it.
+- **Correction to `third_strip.md` §6.** For a < 1 the rank-3 right tangent does not strictly exist: the
+  difference oscillates at size ~e^{−2π²/|ln a|}. The tabulated values are accurate "apparent tangents".
+- **Prop 7.4 (regime B) gap closed (PROVED).** Solutions of exponential type < 3π form exactly the cos/sin pencil.
+
+## 17. Weyl and quaternions
+
+- **Rank q is the quantization ordering parameter τ = q/2 (PROVED, Lean).** With the identity-normalized
+  generator, Heisenberg ab = Ã_q(a,b)·exp(c_q E₁₃), where c_q = xy′ − (q/2)(xy′+x′y). q = 0 is standard
+  ordering and q = 1 is Weyl ordering. q changes the cocycle only by a coboundary.
+- **Quaternions have no central phase (H²(su(2)) = 0) (Lean).** Rank-q means of rotations are sound, but they are
+  variants of known power-Euclidean families (NULL). Markley's eigenvector mean wins under outliers.
+- The midpoint twist ⊕_t is not a Weyl twist: it twists by an automorphism, not a cocycle.
+
+## Recurring patterns (updated)
+
+- **The pole at −q/(1−q), i.e. the zero of ω,** governs Lie finiteness, rationality, distributivity, p-adic
+  integrality, the branch points of the 3→4 strip, and the rung count.
+- **Two fixed points disagree by an exponentially small periodic function:** √2^x at 2 vs 4, mixed-rank flows,
+  and Kneser vs T^Ξ.
+- **Carlson/π selection:** zero tetration, and regime B of strip 3→4.
 
 ## Lean files (new, `lean/Hyperops/Groups/`)
 
@@ -196,3 +268,7 @@ elliptic (non-split torus) branch of that sl₂ system.
 | `RankAbel.lean` | universal chart identities; composition of different-rank translations |
 | `RankProjective.lean` | projective/Lie criterion lemmas |
 | `IdentityCurve.lean` | e_q = a ⇔ q = q*(a); M_q(a,·) constant on the curve |
+| `Strip34.lean` | normal-form lemmas for the 3→4 strip |
+| `WeylPhase.lean` | Heisenberg ordering cocycle c_q; traceless commutator of principal logs; swap-lift relation |
+| `PadicIntegrality.lean` | 2-adic condition, Tate criterion, dominance, 2∘2=4 on ℤ_p^× |
+| `GeneratorSurface.lean` | degeneracy gauge; form-and-field-linear tradeoff core |
