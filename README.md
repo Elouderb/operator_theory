@@ -186,3 +186,7 @@ The Lean side is built separately (`PATH=~/.elan/bin`, then `lake build` in `lea
 - Do not edit the checkpoint casually — propose edits in `theorems/` or `literature/`
   first, then integrate; the checkpoint's provenance table is frozen (see *Source of
   truth* above).
+
+## License
+
+This project, including the manuscripts, the Lean formalization and the Python code, is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE).
