@@ -1,8 +1,8 @@
 # Groups, elliptic curves and dequantization: findings (2026-12-07 → 12-08)
 
-Summary of exploratory work by Claude and its subagents. The full write-ups, scripts and numerics are in
-`D:\claudes_corner\notes\operator_theory_groups.md` and `D:\claudes_corner\notes\opgroups\*.md`
-(with the scripts in `D:\claudes_corner\experiments\opgroups\`).
+Summary of exploratory work, done with AI assistance (Claude). The verified core is the Lean files listed
+below. The longer derivations and numerical scripts live in a separate working notebook that is not
+part of this repository.
 
 Labels:
 - **PROVED**: full proof in the linked note, or a Lean theorem.
