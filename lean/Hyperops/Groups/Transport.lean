@@ -1,8 +1,8 @@
 /-
 # The abelian obstruction for generator-conjugated laws
 
-Informal source: `claudes_corner/notes/operator_theory_groups.md` §3 ("any law obtained by
-conjugating `+` with a map is abelian") and `claudes_corner/notes/opgroups/algebraic_track.md` §4.
+Informal source: `GROUPS_ELLIPTIC_FINDINGS.md` §1 ("any law obtained by
+conjugating `+` with a map is abelian").
 
 For a bijection `L : X ≃ G` onto an additive structure, the *transported law*
 `transport L a b = L⁻¹ (L a + L b)` is commutative as soon as `+` is, and associative as soon

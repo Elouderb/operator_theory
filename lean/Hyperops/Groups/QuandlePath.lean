@@ -1,8 +1,7 @@
 /-
 # The quandle path `x ▷ y = φ(y)⁻¹ x φ(y)`
 
-Informal source: `claudes_corner/notes/operator_theory_groups.md` §6 ("Result on item 2") and
-`claudes_corner/notes/opgroups/algebraic_track.md` §4.
+Informal source: `GROUPS_ELLIPTIC_FINDINGS.md` §1.
 
 Let `φ : G → G` be **conjugation-equivariant**: `φ (g y g⁻¹) = g φ(y) g⁻¹`.  Then
 

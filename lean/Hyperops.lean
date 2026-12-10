@@ -11,3 +11,10 @@ import Hyperops.LambertW
 import Hyperops.ConstructionA
 import Hyperops.DeformedFactorial
 import Hyperops.Inverse
+import Hyperops.Groups.Transport
+import Hyperops.Groups.QuandlePath
+import Hyperops.Groups.HomGmGa
+import Hyperops.Groups.DeqBoxplus
+import Hyperops.Groups.BoxplusSpectral
+import Hyperops.Groups.EllipticChar
+import Hyperops.Groups.EllipticStrip2

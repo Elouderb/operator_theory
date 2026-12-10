@@ -1,7 +1,7 @@
 /-
 # Dequantization track: small formal facts
 
-Informal source: `claudes_corner/notes/opgroups/dequantization_track.md`.
+Informal source: `GROUPS_ELLIPTIC_FINDINGS.md` §4.
 
 1. `transportRingEquiv`: a ring structure transported along a bijection is isomorphic to the
    original (so spectra, rank, determinants transport).  This is Mathlib's `Equiv.ringEquiv`.

@@ -1,41 +1,15 @@
 /-
 # Boxplus spectral theory: the scalar action
 
-Informal source: `claudes_corner/notes/opgroups/boxplus_spectral.md`.
+Informal source: `GROUPS_ELLIPTIC_FINDINGS.md` §4.
 
 The limit of `Phi_q^{-1}(w * Phi_q x)` (fixed weight `w >= 0`, `x = exp(u/h)`, `h -> 0`) is the
 "leaky ReLU" `star w u = u^+ + w u^-` for `w > 0`, and `0` for `w = 0` (absent entry).
 We prove `(R_{>=0}, +, *)` acts on `(R, boxplus)` as a semimodule.
 -/
-import Mathlib
+import Hyperops.Groups.DeqBoxplus
 
 namespace Hyperops.Groups.Deq
-
-/-- (copied verbatim from `DeqBoxplus.lean` to keep this file self-contained) -/
-noncomputable def boxplus (u v : ℝ) : ℝ := if 0 < max u v then max u v else u + v
-
-theorem boxplus_comm (u v : ℝ) : boxplus u v = boxplus v u := by
-  unfold boxplus; rw [max_comm, add_comm]
-
-theorem zero_boxplus (v : ℝ) : boxplus 0 v = v := by
-  unfold boxplus
-  split_ifs with h
-  · rcases le_total v 0 with hv | hv
-    · exfalso; simp [max_eq_left hv] at h
-    · exact max_eq_right hv
-  · have hv : v ≤ 0 := not_lt.mp (fun hv => h (lt_max_of_lt_right hv))
-    simp
-
-theorem boxplus_of_pos {u v : ℝ} (h : 0 < u ∨ 0 < v) : boxplus u v = max u v := by
-  unfold boxplus; simp only [lt_max_iff.mpr h, ↓reduceIte]
-
-theorem boxplus_of_nonpos {u v : ℝ} (hu : u ≤ 0) (hv : v ≤ 0) : boxplus u v = u + v := by
-  unfold boxplus; simp only [not_lt.mpr (max_le hu hv), ↓reduceIte]
-
-theorem boxplus_idem {u : ℝ} (hu : 0 ≤ u) : boxplus u u = u := by
-  unfold boxplus; split_ifs with h
-  · simp
-  · simp at h; linarith
 
 /-- scalar action: `w > 0` acts as `u^+ + w u^-`, `0` acts as the zero vector. -/
 noncomputable def star (w u : ℝ) : ℝ := if w = 0 then 0 else max u 0 + w * min u 0

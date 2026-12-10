@@ -13,7 +13,7 @@ These are research notes, not refereed results. The novelty assessment rests on 
 
 ## Lean files (`lean/Hyperops/Groups/`)
 
-The files are not imported by `Hyperops.lean`. Check each one with `lake env lean Hyperops/Groups/<File>.lean`.
+All seven files are imported by `Hyperops.lean` and are built by `lake build`.
 All compile with 0 `sorry`, and `#print axioms` gives only `propext, Classical.choice, Quot.sound`.
 
 | File | Content |

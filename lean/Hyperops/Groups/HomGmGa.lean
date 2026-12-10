@@ -1,8 +1,7 @@
 /-
 # Polynomial shadows of `Hom(G_m, G_a) = 0` and `Hom(G_a, G_m) = 0`
 
-Informal source: `claudes_corner/notes/opgroups/algebraic_track.md` §3 and
-`claudes_corner/notes/operator_theory_groups.md` §6: `G_m × G_a` has exactly two
+Informal source: `GROUPS_ELLIPTIC_FINDINGS.md` §1: `G_m × G_a` has exactly two
 one-dimensional algebraic subgroups because there are no nonzero algebraic homomorphisms
 between `G_m` and `G_a`.  These are the two elementary halves, stated over `ℝ`:
 

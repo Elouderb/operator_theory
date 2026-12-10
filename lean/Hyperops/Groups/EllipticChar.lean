@@ -1,7 +1,7 @@
 /-
 # Algebraic heart of the elliptic horizontal-chord characterization
 
-Informal source: `claudes_corner/notes/opgroups/elliptic_characterization.md` §2-3.
+Informal source: `GROUPS_ELLIPTIC_FINDINGS.md` §2.
 
 On the real identity branch of a Weierstrass curve `y² = f(x) = 4x³ - g₂x - g₃`, a *horizontal
 chord* is a triple of distinct points with the same `y²`, i.e. three distinct `x`-values

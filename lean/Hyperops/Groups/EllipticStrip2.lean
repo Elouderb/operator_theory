@@ -1,7 +1,7 @@
 /-
 # Elementary lemmas behind the elliptic strip-2 rigidity theorem
 
-Informal source: `claudes_corner/notes/opgroups/elliptic_strip2_rigidity.md`.
+Informal source: `GROUPS_ELLIPTIC_FINDINGS.md` §6.
 
 The analytic proof (corner expansions of the first- and second-strip identities at the lattice
 point `μ = 1 + iT`) reduces to five elementary facts, formalised here:

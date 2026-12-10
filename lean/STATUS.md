@@ -26,8 +26,15 @@ authoritative**; this table is a navigation aid only and does not restate any hy
 | `Hyperops/NoGo.lean` | `theorems/no_go.md` §2–§3 | 10 | 2 | 0 | standard |
 | `Hyperops/RankFlow.lean` | `theorems/no_go.md` §5 (Theorem 2) | 7 | 1 | 0 | standard |
 | `Hyperops/Wobble.lean` | `theorems/wobble_selection.md` §1, §4 | 14 | 1 | 0 | standard |
+| `Hyperops/Groups/Transport.lean` | `GROUPS_ELLIPTIC_FINDINGS.md` §1 (transport of structure) | 8 | 1 | 0 | standard |
+| `Hyperops/Groups/QuandlePath.lean` | `GROUPS_ELLIPTIC_FINDINGS.md` §1 (quandle path) | 12 | 8 | 0 | standard |
+| `Hyperops/Groups/HomGmGa.lean` | `GROUPS_ELLIPTIC_FINDINGS.md` §1 (Hom(G_m, G_a)) | 2 | 0 | 0 | standard |
+| `Hyperops/Groups/DeqBoxplus.lean` | `GROUPS_ELLIPTIC_FINDINGS.md` §4 (dequantization ⊞) | 13 | 2 | 0 | standard |
+| `Hyperops/Groups/BoxplusSpectral.lean` | `GROUPS_ELLIPTIC_FINDINGS.md` §4 (⊞ spectral theory) | 15 | 2 | 0 | standard |
+| `Hyperops/Groups/EllipticChar.lean` | `GROUPS_ELLIPTIC_FINDINGS.md` §2 (elliptic pencil) | 5 | 1 | 0 | standard |
+| `Hyperops/Groups/EllipticStrip2.lean` | `GROUPS_ELLIPTIC_FINDINGS.md` §6 (strip-2 rigidity lemmas) | 10 | 0 | 0 | standard |
 | `Hyperops.lean` | — (root import module) | 0 | 0 | 0 | — |
-| **total** | | **173** | **34** | **0** | no `axiom` declarations anywhere |
+| **total** | | **238** | **48** | **0** | no `axiom` declarations anywhere |
 
 "standard" = `#print axioms` returns `[propext, Classical.choice, Quot.sound]`.
 
