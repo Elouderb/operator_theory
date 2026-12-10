@@ -254,6 +254,148 @@ elliptic (non-split torus) branch of that sl₂ system.
   and Kneser vs T^Ξ.
 - **Carlson/π selection:** zero tetration, and regime B of strip 3→4.
 
+## 18. The (s,q) surface: curves, integrality, and a probabilistic meaning
+
+- **Torus, not Fermat Jacobian (PROVED).** For s = −n the differential descends to dv/(1 − q vⁿ) on ℙ¹.
+  - For every s ≠ 0, Φ is an incomplete beta function.
+  - The surface is the real moduli of pointed twisted differentials on ℙ¹ (the identification is PROVED; that this is
+    the right ambient space is CONJECTURE).
+- **Theorem F (PROVED; 1031/1031 numerical checks).** For odd p ∤ ab, the FGL is ℤ_p-integral iff s = −1 or s = −a/b
+  with a > b and p ≡ 1 mod a. It then has height 1, with a Kummer-character unit root.
+  - ℤ-integrality (up to scaling) holds exactly on s ∈ {−2, −1, 0}.
+  - The involution (s,w) ↦ (−s/(1+s), 1/w) preserves all of this.
+- **Rungs (PROVED).** Each slice is algebraic for all q or for none: all q on s ∈ {−1, −2}, and s = 0 at rational q.
+  Every other slice has rungs only at q = 0, 1.
+- **Self-similarity (NUMERICAL).** The fixed point of G(G′(x)) = q·G(1/x) exists globally. It is tangent to
+  s = 1 − q and transcendental at q = ½ and ⅓.
+- **Mixture theorem (PROVED).** For |s| ≤ 1, Φ′_{s,q}(x) = E_B[1/((1−B)+Bx)], with B a random rank of mean q and
+  variance (1+s)q(1−q)/2. So every generator is a random mixture of sl₂ generators:
+  - s = 1 (Construction A): B ~ Bernoulli(q);
+  - s = 0 (Box–Cox): B ~ Beta(q, 1−q);
+  - s = −1 (sl₂): B = q, deterministic.
+  - For −1 ≤ s ≤ 0, B is a Poisson–Dirichlet mean: s is the Chinese-restaurant discount.
+  - The band |s| ≤ 1 is exactly where this mixture exists (Stieltjes/Thorin). The same band is the
+    operator-monotone region and the quantum data-processing region.
+- **Exponential-family face (PROVED).** Φ is a cumulant function for every s, with an explicit variance function:
+  Gamma (s = −1), Tweedie (s = 0), shifted Gamma (s = 1).
+- **Trees (PROVED).** Inverting σ_q gives Abel polynomials. The Poisson Galton–Watson total-progeny pgf is the
+  rank-1 → rank-q transition, with q = 1/(1−λ), and −c is the tree function's branch value. Abel's binomial identity
+  is NOT rank-q convolution.
+
+## 19. Ladder, geometry, Minkowski, Clifford
+
+- **Not a tower (PROVED).** Strips 1→2→3→4 use one generator Φ_q three ways: law A_q, scalar action M_q, iteration
+  T_q. Chart non-gluing does not explain the stack-of-strips theorem; the switch of slot does.
+  - Every interior chord member has exactly one ω-zero; Bennett's ω_ν is zero-free.
+  - p_q = crit(g) is the only finite branch point of every strip's inverse, up to rank 4.
+- **Geometry.**
+  - **Self-measuring cubes (PROVED, Lean):** 2 and 4 are the dimensions where the √2-cube's volume equals its
+    dimension. The stable self-measuring dimension is < e, and a₊(q) always meets it at dimension e.
+  - **A_q is a projection** of (a+b, ab) onto the curve (t, ln t).
+  - **The unit-invariant rank metric is |d logit q|** (the Hilbert metric).
+  - **The (s,q) surface is Amari's α-integration.**
+  - **The sl₂ branch is κ-stereographic addition.** Its curvature floor is −1/(4φ⁵).
+- **Minkowski (PROVED, Lean).** Q(α,β) = αβ is the unique form whose null lines are the rungs.
+  - Q(ω_q) = q(1−q), so the window 0<q<1 is the timelike cone.
+  - Rapidity is ½ ln c and velocity is 2q−1; unit changes are boosts.
+  - Mostly a relabelling of ℙ¹ with two marked points.
+- **Clifford / Cayley–Klein (PROVED, Lean).** Construction A is the invariant-differential pencil of the dual-number
+  units. Deforming ε² = 0 to j² = −τ keeps the ω-zero at −q/(1−q) for every τ:
+  - for τ < 0 there are dense extra rungs;
+  - for τ > 0 the interior dies, and only the circle rung, the zero-tetration phase, survives.
+  - Dual-quaternion blending: NULL.
+
+## 20. Hilbert space, Hermitian operators, quantum mechanics
+
+- **Hilbert (PROVED).** F_q is the warped Fourier transform (Baraniuk–Jones).
+  - **The ω-zero is the self-adjointness boundary.** The deficiency indices of −iD_q are (0,0) exactly on (0,1].
+  - **Exponential type acts as a band limit:** type < π gives zero tetration (Carlson), and type < 3π gives regime B.
+  - **Schwarz–Pick:** no Hardy space holds both fixed points 2 and 4.
+  - **Abel-gap law (NUMERICAL):** |c₁| ≈ 0.088·e^{−2π²/|ln λ|}.
+- **The q↔2−q flip (PROVED, Lean).** Inversion maps rank q to rank 2−q. On the operator side the flip is τ ↦ 1−τ,
+  i.e. the adjoint / Fourier conjugation.
+  - **q = 1 (Weyl) is its fixed point,** and it is also:
+    - the Hermitian rank;
+    - the centre of a PT-type real-spectrum window with an exceptional point (clock/shift matrices);
+    - the self-dual matrix mean;
+    - the only rank where Ando–Hiai holds;
+    - the rank with the unitary half-inverse;
+    - the only completely monotone copula.
+  - **Born–Jordan** is the average over q ∈ [0,2]. Averaging the cocycles gives Weyl.
+- **Löwner (PROVED).** Φ_q is operator monotone and concave iff q ∈ [0,1]. 1/Φ_q′ is a weighted harmonic mean whose
+  Kubo–Ando measure is an atom at c. The (s,q) surface is the Lim–Pálfia power means.
+  - **Matrix trilemma (Lean core):** on matrix cones no smooth law is associative, commutative, with linear left
+    translations, and extends ×.
+- **The xp family (PROVED).** H_q = ½(a_q p + p a_q), with a_q = (1+c)x/(x+c), runs from momentum to Berry–Keating xp.
+  - It is unitarily free momentum.
+  - Rank acts as a regulator with an energy ceiling 1+c.
+  - Below the ceiling there is a Rydberg series (NUMERICAL).
+  - No Riemann claims.
+- **Quantum divergences (PROVED).** DPI holds for |s| ≤ 1, with the boundary at the ω-zero.
+  - The s = 1 slice gives the Vincze–Le Cam extreme divergences. Integrating over dq/q gives Umegaki and
+    Belavkin–Staszewski.
+  - The family is known as a class.
+
+## 21. Logic, copulas, and prior art for the framework itself
+
+- **t-norms (CITED/PROVED).** Construction A recentred at 1 is a Ling-type Archimedean t-norm (a sum of generators);
+  no named family matches, Frank is closest.
+  - Box–Cox = Schweizer–Sklar.
+  - Op 0 = Aczél–Alsina.
+  - The elliptic comparator = Sugeno–Weber.
+  - **Papers should cite Ling 1965, Schweizer–Sklar and Klement–Mesiar–Pap.**
+- **Copulas.** Construction A is an Archimedean copula family with negative dependence only.
+  - Kendall's τ is a dilogarithm (PROVED). On Clayton, the τ log-odds equals the logit/rapidity coordinate.
+  - **Strict ⇔ unitary region.** Only q = 1 is completely monotone.
+  - Mostert–Shields atoms = the + rung, the × rung and op 0; this explains only the q = 0 rung.
+  - Applied value: low.
+- **Interpolated Boolean / paradox clock.**
+  - The zero-tetration clock is the fractional NOT X^h; its phase rate π is the Nyquist frequency.
+  - **Carlson axiom M** (the integer ticks determine the amplitude) selects the minimal generator for every Z_N.
+- **Logic generator.**
+  - The term algebra 𝓔_∞ cannot contain "A = not A"; the re-entrant solution lives in the final coalgebra νF.
+  - NOT is the unique fixed-point-free Bool → Bool.
+  - **By Lawvere, a paradox clock requires incomplete self-representation.**
+- **Gödel / diagonal.** The diagonal x = f(Ax) reads:
+  - statically with memory (Gödel/GL: ¬□⊥);
+  - statically without delay (Tarski, Kripke, ½);
+  - dynamically with delay and no memory (the revision clock).
+  - Guarded recursion makes "paradox ⇒ transition" a typing theorem: the liar has no static type (Lean).
+- **GKS (PROVED, Lean).** Goyal–Knuth–Skilling's three pair algebras are the Cayley–Klein triad (complex / dual / split).
+  Rank-q quantum theory is exactly their excluded case C2, and consistency forces the complex type.
+
+## 22. Pentation and rank 5
+
+- **Degeneracy (PROVED, Lean).** 2[1+q]2 = 2[2+q]2 = 2[3+q]2 = 2[4+q]2 = Φ⁻¹(2Φ(2)) for every generator.
+  - It equals 4 in the degeneracy gauge on every (s,q).
+  - Only on s = 1 does it hold without a gauge choice, because Φ(4) = 2Φ(2) identically.
+  - This corrects tetration_derivatives Rem. C.8.
+- **Kneser-regime pentation (NUMERICAL).** It is built by regular iteration at the lowest fixed point and validated at
+  q = 1 against published values (pent_e(½) = 1.632324740436…, 19–24 digits).
+  - **Rank-5 phase diagram:** three real fixed points below the merger a₅(s,q), with a₅(1,1) = 1.6353…
+    (the enigma base). a₅ falls as s rises.
+  - Base-e tetration has ONE negative real fixed point, not two.
+- **Analyticity (PROVED).**
+  - No analytic family passes through any rung, by a one-line negative-height argument (needs only Φ(1) > 0; every slice).
+  - Regular fourth strips have log-singularity lattices.
+  - At rank 5 the first obstruction is the carrier pole, not the ω-zero.
+  - On s = −1 the 3→4 strip is exactly conjugated classical Kneser tetration.
+- **Q7.1.** There is an exact reduction D(y) > R(w(y)) (PROVED, Lean), and a numerical certificate on 28 (s,q,a)
+  points. A proof still needs a C³ wobble bound and a slope bound.
+
+## Synthesis
+
+**Interpolating arithmetic has a forced geometry.**
+- **One family:** the invariant-differential pencil of the dual-number units G_a × G_m.
+- **One obstruction:** the zero of ω at −q/(1−q). It governs:
+  - Lie finiteness, rationality, distributivity and integrality;
+  - self-adjointness, operator monotonicity, DPI and strictness;
+  - the branch points up to rank 4.
+- **One symmetry:** q ↔ 2−q, whose fixed point q = 1 is the Weyl/Hermitian/self-dual rank.
+- **What sits between the rungs:** in-between ranks are random mixtures of Lie-complete ranks (|s| ≤ 1). The rungs
+  are the deterministic extremes. Consistency of quantum composition picks the complex member of the same Cayley–Klein
+  triad, which is where zero tetration lives.
+
 ## Lean files (new, `lean/Hyperops/Groups/`)
 
 | File | Content |
@@ -272,3 +414,18 @@ elliptic (non-split torus) branch of that sl₂ system.
 | `WeylPhase.lean` | Heisenberg ordering cocycle c_q; traceless commutator of principal logs; swap-lift relation |
 | `PadicIntegrality.lean` | 2-adic condition, Tate criterion, dominance, 2∘2=4 on ℤ_p^× |
 | `GeneratorSurface.lean` | degeneracy gauge; form-and-field-linear tradeoff core |
+| `WeylOrdering.lean` | q ↔ 2−q flip under inversion; τ-ordering dictionary lemmas |
+| `LadderTower.lean` | crit(g) = p_q; strip/chart lemmas |
+| `Geometry.lean` | self-measuring dimensions; e = τ(4−e)(2−e)² curvature identity |
+| `HilbertRank.lean` | deficiency-index core for −iD_q |
+| `Minkowski.lean` | rung light cone Q(ω_q) = q(1−q); Einstein addition of c; Cayley–Klein deformation |
+| `Hermitian.lean` | scalar Löwner core; matrix degeneracy forces commutation; trilemma core |
+| `ParadoxClock.lean` | no real/stochastic √NOT; flip signs; odd-gap lemma; AND = carry |
+| `TNorm.lean` | strict ⇔ q>0; rank-constancy functional equation |
+| `Pentation.lean` | Φ_q(4) = 2Φ_q(2) degeneracy; Q7.1 reduction |
+| `GeneratorChain.lean` | term algebra has no self-referential element; NOT unique fixed-point-free |
+| `ClockQM.lean` | GKS dual-algebra character along Abel–Jacobi; Thales identities |
+| `Diagonal.lean` | GL Gödel sentence ¬□⊥; no static type for the guarded liar |
+| `StatThread.lean` | mixture-theorem lemmas |
+| `Rank5Surface.lean` | degeneracy for all ranks/generators; slot obstruction; s=−1 Kneser conjugacy |
+| `QuantumRank.lean` | −ln x = ∫₀¹(1 − a_q)dq/q; xp/divergence lemmas |
