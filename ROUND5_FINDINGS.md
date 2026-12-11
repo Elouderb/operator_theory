@@ -396,6 +396,146 @@ elliptic (non-split torus) branch of that sl₂ system.
   are the deterministic extremes. Consistency of quantum composition picks the complex member of the same Cayley–Klein
   triad, which is where zero tetration lives.
 
+> **Superseded: see the referee pass below.** The "one family / one obstruction / one symmetry" framing is
+> overstated. The family and the mixture are known, the symmetry is mostly tautological, and the obstruction is
+> mostly "q is not a rung".
+
+## Referee pass (adversarial check of the headline claims)
+
+Full report: `claudes_corner/notes/opgroups2/referee_headline.md`.
+
+| Claim | Verdict |
+|---|---|
+| Ambient pencil (§13) | **TRUE + KNOWN.** Serre's generalized Jacobian of (ℙ¹, [0]+2[∞]) = k[ε]^×. Two algebraic members: Rosenlicht–Serre + Weierstrass–Phragmén. "Why the rungs are where they are" is circular: the pencil is spanned by dx and dx/x. |
+| ω-zero as the single cause | **OVERSTATED.** On ℙ¹, ω always has exactly one zero, so "zero exists" ⇔ "q is not a rung". |
+| q ↔ 2−q flip (§17, §20) | **TRUE but TAUTOLOGICAL.** x ↦ 1/x sends the 2-jet q to 2−q for every identity-normalized generator, and Weyl-type dictionaries only see the 2-jet. The adjoint/Fourier statements are textbook (Shubin; Boggiatto–De Donno–Oliaro 2010). |
+| Mixture theorem (§18) | **TRUE + KNOWN.** It is the Kubo–Ando/Hansen representation of weighted power means. For −1<s<0 it is James 2010 (AAP 20), eq. (46) and Prop. 5.1 (Tsilevich's Markov–Krein identity). New: only the "random rank" reading. |
+
+**What the ω-zero really does:**
+- **Tautological:** Lie finiteness, distributivity, operator monotonicity of Φ_q.
+- **Genuine:**
+  - bijectivity;
+  - self-adjointness, which also depends on the x = 0 end;
+  - branch points up to rank 4, as an instance of the generic "inverses branch at critical points".
+- **Corrections:**
+  - **Rationality:** the cuspidal pencil has an ω-zero for every q, and every member is algebraic.
+  - **p-adic integrality (§14):** the pole criterion is **false beyond ℚ_p**. Exact counterexamples:
+    - p = 3, v(λ) = ¼: the x³y³ coefficient has valuation −¼;
+    - p = 2, v(λ) = ½: the x⁴y⁴ coefficient has valuation −1.
+
+    The true criterion is v(1−μ) ≥ 1/(p−1) (Thm 1′ of padic_integrality).
+  - **DPI boundary (§20):** its position in s does not depend on q. It is the classical [−1,1] window for
+    operator-monotone power means; at s = −1 the relevant zero is −1/c.
+  - **t-norm strictness:** decided by the x = 0 end (∫₀Φ′ = ∞), not by the ω-zero. Remove it from the list.
+
+**Other corrections:**
+- **§20, "q = 1 is the self-dual mean":** under Kubo–Ando duality f ↦ 1/f(1/x), the self-dual means are s = 0 for
+  every q. Name which duality is meant.
+- **§20, "only rank where Ando–Hiai holds":** this depends on the convention; in the ≥ form, q = 0 holds by Jensen.
+- **§20, "only completely monotone copula":** that is the × rung, not a consequence of the flip.
+- **§18:** the variance formula and the Poisson–Dirichlet identification are CITED, not PROVED.
+- **Synthesis:** "one obstruction" holds only up to rank 4 (§22).
+
+**Not yet refereed, so still candidates for novelty:**
+- Theorem F (Fermat-slice integrality);
+- the degeneracy and rank-5 phase results;
+- the Kneser-regime pentation numerics;
+- the Q7.1 reduction;
+- the organizing synthesis itself, as a map of known pieces.
+
+**Must-cite:**
+- Rosenlicht; Serre, *Algebraic Groups and Class Fields*; Phragmén 1884; Aczél 1948.
+- Hazewinkel; Ravenel App. A2; Koblitz GTM 58.
+- Bhatia, *Matrix Analysis* Ch. V; Chernoff 1973; Ling 1965; Klement–Mesiar–Pap.
+- Shubin §23; Folland; Boggiatto–De Donno–Oliaro 2010; Cohen 1966; de Gosson 2016.
+- Kubo–Ando 1980; Hansen 2013; Lim–Pálfia 2012.
+- James 2010; Tsilevich; Kerov 1998; Tsilevich–Vershik–Yor; Cifarelli–Regazzini 1990; Pitman 2006; Bondesson 1992;
+  Jørgensen 1997.
+
+## Round 6 (2026-12-10/11): proofs, limits, transcendence
+
+**Q7.1 (unique inflection of the bounded fourth strip): PROVED.** (q71_proof.md, q71_surface.md)
+- **The proof.** At every zero of η5′, η5″ = −η·κ′ with κ = (ln ψ5′)′. ψ5′ is log-convex, from the recursion
+  ℓ(x+1) = ℓ(x) + F(g(x)), F = ln f′. So every zero is an up-crossing, and there is exactly one.
+- **No wobble bound is needed.**
+- **Region:** every slice with s ≥ −1, wherever p₀ exists. This covers all 21 rank5_surface points.
+  - The key identity: F″ = −(1+s)q(1−q)f′²f^{−s−2}/A². So (H3) holds iff s ≥ −1.
+  - (H1) and (H2) now have slice-free proofs.
+  - The wall a_c is now exactly Δ = 0.
+- **s < −1:** the proof fails, but Q7.1 held at 6/6 points, 2 of them interval-certified.
+- **Kneser regime:** the statement is false (two inflections).
+- **Lean:** Q71, Q71Surface. Several analytic facts are paper-only; see the notes.
+
+**a[∞]b.** (rank_infinity.md)
+- **Trichotomy (PROVED, Lean, all generators):** a[n]2 falls, stays constant or rises in n as a <, =, > 2. Hence η_n ≤ 2.
+  - This proves one half of the Tetration Forum's folk conjecture η_n → 2.
+- **Limit:** a[∞]b = min(b+1, a) for 1 < a ≤ 2, a tropical left-zero band. It is an exact fixed point of the rank map,
+  and it is not analytic.
+- **Values:** η₆ = 1.737355925151688. Empirically 2 − η_n ≈ 2.49/(n ln n) in the linear scheme.
+- **Bottom end:** the ladder bottoms out at max(a,b).
+- **Universal across (s,q).**
+
+**Strips 4→5 and 5→6.** (strip_4_5_6.md)
+- **Validation at q=1:** 20-digit agreement with the forum's base-e pentation.
+- **4→5 strip:**
+  - Degeneracy 2[5+q]2 = 4 (Lean).
+  - Log lattices as before; on s = 0 they become algebraic.
+  - The wobble law holds, with a multiplier switch near q ≈ 0.65.
+- **5→6 strip:**
+  - Parity rule (PROVED).
+  - a₆(s,q) table; a₆(1,1) = 1.73736 = η₆, computed independently.
+  - A new lower-pair wall a_low.
+  - Left-end dichotomy (PROVED).
+- **Stacking rules:**
+  - A: merger wall at rank k = entry wall at rank k+1.
+  - B: left ends alternate.
+  - C: lattice placement (Lean).
+- **Self-similarity:** approximate only.
+
+**Larger structure.** (larger_structure.md) The (s,q) surface is the cusp edge β = 0 of the incomplete-beta /
+Euclidean Schwarz–Christoffel family:
+- Φ′ = ((1−q) + q x^{−s})^{1/s−β}, with α = −1/s.
+- The two normalisations (+ at q=0, × at q=1) cut out exactly this edge (Lean).
+- Off the edge there are 13 elliptic CM rung points.
+- The mixture theorem extends to the wedge |s| ≤ 1, 0 ≤ 1−sβ ≤ 1.
+- Classical structure; only the dictionary is new.
+
+**Cross-interpolation of the three slices.** (cross_interpolation.md)
+- The surface is not closed under it: a 3-jet triangle obstruction (PROVED).
+- AHM → Box–Cox holds only at q = ½. The correct statement is the dual pairing (s,q)·(−s,1−q) → G_{0,½} (Lean).
+- AGM limits are elliptic-K generators.
+- Nothing beats the tradeoff.
+
+**Transcendence.** (transcendence_rules.md, schanuel_route.md, gs_route.md, pi_tower.md)
+- **Unconditional (HL / Baker / GS):**
+  - A_q(a,b) at algebraic data is algebraic **iff (a−1)(b−1) = 1**, the degeneracy locus.
+  - e_q, q*(a) and fixed points are transcendental.
+  - Ranks on strips 1–2 are transcendental except at rungs.
+  - Every **rational slice** is elementary (Chebyshev) and decided by Baker; prime-power numerators are fully
+    classified.
+  - Consecutive algebraic tetration heights force a^{r−1} = r.
+- **Under Schanuel:**
+  - T_q(a,n), n ≥ 3, are transcendental and jointly independent with e_q, q*, q₋, a₊ and the multipliers. The
+    induction was refereed CORRECT; n = 3 is in Lean.
+  - Non-integer heights: at most one algebraic value per orbit h+ℤ.
+  - η₅, η₆ and a₅ are out of reach even under Schanuel.
+- **π tower:**
+  - Schanuel ⇒ π^^n is transcendental (Lean).
+  - Unconditional disjunctions, e.g. one of {π^π, π^^3, M_q(a, ln π)} is transcendental (Lean). These are probably
+    folklore.
+  - π^^3 = 1340164183006357435.2974… is not an integer. Integrality of π^^4 is infeasible to decide.
+  - The framework's π is only the circle period: NULL link.
+- **Corrections:**
+  - transcendence_rules G2's example A_{1/√2}(2,4) is not proved.
+  - G3: rational s is elementary.
+  - e^{1/e}'s transcendence is OPEN unconditionally.
+
+**Nulls:**
+- **RH crossover:** NONE. Alpöge's route is Stepanov/Landau, not spectral.
+- **FLT crossover:** NONE. The framework only reaches the trivial points; Theorem F's unit roots are not Jacobi sums.
+- **Optimization:** no gain over baselines. ψ_q is the reverse hypentropy. Round 2 was cut off by a rate limit, and
+  its section in optimization.md is incomplete.
+
 ## Lean files (new, `lean/Hyperops/Groups/`)
 
 | File | Content |
@@ -429,3 +569,15 @@ elliptic (non-split torus) branch of that sl₂ system.
 | `StatThread.lean` | mixture-theorem lemmas |
 | `Rank5Surface.lean` | degeneracy for all ranks/generators; slot obstruction; s=−1 Kneser conjugacy |
 | `QuantumRank.lean` | −ln x = ∫₀¹(1 − a_q)dq/q; xp/divergence lemmas |
+| `FermatLink.lean` | e.s.e.p. fibre ≅ Fermat cubic; no positive triple |
+| `Q71.lean` | up-crossing uniqueness; compact reduction; tail lemma |
+| `Q71Surface.lean` | (H3) ⇔ s ≥ −1; slice-free (H1) pieces |
+| `Optimization.lean` | ψ_q Legendre/Bregman = q·KL + (1−q)/2·ℓ² |
+| `AmbientFamily.lean` | beta-family embedding core; q=1 end is × iff β=0 |
+| `RankInfinity.lean` | trichotomy at base 2; min(b+1,a) fixed point; left-zero band |
+| `CrossInterpolation.lean` | dual pairing; AHM limit; equal-weight identities; 3-jet lemma |
+| `Strip45.lean` | degeneracy at rank 6; rung-6 witness; lattice placement |
+| `PiTower.lean` | Schanuel ⇒ π^π transcendental |
+| `Transcendence.lean` | HL/Baker-hypothesis rules: A_q algebraic iff (a−1)(b−1)=1; e_q, q*, fixed points |
+| `SchanuelRoute.lean` | Schanuel ⇒ q₋, a₊, λ, T_q(a,3) transcendental |
+| `GSRoute.lean` | Roy/Baker disjunctions incl. 3-member π tower; consecutive heights; slice core |
