@@ -396,6 +396,62 @@ elliptic (non-split torus) branch of that sl₂ system.
   are the deterministic extremes. Consistency of quantum composition picks the complex member of the same Cayley–Klein
   triad, which is where zero tetration lives.
 
+> **Superseded: see the referee pass below.** The "one family / one obstruction / one symmetry" framing is
+> overstated. The family and the mixture are known, the symmetry is mostly tautological, and the obstruction is
+> mostly "q is not a rung".
+
+## Referee pass (adversarial check of the headline claims)
+
+Full report: `claudes_corner/notes/opgroups2/referee_headline.md`.
+
+| Claim | Verdict |
+|---|---|
+| Ambient pencil (§13) | **TRUE + KNOWN.** Serre's generalized Jacobian of (ℙ¹, [0]+2[∞]) = k[ε]^×. Two algebraic members: Rosenlicht–Serre + Weierstrass–Phragmén. "Why the rungs are where they are" is circular: the pencil is spanned by dx and dx/x. |
+| ω-zero as the single cause | **OVERSTATED.** On ℙ¹, ω always has exactly one zero, so "zero exists" ⇔ "q is not a rung". |
+| q ↔ 2−q flip (§17, §20) | **TRUE but TAUTOLOGICAL.** x ↦ 1/x sends the 2-jet q to 2−q for every identity-normalized generator, and Weyl-type dictionaries only see the 2-jet. The adjoint/Fourier statements are textbook (Shubin; Boggiatto–De Donno–Oliaro 2010). |
+| Mixture theorem (§18) | **TRUE + KNOWN.** It is the Kubo–Ando/Hansen representation of weighted power means. For −1<s<0 it is James 2010 (AAP 20), eq. (46) and Prop. 5.1 (Tsilevich's Markov–Krein identity). New: only the "random rank" reading. |
+
+**What the ω-zero really does:**
+- **Tautological:** Lie finiteness, distributivity, operator monotonicity of Φ_q.
+- **Genuine:**
+  - bijectivity;
+  - self-adjointness, which also depends on the x = 0 end;
+  - branch points up to rank 4, as an instance of the generic "inverses branch at critical points".
+- **Corrections:**
+  - **Rationality:** the cuspidal pencil has an ω-zero for every q, and every member is algebraic.
+  - **p-adic integrality (§14):** the pole criterion is **false beyond ℚ_p**. Exact counterexamples:
+    - p = 3, v(λ) = ¼: the x³y³ coefficient has valuation −¼;
+    - p = 2, v(λ) = ½: the x⁴y⁴ coefficient has valuation −1.
+
+    The true criterion is v(1−μ) ≥ 1/(p−1) (Thm 1′ of padic_integrality).
+  - **DPI boundary (§20):** its position in s does not depend on q. It is the classical [−1,1] window for
+    operator-monotone power means; at s = −1 the relevant zero is −1/c.
+  - **t-norm strictness:** decided by the x = 0 end (∫₀Φ′ = ∞), not by the ω-zero. Remove it from the list.
+
+**Other corrections:**
+- **§20, "q = 1 is the self-dual mean":** under Kubo–Ando duality f ↦ 1/f(1/x), the self-dual means are s = 0 for
+  every q. Name which duality is meant.
+- **§20, "only rank where Ando–Hiai holds":** this depends on the convention; in the ≥ form, q = 0 holds by Jensen.
+- **§20, "only completely monotone copula":** that is the × rung, not a consequence of the flip.
+- **§18:** the variance formula and the Poisson–Dirichlet identification are CITED, not PROVED.
+- **Synthesis:** "one obstruction" holds only up to rank 4 (§22).
+
+**Not yet refereed, so still candidates for novelty:**
+- Theorem F (Fermat-slice integrality);
+- the degeneracy and rank-5 phase results;
+- the Kneser-regime pentation numerics;
+- the Q7.1 reduction;
+- the organizing synthesis itself, as a map of known pieces.
+
+**Must-cite:**
+- Rosenlicht; Serre, *Algebraic Groups and Class Fields*; Phragmén 1884; Aczél 1948.
+- Hazewinkel; Ravenel App. A2; Koblitz GTM 58.
+- Bhatia, *Matrix Analysis* Ch. V; Chernoff 1973; Ling 1965; Klement–Mesiar–Pap.
+- Shubin §23; Folland; Boggiatto–De Donno–Oliaro 2010; Cohen 1966; de Gosson 2016.
+- Kubo–Ando 1980; Hansen 2013; Lim–Pálfia 2012.
+- James 2010; Tsilevich; Kerov 1998; Tsilevich–Vershik–Yor; Cifarelli–Regazzini 1990; Pitman 2006; Bondesson 1992;
+  Jørgensen 1997.
+
 ## Lean files (new, `lean/Hyperops/Groups/`)
 
 | File | Content |
