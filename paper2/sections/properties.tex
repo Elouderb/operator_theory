@@ -1,7 +1,8 @@
+% Part II, Section 9.
+% Sources: theorems/deformed_factorial.md Sec. 1.2 (Props. 1.3, 1.4, 1.5, 1.6) and Sec. 6
+% (Theorem S).  Reordered (invariant -> sandwich -> degen -> monoq -> stirling) to remove
+% all forward references.  Figure produced by figures/make_figures.py.
 \section{Properties of the deformed factorial}\label{sec:prop}
-
-% Sources: theorems/deformed_factorial.md Sec. 1.2 (Props. 1.3, 1.4, 1.5) and Sec. 6
-% (Theorem S).  Figure produced by figures/make_figures.py.
 
 Throughout, $q \in (0,1)$ is fixed. The propositions below all come from one rewriting of
 Definition~\ref{def:Fq}: with $y = \Fq(x)$, subtracting $(1-q)\Tri(x)+q\ln\Gamma(x+1)$ from
@@ -11,65 +12,8 @@ both sides of $\Phiq(y) = (1-q)\Tri(x)+q\ln\Gamma(x+1)$ turns the definition int
 \end{equation}
 an identity \emph{affine in $q$} whose two summands compare $\Fq(x)$ with the triangular
 polynomial and with the factorial. Since $1-q > 0$ and $q > 0$ the two comparisons have
-opposite signs, which is the whole content of the sandwich.
-
-% theorems/deformed_factorial.md Prop. 1.3 [PROVED]
-\begin{proposition}[Sandwich]\label{prop:sandwich}
-For every $q \in (0,1)$ and every $x > -1$,
-\[
-  \min\bigl(\Tri(x),\Gamma(x+1)\bigr) \ \le\ \Fq(x) \ \le\ \max\bigl(\Tri(x),\Gamma(x+1)\bigr),
-\]
-with equality on either side only where $\Tri(x) = \Gamma(x+1)$, that is, only at
-$x \in \{1,3\}$ \textup{(Proposition~\ref{prop:invariant})}. So
-$\Tri \le \Fq \le \Gamma(\cdot+1)$ on $(0,1) \cup (3,\infty)$, $\Gamma(\cdot+1) \le \Fq \le \Tri$
-on $(1,3)$, and $0 < \Fq < \Gamma(\cdot+1)$ on $(-1,0]$, where $\Tri \le 0$.
-\end{proposition}
-
-\begin{proof}
-Write $y = \Fq(x) > 0$, $\Tri = \Tri(x)$ and $\Gamma = \Gamma(x+1) > 0$. If
-$y > \max(\Tri,\Gamma)$ then $y - \Tri > 0$ and $\ln y - \ln\Gamma > 0$, so the left-hand
-side of (E) is positive, which is impossible; if $y < \min(\Tri,\Gamma)$ both terms are
-negative, again impossible. Both steps use only $1-q>0$ and $q>0$. If
-$y = \max(\Tri,\Gamma) > \min(\Tri,\Gamma)$ then one term of (E) vanishes and the other is
-positive, so equality forces $\Tri = \Gamma$. For $x \in (-1,0]$ we have $\Tri(x) \le 0 < y$.
-\end{proof}
-
-% theorems/deformed_factorial.md Prop. 1.6 [PROVED]
-\begin{proposition}[Monotonicity in $q$]\label{prop:monoq}
-Fix $x > -1$ and write $y(q) := \Fq(x) > 0$. Then $q \mapsto y(q)$ is real-analytic on $(0,1)$,
-with the exact derivative
-\begin{equation}\tag{M}
-  \frac{d}{dq}\Fq(x) = \frac{y-\Tri(x)}{q\,\Phiq'(y)}
-   = \frac{\ln\Gamma(x+1)-\ln y}{(1-q)\,\Phiq'(y)}, \qquad
-  \Phiq'(y) = (1-q)+\frac qy > 0 ,
-\end{equation}
-whose sign is that of $\Gamma(x+1)-\Tri(x)$ and is therefore the same for all $q \in (0,1)$: the
-map $q \mapsto \Fq(x)$ is strictly increasing on $(0,1)$ for $x \in (-1,1) \cup (3,\infty)$,
-strictly decreasing for $x \in (1,3)$, and constant for $x \in \{1,3\}$. For $x \notin \{1,3\}$
-it is thus a real-analytic strictly monotone bijection of $(0,1)$ onto the open interval with
-endpoints $\Tri(x)$ and $\Gamma(x+1)$ --- onto $\bigl(0,\Gamma(x+1)\bigr)$ for
-$x \in (-1,0]$ --- so the
-barriers of Proposition~\ref{prop:sandwich} are attained only in the limit but are otherwise
-sharp, and for $x \notin \{1,3\}$ the single value $\Fq(x)$ determines $q$.
-\end{proposition}
-
-\begin{proof}
-Put $\Psi(q,y) := (1-q)\bigl(y-\Tri(x)\bigr)+q\bigl(\ln y-\ln\Gamma(x+1)\bigr) = \Phiq(y)-G_{q}(x)$,
-real-analytic on $(0,1) \times \Rpos$. Identity (E) says $\Psi(q,y(q)) = 0$, and $\Psi(q,\cdot)$
-is a strictly increasing bijection onto $\R$, so $y(q)$ is its unique zero; since
-$\partial_{y}\Psi = \Phiq'(y) > 0$, the analytic implicit function theorem makes $y$
-real-analytic and gives $\frac{dy}{dq} = -\partial_{q}\Psi/\partial_{y}\Psi
-= \bigl[(y-\Tri)-(\ln y-\ln\Gamma(x+1))\bigr]/\Phiq'(y)$. The numerator collapses: with
-$u := y-\Tri$, $v := \ln y-\ln\Gamma(x+1)$, (E) reads $(1-q)u+qv = 0$, so
-$u-v = u/q = -v/(1-q)$, which is (M). As $q$, $1-q$, $\Phiq'(y)$ are positive,
-$\operatorname{sign}\frac{dy}{dq} = \operatorname{sign}u = -\operatorname{sign}v$, and
-Propositions~\ref{prop:sandwich} and~\ref{prop:invariant} locate that sign. Finally a continuous
-strictly monotone function on $(0,1)$ is a bijection onto the interval between its endpoint
-limits, which are those of Proposition~\ref{prop:degen}.
-\end{proof}
-
-The sandwich holds for every $q$ at once, so $\Fq$ fails to move with $q$ exactly where the
-two envelopes meet --- and those points can be counted.
+opposite signs, which controls the invariant points, the sandwich, the endpoint limits, and
+the $q$-monotonicity.
 
 % theorems/deformed_factorial.md Prop. 1.4 [PROVED]
 \begin{proposition}[Rank-invariant set]\label{prop:invariant}
@@ -100,21 +44,29 @@ $(0,\infty)$.
 \end{proof}
 
 So $\Fq(3) = 6$ is one of exactly two coincidences: apart from the trivial $\Fq(1) = 1$, it is
-the only value of $\Fq$ that does not move with $q$. Figure~\ref{fig:Fq} shows the family.
+the only value of $\Fq$ that does not move with $q$.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.8\linewidth]{Fq.pdf}
-\caption{The deformed factorial $\Fq$ for $q \in \{0,\tfrac14,\tfrac12,\tfrac34,1\}$,
-between its two envelopes $\Tri(x) = x(x+1)/2$ (the case $q=0$, dashed) and $\Gamma(x+1)$
-(the case $q=1$). Left: $x \in [-0.9,6]$, logarithmic vertical axis; $\Tri$ is drawn only
-where it is positive, being $\le 0$ on $(-1,0]$. Right: the band $x \in [0.8,3.4]$, linear
-vertical axis, where the order of the envelopes is reversed --- and with it, by
-Proposition~\ref{prop:monoq}, the direction in which the curves move with $q$. The marked points $(1,1)$ and
-$(3,6)$ are the two rank-invariant points of Proposition~\ref{prop:invariant}: there, and
-only there, all curves of the family meet.}
-\label{fig:Fq}
-\end{figure}
+% theorems/deformed_factorial.md Prop. 1.3 [PROVED]
+\begin{proposition}[Sandwich]\label{prop:sandwich}
+For every $q \in (0,1)$ and every $x > -1$,
+\[
+  \min\bigl(\Tri(x),\Gamma(x+1)\bigr) \ \le\ \Fq(x) \ \le\ \max\bigl(\Tri(x),\Gamma(x+1)\bigr),
+\]
+with equality on either side only where $\Tri(x) = \Gamma(x+1)$, that is, only at
+$x \in \{1,3\}$ \textup{(Proposition~\ref{prop:invariant})}. So
+$\Tri \le \Fq \le \Gamma(\cdot+1)$ on $(0,1) \cup (3,\infty)$, $\Gamma(\cdot+1) \le \Fq \le \Tri$
+on $(1,3)$, and $0 < \Fq < \Gamma(\cdot+1)$ on $(-1,0]$, where $\Tri \le 0$.
+\end{proposition}
+
+\begin{proof}
+Write $y = \Fq(x) > 0$, $\Tri = \Tri(x)$ and $\Gamma = \Gamma(x+1) > 0$. If
+$y > \max(\Tri,\Gamma)$ then $y - \Tri > 0$ and $\ln y - \ln\Gamma > 0$, so the left-hand
+side of (E) is positive, which is impossible; if $y < \min(\Tri,\Gamma)$ both terms are
+negative, again impossible. Both steps use only $1-q>0$ and $q>0$. If
+$y = \max(\Tri,\Gamma) > \min(\Tri,\Gamma)$ then one term of (E) vanishes and the other is
+positive, so equality forces $\Tri = \Gamma$, i.e.\ $x \in \{1,3\}$ by
+Proposition~\ref{prop:invariant}. For $x \in (-1,0]$ we have $\Tri(x) \le 0 < y$.
+\end{proof}
 
 At the two ends of the deformation the sandwich collapses quantitatively onto one of its
 sides, with one asymmetry that belongs in the statement: on $(-1,0)$ the triangular polynomial
@@ -148,9 +100,64 @@ factor is bounded on $K$ uniformly in $q$; so $y \to \Tri$ uniformly and $y = \T
 resubstitutes to the first-order form. At $x = 0$, $\eq = \W(\alq)/\alq \to 0$.
 
 (3) Here (E) gives $\ln y = \ln\Gamma(x+1) + \kappa^{-1}(\Tri(x)-y)$ with
-$\Tri(x) < 0 < y < \Gamma(x+1)$, so $y \le \Gamma(x+1)e^{\Tri(x)/\kappa} \to 0$; hence
-$y/\kappa \to 0$ and $\ln y = \ln\Gamma(x+1)+\Tri(x)/\kappa+o(1)$, the asserted asymptotic.
+$\Tri(x) < 0 < y < \Gamma(x+1)$, so $\ln y \le \ln\Gamma(x+1) + \Tri(x)/\kappa$, that is,
+$0 < y \le \Gamma(x+1)e^{-|\Tri(x)|/\kappa}$. Dividing by $\kappa$ gives
+$0 < y/\kappa \le \Gamma(x+1)\,e^{-|\Tri(x)|/\kappa}/\kappa \to 0$ as $\kappa \to 0^{+}$
+(because $|\Tri(x)| > 0$ and $t e^{-ct} \to 0$ as $t \to \infty$ for $c > 0$). Hence
+$\ln y = \ln\Gamma(x+1)+\Tri(x)/\kappa - y/\kappa = \ln\Gamma(x+1)+\Tri(x)/\kappa+o(1)$,
+which is the asserted asymptotic.
 \end{proof}
+
+% theorems/deformed_factorial.md Prop. 1.6 [PROVED]
+\begin{proposition}[Monotonicity in $q$]\label{prop:monoq}
+Fix $x > -1$ and write $y(q) := \Fq(x) > 0$. Then $q \mapsto y(q)$ is real-analytic on $(0,1)$,
+with the exact derivative
+\begin{equation}\tag{M}
+  \frac{d}{dq}\Fq(x) = \frac{y-\Tri(x)}{q\,\Phiq'(y)}
+   = \frac{\ln\Gamma(x+1)-\ln y}{(1-q)\,\Phiq'(y)}, \qquad
+  \Phiq'(y) = (1-q)+\frac qy > 0 ,
+\end{equation}
+whose sign is that of $\Gamma(x+1)-\Tri(x)$ and is therefore the same for all $q \in (0,1)$: the
+map $q \mapsto \Fq(x)$ is strictly increasing on $(0,1)$ for $x \in (-1,1) \cup (3,\infty)$,
+strictly decreasing for $x \in (1,3)$, and constant for $x \in \{1,3\}$. For $x \notin \{1,3\}$
+it is thus a real-analytic strictly monotone bijection of $(0,1)$ onto the open interval with
+endpoints $\Tri(x)$ and $\Gamma(x+1)$ --- onto $\bigl(0,\Gamma(x+1)\bigr)$ for
+$x \in (-1,0]$ --- so the barriers of Proposition~\ref{prop:sandwich} are attained only in the
+limit but are otherwise sharp, and for $x \notin \{1,3\}$ the single value $\Fq(x)$ determines
+$q$.
+\end{proposition}
+
+\begin{proof}
+Put $\Psi(q,y) := (1-q)\bigl(y-\Tri(x)\bigr)+q\bigl(\ln y-\ln\Gamma(x+1)\bigr) = \Phiq(y)-G_{q}(x)$,
+real-analytic on $(0,1) \times \Rpos$. Identity (E) says $\Psi(q,y(q)) = 0$, and $\Psi(q,\cdot)$
+is a strictly increasing bijection onto $\R$, so $y(q)$ is its unique zero; since
+$\partial_{y}\Psi = \Phiq'(y) > 0$, the analytic implicit function theorem makes $y$
+real-analytic and gives $\frac{dy}{dq} = -\partial_{q}\Psi/\partial_{y}\Psi
+= \bigl[(y-\Tri)-(\ln y-\ln\Gamma(x+1))\bigr]/\Phiq'(y)$. The numerator collapses: with
+$u := y-\Tri$, $v := \ln y-\ln\Gamma(x+1)$, (E) reads $(1-q)u+qv = 0$, so
+$u-v = u/q = -v/(1-q)$, which is (M). As $q$, $1-q$, $\Phiq'(y)$ are positive,
+$\operatorname{sign}\frac{dy}{dq} = \operatorname{sign}u = -\operatorname{sign}v$, and
+Propositions~\ref{prop:invariant} and~\ref{prop:sandwich} locate that sign. Finally a continuous
+strictly monotone function on $(0,1)$ is a bijection onto the interval between its endpoint
+limits, which are those of Proposition~\ref{prop:degen}.
+\end{proof}
+
+Figure~\ref{fig:Fq} illustrates the family, its sandwich envelopes, the reversal of
+$q$-monotonicity on $(1,3)$, and the two invariant points.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{Fq.pdf}
+\caption{The deformed factorial $\Fq$ for $q \in \{0,\tfrac14,\tfrac12,\tfrac34,1\}$,
+between its two envelopes $\Tri(x) = x(x+1)/2$ (the case $q=0$, dashed) and $\Gamma(x+1)$
+(the case $q=1$). Left: $x \in [-0.9,6]$, logarithmic vertical axis; $\Tri$ is drawn only
+where it is positive, being $\le 0$ on $(-1,0]$. Right: the band $x \in [0.8,3.4]$, linear
+vertical axis, where the order of the envelopes is reversed --- and with it, by
+Proposition~\ref{prop:monoq}, the direction in which the curves move with $q$. The marked points $(1,1)$ and
+$(3,6)$ are the two rank-invariant points of Proposition~\ref{prop:invariant}: there, and
+only there, all curves of the family meet.}
+\label{fig:Fq}
+\end{figure}
 
 Finally, the growth of $\Fq$: because the generator combines a linear and a logarithmic part,
 $\Fq$ is a triangular polynomial plus a $\kappa$-multiple of the classical Stirling expansion,
@@ -189,8 +196,8 @@ $\ln y = 2\ln x - \ln 2 + L(x)$, and use $\tfrac12\ln(2\pi)+\ln 2 = \tfrac12\ln(
 then $\ln\Gamma(x+1) - \ln y = (x-\tfrac32)\ln x - x + \tfrac12\ln(8\pi) + \mu - L$, whence
 $y = \mathfrak{S}_q(x) + \kappa[\mu - L]$.
 
-(2) Let $x \ge 3$; then $\Gamma(x+1) > \Tri(x)$ by Proposition~\ref{prop:invariant}, so
-Proposition~\ref{prop:sandwich} gives $y \ge \Tri(x) > x^2/2$, whence
+(2) Let $x \ge 3$; then $\Gamma(x+1) \ge \Tri(x)$ by Proposition~\ref{prop:invariant} (with
+equality at $x = 3$), so Proposition~\ref{prop:sandwich} gives $y \ge \Tri(x) > x^2/2$, whence
 $u := \frac{2y}{x^2}-1 \ge \frac1x > 0$ and $L = \ln(1+u)$. Upper bound: $L \ge \frac1x -
 \frac1{2x^2}$ and $\mu < \frac1{12x}$, so
 $R = \kappa(\mu-L) \le -\kappa\bigl(\frac{11}{12x}-\frac1{2x^2}\bigr) < 0$. Lower bound: the

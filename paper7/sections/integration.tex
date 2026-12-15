@@ -1,0 +1,359 @@
+\section{Integration and orthogonal degeneracy across \texorpdfstring{$(s, q, r, a, b)$}{(s, q, r, a, b)} and \texorpdfstring{$(s, u, q, a, b)$}{(s, u, q, a, b)}}\label{sec:integration}
+
+We now turn from differential and complex-analytic structure to integration across all coordinates of the five-dimensional rational space $(s, q, r, a, b)$ and elliptic space $(s, u, q, a, b)$: rank integration in $q$, duality-exponent integration in $s$, carrier integration in $(a, b)$, and contour moments around the Legendre circle.\footnote{Thirty-one core theorems of this section --- covering Stolarsky means, reflection duality, the $q=\frac12$ triad, Construction~A $\Psi$- and $\Omega$-potentials, inverse-rank reductions, and Kullback--Leibler $s$-sensitivity --- are machine-checked in \lean{Hyperops.Groups.StolarskyPsi}; see Table~\ref{tab:lean-stolarsky}.}
+
+\subsection{Lambert-\texorpdfstring{$\W$}{W}-free inverse-rank reductions and Liouville non-elementarity}
+
+Because Construction~A's generator $\Phi_{1,q}(u) = (1-q)u + q\ln u$ is affine in $q$, inverting for $q$ eliminates Lambert~$\W$ completely from the rank-averaged operations $\overline{A}_1(a,b) := \int_0^1 A_{1,q}(a,b)\,dq$ and $\overline{M}_1(a,b) := \int_0^1 M_{1,q}(a,b)\,dq$.
+
+\begin{theorem}[Rational inverse-rank reduction and midpoint bias at $s = 1$]\label{thm:inv-rank-rat}
+% Lean: q_of_A, q_of_M
+Define the two-variable strict mean $\mathcal{F}\colon \Rpos^2 \to \Rpos$ by
+\begin{equation}\label{eq:F-mean}
+  \mathcal{F}(u, v) := \begin{cases}
+    v - \displaystyle\int_u^v \frac{y - u}{(y - u) - \ln(y/v)}\,dy
+    = u + \int_u^v \frac{\ln(v/y)}{(y - u) + \ln(v/y)}\,dy, & u \neq v, \\[8pt]
+    u, & u = v.
+  \end{cases}
+\end{equation}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item For every $(a,b) \in \Rpos^2$, $\overline{A}_1(a,b) = \mathcal{F}(a+b, ab)$ and $\overline{M}_1(a,b) = \mathcal{F}(ab, a^b)$.
+  \item As $v \to u > 0$, $\mathcal{F}(u, v) = u + w(u)(v - u) + O((v - u)^2)$, where $w(u) = \frac{u\ln u - (u-1)}{(u-1)^2}$ ($u \neq 1$) and $w(1) = \frac12$.
+  \item \textup{(Midpoint bias.)} For all $u \neq v$: if $u, v \ge 1$, then $\mathcal{F}(u, v)$ lies strictly closer to $u$ than to $v$; if $0 < u, v \le 1$, then $\mathcal{F}(u, v)$ lies strictly closer to $v$ than to $u$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Put $(u, v) = (a+b, ab)$ on Strip~$1$ (resp.\ $(ab, a^b)$ on Strip~$2$). Then $y(q)$ solves $(1-q)(y-u) + q\ln(y/v) = 0$ with $y(0) = u$ and $y(1) = v$. If $u = v$, $y(q) \equiv u$. If $u \neq v$, then $y(q)$ stays strictly between $u$ and $v$ on $(0,1)$, and differentiating in $q$ gives $\Phi'_{1,q}(y)y'(q) = (y-u)/q$, which has constant sign $\sgn(v-u) \neq 0$. Solving for $q$ gives $q(y) = \frac{y-u}{(y-u) - \ln(y/v)}$ with $q(u) = 0$, $q(v) = 1$. Integration by parts yields $\int_0^1 y(q)\,dq = [q\,y(q)]_0^1 - \int_u^v q(y)\,dy = \mathcal{F}(u, v)$.
+
+(ii) Setting $y = u + t(v-u)$ and $v = u + \varepsilon \to u$ gives $1 - q(y) = \frac{1-t}{1+(u-1)t} + O(\varepsilon)$, whose integral over $t \in [0,1]$ is $w(u)$.
+
+(iii) If $1 \le u < v$, then $y > 1$ on $(u, v)$ implies $\ln(v/y) < (v-y)/y < v - y$, so $1 - q(y) < \frac{v-y}{v-u}$; integrating over $[u, v]$ gives $\mathcal{F}(u,v) < (u+v)/2$. The cases $1 \le v < u$ and $0 < u, v \le 1$ follow identically from $\ln(1/x) > 1 - x$ on $(0, 1)$.
+\end{proof}
+
+\begin{theorem}[Non-elementarity via Liouville's Theorem]\label{thm:liouville-nonelem}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item For every $u \in \C$ and $v \in \C^\times$, $\int \frac{y - u}{(y - u) - \ln(y/v)}\,dy \notin \Elem_y$ (non-elementary over $\C(y)$).
+  \item Consequently, $\int A_{1,q}(a,b)\,dq \notin \Elem_q$ for every $(a,b) \in \Rpos^2 \setminus \lociA$, and $\int M_{1,q}(a,b)\,dq \notin \Elem_q$ for every $(a,b) \in \Rpos^2 \setminus \lociB$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Put $k := \C(y)$ with $' = d/dy$ and $F := k(\ell)$ where $\ell := \ln(y/v)$ ($\ell' = 1/y$, transcendental over $k$). Set $p(\ell) := \ell - (y - u) \in k[\ell]$ (monic irreducible of degree~$1$), so $f = (u - y)/p(\ell) \in F$ and $p'(\ell) = \frac{1-y}{y} \in k^\times$. Suppose $\int f\,dy \in \Elem_y$. By Liouville's theorem \cite{rosenlicht1972}, there exist $w \in F$, $c_j \in \C$, and $u_j \in F^\times$ such that $f = w' + \sum_{j=1}^m c_j u_j'/u_j$. Let $v_p$ be the $p$-adic valuation on $F = k(\ell)$. Writing $u_j = p^{n_j}\tilde{u}_j$ ($v_p(\tilde{u}_j) = 0$) gives $u_j'/u_j = n_j p'/p + \tilde{u}_j'/\tilde{u}_j$ with $v_p(\tilde{u}_j'/\tilde{u}_j) \ge 0$, so every logarithmic term has $v_p \ge -1$. Since $v_p(f) = -1$, we need $v_p(w') \ge -1$; yet if $v_p(w) = -r \le -1$, then $v_p(w') = -(r+1) \le -2$ because $p' \in k^\times$. Thus $v_p(w) \ge 0$ and hence $v_p(w') \ge 0$. Multiplying by $p(\ell)$ and evaluating modulo $p(\ell)$ extracts the exact $p^{-1}$-residue in $k$:
+\[
+  u - y = C\,\frac{1 - y}{y}, \qquad C := \sum_{j=1}^m c_j n_j \in \C.
+\]
+Clearing $y$ yields $-y^2 + (u+C)y - C = 0$ in $\C[y]$, contradicting $-1 \neq 0$.
+
+(ii) If $(a,b) \notin \lociA$ and $G(q) \in \Elem_q$ satisfies $G'(q) = A_{1,q}(a,b)$, then $H(y) := y\,q_A(y) - G(q_A(y)) \in \Elem_y$ obeys $H'(y) = q_A(y) + (y - A_{1,q_A(y)}(a,b))q_A'(y) = q_A(y)$, contradicting (i). Strip~$2$ is identical.
+\end{proof}
+
+\begin{proposition}[Exact rational rank averages at $s = -1$ and $s = -2$]\label{prop:rank-avg-neg12}
+Put $S := a+b$, $P := ab$, $E_0 := \int_0^1 e^{q(1-q)}\,dq = e^{1/4}\sqrt{\pi}\erf(\frac12)$, and $J := \int_0^1 \frac{e^{q(1-q)}-1}{q}\,dq = \sum_{n=1}^\infty \frac{(n-1)!}{(2n)!}$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item $\overline{A}_{-1}^{\mathrm{BC}}(a,b) = \frac{S+P-1}{2}$ and $\overline{M}_{-1}^{\mathrm{BC}}(a,b) = 1 + \int_1^a \frac{t^b - 1}{t - 1}\,dt$.
+  \item $\overline{A}_{-1}^{\mathrm{deg}}(a,b) = 4 + (8\ln 2 - 5)(S - 4) + (4 - 5\ln 2)(P - 4)$, and $\overline{A}_{-1}^{\mathrm{can}}(a,b) = 1 + J + \frac{S + P - 3}{2}\,E_0$ (depending solely on $a + b + ab$).
+  \item $\overline{A}_{-2}^{(0)}(a,b) = a\,I(b) + b\,I(a)$, where $I(c) = 1 + \frac{c^2}{\sqrt{c^2-1}}\arccos(1/c)$ ($c > 1$), $I(1) = 2$, and $I(c) = 1 + \frac{c^2}{\sqrt{1-c^2}}\arcosh(1/c)$ ($0 < c < 1$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Direct integration of Theorem~\ref{thm:s-neg1-neg2}: in (i), substituting $t = 1 + q(a-1)$ gives $\overline{M}_{-1}^{\mathrm{BC}}$; in (ii), partial fractions of $A_{-1,q}^{\mathrm{deg}} = (3P-3S+4) + \frac{8S-5P-12}{1+q} + \frac{2(P-2S+4)}{(1+q)^2}$ integrate over $[0,1]$, while $q \leftrightarrow 1-q$ symmetry gives $\int_0^1 q e^{q(1-q)}\,dq = \frac12 E_0$ and Beta-function integration of $(e^{q(1-q)}-1)/q$ gives $J$; in (iii), substituting $u = 1-q = \frac{c^2}{c^2-1}\sin^2\theta$ (or $\frac{c^2}{1-c^2}\sinh^2\phi$) evaluates $I(c) = \int_0^1\sqrt{(c^2-(c^2-1)u)/u}\,du$.
+\end{proof}
+
+\begin{theorem}[Elliptic inverse-rank reduction at $s = 1$]\label{thm:inv-rank-ell}
+Let $e_1 > 0$, and define $\mathcal{F}_\tau^{\mathrm{ell}}\colon I^2 \to I$ by $\mathcal{F}_\tau^{\mathrm{ell}}(y_0, y_0) := y_0$ and, for $y_0 \neq y_1$,
+\[
+  \mathcal{F}_\tau^{\mathrm{ell}}(y_0, y_1) := y_1 - \int_{y_0}^{y_1} \frac{y - y_0}{(y - y_0) + \bigl(\zeta(y;\tau) - \zeta(y_1;\tau)\bigr)}\,dy.
+\]
+Then in origin-gauge, $\overline{A}^{(0)}_{1;\tau}(a,b) = \mathcal{F}_\tau^{\mathrm{ell}}(a+b, \zeta^{-1}(\zeta(a)+\zeta(b)))$ (for $a+b \in I$) and $\overline{M}^{(0)}_{1;\tau}(a,b) = \mathcal{F}_\tau^{\mathrm{ell}}(ab, \zeta^{-1}(b\zeta(a)))$ (for $ab \in I$); in center-gauge $\Phi^{\mathrm{ctr}}(u) := \int_{\omega_1}^u \Phi'(t)\,dt$, the same formula holds on $\omega_1 < a+b < 3\omega_1$ with $(y_0^{\mathrm{ctr}}, y_1^{\mathrm{ctr}}) = (a+b-\omega_1, \zeta^{-1}(\zeta(a)+\zeta(b)-\eta_1))$ (and with lower/upper limit $0$ or $2\omega_1$ when $a+b \le \omega_1$ or $a+b \ge 3\omega_1$). As $y_1 \to y_0$, $\mathcal{F}_\tau^{\mathrm{ell}}(y_0, y_1) = y_0 + w_\tau^{\mathrm{ell}}(y_0)(y_1-y_0) + O((y_1-y_0)^2)$ with $w_\tau^{\mathrm{ell}}(u) = \frac{\wp(u)(\wp(u)-1-\ln\wp(u))}{(\wp(u)-1)^2}$, biasing $\mathcal{F}_\tau^{\mathrm{ell}}(y_0, y_1)$ strictly closer to $y_1$ where $\wp > 1$ (Regime~I: $e_1 \ge 1$) and strictly closer to $y_0$ where $0 < \wp < 1$ (inside Regime~II's inner box).
+\end{theorem}
+
+\begin{proof}
+Identical to Theorem~\ref{thm:inv-rank-rat}: $y(q)$ solves $(1-q)(y-y_0) - q(\zeta(y)-\zeta(y_1)) = 0$ with $y'(q) = \frac{y-y_0}{q((1-q)+q\wp(y))}$ of constant sign, so $q(y) = \frac{y-y_0}{(y-y_0)+\zeta(y)-\zeta(y_1)}$ and integration by parts gives $\mathcal{F}_\tau^{\mathrm{ell}}$ (when $y_0 \le 0$, $y(0^+) = 0$ replaces the lower limit by $0$; symmetrically $2\omega_1$ when $y_0 \ge 2\omega_1$). Expanding $\zeta(y) - \zeta(y_1) \sim \wp(y_0)(y_1-y)$ yields $w_\tau^{\mathrm{ell}}$, and $|\zeta(y)-\zeta(y_1)| > |y_1-y|$ when $\wp > 1$ (reversed when $0 < \wp < 1$) yields the midpoint bias.
+\end{proof}
+
+\subsection{Stolarsky mean, \texorpdfstring{$s \leftrightarrow -1-s$}{s <-> -1-s} reflection duality, \texorpdfstring{$q = \frac12$}{q = 1/2} triad, and meromorphicity restoration}
+
+Writing $w > 0$ uniformly for both the rational variable $w = x^{-1}$ and the elliptic variable $w = \wp(u;\tau)$ ($e_1 > 0$), consider the rank-averaged power-mean generator derivative $\overline{F}_s(w) := \int_0^1 F_{s,q}(w)\,dq$.
+
+\begin{theorem}[Stolarsky mean, $s \leftrightarrow -1-s$ reflection duality, $q = \frac12$ triad, and arcsine Picard law]\label{thm:stolarsky-duality}
+% Lean: integral_powerMeanDeriv_eq_stolarsky, integral_powerMeanDeriv_zero,
+% integral_powerMeanDeriv_neg_one, stolarsky_reflection, stolarsky_reflection_zero_neg_one,
+% stolarsky_one, stolarsky_one_eq_powerMeanDeriv, stolarsky_neg_half,
+% stolarsky_neg_half_eq_rpow, stolarsky_neg_two, stolarsky_neg_two_eq_powerMeanDeriv
+For every $s \in \R$ and $w > 0$ ($w \neq 1$; with value $1$ at $w = 1$):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Stolarsky mean \cite{stolarsky1975}.)}
+    \begin{equation}\label{eq:stolarsky-formula}
+      \overline{F}_s(w) = \begin{cases}
+        \dfrac{s}{s + 1}\,\dfrac{w^{s+1} - 1}{w^s - 1} = E_{s+1,s}(1, w), & s \notin \{0, -1\}, \\[8pt]
+        \dfrac{w - 1}{\ln w}, & s = 0, \\[8pt]
+        \dfrac{w\ln w}{w - 1}, & s = -1.
+      \end{cases}
+    \end{equation}
+  \item \textup{(Exact reflection duality about $s = -\frac12$.)} For all $s \in \R$ and $L > 0$,
+    \begin{equation}\label{eq:stolarsky-refl}
+      \overline{F}_s(w)\,\overline{F}_{-1-s}(w) = w = \bigl(\overline{F}_{-1/2}(w)\bigr)^2,
+      \qquad
+      \frac{1}{2L}\int_{-1/2-L}^{-1/2+L} \ln\overline{F}_s(w)\,ds = \frac12\ln w.
+    \end{equation}
+  \item \textup{(Exact reflection-symmetric $q = \frac12$ triad $\{+1, -\frac12, -2\}$.)} With unit proportionality constant,
+    \begin{align*}
+      \overline{F}_{+1}(w) &\equiv F_{+1,1/2}(w) = \frac{1 + w}{2}, \\
+      \overline{F}_{-1/2}(w) &\equiv F_{0,1/2}(w) = \sqrt{w}, \\
+      \overline{F}_{-2}(w) &\equiv F_{-1,1/2}(w) = \frac{2w}{w + 1}.
+    \end{align*}
+    In particular, on $E_\tau$, rank-averaging shifts the $\R \leftrightarrow \Sone$ boundary down to the self-dual midpoint $s = -\frac12$ ($\overline{L}_{s;\tau} = \int_0^{\omega_1}\overline{F}_s(\wp(u))\,du < \infty \iff s < -\frac12$), where $\overline{\Phi}^{\mathrm{ell}}_{-1/2;\tau}(u) = \int \sqrt{\wp(u)}\,du$ collapses onto the bielliptic genus-$2$ companion $E'_\tau$ (elementary $\arcosh$ at $j \in \{0, 1728\}$, Theorem~\ref{thm:ell-boxcox}(iii)).
+  \item \textup{(Rank-averaged Stieltjes/Picard measures on $|s| \le 1$.)} Averaging $\nu_{s,q}$ over $q \in [0,1]$ yields $\overline{F}_s(w) = \int_0^1 \frac{w}{(1-B)w + B}\,d\bar{\nu}_s(B)$ with:
+    \begin{itemize}[leftmargin=1.5em,topsep=2pt]
+      \item $s = 1$: $\bar{\nu}_1 = \frac12\delta_0 + \frac12\delta_1$;
+      \item $s = 0$ (log-odds Cauchy law): $d\bar{\nu}_0(B) = \frac{dB}{B(1-B)(\pi^2 + \ln^2(B/(1-B)))}$;
+      \item $s = -\frac12$ (exact arcsine Picard law): $\bar{\nu}_{-1/2} = \operatorname{Beta}(\frac12, \frac12) = \frac{dB}{\pi\sqrt{B(1-B)}}$;
+      \item $s = -1$: $\bar{\nu}_{-1} = \operatorname{Uniform}[0, 1]$.
+    \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Substituting $u = (1-q) + qw^s$ ($du = (w^s - 1)\,dq$) for $s \notin \{0, -1\}$ gives $\int_0^1 u^{1/s}\,dq = \frac{s}{s+1}\frac{w^{s+1}-1}{w^s-1}$, with $s \to 0, -1$ limits yielding the two boundary formulas.
+
+(ii) Replacing $s \mapsto -1-s$ turns \eqref{eq:stolarsky-formula} into $\frac{s+1}{s}\frac{w(w^s-1)}{w^{s+1}-1}$, whose product with $\overline{F}_s(w)$ cancels to $w$; thus $t \mapsto \ln\overline{F}_{-1/2+t}(w) - \frac12\ln w$ is odd, forcing the symmetric integral to vanish.
+
+(iii) Direct evaluation of \eqref{eq:stolarsky-formula} at $s = 1, -\frac12, -2$ gives the exact $q = \frac12$ triad. On $E_\tau$, as $u \to 0^+$ ($\wp \sim u^{-2}$), $\overline{F}_s(\wp(u)) \sim \frac{s}{s+1}u^{-2}$ ($s > 0$), $(2u^2\ln(1/u))^{-1}$ ($s=0$), $\frac{|s|}{1-|s|}u^{-2(1-|s|)}$ ($-1 < s < 0$), $2\ln(1/u)$ ($s=-1$), and $\frac{|s|}{|s|-1}$ ($s < -1$), integrable at $0^+$ iff $s < -\frac12$.
+
+(iv) At $s = 0$, $\int_0^1 \frac{\sin(\pi q)}{\pi B}(\frac{B}{1-B})^q\,dq = \frac{1}{B(1-B)(\pi^2 + \ln^2(B/(1-B)))}$ by twice integrating by parts. At $s = -\frac12$, $\overline{F}_{-1/2}(w) = \sqrt{w} = F_{0,1/2}(w)$ forces $\bar{\nu}_{-1/2} = \nu_{0,1/2} = \operatorname{Beta}(\frac12,\frac12)$ by uniqueness of the Stieltjes transform. The cases $s = \pm 1$ are immediate.
+\end{proof}
+
+Whereas fixed-$q$ differentials $\omega_{s,q;\tau}$ live on genus $1 + |s|(|s|-1)$ branched covers for $|s| \ge 2$ (Theorem~\ref{thm:ell-mero-rigid}), rank-averaging cancels every branch point at all integers $s \in \Z \setminus \{0, -1\}$.
+
+\begin{theorem}[Rank-averaged meromorphicity restoration at all $s \in \Z \setminus \{0, -1\}$]\label{thm:mero-restoration}
+On any smooth elliptic curve $E_\tau$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item $\overline{\omega}_{s;\tau} := \overline{F}_s(\wp(u;\tau))\,du$ is a single-valued meromorphic $1$-form on $E_\tau$ if and only if $s \in \Z \setminus \{0, -1\}$.
+  \item For every integer $n \ge 2$, with $\zeta_n := e^{2\pi i/n}$ and $\wp(p_k;\tau) = \zeta_n^k$ ($k = 1, \dots, n-1$),
+    \begin{align*}
+      \overline{F}_{+n}(\wp(u)) &= \frac{n}{n+1}\left(\wp(u) + \frac{1}{n}\sum_{k=1}^{n-1}\frac{\zeta_n^k(\zeta_n^k - 1)}{\wp(u) - \zeta_n^k}\right), \\
+      \overline{F}_{-n}(\wp(u)) &= \frac{n}{n-1}\left(1 - \frac{1}{n}\sum_{k=1}^{n-1}\frac{\zeta_n^k(\zeta_n^k - 1)}{\wp(u) - \zeta_n^k}\right),
+    \end{align*}
+    so $\overline{\Phi}_{\pm n;\tau}^{\mathrm{ell}}(u)$ integrates explicitly in terms of $u$, $\zeta(u)$, and 3rd-kind Picard $\sigma$-integrals at the $n$-th roots of unity (collapsing to pure 2nd-kind on the unit Eisenstein lattice $g_2 = 0, g_3 = 4$ at $s = -3$, where $e_2 = \omega$, $e_3 = \omega^2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) By \eqref{eq:stolarsky-formula}, $\overline{F}_s(\wp)$ is rational in $\wp$ iff $s \in \Z \setminus \{0, -1\}$; at $s \in \{0,-1\}$ it involves $\ln\wp$, and for $s \notin \Z$ it branches at $\wp^{-1}(0)$ (or is anti-periodic on $E_\tau$ when $s \in \frac12 + \Z$). (ii) For $n \ge 2$, $\frac{w^{n+1}-1}{w^n-1} = w + \frac{w-1}{w^n-1}$ and $\frac{w^{-n+1}-1}{w^{-n}-1} = 1 - \frac{w-1}{w^n-1}$; partial-fraction expansion of $\frac{w-1}{w^n-1}$ over simple poles $w = \zeta_n^k$ ($k = 1, \dots, n-1$) has residues $(\zeta_n^k - 1)/(n\zeta_n^{k(n-1)}) = \zeta_n^k(\zeta_n^k - 1)/n$, integrating termwise via Theorem~\ref{thm:ell-s-neg1}(i)--(ii).
+\end{proof}
+
+\subsection{Exact \texorpdfstring{$\Psi$}{Psi}- and \texorpdfstring{$\Omega$}{Omega}-potentials on the rational and elliptic surfaces}
+
+Define the first potential $\Psi_{s,q}(y) := \int y\,\Phisq'(y)\,dy$ (rational) and $\Psi_{s,q;\tau}^{\mathrm{ell}}(u) := \int u\,\Phi'_{s,q;\tau}(u)\,du$ (elliptic), and the second potential $\Omega_{s,q}(y) := \int \Psi_{s,q}(y)\,\Phisq'(y)\,dy$ (and analogously $\Omega_{s,q;\tau}^{\mathrm{ell}}$).
+
+\begin{theorem}[Rational $\Psi$-Potential Theorem and Chebyshev classification]\label{thm:psi-rat}
+% Lean: hasDerivAt_Psi1, continuousAt_lambertW, hasDerivAt_lambertW, hasDerivAt_M_right,
+% hasDerivAt_A_right, hasDerivAt_M_left, integral_M_eq_Psi1, integral_M_mul_Φ_eq_Psi1,
+% integral_A_weighted_eq_Psi1, M_zero, integral_M_unit_square_inner
+Fix $s \in \R$, $q \in (0, 1)$, and any additive gauge $\Phisq$ on $\Rpos$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item For every $a > 0$ with $\Phisq(a) \neq 0$ and $[b_1, b_2]$ where $M_{s,q}(a,b) \in \Rpos$,
+    \begin{equation}\label{eq:psi-rat-M}
+      \int_{b_1}^{b_2} M_{s,q}(a, b)\,db = \frac{\Psi_{s,q}\bigl(M_{s,q}(a, b_2)\bigr) - \Psi_{s,q}\bigl(M_{s,q}(a, b_1)\bigr)}{\Phisq(a)},
+    \end{equation}
+    with removable limit $(b_2 - b_1)e_{s,q}$ at the zero $a = e_{s,q}$ of $\Phisq$, and
+    \[
+      \int_{b_1}^{b_2} A_{s,q}(a,b)\,\Phisq'(b)\,db = \Psi_{s,q}\bigl(A_{s,q}(a,b_2)\bigr) - \Psi_{s,q}\bigl(A_{s,q}(a,b_1)\bigr).
+    \]
+  \item \textup{(Chebyshev classification.)} Among $s \in \Q$, $\Psi_{s,q}(y) = \int [(1-q)y^s + q]^{1/s}\,dy$ is elementary if and only if $s = 0$ or $2/s \in \Z$. At $s = 1$, $\Psi_{1,q}(y) = \frac{1-q}{2}y^2 + qy$ is a quadratic polynomial; at $s = 0$, $\Psi_{0,q}(y) = \frac{y^{2-q}}{2-q}$; at $s = -1$, $\Psi_{-1,q}(y) = \frac{y}{q} - \frac{1-q}{q^2}\ln((1-q)+qy)$; at $s = -2$, $\Psi_{-2,q}(y) = \frac{1}{q}\sqrt{(1-q)+qy^2}$.
+  \item \textup{(Lambert-$\W$-free unit-square reduction and $s = -1$ closed form.)} In canonical gauge, a unique moving identity $e_{s,q}^{\mathrm{can}} \in (0,1)$ exists for all $(s,q) \in \R \times (0,1)$, and
+    \[
+      V_M^{\mathrm{can}}(s, q) := \iint_{[0,1]^2} M_{s,q}^{\mathrm{can}}(a,b)\,da\,db = \int_0^1 \frac{\Psi_{s,q}(a) - \Psi_{s,q}(e_{s,q}^{\mathrm{can}})}{\Phisq^{\mathrm{can}}(a)}\,da.
+    \]
+    At $s = 1$, $V_M(1, q) = \int_0^1 \frac{\frac{1-q}{2}(a^2 - \eq^2) + q(a - \eq)}{(1-q)a + q\ln a}\,da$ contains no Lambert~$\W$ in the integrand. At $s = -1$, with $\Lambda_2(z) := \int_1^{e^z} \frac{v-1}{\ln v}\,dv = \sum_{n=1}^\infty \frac{2^n-1}{n\cdot n!}z^n$ and $c := q(1-q)$,
+    \begin{align*}
+      V_M^{\mathrm{BC}}(-1, q) &= -\frac{1-q}{q} - \frac{1}{q^2}\Lambda_2\bigl(\ln(1-q)\bigr), \\
+      V_M^{\mathrm{can}}(-1, q) &= -\frac{1-q}{q} + \frac{e^{-2c}}{q^2}\Bigl[\Lambda_2(c) - \Lambda_2\bigl(c + \ln(1-q)\bigr)\Bigr].
+    \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Substituting $y = M_{s,q}(a,b)$ gives $db = \Phisq'(y)\,dy/\Phisq(a)$, yielding \eqref{eq:psi-rat-M}; at $a = e_{s,q}$, $\partial_a M_{s,q}(e_{s,q}, b) = b$ and L'H\^opital's rule give $(b_2 - b_1)e_{s,q}$. Substituting $y = A_{s,q}(a,b)$ gives $\Phisq'(y)\,dy = \Phisq'(b)\,db$ and the Strip~$1$ identity.
+
+(ii) By Chebyshev's theorem on binomial differentials $y^m(A + B y^n)^p$ \cite{chebyshev1853} with $m = 0$, $n = s$, $p = 1/s$, elementarity holds iff $1/s \in \Z$ or $2/s \in \Z$, i.e.\ $2/s \in \Z$. Direct differentiation confirms each closed form.
+
+(iii) For $t \in (0,1)$, $\Phisq'(t) > 1$ for every $s \in \R$ (by checking $s > 0$, $s = 0$, $s < 0$), so $\Phisq^{\mathrm{can}}(0^+) = (1-q) - \int_0^1 \Phisq'(t)\,dt < 0 < 1-q = \Phisq^{\mathrm{can}}(1)$, giving a unique $e_{s,q}^{\mathrm{can}} \in (0,1)$ and $M_{s,q}^{\mathrm{can}}((0,1]^2) \subseteq (0,1]$. Setting $b_1 = 0, b_2 = 1$ in \eqref{eq:psi-rat-M} and integrating over $a \in (0,1]$ yields $V_M^{\mathrm{can}}(s,q)$. At $s = -1$, substituting $v = ((1-q)+qa)e^c$ produces the exact $\Lambda_2$ closed forms.
+\end{proof}
+
+\begin{theorem}[Elliptic $\Psi$-potentials: $s = 1$ Weierstrass $\sigma$ and $s = -1$ elliptic dilogarithm]\label{thm:psi-ell}
+Let $e_1 > 0$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item Identities \eqref{eq:psi-rat-M} and the Strip~$1$ weighted $\Psi$-identity hold verbatim for $M_{s,q;\tau}^{\mathrm{ell}}$ and $A_{s,q;\tau}^{\mathrm{ell}}$.
+  \item \textup{($s = 1$ Weierstrass $\sigma$ closed form.)} On $I = (0, 2\omega_1)$,
+    \begin{equation}\label{eq:psi-ell-s1}
+      \Psi_{1,q;\tau}^{\mathrm{ell}}(u) = \frac{1-q}{2}u^2 - q\bigl(u\,\zeta(u;\tau) - \ln\sigma(u;\tau)\bigr),
+    \end{equation}
+    and the centered potential $\Psi_{1,q;\tau}^{\mathrm{ell,ctr}}(u) = \frac{1-q}{2}(u-\omega_1)^2 - q[(u-\omega_1)\zeta(u) - \ln(\sigma(u)/\sigma(\omega_1))]$ is strictly even about $\omega_1$.
+  \item \textup{($s = -1$ elliptic dilogarithm.)} Normalize $\Psi_{-1,q;\tau}^{\mathrm{ell}}(0) = 0$. At a $2$-torsion wall $q = q_k$ ($k \in \{2,3\}$), with $A_k, B_k$ the coefficients of $u$ and $-\zeta(u+\omega_k)$ in \eqref{eq:ell-s-neg1-wall}, $\Psi_{-1,q_k;\tau}^{\mathrm{ell}}(u) = \frac{A_k}{2}u^2 - B_k(u\zeta(u+\omega_k) - \ln\frac{\sigma(u+\omega_k)}{\sigma(\omega_k)})$. For generic $-c_q \notin \{e_2, e_3\}$ ($\wp(p) = -c_q$, $0 < \operatorname{Im}(p/\omega_1) \le \operatorname{Im}\tau$, $q_\tau := e^{2\pi i\tau}$, $z := e^{i\pi u/\omega_1}$, $A_n^\pm := q_\tau^n e^{\pm i\pi p/\omega_1}$),
+    \[
+      \Psi_{-1,q;\tau}^{\mathrm{ell}}(u) = u\,\Phi_{-1,q;\tau}(u) - \frac12\left(\frac{1}{1-q} - \frac{2c_q\zeta(p)}{(1-q)\wp'(p)}\right)u^2 + \frac{c_q}{(1-q)\wp'(p)}\,L_\tau(p, u),
+    \]
+    where $L_\tau(p, u) := \int_0^u \ln\frac{\sigma(p-t)}{\sigma(p+t)}\,dt$ is the exponentially convergent elliptic dilogarithm
+    \begin{align*}
+      L_\tau(p, u) &= \left(\frac{i\pi}{2\omega_1} - \frac{\eta_1 p}{\omega_1}\right)u^2
+      + \frac{\omega_1}{i\pi}\sum_{n=0}^\infty \Bigl[\Li_2(A_n^+ z^{-1}) + \Li_2(A_n^+ z) - 2\Li_2(A_n^+)\Bigr] \\
+      &\quad - \frac{\omega_1}{i\pi}\sum_{n=1}^\infty \Bigl[\Li_2(A_n^- z^{-1}) + \Li_2(A_n^- z) - 2\Li_2(A_n^-)\Bigr].
+    \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) is identical to Theorem~\ref{thm:psi-rat}(i). (ii) Differentiating \eqref{eq:psi-ell-s1} using $\zeta' = -\wp$ and $(\ln\sigma)' = \zeta$ gives $(1-q)u - q(\zeta - u\wp - \zeta) = u((1-q)+q\wp)$; evenness of $\Psi^{\mathrm{ell,ctr}}$ follows from $\zeta(2\omega_1-u) = 2\eta_1 - \zeta(u)$ and $\sigma(2\omega_1-u) = e^{2\eta_1(\omega_1-u)}\sigma(u)$. (iii) At a $2$-torsion wall, differentiation is immediate; in the generic case, integration by parts reduces $\int_0^u t\,\Phi'_{-1,q}(t)\,dt$ to $L_\tau(p, u)$, and term-by-term integration of the Weierstrass $\sigma$ infinite product (justified by $|A_n^\pm| \le |q_\tau|^{n-1/2} < 1$) using $\frac{d}{du}[\Li_2(A z^{-1}) + \Li_2(A z)] = \frac{i\pi}{\omega_1}\ln\frac{1 - A z^{-1}}{1 - A z}$ yields the displayed dilogarithm series.
+\end{proof}
+
+\begin{theorem}[4-Corner Double $\Omega$-Potential Theorem and symplectic geometry]\label{thm:omega-4corner}
+% Lean: hasDerivAt_Omega1, integral_A_double_eq_Omega1, integral_M_double_eq_Omega1
+For any admissible rectangle $[a_1, a_2] \times [b_1, b_2]$ on either the rational $(s, q)$ surface or the elliptic $(s, u, q)$ surface ($e_1 > 0$), with $\Omega' = \Psi\,\Phi'$ (at rational $s = 1$: the cubic polynomial $\Omega_{1,q}(y) = \frac{(1-q)^2}{6}y^3 + \frac34 q(1-q)y^2 + q^2 y$; at elliptic $s = 1$: $\Omega_{1,q;\tau}^{\mathrm{ell}}(u) = \frac{(1-q)^2}{6}u^3 + q(1-q)(-\frac12 u^2\zeta + \int\ln\sigma\,du) + q^2(\frac12 u\zeta^2 - \zeta\ln\sigma + \frac12\int\zeta^2\,du)$):
+\begin{align}
+  \iint_{[a_1,a_2]\times[b_1,b_2]} A(a, b)\,d\Phi(a)\,d\Phi(b)
+  &= \Omega(A(a_2, b_2)) - \Omega(A(a_2, b_1)) \nonumber \\
+  &\quad - \Omega(A(a_1, b_2)) + \Omega(A(a_1, b_1)), \label{eq:omega-strip1} \\
+  \iint_{[a_1,a_2]\times[b_1,b_2]} M(a, b)\,\Phi(a)\,d\Phi(a)\,db
+  &= \frac{\Omega(M(a_2, b_2)) - \Omega(M(a_1, b_2))}{b_2} \nonumber \\
+  &\quad - \frac{\Omega(M(a_2, b_1)) - \Omega(M(a_1, b_1))}{b_1}, \label{eq:omega-strip2}
+\end{align}
+with limit $\Psi(e)(\Phi(a_2) - \Phi(a_1))$ for the second term of \eqref{eq:omega-strip2} as $b_1 \to 0$. Moreover, the symplectic $2$-form $\varpi := d\Phi(a) \wedge d\Phi(b)$ is preserved by Strip-$1$ shears $(a,b) \mapsto (a, A(a,b))$, whereas $(a,b) \mapsto (a, M(a,b))$ pulls $\varpi$ back to the asymmetric measure $\Phi(a)\Phi'(a)\,da \wedge db$ in \eqref{eq:omega-strip2}.
+\end{theorem}
+
+\begin{proof}
+Set $u = \Phi(a)$, $v = \Phi(b)$, $\widetilde{\Psi}(w) := \Psi(\Phi^{-1}(w))$, and $\widetilde{\Omega}(w) := \Omega(\Phi^{-1}(w))$. The chain rule gives $\widetilde{\Psi}'(w) = \Phi^{-1}(w)$ and $\widetilde{\Omega}'(w) = \widetilde{\Psi}(w)$, hence $\widetilde{\Omega}''(w) = \Phi^{-1}(w)$. Thus $\partial_u\partial_v\widetilde{\Omega}(u+v) = \Phi^{-1}(u+v) = A(a,b)$, integrating to \eqref{eq:omega-strip1}; for \eqref{eq:omega-strip2}, integrating in $b$ first via \eqref{eq:psi-rat-M} cancels $\Phi(a)$ and leaves $\int_{u_1}^{u_2}[\widetilde{\Psi}(b_2 u) - \widetilde{\Psi}(b_1 u)]\,du = [\frac{1}{b_2}\widetilde{\Omega}(b_2 u) - \frac{1}{b_1}\widetilde{\Omega}(b_1 u)]_{u_1}^{u_2}$. Direct differentiation verifies the $s = 1$ rational cubic and elliptic $\Omega$ formulas, and $d\Phi(a) \wedge d(b\Phi(a)) = \Phi(a)\Phi'(a)\,da \wedge db$ explains the pullback of $\varpi$.
+\end{proof}
+
+\subsection{Unit-square hyperoperation volumes and the deformed Sophomore's Dream}
+
+\begin{theorem}[Unit-square hyperoperation volumes and the $r = 2$ V-corner]\label{thm:unit-square-volumes}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Rank-$0$ exact polylogarithm volume.)} For every temperature $h > 0$,
+    \begin{equation}\label{eq:V0-polylog}
+      V_0(h) := \iint_{[0,1]^2} h\ln\!\bigl(e^{a/h} + e^{b/h}\bigr)\,da\,db
+      = \frac23 + \frac{\pi^2}{6}h^2 - 2h^3\left(\frac34\zeta(3) + \Li_3(-e^{-1/h})\right),
+    \end{equation}
+    where $\zeta(3) = \sum_{n=1}^\infty n^{-3}$ is Ap\'ery's constant and $V_0(0^+) = \frac23 = \iint_{[0,1]^2}\max(a,b)\,da\,db$ is the tropical volume.
+  \item \textup{(Integer-rank bounce and Construction~A endpoint slopes.)} Across integer ranks $0, 1, 2, 3$, the unit-square volumes bounce non-monotonically:
+    \[
+      V_0(1/\ln 2) \approx 1.51433 \;\longrightarrow\; V(1) = 1 \;\longrightarrow\; V(2) = \tfrac14 \;\longrightarrow\; V(3) = \ln 2 \approx 0.69315.
+    \]
+    At $s = 1$, $V_A(1,q) := \iint_{[0,1]^2} A_{1,q}\,da\,db$ and $V_M(1,q)$ have exact endpoint slopes $V_A'(1,0^+) = -\frac12 - 2\ln 2$, $V_A'(1,1^-) = -\frac29$, $V_M'(1,0^+) = \frac32$, $V_M'(1,1^-) = \frac52\ln 3 - 2\ln 2 - 1$, forming a sharp V-shaped minimum at $r = 2$ with slope jump $-\frac{31}{18}$.
+  \item \textup{(Exact $s = -1$ 3D strip volumes.)} $\int_0^1 V_A^{\mathrm{can}}(-1, q)\,dq = 1 + J - \frac78 E_0$ and $\int_0^1 V_A^{\mathrm{deg}}(-1, q)\,dq = 4 - \frac{21}{4}\ln 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Splitting $[0,1]^2$ symmetrically along $a = b$ and setting $t = a - b \in [0,1]$ yields $\frac23 + 2h\int_0^1(1-t)\ln(1+e^{-t/h})\,dt$. Expanding $\ln(1+e^{-t/h}) = \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}e^{-nt/h}$ and integrating termwise via $\int_0^1 (1-t)e^{-\alpha t}\,dt = \alpha^{-1} - (1-e^{-\alpha})\alpha^{-2}$ produces \eqref{eq:V0-polylog} (the $\Li_2$ terms cancelling identically).
+
+(ii) $\iint_{[0,1]^2} a^b\,da\,db = \int_0^1 \frac{db}{b+1} = \ln 2$. Integrating the endpoint derivatives of Theorem~\ref{thm:fixed-s-nogo}(i) (plus $\partial_q A_{1,q}|_{0^+} = \ln\frac{ab}{a+b}$ and $\partial_q M_{1,q}|_{1^-} = a^b(a^b - ab)$) over $[0,1]^2$ yields the four exact slopes.
+
+(iii) Follows immediately by integrating Proposition~\ref{prop:rank-avg-neg12}(ii) over $[0,1]^2$ using $\iint S = 1$, $\iint P = \frac14$.
+\end{proof}
+
+\begin{proposition}[The $(s, q)$-deformed Sophomore's Dream]\label{prop:deformed-sophomore}
+Set $I^{\mathrm{can}}(s,q) := \int_0^1 M_{s,q}^{\mathrm{can}}(x,x)\,dx$ and $I^{\mathrm{BC}}(s,q) := \int_0^1 M_{s,q}^{\mathrm{BC}}(x,x)\,dx$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item At $s = -1$, $I^{\mathrm{BC}}(-1, q) = -\frac{1-q}{q} + \sum_{n=0}^\infty \frac{(-1)^n}{((n+2)q-1)^{n+1}}\frac{q^{-1}}{n!}\gamma(n+1, -\frac{(n+2)q-1}{q}\ln(1-q))$, reducing term-by-term to Bernoulli's $\sum_{m=1}^\infty (-1)^{m-1}m^{-m}$ as $q \to 1^-$.
+  \item At $s = 0$ and $q = 1 - \frac{1}{m}$ ($m \in \Z_{\ge 1}$), both $I^{\mathrm{can}}(0, 1-\frac{1}{m}) = \sum_{k=0}^m \binom{m}{k}(1 - m^{-2})^{m-k}B(k + \frac{k}{m} + 1, m-k+1)$ and $I^{\mathrm{BC}}(0, 1-\frac{1}{m}) = \sum_{k=0}^m \binom{m}{k}B(k + \frac{k}{m} + 1, m-k+1)$ are exact rational numbers ($m = 2 \implies \frac{341}{560}, \frac{341}{420}$) converging to $\int_0^1 x^x\,dx$.
+  \item At $s = 1$, $\frac{d}{dq}I(1,0^+) = \frac74$, $\frac{d}{dq}I(1,1^-) = \sum_{n=0}^\infty (-1)^n(\frac{2^n}{(n+1)^{n+1}} - \frac{1}{(n+3)^{n+1}})$, and $\int_0^1 I(1,q)\,dq = \int_0^1 \mathcal{F}(x^2, x^x)\,dx$.
+  \item On $E_\tau$ in center-gauge, every symmetric box $B_{\delta_1,\delta_2} := [\omega_1-\delta_1,\omega_1+\delta_1]\times[\omega_1-\delta_2,\omega_1+\delta_2]$ about $\omega_1$ has $(s,q)$-invariant volumes $\iint_{B_{\delta_1,\delta_2}} A^{\mathrm{ctr}}\,da\,db = 4\delta_1\delta_2\omega_1$ and $\iint_{[\omega_1-\delta,\omega_1+\delta]\times[b_1,b_2]} M^{\mathrm{ctr}}\,da\,db = 2\delta(b_2-b_1)\omega_1$, while the half-box Elliptic Sophomore's Dream
+    \[
+      I^{\mathrm{ell,ctr}}(s,q;\tau) := \frac{1}{\omega_1}\int_0^{\omega_1} M^{\mathrm{ctr}}_{s,q;\tau}(x, x/\omega_1)\,dx
+    \]
+    starts at $\frac56\omega_1$ ($q=0$) and is strictly decreasing in $s$ whenever $e_1 \ge 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Put $u = (1-q)+qx \in [1-q, 1]$, expand $e^{\frac{1}{q}u\ln u}$, and integrate termwise via $t = -\ln u$. (ii) Binomial expansion of $(x^{1+1/m} + c(1-x))^m$ gives finite sums of Beta values $B(r, N) \in \Q$ for $r \in \Q_{>0}, N \in \Z_{\ge 1}$. (iii) Follows by integrating $R_1(x,x) = (x-2)\ln x$, $x^x(x^x-x^2)$, and Theorem~\ref{thm:inv-rank-rat}(i). (iv) Oddness of $\Phi^{\mathrm{ctr}}$ about $\omega_1$ gives $A^{\mathrm{ctr}}(2\omega_1-a, 2\omega_1-b) + A^{\mathrm{ctr}}(a,b) = 2\omega_1$ and $M^{\mathrm{ctr}}(2\omega_1-a, b) + M^{\mathrm{ctr}}(a,b) = 2\omega_1$, yielding symmetric-box conservation; Regime~I monotonicity follows from Theorem~\ref{thm:s-mono-kl}(ii) below.
+\end{proof}
+
+\subsection{Off-diagonal disjointness, \texorpdfstring{$s$}{s}-monotonicity, KL sensitivity, and Legendre Cauchy moments}
+
+\begin{theorem}[Off-diagonal $\wp(a)+\wp(b)+\wp(a+b) = 0$ disjointness and elliptic $q$-rigidity]\label{thm:ell-degen-disjoint}
+Let $E_\tau$ be any smooth real elliptic curve ($\Delta \neq 0$).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Universal zero-sum identity on $\lociAell$.)} Every pair $(a, b) \in \lociAell$ (diagonal or off-diagonal!) satisfies
+    \begin{equation}\label{eq:wp-zerosum}
+      \wp(a;\tau) + \wp(b;\tau) + \wp(a+b;\tau) = 0.
+    \end{equation}
+    Consequently, whenever $e_1 > 0$, $\lociAell = \emptyset$ identically; and even on rhombic curves with $e_1 < 0$, no point $(a, b) \in \lociAell$ has all three of $a, b, a+b$ inside $\{\wp > 0\}$.
+  \item \textup{(Center-gauge and compact-phase $q$-rigidity.)} Whenever $e_1 > 0$, for every $s \in \R$, the center-gauge $q$-degeneracy locus is purely trivial: $\mathcal{L}_1^{\mathrm{ell,ctr}}(s) = \{a = \omega_1\} \cup \{b = \omega_1\} \cup \{a+b = 2\omega_1\}$ (with exact 6-chamber sign law $\sgn(A^{\mathrm{ctr}}_{s,1} - A^{\mathrm{ctr}}_{s,0}) = -\sgn((a-\omega_1)(b-\omega_1)(a+b-2\omega_1))$). In the compact $\Sone$-phase, the $0^+$-gauge generator $\tilde{\Phi}_{s,q;\tau}$ is globally strictly subadditive on $T := \{a, b > 0,\ a+b < 2\omega_1\}$ ($\tilde{\Phi}(a+b) < \tilde{\Phi}(a) + \tilde{\Phi}(b) < 2L$), forcing trivial circle degeneracy locus $\{a=0\} \cup \{b=0\} \cup \{a+b=2\omega_1\}$.
+  \item \textup{(Shifted-positivity obstruction for $s \notin \{1/N : N \in \Z_{\ge 1}\}$.)} Under shifted positivity $w(u) = \wp(u) - c > 0$ ($c < e_1$), the canonical $q$-degeneracy locus is empty for every $s \in \R \setminus \{1/N : N \in \Z_{\ge 1}\}$ (including $s = 0$ and $s = -1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $(a,b) \in \lociAell$: if $a \neq b$, $\zeta(a)+\zeta(b)-\zeta(a+b) = -\frac12\frac{\wp'(a)-\wp'(b)}{\wp(a)-\wp(b)} = 0$ forces $\wp'(a) = \wp'(b)$, so the $\wp$-addition formula gives $\wp(a+b) = -\wp(a)-\wp(b)$; if $a = b$, $\wp''(a) = 0$ and duplication give $\wp(2a) = -2\wp(a)$. When $e_1 > 0$, $\wp(a),\wp(b),\wp(a+b) \ge e_1 > 0$ violates \eqref{eq:wp-zerosum}.
+
+(ii) In center-gauge, $f(t) := \eta_1 - \zeta(\omega_1 + t)$ is odd with $f''(t) = \wp'(\omega_1 + t) > 0$ on $(0, \omega_1)$, hence strictly convex and superadditive on $(0, \omega_1)$; checking all four sign chambers of $(a-\omega_1, b-\omega_1)$ gives the exact 6-chamber sign law. In the compact phase, $D(a,b) := \tilde{\Phi}(a)+\tilde{\Phi}(b)-\tilde{\Phi}(a+b)$ vanishes on $\partial T$ and has unique interior critical point $a = b = \frac23\omega_1$ (where $\Phi'(a) = \Phi'(b) = \Phi'(a+b)$), with $D(\frac23\omega_1, \frac23\omega_1) = \int_0^{2\omega_1/3}\Phi' - 2\int_{2\omega_1/3}^{\omega_1}\Phi' > 0$ because $\Phi'$ decreases strictly on $(0, \omega_1]$.
+
+(iii) If $A^{\mathrm{can}}_{s,q;\tau,c}(a,b) \equiv a+b$, then $H(q) := \int_I F_{s,q}(w(t))\sigma(t)\,dt$ is affine in $q$, forcing $H^{(k)}(0^+) = 0$ for all $k \ge 2$, where $\sigma$ is the compactly supported step function of $(u_0,a), (u_0,b), (u_0,a+b)$. For $s = 0$, Laplace-transform uniqueness kills the pushforward measure of $\sigma\,dt$ under $\ln w$; for $1/s \notin \Z_{\ge 1}$, $\binom{1/s}{k} \neq 0$ for all $k \ge 2$ and Weierstrass approximation kill the pushforward under $w^s$, contradicting non-vanishing jumps of $\sigma(t) + \sigma(2\omega_1 - t)$ on $0 < a, b < a+b < 2\omega_1$.
+\end{proof}
+
+\begin{theorem}[Arrow--Pratt Regime~I/II $s$-monotonicity and Kullback--Leibler $s$-sensitivity]\label{thm:s-mono-kl}
+% Lean: klBern_nonneg, hasDerivAt_log_powerMeanDeriv_s, hasDerivAt_powerMeanDeriv_s, powerMeanDeriv_s_deriv_nonneg
+Fix $q \in (0, 1)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Kullback--Leibler $\partial_s F$ sensitivity identity.)} For every $w > 0$ and $s \neq 0$, setting $p := \frac{qw^s}{(1-q)+qw^s} \in (0,1)$ and $D_{\mathrm{KL}}(\mathrm{Bern}(p) \parallel \mathrm{Bern}(q)) := p\ln\frac{p}{q} + (1-p)\ln\frac{1-p}{1-q} \ge 0$,
+    \begin{equation}\label{eq:kl-sensitivity}
+    \begin{aligned}
+      \frac{\partial}{\partial s}\ln F_{s,q}(w) &= \frac{D_{\mathrm{KL}}\bigl(\mathrm{Bern}(p) \parallel \mathrm{Bern}(q)\bigr)}{s^2} \ge 0, \\
+      \frac{\partial}{\partial s}F_{s,q}(w) &= F_{s,q}(w)\,\frac{D_{\mathrm{KL}}\bigl(\mathrm{Bern}(p) \parallel \mathrm{Bern}(q)\bigr)}{s^2} \ge 0.
+    \end{aligned}
+    \end{equation}
+  \item \textup{(Elliptic Arrow--Pratt $s$-variation and Regime~I/II chambers.)} On $E_\tau$ ($e_1 > 0$),
+    \[
+      \frac{\partial}{\partial s}\!\left(\frac{\Phi''^{\mathrm{ell}}_{s,q;\tau}(u)}{\Phi'^{\mathrm{ell}}_{s,q;\tau}(u)}\right)
+      = \frac{q(1-q)\,\wp'(u;\tau)\,\wp(u;\tau)^{s-1}\,\ln\wp(u;\tau)}{\bigl((1-q) + q\,\wp(u;\tau)^s\bigr)^2}.
+    \]
+    Consequently, in \emph{Regime~I ($e_1 \ge 1$)}, for all $s_1 < s_2$, exact global 6-chamber Strip~$1$ and 4-chamber Strip~$2$ $s$-monotonicity holds:
+    \begin{align*}
+      \sgn\bigl(A^{\mathrm{ctr}}_{s_2,q;\tau}(a,b) - A^{\mathrm{ctr}}_{s_1,q;\tau}(a,b)\bigr) &= -\sgn\bigl((a-\omega_1)(b-\omega_1)(a+b-2\omega_1)\bigr), \\
+      \sgn\bigl(M^{\mathrm{ctr}}_{s_2,q;\tau}(a,b) - M^{\mathrm{ctr}}_{s_1,q;\tau}(a,b)\bigr) &= -\sgn\bigl((a-\omega_1)b(|b|-1)\bigr).
+    \end{align*}
+    In \emph{Regime~II ($0 < e_1 < 1$)}, every sign reverses inside the inner box $(u_1, 2\omega_1 - u_1)$ (where $\wp(u_1) = 1$, $\ln\wp < 0$), and for any $s_1 \le 0 < s_2$ a non-trivial $s$-crossover point $a_* \in (\omega_1, 2\omega_1)$ exists where $A^{\mathrm{ctr}}_{s_1,q;\tau}(a_*, a_*) = A^{\mathrm{ctr}}_{s_2,q;\tau}(a_*, a_*)$.
+  \item \textup{(Rational Arrow--Pratt ordering.)} On the rational surface, $\partial_s(\Phisq''/\Phisq') = \frac{q(1-q)x^{s-1}\ln x}{(q+(1-q)x^s)^2}$, so $\overline{A}_s^{\mathrm{can}}$ ($a,b \ge 1$) and $\overline{M}_s^{\mathrm{can}}$ ($a \ge 1, b > 1$) decrease strictly in $s$, while $\overline{A}_s^{\mathrm{BC}}$ decreases on $(1,\infty)^2$ and reverses (increases) on $(0,1)^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Put $Z(s) := (1-q) + qw^s$. Then $\frac{\partial}{\partial s}(s^{-1}\ln Z(s)) = \frac{s(qw^s\ln w)/Z(s) - \ln Z(s)}{s^2} = \frac{p\ln(w^s) - \ln Z(s)}{s^2}$. Since $p/q = w^s/Z(s)$ and $(1-p)/(1-q) = 1/Z(s)$, we have $D_{\mathrm{KL}}(\mathrm{Bern}(p)\parallel\mathrm{Bern}(q)) = p\ln(w^s/Z) + (1-p)\ln(1/Z) = p\ln(w^s) - \ln Z$, proving \eqref{eq:kl-sensitivity}; non-negativity follows from Gibbs's inequality $\ln t \le t - 1$.
+
+(ii)--(iii) Differentiating $\ln\Phi'^{\mathrm{ell}}_{s,q;\tau} = s^{-1}\ln((1-q)+q\wp^s)$ first in $u$ and then in $s$ yields the Arrow--Pratt derivative. The transition map $h = \Phi^{\mathrm{ctr}}_{s_2,q} \circ (\Phi^{\mathrm{ctr}}_{s_1,q})^{-1}$ ($s_1 < s_2$) obeys $h''/h' = (\Phi'_{s_1,q})^{-1}(\Phi''_{s_2,q}/\Phi'_{s_2,q} - \Phi''_{s_1,q}/\Phi'_{s_1,q})$. In Regime~I ($\wp \ge 1$), $h$ is odd, strictly convex on $[0,\infty)$, and strictly concave on $(-\infty, 0]$, yielding the 6-chamber and 4-chamber sign laws verbatim as in Theorem~\ref{thm:ell-degen-disjoint}(ii). In Regime~II, $\ln\wp < 0$ on $(u_1, 2\omega_1-u_1)$ reverses $h''$, while near $2\omega_1^-$ the outer convexity dominates for $s_1 \le 0 < s_2$, yielding a crossover $a_*$ by the intermediate value theorem. The rational case (iii) is identical.
+\end{proof}
+
+\begin{theorem}[Period integrals and Legendre-circle Cauchy moments]\label{thm:cauchy-moments}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Construction~A period characterization.)} On $\Rpos^2$, all closed-loop continuation integrals $\int_\gamma \mathbf{A}_{1,a,b}(q)\,dq$ vanish if and only if $(a,b) \in \lociA$: off $\lociA$, around each branch point $q_k$ ($y_k = -q_k/(1-q_k)$, $c_k = \pm\frac{\sqrt{2(a+b-y_k)}}{1-q_k} \neq 0$), the single-loop jump is $-\frac43 c_k \varepsilon^{3/2}(1+O(\varepsilon))$ and the double-loop uniformizer residue is
+    \[
+      \frac{1}{2\pi i}\oint_{\gamma_k^{(2)}} \frac{\mathbf{A}_{1,a,b}(q)}{(q-q_k)^{3/2}}\,dq = 2c_k \neq 0.
+    \]
+    The same statement holds on Strip~$2$ for $\lociB$. By contrast, at $s = -1$ in canonical gauge all loop integrals vanish identically, while in degeneracy gauge $\Res_{q=-1} A_{-1,q}^{\mathrm{deg}}(a,b) = 8(a+b) - 5ab - 12$.
+  \item \textup{(Elliptic Legendre-circle exterior Cauchy moments.)} On any lattice $\Lambda$ and $a,b \in I$ with $a+b \in I$, put $\Delta\zeta := \zeta(a+b) - \zeta(a) - \zeta(b)$. On every counterclockwise circle $\widetilde{\Gamma}_R = \{|\alq - G_2^*(\Lambda)| = R\}$ encircling the Legendre circle $\mathcal{C}_\Lambda$ and all principal-sheet singularities of $A_\alq^{\mathrm{ell}}(a,b)$,
+    \begin{equation}\label{eq:legendre-moments}
+      \frac{1}{2\pi i}\oint_{\widetilde{\Gamma}_R} A_\alq^{\mathrm{ell}}(a,b)\,d\alq = \Delta\zeta,
+      \qquad
+      \frac{1}{2\pi i}\oint_{\widetilde{\Gamma}_R} \alq\,A_\alq^{\mathrm{ell}}(a,b)\,d\alq = -\wp(a+b)\,\Delta\zeta,
+    \end{equation}
+    and $\frac{1}{2\pi i}\oint_{\widetilde{\Gamma}_R} \alq^2 A_\alq^{\mathrm{ell}}(a,b)\,d\alq = (\wp(a+b)^2 - \frac12\wp'(a+b)\Delta\zeta)\Delta\zeta$. In particular, the zeroth exterior moment vanishes if and only if $(a,b) \in \lociAell$ (and verbatim on Strip~$2$ for $\lociBell$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) On $\lociA$, $\mathbf{A}_{1,a,b} \equiv a+b$ is entire, so all loop integrals vanish. Off $\lociA$, expanding $(1-q)(y-S) + q(\ln(y/P)+2\pi ik) = 0$ at $(q_k, y_k)$ gives $(\delta y)^2 = \frac{2(S-y_k)}{(1-q_k)^2}\delta q$, yielding $c_k \neq 0$; in the uniformizer $t = (q-q_k)^{1/2}$ ($dq = 2t\,dt$), $y(t)\,dq/t^3 = 2y_k t^{-2} + 2c_k t^{-1} + O(1)$ gives residue $2c_k$, and deforming the single loop onto the slit $[q_k, q_k+\varepsilon]$ gives $-\int_0^\varepsilon 2c_k w^{1/2}\,dw = -\frac43 c_k\varepsilon^{3/2}(1+O(\varepsilon))$. The $s = -1$ residues follow from Theorem~\ref{thm:s-neg1-neg2}(i) and Proposition~\ref{prop:rank-avg-neg12}(ii).
+
+(ii) Iterating $\alq\delta = \zeta(a+b+\delta) - \zeta(a) - \zeta(b) = \Delta\zeta - \wp(a+b)\delta - \frac12\wp'(a+b)\delta^2 + O(\delta^3)$ in powers of $\alq^{-1}$ gives the exact exterior Laurent expansion
+\[
+  A_\alq^{\mathrm{ell}}(a,b) = (a+b) + \frac{\Delta\zeta}{\alq} - \frac{\wp(a+b)\Delta\zeta}{\alq^2} + \frac{\bigl(\wp(a+b)^2 - \frac12\wp'(a+b)\Delta\zeta\bigr)\Delta\zeta}{\alq^3} + O(\alq^{-4}).
+\]
+Integrating $\alq^m A_\alq^{\mathrm{ell}}(a,b)\,d\alq$ counterclockwise around $\widetilde{\Gamma}_R$ extracts the coefficient of $\alq^{-1}$ in $\alq^m A_\alq^{\mathrm{ell}}$, proving \eqref{eq:legendre-moments} and the quadratic moment.
+\end{proof}
+
+\begin{remark}[Numerical verification of Section~\ref{sec:integration}]
+In $30$-digit \texttt{mpmath} checks: rational and elliptic inverse-rank reductions match direct quadrature to $\le 5.5\times 10^{-29}$; the Stolarsky triad, reflection duality, Picard mixtures, and integer meromorphicity restoration pass to $\le 6.1\times 10^{-30}$; the elliptic dilogarithm $L_\tau(p,u)$ matches quadrature across all four phases to $\le 3.5\times 10^{-31}$ using $18$ terms; the 4-corner $\Omega$-theorems match 2D quadrature to $10^{-29}$--$10^{-22}$; $V_0(1/\ln 2) \approx 1.514326873$, $V_M(1, 0.5) \approx 0.517142754$, and the Regime~II crossover on $\tau = 1.4i, \omega_1 = 2$ occurs at $a_* \approx 2.917769505$ (residual $3.9\times 10^{-31}$); and the Legendre-circle Cauchy moments \eqref{eq:legendre-moments} agree to $10^{-27}$--$10^{-24}$ (vanishing to $6.2\times 10^{-31}$ at the elliptic $2\,[r]\,2 = 4$ point).
+\end{remark}

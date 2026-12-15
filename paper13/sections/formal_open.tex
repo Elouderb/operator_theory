@@ -1,0 +1,96 @@
+\section{Machine-checked Lean 4 ledger and open problems}\label{sec:formal-open}
+
+\subsection{Machine-checked Lean 4 verification ledger}
+
+To anchor Papers~11--13 \cite{louderback-paper11,louderback-paper12} and companion Paper~14 \cite{louderback-paper14} with formal kernel certificates in Lean~4 \cite{demoura2021}, four standalone Mathlib-based modules totaling $233$ public theorems ($241$ declarations including $8$ private helper lemmas) were authored and kernel-verified under standard axioms \lean{[propext, Classical.choice, Quot.sound]} with zero \lean{sorry}s and zero custom axioms. Table~\ref{tab:lean-ledger} summarizes the four modules, followed by a verbatim index of key certified declarations.
+
+\begin{table}[ht]
+\centering
+\caption{Machine-checked Lean~4 formalization ledger across the four new 5D modules (zero \lean{sorry}s; standard Mathlib axioms \lean{[propext, Classical.choice, Quot.sound]} only).}\label{tab:lean-ledger}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Module (\lean{Hyperops.Groups.*}) & Pub.\ thms & Total & Primary papers certified \\
+\midrule
+\lean{OperatorCollapse5D.lean} & $44$ & $44$ & P13 (\S\ref{sec:jet-5d}, \S\ref{sec:operator-collapse}), P12 (Pt.\,I), P14 \\
+\lean{BooleanComplexity5D.lean} & $84$ & $90$ & P13 (\S\ref{sec:heterogeneous-domains}), P12 (Pt.\,II retroactive) \\
+\lean{ModuloPrimes5D.lean} & $43$ & $45$ & P11 (mod-$m$/primes retroactive), P14 \\
+\lean{TranscendenceModels5D.lean} & $62$ ($35$ Pt.\,3) & $62$ & P13 (Pt.\,3 $\Abb_\kappa$/dual drift), P14 (Pts.\,1--2) \\
+\midrule
+\textbf{Total} & \textbf{233} & \textbf{241} & Papers~11--14 formal backbone \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\sloppy
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{\lean{Hyperops.Groups.OperatorCollapse5D} ($44$ theorems):}
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \emph{Universal Strip-$k$ collapse, fold peaks, and Regime~II monotonicity (Thms.~\ref{thm:collapse-3regime}, \ref{thm:strip-k-groupoid}):} \lean{hasDerivAt\_D\_strip}, \lean{hasDerivAt\_h\_fold}, \lean{hasDerivAt\_R\_strip}, \lean{D\_strip\_at\_fold}, \lean{D\_strip\_at\_fold\_ne\_zero}, \lean{R\_strip\_at\_fold}, \lean{R\_strip1\_at\_fold}, \lean{R\_strip2\_at\_fold}, \lean{h\_fold\_at\_pole}, \lean{h\_fold\_eq\_zero\_iff\_wexp}, \lean{h\_fold\_e\_e}, \lean{R\_strip\_e\_e}, \lean{h\_fold\_ge\_log\_div}, \lean{h\_fold\_eq\_log\_div\_iff}, \lean{h\_fold\_pos\_of\_gt}, \lean{R\_strip\_deriv\_neg\_of\_gt}, \lean{strictAntiOn\_R\_strip\_of\_gt}.
+    \item \emph{$(A,B)$-free conjugate-pair elimination and logarithm-free derivative transport (Thm.~\ref{thm:map1-rank-abs}, Paper~12):} \lean{log\_elim\_of\_R\_strip\_general}, \lean{conjugate\_pair\_strip\_AB\_free}, \lean{conjugate\_pair\_AB\_free}, \lean{conjugate\_pair\_strip2\_AB\_free}, \lean{log\_elim\_of\_R\_strip}, \lean{D\_strip\_eq\_of\_R\_strip}, \lean{R\_strip\_deriv\_log\_free}, \lean{hasDerivAt\_rank\_profile\_log\_free}, \lean{deriv\_transport\_log\_free}.
+    \item \emph{$s=-1 \leftrightarrow s=+1$ Polynomiality Mirror Involution and Box--Cox isometry (Paper~12):} \lean{polynomiality\_mirror\_involution}, \lean{polynomiality\_mirror\_involution\_full}, \lean{phiDeriv\_inv\_mirror}, \lean{A\_neg1\_BC\_eq\_affine}, \lean{A\_neg1\_BC\_eq\_affine\_iff}, \lean{r\_neg1\_BC\_left\_inv}, \lean{r\_neg1\_BC\_right\_inv}, \lean{r\_neg1\_BC\_two\_two}, \lean{r\_neg1\_BC\_two\_two\_isometry}, \lean{r\_neg1\_BC\_universal\_midpoint}, \lean{r\_neg1\_BC\_strip1\_confined}.
+    \item \emph{Elliptic fold calculus and universal $\wp$-peak identity (Thm.~\ref{thm:elliptic-collapse}):} \lean{hasDerivAt\_D\_ell}, \lean{hasDerivAt\_R\_ell}, \lean{hasDerivAt\_h\_ell}, \lean{D\_ell\_at\_fold}, \lean{R\_ell\_at\_fold}, \lean{R\_ell\_at\_fold\_alt}, \lean{R\_ell\_at\_fold\_inv}.
+  \end{itemize}
+
+  \item \textbf{\lean{Hyperops.Groups.BooleanComplexity5D} ($84$ public / $90$ total; certifies Thm.~\ref{thm:hyperdual-threshold} and retroactively certifies Paper~12 Part~II \cite{louderback-paper12}):}
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \emph{Boolean gates and De Morgan gauge-exchange involution:} \lean{A\_neg1\_zero\_neg\_one\_bool}, \lean{A\_neg1\_zero\_neg\_two\_bool}, \lean{deMorgan\_A\_neg1\_zero}, \lean{deMorgan\_A\_neg1\_BC}, \lean{not\_exists\_deMorgan\_closure}, \lean{deMorgan\_fold\_A\_neg1\_zero}.
+    \item \emph{Schaefer threshold engine and characteristic-$2$ jet computer (Thm.~\ref{thm:hyperdual-threshold}):} \lean{one\_add\_X\_mul\_schaeferPoly}, \lean{fold\_A\_neg1\_zero\_bool\_eq\_schaeferPoly}, \lean{schaeferPoly\_comp\_X\_sub\_one}, \lean{schaeferPoly\_taylor\_coeff}, \lean{schaeferPoly\_eval\_nilpotent\_jet}, \lean{schaeferPoly\_char2\_threshold}, \lean{iteratedDeriv\_schaeferPoly\_at\_neg\_one}, \lean{schaeferPoly\_majority\_at\_neg\_one}.
+    \item \emph{Bonami--Beckner M\"obius rank flow and self-dual curvature $-2/3$:} \lean{mobiusRank\_semigroup}, \lean{cayleyXi\_mobiusRank}, \lean{mobiusRank\_bit\_flip\_involutive}, \lean{bonami\_beckner\_factor\_closure}, \lean{bonami\_beckner\_prod\_closure}, \lean{hasDerivAt\_mobiusRank\_heat}, \lean{R\_selfDual\_curvature\_invariant}, \lean{universal\_selfDual\_circuit\_curvature}.
+    \item \emph{Eisenstein DFT revival and P\'olya's $3\times 3$ permanent obstruction \cite{polya1913}:} \lean{P2\_q\_eq\_det}, \lean{eisenstein\_dft\_revival\_pos}, \lean{eisenstein\_dft\_revival\_neg}, \lean{eisenstein\_dft\_revival\_concrete\_pos}, \lean{eisenstein\_dft\_revival\_concrete\_neg}, \lean{hadamard\_revival\_necessity\_fin3}, \lean{polya\_obstruction\_perm3}.
+  \end{itemize}
+
+  \item \textbf{\lean{Hyperops.Groups.ModuloPrimes5D} ($43$ public / $45$ total; retroactively certifies Paper~11's mod-$m$ and prime-triad theorems \cite{louderback-paper11}):}
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \emph{Jacobson circle monoids, CRT, $2$-adic Klein-four split, and mod-$12$ six-class atlas:} \lean{one\_add\_mul\_oplus}, \lean{one\_add\_mul\_M\_zero}, \lean{crt\_map\_oplus}, \lean{crt\_map\_M\_zero}, \lean{isOplusUnit\_iff\_isUnit}, \lean{isOplusUnit\_zmod\_iff}, \lean{oplus\_two\_mod4\_self\_zero}, \lean{oplus\_two\_mod4\_not\_cyclic}, \lean{M\_zero\_four\_mod8\_one}, \lean{M\_zero\_four\_mod8\_surj}, \lean{mod12\_unit\_card\_table}, \lean{mod12\_six\_classes\_invariants}.
+    \item \emph{Exact $s=-1$ primality triad, finite Euler-fold inverse, and $q$-free dual leakage:} \lean{M\_zero\_prime\_charP}, \lean{composite\_minFac\_not\_dvd\_choose}, \lean{M\_zero\_poly\_prime\_iff}, \lean{M\_zero\_mvPoly\_prime\_iff}, \lean{strip1\_group\_wilson}, \lean{strip1\_group\_wilson\_prime\_iff}, \lean{eulerFold\_oplus\_inverse}, \lean{dualChannel\_mobius\_inversion}, \lean{dualChannel\_qFree\_leakage}, \lean{dualChannel\_sNegOne\_qFree\_leakage}.
+  \end{itemize}
+
+  \item \textbf{\lean{Hyperops.Groups.TranscendenceModels5D} Part~3 ($35$ public declarations out of $62$ total; Parts~1--2 support Paper~14 \cite{louderback-paper14}):}
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \emph{Generalized complex contraction $\Abb_\kappa = \R[j]/(j^2=\kappa)$ and frozen-real $(2,2)$ dual drift (Paper~11, Thm.~\ref{thm:mixed-obstructions}(i)):} \lean{GenComplex}, \lean{GenComplex.j\_sq}, \lean{GenComplex.conj\_mul}, \lean{GenComplex.mul\_conj}, \lean{GenComplex.normSq\_mul}, \lean{GenComplex.j\_sq\_complex}, \lean{GenComplex.j\_sq\_dual}, \lean{GenComplex.j\_sq\_split}, \lean{GenComplex.ePlus\_mul\_eMinus}, \lean{GenComplex.split\_decomp}, \lean{GenComplex.dual\_tangent\_L1\_iff}, \lean{dual\_drift\_two\_two}, \lean{dual\_drift\_two\_two\_at\_zero}, \lean{dual\_drift\_two\_two\_at\_one}, \lean{dual\_drift\_L1\_mobius}.
+  \end{itemize}
+\end{enumerate}
+}
+
+\subsection{Companion Python verification ledger}
+
+All computer-assisted symbolic proofs, exhaustive Boolean/finite-ring checks, and $50$--$60$-digit \texttt{mpmath} verifications supporting Sections~\ref{sec:jet-5d}--\ref{sec:heterogeneous-domains} executed deterministically under a strict $4$-CPU-thread cap with $82/82$ passing checks and exit code~$0$ (Table~\ref{tab:python-ledger}).
+
+\begin{table}[ht]
+\centering
+\caption{Consolidated companion Python verification ledger for Paper~13 (strict $\le 4$ CPU threads; all scripts exit code~$0$).}\label{tab:python-ledger}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Sec. & Verification script (\code{scratch/verify\_...}) & Checks & Precision / Engine & Time \\
+\midrule
+\ref{sec:jet-5d} & \code{jet\_self\_encoding\_5d.py} & $21/21$ & \texttt{SymPy} + $60$~dps & $57.2\,\mathrm{s}$ \\
+\ref{sec:jet-7d-cr} & \code{jet\_self\_encoding\_7d\_cr.py} & $16/16$ & \texttt{SymPy} + $50$~dps & $45.5\,\mathrm{s}$ \\
+\ref{sec:operator-collapse} & \code{operator\_collapse\_structure\_5d.py} & $27/27$ & \texttt{SymPy} + $55$~dps & $7.8\,\mathrm{s}$ \\
+\ref{sec:heterogeneous-domains} & \code{heterogeneous\_domains\_5d.py} & $18/18$ & \texttt{SymPy} + $60$~dps + $\Bbbset^7/\Fp$ & $36.3\,\mathrm{s}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Consolidated open problems}
+
+We close Paper~13 with four focused open problems uniting Parts~I and~II (all tagged \ep{OPEN}).
+
+\begin{openproblem}[Elliptic jet horizons, shifted Martinet contact transitions, and fractional Fa\`a di Bruno algebras; \ep{OPEN}]\label{openp:elliptic-jets}
+Lift Map~1's logarithm-free derivative transport~\eqref{eq:lambda-Du} and zero-cocycle wall~\eqref{eq:zero-cocycle-wall} onto the elliptic master space $\Mfive(\tau)$, characterizing the competition between elliptic $D^{\mathrm{ell}} = 0$ poles and lattice hits $u_n(h) \in 2\omega_1\Z$ across $\Mcal_{1,1}$. Independently, determine whether crossing the shifted Martinet wall $\{u_n(h)=a\} \cup \{u_n(h)=b\} \cup \{a=b\}$ of Theorem~\ref{thm:contact-5d-pullback}(iii) induces a folded-contact or Lutz-twist transition in $\ker(F_\sigma^*\alpha_5^{(1)})$ on the compact $s < 0$ phase, and determine the exact non-local Volterra/Mittag--Leffler deformation of the Fa\`a di Bruno obstruction $\Bcal_\nu$ for fractional $\nu \notin \Z$.
+\end{openproblem}
+
+\begin{openproblem}[Symmetric contact-symplectic CR jet integrators and global cut-locus of $\Pi_n^{\mathrm{orth}, h}$; \ep{OPEN}]\label{openp:cr-integrators-cut}
+Motivated by the even-$n$ super-cancellation in Table~\ref{tab:super-hopf}, does a time-reversible midpoint normal retraction projecting along $\frac{1}{2}(N(z_k)+N(z_{k+1}))$ and $\frac{1}{2}(z_k+z_{k+1})$ achieve exponentially long-time preservation of Noether $|q|$ and $\Sp(2)$-symplecticity $\det M_{\mathrm{as}} \equiv 1$ along $\gamma^*$? Independently, determine the exact global focal/cut-locus radius $r_{\mathrm{foc}}(\Sigfive) > 0$ of $(T\Sigfive)^{\perp_{\R}} \subset \C^4$ relative to the Tanaka--Webster curvature extrema of Paper~11 \cite{louderback-paper11}, and classify the jet blowup exponents approaching the $3$D Lambert-$\W$ pinch manifold $\Pcal_3 \subset S^7$.
+\end{openproblem}
+
+\begin{openproblem}[Strip-3 target collapse, global Riemann-surface monodromy, and $\tau \to i\infty$ degeneration; \ep{OPEN}]\label{openp:strip3-monodromy}
+Determine whether Strip-$3$ target collapse ($T_{1,q}(a,b) = y$) is asymptotically $1$-to-$1$ for $a \ge 2, b \ge 3$ outside its narrow non-monotonicity window; characterize the full fundamental-group monodromy representation $\pi_1(\C^2 \setminus \bigcup_{k\le 2} \loci_k^{\C}) \to \Aut(\Rcal_{\mathrm{collapse}})$ extending Theorem~\ref{thm:strip-k-groupoid}(iii) across all Lambert-$\W$ sheets $W_j$ ($j \in \Z$); and track the continuous degeneration of the elliptic $2$-torsion coalescence curve $\Fcal_{\omega_1}(\tau)$ and rank $r_{\mathrm{crit}}^{\mathrm{ell}}(\tau) = 1 + (1-e_1(\tau))^{-1}$ onto the rational $\lociA$ collision as $\im\tau \to +\infty$ ($\omega_1 \to \infty$).
+\end{openproblem}
+
+\begin{openproblem}[Elliptic-slice transcendence for $s \in \Q \setminus \{-1,0,+1\}$, $\Dbb^{\otimes 3}$ multi-fold radars, and weighted $\Ftwo$-jet LTF circuits; \ep{OPEN}]\label{openp:transcendence-s-ltf}
+Extending Theorem~\ref{thm:type-functor}(ii)'s three-tier $s \in \{-1,0,+1\}$ stratification, classify the transcendence of $A_{-2,q}(a,b)$ and $A_{-3,q}(a,b)$ on $(\Q \cap (0,1)) \times \N_{\ge 1}^2$ modulo CM isogeny loci. Separately, determine whether a single $\Dbb^{\otimes 3}$ pass can measure both the pinch location $(u_*, q_*)$ and the fractional fold index $m$ at $s = 1/m$ ($m \ge 2$), and characterize the minimum jet truncation degree $d(C)$ needed to evaluate arbitrary weighted Linear Threshold Functions via heterogeneous per-edge ranks $\tilde{q}_i = 1 + w_i\varepsilon \in \Jbb_W(\Ftwo)$ extending Theorem~\ref{thm:hyperdual-threshold}(ii).
+\end{openproblem}

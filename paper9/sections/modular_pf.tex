@@ -1,0 +1,314 @@
+\section{Modular forms, cusp inflection, and Picard--Fuchs equations}\label{sec:modular-pf}
+
+We begin on the 6D modular bundle $\Msixmod \to \Mcal_{1,1}$ whose fibers are the collapsed 5D elliptic master spaces $\Mfive(\tau) = \{(s, u, r, a, b)\}$ ($r = \lfloor r \rfloor + q$) of Paper~8 \cite{louderback-paper8}. Throughout this section, $\Lambda = 2\omega_1\Z + 2\omega_3\Z \subset \C$ denotes a lattice with $\tau = \omega_3/\omega_1 \in \Hbb := \{\im z > 0\}$, third half-period $\omega_2 := \omega_1 + \omega_3$, modular nome $q_\tau := e^{2\pi i\tau}$, and Jacobi nome $q_{\mathrm{jac}} := e^{\pi i\tau}$. We use two canonical gauges: the normalized modular gauge $\Lambda_\tau := \Z + \tau\Z$ ($\omega_1 = \frac{1}{2}$, $\im\tau =: y > 0$) and the unit half-period gauge $\omega_1 = 1$ ($\Lambda = 2\Z + 2\tau\Z$). Let $D := q_\tau\frac{d}{dq_\tau} = \frac{1}{2\pi i}\frac{d}{d\tau}$ denote Ramanujan's derivation on the Eisenstein series $E_2, E_4, E_6$, which satisfy
+\begin{equation}\label{eq:ramanujan-ode}
+  D E_2 = \frac{E_2^2 - E_4}{12}, \qquad
+  D E_4 = \frac{E_2 E_4 - E_6}{3}, \qquad
+  D E_6 = \frac{E_2 E_6 - E_4^2}{2},
+\end{equation}
+together with $j(\tau) = 1728\,\frac{E_4(\tau)^3}{E_4(\tau)^3 - E_6(\tau)^2} = 1728\,\frac{g_2^3}{\Delta}$ ($\Delta := g_2^3 - 27 g_3^2$) and the Weierstrass normalizations
+\begin{equation}\label{eq:weierstrass-norm}
+  \eta_1 = \frac{\pi^2}{12\omega_1} E_2(\tau), \quad
+  e_k = \frac{\pi^2}{12\omega_1^2} X_k(\tau), \quad
+  g_2 = \frac{\pi^4}{12\omega_1^4} E_4(\tau), \quad
+  g_3 = \frac{\pi^6}{216\omega_1^6} E_6(\tau),
+\end{equation}
+where the weight-$2$ $\Gamma(2)$ root forms $X_k(\tau) := \frac{12\omega_1^2}{\pi^2} e_k$ ($k = 1, 2, 3$) are expressed in Jacobi theta constants ($\vartheta_3^4 = \vartheta_2^4 + \vartheta_4^4$, $\lambda(\tau) := \frac{e_2-e_3}{e_1-e_3} = \frac{\vartheta_2^4}{\vartheta_3^4}$) by
+\begin{equation}\label{eq:Xk-theta}
+  X_1 = \vartheta_3^4 + \vartheta_4^4, \qquad
+  X_2 = \vartheta_2^4 - \vartheta_4^4, \qquad
+  X_3 = -(\vartheta_2^4 + \vartheta_3^4).
+\end{equation}
+Let $\Fcal := \{\tau \in \Hbb : |\re\tau| \le \frac{1}{2},\; |\tau| \ge 1\}$ denote the standard $\SL_2(\Z)$ fundamental domain.
+
+\subsection{Quasi-modular cusp locus and the Ramanujan inflection polynomial}
+
+In Paper~8 \cite{louderback-paper8}, the origin-gauge Whitney cusp catastrophe on elliptic Strip~3 at $s = 1$ was governed by the modular invariant $\eta_1 + \omega_1 e_1 = 0$, admitting a unique rhombic root $\tcusp = \frac{1}{2} + i\Tcusp$ ($\Tcusp \approx 0.354730$). Lifting to $\Hbb$, define the three weight-$2$ branch cusp forms
+\begin{equation}\label{eq:Fk-def}
+  F_k(\tau) := \frac{12\omega_1}{\pi^2}\bigl(\eta_1(\tau) + \omega_1(\tau) e_k(\tau)\bigr) = E_2(\tau) + X_k(\tau) \qquad (k = 1, 2, 3),
+\end{equation}
+with $F_{\mathrm{cusp}}(\tau) := F_1(\tau)$.
+
+\begin{theorem}[Exact $E_2$-splitting of cusp branches and $\Gamma_0(2)$ quasi-modularity; {\rm [PROVED]}, {\rm [NUMERICAL]} to $10^{-50}$]\label{thm:cusp-e2}
+For every $\tau \in \Hbb$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item The three branch cusp forms satisfy the exact $E_2$-difference identities
+  \begin{align}
+    F_1(\tau) &= E_2(\tau) + \vartheta_3(\tau)^4 + \vartheta_4(\tau)^4 = 4 E_2(2\tau) - E_2(\tau) = 3\left[1 + 8\sum_{n=1}^{\infty} \frac{(-1)^{n-1} n q_\tau^n}{1 - q_\tau^n}\right], \nonumber\\
+    F_2(\tau) &= E_2(\tau) + \vartheta_2(\tau)^4 - \vartheta_4(\tau)^4 = E_2\!\left(\frac{\tau+1}{2}\right) - E_2(\tau), \label{eq:Fk-split}\\
+    F_3(\tau) &= E_2(\tau) - \vartheta_2(\tau)^4 - \vartheta_3(\tau)^4 = E_2\!\left(\frac{\tau}{2}\right) - E_2(\tau). \nonumber
+  \end{align}
+  In particular, $F_1 + F_2 + F_3 = 3 E_2(\tau)$ recovers the weight-$2$ Hecke relation $4E_2(2\tau) + E_2(\frac{\tau}{2}) + E_2(\frac{\tau+1}{2}) = 6 E_2(\tau)$.
+  \item For every $\gamma = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \Gamma_0(2)$ ($2 \mid c$), $F_1$ is a weight-$2$, depth-$1$ quasi-modular form for $\Gamma_0(2)$ carrying the exact modular anomaly of $E_2$:
+  \begin{equation}\label{eq:F1-gamma02}
+    F_1\!\left(\frac{a\tau+b}{c\tau+d}\right) = (c\tau+d)^2 F_1(\tau) + \frac{6c(c\tau+d)}{\pi i}.
+  \end{equation}
+  For every $\gamma \in \Gamma(2)$, each $F_k$ individually satisfies~\eqref{eq:F1-gamma02}. Under $T(\tau) = \tau + 1$ and $S(\tau) = -1/\tau$,
+  \begin{equation}\label{eq:Fk-SL2}
+    (F_1, F_2, F_3)(\tau+1) = (F_1, F_3, F_2)(\tau), \qquad
+    F_k(-1/\tau) = \tau^2 F_{\sigma_S(k)}(\tau) + \frac{6\tau}{\pi i},
+  \end{equation}
+  where $\sigma_S = (1\;3)$ swaps $1 \leftrightarrow 3$ and fixes $2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) From Paper~8's $q_\tau$-series for $\eta_1 + \omega_1 e_1$ and~\eqref{eq:weierstrass-norm}, $F_1(\tau) = 3 + 24\sum_{n=1}^{\infty} \frac{(-1)^{n-1} n q_\tau^n}{1 - q_\tau^n}$. Splitting all $n$ minus twice even $n = 2m$ yields
+\[
+  \sum_{n=1}^{\infty} \frac{(-1)^{n-1} n q_\tau^n}{1 - q_\tau^n} = \frac{1 - E_2(\tau)}{24} - 4\frac{1 - E_2(2\tau)}{24},
+\]
+so $F_1(\tau) = 4 E_2(2\tau) - E_2(\tau)$ and $X_1(\tau) = 4E_2(2\tau) - 2E_2(\tau)$. Under $S(\tau) = -1/\tau$, $\vartheta_3(-1/\tau)^4 = -\tau^2\vartheta_3(\tau)^4$ and $\vartheta_4(-1/\tau)^4 = -\tau^2\vartheta_2(\tau)^4$ give $X_1(-1/\tau) = \tau^2 X_3(\tau)$, while $E_2(-1/z) = z^2 E_2(z) + \frac{6z}{\pi i}$ at $z = \tau/2$ and $z = \tau$ gives
+\[
+  X_1(-1/\tau) = 4\left(\frac{\tau^2}{4}E_2(\tau/2) + \frac{3\tau}{\pi i}\right) - 2\left(\tau^2 E_2(\tau) + \frac{6\tau}{\pi i}\right) = \tau^2\bigl(E_2(\tau/2) - 2E_2(\tau)\bigr).
+\]
+Hence $X_3(\tau) = E_2(\tau/2) - 2E_2(\tau)$ and $F_3(\tau) = E_2(\tau/2) - E_2(\tau)$. Shifting $\tau \mapsto \tau + 1$ sends $X_3 \mapsto X_2$, giving $F_2(\tau) = F_3(\tau+1) = E_2(\frac{\tau+1}{2}) - E_2(\tau)$.
+
+(ii) Since $X_1 = 2(2E_2(2\tau) - E_2(\tau)) \in M_2(\Gamma_0(2))$ is a genuine holomorphic weight-$2$ modular form for $\Gamma_0(2)$ (for $c = 2c'$, the anomalies $2\cdot\frac{6c'}{\pi i} - \frac{6(2c')}{\pi i} = 0$ cancel), $F_1 = E_2 + X_1$ inherits the exact anomaly~\eqref{eq:F1-gamma02}. Likewise $X_1, X_2, X_3 \in M_2(\Gamma(2))$ are permuted by $\SL_2(\Z)/\Gamma(2) \cong S_3$ via $T \mapsto (2\;3)$ and $S \mapsto (1\;3)$, giving~\eqref{eq:Fk-SL2}.
+\end{proof}
+
+Multiplying the three branches removes the $\Gamma(2)$ level structure and defines the symmetrized weight-$6$, depth-$3$ quasi-modular cusp polynomial
+\begin{equation}\label{eq:P-def}
+  P(\tau) := F_1(\tau) F_2(\tau) F_3(\tau) = \prod_{k=1}^{3}\bigl(E_2(\tau) + X_k(\tau)\bigr),
+\end{equation}
+whose zero locus $\Zcal_{\mathrm{cusp}} := \{\tau \in \Hbb : P(\tau) = 0\} = \bigcup_{k=1}^{3}\{\eta_1 + \omega_1 e_k = 0\}$ is the complete 3-branch cusp locus in $\Hbb$.
+
+\begin{theorem}[Symmetrized cusp polynomial $P(\tau) = 72 D^2 E_2$ and global zero locus; {\rm [PROVED]} + {\rm [PROVED (computer-assisted)]} + {\rm [NULL]}, {\rm [NUMERICAL]} to $10^{-50}$]\label{thm:cusp-poly}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact Ramanujan inflection identity; {\rm [PROVED]}):} For all $\tau \in \Hbb$,
+  \begin{align}\label{eq:P-ramanujan}
+    P(\tau) &= E_2(\tau)^3 - 3 E_4(\tau) E_2(\tau) + 2 E_6(\tau) = 72\,D^2 E_2(\tau) \nonumber\\
+    &= -\frac{18}{\pi^2}\,\frac{d^2 E_2}{d\tau^2}(\tau) = -1728\sum_{n=1}^{\infty} n^2\sigma_1(n)\,q_\tau^n.
+  \end{align}
+  Thus $\Zcal_{\mathrm{cusp}} \subset \Hbb$ is identically the inflection locus of $E_2(\tau)$ (equivalently the zero locus of $D^3\ln\Delta(\tau)$):
+  \[
+    (\eta_1 + \omega_1 e_1)(\eta_1 + \omega_1 e_2)(\eta_1 + \omega_1 e_3) = 0 \iff E_2''(\tau) = 0.
+  \]
+  \item \emph{(Depth-$3$ anomaly and non-invariance of $\Zcal_{\mathrm{cusp}}$; {\rm [PROVED]} + {\rm [NULL]}):} $P(\tau + 1) = P(\tau)$, while under $S(\tau) = -1/\tau$,
+  \begin{equation}\label{eq:P-S-law}
+    P(-1/\tau) = \tau^6 P(\tau) + 3\tau^5\left(\frac{6}{\pi i}\right)\bigl(E_2(\tau)^2 - E_4(\tau)\bigr) + 3\tau^4\left(\frac{6}{\pi i}\right)^2 E_2(\tau) + \tau^3\left(\frac{6}{\pi i}\right)^3.
+  \end{equation}
+  Consequently $\Zcal_{\mathrm{cusp}}$ is $\Z$-periodic ($T$-invariant) but \emph{not} $\SL_2(\Z)$-invariant ({\rm [NULL]}), reflecting its dependence on the primitive $A$-period $\omega_1$.
+  \item \emph{(Global zero structure in $\Fcal$ and $\Hbb/\Z$; {\rm [PROVED]} + {\rm [PROVED (computer-assisted)]}):}
+  \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+    \item On the imaginary axis $\tau = iT$ ($T > 0$), $P(iT) < 0$ strictly, since $P(iT) = -1728\sum_{n\ge 1} n^2\sigma_1(n) e^{-2\pi n T}$ has all negative terms (zero roots).
+    \item On the rhombic axis $\tau = \frac{1}{2} + iT$ ($T > 0$), $F_2 F_3 = |F_2|^2 > 0$, so $P(\frac{1}{2}+iT) = 0 \iff F_1(\frac{1}{2}+iT) = 0 \iff T = \Tcusp$, with unique root $\Tcusp = 0.354729892522431290272862168444794710497962185\dots$.
+    \item Inside the entire fundamental domain $\Fcal$, $P(\tau)$ has \emph{zero finite zeros} (its only zero in $\overline{\Fcal}$ is the simple zero at $i\infty$).
+    \item Inside the half-plane $\{\im\tau > \Tcusp\}$, $P(\tau)$ has \emph{zero finite zeros}; thus $\tcusp = \frac{1}{2} + i\Tcusp \pmod{\Z}$ is the unique highest-imaginary-part finite zero of $E_2''(\tau)$ in $\Hbb/\Z$. Under $\gamma = TS = \bigl(\begin{smallmatrix} 1 & -1 \\ 1 & 0 \end{smallmatrix}\bigr)$, $\tcusp$ maps onto the unit-circle boundary $|\tau| = 1$ of $\Fcal$ at $\tcusp^{\Fcal} := 1 - \tcusp^{-1} = -0.3303770699\dots + 0.9438490301\dots i$ with
+    \begin{equation}\label{eq:j-tcusp}
+      j(\tcusp) = j(\tcusp^{\Fcal}) = 243.7973148978379698918172550\dots \in (0, 1728).
+    \end{equation}
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) From $4\prod_{k=1}^3(x-e_k) = 4x^3 - g_2 x - g_3$ and~\eqref{eq:weierstrass-norm}, Vieta's formulas give $\sum X_k = 0$, $\sum_{j<k} X_j X_k = -3E_4$, and $X_1 X_2 X_3 = 2E_6$, whence $\prod_{k=1}^3(E_2 + X_k) = E_2^3 - 3E_4 E_2 + 2E_6$. Differentiating $D E_2 = (E_2^2 - E_4)/12$ via~\eqref{eq:ramanujan-ode} gives
+\begin{align*}
+  D^2 E_2 &= \frac{1}{12}(2E_2 D E_2 - D E_4) \\
+  &= \frac{1}{12}\left(\frac{E_2(E_2^2 - E_4)}{6} - \frac{E_2 E_4 - E_6}{3}\right) = \frac{E_2^3 - 3E_4 E_2 + 2E_6}{72} = \frac{P(\tau)}{72},
+\end{align*}
+and applying $D = \frac{1}{2\pi i}\frac{d}{d\tau}$ to $E_2 = 1 - 24\sum_{n\ge 1}\sigma_1(n) q_\tau^n$ yields~\eqref{eq:P-ramanujan}. (The algebraic identities are also machine-checked in Lean~4 as \lean{ramanujan\_cusp\_inflection} and \lean{cuspPoly\_vieta\_factorization}; see Section~\ref{sec:formal-open}.)
+
+(ii) By~\eqref{eq:Fk-SL2}, $\tau^{-6}P(-1/\tau) = \prod_{k=1}^3(F_k + \xi)$ with $\xi = \frac{6}{\pi i\tau}$. Using $\sum F_k = 3E_2$ and $\sum_{j<k} F_j F_k = 3(E_2^2 - E_4)$ gives~\eqref{eq:P-S-law} (machine-checked as \lean{cuspPoly\_\allowbreak depth3\_\allowbreak anomaly}).
+
+(iii) On $\tau = iT$, $q_\tau = e^{-2\pi T} > 0 \implies P(iT) < 0$. On $\tau = \frac{1}{2} + iT$, $E_2 \in \R$ and $X_3 = \overline{X_2} \notin \R$ imply $F_2 F_3 = |E_2 + X_2|^2 > 0$, reducing $P = 0$ to $F_1 = 0$, whose unique root $\Tcusp$ was proved in Paper~8. For $\im\tau \ge 2.5$, $|q_\tau| \le e^{-5\pi} < 1.51\times 10^{-7}$ and $\sigma_1(n) \le n^2$ yield $\sum_{n\ge 2} n^2\sigma_1(n)|q_\tau|^{n-1} < 3\times 10^{-6} < 1$, so $P(\tau) \neq 0$ for all $\im\tau \ge 2.5$. On the compact domains $\Fcal \cap \{\im\tau \le 2.5\}$, $[0,1]\times[0.356, 2.5]$, and $[0,1]\times[0.350, 2.5]$, computer-assisted argument-principle winding integrals (with $\min_{\partial\Fcal}|P| > 2.6\times 10^{-4}$) evaluate to $0$, $0$, and $1$ (with $N(F_1) = 1$ and $N(F_2 F_3) = 0$) to accuracy $7.7\times 10^{-26}$. Finally $|1 - (\frac{1}{2}+iT)^{-1}| = 1$ for all $T > 0$, and $\Tcusp \in (\frac{1}{2\sqrt{3}}, \frac{1}{2})$ places $\tcusp^{\Fcal}$ on the left arc $|\tau| = 1$ of $\partial\Fcal$, where $j \in (0, 1728)$.
+\end{proof}
+
+\subsection{Exact Picard--Fuchs ODEs on the \texorpdfstring{$s = -1$}{s = -1} and \texorpdfstring{$s = 0$}{s = 0} slices}
+
+Fix a smooth lattice $\Lambda$ ($\Delta \neq 0$). On the $s = -1$ slice of $\Mfive(\tau)$ with odds parameter $c := c_q = \frac{q}{1-q}$ and any homology cycle $\gamma \in H_1(E_\tau \setminus \{\pm p\}; \Z)$ ($\wp(p) = -c$, $\omega_\gamma := \frac{1}{2}\oint_\gamma du$, $\eta_\gamma := -\frac{1}{2}\oint_\gamma \wp(u)\,du$, with $\omega_{\gamma_{\mathrm{res}}} = \eta_{\gamma_{\mathrm{res}}} = 0$), the 3rd-kind period is
+\begin{equation}\label{eq:Pi-Jc}
+  \Pi_\gamma(-1, q; \tau) = \oint_\gamma \frac{\wp(u)}{(1-q)\wp(u) + q}\,du = \frac{2\omega_\gamma - c\,J_\gamma(c)}{1 - q}, \qquad J_\gamma(c) := \oint_\gamma \frac{du}{\wp(u) + c}.
+\end{equation}
+Set $P_3(c) := f(-c) = -4c^3 + g_2 c - g_3 = -4\prod_{k=1}^3(c + e_k)$, $Q_3(q) := (1-q)^3 P_3(\frac{q}{1-q}) = -4\prod_{k=1}^3((1-e_k)q + e_k)$ (whose roots are the three $2$-torsion walls $q_k = \frac{-e_k}{1-e_k}$), and $U(q) := (1-q)Q_3(q)$.
+
+\begin{theorem}[Exact Picard--Fuchs ODEs at $s = -1$; {\rm [PROVED]} + {\rm [PROVED (computer-assisted)]}, {\rm [NUMERICAL]} to $10^{-45}$]\label{thm:pf-odes}
+For every smooth elliptic curve $E_\tau$ ($\Delta \neq 0$) and every cycle $\gamma \in H_1(E_\tau \setminus \{\pm p\}; \Z)$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(In $c = c_q$; {\rm [PROVED]}):} $J_\gamma(c)$ obeys the exact 1st-order inhomogeneous ODE
+  \begin{equation}\label{eq:Jc-1st}
+    P_3(c)\,J_\gamma'(c) + \frac{1}{2} P_3'(c)\,J_\gamma(c) = 4(\eta_\gamma - c\,\omega_\gamma),
+  \end{equation}
+  and $\operatorname{span}_\C\{J_A, J_B, J_{\mathrm{res}}\}$ is the exact solution space of the minimal 4-singularity 3rd-order Fuchsian ODE (Fuchs sum $= 6$, zero apparent singularities, zero logarithms):
+  \begin{equation}\label{eq:Jc-3rd}
+    P_3(c)\,J'''(c) + \frac{5}{2} P_3'(c)\,J''(c) + 2 P_3''(c)\,J'(c) + \frac{1}{2} P_3'''(c)\,J(c) = 0,
+  \end{equation}
+  with local exponents $\{-\frac{1}{2}, 0, 1\}$ at each $-e_k$ and $\{1, \frac{3}{2}, 2\}$ at $\infty$, where $J_{\mathrm{res}}(c) = \frac{2\pi i}{\sqrt{P_3(c)}}$.
+  \item \emph{(Directly in $q$; {\rm [PROVED]} + {\rm [PROVED (computer-assisted)]}):} $\Pi_\gamma(q) := \Pi_\gamma(-1, q; \tau)$ satisfies
+  \begin{equation}\label{eq:Pi-1st}
+    q\,U(q)\,\Pi_\gamma'(q) + \left(\frac{1}{2} q\,U'(q) - U(q)\right)\Pi_\gamma(q) = (1-q)\bigl(2g_3(1-q) - g_2 q\bigr)\omega_\gamma - 4q^2\eta_\gamma,
+  \end{equation}
+  and eliminating $(\omega_\gamma, \eta_\gamma)$ produces a 3rd-order homogeneous Fuchsian ODE $\sum_{j=0}^3 c_j(q)\Pi^{(j)}(q) = 0$ with leading coefficient $c_3(q) = 2q^3(1-q)((g_2+4g_3)q - 4g_3)Q_3(q)$, seven regular singularities $\{q_1, q_2, q_3, 1, 0, q_{\mathrm{app}}, \infty\}$ ($q_{\mathrm{app}} := \frac{4g_3}{g_2+4g_3}$, Fuchs sum $= 15$), non-logarithmic exponents $\{-\frac{1}{2}, 0, 1\}$ at $q_1, q_2, q_3, 1$, apparent exponents $\{0,1,2\}$ at $0$, $\{0,1,3\}$ at $q_{\mathrm{app}}$, $\{1,2,3\}$ at $\infty$, and residue solution $\Pi_{\mathrm{res}}(q) = -\frac{2\pi i\,q}{\sqrt{U(q)}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Writing $y = \wp(u) + c$, the Weierstrass ODEs $\wp'' = 6\wp^2 - \frac{g_2}{2}$ and $\wp'^2 = 4\wp^3 - g_2\wp - g_3$ yield the exact de Rham reduction identity
+\[
+  \frac{d}{du}\!\left(\frac{\wp'(u)}{\wp(u) + c}\right) = 2\wp(u) + 2c + \frac{P_3'(c)}{2(\wp(u) + c)} - \frac{P_3(c)}{(\wp(u) + c)^2}.
+\]
+Integrating around $\gamma$ kills the exact left-hand side and gives~\eqref{eq:Jc-1st}. Applying $\frac{d^2}{dc^2}$ kills the linear right-hand side $4(\eta_\gamma - c\omega_\gamma)$ and produces~\eqref{eq:Jc-3rd}. At a simple root $c_0 = -e_k$, the indicial equation $\rho(\rho-1)(\rho + \frac{1}{2}) = 0$ has roots $\{-\frac{1}{2}, 0, 1\}$, and integrating $\frac{d}{dc}(\sqrt{P_3}J_\gamma) = \frac{4(\eta_\gamma - c\omega_\gamma)}{\sqrt{P_3}}$ in powers of $\sqrt{c - c_0}$ shows $J_A, J_B$ are holomorphic across $-e_k$ (zero logarithms). At $\infty$, $J \sim c^{-\mu}$ yields $2(\mu-1)(\mu-2)(2\mu-3) = 0$, matching $J_\gamma = \frac{2\omega_\gamma}{c} + \frac{2\eta_\gamma}{c^2} + O(c^{-3})$ and $J_{\mathrm{res}} \sim c^{-3/2}$. Legendre's relation $\omega_1\eta_3 - \omega_3\eta_1 = -\frac{i\pi}{2} \neq 0$ ensures $\{J_A, J_B, J_{\mathrm{res}}\}$ spans the 3-dimensional solution space.
+
+(ii) Substituting $J_\gamma(c) = \frac{2\omega_\gamma - (1-q)\Pi_\gamma(q)}{c}$ into~\eqref{eq:Jc-1st} cancels the $c^3\omega_\gamma$ terms identically; changing variables via $c = \frac{q}{1-q}$ and $U(q) = (1-q)^4 P_3(c)$ yields~\eqref{eq:Pi-1st}. Dividing by $-4q^2$, differentiating to kill $\eta_\gamma$, dividing by $\frac{d}{dq}(\frac{(1-q)(2g_3(1-q)-g_2 q)}{-4q^2}) = \frac{(g_2+4g_3)q - 4g_3}{4q^3}$, and differentiating once more yields the 3rd-order ODE with leading coefficient $c_3(q)$. Exact symbolic algebra confirms $\Pi_{\mathrm{res}} = -2\pi i q/\sqrt{U}$ is annihilated and verifies every indicial polynomial (including $Q_3 \mid (2c_2 - 5c_3')$).
+\end{proof}
+
+We now turn to the $s = 0$ critical Box--Cox slice ($\omega_{0, \pm 1/2; \tau} = \wp(u)^{\pm 1/2}\,du$), which Paper~7 \cite{louderback-paper7} showed lifts to the bielliptic genus-$2$ curve $C_{0, 1/2} : y^2 = 4z^6 - g_2 z^2 - g_3$ and descends to the companion elliptic curve $E'_\tau : Y^2 = x(4x^3 - g_2 x - g_3)$ with invariants
+\begin{align}\label{eq:companion-inv}
+  g_2(E'_\tau) &= \frac{g_2^2}{12}, &
+  g_3(E'_\tau) &= \frac{g_2^3 - 54 g_3^2}{216}, \nonumber\\
+  \Delta(E'_\tau) &= \frac{g_3^2\,\Delta(E_\tau)}{16}, &
+  j(E'_\tau) &= \frac{j(E_\tau)^2}{4\bigl(j(E_\tau) - 1728\bigr)}.
+\end{align}
+
+\begin{theorem}[Logistic Belyi map, Gauss quadratic Picard--Fuchs pullback, and generic non-isogeny of $E'_\tau$; {\rm [PROVED]} + {\rm [NULL]}, {\rm [NUMERICAL]} to $10^{-49}$]\label{thm:belyi-companion}
+Define inverse $j$-coordinates $x := \frac{1728}{j(E_\tau)}$ and $x' := \frac{1728}{j(E'_\tau)}$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact logistic Belyi map; {\rm [PROVED]}):} The companion map $\phi(j) = \frac{j^2}{4(j-1728)}$ is identically the $r = 4$ logistic/Chebyshev map
+  \begin{equation}\label{eq:logistic-belyi}
+    x' = 4x(1 - x),
+  \end{equation}
+  a degree-$2$ Belyi cover $\Pbb^1_x \to \Pbb^1_{x'}$ ramified strictly over $x' \in \{1, \infty\}$ ($j' \in \{1728, 0\}$, with double preimages $j = 3456$ and $j = 0$) and unramified over $x' = 0$ ($j' = \infty$, with simple preimages $j = \infty, 1728$).
+  \item \emph{(Gauss quadratic Picard--Fuchs ODE; {\rm [PROVED]}):} On $|x| < \frac{1}{2}$ ($|j| > 3456$), the normalized period $\Om(E'_\tau) := \frac{\omega(E'_\tau)}{\pi}(12 g_2(E'_\tau))^{1/4} = \frac{\omega(E'_\tau)}{\pi} g_2(E_\tau)^{1/2}$ satisfies
+  \begin{equation}\label{eq:gauss-quad-pf}
+    {}_2 F_1\!\left(\frac{1}{12},\frac{5}{12};1;\frac{1728}{j(E'_\tau)}\right) = {}_2 F_1\!\left(\frac{1}{12},\frac{5}{12};1;4x(1-x)\right) = {}_2 F_1\!\left(\frac{1}{6},\frac{5}{6};1;\frac{1728}{j(E_\tau)}\right),
+  \end{equation}
+  solving the 2nd-order hypergeometric Picard--Fuchs ODE
+  \begin{equation}\label{eq:pf-ode-companion}
+    x(1 - x)\,\Om''(x) + (1 - 2x)\,\Om'(x) - \frac{5}{36}\,\Om(x) = 0,
+  \end{equation}
+  with exponents $\{0,0\}$ at $x = 0, 1$, $\{\frac{1}{6}, \frac{5}{6}\}$ at $x = \infty$, and full projective monodromy $\PSL_2(\Z)$. On rectangular lattices $\tau = iT$ ($T > T_{3456} \approx 1.25355$, $j > 3456$), $g_3(E'_\tau) < 0$, so the short holomorphic half-period is imaginary:
+  \[
+    |\omega_3(E'_\tau)| = \frac{\pi}{\sqrt{g_2(E_\tau)}}\,{}_2 F_1\!\left(\frac{1}{6},\frac{5}{6};1;\frac{1728}{j(E_\tau)}\right), \qquad \tau_{\Fcal}(E'_\tau) = i\,\frac{\omega_1(E'_\tau)}{|\omega_3(E'_\tau)|}.
+  \]
+  \item \emph{(Generic non-isogeny; {\rm [PROVED]} + {\rm [NULL]}):} For generic $\tau \in \Hbb$, $E'_\tau$ is \emph{not} isogenous to $E_\tau$ ({\rm [NULL]} for modularity/isogeny), with transcendental imaginary shift
+  \begin{equation}\label{eq:tau-shift}
+    q_{\tau_{\Fcal}(E'_\tau)} = 4 q_\tau + O(q_\tau^2) \iff \tau_{\Fcal}(E'_\tau) = \tau - \frac{i\ln 4}{2\pi} + O(q_\tau) \qquad (\im\tau \to +\infty).
+  \end{equation}
+  We have $E'_\tau \cong_\C E_\tau$ uniquely at $j \in \{0, 2304\}$, and $j(E'_\tau) = 1728$ uniquely at $j = 3456$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Substituting $j = 1728/x$ into $\phi(j)$ gives $x' = \frac{1728}{j'} = 4x(1-x)$ (machine-checked over any field in Lean~4 as \lean{invJ\_companionJ\_eq\_logisticMap}). Critical points are $x = \frac{1}{2}$ ($j = 3456 \mapsto j' = 1728$) and $x = \infty$ ($j = 0 \mapsto j' = 0$).
+
+(ii) Using $E_4(\tau)^{1/4} = {}_2 F_1(\frac{1}{12},\frac{5}{12};1;\frac{1728}{j})$ and $(12 g_2(E'_\tau))^{1/4} = g_2(E_\tau)^{1/2}$, Gauss's quadratic transformation ${}_2 F_1(\alpha,\beta;\alpha+\beta+\frac{1}{2};4x(1-x)) = {}_2 F_1(2\alpha,2\beta;\alpha+\beta+\frac{1}{2};x)$ at $(\alpha,\beta) = (\frac{1}{12},\frac{5}{12})$ ($\alpha+\beta+\frac{1}{2} = 1$) gives~\eqref{eq:gauss-quad-pf} and~\eqref{eq:pf-ode-companion}. Under pullback by $x' = 4x(1-x)$, the parabolic monodromies $T$ and $S T S^{-1}$ around the unramified preimages $x = 0, 1$ of $j' = \infty$ generate $\PSL_2(\Z)$ since $T(STS^{-1})T = S$. As $\tau = iT \to i\infty$, $E_4, E_6 \to 1$, so $g_2^3 - 54 g_3^2 = \frac{\pi^{12}}{1728\omega_1^{12}}(E_4^3 - 2E_6^2) < 0$ for all $j > 3456$, forcing $\tau_{\mathrm{real}}(E'_\tau) \in i(0,1)$ and identifying $|\omega_3(E'_\tau)|$ as the holomorphic period.
+
+(iii) Every $N$-isogeny ($N \ge 2$) cuts out a symmetric modular curve $\Phi_N(j, j') = 0$ of bidegree $(\psi(N), \psi(N))$ ($\psi(N) \ge 3$), whereas $j' = \phi(j)$ has bidegree $(2, 1)$ and therefore cannot lie inside any $\Phi_N = 0$. Independently, $j(\tau) = q_\tau^{-1} + 744 + O(q_\tau)$ gives $j' = \frac{1}{4}q_\tau^{-1} + O(1)$, yielding~\eqref{eq:tau-shift}. Solving $\phi(j) = j$ gives $j(3j - 6912) = 0 \implies j \in \{0, 2304\}$.
+\end{proof}
+
+\subsection{Maass--Shimura differential geometry of the Legendre circle}
+
+On $\Lambda_\tau = \Z + \tau\Z$ ($y := \im\tau > 0$), the $s = 1$ Legendre circle $\Ccal_{\Lambda_\tau} = \{\alpha \in \C : |\alpha - G_2^*(\tau)| = R(\tau)\}$ of Paper~7 has center and radius
+\begin{equation}\label{eq:legendre-circle}
+  G_2^*(\tau) = \frac{\pi^2}{3}\,\widehat{E}_2(\tau) = \frac{\pi^2}{3}\left(E_2(\tau) - \frac{3}{\pi y}\right), \qquad R(\tau) = \frac{\pi}{y} = \frac{2\pi i}{\tau - \bar\tau},
+\end{equation}
+transforming with bi-weights $(2,0)$ and $(1,1)$. Recall the modular differential operators $D_\tau := \frac{1}{2\pi i}\partial_\tau$, Maass--Shimura raising $\delta_k := D_\tau - \frac{k}{4\pi y}$, Serre derivative $\partial_k := D_\tau - \frac{k}{12} E_2$, Maass lowering $L_k := -2iy^2\partial_{\bar\tau}$, raising $R_k := 2i\partial_\tau + \frac{k}{y}$, and Laplacian $\Delta_k := -R_{k-2} L_k$ \cite{zagier2008}.
+
+\begin{theorem}[Maass--Shimura architecture of the Legendre circle and $\widehat{P}(\tau)$; {\rm [PROVED]}, {\rm [NUMERICAL]} to $10^{-50}$]\label{thm:maass-legendre}
+On $\Hbb$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item $\partial_{\bar\tau} G_2^* = \partial_\tau R = -\partial_{\bar\tau} R = \frac{i}{2\pi} R(\tau)^2$ and $\partial_{\bar\tau}(G_2^*(\tau) + R(\tau)) = 0$ (holomorphy of the rightmost point $G_2^* + R = 2\eta_1(\Lambda_\tau) = \frac{\pi^2}{3} E_2(\tau)$).
+  \item $G_2^*(\tau)$ is a weight-$2$ harmonic Maass form with constant shadow $\pi$, and $R(\tau)$ is a hyperbolic eigenfunction: $L_2(G_2^*) = \pi$, $\Delta_2(G_2^*) = 0$, $\Delta_0(R) = -2 R$.
+  \item On weight-$k$ forms, $(D_\tau, \delta_k, \partial_k)$ obey the exact operator triangle
+  \[
+    D_\tau - \delta_k = \frac{k}{4\pi^2} R(\tau), \qquad \delta_k - \partial_k = \frac{k}{4\pi^2} G_2^*(\tau), \qquad D_\tau - \partial_k = \frac{k}{12} E_2(\tau).
+  \]
+  \item Maass--Shimura raising replaces $E_2 \mapsto \widehat{E}_2$ identically in~\eqref{eq:ramanujan-ode} and~\eqref{eq:P-ramanujan}:
+  \begin{align}\label{eq:Phat}
+    \delta_2(\widehat{E}_2) &= \frac{\widehat{E}_2^2 - E_4}{12}, \nonumber\\
+    72\,\delta_4\delta_2(\widehat{E}_2) &= \widehat{P}(\tau) := \widehat{E}_2^3 - 3 E_4 \widehat{E}_2 + 2 E_6 = \prod_{k=1}^{3}\bigl(\widehat{E}_2(\tau) + X_k(\tau)\bigr).
+  \end{align}
+  Unlike $P(\tau)$, $\widehat{P}(\tau)$ is a strictly $\SL_2(\Z)$-invariant almost-holomorphic modular form of weight~$6$ whose zeros characterize lattices where a $2$-torsion wall $-e_k$ lands at the center $G_2^*(\Lambda)$; in particular $\widehat{P}(i) = 0$ identically (since $\widehat{E}_2(i) = E_6(i) = 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Using $\partial_\tau y = -\frac{i}{2}$ and $\partial_{\bar\tau} y = \frac{i}{2}$, direct differentiation of~\eqref{eq:legendre-circle} proves (i)--(iii) immediately. For (iv),
+\[
+  \delta_2(\widehat{E}_2) = \left(D_\tau - \frac{1}{2\pi y}\right)\!\left(E_2 - \frac{3}{\pi y}\right) = \frac{E_2^2 - E_4}{12} - \frac{E_2}{2\pi y} + \frac{3}{4\pi^2 y^2} = \frac{\widehat{E}_2^2 - E_4}{12}.
+\]
+Applying $\delta_4$ via $\delta_4(E_4) = \partial_4(E_4) + \frac{1}{3}\widehat{E}_2 E_4 = \frac{\widehat{E}_2 E_4 - E_6}{3}$ yields~\eqref{eq:Phat}. Strict modularity follows from modularity of $\widehat{E}_2, E_4, E_6$, and at $\tau = i$, $E_2(i) = \frac{3}{\pi} \implies \widehat{E}_2(i) = 0$ and $E_6(i) = 0 \implies \widehat{P}(i) = 0$.
+\end{proof}
+
+\subsection{Hecke correspondences and 2-torsion wall modular geometry}
+
+For a lattice $\Lambda$ and prime $p$, let $C_0, \dots, C_p \subset E_\Lambda[p]$ be the $p + 1$ cyclic subgroups of order $p$, with index-$p$ superlattices $\widetilde{\Lambda}_j := \Lambda + C_j$ and $p$-isogenies $\phi_j : E_\Lambda \to E_{\widetilde{\Lambda}_j}$. Define the geometric Hecke trace on the $(s, u, q)$ differential family of $\Msixmod$ by
+\begin{equation}\label{eq:Tp-geo}
+  (T_p^{\mathrm{geo}}\omega_{s,q})_\Lambda(u) := \sum_{j=0}^{p} \phi_j^*\,\omega_{s,q;\,\widetilde{\Lambda}_j}(u) = \left(\sum_{j=0}^{p} \Phi'_{s,q;\,\widetilde{\Lambda}_j}(u)\right)du.
+\end{equation}
+
+\begin{theorem}[Unique Hecke closure at $s = +1$ vs.\ universal obstruction for $s \neq 1$; {\rm [PROVED]} + {\rm [NULL]}, {\rm [NUMERICAL]} to $10^{-49}$--$10^{-60}$]\label{thm:hecke-closure}
+Let $\Lambda \subset \C$ be a smooth lattice and $p$ any prime.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Weierstrass $p$-isogeny trace identity; {\rm [PROVED]}):} For all $u \notin \frac{1}{p}\Lambda$,
+  \begin{equation}\label{eq:wp-hecke-sum}
+    \sum_{j=0}^{p} \wp(u;\,\widetilde{\Lambda}_j) = p\,\wp(u;\,\Lambda) + p^2\,\wp(pu;\,\Lambda), \qquad \sum_{P \in E_\Lambda[p]\setminus\{O\}} \wp(P;\,\Lambda) = 0.
+  \end{equation}
+  \item \emph{(Exact cohomological and period closure at $s = +1$; {\rm [PROVED]}):} At $s = +1$,
+  \begin{equation}\label{eq:hecke-s1}
+    (T_p^{\mathrm{geo}}\omega_{1,q})_\Lambda(u) = (p+1)\bigl((1-q) + pq\bigr)\,\omega_{1,\,T_p\cdot q;\,\Lambda}(u) - q\,d\bigl(p\,\zeta(pu;\Lambda) - p^2\zeta(u;\Lambda)\bigr),
+  \end{equation}
+  where $h_p(u) := p\zeta(pu;\Lambda) - p^2\zeta(u;\Lambda)$ is strictly $\Lambda$-periodic and $T_p$ induces the exact M\"obius rank flow
+  \begin{equation}\label{eq:hecke-rank-flow}
+    T_p \cdot q := \frac{pq}{(1-q) + pq} \iff c_{T_p\cdot q} = p\,c_q \qquad \bigl(\text{dual sublattice: } c_{T_p^{\mathrm{sub}}\cdot q} = p^{-1} c_q\bigr).
+  \end{equation}
+  Hence in $H^1_{\mathrm{dR}}(E_\Lambda)$ and on all periods ($\gamma = A, B$), $\Pi_\gamma(T_p^{\mathrm{geo}}\omega_{1,q;\Lambda}) = (p+1)((1-q)+pq)\,\Pi_\gamma(1, T_p\cdot q; \Lambda)$.
+  \item \emph{(General $s$-period Hecke formula; {\rm [PROVED]}):} On $\Lambda_\tau$, for every $s \neq 0$,
+  \begin{multline}\label{eq:hecke-general-s}
+    \Pi_A(T_p^{\mathrm{geo}}\omega_{s,q;\tau}) = \bigl((1-q) + q p^{2s}\bigr)^{1/s}\,\Pi_A(s, q^{(p)}; p\tau) \\
+    + \sum_{k=0}^{p-1} \Pi_A\!\left(s, q; \frac{\tau+k}{p}\right), \qquad c_{q^{(p)}} := p^{2s} c_q.
+  \end{multline}
+  \item \emph{(Universal Hecke non-closure for $s = -1$ and $s \neq 1$; {\rm [PROVED]} + {\rm [NULL]}):} At $s = -1$, $(T_p^{\mathrm{geo}}\omega_{-1,q})_\Lambda$ explodes to a degree-$2p(p+1)$ Hecke pole divisor $D_p(q) = \sum_{j=0}^p \phi_j^*([\tilde p_j] + [-\tilde p_j])$. Even on the scalar $A$-period alone, no rescaling $(A, \mu)$ can satisfy $\Pi_A(T_p^{\mathrm{geo}}\omega_{-1,q;\tau}) = A\,\Pi_A(-1, q'; \tau)$ ($c_{q'} = \mu c_q$), obstructed at $c^{-2}$ by the strictly positive Hecke eigenvalue gap
+  \begin{equation}\label{eq:hecke-gap}
+    \frac{p(1 + p^3)}{p(p+1)} - \frac{(p+1)^2}{4} = \frac{3(p - 1)^2}{4} > 0 \qquad (\forall p \ge 2),
+  \end{equation}
+  and by non-modularity of the $c^{-5/2}$ coefficient $p^5 g_2(p\tau) + \sum_{k=0}^{p-1} g_2(\frac{\tau+k}{p})$. For all $s \neq 1$, branch/pole divisors multiply by $p(p+1)$, so $s = +1$ is the unique Hecke-closed slice.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For each $C_j$, Liouville's theorem yields
+\[
+  \wp(u;\widetilde{\Lambda}_j) = \wp(u;\Lambda) + \sum_{P\in C_j\setminus\{O\}}\bigl(\wp(u+P;\Lambda) - \wp(P;\Lambda)\bigr).
+\]
+Summing over $j = 0, \dots, p$ partitions $E_\Lambda[p]\setminus\{O\}$ and yields $(p+1)\wp(u) + p^2\wp(pu) - \wp(u) - S_p(\Lambda)$, where $S_p(\Lambda) := \sum_{P\in E_\Lambda[p]\setminus\{O\}}\wp(P;\Lambda)$ is a holomorphic weight-$2$ modular form for $\SL_2(\Z)$ (its cusp constant term cancels as $\frac{p^2-1}{3} - \frac{p^2-1}{3} = 0$), hence $S_p \equiv 0$ since $M_2(\SL_2(\Z)) = 0$.
+
+(ii) Under $u \mapsto u + 2\omega_k$, $h_p(u+2\omega_k) = p(\zeta(pu) + 2p\eta_k) - p^2(\zeta(u) + 2\eta_k) = h_p(u)$, and $-h_p'(u) = p^2\wp(pu) - p^2\wp(u)$, so $p\wp(u) + p^2\wp(pu) = p(p+1)\wp(u) - h_p'(u)$. Substituting into~\eqref{eq:Tp-geo} at $s = +1$ yields~\eqref{eq:hecke-s1}--\eqref{eq:hecke-rank-flow}.
+
+(iii) Since $\wp(u; \frac{1}{p}\Lambda_{p\tau}) = p^2\wp(pu; \Lambda_{p\tau})$, changing variables $v = pu$ on $[0, 1]$ gives the $j = \infty$ term of~\eqref{eq:hecke-general-s}, while the $p$ lattices $\Lambda_{(\tau+k)/p}$ share $A$-period $[0,1]$.
+
+(iv) Expanding~\eqref{eq:Jc-1st} as $c \to \infty$ on $\Lambda_\tau$ gives $(1-q)\Pi_A(-1,q;\Lambda_\tau) = \frac{\pi}{\sqrt{c}} - \frac{2\eta_1}{c} - \frac{g_2}{12 c^2} + \frac{\pi g_2}{8 c^{5/2}} + O(c^{-3})$. Applying~\eqref{eq:hecke-general-s} at $s = -1$ multiplies these four coefficients by $2p$, $p(p+1)$ (via $T_p E_2 = (p+1)E_2$), $p(1+p^3)$ (via $T_p E_4 = (1+p^3)E_4$), and $p^5 g_2(p\tau) + \sum_{k=0}^{p-1} g_2(\frac{\tau+k}{p})$. Matching the $c^{-1/2}$ and $c^{-1}$ terms forces $A/\sqrt{\mu} = 2p$ and $A/\mu = p(p+1) \implies \mu^{-1} = \frac{(p+1)^2}{4}$, leaving the nonzero gap~\eqref{eq:hecke-gap} against $p(1+p^3)/(p(p+1)) = p^2 - p + 1$.
+\end{proof}
+
+Finally, we record the $\Gamma(2)$ modular geometry of the three $s = -1$ $2$-torsion walls $q_k(\tau) := \frac{-e_k(\tau)}{1 - e_k(\tau)}$ ($c_{q_k} = -e_k$).
+
+\begin{theorem}[$\Gamma(2)$ cross-ratio, $\SL_2(\Z)$ cocycle equivariance, and trajectories of $2$-torsion walls; {\rm [PROVED]}, {\rm [NUMERICAL]} to $10^{-50}$]\label{thm:twotorsion-walls}
+Fix canonical gauge $\kappa := \frac{\pi^2}{12\omega_1^2}$ ($\kappa = \frac{\pi^2}{3}$ on $\Lambda_\tau$; $\kappa = \frac{\pi^2}{12}$ on $\omega_1 = 1$), so $e_k(\tau) = \kappa X_k(\tau)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact $\Gamma(2)$ cross-ratio and wall ratios):} With $\lambda(\tau) = \vartheta_2(\tau)^4/\vartheta_3(\tau)^4$, the cross-ratio with $q = 1$ and the odds ratios $c_{q_j}/c_{q_k}$ are strict weight-$0$ $\Gamma(2)$ modular functions independent of $\kappa$:
+  \begin{align}\label{eq:wall-cr}
+    \CR(1, q_3; q_1, q_2) &= \frac{c_{q_2} - c_{q_3}}{c_{q_1} - c_{q_3}} = \lambda(\tau), \nonumber\\
+    \frac{c_{q_2}(\tau)}{c_{q_3}(\tau)} &= \frac{1 - 2\lambda(\tau)}{1 + \lambda(\tau)}, \qquad
+    \frac{c_{q_1}(\tau)}{c_{q_3}(\tau)} = \frac{\lambda(\tau) - 2}{1 + \lambda(\tau)}.
+  \end{align}
+  \item \emph{($\SL_2(\Z)$ cocycle equivariance):} On $\Lambda_\tau$, under the $s = -1$ modular M\"obius action $\gamma\cdot_{-1} q := \frac{q(c\tau+d)^{-2}}{(1-q)+q(c\tau+d)^{-2}}$, the 3-sheeted wall divisor $\{q_1, q_2, q_3\} \subset \Msixmod$ is strictly $\SL_2(\Z)$-equivariant:
+  \begin{equation}\label{eq:wall-equiv}
+    \gamma\cdot_{-1} q_k(\gamma\tau) = q_{\sigma_\gamma(k)}(\tau) \qquad \bigl(\forall\gamma \in \SL_2(\Z),\; \sigma_\gamma \in S_3 \cong \SL_2(\Z)/\Gamma(2)\bigr),
+  \end{equation}
+  fixed sheetwise by $\Gamma(2)$, with $T$ swapping $q_2 \leftrightarrow q_3$ and $S$ swapping $q_1 \leftrightarrow q_3$.
+  \item \emph{(Real trajectories, poles, and rhombic complementarity):}
+  \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+    \item Along $\tau = iT$: as $T \to +\infty$, $q_1 \to \frac{-2\kappa}{1-2\kappa}$ and $q_2, q_3 \to \frac{\kappa}{1+\kappa}$ with $q_3 - q_2 \sim \frac{48\kappa}{(1+\kappa)^2} e^{-\pi T}$; at $T = 1$, $q_2(i) = 0$; $q_2$ passes through $\infty$ at $e_2(i T_2^*) = 1$ ($T_2^* \approx 0.73863$ in $\omega_1 = 1$ gauge); as $T \to 0^+$, all three walls converge to $q = 1$.
+    \item Along $\tau = \frac{1}{2} + iT$: $q_1$ passes through $\infty$ at $e_1(\frac{1}{2}+i T_1^*) = 1$ ($T_1^* \approx 0.65234$); at the rotated square $\tau = \frac{1+i}{2}$, $q_1 = 0$ while $q_2, q_3$ lie on the critical circle $|q - \frac{1}{2}| = \frac{1}{2}$; for $T \in (0, \frac{1}{2})$, $q_1(\tau) \in (0, 1)$ obeys the exact complementarity law with Paper~4's $s = 1$ bijectivity wall $q_{\max}(\tau) = \frac{1}{1 - e_1(\tau)}$,
+    \begin{equation}\label{eq:rhombic-comp}
+      q_1(\tau) + q_{\max}(\tau) = \frac{-e_1(\tau)}{1 - e_1(\tau)} + \frac{1}{1 - e_1(\tau)} \equiv 1,
+    \end{equation}
+    and as $T \to 0^+$ all three walls again converge to $q = 1$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The M\"obius map $q \mapsto c_q = \frac{q}{1-q}$ sends $(1, q_3, q_1, q_2) \mapsto (\infty, -e_3, -e_1, -e_2)$ and preserves cross-ratios, yielding $\CR(1, q_3; q_1, q_2) = \frac{e_2-e_3}{e_1-e_3} = \lambda(\tau)$; substituting $X_1 = \vartheta_3^4(2-\lambda)$, $X_2 = \vartheta_3^4(2\lambda-1)$, $X_3 = -\vartheta_3^4(1+\lambda)$ gives the ratios in~\eqref{eq:wall-cr}. (ii) Since $e_k(\gamma\tau) = (c\tau+d)^2 e_{\sigma_\gamma(k)}(\tau)$, the odds parameter of $\gamma\cdot_{-1} q_k(\gamma\tau)$ equals $(c\tau+d)^{-2}(-e_k(\gamma\tau)) = -e_{\sigma_\gamma(k)}(\tau) = c_{q_{\sigma_\gamma(k)}(\tau)}$. (iii) Follows from $S$-inversion $e_k(iT) = -T^{-2} e_{\sigma_S(k)}(i/T)$, rhombic inversion $e_1(\frac{1}{2}+iT) = -(2T)^{-2} e_1(\frac{1}{2}+\frac{i}{4T})$, $|\frac{\mp ir}{1\mp ir} - \frac{1}{2}| = \frac{1}{2}$, and direct addition in~\eqref{eq:rhombic-comp}. (All algebraic identities of (i)--(iii) are machine-checked over arbitrary fields in Lean~4; see Table~\ref{tab:lean-part1}.)
+\end{proof}

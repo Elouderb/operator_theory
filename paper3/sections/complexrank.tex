@@ -29,38 +29,57 @@ a second-strip analogue under
 Write $\mathbf A=\mathbf A_{a,b}$ for the germ at $q=\tfrac12$ of $q\mapsto\Aq(a,b)$ together
 with its complete analytic continuation in $q\in\C$ in the sense of Weierstrass, and
 $\mathbf M=\mathbf M_{a,b}$ for its second-strip counterpart; a point is a \emph{singularity of
-$\mathbf A$} if some germ of $\mathbf A$ fails to continue there. The expression
+$\mathbf A$} if some germ of $\mathbf A$ fails to continue there. We also write
+\[
+  \mathcal{V}_{a,b} := \bigl\{(q,y) \in (\C\setminus\{0\})\times\C :
+  (\alq(q)\,y)e^{\alq(q)\,y} = z_A(q)\bigr\}
+\]
+for the full analytic curve cut out by the exponentiated defining identity. The expression
 $\W(z_A(q))/\alq$ is a \emph{labelling} of one sheet of $\mathbf A$, not the same thing as
-$\mathbf A$ --- and that difference is the subject of this section.
+$\mathbf A$, and $\mathbf A$ itself is a single irreducible component of $\mathcal{V}_{a,b}$
+--- distinctions that drive the dichotomy below.
+
+Note that the Moebius map $\alq(q) = (1-q)/q = 1/q - 1$ extends holomorphically to the Riemann
+sphere $\widehat{\C}\setminus\{0\}$ with $\alq(\infty) = -1 \neq 0$, so $z_A$ and $z_M$ are
+holomorphic on $\widehat{\C}\setminus\{0\}$.
 
 % Source: complex_rank.md Thm. 2.1 (branch points), Cor. 2.2 and Rem. 2.3 (M-analogue).
 \begin{theorem}\label{thm:branchpts}
-Let $a,b>0$. Then $z_A$ is holomorphic on $\C\setminus\{0\}$, has an essential singularity at
-$q=0$, and has exactly one zero, a simple zero at $q=1$; and $z_A(q)=-1/e$ if and only if
-$q=q_k$ for some $k\in\mathbb Z$, where
+Let $a,b>0$. Then $z_A$ is holomorphic on $\widehat{\C}\setminus\{0\}$, has an essential
+singularity at $q=0$, and has exactly one zero, a simple zero at $q=1$; and $z_A(q)=-1/e$ if
+and only if $q=q_k$ for some $k\in\mathbb Z$, where
 \begin{equation}\label{eq:branch}
   q_k=q_k(a,b)=\frac{s}{\,s+\W_k\!\bigl(-\tfrac{s}{ep}\bigr)\,},
 \end{equation}
-the $q_k$ being pairwise distinct, finite, and contained in $\C\setminus\{0,1\}$. Under
-\eqref{eq:transfer} the second-strip branch points are
-$q^M_k=p/\bigl(p+\W_k(-p/(e\,a^{b}))\bigr)$, again pairwise distinct and different from $0$ and
-$1$, and all finite unless $b\ln a=p-1$, which occurs only for $b<1$ or at $(a,b)=(1,1)$; for
-$b<1$ exactly one of them escapes to $q=\infty$, and at $(1,1)$ the two branches $k=0,-1$
-collide there.
+the $q_k$ being finite, contained in $\C\setminus\{0,1\}$, and pairwise distinct except that
+$q_0 = q_{-1} = q^{*} := s/(s-1)$ when $(a,b)\in\lociA$. Under \eqref{eq:transfer},
+$z_M(q)=-1/e$ in $\widehat{\C}\setminus\{0\}$ if and only if
+$q = q^M_k := p/\bigl(p+\W_k(-p/(e\,a^{b}))\bigr) \in \widehat{\C}\setminus\{0,1\}$, again
+pairwise distinct except that $q^M_0 = q^M_{-1} = q^{M*} := p/(p-1)$ when $(a,b)\in\lociB$; all
+$q^M_k$ are finite unless $b\ln a = p-1$, which occurs only for $b<1$ or at $(a,b)=(1,1)$. When
+$b<1$ and $b\ln a = p-1$ (off $\lociB$), exactly one $q^M_k$ lies at $\infty\in\widehat{\C}$
+(corresponding to $\alq(\infty)=-1$), and at $(1,1)\in\lociB$ the double point
+$q^{M*} = q^M_0 = q^M_{-1}$ lies at $\infty\in\widehat{\C}$.
 \end{theorem}
 
 \begin{proof}
-As $\alq$ is holomorphic on $\C\setminus\{0\}$ with a simple pole at $0$ and a simple zero at
-$1$, and $pe^{\alq s}$ never vanishes, $z_A$ vanishes only at $q=1$, simply; at $q=0$,
-$e^{\alq s}$ is unbounded on $(0,\varepsilon)$ and tends to $0$ on $(-\varepsilon,0)$, so the
-singularity is essential. Putting $u=\alq s$, \eqref{eq:usub} makes $z_A=-1/e$ equivalent to
-$ue^u=-s/(ep)=:\zeta\neq0$, whose solution set is the pairwise distinct $\W_k(\zeta)$
-\cite{corless1996}; the Moebius map $q=s/(s+u)$ gives \eqref{eq:branch} and injectivity of
-$k\mapsto q_k$. Here $q_k=\infty$ would force $p=e^{\,s-1}$, impossible since
-$\ln p\le s-2$; $q_k=0$ would force $\W_k(\zeta)=\infty$; $q_k=1$ would force $\zeta=0$. Under
-\eqref{eq:transfer} finiteness asks $b\ln a\neq p-1$, and $\ln a\le a-1$ gives
-$b\ln a-p+1\le1-b$: impossible for $b>1$, forcing $a=1$ when $b=1$, and occurring for $b<1$,
-e.g.\ at $b=\tfrac12$ with $\ln a=a-2$.
+As $\alq$ is holomorphic on $\widehat{\C}\setminus\{0\}$ with a simple pole at $0$, a simple
+zero at $1$, and $\alq(\infty)=-1$, and $pe^{\alq s}$ never vanishes, $z_A$ vanishes only at
+$q=1$, simply; at $q=0$, $e^{\alq s}$ is unbounded on $(0,\varepsilon)$ and tends to $0$ on
+$(-\varepsilon,0)$, so the singularity is essential. Putting $u=\alq s$, \eqref{eq:usub} makes
+$z_A=-1/e$ equivalent to $ue^u=-s/(ep)=:\zeta\neq0$, whose solution set is
+$\{\W_k(\zeta):k\in\mathbb Z\}$; these are pairwise distinct except at $\zeta = -1/e$, where
+$\W_0(-1/e) = \W_{-1}(-1/e) = -1$ and all other $\W_k(-1/e)$ are distinct from $-1$ and from
+one another \cite{corless1996}. Since $\zeta = -1/e \iff p = s \iff (a,b)\in\lociA$, the
+Moebius bijection $q=s/(s+u)$ gives \eqref{eq:branch} and the stated distinctness. Here
+$q_k=\infty$ would force $u = -s$ (i.e.\ $\alq=-1$), hence $p=e^{\,s-1}$, impossible since
+$\ln p = \ln a + \ln b \le (a-1)+(b-1) = s-2 < s-1$; $q_k=0$ would force $\W_k(\zeta)=\infty$;
+$q_k=1$ would force $\zeta=0$. Under \eqref{eq:transfer}, $q^M_k = \infty$ occurs iff
+$z_M(\infty) = -a^b e^{-p} = -1/e$, i.e.\ $b\ln a = p-1$; since $\ln a \le a-1$ gives
+$b\ln a - p + 1 \le 1-b$, this is impossible for $b>1$, forces $a=1$ when $b=1$ (where
+$\zeta_M = -1/e$ so $q^M_0 = q^M_{-1} = \infty$), and occurs for $b<1$, e.g.\ at $b=\tfrac12$
+with $\ln a = a-2$ (where $p \neq 1$ and hence $a^b = e^{p-1} \neq p$, so $(a,b)\notin\lociB$
+and a unique branch $k\in\{0,-1\}$ gives $\W_k(\zeta_M)=-p$).
 \end{proof}
 
 Since $-s/(ep)=-\tfrac1e(\tfrac1a+\tfrac1b)$, the Lambert argument in \eqref{eq:branch} is
@@ -99,11 +118,19 @@ $r_0(a,b):=\min\{\delta/M,\,s/4\}$.
       there, and every $q_k$ with $|w(q_k)|\le r_0(a,b)$ --- all but finitely many, by
       Theorem \ref{thm:accumulation} --- lies in it and is therefore not a singularity of this
       germ, its branching taking place on another sheet.
-\item $q=0$ is a non-isolated singular point of the complete function $\mathbf A$: every
-      punctured disc about $0$ contains infinitely many $q_k$, so the projection of the Riemann
-      surface is a branched covering over any such disc and the monodromy group is infinite. It
-      is not a natural boundary in the strict sense: the principal germ continues
-      holomorphically through $0$, and $\{0\}$ is a point, not a curve.
+\item Assume $(a,b)\notin\lociA$. Then every $q_k$ ($k\in\mathbb Z$) is a genuine branch point
+      of the complete analytic function $\mathbf A$, $q=0$ is a non-isolated singular point of
+      $\mathbf A$ (every punctured disc about $0$ contains infinitely many branch points
+      $q_k$, so the projection of the Riemann surface is a branched covering over any such
+      disc), and the monodromy group of $\mathbf A$ is infinite. Still $q=0$ is not a natural
+      boundary in the strict sense: the principal germ continues holomorphically through $0$,
+      and $\{0\}$ is a point, not a curve.
+\item If instead $(a,b)\in\lociA$, then the Weierstrass continuation $\mathbf A$ is the
+      single-valued entire constant function $y \equiv a+b = ab$, with no branch points and
+      trivial monodromy. The analytic curve $\mathcal{V}_{a,b}$ is reducible: it splits into
+      the constant component $\{y=a+b\}$ (the graph of $\mathbf A$) and a disconnected
+      non-constant component meeting it only at the node $(q^{*}, a+b)$, and the simple branch
+      points $q_k$ ($k\neq0,-1$) lie on that disconnected non-constant component.
 \end{enumerate}
 \end{theorem}
 
@@ -116,13 +143,70 @@ $T_w$ contracts $K$ and its fixed point $\lim_nT_w^{\,n}(s)$ is a locally unifor
 functions holomorphic in $w$. For real $w>0$ the same estimates hold on $K\cap\R$, so the fixed
 point is the positive solution $\Aq(a,b)$. A point of holomorphy is not a singularity.
 
-(2) Combine Theorem \ref{thm:accumulation} with the fact that each $q_k$, $k\neq0,-1$, is a
-genuine branch point (Theorem \ref{thm:monodromy}). Two generators give infiniteness: crossing
-the cut where $z_A$ meets $(-\infty,-1/e]$ continues $\W_0$ into $\W_{\mp1}$
-\cite{corless1996}, so those sheets belong to $\mathbf A$; and $z_A$ has a simple zero at $q=1$,
-so a loop about $q=1$ enclosing no $q_k$ maps to one loop about the logarithmic branch point of
-$\W$, whose monodromy shifts along the infinite chain $\cdots\leftrightarrow\W_{-1}
-\leftrightarrow\W_1\leftrightarrow\cdots$, fixing $\W_0$ \cite{corless1996}.
+(2) Suppose $(a,b)\notin\lociA$, so $\lambda := p/s \neq 1$. Let $D(a,b)$ be the connected
+component containing $(0,1)$ of $\{q\in\C\setminus\{0\} : z_A(q)\notin(-\infty,-1/e]\}$; note
+$1\in D(a,b)$ because $z_A(1)=0$. We first exhibit a simple branch point $q_{*}\in\partial D(a,b)$
+in $u$-coordinates ($u=\alq s$, $z_A=\lambda ue^u$):
+\begin{itemize}[leftmargin=*]
+\item If $\lambda > 1$, then $-1/(e\lambda)\in(-1/e,0)$ and $u_0:=\W_0(-1/(e\lambda))\in(-1,0)$.
+  As $u$ decreases along $\R$ from $+\infty$ to $u_0$, $z_A$ stays in $(-1/e,\infty)$; since
+  $p>s$ forces $a,b>1$ we have $-s < -2 < -1 < u_0$, so $(0,q_0)\subset D(a,b)$ and
+  $q_{*} := q_0 = s/(s+u_0) \in \partial D(a,b)$.
+\item If $0<\lambda<1$, then for every $u\in\mathcal R_0 := \operatorname{ran}\W_0$ one has
+  $ue^u \notin (-\infty,-1/e]$, hence
+  $z_A = \lambda ue^u \notin (-\infty,-\lambda/e]\supseteq(-\infty,-1/e]$. Thus the Moebius
+  image of $\mathcal R_0\setminus\{-s\}$ is a connected open subset of
+  $\{q\in\C\setminus\{0\} : z_A(q)\notin(-\infty,-1/e]\}$ meeting $(0,1)$, hence contained in
+  $D(a,b)$. On $\partial\mathcal R_0 = \{-\eta\cot\eta+i\eta : \eta\in(-\pi,\pi)\}$,
+  $ue^u = -\tfrac{\eta}{\sin\eta}e^{-\eta\cot\eta}$ decreases strictly from $-1/e$ to $-\infty$
+  as $\eta$ runs from $0$ to $\pi$, so there is a unique $\eta_{*}\in(0,\pi)$ with
+  $u_{*} := -\eta_{*}\cot\eta_{*} + i\eta_{*} \in \partial\mathcal R_0$ satisfying
+  $u_{*}e^{u_{*}} = -1/(e\lambda)$. Since $u_{*}\notin\R$ we have $u_{*}\neq -s$, and
+  $q_{*} := s/(s+u_{*}) \in \partial D(a,b)$ satisfies $z_A(q_{*}) = -1/e$.
+\end{itemize}
+Because $(a,b)\notin\lociA$, $q_{*}$ is a simple zero of $z_A+\tfrac1e$ (proved independently
+of (2) in Theorem~\ref{thm:monodromy}), so $z_A$ maps a small disc $B(q_{*},\delta)$
+biholomorphically onto a neighbourhood $U$ of $-1/e$. As $U\setminus(-\infty,-1/e]$ is
+connected and $B(q_{*},\delta)$ meets $D(a,b)$, its preimage in $B(q_{*},\delta)$ lies in
+$D(a,b)$ and contains a point $q_{\mathrm{near}}\in D(a,b)$ with
+$z_A(q_{\mathrm{near}})\in(-1/e,0)$. Looping once about $q_{*}$ inside $B(q_{*},\delta)$
+exchanges $\W_0(z_A)/\alq$ with $\W_{-1}(z_A)/\alq$ at $q_{\mathrm{near}}$
+(Lemma~\ref{lem:fold}), so the germ $\W_{-1}(z_A)/\alq$ at $q_{\mathrm{near}}$ belongs to
+$\mathbf A$.
+
+Next, every branch of $\W$ continues analytically along any path in $\C\setminus\{0,-1/e\}$:
+$g(w)=we^w$ has $g'(w)=(1+w)e^w\neq0$ off $w=-1$, and along any smooth path $z(t)$ in
+$\C\setminus\{0,-1/e\}$ any lift obeys $w'=\frac{w}{1+w}\frac{z'}{z}$, preventing finite-time
+blowup since $|w/(1+w)|\le 2$ for $|w|\ge 2$. Choose a small disc $B(1,\varepsilon)\subset D(a,b)$
+on which $z_A$ is univalent (as $q=1$ is a simple zero), pick
+$q_{\mathrm{base}}\in B(1,\varepsilon)\setminus\{1\}$, and join $q_{\mathrm{near}}$ to
+$q_{\mathrm{base}}$ by a path $\beta\subset D(a,b)\setminus\{1\}$. Along $\beta$,
+$\W_0(z_A)/\alq$ continues to $\W_0(z_A)/\alq$ at $q_{\mathrm{base}}$; by uniqueness of
+analytic continuation backward along $\beta$, the distinct germ $\W_{-1}(z_A)/\alq$ at
+$q_{\mathrm{near}}$ must arrive at $q_{\mathrm{base}}$ as some non-principal sheet
+$\W_{j_0}(z_A)/\alq$ ($j_0\neq 0$). Looping repeatedly about $q=1$ inside
+$B(1,\varepsilon)\setminus\{1\}$ maps to loops about the logarithmic branch point $z=0$ of
+$\W$, whose monodromy fixes $\W_0$ and shifts transitively along the doubly infinite chain
+$\cdots\leftrightarrow\W_{-2}\leftrightarrow\W_{-1}\leftrightarrow\W_1\leftrightarrow\W_2\leftrightarrow\cdots$
+\cite{corless1996}. Hence the monodromy group of $\mathbf A$ is infinite, and \emph{every}
+sheet $\W_j(z_A)/\alq$ ($j\in\mathbb Z$) at $q_{\mathrm{base}}$ belongs to $\mathbf A$.
+Finally, for any $k\in\mathbb Z$, continuing from $q_{\mathrm{base}}$ along a path in
+$\C\setminus(\{0,1\}\cup\{q_j:j\in\mathbb Z\})$ to a point $p_k$ near $q_k$ with
+$z_A(p_k)\in(-1/e,0)$ induces a bijection on the full fibre $\{\W_j(z_A)/\alq:j\in\mathbb Z\}$,
+so the two colliding germs $\W_0(z_A)/\alq$ and $\W_{-1}(z_A)/\alq$ at $p_k$ belong to
+$\mathbf A$; since $q_k$ is simple (Theorem~\ref{thm:monodromy}), they swap around $q_k$,
+making every $q_k$ a branch point of $\mathbf A$. By Theorem~\ref{thm:accumulation}, $q_k\to0$,
+so $q=0$ is a non-isolated singular point of $\mathbf A$.
+
+(3) On $\lociA$, putting $C:=a+b=ab$, the constant $y\equiv C$ solves
+$\alq y+\ln y = \alq C+\ln C$ for every $q\in\C\setminus\{0\}$ and agrees with $\Aq(a,b)$ on
+$(0,1)$ by uniqueness; the Weierstrass continuation of a constant germ is the constant $C$ on
+all of $\C$, with no branch points and trivial monodromy. Near $q^{*}$, Theorem~\ref{thm:monodromy}
+shows that the two local solutions of $(\alq y)e^{\alq y}=z_A(q)$ are two distinct
+single-valued holomorphic germs ($y\equiv C$ and a non-constant germ $y_-$) crossing at
+$(q^{*},C)$ without exchanging sheets; thus $\mathcal{V}_{a,b}$ is reducible, with $\{y=C\}$
+disconnected as a Riemann surface from the non-constant component that carries the simple
+branch points $q_k$ ($k\neq0,-1$).
 \end{proof}
 
 \begin{remark}\label{rem:notlabel}
@@ -144,14 +228,13 @@ $u=0$ to $q=1$, $u=+\infty$ to $q=0$ and $u=-1$ to $q=C/(C-1)$.
 
 % Source: complex_rank.md Prop. 3.1 (germ constant), Def. 3.2, Thms. 3.3-3.4. The principal
 % domain D(a,b) is recorded in prose only; its shape statements are left to the source file.
-On $\lociA$ the identity reads $\alq y+\ln y=\alq C+\ln C$, which $y=C$ solves for every
-$q\in\C\setminus\{0\}$; since the positive solution is unique on $(0,1)$, the germ
-$\mathbf A_{a,b}$ is the constant $C$, entire in $q$. This says nothing about the other sheets
---- by Theorem \ref{thm:regular0}(2) the complete function still has infinitely many branch
-points accumulating at $q=0$ --- and what is special about $\lociA$ is the sheet through
-$(0,1)$ and the collision of $q_0$ with $q_{-1}$. Write $D(a,b)$ for the connected component
-containing $(0,1)$ of the set of $q$ at which the principal formula $\W_0(z_A(q))/\alq(q)$
-represents the germ: the domain of a labelling, not of a function. It is the Moebius image
+On $\lociA$ the identity reads $\alq y+\ln y=\alq C+\ln C$, so by Theorem~\ref{thm:regular0}(3)
+the complete analytic function $\mathbf A_{a,b}$ is the constant $C$, entire in $q$ (while the
+simple branch points $q_k$, $k\neq0,-1$, live on the disconnected non-constant component of
+$\mathcal{V}_{a,b}$). What breaks down on $\lociA$ is only the \emph{principal-branch
+labelling}. Write $D(a,b)$ for the connected component containing $(0,1)$ of the set of $q$ at
+which the principal formula $\W_0(z_A(q))/\alq(q)$ represents the germ: the domain of a
+labelling, not of a function. It is the Moebius image
 $C/(C+\mathcal R_0)$ of the range $\mathcal R_0=\operatorname{ran}\W_0$
 \textup{\cite{corless1996}}, hence simply connected, and the only feature of it used below is
 its real trace,
@@ -211,7 +294,7 @@ Since $g'(w)=(1+w)e^w$ and $g''(w)=(2+w)e^w$, $-1$ is a simple critical point, s
 $g(w)+1/e=\tfrac{e^{-1}}2(w+1)^{2}(1+h(w))$ with $h$ holomorphic, $h(-1)=0$; put
 $\chi(w)=(w+1)\sqrt{e^{-1}(1+h(w))/2}$, the root taken as $(2e)^{-1/2}$ at $w=-1$. Then
 $\chi'(-1)\neq0$, so $\chi$ is injective near $-1$ and $\psi=\chi^{-1}$ exists; as $\W$ inverts
-$g$, $\W(z)=\psi(\sigma)$ with $\sigma^{2}=z+1/e$, and the two roots give the two local
+$g$, $\W(z)=\psi(\tau)$ with $\tau^{2}=z+1/e$, and the two roots give the two local
 branches, which are $\W_0,\W_{-1}$ since those are the two real solutions for $z\in(-1/e,0)$.
 Substituting $w=-1+v$ gives $2(ez+1)=v^{2}(1+\tfrac23v+\cdots)$, the normalisation of
 \cite{corless1996}, convergent for $|z+\tfrac1e|<\tfrac1e$, which fixes $\psi'(0)=\sqrt{2e}$.
@@ -220,18 +303,22 @@ A small loop about $-1/e$ sends $\sqrt{z+1/e}$ to its negative.
 
 % Source: complex_rank.md Lem. 4.3 (critical-point criterion) and Thm. 4.4 (the dichotomy).
 \begin{theorem}\label{thm:monodromy}
-Let $a,b>0$, let $q_\bullet$ satisfy $z_A(q_\bullet)=-1/e$, let $m$ be the order of the zero of
-$z_A+\tfrac1e$ at $q_\bullet$, and let $y_\pm=\psi(\pm\sqrt{z_A+\tfrac1e})/\alq$ be the two germs
-colliding there, $\psi$ as in Lemma \ref{lem:fold}. Then $m\in\{1,2\}$, and $m=2$ holds if and
-only if $(a,b)\in\lociA$ and $q_\bullet=q^{*}=s/(s-1)$. If $m=1$, the monodromy of a small loop
-about $q_\bullet$ is the transposition $\W_0\leftrightarrow\W_{-1}$, of order $2$, and the two
+Let $a,b>0$, let $q_\bullet\in\C\setminus\{0,1\}$ satisfy $z_A(q_\bullet)=-1/e$, let $m$ be the
+order of the zero of $z_A+\tfrac1e$ at $q_\bullet$, and let
+$y_\pm=\psi(\pm\sqrt{z_A+\tfrac1e})/\alq$ be the two germs of $\mathcal{V}_{a,b}$ colliding
+there, $\psi$ as in Lemma \ref{lem:fold}. Then $m\in\{1,2\}$, and $m=2$ holds if and only if
+$(a,b)\in\lociA$ and $q_\bullet=q^{*}=s/(s-1)$. If $m=1$, the monodromy of a small loop about
+$q_\bullet$ is the transposition $\W_0\leftrightarrow\W_{-1}$, of order $2$, and the two
 solutions form one two-sheeted germ with a square-root singularity
-$y_\pm(q)=y(q_\bullet)\pm c\sqrt{q-q_\bullet}+O(q-q_\bullet)$, $c\neq0$. If $m=2$, that monodromy
-is trivial: the loop winds twice about $-1/e$ in the $z$-plane, the transposition is applied
-twice, and the two solutions are distinct single-valued holomorphic germs meeting in value at
-$q^{*}$. Hence the monodromy of $\mathbf A_{a,b}$ about $q_0,q_{-1}$ --- the only branch points
-that can fail to be simple --- is trivial if and only if $(a,b)\in\lociA$, while every $q_k$
-with $k\neq0,-1$ is simple and carries the transposition, on the locus or off it.
+$y_\pm(q)=y(q_\bullet)\pm c\sqrt{q-q_\bullet}+O(q-q_\bullet)$, $c\neq0$. If $m=2$, that
+monodromy is trivial: the loop winds twice about $-1/e$ in the $z$-plane, the transposition is
+applied twice, and the two solutions are distinct single-valued holomorphic germs meeting in
+value at $q^{*}$ (namely the constant $y_+\equiv C$ and a non-constant germ $y_-$).
+Combined with Theorem~\ref{thm:regular0}: off $\lociA$, every $q_k$ ($k\in\mathbb Z$) is a
+simple branch point of $\mathbf A_{a,b}$ carrying the order-$2$ transposition; on $\lociA$, the
+monodromy of $\mathbf A_{a,b}$ is trivial both locally at $q^{*}=q_0=q_{-1}$ and globally (as
+$\mathbf A_{a,b}\equiv C$ is entire), while every $q_k$ with $k\neq0,-1$ is simple and carries
+the transposition on the disconnected non-constant component of $\mathcal{V}_{a,b}$.
 \end{theorem}
 
 \begin{proof}
@@ -240,9 +327,9 @@ so $z_A$ has a critical point at a branch point iff $p=s$, that is on $\lociA$, 
 $q^{*}$. There $\tfrac{d^{2}}{du^{2}}(ue^{u})|_{u=-1}\neq0$, so the zero has order exactly $2$;
 off $\lociA$, $z_A'(q_k)=0$ would force $z_A(q_k)=-p/(es)\neq-1/e$, so every $q_k$ is simple.
 Writing $z_A+\tfrac1e=\kappa_m(q-q_\bullet)^{m}(1+\cdots)$: for $m=1$ a small loop sends
-$\sigma\mapsto-\sigma$, a swap inherited by $y_\pm$ with
-$c=\psi'(0)\sqrt{\kappa_1}/\alq(q_\bullet)$; for $m=2$, $\sigma$ is holomorphic up to sign, each
-germ is single-valued and the loop returns it, its $z$-image winding twice about $0$.
+$\tau\mapsto-\tau$, a swap inherited by $y_\pm$ with
+$c=\psi'(0)\sqrt{\kappa_1}/\alq(q_\bullet)$; for $m=2$, $\tau$ is holomorphic up to sign, each
+germ is single-valued and the loop returns it, its $z$-image winding twice about $-1/e$.
 \end{proof}
 
 % Source: complex_rank.md Thm. 4.5 (winding-number form), Rem. 4.5a, Cor. 4.6 (M-analogue),
@@ -250,8 +337,8 @@ germ is single-valued and the loop returns it, its $z$-image winding twice about
 \begin{theorem}\label{thm:winding}
 Let $\Omega\subseteq\C$ be simply connected with $0,1\notin\Omega$ and
 $|z_A(q)+\tfrac1e|<\tfrac1e$ for all $q\in\Omega$, and put $B:=\{q\in\Omega:z_A(q)=-1/e\}$. Then
-on $\Omega\setminus B$ the colliding solutions are $\psi(\pm\sigma)/\alq$ with
-$\sigma^{2}=z_A+\tfrac1e$, and for every loop $\gamma\subset\Omega\setminus B$ the monodromy on
+on $\Omega\setminus B$ the colliding solutions are $\psi(\pm\tau)/\alq$ with
+$\tau^{2}=z_A+\tfrac1e$, and for every loop $\gamma\subset\Omega\setminus B$ the monodromy on
 $\{y_+,y_-\}$ is $(\W_0\,\W_{-1})^{N(\gamma)}$, where
 \[
   N(\gamma)=\sum_{q_\bullet\in B}\operatorname{ord}_{q_\bullet}\!\bigl(z_A+\tfrac1e\bigr)\,
@@ -262,30 +349,43 @@ branch point swaps, and a loop about the double branch point on $\lociA$ returns
 \end{theorem}
 
 \begin{proof}
-$\sigma$ is single-valued along $\gamma$ exactly when the enclosed zeros of $z_A+\tfrac1e$ have
+$\tau$ is single-valued along $\gamma$ exactly when the enclosed zeros of $z_A+\tfrac1e$ have
 even total multiplicity, which by the argument principle is $n(z_A\circ\gamma,-1/e)$, $z_A$
 being holomorphic on $\Omega$ since $0\notin\Omega$. Simple connectivity makes $N$ depend only
 on the homology class; $\psi$ is single-valued and $\alq$ non-vanishing since $1\notin\Omega$.
 \end{proof}
 
 \begin{remark}\label{rem:bothpoints}
-The hypothesis $|z_A+\tfrac1e|<1/e$ is not vacuous: it is what stops the theorem covering a loop
-about \emph{both} simple branch points of a pair, since a simply connected $\Omega$ containing
-such a loop contains $[q_0,q_{-1}]$. It holds at $(2,3)$, $(2,5)$, $(1.5,4)$, $(1.7,4.1)$ and
-fails at $(10,10)$, where the conclusion is nevertheless observed numerically, the loop
-returning with $|\Delta|=2.4\cdot10^{-30}$ and measured winding number $2$; that observation is
-not a proof. Whether the weaker hypothesis that $\gamma$ avoids enclosing $q=1$ suffices is
-open; see \S\ref{sec:open}.
+The hypothesis $|z_A+\tfrac1e|<\tfrac1e$ is not vacuous: when $p>s$ (so $q_0<q_{-1}$ are real),
+$z_A$ attains its minimum $-p/(es)$ on $[q_0,q_{-1}]$ at the critical point
+$q_{\mathrm{crit}}=s/(s-1)$ ($\alq=-1/s$). If $s<p<2s$ --- as at $(2,3)$, $(2,5)$, $(1.5,4)$
+and $(1.7,4.1)$ --- then $[q_0,q_{-1}]\subset\{|z_A+\tfrac1e|<\tfrac1e\}$, so a thin tubular
+neighbourhood $\Omega$ of $[q_0,q_{-1}]$ is admissible and covers a loop about both $q_0$ and
+$q_{-1}$. If instead $p\ge 2s$ --- as at $(10,10)$ --- then with $c:=s/(ep)\le\tfrac{1}{2e}$
+the disc $U:=\{|w+c|<c\}$ lies in $\{\Re w>-2c\ge -1/e\}$ and avoids both $0$ and $-1/e$; since
+$g(u)=ue^u$ is an unbranched covering over $\C\setminus\{0,-1/e\}$ and $U$ is simply connected,
+every connected component of $g^{-1}(U)$ maps biholomorphically onto $U$ and contains at most
+one preimage of $-c$, so $q_0$ and $q_{-1}$ lie in \emph{disjoint} connected components of
+$\{|z_A+\tfrac1e|<\tfrac1e\}$. Even at $(10,10)$, a loop enclosing both $q_0$ and $q_{-1}$
+(and excluding $q=1$) is observed numerically to return with $|\Delta|=2.4\cdot10^{-30}$ and
+winding number $2$; that observation is not a proof. Whether the weaker hypothesis that
+$\gamma$ avoids enclosing $q=1$ suffices is open; see \S\ref{sec:open}.
 \end{remark}
 
-Under \eqref{eq:transfer} both theorems hold verbatim with $z_M$ and $\lociB$ in place of $z_A$
-and $\lociA$: the monodromy of $\mathbf M_{a,b}$ about $q^{M*}=ab/(ab-1)$ is trivial if and only
-if $(a,b)\in\lociB$ in the full sense of \S\ref{sec:prelim}, off $\lociB$ each of
-$q^{M}_{0},q^{M}_{-1}$ carries the transposition, and on $\lociB$ the germ
-$\mathbf M_{a,b}\equiv ab=a^{b}$ is constant and entire. Here the convention of
-\S\ref{sec:prelim} is load-bearing for the second time: with the upper branch of $\lociB$ alone
-the equivalence is false, since at $(4,\tfrac12)$ one has $a^{b}=ab=2$, $q^{M*}=2$, and the loop
-$|q-2|=0.10$ returns.
+Under \eqref{eq:transfer} Theorems~\ref{thm:regular0}, \ref{thm:monodromy} and~\ref{thm:winding}
+hold verbatim on $\widehat{\C}\setminus\{0\}$ with $z_M$ and $\lociB$ in place of $z_A$ and
+$\lociA$: the monodromy of $\mathbf M_{a,b}$ is trivial (both locally at
+$q^{M*}=ab/(ab-1)\in\widehat{\C}$ and globally, with $\mathbf M_{a,b}\equiv ab=a^b$ constant
+and entire) if and only if $(a,b)\in\lociB$ in the full sense of \S\ref{sec:prelim}, whereas
+off $\lociB$ every $q^{M}_{k}\in\widehat{\C}\setminus\{0,1\}$ is a simple branch point of
+$\mathbf M_{a,b}$ carrying the transposition and $\mathbf M_{a,b}$ has infinite monodromy. At
+$(a,b)=(1,1)\in\lociB$, $q^{M*}=\infty\in\widehat{\C}$ corresponds to $\alq(\infty)=-1$, and in
+the local coordinate $t=1/q$ one has $z_M+\tfrac1e = (t-1)e^{t-1}+e^{-1} = \tfrac{1}{2e}t^2 + O(t^3)$,
+a double zero just as at finite $q^{M*}$ (and similarly any $q^M_k=\infty$ with $b<1$,
+$b\ln a = ab-1$ off $\lociB$ is a simple zero of $z_M+\tfrac1e$ in $1/q$). Here the convention
+of \S\ref{sec:prelim} is load-bearing for the second time: with the upper branch of $\lociB$
+alone the equivalence is false, since at $(4,\tfrac12)$ one has $a^{b}=ab=2$, $q^{M*}=2$, and
+the loop $|q-2|=0.10$ returns.
 
 \begin{remark}\label{rem:notclaimed}
 The dichotomy has two proofs --- dynamical, the branch point being a critical point of the
@@ -294,7 +394,7 @@ structural, the germ being constant and constants having no monodromy --- and by
 \eqref{eq:usub} they are one statement from two sides: rank-monodromy is invisible exactly where
 the operation is degenerate. What is \emph{not} claimed should be equally explicit. Complex rank
 is used here only to locate singularities of a family of \emph{real} operations; no arithmetic
-is asserted for non-real $r$ and no new number system is proposed; and the monodromy group of
-$\mathbf A$ is not computed, only proved infinite, with local generators shown to include the
-transpositions of Theorem \ref{thm:monodromy}.
+is asserted for non-real $r$ and no new number system is proposed; and off $\lociA$ the
+monodromy group of $\mathbf A$ is not computed, only proved infinite, with local generators
+shown to include the transpositions of Theorem \ref{thm:monodromy}.
 \end{remark}

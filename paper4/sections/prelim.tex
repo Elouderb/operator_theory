@@ -1,0 +1,252 @@
+\section{Preliminaries: transport, quandles, and distributivity}\label{sec:prelim}
+% Source: GROUPS_ELLIPTIC_FINDINGS.md Sec. 1; ROUND5_FINDINGS.md Sec. 3;
+% Lean: Transport.lean, QuandlePath.lean, HomGmGa.lean, RankAlgebra.lean.
+
+We begin with a brief summary of Construction A from \cite{louderback2026a,louderback2026c},
+and then prove four structural facts about transported binary operations that frame the rest
+of the paper.
+
+\subsection{Construction A}
+
+For $q \in (0,1)$, set $\alq := (1-q)/q > 0$ and define the generator
+\begin{equation}\label{eq:prelim-Phiq}
+  \Phiq(x) = (1-q)x + q\ln x \qquad (x \in \Rpos),
+\end{equation}
+which extends continuously to $\Phi_0(x) = x$ and $\Phi_1(x) = \ln x$. For $q \in (0,1)$,
+$\Phiq : \Rpos \to \R$ is a strictly increasing real-analytic bijection with explicit inverse
+$\Phiq^{-1}(y) = \alq^{-1}\W(\alq\,e^{y/q})$, where $\W$ denotes the principal branch of the
+Lambert $\W$ function \cite{corless1996}. The induced first- and second-strip operations are
+\[
+  \Aq(a,b) := \Phiq^{-1}\bigl(\Phiq(a) + \Phiq(b)\bigr)
+    = \frac{1}{\alq}\W\bigl(\alq\,ab\,e^{\alq(a+b)}\bigr),
+\]
+\[
+  \Mq(a,b) := \Phiq^{-1}\bigl(b\,\Phiq(a)\bigr)
+    = \frac{1}{\alq}\W\bigl(\alq\,a^b e^{\alq ab}\bigr)
+\]
+for $a,b \in \Rpos$ (and for arbitrary $b \in \R$ in $\Mq$). On $\Rpos$, $(\Rpos,\Aq)$ is an
+abelian group with moving identity $\eq := \Phiq^{-1}(0) = \alq^{-1}\W(\alq) = e^{-\W(\alq)}$
+and group inverse $\iq(a) := \Mq(a,-1)$. The two degeneracy loci are
+\[
+  \lociA := \{(a,b) \in \Rpos^2 : a + b = ab\}, \qquad
+  \lociB := \{(a,b) \in \Rpos^2 : a^b = ab\},
+\]
+whose intersection is $\lociA \cap \lociB = \{(2,2)\}$, yielding the rank-invariant identity
+$2\,[r]\,2 = 4$ across $r \in [1,3]$ \cite{louderback2026c}.
+
+\subsection{Transport of structure and the abelian obstruction}
+
+Construction A deforms $+$ to $\times$ by conjugating addition along a family of bijections.
+A basic structural principle governs every such construction: transport changes coordinates,
+not algebraic type.
+
+% Source: GROUPS_ELLIPTIC_FINDINGS.md Sec. 1; Lean: Transport.lean.
+\begin{proposition}[Abelian obstruction]\label{prop:transport}
+Let $(G,+)$ be a magma and $L : X \xrightarrow{\sim} G$ a bijection, and define the transported
+operation $a \oplus_L b := L^{-1}(L(a) + L(b))$ on $X$.
+\begin{enumerate}[label=(\roman*)]
+\item If $(G,+)$ is commutative (respectively associative, or has left identity $0$), then
+  $(X,\oplus_L)$ is commutative (respectively associative, or has left identity $L^{-1}(0)$).
+\item If $(X,\cdot)$ is any non-commutative magma, then for every commutative magma $(G,+)$
+  and every family of bijections $\{L_t : X \xrightarrow{\sim} G\}_{t \in T}$, there is no
+  $t \in T$ with $a \cdot b = a \oplus_{L_t} b$ for all $a,b \in X$. In particular, the
+  symmetric group $S_3$ cannot be obtained by transporting a commutative addition.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), commutativity gives
+$a \oplus_L b = L^{-1}(L(a)+L(b)) = L^{-1}(L(b)+L(a)) = b \oplus_L a$;
+associativity gives
+$(a \oplus_L b) \oplus_L c = L^{-1}((L(a)+L(b))+L(c)) = L^{-1}(L(a)+(L(b)+L(c))) = a \oplus_L (b \oplus_L c)$;
+and $L^{-1}(0) \oplus_L a = L^{-1}(0 + L(a)) = a$.
+For (ii), if $a \cdot b = a \oplus_{L_t} b$ for all $a,b \in X$, then (i) implies that
+$(X,\cdot)$ is commutative, contradicting non-commutativity; in $S_3$,
+$(1\,2)(2\,3) \neq (2\,3)(1\,2)$.
+\end{proof}
+
+\subsection{The conjugation quandle at non-abelian rung~3}
+
+In the abelian ladder $(+,\times,\wedge)$, multiplication acts by endomorphisms of addition,
+and exponentiation acts by endomorphisms of multiplication when the base is fixed, while
+failing to be a group law itself. In a non-abelian group $G$, the natural rung-3 analogue is
+the conjugation quandle $x \qtr y = y^{-1} x y$. One may deform it along any
+conjugation-equivariant self-map of $G$.
+
+% Source: GROUPS_ELLIPTIC_FINDINGS.md Sec. 1; Lean: QuandlePath.lean.
+\begin{proposition}[Conjugation-equivariant quandle path]\label{prop:quandle}
+Let $G$ be a group and $\varphi : G \to G$ be conjugation-equivariant, meaning
+$\varphi(g y g^{-1}) = g\,\varphi(y)\,g^{-1}$ for all $g,y \in G$. Define
+$x \qtr_\varphi y := \varphi(y)^{-1} x \varphi(y)$.
+\begin{enumerate}[label=(\roman*)]
+\item $(G,\qtr_\varphi)$ is a quandle: it is right self-distributive,
+  $(x \qtr_\varphi y) \qtr_\varphi z = (x \qtr_\varphi z) \qtr_\varphi (y \qtr_\varphi z)$,
+  idempotent, $x \qtr_\varphi x = x$, and every right translation $x \mapsto x \qtr_\varphi y$
+  is a bijection.
+\item If $\psi : G \to G$ satisfies
+  $\psi(\varphi(y)^{-1} x \varphi(y)) = \psi(y)^{-1}\psi(x)\psi(y)$ for all $x,y \in G$, then
+  $\psi$ is a quandle morphism $(G,\qtr_\varphi) \to (G,\qtr_{\mathrm{id}})$.
+\item For every $n \in \Z$, the power map $\varphi_n(y) = y^n$ is conjugation-equivariant, and
+  $\psi = \varphi_n$ is a quandle morphism $(G,\qtr_{\varphi_n}) \to (G,\qtr_{\mathrm{id}})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Setting $g = \varphi(z)^{-1}$ in equivariance gives
+\[
+  \varphi\bigl(\varphi(z)^{-1} y \varphi(z)\bigr) = \varphi(z)^{-1} \varphi(y) \varphi(z),
+\]
+and hence
+\begin{align*}
+  (x \qtr_\varphi z) \qtr_\varphi (y \qtr_\varphi z)
+  &= \varphi(\varphi(z)^{-1} y \varphi(z))^{-1} \bigl(\varphi(z)^{-1} x \varphi(z)\bigr)
+     \varphi(\varphi(z)^{-1} y \varphi(z)) \\
+  &= \varphi(z)^{-1} \varphi(y)^{-1} \varphi(z) \varphi(z)^{-1} x \varphi(z)
+     \varphi(z)^{-1} \varphi(y) \varphi(z) \\
+  &= \varphi(z)^{-1} \bigl(\varphi(y)^{-1} x \varphi(y)\bigr) \varphi(z)
+   = (x \qtr_\varphi y) \qtr_\varphi z.
+\end{align*}
+Taking $g = y = x$ in equivariance yields $\varphi(x) = x\varphi(x)x^{-1}$, so $\varphi(x)$
+commutes with $x$ and hence $x \qtr_\varphi x = \varphi(x)^{-1} x \varphi(x) = x$. Right
+translation by $y$ has explicit two-sided inverse $x \mapsto \varphi(y) x \varphi(y)^{-1}$.
+(ii) is immediate from the definition of $\qtr_{\mathrm{id}}$.
+For (iii), $(g y g^{-1})^n = g y^n g^{-1}$ holds for every $n \in \Z$ in any group, giving
+both equivariance and the morphism identity
+$((y^n)^{-1} x y^n)^n = (y^n)^{-1} x^n y^n$.
+\end{proof}
+
+\begin{remark}
+On a Lie group with real powers $y \mapsto y^t$, Proposition~\ref{prop:quandle} gives a
+continuous path $x \qtr_t y = y^{-t} x y^t$ of quandles whose type remains isomorphic to the
+conjugation quandle for $t \neq 0$ (where $y \mapsto y^t$ is bijective), illustrating again
+that coordinate-transport paths change structure only at degenerate endpoints.
+\end{remark}
+
+\subsection{Why the algebraic rungs sit at \texorpdfstring{$q=0$ and $q=1$}{q=0 and q=1}}
+
+Geometrically, $d\Phiq = (1-q)\,dx + q\,dx/x$ is a linear pencil inside the $2$-dimensional
+space of invariant $1$-forms on the split algebraic group $\Ga \times \Gm$, which is Serre's
+generalized Jacobian of $(\mathbb{P}^1, [0]+2[\infty])$ \cite{serre1988}. An algebraic member
+of this pencil corresponds to a $1$-dimensional algebraic quotient of $\Ga \times \Gm$, and
+because $\operatorname{Hom}_{\mathrm{alg}}(\Gm,\Ga) = 0$ and
+$\operatorname{Hom}_{\mathrm{alg}}(\Ga,\Gm) = 0$, the only algebraic members are the two
+coordinate projections $q=0$ ($+$) and $q=1$ ($\times$). The following elementary polynomial
+shadow captures this rigidity over $\R$.
+
+% Source: GROUPS_ELLIPTIC_FINDINGS.md Sec. 1; Lean: HomGmGa.lean.
+\begin{proposition}[No polynomial logarithm or exponential]\label{prop:hom-gm-ga}
+Let $p \in \R[X]$ be a real polynomial.
+\begin{enumerate}[label=(\roman*)]
+\item If $p(xy) = p(x) + p(y)$ for all $x,y > 0$, then $p = 0$.
+\item If $p(x+y) = p(x)p(y)$ for all $x,y \in \R$, then $p = 0$ or $p = 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) For all $x > 0$, $p(2x) = p(x) + p(2)$. Since two polynomials agreeing on the infinite set
+$\Rpos$ are identical, $p(2X) = p(X) + p(2)$ in $\R[X]$. Comparing coefficients of $X^n$ for
+$n \ge 1$ gives $2^n c_n = c_n$, whence $c_n = 0$ because $2^n \neq 1$. Thus $p = c_0$ is
+constant, and $p(1\cdot 1) = p(1)+p(1)$ yields $c_0 = 2c_0$, so $c_0 = 0$.
+
+(ii) Setting $y = x$ gives $p(2x) = p(x)^2$ for all $x \in \R$, hence $p(2X) = p(X)^2$ in
+$\R[X]$. Taking degrees yields $\deg(p) = 2\deg(p)$, so $p = c$ is constant (with the
+convention that $p=0$ already satisfies the claim). Evaluating at $x = y = 0$ gives
+$c = c^2$, so $c \in \{0,1\}$.
+\end{proof}
+
+\subsection{Distributivity lives only between adjacent rungs}
+
+In any transported structure $L : X \xrightarrow{\sim} \R$, write
+$a \oplus_L b := L^{-1}(L(a) + L(b))$ and $a \odot_L s := L^{-1}(s\,L(a))$ ($s \in \R$).
+Then $(X,\oplus_L,\odot_L)$ is a $1$-dimensional real vector space transported along $L$, and
+no unexpected distributive laws can appear across distinct generators.
+
+% Source: ROUND5_FINDINGS.md Sec. 3; Lean: RankAlgebra.lean.
+\begin{proposition}[Generic transported distributivity and Eckmann--Hilton]\label{prop:rank-algebra}
+Let $\Phi,\Psi : X \xrightarrow{\sim} \R$ be bijections.
+\begin{enumerate}[label=(\roman*)]
+\item $(X,\oplus_\Phi,\odot_\Phi)$ satisfies the vector-space identities:
+  $(a \oplus_\Phi b) \odot_\Phi s = (a \odot_\Phi s) \oplus_\Phi (b \odot_\Phi s)$,
+  $a \odot_\Phi (s+t) = (a \odot_\Phi s) \oplus_\Phi (a \odot_\Phi t)$,
+  $(a \odot_\Phi s) \odot_\Phi t = a \odot_\Phi (ts)$, and $a \odot_\Phi 1 = a$.
+\item If $\odot_\Psi$ right-distributes over $\oplus_\Phi$, i.e.,
+  $(a \oplus_\Phi b) \odot_\Psi s = (a \odot_\Psi s) \oplus_\Phi (b \odot_\Psi s)$ for all
+  $a,b \in X$ and $s \in \R$, then $\Phi^{-1}(0) = \Psi^{-1}(0)$.
+\item If $\oplus_\Psi$ left-distributes over $\oplus_\Phi$, i.e.,
+  $a \oplus_\Psi (b \oplus_\Phi c) = (a \oplus_\Psi b) \oplus_\Phi (a \oplus_\Psi c)$ for all
+  $a,b,c \in X$, then $X$ is a subsingleton (impossible for $X = \Rpos$).
+\item If $\oplus_\Phi$ and $\oplus_\Psi$ satisfy the interchange law
+  $(a \oplus_\Psi b) \oplus_\Phi (c \oplus_\Psi d) = (a \oplus_\Phi c) \oplus_\Psi (b \oplus_\Phi d)$,
+  then $\Phi^{-1}(0) = \Psi^{-1}(0)$ and $\oplus_\Phi = \oplus_\Psi$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Apply $\Phi$ to both sides of each identity; all four reduce to ring identities in $\R$.
+
+(ii) Let $z := \Psi^{-1}(0)$, so $x \odot_\Psi 0 = z$ for every $x \in X$. Setting
+$a = b = z$ and $s = 0$ in right distributivity yields $z = z \oplus_\Phi z$. Applying $\Phi$
+gives $\Phi(z) = \Phi(z) + \Phi(z)$, hence $\Phi(z) = 0$ and $z = \Phi^{-1}(0)$.
+
+(iii) Let $e := \Phi^{-1}(0)$, so $e \oplus_\Phi e = e$. Setting $b = c = e$ in left
+distributivity gives $a \oplus_\Psi e = (a \oplus_\Psi e) \oplus_\Phi (a \oplus_\Psi e)$ for
+every $a \in X$. Applying $\Phi$ yields $\Phi(a \oplus_\Psi e) = 0$, so $a \oplus_\Psi e = e$.
+Now applying $\Psi$ gives $\Psi(a) + \Psi(e) = \Psi(e)$, so $\Psi(a) = 0$ for all $a \in X$.
+By injectivity of $\Psi$, $X$ has at most one element.
+
+(iv) Both $\oplus_\Phi$ and $\oplus_\Psi$ are unital with units $e_\Phi = \Phi^{-1}(0)$ and
+$e_\Psi = \Psi^{-1}(0)$. The classical Eckmann--Hilton argument applies directly:
+$e_\Phi = e_\Phi \oplus_\Phi e_\Phi = (e_\Phi \oplus_\Psi e_\Psi) \oplus_\Phi (e_\Psi \oplus_\Psi e_\Phi)
+= (e_\Phi \oplus_\Phi e_\Psi) \oplus_\Psi (e_\Psi \oplus_\Phi e_\Phi) = e_\Psi \oplus_\Psi e_\Psi = e_\Psi$,
+and then $a \oplus_\Phi b = (a \oplus_\Psi e_\Psi) \oplus_\Phi (e_\Psi \oplus_\Psi b)
+= (a \oplus_\Phi e_\Psi) \oplus_\Psi (e_\Psi \oplus_\Phi b) = a \oplus_\Psi b$.
+\end{proof}
+
+Applying Proposition~\ref{prop:rank-algebra} to Construction A classifies distributivity across
+the open strips completely.
+
+% Source: ROUND5_FINDINGS.md Sec. 3; Lean: RankAlgebra.lean.
+\begin{theorem}[Classification of distributivity for Construction A]\label{thm:distrib-classification}
+Let $q, q' \in (0,1)$.
+\begin{enumerate}[label=(\roman*)]
+\item $\Phi_q$ and $\Phi_{q'}$ share a zero on $\Rpos$ if and only if $q = q'$.
+\item $\Mq$ right-distributes over $A_{q'}$ on $\Rpos$, meaning
+  \[
+    \Mq\bigl(A_{q'}(a,b), s\bigr) = A_{q'}\bigl(\Mq(a,s), \Mq(b,s)\bigr)
+    \qquad (a,b > 0,\ s \in \R),
+  \]
+  if and only if $q = q'$.
+\item $\Mq$ satisfies the mixed left-distributive law
+  \[
+    \Mq(a, s+t) = \Aq\bigl(\Mq(a,s), \Mq(a,t)\bigr)
+    \qquad (a > 0,\ s,t \in \R).
+  \]
+\item $\Aq$ does not distribute over ordinary addition $+$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Suppose $\Phi_q(x) = 0 = \Phi_{q'}(x)$ for some $x > 0$. Eliminating $\ln x$ gives
+\[
+  0 = q'\Phi_q(x) - q\Phi_{q'}(x) = q'(1-q)x - q(1-q')x = (q'-q)x.
+\]
+Since $x > 0$, we obtain $q = q'$.
+
+(ii) If $q = q'$, right distributivity is Proposition~\ref{prop:rank-algebra}(i). Conversely,
+if $\Mq$ right-distributes over $A_{q'}$, then Proposition~\ref{prop:rank-algebra}(ii) gives
+$e_{q'} = e_q$, so $\Phi_q$ and $\Phi_{q'}$ share the zero $e_q > 0$, forcing $q = q'$ by (i).
+
+(iii) This is the second identity of Proposition~\ref{prop:rank-algebra}(i) for $L = \Phiq$.
+
+(iv) Suppose for contradiction that $\Aq(a, b+c) = \Aq(a,b) + \Aq(a,c)$ for all $a,b,c > 0$.
+Taking $a = b = c = 1$ and setting $y := \Aq(1,1) > 0$, we get $\Aq(1,2) = 2y$. Applying $\Phiq$
+gives $\Phiq(y) = 2\Phiq(1)$ and $\Phiq(2y) = \Phiq(1) + \Phiq(2)$. Subtracting yields
+\[
+  \Phiq(2y) - \Phiq(y) = \Phiq(2) - \Phiq(1).
+\]
+On the other hand, for every $z > 0$,
+$\Phiq(2z) - \Phiq(z) = (1-q)z + q\ln 2$.
+Comparing $z = y$ and $z = 1$ gives $(1-q)y = (1-q)\cdot 1$, whence $y = 1$ since $q < 1$.
+Then $\Phiq(1) = \Phiq(y) = 2\Phiq(1)$ forces $\Phiq(1) = 0$, contradicting
+$\Phiq(1) = 1-q > 0$.
+\end{proof}

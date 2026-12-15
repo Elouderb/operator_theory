@@ -1,7 +1,7 @@
 % !TEX program = pdflatex
 % !TEX encoding = UTF-8
 %
-% A Lambert-W deformation of adjacent hyperoperations
+% Selection, wobbles, and obstructions in Construction A
 % Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
 %
 \documentclass[10pt]{amsart}
@@ -38,6 +38,10 @@
 
 % ---------- macros (see NOTATION.md) ----------
 \newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Rpos}{\mathbb{R}_{>0}}
 \newcommand{\Phiq}{\Phi_q}
 \newcommand{\Aq}{A_q}
@@ -46,6 +50,11 @@
 \newcommand{\W}{W}
 \newcommand{\Om}{\Omega}
 \newcommand{\eq}{e_q}
+\newcommand{\lociA}{\mathcal{L}_1}
+\newcommand{\lociB}{\mathcal{L}_2}
+\newcommand{\Ltan}{L_u}
+\newcommand{\Rtan}{R_v}
+\DeclareMathOperator{\ev}{ev}
 \newcommand{\lean}[1]{\texttt{#1}}
 \newcommand{\Fq}{\mathfrak{F}_q}
 \newcommand{\Tri}{\tau}
@@ -59,32 +68,42 @@
 
 \begin{document}
 
-\title[A deformed factorial between triangular numbers and $\Gamma$]{A deformed factorial between the triangular numbers and the Gamma function:\\ a second-order Bohr--Mollerup theorem}
+\title[Selection, wobbles, and obstructions in Construction A]{Selection, wobbles, and obstructions in Construction A:\\ rank flows, the deformed factorial hierarchy, and sharp extremal windows}
 
 \author{Ethan Louderback}
 \address{}
 
 \date{August 2026}
 
-% MSC 2020: 39B22 functional equations for real functions; 33B15 Gamma and related
-% functions; 26A51 convexity of real functions; 39A06 linear difference equations;
-% 68V20 formalization of mathematics in theorem provers.
-\subjclass[2020]{Primary 39B22; Secondary 33B15, 26A51, 39A06, 68V20}
-\keywords{Gamma function, Bohr--Mollerup theorem, Krull's difference equation, higher-order convexity, deformed arithmetic, Lambert $W$ function, formal verification}
+% MSC 2020: 39B22 functional equations for real functions; 26A51 convexity of real
+% functions; 33B15 Gamma and related functions; 39A06 linear difference equations;
+% 41A15 spline approximation; 68V20 formalization of mathematics in theorem provers.
+\subjclass[2020]{Primary 39B22; Secondary 26A51, 33B15, 39A06, 41A15, 68V20}
+\keywords{hyperoperations, functional equations, Bohr--Mollerup theorem, higher-order convexity, Krull's difference equation, Bernoulli monosplines, Lambert $W$ function, formal verification}
 
 \begin{abstract}
 \input{sections/abstract}
 \end{abstract}
 
 \maketitle
+\tableofcontents
 
 \input{sections/intro}
 \input{sections/prelim}
+
+\part{Obstructions and selection on the multiplicative strip}
+\input{sections/nogo}
+\input{sections/selection}
+
+\part{The deformed factorial, higher-order hierarchy, and sharp extremal windows}
 \input{sections/main}
 \input{sections/sharpness}
 \input{sections/hierarchy}
+\input{sections/extremal}
 \input{sections/properties}
 \input{sections/forks}
+
+\part{Formal verification and open problems}
 \input{sections/formal}
 \input{sections/open}
 

@@ -1,0 +1,194 @@
+% !TEX program = pdflatex
+% !TEX encoding = ASCII
+%
+% Paper 11: Arithmetic, Primes, pi^pi Transcendence, and Complex-Dual 7D CR
+% Geometry on the 5D Master Space
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; do not redefine in section files) ----------
+% -- inherited from Papers 1-10 (house style) --
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fpbar}{\overline{\mathbb{F}}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Rnn}{\mathbb{R}_{\ge 0}}
+\newcommand{\Abb}{\mathbb{A}}
+\newcommand{\Dbb}{\mathbb{D}}
+\newcommand{\Fbb}{\mathbb{F}}
+\newcommand{\Hbb}{\mathbb{H}}
+\newcommand{\Jbb}{\mathbb{J}}
+\newcommand{\Obb}{\mathbb{O}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Sbb}{\mathbb{S}}
+\newcommand{\Tbb}{\mathbb{T}}
+\newcommand{\Phiq}{\Phi_q}
+\newcommand{\Aq}{A_q}
+\newcommand{\Mq}{M_q}
+\newcommand{\Tq}{T_q}
+\newcommand{\alq}{\alpha}
+\newcommand{\W}{W}
+\newcommand{\Om}{\Omega}
+\newcommand{\lociA}{\mathcal{L}_1}
+\newcommand{\lociB}{\mathcal{L}_2}
+\newcommand{\loci}{\mathcal{L}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Phis}{\Phi_s}
+\newcommand{\Phisq}{\Phi_{s,q}}
+\newcommand{\As}{A_s}
+\newcommand{\Ms}{M_s}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+\newcommand{\affone}{\mathfrak{aff}(1)}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+% -- Paper 8-11 geometric/modular/arithmetic/CR macros --
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Jcal}{\mathcal{J}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Qcal}{\mathcal{Q}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Ucal}{\mathcal{U}}
+\newcommand{\Vcal}{\mathcal{V}}
+\newcommand{\Ycal}{\mathcal{Y}}
+\newcommand{\Zcal}{\mathcal{Z}}
+\newcommand{\Mfive}{\mathcal{M}_5}
+\newcommand{\Msixmod}{\mathcal{M}_6^{\mathrm{mod}}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\CR}{\operatorname{CR}}
+\newcommand{\SSloc}{\mathrm{SS}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\slog}{\operatorname{slog}}
+\newcommand{\Cin}{\operatorname{Cin}}
+\newcommand{\Ci}{\operatorname{Ci}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\slk}{\operatorname{sl}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\AGM}{\operatorname{AGM}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\Bern}{\mathrm{Bern}}
+\newcommand{\tcusp}{\tau_{\mathrm{cusp}}}
+\newcommand{\Tcusp}{T_{\mathrm{cusp}}}
+\newcommand{\Ccusp}{C_{\mathrm{cusp}}}
+\newcommand{\bj}{\mathbf{j}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\bY}{\mathbf{Y}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\begin{document}
+
+\title[Arithmetic, primes, $\pi^\pi$ transcendence, and 7D CR geometry]{Arithmetic, Primes, \texorpdfstring{$\pi^\pi$}{pi\textasciicircum pi} Transcendence, and Complex-Dual 7D CR Geometry on the 5D Master Space}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+% MSC 2020:
+% Primary 39B22 (functional equations for real functions);
+% Secondary 11A07 (congruences; primitive roots; residue systems),
+% 11M06 (zeta(s) and L(s,chi)), 11F11 (holomorphic modular forms),
+% 11J81 (transcendence proofs), 11J86 (linear forms in logarithms; Baker's method),
+% 11S80 (p-adic analytic functions), 32V05 (CR structures, CR operators),
+% 53D10 (contact manifolds), 37J39 (Hamiltonian/Reeb dynamics),
+% 57K10 (knot theory), 58A20 (jets in global analysis).
+\subjclass[2020]{Primary 39B22; Secondary 11A07, 11M06, 11F11, 11J81, 11J86, 11S80, 32V05, 53D10, 37J39, 57K10, 58A20}
+\keywords{5D elliptic master space, 6D modular bundle, Jacobson circle monoids, modulo-12 elliptic atlas, Bernoulli harmonic sieve, Euler--Hadamard fold duality, primorial Borel gap-skipping, complex-Euler transcendence, Roy Strong Six Exponentials, Nesterenko's theorem, Mahler $p$-adic Gelfond--Schneider, complex unit spheres, transverse unknot, Tanaka--Webster curvature, closed Reeb orbits, 3D Legendrians, Fubini--Study curvature, dual numbers, hyperduals, generalized complex contraction}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/intro}
+\input{sections/modulo_arithmetic}
+\input{sections/primes}
+\input{sections/pi_arithmetic_synthesis}
+\input{sections/complex_sphere}
+\input{sections/cr_geometry_7d}
+\input{sections/dual_numbers}
+\input{sections/verification_open}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

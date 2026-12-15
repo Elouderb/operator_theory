@@ -1,7 +1,114 @@
-% Sources: theorems/deformed_factorial.md sec.2 (Lemmas 2.1, 2.2), sec.3 (Thm 3.1 verbatim,
-% Thm F with the hypothesis table, Rem. 3.2, Cor. 3.3, Rem. 3.4), sec.5 (Lemma 5.1, Prop. H,
-% Prop. H.3, Rem. H.1).
-\section{The deformed Bohr--Mollerup theorem}\label{sec:main}
+% Part II, Section 5.
+% Sources: theorems/deformed_factorial.md sec.0-sec.1 (Def. 0.2, Lemma 1.1, Prop. 1.2),
+% sec.2 (Lemmas 2.1, 2.2), sec.3 (Thm 3.1, Thm F with hypothesis table, Rem. 3.2,
+% Cor. 3.3, Rem. 3.4), sec.5 (Lemma 5.1, Prop. H, Prop. H.3, Rem. H.1).
+\section{The deformed factorial and the deformed Bohr--Mollerup theorem}\label{sec:main}
+
+\subsection{The deformed factorial and Krull's equation}
+
+Folding $\Aq$ over the first $n$ positive integers produces
+$\operatorname{Fold}_{\Aq}(1,\dots,n) = \Phiq^{-1}\bigl(\sum_{k=1}^{n}\Phiq(k)\bigr)$,
+interpolating the triangular numbers $\Tri(n) = n(n+1)/2$ ($q = 0$) and $n!$ ($q = 1$).
+Its real-variable interpolant is defined as follows.
+
+\begin{definition}\label{def:Fq}
+For $q \in (0,1)$ and $x > -1$, the \emph{deformed factorial} is
+\begin{equation}\label{eq:Fq}
+  \Fq(x) := \Phiq^{-1}\bigl[G_{q}(x)\bigr], \qquad
+  G_{q}(x) := (1-q)\Tri(x) + q\ln\Gamma(x+1),
+\end{equation}
+equivalently $\Fq(x) = \alq^{-1}\W\bigl(\alq\,\Gamma(x+1)e^{\alq x(x+1)/2}\bigr)$, since
+$e^{G_{q}(x)/q} = \Gamma(x+1)e^{\alq \Tri(x)}$.
+\end{definition}
+
+The interpolation problem it answers is the recurrence
+\begin{equation}\label{eq:R}
+  \mathfrak F(x+1) = \Aq\bigl(\mathfrak F(x),\,x+1\bigr) \quad (x > -1),
+  \tag{R}
+\end{equation}
+imposed on $\mathfrak F \colon (-1,\infty) \to \Rpos$, together with the normalization
+$\mathfrak F(0) = \eq$, which we call $(\mathrm N)$. Both transport through the generator.
+
+\begin{lemma}\label{lem:transport}
+Let $\mathfrak F \colon (-1,\infty) \to \Rpos$ and put $f = \Phiq \circ \mathfrak F(\cdot - 1)$,
+a function $\Rpos \to \R$. Then \eqref{eq:R} holds if and only if
+\begin{equation}\label{eq:K}
+  \Delta f(x) = \Phiq(x) \quad (x > 0), \tag{K}
+\end{equation}
+and $(\mathrm N)$ holds if and only if $f(1) = 0$; moreover $\mathfrak F \in C^{k}$ if and only
+if $f \in C^{k}$, for every $k \in \{0,1,\dots,\infty,\omega\}$.
+\end{lemma}
+
+\begin{proof}
+Apply the bijection $\Phiq$ and use $\Phiq(\Aq(a,b)) = \Phiq(a)+\Phiq(b)$:
+$f(x+2) = \Phiq(\mathfrak F(x+1)) = \Phiq(\mathfrak F(x)) + \Phiq(x+1) = f(x+1)+\Phiq(x+1)$,
+which as $x$ ranges over $(-1,\infty)$ is $\Delta f(y) = \Phiq(y)$ for $y = x+1 > 0$. The
+normalization is $\Phiq(\eq) = 0$. Regularity transfers because $\Phiq$ is a real-analytic
+diffeomorphism with nonvanishing derivative.
+\end{proof}
+
+Equation \eqref{eq:K} is Krull's difference equation \emph{with the generator as its own
+inhomogeneity}: at $q = 1$ it reads $\Delta f = \ln$, solved convexly by $\ln\Gamma$, and at
+$q = 0$ it reads $\Delta f = \mathrm{id}$, solved by $x(x-1)/2$; for $0 < q < 1$ it is a
+genuine mixture, and unlike the constant-inhomogeneity equation $\Delta F_a = \Phi(a)$ of
+Part~I, the mixture raises the order of the selection problem. We write
+$f_{q}(x) := G_{q}(x-1) = (1-q)\frac{x(x-1)}2 + q\ln\Gamma(x)$ for the generator
+coordinate of $\Fq$.
+
+\begin{proposition}\label{prop:closedform}
+Let $q \in (0,1)$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $f_{q}$ satisfies \eqref{eq:K} and $f_{q}(1) = 0$; equivalently, $\Fq$ satisfies
+    \eqref{eq:R} and $(\mathrm N)$.
+  \item $\Fq(n) = \operatorname{Fold}_{\Aq}(1,\dots,n)
+    = \Aq(\cdots\Aq(\Aq(1,2),3)\cdots,n)$ for every integer $n \ge 1$, the empty fold being
+    $\Fq(0) = \eq$.
+  \item $\Fq(1) = 1$ and $\Fq(3) = 6$, for every $q \in (0,1)$.
+  \item $\Fq$ is real-analytic on $(-1,\infty)$, strictly increasing on $[1,\infty)$, and tends
+    to $\infty$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\Delta[(1-q)\frac{x(x-1)}2] = (1-q)x$ and
+$\Delta[q\ln\Gamma](x) = q\ln\frac{\Gamma(x+1)}{\Gamma(x)} = q\ln x$ sum to $\Phiq(x)$, and
+$f_{q}(1) = q\ln\Gamma(1) = 0$; Lemma~\ref{lem:transport} transports this to \eqref{eq:R} and
+$(\mathrm N)$. (2) $\Phiq$ carries $\Aq$-folds to sums, so
+$\Phiq(\operatorname{Fold}_{\Aq}(1,\dots,n)) = \sum_{k=1}^{n}\Phiq(k)
+= (1-q)\frac{n(n+1)}2 + q\ln n! = G_{q}(n) = \Phiq(\Fq(n))$, and the empty sum is
+$0 = \Phiq(\eq)$. (3) $G_{q}(1) = (1-q) = \Phiq(1)$ and $G_{q}(3) = 6(1-q)+q\ln 6 = \Phiq(6)$,
+because $\Tri(1) = 1 = \Gamma(2)$ and $\Tri(3) = 6 = \Gamma(4)$. (4)
+$G_{q}'(x) = (1-q)(x+\frac12) + q\psi(x+1)$ has both summands positive for $x \ge 1$, since
+$\psi$ is increasing and $\psi(2) = 1-\gamma > 0$; compose with the increasing real-analytic
+$\Phiq^{-1}$. The restriction to $[1,\infty)$ is necessary for every $q \in (0,1)$: $G_{q}'$
+always has an interior zero, only its location moving, since $G_{q}'(x) \to -\infty$ as
+$x \to -1^{+}$ while $G_{q}'(1) > 0$.
+\end{proof}
+
+The candidate selection axioms for a solution $\mathfrak F$ of \eqref{eq:R}, $(\mathrm N)$,
+with coordinate $f = \Phiq \circ \mathfrak F(\cdot-1)$, are
+\[
+  \begin{array}{ll}
+    (\mathrm C_{0}) & f \text{ is eventually nondecreasing};\\
+    (\mathrm C_{1}) & f \text{ is convex on } \Rpos \text{ (the literal Bohr--Mollerup axiom)};\\
+    (\mathrm C_{1}^{\mathrm{ev}}) & f \text{ is eventually convex or eventually concave};\\
+    (\mathrm C_{2}) & f \text{ is eventually $2$-convex or eventually $2$-concave};\\
+    (\mathrm C_{2}^{[T]}) & f \text{ is $2$-convex or $2$-concave on the single interval }
+      [T,T+1].
+  \end{array}
+\]
+Theorem~\ref{thm:F} says that $(\mathrm C_{2})$ selects; Proposition~\ref{prop:G} that
+$(\mathrm C_{0})$, $(\mathrm C_{1})$ and $(\mathrm C_{1}^{\mathrm{ev}})$ do not; and
+Proposition~\ref{prop:H4} that $(\mathrm C_{2}^{[T]})$ does not, for any single $T$.
+
+\begin{remark}[the unit shift]\label{sec:rem-shift}
+The axioms above are stated for $f$ on $\Rpos$, while $\Phiq \circ \mathfrak F = f(\cdot+1)$
+lives on $(-1,\infty)$. The shift is immaterial for eventual conditions and exact for global
+ones, but it is load-bearing in Proposition~\ref{prop:G}(4): there ``increasing on $[1,\infty)$''
+is a statement about $\Phiq \circ \mathfrak F$, i.e.\ $f' > 0$ on $[2,\infty)$, and the
+corresponding statement about $f$ on $[1,\infty)$ would be false, since $f_{q}'(1) < 0$ for
+$q > 1/(1+2\gamma) \approx 0.4642$. We keep the shift explicit at every such point.
+\end{remark}
 
 \subsection{Why the order is two}
 
@@ -56,16 +163,17 @@ $\psi'(x+1) = \psi'(x)-x^{-2}$, from $\psi(x+1) = \psi(x)+1/x$.
 
 \subsection{The cited engine}
 
-The uniqueness half of Theorem~\ref{thm:F} is the following theorem of Marichal and Zena\"idi,
-quoted verbatim from \cite{marichal2024}, Theorem 1.4; the proofs are in their book
-\cite{mzbook2022}.
+The uniqueness half of Theorem~\ref{thm:F} is the following theorem of Marichal and Zena\"idi
+\cite[Thm.~1.4]{marichal2024} (where the notation $f^{p}_{n}[g]$ is introduced immediately
+above the theorem; full proofs are in their monograph \cite{mzbook2022}). Here we write
+$\R_{+} := \Rpos$ to match their notation.
 
 \begin{theorem}[Marichal--Zena\"idi]\label{sec:thm-mz}
 Let $p \ge 0$ be an integer and let $g \colon \R_{+} \to \R$ have the property that the sequence
 $n \mapsto \Delta^{p}g(n)$ converges to zero. Suppose that $f \colon \R_{+} \to \R$ is an
 eventually $p$-convex or eventually $p$-concave function satisfying $\Delta f = g$. Then $f$ is
 uniquely determined \textup{(}up to an additive constant\textup{)} by $g$ through
-$f(x) = f(1)+\lim_{n\to\infty}f^{p}_{n}[g](x)$, uniformly on bounded subsets, where
+$f(x) = f(1)+\lim_{n\to\infty}f^{p}_{n}[g](x)$, uniformly on bounded subsets of $\R_{+}$, where
 \[
   f^{p}_{n}[g](x) = \sum_{k=1}^{n-1}g(k)-\sum_{k=0}^{n-1}g(x+k)
   +\sum_{j=1}^{p}\binom xj\Delta^{j-1}g(n).

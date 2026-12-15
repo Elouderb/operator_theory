@@ -1,144 +1,201 @@
-% Sources: theorems/deformed_factorial.md sec.0-sec.2 (header, honesty paragraph), sec.9 item 5;
-% research/prior_art_round2.md Part A; research/feasibility_factorial.md sec.6; paper 1 (louderback2026).
+% Section 1. Unified introduction for Parts I and II.
+% Sources: theorems/no_go.md, theorems/wobble_selection.md, theorems/deformed_factorial.md,
+% theorems/deformed_hierarchy.md, theorems/window_sharpness.md, paper 1 (louderback2026).
 \section{Introduction}\label{sec:intro}
 
-\subsection{A deformed arithmetic and its factorial}
+\subsection{One deformation, one mechanism: recurrences and periodic wobbles}
 
-Fix a parameter $q \in [0,1]$ and set
+Fix a parameter $q \in [0,1]$ and consider the generator family
 \[
-  \Phiq(x) = (1-q)x + q\ln x \quad (x > 0), \qquad
-  \Aq(a,b) = \Phiq^{-1}\bigl(\Phiq(a) + \Phiq(b)\bigr) .
+  \Phiq(x) = (1-q)x + q\ln x \qquad (x > 0),
 \]
-The generator runs from $\Phi_0 = \mathrm{id}$ to $\Phi_1 = \ln$, so $\Aq$ runs from $a+b$ to
-$ab$; for $q \in (0,1)$ it is associative and commutative on $\Rpos$, with a neutral element
-$\eq = \W(\alq)/\alq$ that moves with $q$, where $\alq = (1-q)/q$ and $\W$ is the principal
-branch of the Lambert function \cite{corless1996}. This is \emph{Construction A} of
-\cite{louderback2026}, where the closed forms, the moving identity and the characterization of
-the generator by the invariant $2\,[r]\,2 = 4$ are proved.\footnote{These facts are
-machine-checked in the Lean development of \cite{louderback2026}: \lean{Phi\_inv},
-\lean{Phi\_A}, \lean{A\_assoc}, \lean{Phi\_e} of its \lean{Hyperops} package, whose Greek
-identifiers we transliterate.}
+together with its conjugated addition $\Aq(a,b) = \Phiq^{-1}(\Phiq(a)+\Phiq(b))$ and
+scalar action $\Mq(a,b) = \Phiq^{-1}(b\,\Phiq(a))$. As $q$ runs from $0$ to $1$, $\Phiq$
+runs from $\mathrm{id}$ to $\ln$, $\Aq$ interpolates addition and multiplication with
+moving neutral element $\eq = \W(\alq)/\alq$ ($\alq = (1-q)/q$, $\W$ the principal branch
+of the Lambert function \cite{corless1996}), and $\Mq$ interpolates multiplication and
+exponentiation. This is \emph{Construction~A} of the companion paper \cite{louderback2026},
+where its closed forms, its characterization by preservation of the degeneracy loci
+$\lociA = \{a+b = ab\}$ and $\lociB = \{a^{b} = ab\}$, and its strips from rank~$0$ to
+pentation are studied.
 
-An operation has a factorial: folding $\Aq$ over the first $n$ positive integers gives
-\[
-  \operatorname{Fold}_{\Aq}(1,\dots,n)
-  = \Aq\bigl(\cdots \Aq(\Aq(1,2),3)\cdots,n\bigr)
-  = \Phiq^{-1}\Bigl(\sum_{k=1}^{n}\Phiq(k)\Bigr),
-\]
-which at $q = 0$ is the triangular number $\Tri(n) = n(n+1)/2$ and at $q = 1$ is $n!$: an
-interpolation between the two most familiar folds of elementary arithmetic. The question of
-this note is whether it has a canonical extension to a real variable, as the factorial has in
-$\Gamma$.
+This paper investigates what happens whenever an integer recurrence built from $\Aq$ is
+extended to a real variable. In every case, applying the isomorphism $\Phiq$ transports the
+recurrence to a unit-step difference equation $\Delta f = g$ in generator coordinates,
+whose general solution carries an arbitrary $1$-periodic perturbation --- a \emph{wobble}
+--- vanishing at the integers \cite{aczel1966,kuczma1968,kcg1990}. An axiom must select
+the canonical continuation, and the analytic behaviour of that selection problem is
+governed by the inhomogeneity $g$:
+\begin{itemize}[leftmargin=1.8em,topsep=3pt]
+  \item \textbf{Part~I (constant inhomogeneity, rank~$2$).} Extending the hyperoperation
+    recursion $N(a,b+1) = \Aq(a,N(a,b))$, $N(a,1) = a$ produces $\Delta F_{a} = \Phiq(a)$,
+    a constant inhomogeneity. Taking the wobble-free scalar action $N = \Mq$ forces any
+    differentiable rank curve joining the two strips to be stationary at multiplication,
+    obstructing one-parameter rank flows; relaxing it by a $1$-periodic wobble breaks
+    stationarity, and ordinary convexity in generator coordinates on any single interval of
+    length $> 1$ suffices to kill the wobble.
+  \item \textbf{Part~II (nonconstant inhomogeneity, the deformed factorial and its
+    hierarchy).} Folding $\Aq$ over $1,\dots,n$ produces
+    \[
+      \operatorname{Fold}_{\Aq}(1,\dots,n)
+      = \Aq\bigl(\cdots\Aq(\Aq(1,2),3)\cdots,n\bigr)
+      = \Phiq^{-1}\Bigl(\sum_{k=1}^{n}\Phiq(k)\Bigr),
+    \]
+    interpolating the triangular numbers $\Tri(n) = n(n+1)/2$ ($q = 0$) and $n!$ ($q = 1$).
+    Extending $\mathfrak F(x+1) = \Aq(\mathfrak F(x),x+1)$, $\mathfrak F(0) = \eq$
+    transports to Krull's difference equation $\Delta f = \Phiq$ \emph{with the generator
+    as its own inhomogeneity}. Because $\Delta\Phiq(n) \to 1-q \neq 0$, the literal
+    Bohr--Mollerup axiom ($\Phiq$-convexity) \emph{fails} for every $q < 1$, a continuum
+    of periodic impostors opens with width proportional to $1-q$, and selection moves up
+    by one order of convexity --- a shift that persists uniformly across the entire
+    iterated fold hierarchy $\Fhier{k}$, where the sharp impostor window over \emph{all}
+    periodic profiles is governed by Bernoulli monosplines.
+\end{itemize}
+Together, Parts~I and~II form a single study of selection axioms, periodic wobbles, and
+analytic obstructions in Construction~A.
 
-\subsection{The question}
+\subsection{Overview of results}
 
-The extension problem is the recurrence
-$\mathfrak F(x+1) = \Aq(\mathfrak F(x), x+1)$ for $x > -1$, with $\mathfrak F(0) = \eq$, which
-reproduces the fold at the integers and, by itself, determines nothing: composing any solution
-with a $1$-periodic perturbation in generator coordinates gives another, as for any difference
-equation of this type \cite{aczel1966,kuczma1968,kcg1990}. An axiom must select.
-At $q = 1$ the answer is Bohr--Mollerup's: among the solutions of $f(x+1) = xf(x)$ with
-$f(1) = 1$, logarithmic convexity singles out $\Gamma$ \cite{artin1964}. The literal
-transcription of that axiom to $q < 1$ is convexity of $\Phiq \circ \mathfrak F$, and the point
-of this note is that it is \emph{false}, for every $q < 1$, while the same statement one order
-higher is true.
+\emph{Part~I: Obstructions and selection on the multiplicative strip
+\textup{(}Sections~\ref{sec:nogo}--\ref{sec:selection}\textup{)}.}
+Section~\ref{sec:nogo} analyses the junction at rank~$2$ between conjugated addition
+$A^{\Phi}$ and conjugated scaling $M^{\Psi}$. Theorem~\ref{thm:stationary} proves by nine
+lines of algebra --- with no regularity assumption on the endpoint perturbations --- that
+if a generator-strip rank curve is pointwise differentiable at $r = 2$, its tangent there
+vanishes identically. Consequently, no one-parameter rank flow whose orbit follows the
+strips can exist (Theorem~\ref{thm:nogo}): Gr\"onwall's inequality traps multiplication as
+an equilibrium, preventing the orbit from reaching exponentiation. In Construction~A's raw
+parameter the two one-sided tangents disagree (a kink), so any smooth rank clock forces
+zero junction speed and runs directly into the no-go theorem (Remark~\ref{rem:nogo-kink}).
+However, the scalar-action rule $M^{\Psi}(a,b) = \Psi^{-1}(b\Psi(a))$ is genuinely
+load-bearing: Proposition~\ref{prop:wobble-counterexample} constructs an explicit
+real-analytic continuation differing from scalar action by a $1$-periodic wobble whose rank
+curve is $C^{1}$ at $r = 2$ with nonvanishing tangent.
 
-The mechanism is visible as soon as the recurrence is transported by $\Phiq$: in the coordinate
-$f = \Phiq \circ \mathfrak F(\cdot-1)$ it becomes $f(x+1)-f(x) = \Phiq(x)$ on $\Rpos$ with
-$f(1) = 0$, Krull's difference equation \emph{with the generator as its own inhomogeneity}. The
-classical Krull--Bohr--Mollerup hypothesis on an inhomogeneity $g$ is $\Delta g(n) \to 0$; here
-$\Delta \Phiq(n) \to 1-q$, which vanishes only at $q = 1$, whereas $\Delta^{2}\Phiq(n) \to 0$ for
-every $q$. The deficiency $1-q$ raises the order of the selection problem from one to two, and it
-also measures, quantitatively, how badly the order-one axiom fails.
+Section~\ref{sec:selection} classifies the axioms that exclude this $1$-periodic wobble
+(Table~\ref{tab:selection}). Theorem~\ref{thm:bohr-mollerup} shows that $\Phi$-convexity
+or $\Phi$-concavity on \emph{any} interval of length $> 1$ selects $M^{\Phi}$
+unconditionally, and that length exactly~$1$ suffices once differentiability holds at one
+endpoint. Proposition~\ref{prop:sharpness} proves sharpness in four directions: length~$1$
+without regularity fails, every length $< 1$ fails even for real-analytic wobbles, midpoint
+convexity and the full scalar-action law fail without regularity via Hamel bases, and
+convexity of $N$ itself (rather than $\Phi\circ N$) fails outright. Complementary
+selectors are provided by Kneser-type growth of sharp exponential type $2\pi$
+(Theorem~\ref{thm:kneser}), the single doubling identity $N(a,2b) = A^{\Phi}(N(a,b),N(a,b))$
+with boundedness (Theorem~\ref{thm:doubling}), and preservation of $\lociB$ paired with
+real-analyticity in the base $a$ (Proposition~\ref{prop:locus-analytic}).
 
-\subsection{Results}
-
-That the literal transcription fails is not subtle. Proposition~\ref{prop:G} exhibits, for every
-$q \in (0,1)$ and every $\varepsilon \in \bigl(0,(1-q)/4\pi^{2}\bigr]$, a solution of the
-recurrence and normalization that agrees with $\Fq$ at every nonnegative integer, is strictly
-$\Phiq$-convex on all of $(-1,\infty)$ and strictly increasing on $[1,\infty)$, and is different
-from $\Fq$. So the Bohr--Mollerup analogue fails, order $0$ fails with it, and $p = 2$ is the
-least selecting order (Corollary~\ref{cor:least-order}); the admissible window is proportional
-to the same $1-q$, so the failure of the classical hypothesis and the failure of the classical
-conclusion are one failure, measured by one quantity.
-
-The positive half has a self-contained proof in the smooth category.
-Theorem~\ref{thm:F-selfcontained} obtains uniqueness for $C^{3}$ solutions by an elementary
-argument that is quantitative --- it bounds the oscillation of the periodic defect by
-$q/(T-1)^{2}$ when $2$-concavity is available on $[T,T+1]$ --- and that says which half of the
-dichotomy occurs: eventual $2$-convexity is impossible, so the selected solution is globally
-$2$-concave. Proposition~\ref{prop:H4} matches it with a witness, sharp up to a factor $\pi$,
-showing that the passage to $+\infty$ in the axiom is essential --- $2$-concavity on a single
-bounded interval never selects, for any interval --- in contrast with the rank-two selection
-theorem of \cite{louderback2026}, where one interval of length greater than $1$ suffices.
-
-Theorem~\ref{thm:F} organizes all of this into the deformed Bohr--Mollerup theorem: for
-$q \in (0,1)$ there is exactly one solution of the recurrence and normalization whose generator
-transform is eventually $2$-convex or eventually $2$-concave, namely
+\emph{Part~II: The deformed factorial, higher-order hierarchy, and sharp extremal windows
+\textup{(}Sections~\ref{sec:main}--\ref{sec:forks}\textup{)}.}
+Section~\ref{sec:main} introduces the deformed factorial
 \[
   \Fq(x) = \Phiq^{-1}\Bigl[(1-q)\tfrac{x(x+1)}2 + q\ln\Gamma(x+1)\Bigr]
-  = \frac1{\alq}\W\bigl(\alq\,\Gamma(x+1)e^{\alq x(x+1)/2}\bigr),
+  = \frac1{\alq}\W\bigl(\alq\,\Gamma(x+1)e^{\alq x(x+1)/2}\bigr) \qquad (x > -1)
 \]
-and no regularity, monotonicity, measurability or growth hypothesis is needed; its proof is a
-check of the hypotheses of the cited engine. Section~\ref{sec:prop} records what the object
-looks like: the sandwich between $\Tri$ and $\Gamma(\cdot+1)$, the independence of $\Fq(x)$
-from $q$ exactly at $x \in \{1,3\}$, the monotonicity in $q$ with its exact derivative, the
-endpoint degenerations, and a deformed Stirling formula with a two-sided error bound.
+and proves the deformed Bohr--Mollerup theorem (Theorem~\ref{thm:F}): for every
+$q \in (0,1)$, $\Fq$ is the unique solution of $\mathfrak F(x+1) = \Aq(\mathfrak F(x),x+1)$
+with $\mathfrak F(0) = \eq$ whose generator transform is eventually $2$-convex or
+eventually $2$-concave, with no regularity, monotonicity, measurability, or growth
+hypothesis, and it satisfies a deformed Gauss limit. The uniqueness engine is Marichal and
+Zena\"idi's higher-order Bohr--Mollerup theorem (Theorem~\ref{sec:thm-mz}) at $p = 2$. In
+the smooth category, Theorem~\ref{thm:F-selfcontained} gives an elementary, self-contained
+uniqueness proof that is quantitative --- it bounds the oscillation of the \emph{second
+derivative} of the periodic defect by $q/(T-1)^{2}$ when $2$-concavity holds on $[T,T+1]$
+(sharpened to $q/T^{2}$ in $C^{2}$, Remark~\ref{sec:rem-c2}) --- and shows that eventual
+$2$-convexity is impossible, so the selected solution is globally $2$-concave.
 
-None of this is special to the first fold. Section~\ref{sec:hier} iterates it: folding $\Aq$
-over $\Fq(1),\dots,\Fq(n)$, and again, gives a hierarchy $\Fhier{k}$ interpolating the iterated
-triangular numbers $\binom{x+k}{k+1}$ and an iterated log-gamma $e^{L_{k}}$ --- Barnes' $G$ at
-$k = 2$, the multiple gamma functions beyond, with the caveat of Section~\ref{sec:intro-notnew}
---- and the whole story repeats one order higher at each rung. Theorem~\ref{thm:hierE} is the
-resulting statement: the least selecting order is $k+1$ for every $q \in [0,1)$ and $k$ at
-$q = 1$, so the deformation raises it by exactly one at every level, uniformly in $k$. Its two
-halves are Theorem~\ref{thm:hierA}, the cited engine at $p = k+1$, and
-Theorem~\ref{thm:hierB}, an impostor with window $(1-q)/(2\pi)^{k+1}$; the technical core is
-Lemma~\ref{lem:sign}, which signs every high derivative of the iterated log-gamma --- in
-particular $\ell_{k}^{(k+1)} > 0$ on all of $\Rpos$, making the window endpoint admissible.
+Section~\ref{sec:sharp} proves that order~$2$ is sharp. Proposition~\ref{prop:G} exhibits,
+for every $q \in (0,1)$ and $0 < \varepsilon \le (1-q)/4\pi^{2}$, an explicit impostor
+$\Gimp \neq \Fq$ solving the recurrence and normalization, matching $\Fq$ at every integer
+$n \ge 0$, strictly $\Phiq$-convex on $(-1,\infty)$ and strictly increasing on $[1,\infty)$.
+Hence order~$0$ and order~$1$ both fail, making $p = 2$ the least selecting order
+(Corollary~\ref{cor:least-order}). Proposition~\ref{prop:H4} shows further that in sharp
+contrast to Part~I's Theorem~\ref{thm:bohr-mollerup}(1), $2$-concavity on any single
+bounded interval $[T,T+1]$ never selects $\Fq$, matching the quantitative oscillation
+bound up to an asymptotic factor of $\pi$.
+
+Section~\ref{sec:hier} iterates the $\Aq$-fold to build the deformed hierarchy
+$\Fhier{k} = \Phiq^{-1}\circ\bigl((1-q)P_{k} + qL_{k}\bigr)$, interpolating the iterated
+triangular numbers $P_{k}(x) = \binom{x+k}{k+1}$ and an iterated log-gamma $e^{L_{k}}$
+expressed explicitly via Hurwitz-zeta derivatives (Barnes' $G$ at $k = 2$, proved in three
+lines via the Lerch--Barnes identity from Theorem~\ref{thm:hierD}(a)). Its technical core
+is the Sign Lemma (Lemma~\ref{lem:sign}), computing every derivative $\ell_{k}^{(j)}$ for
+$j \ge k+1$ as a positive-term series and establishing $\ell_{k}^{(k+1)} > 0 >
+\ell_{k}^{(k+2)}$ on all of $\Rpos$. Combining selection at order $k+1$
+(Theorem~\ref{thm:hierA}), the $k$-convex impostor with window
+$\varepsilon \le \varepsilon_{k}^{\max}(q) := (1-q)(2\pi)^{-(k+1)}$
+(Theorem~\ref{thm:hierB}), and the classical endpoint $q = 1$ at order~$k$
+(Theorem~\ref{thm:hierD}) yields the order-shift theorem (Theorem~\ref{thm:hierE}): the
+least selecting order is $k+1$ for every $q \in [0,1)$ and $k$ at $q = 1$, uniformly in $k$.
+
+Section~\ref{sec:extremal} determines the sharp impostor window over \emph{all} $1$-periodic
+profiles, upgrading the cosine windows of Sections~\ref{sec:sharp}--\ref{sec:hier}. The
+Reduction Lemma (Lemma~\ref{lem:reduction}) shows that global $k$-convexity on $\Rpos$ and
+eventual $k$-convexity at $+\infty$ impose the exact same one-sided constraint
+$w^{(k+1)} \ge -(1-q)$ in the sense of measures. Solving this simplex variational problem
+via the periodic Bernoulli kernel yields exact sup-norm windows
+$W_{k}(q) = (1-q)\operatorname{osc}_{[0,1]}B_{k+1}/(k+1)!$ and fundamental harmonic
+windows $\widehat W_{k}(q) = 2\varepsilon_{k}^{\max}(q)$, attained uniquely in
+$\mathrm{BV}^{k}$ by Bernoulli monosplines (Theorem~\ref{thm:sharp-window}) and approached
+as a strict supremum in $C^{k+1}$ (Proposition~\ref{prop:smooth-approx}). At $k = 1$, an
+elementary chord bound gives $W_{1}(q) = (1-q)/8$ via the periodic parabola, so the cosine
+achieves exactly $4/\pi^{2}$ of the sharp window (Proposition~\ref{prop:parabola};
+Corollary~\ref{cor:closed-forms} treats general $k$). The same simplex bound yields
+Corollary~\ref{cor:unrepairable}, proving analytically that the failure of global lower-order
+convexity ($j < k$) at $k = 2$ is unrepairable over the entire admissible class for
+$q > (2+\gamma)^{-1}$.
+
+Sections~\ref{sec:prop} and~\ref{sec:forks} record the analytic properties of $\Fq$ ---
+the exact rank-invariant set $\{1,3\}$, the sandwich between $\Tri$ and $\Gamma(\cdot+1)$,
+endpoint degenerations, strict monotonicity in $q$ with exact derivative, a deformed
+Stirling formula with explicit two-sided bounds, and the non-associativity fork above
+$\Aq$ together with the divergence of naive fold-series. Finally, Part~III
+(Sections~\ref{sec:formal}--\ref{sec:open}) documents the Lean~4 formalization of both
+parts (including exact scope boundaries and a bug caught during formalization) and collects
+remaining open problems.
 
 \subsection{What is not new}\label{sec:intro-notnew}
 
-The uniqueness engine is not ours. It is Theorem 1.4 of Marichal and Zena\"idi
-\cite{marichal2024,mzbook2022} at order $p = 2$, itself a generalization of Krull
-\cite{krull1948,krull1949} and, at $p = 1$ with $g = \ln$, of Bohr--Mollerup; the existence half
-is a linear combination of two examples catalogued in their book, $g = \ln x$ with $p = 1$ and
-$g = 2x$ with $p = 2$. The phenomenon is not ours either: it is Moak's, from 1980, for Jackson's
-$\Gamma_{q}$ with base $q > 1$ (Remark~\ref{sec:rem-moak}, which carries the attribution and the
-state of our verification of it). Rassias and Trif \cite{rassias2007} is the order-two
-multiplicative case, for Barnes' $G$. The architecture --- fold a generator-conjugated product,
-then interpolate --- is not ours: it is Suyari's $q$-factorial
-$1 \otimes_{q} \cdots \otimes_{q} n$ \cite{suyari2006} and the axiomatic $q$-gamma of Niven and
-Suyari \cite{niven2009}, built on the Tsallis logarithm $\ln_{q}x = (x^{1-q}-1)/(1-q)$ and the
-associated $q$-product \cite{tsallis1988,borges2004,nivanen2003}; their identity is fixed at $1$,
-their endpoints are $a+b-1$ and $ab$, their factorial is defined on the integers before it is
-interpolated, and their $q$-gamma is characterized by axioms rather than derived from a Krull
-equation. Webster's
-$\Gamma$-type theorem \cite{webster1997} covers the present equation only at $q = 1$, its
-asymptotic hypothesis being the order-one condition that fails here. The classical
-\emph{hierarchy} is not ours: the iterated sums of $\ln$ are Barnes' $G$ \cite{barnes1900} and
-the multiple gamma functions of Vign\'eras \cite{vigneras1979}, and their characterization at
-successive orders of convexity is classical, appearing among the worked examples of
-\cite{mzbook2022}; Theorem~\ref{thm:hierD} \emph{is} that classical statement, which we prove
-from the same cited engine at $p = k$ so that nothing here rests on the attribution.
-\emph{On those two references:} both records are verified at source; Vign\'eras'
-\cite[Prop.~2.8]{vigneras1979} is the \emph{unsigned} $G$-ladder, the division form and its
-$(-1)^{p+1}$-signed convexity being Barnes', quoted from \cite[Section 5.2]{mzbook2022}. The
-Lerch--Barnes identity $\lambda_{1} = (x-1)\ln\Gamma-\ln G$ naming $\ell_{2} = \ln G(\cdot+1)$
-remains unchecked; nothing in Section~\ref{sec:hier} depends on it, the closed form of
-Definition~\ref{def:Fk} being constructed and proved from scratch.
+Several engines and precedents are borrowed and must be attributed plainly.
+In Part~I, Lemma~\ref{lem:sel-periodic} and Theorem~\ref{thm:bohr-mollerup}(1) are the
+constant-inhomogeneity case of Krull's theorem \cite{krull1948,marichal2024,mzbook2022},
+sharper only in using a single bounded interval of length $> 1$, and the complex-analytic
+criterion of Theorem~\ref{thm:kneser} is a periodic counterpart of Carlson's theorem
+\cite{boas1954}; what Part~I adds are the rank-flow obstruction at multiplication
+(Theorems~\ref{thm:stationary} and~\ref{thm:nogo}), the explicit wobble counterexample
+(Proposition~\ref{prop:wobble-counterexample}), the unit-interval endpoint refinement
+(Theorem~\ref{thm:bohr-mollerup}(2)), the failure of plain convexity
+(Proposition~\ref{prop:sharpness}(4)), and the comparative selection table.
 
-What this note adds is the family and its closed form, the reading of its recurrence as Krull's
-equation with the generator as its own inhomogeneity, the explicit convex impostor with its
-window and the resulting statement that $p = 2$ is least, the self-contained quantitative proof
-with its sharpness, and the deformed hierarchy with its order-shift theorem: an application and
-a sharpening in one worked ladder of families, not a new uniqueness theorem and not a new
-phenomenon.
+In Part~II, the uniqueness engine of Theorems~\ref{thm:F} and~\ref{thm:hierA} is not ours:
+it is Theorem~1.4 of Marichal and Zena\"idi \cite{marichal2024,mzbook2022}, generalizing
+Krull \cite{krull1948,krull1949} and Bohr--Mollerup \cite{artin1964}, and the existence
+half of Theorem~\ref{thm:F} is a linear combination of two examples catalogued in
+\cite{mzbook2022}. The order-shift phenomenon at level~$1$ is not ours either: it is
+Moak's \cite{moak1980} for Jackson's $\Gamma_{q}$ with base $q > 1$
+(Remark~\ref{sec:rem-moak}), and Rassias and Trif \cite{rassias2007} is the order-two
+multiplicative case for Barnes' $G$. The fold-then-interpolate architecture is Suyari's
+$q$-factorial \cite{suyari2006} and the axiomatic $q$-gamma of Niven and Suyari
+\cite{niven2009}, built on the Tsallis logarithm $\ln_{q}x = (x^{1-q}-1)/(1-q)$
+\cite{tsallis1988,borges2004,nivanen2003} (whose identity is fixed at $1$ and whose
+endpoints are $a+b-1$ and $ab$, without a Krull-type derivation). Webster's $\Gamma$-type
+theorem \cite{webster1997} covers our equation only at $q = 1$. The classical $q = 1$
+hierarchy is Barnes' $G$ \cite{barnes1900} and the Barnes--Vign\'eras multiple gamma
+functions \cite[Sec.~5.2]{mzbook2022}, \cite[Prop.~2.8]{vigneras1979} (both verified at
+source: Vign\'eras uses the unsigned $G$-ladder, while Barnes and \cite[Sec.~5.2]{mzbook2022}
+use the division form with $(-1)^{p+1}$-signed convexity); Theorem~\ref{thm:hierD} is that
+classical statement proved directly from Theorem~\ref{sec:thm-mz}, and yields the
+Lerch--Barnes identity $\lambda_{1}(x) = (x-1)\ln\Gamma(x)-\ln G(x)$ as an immediate
+three-line consequence. Finally, one-sided periodic extremal problems for Bernoulli
+monosplines are classical in approximation theory; what Section~\ref{sec:extremal} adds is
+the Reduction Lemma identifying the impostor problem with that variational problem, the
+self-contained derivation of the exact windows and cosine ratios, and the unrepairability
+corollary for $j < k$.
 
 \begin{remark}\label{sec:rem-qclash}
-Our $q$ is a deformation parameter of the generator, unrelated to the base $q$ of Jackson's
-$\Gamma_{q}$. For $0 < q < 1$ Jackson's inhomogeneity has $\Delta g_{q}(n) \to 0$, so Askey's
-analogue of Bohr--Mollerup for it is Krull's order-one case; the order-two phenomenon appears
-there only for base $q > 1$ \cite{moak1980}. The clash of letters is unfortunate and we flag it
-once here.
+Our $q$ is a deformation parameter of the generator $\Phiq$, unrelated to the base $q$ of
+Jackson's $\Gamma_{q}$. For $0 < q < 1$ Jackson's inhomogeneity has $\Delta g_{q}(n) \to 0$,
+so Askey's analogue of Bohr--Mollerup for it is Krull's order-one case; the order-two
+phenomenon appears there only for base $q > 1$ \cite{moak1980}. We flag this clash of
+letters once here.
 \end{remark}

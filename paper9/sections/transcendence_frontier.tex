@@ -1,0 +1,235 @@
+\section{Next-frontier \texorpdfstring{$\pi^\pi$}{pi\^{}pi} measures and elliptic Ax--Schanuel transcendence}\label{sec:transcendence}
+
+This section advances the transcendence program of Paper~5 \cite{louderback-paper5} on $\Mfive(\tau)$ and $\Msixmod$. Throughout, we separate unconditional results rigorously from results conditional on the Elliptic or Modular Schanuel Conjectures, and mark what remains open (`[OPEN]`, notably unconditional transcendence of $\pi^\pi$, $\omega_1^{\omega_1}$, and $\Tcusp$).
+
+\subsection{Unconditional simultaneous Diophantine approximation measures for \texorpdfstring{$\{\pi^\pi, M_{q_1}(\pi,\pi), M_{q_2}(\pi,\pi)\}$}{\{pi\^{}pi, M\_q1(pi,pi), M\_q2(pi,pi)\}}}
+
+In Paper~5, Hermite--Lindemann \cite{lindemann1882} showed qualitatively that for any $(a,b) \in \Rpos^2 \setminus \lociB$ (in particular $(\pi,\pi)$) and distinct $q_1 > q_2$ in $(0,1) \cap \Q$, at least one of $\{M_{q_1}(a,b), M_{q_2}(a,b), a^b\}$ is transcendental. We upgrade this to explicit unconditional simultaneous Diophantine measures. Let $P, V > 0$ with $P \neq V$ (at $(\pi,\pi)$: $P = \pi^2$, $V = \pi^\pi$), $\alq_i := \frac{1-q_i}{q_i} = \frac{N_i}{D}$ ($N_1 < N_2$), $M := N_1 N_2$, $m_1 := D N_2$, $m_2 := D N_1$, $m_3 := D(N_2 - N_1)$ (for $(q_1, q_2) = (\frac{1}{2}, \frac{1}{3})$: $M = 2, m_1 = 2, m_2 = 1, m_3 = 1$), and $y_1 := M_{q_1}(a,b)$, $y_2 := M_{q_2}(a,b)$, $y_3 := V$. Then the elimination functional
+\begin{equation}\label{eq:elim-Lambda}
+  \Lambda(z_1, z_2, z_3) := M(z_1 - z_2) + m_1\ln z_1 - m_2\ln z_2 - m_3\ln z_3
+\end{equation}
+vanishes identically at $(y_1, y_2, y_3)$.
+
+\begin{lemma}[Lipschitz--exponential perturbation bridge; {\rm [PROVED]}]\label{lem:lipschitz-bridge}
+Fix $\delta_0 \in (0, \min(\frac{|y_1-y_2|}{4}, \frac{\min y_i}{2}))$ and $(\beta_1, \beta_2, \beta_3) \in \Rpos^3$ with $\delta := \max_i |y_i - \beta_i| \le \delta_0$. Set $x := M(\beta_1 - \beta_2) \neq 0$ and $\gamma := \beta_2^{m_2}\beta_3^{m_3}\beta_1^{-m_1}$. Then $|\Lambda(\beta_1,\beta_2,\beta_3)| \le C_{\mathrm{Lip}}\delta$ and $|e^x - \gamma| \le C_{\mathrm{exp}}\delta$, where
+\begin{align*}
+  C_{\mathrm{Lip}} &:= 2M + \sum_{i=1}^3 \frac{m_i}{y_i - \delta_0}, \qquad
+  \gamma_{\max} := \frac{(y_2+\delta_0)^{m_2}(y_3+\delta_0)^{m_3}}{(y_1-\delta_0)^{m_1}}, \\
+  C_{\mathrm{exp}} &:= \gamma_{\max}\,\frac{e^{C_{\mathrm{Lip}}\delta_0} - 1}{C_{\mathrm{Lip}}\delta_0}\,C_{\mathrm{Lip}}.
+\end{align*}
+At $(M_{1/2}(\pi,\pi), M_{1/3}(\pi,\pi), \pi^\pi)$ with $\delta_0 = 0.1$, $C_{\mathrm{Lip}} < 4.3062$, $x \in (0.7398, 1.54)$, and $C_{\mathrm{exp}} < 17.36$.
+\end{lemma}
+
+\begin{proof}
+Immediate from the Mean Value Theorem on $\ln$ and convexity of $(e^t - 1)/t$ applied to $e^x - \gamma = \gamma(e^{\Lambda} - 1)$.
+\end{proof}
+
+\begin{theorem}[Self-contained Hermite--Pad\'e simultaneous rational measure; {\rm [PROVED]}]\label{thm:hermite-pade}
+Let $(y_1, y_2, y_3) = (M_{1/2}(\pi,\pi), M_{1/3}(\pi,\pi), \pi^\pi)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item For \emph{every} triple of positive rationals $\beta_i = p_i/r_i$ of height $\max_i \max(p_i, r_i) \le H$ ($H \ge 2$),
+  \begin{equation}\label{eq:hp-measure}
+    \max\Bigl(|\pi^\pi - \beta_3|,\; |M_{1/2}(\pi,\pi) - \beta_1|,\; |M_{1/3}(\pi,\pi) - \beta_2|\Bigr) > \exp(-48\,H^2\ln H)
+  \end{equation}
+  (sharpening to $\exp(-17\,H^2\ln H)$ for $H \ge 10$, asymptotic constant $2e(1.55)^2 \approx 13.0613$).
+  \item If $\operatorname{lcm}(r_1, r_2) \le V_0$ is fixed while $H \to \infty$, then $\delta > c(V_0) H^{-8 - O(1/\ln\ln H)}$ (and $\delta > c(\beta_1,\beta_2) H^{-2 - O(1/\ln\ln H)}$ when $\beta_1, \beta_2$ are fixed).
+  \item Identical self-contained bounds $\exp(-C_1 H^2\ln H)$ hold for every $(a,b) \in \Rpos^2 \setminus \lociB$ and every distinct $q_1, q_2 \in (0,1)\cap\Q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $f_n(t) := \frac{t^n(1-t)^n}{n!}$ and $I_n(x) := x^{2n+1}\int_0^1 f_n(t)e^{tx}\,dt$. Integrating by parts $2n + 1$ times yields $A_n(x) - B_n(x)e^x = (-1)^{n+1}I_n(x)$ with $A_n(x) = \sum_{m=0}^n \frac{(2n-m)!}{m!(n-m)!}x^m \in \Z[x]$ and $B_n(x) = A_n(-x)$. Eliminating $e^x$ between $n$ and $n + 1$ gives $A_n(x)B_{n+1}(x) - A_{n+1}(x)B_n(x) = 2(-1)^{n+1}x^{2n+1} \neq 0$ for $x \neq 0$. Moreover, $0 < I_k(x) \le \frac{x^{2k+1}e^x}{4^k k!}$ and $|B_k(x)| < \frac{(2k)!}{k!}e^x$ for $x > 0$.
+
+Assume $\delta \le 0.1$ (else~\eqref{eq:hp-measure} is trivial). By Lemma~\ref{lem:lipschitz-bridge}, $x = u/v \in (0, 1.55)$ with $1 \le v \le H^2$, $\gamma = A/B$ with $1 \le B \le H^4$, and $|\varepsilon| = |e^x - \gamma| \le 17.36\,\delta$. Choosing $n := \lceil 2e(0.601 H^2) + 6\ln H + 6 \rceil$, at least one $k \in \{n, n+1\}$ has $v^k(A_k(x)B - B_k(x)A) \in \Z \setminus \{0\}$, so $\frac{1}{v^k B} \le |I_k(x)| + |B_k(x)||\varepsilon|$. For $R := vx^2/4 < 0.601 H^2$, $k \ge 2eR$ and $k \ge 6\ln H + 6$ yield $v^k B |I_k(x)| \le B x e^x (eR/k)^k < 7.31 H^4 2^{-k} < \frac{1}{2}$, forcing
+\[
+  \delta > \frac{1}{34.72\, v^k B |B_k(x)|} > \frac{k!}{34.72\, H^{2k+4}(2k)!\,e^{1.55}} > \exp(-48\,H^2\ln H)
+\]
+for all $H \ge 2$ (and $17\,H^2\ln H$ for $H \ge 10$). Fixing $v \le V_0$ and choosing $k \sim \frac{\ln B}{\ln\ln B}$ yields~(ii); rescaling by $(M, m_1, m_2, m_3)$ yields~(iii).
+\end{proof}
+
+\begin{theorem}[Simultaneous algebraic approximation measure via Waldschmidt; {\rm [PROVED]} + {\rm [CITED]}]\label{thm:waldschmidt-alg}
+Let $(\beta_1, \beta_2, \beta_3) \in \Qbar_{>0}^3$ generate $K = \Q(\beta_1,\beta_2,\beta_3,q_1,q_2)$ of degree $D = [K:\Q]$ and maximum logarithmic Weil height $h = \max(1, h(\beta_i))$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item For rational ranks $q_1, q_2 \in (0,1)\cap\Q$, there is an effectively computable $C_{\mathrm{PW}}(q_1,q_2) > 0$ such that
+  \begin{multline}\label{eq:waldschmidt-meas}
+    \max\Bigl(|\pi^\pi - \beta_3|,\; |M_{q_1}(\pi,\pi) - \beta_1|,\; |M_{q_2}(\pi,\pi) - \beta_2|\Bigr) \\
+    > \exp\bigl(-C_{\mathrm{PW}}\,D^3 h(h + \ln D)\ln(eDh)\bigr).
+  \end{multline}
+  In particular, for rational approximations ($D = 1$, $h = \ln H$, $H \ge 3$), $\delta > \exp(-C_{\mathrm{PW}}(\ln H)^2\ln\ln H)$, ruling out simultaneous Liouville approximation.
+  \item For arbitrary algebraic ranks $q_1, q_2 \in (0,1)\cap\Qbar$, $\delta > \exp(-C'_{\mathrm{PW}}\,D^5 h^3(h+\ln D)\ln(eDh))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), $\Lambda(\beta_1,\beta_2,\beta_3) = x - \ln\gamma$ is an $n = 1$ inhomogeneous linear form in logarithms with nonzero algebraic constant term $x \neq 0$ (hence $\Lambda \neq 0$ by Hermite--Lindemann), $h(x) \le 2h + \ln(2M)$, and $h(\gamma) \le (m_1+m_2+m_3)h$; applying Waldschmidt \cite{waldschmidt1993,waldschmidt2000} ({\rm [CITED]}) together with Lemma~\ref{lem:lipschitz-bridge} proves~\eqref{eq:waldschmidt-meas}. For~(ii), $\Lambda = \alq_1\alq_2(\beta_1-\beta_2) + \alq_2\ln\beta_1 - \alq_1\ln\beta_2 - (\alq_2-\alq_1)\ln\beta_3 \neq 0$ (Baker \cite{baker1966}) is an $n = 3$ inhomogeneous form, to which Philippon--Waldschmidt \cite{philipponwaldschmidt1988,waldschmidt1993} ({\rm [CITED]}) applies.
+\end{proof}
+
+\subsection{Unconditional Elliptic Ax--Schanuel on \texorpdfstring{$\Enat$}{E\^{}nat} (\texorpdfstring{$s = 1$}{s = 1}) and \texorpdfstring{$J_{\tau,p}$}{J\_(tau,p)} (\texorpdfstring{$s = -1$}{s = -1})}
+
+\begin{lemma}[NVQ subgroup rigidity on $(\Enat)^N$; {\rm [PROVED]} + {\rm [CITED]}]\label{lem:nvq-subgroup}
+Let $E/\C$ be any smooth elliptic curve and $N \ge 1$. Then $(\Enat)^N$ has no vectorial quotients ($\Hom_{\mathrm{alg}}((\Enat)^N, \Ga) = 0$), every connected algebraic subgroup $H \subseteq (\Enat)^N$ mapping onto $E^N$ equals $(\Enat)^N$, and by Elliptic Ax--Schanuel for NVQ algebraic groups \cite{ax1972,bertrand2009,blazquez2021,kirby2009} ({\rm [CITED]}), if $u_1(x), \dots, u_N(x)$ are non-constant meromorphic germs that are $\End(E)$-linearly independent modulo $\C$, then
+\begin{equation}\label{eq:nvq-trdeg}
+  \trdeg_\C \C\bigl(u_1,\dots,u_N,\, \wp(u_1),\dots,\wp(u_N),\, \zeta(u_1),\dots,\zeta(u_N)\bigr) \ge 2N + 1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Any nonzero morphism $\Enat \to \Ga$ would either descend to $E \to \Ga$ (zero since $E$ is projective) or split the non-split universal vector extension $0 \to \Ga \to \Enat \to E \to 0$. Similarly, if $W = H \cap \Ga^N \subsetneq \Ga^N$, a nonzero linear functional $\lambda : \Ga^N \to \Ga$ vanishing on $W$ splits $\lambda_*((\Enat)^N)$, contradicting non-splitting on each factor. Applying NVQ Ax--Schanuel to the $1$-dimensional curve $x \mapsto (\mathbf{u}(x), \mathbf{0})$ in $\Gamma_{\exp_{(\Enat)^N}}$ gives $\dim\overline{C}^{\mathrm{Zar}} \ge \dim H + 1 = 2N + 1$, yielding~\eqref{eq:nvq-trdeg}.
+\end{proof}
+
+\begin{theorem}[Unconditional Elliptic Ax--Schanuel on $(\Enat)^{m+1}$ for $s = 1$; {\rm [PROVED]}]\label{thm:ell-ax-schanuel-s1}
+Let $E_\tau$ be any smooth complex elliptic curve (CM or non-CM) and $q_1, \dots, q_m \in \C \setminus \{0, 1\}$ pairwise distinct ($\alq_j = (1-q_j)/q_j$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Strip~1):} For any $a \in \C \setminus \Lambda$ with $\Phi_{1,q_j;\tau}(a) \notin \Phi_{1,q_j;\tau}(\Lambda)$ and $y_j(x) := A_{1,q_j;\tau}^{\mathrm{ell}}(a, x)$,
+  \begin{equation}\label{eq:eas-strip1}
+    \trdeg_\C \C\bigl(x,\, \wp(x),\, \zeta(x),\, y_1(x),\, \wp(y_1(x)),\, \dots,\, y_m(x),\, \wp(y_m(x))\bigr) = 2m + 3.
+  \end{equation}
+  \item \emph{(Diagonal Strip~2):} With $y_0(x) := M_{1,1;\tau}^{\mathrm{ell}}(x,x)$ ($\zeta(y_0) = x\zeta(x)$) and $y_j(x) := M_{1,q_j;\tau}^{\mathrm{ell}}(x,x)$,
+  \begin{multline}\label{eq:eas-strip2}
+    \trdeg_\C \C\bigl(x,\, \wp(x),\, \zeta(x),\, y_0(x),\, \wp(y_0(x)), \\
+    y_1(x),\, \wp(y_1(x)),\, \dots,\, y_m(x),\, \wp(y_m(x))\bigr) = 2m + 5.
+  \end{multline}
+  \item \emph{(Fixed-base Strip~2):} For distinct real $q_1, \dots, q_m \in (0,1)$ and $\alq_j a - \zeta(a) \neq 0$, $\{x, M_{1,q_j;\tau}^{\mathrm{ell}}(a,x), \wp(M_{1,q_j;\tau}^{\mathrm{ell}}(a,x))\}_{j=1}^m$ has $\trdeg_\C = 2m + 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $\zeta(y_j) \in \C(x, \zeta(x), y_j)$, the generator counts match $2N + 1$ in Lemma~\ref{lem:nvq-subgroup} ($N = m+1$ in~(i), $N = m+2$ in~(ii), $N = m$ in~(iii)), so it suffices to prove $\End(E)$-linear independence modulo $\C$ by induction on $r$.
+(i) Suppose $D y_r = DC + \psi_0 x + \sum_{j=1}^{r-1}\psi_j y_j$ ($D \ge 1$, $\psi_j \in \End(E)$). Differentiating via $y_j' = \frac{\alq_j + \wp(x)}{\alq_j + \wp(y_j)}$ gives $D\frac{\alq_r + X}{\alq_r + \wp(y_r)} = \psi_0 + \sum_{j=1}^{r-1}\psi_j\frac{\alq_j + X}{\alq_j + W_j}$ with $X, W_1, \dots, W_{r-1}$ algebraically independent by induction. If some $\psi_k \neq 0$, the pole along $W_k = -\alq_k$ forces $\wp(y_r)$ to depend only on $W_k$ (killing $\psi_0$ and $\psi_j$ for $j \neq k$), after which setting $X = -\alq_r$ contradicts $\alq_k \neq \alq_r$. If all $\psi_1 = \dots = \psi_{r-1} = 0$, matching period lattices of $\wp(C + \frac{\psi_0}{D}x) = \frac{D}{\psi_0}\wp(x) + (\frac{D}{\psi_0}-1)\alq_r$ forces $u_0 = \psi_0/D \in \Aut(E)$ with $u_0^{-2} = u_0^{-1} \implies u_0 = 1$, $y_r = x + 2\omega$, contradicting $\Phi_{1,q_r}(a) \notin \Phi_{1,q_r}(\Lambda)$.
+
+(ii) Putting $\alq_0 = 0$, differentiating $D y_r = DC + \psi_0 x + \sum_{j=0}^{r-1}\psi_j y_j$ gives
+\[
+  D\frac{2\alq_r x - \zeta(x) + xX}{\alq_r + \wp(y_r)} = \psi_0 + \sum_{j=0}^{r-1}\psi_j\frac{2\alq_j x - \zeta(x) + xX}{\alq_j + W_j}.
+\]
+Since $x$ and $\zeta(x)$ are algebraically independent over $F_{\mathrm{alg}} = \overline{\C(X, W_0, \dots, W_{r-1})}$, which contains $\wp(y_r)$, equating coefficients of $1$, $-\zeta(x)$, and $x$ yields $\psi_0 = 0$ and $0 = \sum_{j=0}^{r-1}\frac{2\psi_j(\alq_r - \alq_j)}{\alq_j + W_j}$, forcing every $\psi_j = 0$, contradiction. Part~(iii) follows identically using distinct positive reals $\alq_j > 0$.
+\end{proof}
+
+\begin{theorem}[Unconditional functional transcendence on the 3rd-kind $s = -1$ slice $J_{\tau,p}$; {\rm [PROVED]} + {\rm [CITED]}]\label{thm:ell-ax-schanuel-sm1}
+Let $E_\tau$ be any smooth elliptic curve over $\C$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Ostrowski independence):} For arbitrary pairwise distinct $q_1, \dots, q_m \in (0,1)$ off the $2$-torsion walls ($-c_{q_j} \notin \{e_1, e_2, e_3\}$),
+  \[
+    \trdeg_\C \C\bigl(u,\, \wp(u),\, \zeta(u),\, \Phi_{-1,q_1;\tau}(u),\, \dots,\, \Phi_{-1,q_m;\tau}(u)\bigr) = m + 3.
+  \]
+  \item \emph{(Semi-Abelian Ax--Schanuel on $J_{\tau,p}$):} For $q \in (0,1)$ with $p \in E_\tau$ ($\wp(p) = -c_q$) non-torsion and $a \in (0, 2\omega_1)$ non-period, setting $y(x) := A_{-1,q;\tau}^{\mathrm{ell}}(a, x)$,
+  \[
+    \trdeg_\C \C\bigl(x,\, \wp(x),\, \zeta(x),\, \Phi_{-1,q;\tau}(x),\, y(x),\, \wp(y(x))\bigr) = 6.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The base field $K_0 = \C(u, \wp(u), \zeta(u))$ ($\trdeg_\C K_0 = 3$) consists of single-valued meromorphic functions on $\C$, whereas $d(\sum c_j\Phi_{-1,q_j;\tau})$ has nonzero logarithmic residues at the pairwise disjoint polar sets $\{\pm p_j + \Lambda\}$, so no nontrivial $\C$-linear combination lies in $K_0$; Ostrowski's theorem \cite{ostrowski1946} ({\rm [CITED]}) gives $\trdeg = m + 3$.
+(ii) Consider $G := (\Enat \times_E J_{\tau,p}) \times J_{\tau,p}$ ($\dim G = 5$, NVQ) \cite{rosenlicht1954}. Since $p$ is non-torsion, $J_{\tau,p}$ is non-split, so every connected algebraic subgroup mapping onto $E \times E$ equals $G$. As in Theorem~\ref{thm:ell-ax-schanuel-s1}, $x$ and $y(x)$ are $\End(E)$-linearly independent mod $\C$. Applying Kirby's Semi-Abelian Ax--Schanuel \cite{kirby2009} ({\rm [CITED]}) to $x \mapsto ((x, 0, \ln F_p(x)), (y(x), \ln F_p(y(x))))$ yields $\trdeg_\C \ge \dim G + 1 = 6$, matching the 6 generators (since $\ln F_p(y) \in \C(x, y, \Phi_{-1,q;\tau}(x))$).
+\end{proof}
+
+\subsection{CM torsion Nesterenko bridges, universal transcendence of \texorpdfstring{$a_0$}{a0}, and \texorpdfstring{$j(\tcusp)$}{j(tau\_cusp)}}
+
+\begin{proposition}[Rational-torsion $\zeta$-decomposition and exact CM formulas; {\rm [PROVED]}, {\rm [NUMERICAL]} to 70 digits]\label{prop:cm-torsion-zeta}
+For every smooth $E/\Qbar$ and $r \in \Q \setminus 2\Z$, $\wp(r\omega_1), \wp'(r\omega_1) \in \Qbar$ and $\zeta(r\omega_1) = r\eta_1 + \beta_r$ for a unique $\beta_r \in \Qbar$. Explicitly:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+  \item On $E_i$ ($g_2 = 4, g_3 = 0$): $\wp(\frac{\omega_1}{2}) = 1+\sqrt{2}$, $\zeta(\frac{\omega_1}{2}) = \frac{1}{2}\eta_1 + \frac{1+\sqrt{2}}{2}$, and at the $s = -1$ wall $q_3 = \frac{1}{2}$, $\Phi_{-1,1/2;i}(\frac{\omega_1}{2}) = \frac{1}{2}(\omega_1+\eta_1) + \frac{\sqrt{2}-1}{2}$.
+  \item On $E_\omega$ ($g_2 = 0, g_3 = 4$): $\wp(\frac{2\omega_1}{3}) = 2^{2/3}$, $\zeta(\frac{2\omega_1}{3}) = \frac{2}{3}\eta_1 + \frac{2^{1/3}}{\sqrt{3}}$, and $\wp(\frac{\omega_1}{2}) = 1+\sqrt{3}$, $\zeta(\frac{\omega_1}{2}) = \frac{1}{2}\eta_1 + \frac{3^{1/4}(1+\sqrt{3})}{2\sqrt{2}}$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+Induction on $\zeta(v_1+v_2) - \zeta(v_1) - \zeta(v_2) = \frac{1}{2}\frac{\wp'(v_1)-\wp'(v_2)}{\wp(v_1)-\wp(v_2)}$ together with $\zeta(m\omega_1) = m\eta_1$ (for $r = m/n$ with $m$ odd) or $\zeta((k+1)u)+\zeta(ku) = 2j\eta_1$ (for $m = 2j, n = 2k+1$) gives $\zeta(r\omega_1) - r\eta_1 \in \Qbar$. Direct evaluation of the duplication and $3$-division polynomials gives the explicit CM radicals.
+\end{proof}
+
+\begin{theorem}[Nesterenko transcendence at all CM rational torsion points; {\rm [PROVED]} + {\rm [CITED]} + {\rm [NULL]}]\label{thm:nesterenko-torsion}
+Let $(E_\tau, E_{\mathrm{exp}})$ be $(E_i, e^\pi)$ or $(E_\omega, e^{\pi\sqrt{3}})$. For any $(q_1, r_1), (q_2, r_2) \in \Qbar \times (\Q \setminus 2\Z)$ with $r_1 r_2 \neq 0$,
+\[
+  \trdeg_\Q \Q\bigl(\Phi_{1,q_1;\tau}(r_1\omega_1),\, \Phi_{1,q_2;\tau}(r_2\omega_1),\, E_{\mathrm{exp}}\bigr) = 3 \iff q_1 \neq q_2.
+\]
+At $q_1 = q_2 = q$ ({\rm [NULL]} sharpness), $r_2\Phi_{1,q;\tau}(r_1\omega_1) - r_1\Phi_{1,q;\tau}(r_2\omega_1) = q(r_1\beta_{r_2} - r_2\beta_{r_1}) \in \Qbar$ collapses $\trdeg_\Q$ to $2$. On $E_i$, $\trdeg_\Q\Q(\Phi_{-1,1/2;i}(\frac{\omega_1}{2}), \Phi_{1,q;i}(r\omega_1), e^\pi) = 3$ for all $q \in \Qbar \setminus \{-1\}$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:cm-torsion-zeta}, $\Phi_{1,q;\tau}(r\omega_1) + q\beta_r = r((1-q)\omega_1 - q\eta_1)$. Nesterenko's theorem \cite{nesterenko1996} ({\rm [CITED]}) gives $\trdeg_\Q\Q(\omega_1,\eta_1,E_{\mathrm{exp}}) = 3$, and the $2\times 2$ transformation determinant in $(\omega_1,\eta_1)$ equals $r_1 r_2(q_1 - q_2)$, which is nonzero iff $q_1 \neq q_2$.
+\end{proof}
+
+\begin{theorem}[Universal unconditional transcendence of the elliptic {$2[r]2 = 4$} point $a_0$ and $\zeta(a_0)$; {\rm [PROVED]} + {\rm [CITED]}]\label{thm:a0-uncond}
+Let $E_\tau : y^2 = 4x^3 - g_2 x - g_3$ be \emph{any} smooth algebraic elliptic curve ($g_2, g_3 \in \Qbar$, $\Delta \neq 0$), and let $a_0 \in \C \setminus \Lambda$ solve $\wp''(a_0) = 0$ (i.e.\ $\wp(a_0) = \pm\sqrt{g_2/12}$, Paper~4's elliptic $2[r]2 = 4$ locus $\zeta(2a_0) = 2\zeta(a_0)$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item The three numbers $1, a_0, \zeta(a_0)$ are unconditionally $\Qbar$-linearly independent. Consequently, $a_0$, $\zeta(a_0)$, $\zeta(a_0)/a_0$, and $\Phi_{1,q;\tau}(a_0)$ (for every $q \in \Qbar$) are individually unconditionally transcendental.
+  \item On rhombic Eisenstein $y^2 = 4x^3 + 4$, $a_0 = \frac{2\omega_1}{3}$ is real $3$-torsion with $\trdeg_\Q\Q(a_0,\zeta(a_0),e^{\pi\sqrt{3}}) = 3$. By contrast, $P_0 = (\wp(a_0), \wp'(a_0))$ is unconditionally \emph{non-torsion} on both $E_i$, where $x(8P_0) = -\frac{6723649\sqrt{3}}{2^5\cdot 3\cdot 7^2\cdot 47^2}$, and the real non-CM curve $E_{\mathrm{ncm}} : y^2 = 4x^3 - 12x + 16$, where $a_0 = 1.0293266017\dots \in (0,\omega_1)$ and $x(8P_0) = \frac{166136129}{2^5\cdot 1193^2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $\wp(a_0) = \pm\sqrt{g_2/12} \in \Qbar$ and $\Delta \neq 0$, $P_0 = (\wp(a_0), \wp'(a_0)) \in E_\tau(\Qbar)$ has nonzero elliptic logarithm $a_0$. Suppose $\alpha a_0 + \beta\zeta(a_0) = \gamma$ with $(\alpha,\beta) \in \Qbar^2\setminus\{(0,0)\}$ and $\gamma \in \Qbar$. On $G = \Ga \times \Enat$, $\mathbf{v} = (\gamma, a_0, \zeta(a_0)) \in \Lie(G)$ lies in $W = \{\alpha u + \beta v - z = 0\}$ with $\exp_G(\mathbf{v}) \in G(\Qbar)$. By W\"ustholz's Analytic Subgroup Theorem \cite{bakerwustholz2007,wustholz1989} ({\rm [CITED]}), there is a connected algebraic subgroup $H \subseteq \Ga \times \Enat$ with $\mathbf{v} \in \Lie(H) \subseteq W$. Since $a_0 \neq 0$, $H$ projects onto $\Enat$ (Lemma~\ref{lem:nvq-subgroup}); dimension count makes $H$ the graph of a morphism $\Enat \to \Ga$, which is $0$ by NVQ, forcing $\Lie(H) = \{z = 0\} \subseteq W$ and $\alpha = \beta = 0$, contradiction (with $a_0 \notin \Qbar$ also direct from Schneider \cite{schneider1937}).
+(ii) On integral Weierstrass models, the odd primes $7, 47$ (for $E_i$ over $\Q(i,\sqrt{2},3^{1/4})$) and $1193$ (for $E_{\mathrm{ncm}}$ over $\Q(\sqrt{2})$) are unramified ($e_{\mathfrak{p}} = 1 < p-1$) yet divide the denominator of $X(8P_0)$, contradicting Silverman's Nagell--Lutz theorem \cite[Thm.~VII.3.4]{silverman2009} ({\rm [CITED]}) if $P_0$ were torsion.
+\end{proof}
+
+\begin{theorem}[Conditional Elliptic Schanuel independence of $\omega_1^{\omega_1}$ and $\pi^\pi$; {\rm [PROVED (conditional on Elliptic Schanuel)]}]\label{thm:ell-schanuel-ww}
+Assume the Split Semi-Elliptic Schanuel Conjecture \cite{andre2004,bertolin2002} ({\rm [OPEN]}). Then on $E_i$,
+\[
+  \trdeg_\Q\Q\bigl(\pi,\, \Gamma(\tfrac{1}{4}),\, e^\pi,\, \ln\pi,\, \ln\omega_1,\, \pi^\pi,\, \omega_1^{\omega_1}\bigr) = 7
+\]
+(and identically with $\Gamma(\frac{1}{3}), e^{\pi\sqrt{3}}$ on $E_\omega$).
+\end{theorem}
+
+\begin{proof}
+By Nesterenko \cite{nesterenko1996}, $\pi, \omega_1, e^\pi$ are unconditionally algebraically independent, so $\{2\pi i, \pi, \ln\pi, \ln\omega_1\}$ are unconditionally $\Q$-linearly independent. Stage~1 of Split Semi-Elliptic Schanuel ($\dim\MT(E_i) = 2$, $r = 3$) gives transcendence degree~$5$ for $\Q(\pi, \Gamma(\frac{1}{4}), e^\pi, \ln\pi, \ln\omega_1)$. Consequently $\{2\pi i, \pi, \ln\pi, \ln\omega_1, \pi\ln\pi, \omega_1\ln\omega_1\}$ are $\Q$-linearly independent, and Stage~2 ($r = 5$) yields $\trdeg_\Q = 2 + 5 = 7$.
+\end{proof}
+
+\begin{theorem}[Conditional full transcendence degree of non-torsion $a_0$; {\rm [PROVED (conditional on Elliptic Schanuel)]}]\label{thm:a0-cond}
+Under the Elliptic Schanuel Conjecture, for any non-torsion $a_0$,
+\begin{align*}
+  \trdeg_\Q\Q\bigl(\pi,\Gamma(\tfrac{1}{4}),a_0,\zeta(a_0)\bigr) &= 4 \qquad (\text{on } E_i), \\
+  \trdeg_\Q\Q\bigl(\omega_1,\omega_3,\eta_1,\eta_3,a_0,\zeta(a_0)\bigr) &= 6 \qquad (\text{on } E_{\mathrm{ncm}}).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Immediate from $\dim\MT(E) + 2(1) = 4$ (CM) and $4 + 2 = 6$ (non-CM) since $a_0 \notin \Lambda \otimes \Q$ and $\wp(a_0) \in \Qbar$.
+\end{proof}
+
+Finally, we resolve Paper~8's Open~Problem~6.2 on the transcendence of $j(\tcusp)$ and $e^{-2\pi\Tcusp}$ unconditionally:
+
+\begin{theorem}[Unconditional transcendence of $j(\tcusp)$ and $e^{-2\pi\Tcusp}$, and Modular Schanuel for $\Tcusp$; {\rm [PROVED]} + {\rm [CITED]} + {\rm [OPEN]}]\label{thm:tcusp-transcendence}
+Let $\tcusp = \frac{1}{2} + i\Tcusp$ ($\pcusp := e^{-2\pi\Tcusp} = -\qcusp \in (0, 1)$) be the rhombic cusp modulus of Theorem~\ref{thm:cusp-poly}.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Quasi-modular cubic; {\rm [PROVED]}):} $E_2(\tcusp)^3 - 3E_2(\tcusp)E_4(\tcusp) + 2E_6(\tcusp) = 0$, equivalently an exact rational relation over $\Q$ among $(j(\tcusp), j'(\tcusp), j''(\tcusp))$ via
+  \begin{align*}
+    E_4 &= \frac{(j')^2}{j(j-1728)}, \qquad E_6 = -\frac{(j')^3}{j^2(j-1728)}, \\
+    E_2 &= \frac{6j(j-1728)j'' - (7j-6912)(j')^2}{j(j-1728)j'}.
+  \end{align*}
+  \item \emph{(Unconditional transcendence of $j(\tcusp)$; {\rm [PROVED]} via Schneider 1937):} $j(\tcusp) \approx 243.797315 \notin \Qbar$; in particular $\tcusp$ is strictly non-CM and $\Tcusp^2 \notin \Q$.
+  \item \emph{(Unconditional Nesterenko $\trdeg = 3$; {\rm [PROVED]} via Nesterenko 1996):}
+  \begin{align}\label{eq:tcusp-trdeg3}
+    \trdeg_\Q \Q\bigl(e^{-2\pi\Tcusp},\, E_2(\tcusp),\, E_4(\tcusp),\, E_6(\tcusp)\bigr) &= 3, \nonumber\\
+    \trdeg_\Q \Q\bigl(e^{-2\pi\Tcusp},\, j(\tcusp),\, E_2(\tcusp)\bigr) &= 3,
+  \end{align}
+  and $\trdeg_\Q\Q(j(\tcusp), j'(\tcusp), j''(\tcusp)) = 2$. In particular, $e^{-2\pi\Tcusp}$ is unconditionally transcendental and algebraically independent of the field $\Q(j(\tcusp), E_2(\tcusp))$.
+  \item \emph{(Conditional on Modular Schanuel; unconditional $\Tcusp \notin \Qbar$ remains {\rm [OPEN]}):} Assuming Modular Schanuel, $\Tcusp \notin \Qbar$ and the field $\Q(\Tcusp, j(\tcusp), j'(\tcusp))$ has transcendence degree~$3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Follows immediately from Theorem~\ref{thm:cusp-poly}(i) and inverting Ramanujan's differential system~\eqref{eq:ramanujan-ode} on $j = 1728 E_4^3/(E_4^3 - E_6^2)$.
+(ii) If $j(\tcusp) \in \Qbar$, then scaling $\Lambda$ gives an algebraic Weierstrass model ($g_2, g_3 \in \Qbar$) on which $\eta_1 + \omega_1 e_1 = 0$ persists, forcing $\eta_1/\omega_1 = -e_1 \in \Qbar$, directly contradicting Schneider's theorem \cite[Satz~III]{schneider1937} ({\rm [CITED]}). Hence $\tcusp$ is non-CM and $(\tcusp - \frac{1}{2})^2 = -\Tcusp^2 \notin \Q$.
+(iii) Since $0 < |\qcusp| = e^{-2\pi\Tcusp} < 1$, Nesterenko's Main Theorem \cite{nesterenko1996} ({\rm [CITED]}) gives $\trdeg_\Q\Q(\qcusp, E_2, E_4, E_6) \ge 3$, while the cubic~(i) forces $\trdeg_\Q\Q(E_2, E_4, E_6) \le 2$; hence both bounds are equalities, proving~\eqref{eq:tcusp-trdeg3} (with $E_4$ algebraic over $\Q(j, E_2)$ via $4(j-1728)E_4^3 = j(3E_2 E_4 - E_2^3)^2$, since $j(\tcusp) \neq 1728$).
+(iv) Since $\tcusp$ is non-CM, Modular Schanuel gives $\trdeg_\Q\Q(\tcusp, j, j', j'') \ge 3$, which combined with $\trdeg_\Q\Q(j, j', j'') = 2$ forces $\Tcusp \notin \Qbar$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Selected frontier constants (65-digit PSLQ degree $\le 6$ null; {\rm [NUMERICAL]}).}
+\label{tab:frontier-constants}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{2.05cm}p{4.35cm}p{5.2cm}@{}}
+\toprule
+Constant & Numerical value (26 digits) & Transcendence status \\
+\midrule
+$\Tcusp$ & $0.35472989252243129027286216\dots$ & $\Tcusp^2 \notin \Q$ {\rm [PROVED]}; $\Tcusp \notin \Qbar$ {\rm [OPEN]} / {\rm [Mod.\ Sch.]} \\
+$\pcusp = e^{-2\pi\Tcusp}$ & $0.10765391922648457661532344\dots$ & {\rm [PROVED]} uncond.\ (Nesterenko 1996, $\trdeg = 3$) \\
+$j(\tcusp)$ & $243.79731489783796989181725\dots$ & {\rm [PROVED]} uncond.\ (Schneider 1937) \\
+$E_2(\tcusp)$ & $2.8481285868183038743670528\dots$ & {\rm [PROVED]} uncond.\ ($\trdeg(\pcusp, j, E_2) = 3$) \\
+$\omega_1(E_i)^{\omega_1(E_i)}$ & $1.4262413088949130631236468\dots$ & {\rm [OPEN]} uncond.; {\rm [PROVED]} under Elliptic Schanuel \\
+$a_0(E_{\mathrm{ncm}})$ & $1.029326601787799566036\dots$ & {\rm [PROVED]} uncond.\ (Schneider + W\"ustholz; non-torsion) \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,224 @@
+\section{Universal polynomial encodings across number systems and elliptic curves}\label{sec:polynomial-encoding}
+
+We now determine precisely where polynomial structure lives inside the collapsed 5D master space $\Mcal_5(\tau) = \{(s, u, r, a, b)\}$ and prove four constructive universal encoding theorems lifting arbitrary degree-$d$ polynomials $P(x) = \sum_{k=0}^d c_k x^k$ across matrices, hypercomplex algebras, truncated jet rings, Construction~A's $\Psi^{(m)}_{1,q}$ tower, and elliptic Rosenlicht quotients. Alongside the canonical ($C = 1-q$), Box--Cox ($C = 0$), and boundary-zero ($\Phi^{(0)}_{s,q}(0^+) = 0$ for $s \le 0$) gauges, we use the zero-centered $s = -1$ gauge $\Phi_{-1,q}^{\mathrm{zero}}(u) := \Phi_{-1,q}^{\mathrm{BC}}(1+u) = q^{-1}\ln(1+qu)$, which induces
+\begin{align*}
+  A_{-1,q}^{\mathrm{zero}}(u,v) &:= u \oplus_q v := u + v + quv, \\
+  M_{-1,q}^{\mathrm{zero}}(u, n) &:= \frac{(1+qu)^n - 1}{q} = \sum_{k=1}^n \binom{n}{k}q^{k-1}u^k.
+\end{align*}
+
+\subsection{Complete scalar polynomial rigidity across \texorpdfstring{$(s, r)$}{(s, r)}}
+
+\begin{theorem}[Complete scalar polynomial and algebraicity classification on $(s, q)$]\label{thm:scalar-poly-rigidity}
+Fix $q \in (0, 1)$ and any additive gauge $\Phi_{s,q}(x) = \int_1^x \Phi'_{s,q}(t)\,dt + C$ ($C \in \R$) with neutral element $e_{s,q}$ (when it exists).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Unconditional non-algebraicity in Construction~A, $s = 1$; null obstruction.)} For every $q \in (0, 1)$ and every gauge $C \in \R$, none of the four scalar maps $x \mapsto A_{1,q}(a,x)$ ($a \neq e_{1,q}$), $x \mapsto M_{1,q}(a,x)$ ($a \neq e_{1,q}$), $x \mapsto M_{1,q}(x,b)$ ($b \in \R \setminus \{0, 1\}$), or $x \mapsto M_{1,q}(x,x)$ is algebraic over $\C(x)$: every one of them is unconditionally transcendental over $\C(x)$.
+  \item \emph{(Strip-1 polynomial uniqueness.)} For fixed $a > 0$ with $\Phi_{s,q}(a) \neq 0$, $x \mapsto A_{s,q}(a, x)$ is a polynomial in $x$ on a nonempty open interval $I \subset \Rpos$ \emph{if and only if} $s = -1$, where $A_{-1,q}(a, x) = q^{-1}[e^{qC}((1-q)+qa)((1-q)+qx) - (1-q)]$ is affine for every $C \in \R$.
+  \item \emph{(Strip-2 integer-exponent polynomial classification.)} For integer $n \ge 2$, $x \mapsto M_{s,q}(x, n)$ is a polynomial in $x$ on a nonempty open interval $I \subset \Rpos$ \emph{if and only if} one of three exhaustive cases holds:
+  \begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=1pt,topsep=1pt]
+    \item $s = -1$, any gauge $C \in \R$, and any $n \ge 1$ (unique slice working in canonical/Box--Cox gauges and for all $n$):
+    \[
+      M_{-1,q}(x, n) = q^{-1}\bigl[e^{(n-1)qC}((1-q)+qx)^n - (1-q)\bigr];
+    \]
+    \item $s = -2$, boundary-zero gauge only ($e_{-2,q}^{(0)} = 0$), and odd $n = 2k+1$ only (hyperbolic Chebyshev polynomials):
+    \[
+      M_{-2,q}^{(0)}(x, 2k+1) = \sqrt{\frac{1-q}{q}}\sinh\!\left((2k+1)\arsinh\!\left(\sqrt{\frac{q}{1-q}}\,x\right)\right),
+    \]
+    which fails to be polynomial for all even $n$, all $C \neq 0$, and all Strip-1 maps;
+    \item $s = 0$ in boundary-zero gauge ($e_{0,q}^{(0)} = 0$): the trivial linear collapse $M_{0,q}^{(0)}(x, b) = b^{1/(1-q)}x$ (null for degree $\ge 2$).
+  \end{enumerate}
+  (In Box--Cox or canonical gauge at $s = 0$ and $q = 1 - 1/m$ with $m \in \Z_{\ge 2}$, $M_{0,1-1/m}^{\mathrm{BC}}(t^m, n) = (nt - (n-1))^m$ is polynomial only in the radical variable $t = x^{1/m}$, never in $x$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), write $\alpha := (1-q)/q > 0$. If $y(x) = A_{1,q}(a,x)$ ($c := \Phi_{1,q}(a)/q \neq 0$) were algebraic over $\C(x)$, then both $u(x) = \alpha(y - x)$ and $e^{u(x)} = e^c x / y$ would be algebraic over $\C(x)$, forcing $u(x) \equiv k$ (since $e^t$ is transcendental over $\C(t)$, cf.\ \cite{ax1971}), whence $e^c x / (x + k/\alpha) \equiv e^k$ forces $k = c = 0$, contradiction. The identical argument rules out $M_{1,q}(a,x)$ ($e^{\alpha y - cx} = e^{-C/q}/y$). For $y = M_{1,q}(x,b)$ ($b > 0, b \neq 1$), $y(x) - bx \sim \frac{b-1}{\alpha}\ln x$ as $x \to +\infty$, contradicting Puiseux expansions of algebraic functions at $\infty$ (and for $b < 0$, $y(x)$ decays exponentially); similarly $(M_{1,q}(x,x) - x^2)/x \sim \alpha^{-1}\ln x$.
+
+For (ii), a polynomial $y(x) = \alpha_d x^d + \cdots$ solves $\Phi'_{s,q}(y)y' = \Phi'_{s,q}(x)$ for large $x$. If $s > 0$, $\Phi'_{s,q}(x) \to (1-q)^{1/s}$ forces $y(x) = x + \beta$ and then $(x+\beta)^{-s} = x^{-s} \implies \beta = 0$. If $s = 0$, $y(x) = x + cx^q + O(x^{2q-1})$ has non-integer exponent $q \in (0, 1)$. If $s = -\rho < 0$, $\Phi'_{s,q}(x) \sim q^{-1/\rho}x^{-1}$ forces $y = \lambda x + \mu$, and differentiating $\lambda^{-\rho}((1-q) + q(\lambda x + \mu)^\rho) = (1-q) + qx^\rho$ gives $(\lambda x + \mu)^{\rho-1} = \lambda^{\rho-1}x^{\rho-1}$, forcing $\rho = 1$ ($s = -1$).
+
+For (iii), the $s > 0$ and $s = 0$ cases follow identically from large-$x$ asymptotics. For $s = -\rho < 0$, $\Phi'_{s,q}(y)y' = n\Phi'_{s,q}(x)$ forces $\deg y = n$ and
+\begin{equation}\label{eq:sneg-strip2-ode}
+  (1-q) + q y(x)^\rho = n^{-\rho}\bigl((1-q) + q x^\rho\bigr)\,y'(x)^\rho.
+\end{equation}
+Dividing by $q\alpha_n^\rho x^{n\rho}$ shows $\rho \notin \Z_{>0}$ is impossible because the leading fractional power $\alpha_q x^{-\rho}$ on the right cannot match an integer power series in $x^{-1}$ on the left. For $\rho \in \Z_{\ge 2}$, \eqref{eq:sneg-strip2-ode} holds in $\C[x]$; at any root $x_0 \in \C$ of $y'(x_0) = 0$ of multiplicity $m \ge 1$, the right side vanishes to order $\ge \rho m$, forcing $y(x_0)^\rho = -\alpha_q \neq 0$, so the derivative $q\rho y^{\rho-1}y'$ vanishes to exact order $m$ and the left side vanishes to exact order $m + 1$. Thus $m + 1 \ge \rho m \implies (\rho - 1)m \le 1$, impossible for every $\rho \ge 3$. At $\rho = 2$ ($s = -2$), $\sqrt{\frac{q}{1-q}}M_{-2,q}(x,n) = \sinh(n\arsinh t)\cosh\delta + \cosh(n\arsinh t)\sinh\delta$ ($t = \sqrt{q/(1-q)}x$, $\delta = \sqrt{q}(n-1)C$). Since $\sinh(n\arsinh t)$ is polynomial iff $n$ is odd and $\cosh(n\arsinh t)$ is polynomial iff $n$ is even (with the other carrying $\sqrt{1+t^2}$), polynomiality holds iff $n$ is odd and $\delta = 0$ ($C = 0$), proving (b).
+\end{proof}
+
+\subsection{Four universal polynomial encodings on \texorpdfstring{$\Mcal_5(\tau)$}{M5(tau)}}
+
+Theorem~\ref{thm:scalar-poly-rigidity} isolates $s = -1$ as the unique algebraic scalar gateway. Combining $s = -1$ (and the whole 5D space) with matrices, hypercomplex numbers, truncated jet rings, and the $\Psi^{(m)}_{1,q}$ tower produces four exact universal encodings of arbitrary degree-$d$ polynomials.
+
+\begin{theorem}[Encoding 1: matrix-rank traces, Hausdorff moment cone, and zero-weight nilpotent $Q_P$]\label{thm:matrix-rank-encoding}
+Let $P(x) = \sum_{k=0}^d c_k x^k = \sum_{k=0}^d a_k(x-1)^k \in \R_{\le d}[x]$ ($d \ge 1$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Box--Cox codimension-$1$ obstruction; null boundary.)} For fixed scalar $d$, every $M_{-1,q}^{\mathrm{BC}}(x, d) = 1 + \sum_{k=1}^d \binom{d}{k}q^{k-1}(x-1)^k$ satisfies $M_{-1,q}^{\mathrm{BC}}(1, d) = 1$ and $\partial_x M_{-1,q}^{\mathrm{BC}}(1, d) = d$ independently of $q$, so $\operatorname{span}_\R\{M_{-1,q}^{\mathrm{BC}}(x, d)\} = \{P \in \R_{\le d}[x] : P'(1) = dP(1)\}$ has codimension~$1$.
+  \item \emph{(Three exact diagonal-rank encodings; computer-assisted symbolic witnesses in \texttt{SymPy}.)}
+  \begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=1pt,topsep=1pt]
+    \item \emph{Shifted-power $B_{d,Q}$:} For any $d+1$ distinct ranks $q_0, \dots, q_d \in \R$, put $Q := \diag(q_0,\dots,q_d)$ and $B_{d,Q}(x) := (I - Q) + Q M_{-1,Q}^{\mathrm{BC}}(xI_{d+1}, d) = \diag(((1-q_j)+q_j x)^d)$. The expansion matrix has exact Vandermonde determinant $(\prod_{k=0}^d \binom{d}{k})\prod_{i<j}(q_j - q_i) \neq 0$, yielding the unique Lagrange weights $w_j = \sum_{k=0}^d \frac{a_k}{\binom{d}{k}}\ell_{j,k}$ ($\ell_j(t) = \prod_{i \neq j}\frac{t-q_i}{q_j-q_i} = \sum_k \ell_{j,k}t^k$) such that $P(x) = \Tr(W_P B_{d,Q}(x)) = \Tr(W_P Q M_{-1,Q}^{\mathrm{BC}}(xI_{d+1}, d)) + \Tr(W_P(I-Q))$.
+    \item \emph{Matrix-exponent Box--Cox trace:} With $D = \diag(d,\dots,d,0)$ and distinct $q_1,\dots,q_d$, there exists a unique $W_P = \diag(w_1,\dots,w_d,w_0)$ such that $P(x) = \Tr(W_P M_{-1,Q}^{\mathrm{BC}}(xI_{d+1}, D))$ identically (zero shift).
+    \item \emph{Canonical gauge:} Since $M_{-1,q}^{\mathrm{can}}(1,d) = 1 + q^{-1}(e^{(d-1)q(1-q)}-1)$ varies independently of $\partial_x M_{-1,q}^{\mathrm{can}}(1,d) = d e^{(d-1)q(1-q)}$, $\{M_{-1,q_j}^{\mathrm{can}}(x,d)\}_{j=0}^d$ spans $\R_{\le d}[x]$ generically.
+  \end{enumerate}
+  \item \emph{(Truncated Hausdorff Hankel PSD cone vs.\ Bernstein differences.)} Setting $m_k := a_k/\binom{d}{k}$ ($0 \le k \le d$), $P(x) = \int_0^1 ((1-q)+qx)^d\,d\mu_P(q)$ admits a \emph{positive} Borel measure $\mu_P \ge 0$ on $[0, 1]$ \emph{if and only if} $(m_0,\dots,m_d)$ satisfies the Krein--Nudelman truncated Hausdorff Hankel PSD criterion \cite{kreinnudelman1977}: $H_0 = (m_{i+j})_{0 \le i,j \le r} \succeq 0$ and $H_1 = (m_{i+j+1}-m_{i+j+2})_{0 \le i,j \le r-1} \succeq 0$ for even $d = 2r$; $H_+ = (m_{i+j+1})_{0 \le i,j \le r} \succeq 0$ and $H_- = (m_{i+j}-m_{i+j+1})_{0 \le i,j \le r} \succeq 0$ for odd $d = 2r+1$. For every $d \ge 2$, this cone is strictly smaller than the Bernstein-difference cone $b_k := \sum_{j=0}^{d-k}(-1)^j\binom{d-k}{j}m_{k+j} \ge 0$ (witness at $d = 2$: $(m_0, m_1, m_2) = (2, 1, 0)$ has $b_0 = b_2 = 0, b_1 = 1 \ge 0$, yet $\det H_0 = -1 < 0$).
+  \item \emph{(Zero-weight $d \times d$ commuting nilpotent rank $Q_P$ and scalar-$q$ Toeplitz encoding.)} For every $d \ge 2$, define the strictly upper-triangular nilpotent matrix $Q_P \in M_d(\R)$ ($Q_P^d = 0$) and commuting input $A_P(x) \in M_d(\R)$ by
+  \begin{equation}\label{eq:nilp-QP}
+    Q_P := \begin{pmatrix} 0 & b_1 & b_2 & \cdots & b_{d-1} \\ 0 & 0 & 1 & \cdots & 0 \\ \vdots & & \ddots & \ddots & \vdots \\ 0 & & & 0 & 1 \\ 0 & 0 & 0 & \cdots & 0 \end{pmatrix},
+  \end{equation}
+  with $b_{d-m} := c_{m+1}/\binom{d}{m+1}$ ($1 \le m \le d-1$) and $A_P(x) := xI_d + \frac{c_0 + c_1 x}{d}E_{1,d}$.
+  Setting $M_{-1,Q}^{\mathrm{zero}}(A, d) := \sum_{k=1}^d \binom{d}{k}Q^{k-1}A^k$, we have $[Q_P, A_P(x)] = 0$ and
+  \[
+    \bigl[M_{-1,Q_P}^{\mathrm{zero}}(A_P(x), d)\bigr]_{1,d} = P(x)
+  \]
+  identically (machine-checked in Lean~4; Section~\ref{sec:formal-open}). Likewise, for any scalar $q \in \C^\times$, with $(d+1)\times(d+1)$ shift nilpotent $N$ ($N_{i,i+1} = 1$) and Toeplitz matrix
+  \[
+    C_P := \frac{c_d - q^{d-1}}{q^d}I_{d+1} + \sum_{k=0}^{d-1}\frac{c_k}{\binom{d}{k}q^k}N^{d-k},
+  \]
+  we have $[A_{-1,q}^{\mathrm{zero}}(C_P, M_{-1,q}^{\mathrm{zero}}(xN, d))]_{1,d+1} = P(x)$ identically.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) is immediate from the $(x-1)$-expansion of $M_{-1,q}^{\mathrm{BC}}(x, d)$. Part (ii) reduces to the Vandermonde linear system $\sum_{j=0}^d q_j^k w_j = a_k/\binom{d}{k}$, inverted explicitly by Lagrange basis polynomials $\ell_j$. Part (iii) identifies $m_k = \int_0^1 q^k\,d\mu_P(q)$ as the truncated Hausdorff moment problem on $[0, 1]$ \cite{kreinnudelman1977}, with the stated $d = 2$ counterexample separating it from Bernstein positivity.
+
+For (iv), column~$1$ and row~$d$ of $Q_P$ vanish, so $Q_P E_{1,d} = E_{1,d} Q_P = 0$ and $[Q_P, A_P(x)] = 0$. By induction on $m = 1,\dots,d-1$, $(Q_P^m)_{1,d} = b_{d-m}$. Since $E_{1,d}^2 = 0$, $A_P(x)^k = x^k I_d + kx^{k-1}\frac{c_0+c_1 x}{d}E_{1,d}$. In $\sum_{k=1}^d \binom{d}{k}Q_P^{k-1}A_P(x)^k$, the $k = 1$ term has $(1,d)$-entry $d\cdot\frac{c_0+c_1 x}{d} = c_0 + c_1 x$, while each $k \ge 2$ term annihilates $E_{1,d}$ via $Q_P E_{1,d} = 0$ and contributes $\binom{d}{k}b_{d-(k-1)}x^k = c_k x^k$. For the Toeplitz formula, $I + q A_{-1,q}^{\mathrm{zero}}(C_P, M_{-1,q}^{\mathrm{zero}}(xN, d)) = (I + qC_P)(I + qxN)^d$ has $N^d$-coefficient $qP(x)$.
+\end{proof}
+
+\begin{theorem}[Encoding 2: $\C$, $\Hbb$, and $\Obb$ root-factorization Strip-1 folds]\label{thm:hypercomplex-root-folds}
+Over any unital $\R$-algebra $\mathbb{A} \in \{\R, \C, \Hbb, \Obb\}$, $u \oplus_q v := A_{-1,q}^{\mathrm{zero}}(u,v) = u + v + quv$ obeys $1 + q(u \oplus_q v) = (1 + qu)(1 + qv)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Complex root-fold.)} Every $P(x) = c_d\prod_{k=1}^d(x - r_k) \in \C[x]$ ($c_d \neq 0$) satisfies, for every $q \in \C^\times$,
+  \[
+    A_{-1,q}^{\mathrm{zero}}\!\left(x - r_1 - q^{-1}, \dots, x - r_d - q^{-1}\right) = q^{d-1}\prod_{k=1}^d (x - r_k) - q^{-1}.
+  \]
+  \item \emph{($S^2$-sphere of conjugate quaternionic roots for real quadratics.)} Every irreducible real quadratic $x^2 + px + c$ ($\alpha = -p/2$, $\beta = \frac{1}{2}\sqrt{4c - p^2} > 0$) is encoded over the entire unit $2$-sphere $S^2 \subset \im\Hbb$ via $r_{\bn} = \alpha + \beta\bn$, $\bar{r}_{\bn} = \alpha - \beta\bn$:
+  \[
+    A_{-1,q}^{\mathrm{zero}}\!\left(x - r_{\bn} - q^{-1},\; x - \bar{r}_{\bn} - q^{-1}\right) = q(x^2 + px + c) - q^{-1} \qquad (\forall\bn \in S^2).
+  \]
+  \item \emph{(Quaternionic Gordon--Motzkin folds and commutator defect.)} Over $\Hbb$, $\oplus_q$ is associative with exact commutator defect $(x - r_1 - q^{-1}) \oplus_q (x - r_2 - q^{-1}) - (x - r_2 - q^{-1}) \oplus_q (x - r_1 - q^{-1}) = q[r_1, r_2]$ ($x \in \R$). By the Gordon--Motzkin theorem \cite{gordonmotzkin1965}, every monic unilateral polynomial $P(x) \in \Hbb[x]$ ($x \in \R$, or under slice-regular $*$-product) admits an ordered factorization $\prod_{k=1}^d(x - r_k)$ and hence an exact ordered $d$-fold quaternionic Strip-1 encoding.
+  \item \emph{(Octonionic non-associativity and alternativity-linearized defect.)} Over $\Obb$, $(u \oplus_q v)\oplus_q w - u \oplus_q(v \oplus_q w) = q^2[u, v, w]$. For a cubic root-fold $u_k = x - r_k - q^{-1}$, the parenthesization defect is the $x$-independent constant $-q^2[r_1, r_2, r_3]$ for real $x \in \R$, and is at most linear in octonionic $x \in \Obb$:
+  \[
+    (u_1 \oplus_q u_2)\oplus_q u_3 - u_1 \oplus_q (u_2 \oplus_q u_3) = q^2\bigl([x, r_2 - r_1, r_3 - r_1] - [r_1, r_2, r_3]\bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Iterating $1 + q(u \oplus_q v) = (1+qu)(1+qv)$ with $1 + q(x - r_k - q^{-1}) = q(x - r_k)$ gives (i)--(iii) (noting $(x - r_{\bn})(x - \bar{r}_{\bn}) = (x-\alpha)^2 + \beta^2$ for $\bn^2 = -1$, and $u_1 \oplus_q u_2 - u_2 \oplus_q u_1 = q[r_1, r_2]$). For (iv), direct expansion yields $q^2[u,v,w]$; since $\R = N(\Obb)$ and $\Obb$ is alternative ($[x, x, \cdot] = 0$) with totally antisymmetric associator, $[x - r_1, x - r_2, x - r_3] = [x, r_2 - r_1, r_3 - r_1] - [r_1, r_2, r_3]$.
+\end{proof}
+
+Lifting Paper~8's dual-number construction $\Dbb = \Jbb_1$ \cite{louderback-paper8} to the truncated jet algebra $\Jbb_d := \R[\varepsilon]/(\varepsilon^{d+1})$ breaks the $s = -1$ scalar barrier completely: polynomials become single numbers across the \emph{entire} 5D master space $\Mcal_5(\tau)$.
+
+\begin{theorem}[Encoding 3: universal 5D jet-algebra diffeomorphism and Jet-Rank Surjectivity]\label{thm:jet-diffeo}
+For any open interval $U \subseteq \R$, set $\Jbb_d(U) := \{a_0 + \delta \in \Jbb_d : a_0 \in U,\; \delta \in (\varepsilon)\}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Universal 5D Weil-functor diffeomorphism.)} For every $C^d$ strictly monotone diffeomorphism $\Phi : U \xrightarrow{\sim} V$---in particular for every $(s, q, \tau)$ in $\Mcal_5(\tau)$---the Taylor-truncated jet lift $\Phi^{\Jbb_d}(a_0 + \delta) := \sum_{m=0}^d \frac{\Phi^{(m)}(a_0)}{m!}\delta^m$ is a global polynomial-ring diffeomorphism $\Jbb_d(U) \xrightarrow{\sim} \Jbb_d(V)$ with exact inverse $(\Phi^{-1})^{\Jbb_d}$ and Jacobian determinant $\det D\Phi^{\Jbb_d}(a_0 + \delta) = (\Phi'(a_0))^{d+1} > 0$.
+  \item \emph{(Addition-to-convolution interpolation.)} On the rational $(s, q)$ surface in canonical gauge (for every $s \in \R$), $A_{s,q}^{\Jbb_d}(P, R)$ smoothly deforms polynomial addition $P + R$ ($q = 0$) into truncated Cauchy convolution $P \cdot R \bmod \varepsilon^{d+1}$ ($q = 1$), and $M_{s,q}^{\Jbb_d}(P, b)$ deforms scalar scaling $bP$ ($q = 0$) into truncated powers $P^b \bmod \varepsilon^{d+1}$ ($q = 1$).
+  \item \emph{(Jet-Rank Surjectivity at $s = 1$.)} Fix any $(a, b) \in \Rpos^2 \setminus \lociA$ ($a + b \neq ab$) and $q_0 \in (0, 1)$ with $y_0 = A_{q_0}(a, b)$. Then $Q(\varepsilon) \mapsto A_{Q(\varepsilon)}^{\Jbb_d}(a, b)$ is a global bijection $\{q_0 + \varepsilon\Jbb_{d-1}\} \xrightarrow{\sim} \{y_0 + \varepsilon\Jbb_{d-1}\}$ with exact one-line quotient inverse ($u(x) := \ln x - x$)
+  \begin{equation}\label{eq:jet-rank-inv}
+    Q_P(\varepsilon) = \frac{a + b - P(\varepsilon)}{u^{\Jbb_d}(P(\varepsilon)) - u(a) - u(b)} \in \Jbb_d.
+  \end{equation}
+  For every $P(\varepsilon) = c_0 + \sum_{k=1}^d c_k\varepsilon^k \in \Jbb_d$ with $c_0 > 0$, the universal pair $(a, b) = (\frac{1}{2}, c_0) \notin \lociA$ fixes $q_0 = \frac{1}{1 + 2\ln 2}$ independently of $c_0$ and solves $A_{Q_P(\varepsilon)}^{\Jbb_d}(\frac{1}{2}, c_0) = P(\varepsilon)$ identically.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $(\varepsilon)^{d+1} = 0$, the Weil-functor chain rule $(f \circ g)^{\Jbb_d} = f^{\Jbb_d} \circ g^{\Jbb_d}$ yields $(\Phi^{-1})^{\Jbb_d} \circ \Phi^{\Jbb_d} = \mathrm{id}$, and $D\Phi^{\Jbb_d}$ is lower-triangular with diagonal entries $\Phi'(a_0) > 0$, proving (i). Part (ii) is immediate from $\Phi_{s,0}^{\mathrm{can}}(x) = x$ and $\Phi_{s,1}^{\mathrm{can}}(x) = \ln x$. For (iii), $\Phi_Q^{\Jbb_d}(P) = \Phi_Q^{\Jbb_d}(a) + \Phi_Q^{\Jbb_d}(b)$ rearranges linearly to $Q(u^{\Jbb_d}(P) - u(a) - u(b)) = a + b - P$; because $(a, b) \notin \lociA$, the constant term $u(y_0) - u(a) - u(b) = (a + b - y_0)/q_0$ is nonzero, so the denominator is a unit in $\Jbb_d$, giving \eqref{eq:jet-rank-inv}. At $(a,b) = (\frac{1}{2}, c_0)$ and $q_0 = (1 + 2\ln 2)^{-1}$, $\Phi_{q_0}(\frac{1}{2}) = 0$ gives $A_{q_0}(\frac{1}{2}, c_0) = c_0$ and $-u(\frac{1}{2}) = \frac{1}{2} + \ln 2 > 0$.
+\end{proof}
+
+\begin{theorem}[Encoding 4: Construction~A $\Psi^{(m)}_{1,q}$ polynomial basis and unsigned Stirling-1 inverse]\label{thm:psi-stirling-basis}
+For every $q \in [0, 1)$, the polynomials $\{1, \Psi^{(0)}_{1,q}, \dots, \Psi^{(d-1)}_{1,q}\}$ of Theorem~\ref{thm:psi-poly-tower} form a basis of $\R_{\le d}[y]$ (degenerate solely at $q = 1$, where $\Psi^{(m)}_{1,1}(y) \equiv y$), with exact monomial-to-$\Psi$ inverse governed by unsigned Stirling numbers of the first kind $|s(n, k)|$:
+\begin{equation}\label{eq:stirling1-inv}
+  y^n = \frac{n}{(1 - q)^{n-1}}\sum_{m=0}^{n-1} (-1)^{n-1-m}\,\bigl|s(n, n-m)\bigr|\,q^{n-1-m}\,\Psi^{(m)}_{1,q}(y) \qquad (n \ge 1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $J_q[F](y) := \int_0^y F(t)((1-q) + q/t)\,dt$, so $J_q^m[\Psi^{(0)}_{1,q}] = \Psi^{(m)}_{1,q}$. On monomials, $J_q[y^k] = \frac{1-q}{k+1}y^{k+1} + \frac{q}{k}y^k$, i.e., $y^{k+1} = \frac{k+1}{1-q}(J_q - \frac{q}{k})[y^k]$. Iterating from $y^1 = \Psi^{(0)}_{1,q}$ gives the commuting operator product
+\[
+  y^n = \frac{n}{(1-q)^{n-1}}\left[\prod_{k=1}^{n-1}(kJ_q - q)\right]\Psi^{(0)}_{1,q}(y).
+\]
+Expanding $\prod_{k=1}^{n-1}(kt - q) = \sum_{m=0}^{n-1}(-1)^{n-1-m}|s(n, n-m)|q^{n-1-m}t^m$ and applying $J_q^m[\Psi^{(0)}_{1,q}] = \Psi^{(m)}_{1,q}$ proves \eqref{eq:stirling1-inv} (also verified symbolically in \texttt{SymPy} up to $d = 6$, with $\det T_q^{-1} = \prod_{k=1}^d k! / (1-q)^{d(d-1)/2}$). Explicitly for $p := 1 - q$ and $d \le 4$:
+\begin{align*}
+  y^2 &= \frac{-2q\Psi^{(0)} + 2\Psi^{(1)}}{p}, \qquad y^3 = \frac{3q^2\Psi^{(0)} - 9q\Psi^{(1)} + 6\Psi^{(2)}}{p^2}, \\
+  y^4 &= \frac{-4q^3\Psi^{(0)} + 24q^2\Psi^{(1)} - 44q\Psi^{(2)} + 24\Psi^{(3)}}{p^3}. \qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Elliptic division collapse, Abel pseudo-elliptic exception, and Rosenlicht recovery}
+
+We now determine exactly where polynomial and rational structure survives on a smooth elliptic curve $E_\tau : y^2 = 4x^3 - g_2 x - g_3$ ($\Delta = g_2^3 - 27g_3^2 \neq 0$).
+
+\begin{theorem}[Elliptic division polynomials at $q = 0$ and nodal Chebyshev collapse]\label{thm:ell-div-chebyshev}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item At $q = 0$ (any $s \in \R$), $M_{s,0;\,\tau}^{\mathrm{ell}}(u, n) = nu$ pushes forward under $x = \wp(u)$ to the rational Weierstrass division-polynomial map
+  \[
+    \wp(nu) = x - \frac{\psi_{n-1}(x)\psi_{n+1}(x)}{\psi_n(x)^2} \qquad \bigl(\deg_x(\psi_n^2) = n^2 - 1\bigr).
+  \]
+  \item In the trigonometric nodal limit $\omega_3 = i\omega_3' \to i\infty$ with $a := \pi^2/(4\omega_1^2)$, $g_2 \to \frac{4}{3}a^2$, $g_3 \to \frac{8}{27}a^3$, and $\wp_{\mathrm{trig}}(u) = a(\csc^2(\frac{\pi u}{2\omega_1}) - \frac{1}{3})$, the M\"obius coordinate $X(u) := 1 - \frac{2a}{\wp_{\mathrm{trig}}(u) + a/3} = \cos(\frac{\pi u}{\omega_1})$ collapses $\wp(nu)$ identically to Chebyshev polynomials of the first kind:
+  \[
+    X\bigl(M_{s,0}^{\mathrm{nodal}}(u, n)\bigr) = T_n\bigl(X(u)\bigr), \qquad 1 - T_n(X) = (1 - X)\,U_{n-1}\!\left(\sqrt{\frac{1+X}{2}}\right)^2.
+  \]
+  (By Ritt's classification of commuting polynomials \cite{ritt1923}, up to affine conjugation, the rational $s = -1$ power family and nodal $q = 0$ Chebyshev family $\pm T_n$ are the only polynomial families closed under $P_m \circ P_n = P_{mn}$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) is the classical Weierstrass division identity. For (ii), $\csc^2\theta = 2/(1 - \cos 2\theta)$ gives $X(u) = \cos(\pi u/\omega_1)$, whence $X(nu) = T_n(X(u))$ and $(1 - \cos 2n\theta)/(1 - \cos 2\theta) = (\sin n\theta / \sin\theta)^2 = U_{n-1}(\cos\theta)^2$ with $\cos\theta = \sqrt{(1+X)/2}$.
+\end{proof}
+
+\begin{theorem}[Elliptic $q \in (0, 1)$ transcendence obstruction and Abel pseudo-elliptic exception]\label{thm:ell-transcendence-pseudo}
+Let $E_\tau$ be any smooth complex elliptic curve ($\Delta \neq 0$), $q \in (0, 1)$, and $n \in \Z_{\ge 2}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Unconditional $s = 1$ transcendence; null obstruction.)} Let $y(u) := M_{1,q;\,\tau}^{\mathrm{ell}}(u, n)$. Elliptic Ax--Schanuel \cite{ax1972,kirby2009} yields $\trdeg_\C\C(u,\allowbreak \wp(u),\allowbreak \zeta(u),\allowbreak y(u),\allowbreak \wp(y(u))) = 5$, so $\wp(M_{1,q;\,\tau}^{\mathrm{ell}}(u, n))$ is always transcendental over $\C(\wp(u))$.
+  \item \emph{(Exact $s = -1$ transcendence vs.\ pseudo-elliptic dichotomy.)} Let $c_q = q/(1-q)$ and $\wp(p) = -c_q$, with $y(u) := M_{-1,q;\,\tau}^{\mathrm{ell}}(u, n)$:
+  \begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=1pt,topsep=1pt]
+    \item If $p$ is non-torsion, Semi-Abelian Ax--Schanuel \cite{kirby2009,bertrand2009} on $(E^\natural \times_E J_{\tau,p}) \times J_{\tau,p}$ yields $\trdeg_\C\C(u,\allowbreak \wp(u),\allowbreak \zeta(u),\allowbreak \Phi_{-1,q;\,\tau}(u),\allowbreak y(u),\allowbreak \wp(y(u))) = 6$, so $\wp(y(u))$ is transcendental over $\C(\wp(u))$.
+    \item On the $2$-torsion walls ($p = \omega_k$, $-c_q = e_k$), one has $\trdeg_\C\C(u,\allowbreak \wp(u),\allowbreak \zeta(u),\allowbreak y,\allowbreak \wp(y)) = 5$, again transcendental.
+    \item If $p \in E_\tau[N]_{\mathrm{tors}}$ ($N \ge 3$), write $\Phi_{-1,q;\,\tau}(u) = \widetilde{A}(q,\tau)u - \frac{B_q}{N}\ln h(u)$ ($\operatorname{div}(h) = N([p] - [-p])$). If $\widetilde{A}(q,\tau) \neq 0$ (which holds throughout Paper~9's split-torus Phase~B \cite{louderback-paper9}), Ax--Schanuel on $E_\tau \times E_\tau \times \Gm$ forces $\trdeg_\C\C(u, y, \wp(u), \wp(y)) = 4$, still transcendental. If $\widetilde{A}(q,\tau) = 0$ (an Abel pseudo-elliptic integral \cite{abel1826}), then $h(M_{-1,q;\,\tau}^{\mathrm{ell}}(u, n)) = h(u)^n$ is algebraic!
+    \item \emph{(Explicit smooth pseudo-elliptic witness; computer-assisted in \texttt{SymPy}.)} On the smooth rectangular curve $E_* : y^2 = 4x^3 - 4x - \frac{4}{3}$ ($\Delta = 16 > 0$, $e_1 > 0$) at $q = \frac{1}{2}$ ($3$-torsion point $p = (-1, 2i/\sqrt{3})$),
+    \begin{equation}\label{eq:pseudo-elliptic}
+      \Phi_{-1,1/2;\,\tau_*}(u) = \frac{2}{\sqrt{3}}\arctan\!\left(\frac{2(3\wp(u) + 2)}{\sqrt{3}\sqrt{4\wp(u)^3 - 4\wp(u) - \frac{4}{3}}}\right) \qquad (u \in (0, \omega_1))
+    \end{equation}
+    is elementary, yet $X := \wp(M_{-1,1/2;\,\tau_*}^{\mathrm{ell}}(u, 2))$ is still non-rational over $\Q(\wp(u))$: it satisfies a degree-$3$ irreducible algebraic equation (at $x = 2$: $4352X^3 - 6627X^2 - 13188X - 4396 = 0$, irreducible over $\Q$).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First, $u$ and $y(u)$ are $\End(E_\tau)$-linearly independent mod $\C$ for both $s = 1$ and $s = -1$ ($q \in (0, 1)$, $n \ge 2$): any relation $Dy = DC + \psi u$ ($\psi \in \End(E_\tau) \setminus \{0\}$) yields upon differentiation a degree-$1$ linear (at $s = 1$) or M\"obius (at $s = -1$) relation between $\wp(y)$ and $\wp(u)$, which by matching period lattices and poles forces $u_0 := \psi/D \in \Aut(E_\tau)$ ($|u_0| = 1$) and $\wp(y) = u_0^{-2}\wp(u)$; comparing leading terms as $\wp(u) \to \infty$ forces $u_0 = n$, contradicting $|u_0| = 1$ and $n \ge 2$. Applying Elliptic Ax--Schanuel on $(\Enat)^2$ gives (i) and (ii)(b), and Semi-Abelian Ax--Schanuel on $(\Enat \times_E J_{\tau,p}) \times J_{\tau,p}$ (as in Paper~9 \cite{louderback-paper9}) gives (ii)(a). For (ii)(c), when $\widetilde{A} \neq 0$, $e^{\frac{N\widetilde{A}}{B_q}(y - nu)} = h(y)/h(u)^n$ avoids proper algebraic subgroups of $E_\tau \times E_\tau \times \Gm$ because $y - nu$ is non-constant, so Ax--Schanuel yields $\trdeg \ge 4$; in Phase~B, $\re(2\omega_1\widetilde{A}) = \Pi_A(-1,q;\tau) > 0$. For (ii)(d), setting $T(x) := \frac{2(3x+2)}{\sqrt{3}y}$ satisfies $1 + T^2 = 4(x+1)^3/y^2$ and $\frac{d}{du}(\frac{2}{\sqrt{3}}\arctan T) = \frac{2x}{x+1} = \Phi'_{-1,1/2;\,\tau_*}(u)$, proving \eqref{eq:pseudo-elliptic}, and $T(X) = 2T(x)/(1 - T(x)^2)$ gives the irreducible cubic in $X$.
+\end{proof}
+
+\begin{theorem}[Exact Rosenlicht rational recovery on $J_{\tau,p}$]\label{thm:rosenlicht-recovery}
+Let $E_\tau : y^2 = 4x^3 - g_2 x - g_3$ be smooth and $p \in \C \setminus \Lambda$ with $2p \notin \Lambda$ ($P_p = (x_p, y_p)$, $y_p \neq 0$). Set $F_p(u) := \frac{\sigma(p-u)}{\sigma(p+u)}e^{2\zeta(p)u}$. For generic $P_1 = (x_1, y_1), P_2 = (x_2, y_2) \in E_\tau$ with chord/tangent slope $\lambda$,
+\[
+  \frac{F_p(u_1 + u_2)}{F_p(u_1)F_p(u_2)} = R_p(P_1, P_2) := \frac{y_p + y_1 + \lambda(x_p - x_1)}{-y_p + y_1 + \lambda(x_p - x_1)} \in \C(E_\tau \times E_\tau)^\times.
+\]
+Consequently, in exponential coordinates $(P, w) = (\wp(u), \wp'(u), e^\xi F_p(u)^{-1}) \in J_{\tau,p}$, group addition $(P_1, w_1) \oplus_{J_{\tau,p}} (P_2, w_2) = (P_1 +_{E_\tau} P_2,\, w_1 w_2 R_p(P_1, P_2)^{-1})$ and integer Strip-2 multiplication
+\[
+  n \cdot_{J_{\tau,p}} (P, w) = \bigl([n]P,\; w^n \Rcal_{p,n}(x, y)\bigr), \quad \Rcal_{p,n}(x, y) := \prod_{k=1}^{n-1} R_p(P, [k]P)^{-1} \in \C(E_\tau)^\times,
+\]
+are purely rational algebraic maps in $(x, y, w)$.
+\end{theorem}
+
+\begin{proof}
+Viewed as meromorphic functions of $p \in E_\tau$, both $F_p(u_1+u_2)/(F_p(u_1)F_p(u_2))$ and $R_p(P_1, P_2)$ are elliptic with identical divisor $[u_1+u_2] + [-u_1] + [-u_2] - [-(u_1+u_2)] - [u_1] - [u_2]$ and identical limit $-1$ as $p \to 0$ (by oddness of $\sigma$ and $y_p/(-y_p) = -1$). Liouville's theorem proves equality, and transporting $(u_1+u_2, \xi_1+\xi_2)$ and $(nu, n\xi)$ through $\exp_{J_{\tau,p}}$ yields the rational group laws (verified to $5.11 \times 10^{-46}$ in 45-digit \texttt{mpmath}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Synthesis of polynomial-encoding mechanisms on the 5D master space $\Mcal_5(\tau)$.}
+\label{tab:poly-comparison}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.3cm}p{2.1cm}p{2.0cm}p{2.6cm}p{2.8cm}@{}}
+\toprule
+Mechanism & 5D slice & Carrier / rank & Encodable class & Exact inversion / barrier \\
+\midrule
+Scalar $s=-1$ / $s=-2$ & $s=-1$; $s=-2$ ($e=0$, odd $n$) & $\R$ or $\C$ & $1$-param binomials / odd Chebyshev & Obstructed off $s \in \{-1,-2,0\}$ (Thm.~\ref{thm:scalar-poly-rigidity}) \\
+Matrix-rank trace & $s=-1$, $Q \in \Herm_{d+1}$ & Diagonal $\Herm_{d+1}$ & All $P \in \R_{\le d}[x]$ & Lagrange inverse; $\mu_P \ge 0 \iff$ Hausdorff PSD (Thm.~\ref{thm:matrix-rank-encoding}) \\
+Zero-weight $Q_P$ / Toeplitz & $s=-1$, nilpotent $Q_P$ & $M_d(\R)$ / $M_{d+1}(\R)$ & All $P \in \R_{\le d}[x]$ & $1$-step $b_{d-m} = c_{m+1}/\binom{d}{m+1}$ (Thm.~\ref{thm:matrix-rank-encoding}) \\
+Root-fold $\oplus_q$ & $s=-1$ ($q \neq 0$) & $\C$, $\Hbb$ ($S^2$), $\Obb$ & All $\C[x]$, $\R[x]$, unilateral $\Hbb[x]$ & Commutator $q[r_1,r_2]$ ($\Hbb$); associator $q^2[\cdot]$ ($\Obb$) (Thm.~\ref{thm:hypercomplex-root-folds}) \\
+Jet algebra $\Jbb_d$ & All $(s, q, \tau)$ & $\R[\varepsilon]/(\varepsilon^{d+1})$ & All $P(\varepsilon) \in \Jbb_d$ ($c_0 > 0$) & $1$-line quotient $Q_P$ at $s=1$ off $\lociA$ (Thm.~\ref{thm:jet-diffeo}) \\
+$\Psi^{(m)}_{1,q}$ tower & $s=1$, $q \in [0, 1)$ & $I_b^m[\Mq(a,\cdot)]$ & All $P \in \R_{\le d}[y]$ & Unsigned Stirling-1 inverse $T_q^{-1}$ (Thm.~\ref{thm:psi-stirling-basis}) \\
+Elliptic / Rosenlicht & $q=0$ on $E_\tau$; $s=-1$ on $J_{\tau,p}$ & $\C(E_\tau)$ / $J_{\tau,p}$ & $\psi_n$, nodal $T_n$, rational cocycles & Transcendental on $E_\tau$ for $q \in (0,1)$ except pseudo-elliptic; rational on $J_{\tau,p}$ (Thms.~\ref{thm:ell-div-chebyshev}--\ref{thm:rosenlicht-recovery}) \\
+\bottomrule
+\end{tabular}
+\end{table}

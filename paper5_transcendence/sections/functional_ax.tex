@@ -1,0 +1,220 @@
+\section{Functional Ax--Schanuel Independence and Non-Integrability of Construction~A}\label{sec:functional-ax}
+
+In this final section of Part~I we link the differential-algebraic hierarchy $\Elem(W_S)$ directly to Construction~A \cite{louderback-paper1,louderback-paper2} and establish the unconditional functional companion to the Schanuel-conditional numeric theory of Part~II. Throughout this section we work inside $\M$ (germs of meromorphic functions at a basepoint $x_0 \in (1,\infty)$, e.g.\ $x_0 = 2$, with derivation $' = d/dx$ and constant field $\C$).
+
+For any complex rank $q \in \C \setminus \{0,1\}$, set $\alpha_q := (1-q)/q \in \C^\times$. On a neighborhood of $x_0$, the Construction~A germs $A_q(x,x)$ and $M_q(x,x)$ of~\eqref{eq:intro-constA}--\eqref{eq:intro-constA-M} satisfy
+\begin{align}\label{eq:func-constA-log}
+  \alpha_q A_q(x,x) + \ln A_q(x,x) &= 2\alpha_q x + 2\ln x, \nonumber \\
+  \alpha_q M_q(x,x) + \ln M_q(x,x) &= \alpha_q x^2 + x\ln x,
+\end{align}
+and the deformed tetration germs $T_q(x,1) := x$, $T_q(x,k) := M_q(x, T_q(x,k-1))$ ($k \ge 2$) satisfy
+\begin{equation}\label{eq:func-Tq-log}
+  \alpha_q T_q(x,k) + \ln T_q(x,k) = T_q(x,k-1)(\alpha_q x + \ln x) \qquad (k \ge 2).
+\end{equation}
+Put $t_0(x) := 1$, $t_1(x) := x$, and $t_{k+1}(x) := x^{t_k(x)} = \exp(t_k(x)\ln x)$ for $k \ge 1$, so $t_n(x) = x \uparrow\uparrow n$.
+
+\subsection{Functional Ax--Schanuel independence of power towers and rank deformations}
+
+We begin with a standard algebraic lemma that will be invoked in both functional (Theorem~\ref{thm:func-rank-deform}) and numeric (Theorem~\ref{thm:schanuel-deform}) settings.
+
+\begin{lemma}[Single-monomial Newton-polytope lemma]\label{lem:single-monomial}
+Let $K$ be a field of characteristic zero, let $X_1, \dots, X_r$ be algebraically independent indeterminates over $K$, and let $D \in \Z_{\ge 1}$. Suppose $L = \sum_{j=1}^s c_j m_j \in K[X_1^{\pm 1}, \dots, X_r^{\pm 1}]$ is a linear combination of pairwise distinct Laurent monomials $m_1, \dots, m_s$ with nonzero coefficients $c_j \in K^\times$. If $L^D$ is a single Laurent monomial (up to a nonzero scalar in $K^\times$), then $s = 1$.
+\end{lemma}
+
+\begin{proof}
+Suppose $s \ge 2$. Let $e_j \in \Z^r$ denote the exponent vector of $m_j$. Because the vectors $e_1, \dots, e_s$ are distinct, their convex hull $P := \operatorname{conv}\{e_1, \dots, e_s\} \subset \R^r$ is a nondegenerate polytope with at least two distinct extreme vertices, say $e_a \ne e_b$. For any extreme vertex $v$ of $P$, there is a linear functional $\varphi : \R^r \to \R$ uniquely maximized on $\{e_1, \dots, e_s\}$ at $v$. In the expansion of $L^D$, the unique way to achieve the exponent vector $D v$ is to choose $v$ in every one of the $D$ factors, so the coefficient of $X^{Dv}$ in $L^D$ is $c_v^D \ne 0$. Hence $L^D$ contains at least the two distinct nonzero monomials $X^{D e_a}$ and $X^{D e_b}$, contradiction.
+\end{proof}
+
+\begin{theorem}[Unconditional functional power-tower independence]\label{thm:func-tower}
+For every integer $n \ge 1$, the germs $x, \ln x, t_2(x), \dots, t_n(x)$ are algebraically independent over $\C$:
+\begin{align*}
+  \trdeg_{\C}\C\bigl(x, \ln x, x^x, x^{x^x}, \dots, x \uparrow\uparrow n\bigr) &= n + 1,\\
+  \trdeg_{\C(x)}\C\bigl(x, \ln x, x^x, \dots, x \uparrow\uparrow n\bigr) &= n.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+We induct on $n \ge 1$. For $n = 1$, the single differential exponential pair $(\ln x, x)$ has $\ln x \notin \C$, so Ax's theorem (Theorem~\ref{thm:ax}) gives $\trdeg_{\C}\C(x, \ln x) = 2$.
+
+For $n \ge 2$, assume $\trdeg_{\C}\C(x, \ln x, t_2, \dots, t_{n-1}) = n$. Inside $\C(x, \ln x, \allowbreak t_2, \dots, t_n)$ we have the $n$ differential exponential pairs $(z_k, y_k) := (t_{k-1}\ln x,\; t_k)$ ($1 \le k \le n$), which satisfy $y_k'/y_k = z_k'$. Suppose $\sum_{k=1}^n c_k z_k = C \in \C$ with $c_k \in \Q$, i.e.,
+\[
+  (c_1 + c_2 x + c_3 t_2 + \dots + c_n t_{n-1})\ln x - C = 0.
+\]
+By the induction hypothesis, $x, \ln x, t_2, \dots, t_{n-1}$ are algebraically independent over $\C$, forcing $C = 0$ and $c_1 = \dots = c_n = 0$. Theorem~\ref{thm:ax} therefore yields $\trdeg_{\C}\C(x, \ln x, t_2, \dots, t_n) \ge n + 1$, hence equality $= n + 1$ (and $= n$ over $\C(x)$).
+\end{proof}
+
+\begin{remark}
+Over $\C$, the $+1$ in Ax's lower bound $\trdeg_{\C} \ge n + 1$ accounts for the independent variable $x$, mirroring the role of $i\pi$ in the Schanuel-conditional numeric count $\trdeg_{\Q}\Q(\pi, \ln\pi, \pi_2, \dots, \pi_n) = n + 1$ of Theorem~\ref{thm:schanuel-tower}.
+\end{remark}
+
+\begin{theorem}[Unconditional functional rank-deformation independence]\label{thm:func-rank-deform}
+Let $q_1, \dots, q_m \in \C \setminus \{0,1\}$ be any pairwise distinct complex ranks (with no algebraicity assumption). Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item \emph{Strip~2 rank deformation of $x^x$:}
+  \[
+    \trdeg_{\C}\C\bigl(x, \ln x, x^x, M_{q_1}(x,x), \dots, M_{q_m}(x,x)\bigr) = m + 3
+  \]
+  (transcendence degree $m + 2$ over $\C(x)$).
+  \item \emph{Strip~1 rank deformation:}
+  \[
+    \trdeg_{\C}\C\bigl(x, \ln x, A_{q_1}(x,x), \dots, A_{q_m}(x,x)\bigr) = m + 2
+  \]
+  (transcendence degree $m + 1$ over $\C(x)$).
+  \item \emph{Functional deformed tetration:} for any $q \in \C \setminus \{0,1\}$ and any $n \ge 1$,
+  \[
+    \trdeg_{\C}\C\bigl(x, \ln x, T_q(x,2), \dots, T_q(x,n)\bigr) = n + 1
+  \]
+  (transcendence degree $n$ over $\C(x)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $\alpha_j := (1 - q_j)/q_j \in \C^\times$ (pairwise distinct).
+
+\emph{Part~(i).} Put $y_j := M_{q_j}(x,x)$ and $K_r := \C(x, \ln x, x^x, y_1, \dots, y_r)$ for $0 \le r \le m$. In $K_r$ we have the $r + 2$ differential exponential pairs $(\ln x, x)$, $(x\ln x, x^x)$, and $(z_j, y_j)$ ($1 \le j \le r$), where
+\[
+  z_j := \alpha_j(x^2 - y_j) + x\ln x = \ln y_j
+\]
+satisfies $y_j'/y_j = z_j'$. We prove by induction on $r \ge 0$ that $\trdeg_{\C} K_r = r + 3$ and that the $r + 2$ additive slots $\{\ln x, x\ln x, z_1, \dots, z_r\}$ are $\Q$-linearly independent modulo $\C$. The base case $r = 0$ is Theorem~\ref{thm:func-tower} at $n = 2$.
+
+For $r \ge 1$, assume the claim holds for $r - 1$. If the $r + 2$ additive slots in $K_r$ are $\Q$-linearly dependent modulo $\C$, then the coefficient of $z_r = \ln y_r$ must be nonzero; dividing by it yields $c_0, c_1, s_1, \dots, s_{r-1} \in \Q$ and $C \in \C$ such that
+\[
+  \ln y_r = C + c_0 \ln x + c_1 x\ln x + \sum_{j=1}^{r-1} s_j \ln y_j.
+\]
+Exponentiating expresses $y_r$ algebraically over $\C(x, x^x, y_1, \dots, y_{r-1})$ (independent of $\ln x$):
+\begin{equation}\label{eq:func-M-mult}
+  y_r = c\,x^{c_0}\,(x^x)^{c_1} \prod_{j=1}^{r-1} y_j^{s_j} \qquad (c := e^C \in \C^\times).
+\end{equation}
+On the other hand, substituting $\ln y_j = \alpha_j(x^2 - y_j) + x\ln x$ and solving for $y_r$ gives
+\begin{equation}\label{eq:func-M-lin}
+  y_r = -\frac{C}{\alpha_r} + \biggl(1 - \sum_{j=1}^{r-1} s_j \frac{\alpha_j}{\alpha_r}\biggr) x^2
+        + \frac{1 - c_1 - \sum_{j=1}^{r-1} s_j}{\alpha_r}\,x\ln x
+        - \frac{c_0}{\alpha_r}\ln x
+        + \sum_{j=1}^{r-1} s_j \frac{\alpha_j}{\alpha_r}\,y_j.
+\end{equation}
+By the induction hypothesis, $\ln x$ is transcendental over $\C(x, x^x, y_1, \dots, y_{r-1})$, whereas~\eqref{eq:func-M-mult} is algebraic over that subfield. Hence the coefficient of $\ln x$ in~\eqref{eq:func-M-lin} must vanish identically, forcing $c_0 = 0$ and $c_1 + \sum_{j=1}^{r-1} s_j = 1$. Equating~\eqref{eq:func-M-mult} and~\eqref{eq:func-M-lin} yields
+\[
+  c\,(x^x)^{c_1} \prod_{j=1}^{r-1} y_j^{s_j}
+  = -\frac{C}{\alpha_r} + \biggl(1 - \sum_{j=1}^{r-1} s_j \frac{\alpha_j}{\alpha_r}\biggr) x^2
+    + \sum_{j=1}^{r-1} s_j \frac{\alpha_j}{\alpha_r}\,y_j.
+\]
+Choose $D \in \Z_{\ge 1}$ clearing all denominators of $c_1, s_1, \dots, s_{r-1}$. Raising both sides to the $D$-th power gives an identity in the Laurent polynomial ring $\C[x^{\pm 1}, (x^x)^{\pm 1}, y_1^{\pm 1}, \dots, y_{r-1}^{\pm 1}]$ whose left-hand side is a single monomial. By Lemma~\ref{lem:single-monomial}, at most one term on the right-hand side is nonzero:
+\begin{itemize}[leftmargin=1.5em]
+  \item If only $-C/\alpha_r$ is nonzero, then all $s_j = 0$ and $c_1 = 1$, forcing $c x^x = -C/\alpha_r \in \C$, impossible.
+  \item If only the $x^2$-term is nonzero, then all $s_j = 0$ and $c_1 = 1$, forcing $c x^x = x^2$, contradicting algebraic independence of $x$ and $x^x$.
+  \item Therefore a single term $s_{j_0}(\alpha_{j_0}/\alpha_r)y_{j_0}$ survives, forcing $C = 0$ (hence $c = e^0 = 1$), all $s_j = 0$ for $j \ne j_0$, $c_1 = 0$, $s_{j_0} = 1$, and $1 = s_{j_0}(\alpha_{j_0}/\alpha_r)$, whence $\alpha_{j_0} = \alpha_r$, contradicting distinctness of $q_1, \dots, q_m$.
+\end{itemize}
+Thus the $r + 2$ additive slots are $\Q$-linearly independent modulo $\C$. Theorem~\ref{thm:ax} gives $\trdeg_{\C} K_r \ge r + 3$, hence $= r + 3$, completing the induction.
+
+\emph{Part~(ii).} Put $w_j := A_{q_j}(x,x)$, with $\ln w_j = \alpha_j(2x - w_j) + 2\ln x$. Induct on $r \ge 0$ for the $r + 1$ pairs $(\ln x, x)$ and $(\ln w_j, w_j)$ ($1 \le j \le r$). A putative $\Q$-linear relation $\ln w_r = C + c_0 \ln x + \sum_{j=1}^{r-1} s_j \ln w_j$ forces the $\ln x$-coefficient $(2 - c_0 - 2\sum s_j)/\alpha_r = 0$, leaving
+\[
+  e^C x^{c_0} \prod_{j=1}^{r-1} w_j^{s_j}
+  = -\frac{C}{\alpha_r} + 2\biggl(1 - \sum_{j=1}^{r-1} s_j \frac{\alpha_j}{\alpha_r}\biggr) x + \sum_{j=1}^{r-1} s_j \frac{\alpha_j}{\alpha_r}\,w_j.
+\]
+By Lemma~\ref{lem:single-monomial}, the right-hand side reduces to a single term: $-C/\alpha_r$ gives $e^C x^2 = -C/\alpha_r$ (impossible); the $x$-term gives $e^C x^2 = 2x$ (impossible); a single $w_{j_0}$-term forces $C = 0$, $c_0 = 0$, $s_{j_0} = 1$, and $\alpha_{j_0} = \alpha_r$ (contradiction). Theorem~\ref{thm:ax} gives $\trdeg_{\C}\C(x, \ln x, w_1, \dots, w_r) = r + 2$.
+
+\emph{Part~(iii).} Put $\alpha := (1-q)/q \in \C^\times$ and $u_k := T_q(x, k)$ ($k \ge 1$, $u_1 = x$), so $\ln u_k = u_{k-1}(\alpha x + \ln x) - \alpha u_k$ ($k \ge 2$). Induct on $n \ge 1$ (base $n = 1$: $\trdeg_{\C}\C(x, \ln x) = 2$). For $n \ge 2$, suppose $\ln u_n = C + c_0 \ln x + \sum_{k=2}^{n-1} s_k \ln u_k$ ($c_0, s_k \in \Q$, $C \in \C$). Solving for $u_n$ gives a linear expression in $\ln x$ whose $\ln x$-coefficient is
+\[
+  \frac{1}{\alpha}\biggl(u_{n-1} - c_0 - \sum_{k=2}^{n-1} s_k u_{k-1}\biggr).
+\]
+Since $u_n = e^C x^{c_0}\prod_{k=2}^{n-1} u_k^{s_k}$ is algebraic over $\C(x, u_2, \dots, u_{n-1})$ while $\ln x$ is transcendental over it, this $\ln x$-coefficient must vanish identically---impossible because $u_{n-1}$ appears with coefficient $1$ and $x, u_2, \dots, u_{n-1}$ are algebraically independent over $\C$. Theorem~\ref{thm:ax} yields $\trdeg_{\C}\C(x, \ln x, u_2, \dots, u_n) = n + 1$.
+\end{proof}
+
+\subsection{Non-Liouvillianity and non-integrability of \texorpdfstring{$M_q(x,x)$}{M\_q(x,x)}}
+
+We next determine the exact position of $M_q(x,x)$ and its antiderivative $\int M_q(x,x)\,dx$ inside the $\Elem(W_S)$ hierarchy of Part~I.
+
+\begin{proposition}[Non-Liouvillianity of $M_q(x,x)$]\label{prop:Mq-nonliouv}
+For every $q \in (0,1)$, let $K := \C(x, \ln x, x^x)$. Then $M_q(x,x)$ lies in no Liouvillian extension of $K$ inside $\M$ (in particular, $M_q(x,x) \in \Elem(W_1) \setminus \Elem$).
+\end{proposition}
+
+\begin{proof}
+Put $\alpha := (1-q)/q > 0$, $\ell := \ln x$, $E_1 := x^x = e^{x\ell}$, $P := e^{\alpha x^2}$, $g := E_1 P = x^x e^{\alpha x^2}$, and $K_1 := \C(x, \ell, E_1, P)$. Note that $K_1$ is an elementary (hence Liouvillian) extension of $K$, and $\theta := \alpha M_q(x,x) = W_1(\alpha g) \in \Elem(W_1)$.
+
+We first verify that $\trdeg_{\C} K_1 = 4$ and $\theta \notin \overline{K_1}$. Inside $K_1$, the three additive slots $\ell$, $x\ell$, $\alpha x^2$ are $\Q$-linearly independent modulo $\C$ (since $\ell$ is transcendental over $\C(x)$ and $1, x, x^2$ are $\C$-independent), so Theorem~\ref{thm:ax} gives $\trdeg_{\C} K_1 = 4$. If $\theta \in \overline{K_1}$, then $\trdeg_{\C} K_1(\theta) = 4$, so applying Theorem~\ref{thm:ax} to the four exponential pairs $(\ell, x)$, $(x\ell, E_1)$, $(\alpha x^2, P)$, and $(\theta, g/\theta)$ inside $K_1(\theta)$ forces a $\Q$-linear relation modulo $\C$:
+\[
+  \theta = q_1 \ell + q_2 x\ell + q_3 \alpha x^2 + C \qquad (q_1, q_2, q_3 \in \Q,\ C \in \C).
+\]
+Choosing $D \in \Z_{\ge 1}$ clearing denominators of $q_1, q_2, q_3$, the product
+\[
+  (g/\theta)^D\, x^{-D q_1}\, E_1^{-D q_2}\, P^{-D q_3}
+\]
+has zero logarithmic derivative, hence equals a nonzero constant $\gamma \in \C^\times$, so
+\[
+  \theta^D = \gamma^{-1} x^{-D q_1} E_1^{D(1-q_2)} P^{D(1-q_3)}.
+\]
+Since $\theta \in \C[x, \ell]$ and $x, \ell, E_1, P$ are algebraically independent over $\C$, we must have $q_2 = q_3 = 1$, forcing $\theta^D = \gamma^{-1} x^{-D q_1} \in \C(x)$; yet $\theta = (x + q_1)\ell + \alpha x^2 + C$ has $\deg_\ell \theta = 1$, so $\deg_\ell(\theta^D) = D \ge 1$, contradiction. Thus $\theta \notin \overline{K_1}$.
+
+Now set $w := \alpha^{-1} e^\theta = \theta^{-1} g \in K_1(\theta)^\times$. Then $w'/w = \theta'$ and $K_1(\theta, w) = K_1(\theta) = K_1(w)$. If $M_q(x,x) = \theta/\alpha$ lay in a Liouvillian extension of $K$, it would lie in a Liouvillian extension of $K_1$ with constant field $\C$, and Rosenlicht's theorem (Theorem~\ref{thm:rosenlicht1969}) would force $\theta \in \overline{K_1}$, contradiction.
+\end{proof}
+
+Finally, we complement Theorem~\ref{thm:main-int} with a Laurent-series descent at the fixed point $\theta = 0$ of $D(\theta) = \frac{c\theta}{1+\theta}$, which decides integrability of $W$-weighted integrands $f W_1(g)$ inside $\Elem(W_{\Z_{\ge 1}})$.
+
+\begin{theorem}[$\theta = 0$ antiderivative descent for $W$-weighted integrands]\label{thm:theta0-descent}
+Let $F \subseteq \M$ be a differential field with constant field $\C$, let $g \in F^\times$ be nonconstant with $c := g'/g \in F^\times$, and let $\theta \in \M$ satisfy $\theta' = c\theta/(1+\theta)$ with $\theta \notin \overline{F}$. Let $f \in F$. If $f\,\theta$ admits a Liouville representation in $F(\theta)$,
+\begin{equation}\label{eq:theta0-liouv}
+  f\,\theta \;=\; v' + \sum_{j=1}^r c_j\,\frac{u_j'}{u_j}
+  \qquad \bigl(v \in F(\theta),\ u_1, \dots, u_r \in F(\theta)^\times,\ c_1, \dots, c_r \in \C\bigr),
+\end{equation}
+then there exists $H \in F$ such that $H' = f\,g$.
+\end{theorem}
+
+\begin{proof}
+Because $\theta$ is transcendental over $F$, we embed $F(\theta) \hookrightarrow F((\theta))$. The derivation $D = '$ maps $\theta$ to $c\theta/(1+\theta) = c\theta\sum_{s=0}^\infty (-1)^s \theta^s \in \theta F[[\theta]]$, so $D$ extends $\theta$-adically continuously to $F((\theta))$ via
+\begin{equation}\label{eq:theta0-deriv}
+  D\biggl(\sum_{k \ge -N} b_k \theta^k\biggr)
+  = \sum_{m \ge -N} \biggl(b_m' + m c b_m + c \sum_{k=-N}^{m-1} (-1)^{m-k} k\,b_k\biggr) \theta^m
+  \qquad (b_k \in F).
+\end{equation}
+
+\emph{Step 1: Logarithmic derivatives at $\theta = 0$.}
+Each $u_j \in F(\theta)^\times$ expands uniquely as $u_j = \theta^{m_j}\beta_{j,0}(1 + \rho_j \theta + O(\theta^2))$ with $m_j \in \Z$, $\beta_{j,0} \in F^\times$, and $\rho_j \in F$. Since $D(\theta)/\theta = c - c\theta + O(\theta^2)$ and $D(1 + \rho_j\theta + O(\theta^2)) = (\rho_j' + c\rho_j)\theta + O(\theta^2)$, we have
+\[
+  \frac{D(u_j)}{u_j}
+  = \biggl(m_j c + \frac{\beta_{j,0}'}{\beta_{j,0}}\biggr)
+    + \bigl((\rho_j - m_j)' + c(\rho_j - m_j)\bigr)\theta + O(\theta^2) \;\in\; F[[\theta]].
+\]
+
+\emph{Step 2: Polar coefficients of $v$.}
+Write $v = \sum_{k \ge -N} b_k \theta^k \in F((\theta))$ ($N \ge 0$). Since neither $f\theta$ nor $\sum c_j u_j'/u_j$ has negative powers of $\theta$, \eqref{eq:theta0-liouv} forces $[\theta^m](D(v)) = 0$ for all $-N \le m \le -1$. We show by induction on $m = -N, \dots, -1$ that $b_m \in g^{|m|}\C[g]$.
+For $m = -N$, \eqref{eq:theta0-deriv} gives $b_{-N}' - N c b_{-N} = 0$, so $(g^{-N} b_{-N})' = g^{-N}(b_{-N}' - N c b_{-N}) = 0$, whence $b_{-N} = \gamma_{-N} g^N \in g^N\C[g]$ ($\gamma_{-N} \in \C$).
+For $-N < m \le -1$, assume $b_k \in g^{|k|}\C[g]$ for $-N \le k \le m - 1$. Since $|k| \ge |m| + 1$, every quotient $b_k / g^{|m|+1}$ lies in $\C[g]$. Multiplying $[\theta^m](D(v)) = 0$ by $g^m = g^{-|m|}$ gives
+\[
+  (g^m b_m)' = -g' \sum_{k=-N}^{m-1} (-1)^{m-k} k\,\frac{b_k}{g^{|m|+1}} = -g'\,P_m(g)
+\]
+for some $P_m(T) \in \C[T]$. Choosing a formal antiderivative $\widetilde{P}_m(T) \in \C[T]$, we obtain $(g^m b_m + \widetilde{P}_m(g))' = 0$, so $g^m b_m \in \C[g]$ and $b_m \in g^{|m|}\C[g]$.
+
+\emph{Step 3: Extracting $H' = fg$.}
+Compare $[\theta^1]$ in~\eqref{eq:theta0-liouv} using~\eqref{eq:theta0-deriv} and Step~1; crucially, the $k = 0$ term in~\eqref{eq:theta0-deriv} carries the factor $k = 0$ and drops out:
+\[
+  f = (b_1' + c b_1) + c \sum_{k=-N}^{-1} (-1)^{1-k} k\,b_k
+      + \sum_{j=1}^r c_j \bigl((\rho_j - m_j)' + c(\rho_j - m_j)\bigr).
+\]
+Setting $A := b_1 + \sum_{j=1}^r c_j(\rho_j - m_j) \in F$ and multiplying by $g$ (using $gc = g'$) yields
+\[
+  (g A)' + g'\,Q(g) = f\,g, \qquad Q(g) := \sum_{k=-N}^{-1} (-1)^{1-k} k\,b_k \in \C[g],
+\]
+because each $b_k \in g\C[g] \subset \C[g]$ by Step~2. Choosing a formal antiderivative $\widetilde{Q}(T) \in \C[T]$, the element $H := g A + \widetilde{Q}(g) \in F$ satisfies $H' = f\,g$.
+\end{proof}
+
+\begin{corollary}[Non-integrability of $M_q(x,x)$ in $\Elem(W_{\Z_{\ge 1}})$]\label{cor:Mq-nonint}
+For every $q \in (0,1)$,
+\[
+  \int M_q(x,x)\,dx \;\notin\; \Elem(W_{\Z_{\ge 1}}).
+\]
+In particular, the functional deformation $M_q(x,x)$ sits at an exact level of the $\Elem(W_S)$ hierarchy:
+\begin{multline*}
+  \Elem \;\subsetneq\; \Elem(W_1) \ni M_q(x,x) \;\subsetneq\; \Elem(W_1, W_2) \ni \sroot_3(x) \\
+  \;\subsetneq\; \cdots \;\subsetneq\; \Elem(W_{\Z_{\ge 1}}) \not\ni \int M_q(x,x)\,dx.
+\end{multline*}
+\end{corollary}
+
+\begin{proof}
+Fix $q \in (0,1)$ and keep the notation $\alpha = (1-q)/q > 0$, $\ell = \ln x$, $E_1 = x^x$, $P = e^{\alpha x^2}$, $g = E_1 P$, $K_1 = \C(x, \ell, E_1, P)$, and $\theta = W_1(\alpha g) = \alpha M_q(x,x)$ from Proposition~\ref{prop:Mq-nonliouv}. Because $K_1$ is elementary and $\theta$ is a $W_1$-step over $K_1$ with $\theta \notin \overline{K_1}$, $F_0 := K_1(\theta)$ is a $W_{\{1\}}$-elementary field. If $\int M_q(x,x)\,dx = \int \alpha^{-1}\theta\,dx \in \Elem(W_{\Z_{\ge 1}})$, then Liouville descent (Theorem~\ref{thm:main-int}) produces a Liouville representation~\eqref{eq:theta0-liouv} in $F_0 = K_1(\theta)$ with $f = \alpha^{-1}$, and Theorem~\ref{thm:theta0-descent} (with datum $\alpha g$) yields $H \in K_1$ satisfying $H' = \alpha^{-1}(\alpha g) = E_1 P$.
+
+We rule out $H' = E_1 P$ in $K_1 = F_1(E_1)$, where $F_1 := k(P)$ and $k := \C(x, \ell)$. Since $E_1$ is transcendental over $F_1$ with $E_1'/E_1 = \ell + 1 \in F_1$, the standard exponential-monomial criterion \cite[pp.~966--967]{rosenlicht1972} gives $a \in F_1$ with $a' + (\ell + 1)a = P$. Putting $b := a/P \in k(P)$ and dividing by $P$ (using $P'/P = 2\alpha x$) yields
+\begin{equation}\label{eq:Mq-risch}
+  b' + (\ell + 1 + 2\alpha x)\,b = 1 \qquad \text{in } k(P).
+\end{equation}
+Any pole of $b$ at a monic irreducible $p \in k[P]$ ($p \ne P$) increases in order by~$1$ under differentiation ($p \nmid p'$ by Rosenlicht's Lemma), contradicting $v_p(1) = 0$. Hence $b = \sum_j b_j P^j \in k[P, P^{-1}]$, and comparing the $P^0$-coefficient in~\eqref{eq:Mq-risch} gives $b_0' + (\ell + 1 + 2\alpha x)b_0 = 1$ in $\C(x)(\ell)$. Since $\ell' = 1/x \in \C(x)$, the same pole-order check forces $b_0 \in \C(x)[\ell] \setminus \{0\}$; then $\deg_\ell(b_0') \le \deg_\ell(b_0) < \deg_\ell(b_0) + 1 = \deg_\ell((\ell + 1 + 2\alpha x)b_0)$, contradicting $\deg_\ell(1) = 0$.
+\end{proof}

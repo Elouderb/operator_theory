@@ -1,0 +1,447 @@
+\section{Calculus and Antiderivatives of Pentation \texorpdfstring{$x\uparrow\uparrow\uparrow 2 = x\uparrow\uparrow x$}{self-tetration} and Strip \texorpdfstring{$4\to 5$}{4 to 5}}\label{sec:pentation}
+
+By the Goodstein fold identity $a\,[5]\,2 = a\,[4]\,a$ \cite{goodstein1947}, classical pentation at height~$2$ is the self-tetration diagonal $x\uparrow\uparrow\uparrow 2 = x\uparrow\uparrow x = T_1(x,x)$, and its Construction~A deformation for $q \in (0,1)$ is $x \mapsto \Tq(x,x)$, coinciding with the fourth strip $T^{(4)}_q(x,2)$ of Paper~1 \cite[Section~6]{louderback-paper1} on $1 < x < \aplus$. There are consequently two complementary rank-$5$ integration problems: the \emph{diagonal pentation integral} $\int \Tq(x,x)\,dx$ (Subsections~\ref{sec:pent-classical}--\ref{sec:pent-transc}) and the \emph{fixed-base rank-$5$ height integral} $\int_0^y T^{(4)}_q(a,\tau)\,d\tau$ (Subsection~\ref{sec:pent-rank5}).
+
+Throughout this section we follow Paper~1 \cite[Sections~5--6]{louderback-paper1}: for $q \in (0,1]$, $\Phiq(x) = (1-q)x + q\ln x$ ($\Phi_1 = \ln$), $\alq = (1-q)/q$, $\eq = \W_0(\alq)/\alq$ ($e_1 = 1$), $\aplus = \W_0(\alq e^{\alq + 1/e})/\alq$ ($a_+(1) = e^{1/e}$), $f_{q,a}(y) = \Mq(a,y) = \Phiq^{-1}(y\,\Phiq(a))$, and in Regime~(A) ($\eq < a < \aplus$), $L = L(q,a)$ and $\lambda = \lambda(q,a) \in (0,1)$ denote the attracting fixed point and multiplier of $f_{q,a}$, $\psi_a$ its Koenigs function ($\psi_a(L) = 0$, $\psi_a'(L) = 1$, $\psi_a \circ f_{q,a} = \lambda\psi_a$), $V_a = (\ln\lambda)\psi_a/\psi_a'$ its flow field, and $\Tq(a,h) = \psi_a^{-1}(\lambda^h\psi_a(1))$.
+
+\subsection{Quantitative Koenigs contraction, classical domain, and \texorpdfstring{$C^2\setminus C^3$}{C2 minus C3} regularity of \texorpdfstring{$T_1(x,x)$}{T1(x,x)}}\label{sec:pent-classical}
+
+We first record a standard quantitative Koenigs contraction lemma used three times in this section (for joint analyticity, the left-endpoint cusp, and the rank-$5$ convergence radius).
+
+\begin{lemma}[Quantitative Koenigs contraction and inverse radius]\label{lem:koenigs-quant}
+Let $f$ be holomorphic on $\overline{D(p,r)}$ with $f(p) = p$, $0 < \lambda := f'(p) < 1$, and $|f(p+w) - p - \lambda w| \le K|w|^2$ for $|w| \le r$. Fix $\theta \in (\lambda, \sqrt{\lambda})$ and suppose $K r \le \theta - \lambda$. Put $K^* := \frac{K}{\lambda}(1 - \theta^2/\lambda)^{-1}$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item The Koenigs approximants $\psi_n(p+w) := \lambda^{-n}(f^{\circ n}(p+w) - p)$ converge uniformly on $\overline{D(p,r)}$ to the holomorphic Koenigs function $\psi$, satisfying $|\psi(p+w) - w| \le K^*|w|^2$ for all $|w| \le r$.
+  \item The inverse $\varphi := \psi^{-1}$ is holomorphic on $D(0, \rho_0)$ where $\rho_0 := \frac{1}{2}\min(r, \frac{1}{2K^*})$, with $|\varphi(u) - p - u| \le 4 K^* |u|^2$ on $|u| \le \rho_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Set $w_n := f^{\circ n}(p+w) - p$. For $|w_n| \le r$, $|w_{n+1}| \le (\lambda + Kr)|w_n| \le \theta|w_n| \le r$, so induction gives $|w_n| \le \theta^n|w|$ and
+\[
+  \bigl|\psi_{n+1}(p+w) - \psi_n(p+w)\bigr| = \lambda^{-(n+1)}|w_{n+1} - \lambda w_n|
+  \le \frac{K}{\lambda}\left(\frac{\theta^2}{\lambda}\right)^{\!n}|w|^2.
+\]
+Summing $n \ge 0$ (since $\theta^2/\lambda < 1$) yields uniform convergence and $|\psi(p+w) - w| \le K^*|w|^2$.
+
+(ii) Put $r_1 := \min(r, \frac{1}{2K^*})$. On the circle $|w| = r_1$, $|\psi(p+w) - w| \le K^* r_1^2 \le \frac{1}{2}r_1$. For any $|u| < \rho_0 = \frac{1}{2}r_1$, on $|w| = r_1$ we have $|(\psi(p+w) - u) - (w - u)| \le \frac{1}{2}r_1 < r_1 - |u| \le |w - u|$, so Rouch\'e's theorem implies $\psi(p+w) = u$ has a unique solution $w = \varphi(u) - p$ in $D(0,r_1)$, which is holomorphic on $D(0,\rho_0)$. Moreover $|w| \le |u| + K^*|w|^2 \le |u| + \frac{1}{2}|w|$ gives $|w| \le 2|u|$, hence $|\varphi(u) - p - u| = |u - \psi(p+w)| \le K^*|w|^2 \le 4K^*|u|^2$.
+\end{proof}
+
+Applying Lemma~\ref{lem:koenigs-quant} with constants uniform on compact subsets of $(\eq,\aplus)$ (where $L(a)$, $\lambda(a)$, and Cauchy bounds for $f_{q,a}''$ vary continuously) shows via Weierstrass's theorem that $(a,y) \mapsto \psi_a(y)$ and $(a,h) \mapsto \Tq(a,h)$ are jointly real-analytic on $\{(a,h) : \eq < a < \aplus,\ \lambda(a)^h\psi_a(1) \in \psi_a(J_a)\}$.
+
+\begin{theorem}[Exact real domain of regular $T_1(x,x)$ and Regime-(B) non-reality]\label{thm:pent-domain}
+Let $f_{1,x}(y) = x^y$ on $\Rpos$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Regime (A): $1 < x < e^{1/e}$.)} $x \mapsto T_1(x,x)$ is real-analytic on $(1, e^{1/e})$, satisfies the strict sandwich
+    \begin{equation}\label{eq:T1-sandwich}
+      1 < x = T_1(x,1) < T_1(x,x) < T_1(x,2) = x^x < L(x) < e \qquad \bigl(x \in (1, e^{1/e})\bigr),
+    \end{equation}
+    and extends continuously to $x = 1^+$ with $T_1(1^+, 1^+) = 1$. In particular, $\int_1^{e^{1/e}} T_1(x,x)\,dx$ converges properly and lies strictly between $\frac{e^{2/e}-1}{2}$ and $\int_1^{e^{1/e}} x^x\,dx$.
+  \item \emph{(Regime (B): $e^{-e} < x < 1$.)} Here $L(x) = e^{-\W_0(-\ln x)} \in (1/e, 1)$ is attracting with negative multiplier $\lambda(x) = -\W_0(-\ln x) \in (-1,0)$, and the unique Koenigs germ $\psi_x$ is real on $J_x \cap \Rpos$ with $\psi_x' > 0$ and $\psi_x(1) > 0$. For any branch $k \in \Z$ of $\lambda(x)^x = |\lambda(x)|^x e^{i(2k+1)\pi x}$,
+    \[
+      \operatorname{Im}\!\bigl(\lambda(x)^x\,\psi_x(1)\bigr) = |\lambda(x)|^x\,\psi_x(1)\,\sin\!\bigl((2k+1)\pi x\bigr),
+    \]
+    which is nonzero for every $x \in (e^{-e}, 1)$ on the principal branches $k \in \{0,-1\}$ and vanishes only on the finite set $\frac{1}{2k+1}\Z \cap (e^{-e},1)$ for general $k \in \Z$. Hence no continuous branch gives a real-valued Koenigs $T_1(x,x)$ on any subinterval of $(e^{-e}, 1)$, and no continuous real solution of $T(h+1) = x^{T(h)}$ with $T(0) = 1$ can avoid $L(x)$.
+  \item \emph{(Outside $(e^{-e}, e^{1/e})$.)} At $x = e^{-e}$, $\lambda = -1$ (period doubling), and for $x > e^{1/e}$, $f_{1,x}$ has no real fixed point (Kneser regime \cite[Section~5]{louderback-paper1}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Joint real-analyticity on $1 < x < e^{1/e}$, $h > -1$ follows from Lemma~\ref{lem:koenigs-quant}. Since $h \mapsto T_1(x,h)$ is strictly increasing with range $(0, L(x))$ \cite[Section~5]{louderback-paper1} and $1 < x < e^{1/e} < 2$, applying $T_1(x,\cdot)$ to $1 < x < 2$ gives \eqref{eq:T1-sandwich}. Squeezing as $x \downarrow 1^+$ gives $T_1(1^+,1^+) = 1$ and the integral bounds.
+
+(ii) On $(e^{-e},1)$, $-\ln x \in (0,e)$ gives $\lambda(x) = -\W_0(-\ln x) \in (-1,0)$. Uniqueness of the holomorphic Koenigs germ forces $\overline{\psi_x(\bar{z})} = \psi_x(z)$, so $\psi_x$ is real on $J_x \cap \Rpos$. Because $f_{1,x}'(y) = x^y\ln x < 0$, $(f_{1,x}^{\circ n})'$ has sign $(-1)^n = \sgn(\lambda^n)$, so differentiating $\psi_x(y) = \lambda^{-n}\psi_x(f_{1,x}^{\circ n}(y))$ yields $\psi_x' > 0$ on $J_x \cap \Rpos$; since $1 > L(x)$, $\psi_x(1) > 0$. Any real $y \in J_x \cap \Rpos$ solving $\psi_x(y) = \lambda(x)^x\psi_x(1)$ requires $\sin((2k+1)\pi x) = 0$, proving the branch obstruction. If a continuous real $T$ solves $T(h+1) = x^{T(h)}$ with $T(0) = 1$, then $\psi_x(T(1)) = \lambda(x)\psi_x(1) < 0 < \psi_x(T(0))$, forcing $T(h_0) = L(x)$ for some $h_0 \in (0,1)$ by the intermediate value theorem. (iii) Immediate from \cite[Theorems~5.2 and~5.4]{louderback-paper1}.
+\end{proof}
+
+As $x = 1 + \varepsilon \downarrow 1^+$, the multiplier $\lambda(1+\varepsilon) = \varepsilon + \frac{1}{2}\varepsilon^2 + \cdots$ vanishes, so the naive Schr\"oder expansion degenerates. Rescaling by $t := \ln x$ desingularizes the Koenigs functions completely.
+
+\begin{lemma}[Holomorphic rescaled Koenigs functions at $\lambda = 0$]\label{lem:rescaled-koenigs}
+For $x \in (1, e^{1/e})$, put $t := \ln x > 0$, $\lambda := -\W_0(-t) \in (0,1)$, $L := \lambda/t \in (1,e)$, and define
+\[
+  H_\lambda(v) := t\,\psi_x\!\left(L + \frac{v}{t}\right),
+  \qquad
+  G_\lambda(z) := t\left(\psi_x^{-1}\!\left(\frac{z}{t}\right) - L\right).
+\]
+Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item $H_\lambda$ and $G_\lambda = H_\lambda^{-1}$ solve the $t$-free functional equations
+    \begin{align*}
+      H_\lambda\bigl(\lambda(e^v - 1)\bigr) &= \lambda\,H_\lambda(v), &
+      G_\lambda(\lambda z) &= \lambda\bigl(e^{G_\lambda(z)} - 1\bigr),\\
+      H_\lambda(0) &= G_\lambda(0) = 0, &
+      H_\lambda'(0) &= G_\lambda'(0) = 1.
+    \end{align*}
+  \item For every $R > 0$ there exists $\delta(R) > 0$ such that $(\lambda,v) \mapsto H_\lambda(v)$ extends jointly holomorphically to $\{|\lambda| < \delta(R)\} \times \{|v| < R\}$, with $H_0(v) = w := e^v - 1$ and
+    \[
+      H_\lambda(v) = w + \frac{\lambda}{2}w^2 + \frac{\lambda^2}{6}(w^3 + 3w^2)
+      + \frac{\lambda^3}{24}(w^4 + 12w^3 + 12w^2) + O(\lambda^4).
+    \]
+  \item Consequently, $(\lambda,z) \mapsto G_\lambda(z)$ extends jointly holomorphically to a polydisc $\{|\lambda| < \delta_0\} \times \{|z| < r_0\}$ around $(0,0)$, with $G_0(z) = \ln(1+z)$ and $G_\lambda(z) = z - \frac{1}{2(1-\lambda)}z^2 + O(z^3)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $f_{1,x}(L + w) - L = L(e^{tw} - 1)$ and $Lt = \lambda$, setting $v = tw$ gives $t(f_{1,x}(L+v/t) - L) = \lambda(e^v - 1) =: \tilde{f}_\lambda(v)$, conjugating $\psi_x \circ f_{1,x} = \lambda\psi_x$ to the stated equations.
+
+(ii) Define $H_{\lambda,1}(v) := e^v - 1$ and recursively
+\[
+  H_{\lambda,n+1}(v) := \frac{\exp\bigl(\lambda^n H_{\lambda,n}(v)\bigr) - 1}{\lambda^n}
+  = \sum_{k=1}^\infty \frac{\lambda^{n(k-1)}}{k!}\,H_{\lambda,n}(v)^k \qquad (n \ge 1).
+\]
+Each $H_{\lambda,n}$ is entire on $\C^2$, and for real $\lambda \in (0,1)$, induction gives $H_{\lambda,n}(v) = \lambda^{-n}\tilde{f}_\lambda^{\circ n}(v) \to H_\lambda(v)$. Given $R > 0$, set $M_1 := e^R - 1$ and choose $\delta \in (0,1/2)$ with $2\delta M_1 \le 1/2$ and $4M_1\delta/(1-\delta) \le 1$. Using $|e^\zeta - 1 - \zeta| \le |\zeta|^2$ for $|\zeta| \le 1$, induction on $n \ge 1$ shows that on $\{|\lambda| \le \delta\} \times \{|v| \le R\}$, $|H_{\lambda,n}(v)| \le 2M_1$ and $|H_{\lambda,n+1}(v) - H_{\lambda,n}(v)| \le 4M_1^2 |\lambda|^n$. Hence $H_{\lambda,n} \to H_\lambda$ uniformly, proving joint holomorphy by Weierstrass's theorem; expanding $H_{\lambda,4}$ yields the displayed coefficients.
+
+(iii) Since $H_0(0) = 0$ and $H_0'(0) = 1 \neq 0$, the holomorphic inverse function theorem gives a jointly holomorphic inverse $G_\lambda(z)$ near $(0,0)$ with $G_0(z) = \ln(1+z)$; matching $[z^2]$ in $G_\lambda(\lambda z) = \lambda(e^{G_\lambda(z)} - 1)$ yields $-1/(2(1-\lambda))$.
+\end{proof}
+
+\begin{theorem}[Exact $x \to 1^+$ asymptotic expansion and $C^2\setminus C^3$ regularity of $T_1(x,x)$]\label{thm:pent-asymp}
+Put $x = 1 + \varepsilon$ ($\varepsilon > 0$ small).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item The data $t(\varepsilon) = \ln(1+\varepsilon)$, $\lambda(\varepsilon) = -\W_0(-t)$, $L(\varepsilon) = \lambda/t$, and $\psi_{1+\varepsilon}(1)$ extend holomorphically across $\varepsilon = 0$, with Taylor series
+    \begin{align*}
+      \lambda(1+\varepsilon) &= \varepsilon + \tfrac{1}{2}\varepsilon^2 + \tfrac{5}{6}\varepsilon^3 + \tfrac{13}{12}\varepsilon^4 + \tfrac{28}{15}\varepsilon^5 + O(\varepsilon^6),\\
+      L(1+\varepsilon) &= 1 + \varepsilon + \varepsilon^2 + \tfrac{3}{2}\varepsilon^3 + \tfrac{7}{3}\varepsilon^4 + 4\varepsilon^5 + O(\varepsilon^6),\\
+      \psi_{1+\varepsilon}(1) &= -\varepsilon - \varepsilon^2 - \varepsilon^3 - \tfrac{13}{12}\varepsilon^4 - \varepsilon^5 + O(\varepsilon^6).
+    \end{align*}
+  \item \emph{(Exact diagonal expansion)} As $\varepsilon \to 0^+$,
+    \begin{equation}\label{eq:T1-asymp}
+      \begin{aligned}
+        T_1(1+\varepsilon, 1+\varepsilon)
+        &= 1 + \varepsilon - \varepsilon^3\ln\varepsilon
+           - \left(\frac{1}{2}\ln^2\varepsilon + \frac{3}{2}\ln\varepsilon + \frac{1}{2}\right)\varepsilon^4\\
+        &\quad - \left(\frac{1}{6}\ln^3\varepsilon + \frac{3}{4}\ln^2\varepsilon
+           + \frac{17}{6}\ln\varepsilon + \frac{35}{24}\right)\varepsilon^5
+           + O\bigl(\varepsilon^6(\ln\varepsilon)^4\bigr).
+      \end{aligned}
+    \end{equation}
+    In particular, both the $\varepsilon^2$ term and the $\varepsilon^2\ln\varepsilon$ term vanish identically.
+  \item \emph{($C^2\setminus C^3$ regularity of $T_1(x,x)$)} $x \mapsto T_1(x,x)$ belongs to $C^2([1, e^{1/e})) \setminus C^3([1, e^{1/e}))$, with
+    \[
+      T_1(1^+,1^+) = 1, \qquad
+      \left.\frac{d}{dx}T_1(x,x)\right|_{x=1^+} = 1, \qquad
+      \left.\frac{d^2}{dx^2}T_1(x,x)\right|_{x=1^+} = 0,
+    \]
+    and $\frac{d^3}{dx^3}T_1(1+\varepsilon, 1+\varepsilon) = -6\ln\varepsilon - 11 + O(\varepsilon(\ln\varepsilon)^2) \to +\infty$ as $\varepsilon \to 0^+$.
+  \item \emph{($C^3\setminus C^4$ regularity of the antiderivative)} $F_1(x) := \int_1^x T_1(s,s)\,ds$ belongs to $C^3([1,e^{1/e})) \setminus C^4([1,e^{1/e}))$, with
+    \begin{align*}
+      F_1(1+\varepsilon)
+      &= \varepsilon + \frac{1}{2}\varepsilon^2
+         + \left(\frac{1}{16} - \frac{1}{4}\ln\varepsilon\right)\varepsilon^4
+         - \left(\frac{1}{10}\ln^2\varepsilon + \frac{13}{50}\ln\varepsilon + \frac{6}{125}\right)\varepsilon^5\\
+      &\quad - \left(\frac{1}{36}\ln^3\varepsilon + \frac{1}{9}\ln^2\varepsilon
+         + \frac{47}{108}\ln\varepsilon + \frac{221}{1296}\right)\varepsilon^6
+         + O\bigl(\varepsilon^7(\ln\varepsilon)^4\bigr).
+    \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Lagrange inversion $-\W_0(-t) = \sum_{n\ge 1} \frac{n^{n-1}}{n!}t^n$ ($|t| < 1/e$) composed with $t = \ln(1+\varepsilon)$ gives holomorphy of $\lambda$ and $L = \lambda/t$ at $\varepsilon = 0$ with the displayed coefficients. Next, $v_0(\varepsilon) := t(1 - L) = t - \lambda = O(\varepsilon^2)$ is holomorphic at $0$, so Lemma~\ref{lem:rescaled-koenigs}(ii) makes $z_0(\varepsilon) := t\,\psi_{1+\varepsilon}(1) = H_\lambda(v_0)$ holomorphic and $O(\varepsilon^2)$; dividing by $t = \varepsilon(1 + O(\varepsilon))$ gives holomorphy of $\psi_{1+\varepsilon}(1) = z_0/t$ with the stated series.
+
+(ii) Writing $G_\lambda(z) = z + z^2\widehat{G}(\lambda,z)$ via Lemma~\ref{lem:rescaled-koenigs}(iii), we have
+\[
+  T_1(1+\varepsilon, h) = L + \frac{1}{t}G_\lambda(\lambda^h z_0)
+  = L + \lambda^h\psi_{1+\varepsilon}(1) + \frac{\lambda^{2h}z_0^2}{t}\,\widehat{G}(\lambda, \lambda^h z_0).
+\]
+Subtracting $h = 1$ (where $T_1(1+\varepsilon, 1) = 1+\varepsilon$) from $h = 1 + \varepsilon$ produces the exact identity
+\begin{equation}\label{eq:T1-exact-id}
+  T_1(1+\varepsilon, 1+\varepsilon)
+  = (1+\varepsilon) + A(\varepsilon)\bigl(\lambda^\varepsilon - 1\bigr) + \bigl(R(\varepsilon) - R_1(\varepsilon)\bigr),
+\end{equation}
+where $A(\varepsilon) := \lambda\psi_{1+\varepsilon}(1) = -\varepsilon^2 - \frac{3}{2}\varepsilon^3 - \frac{7}{3}\varepsilon^4 - \frac{7}{2}\varepsilon^5 + O(\varepsilon^6)$ is holomorphic at $0$, and
+\[
+  R(\varepsilon) := \frac{\lambda^2 z_0^2}{t}\,\lambda^{2\varepsilon}\widehat{G}(\lambda,\lambda^{1+\varepsilon}z_0),
+  \qquad
+  R_1(\varepsilon) := \frac{\lambda^2 z_0^2}{t}\,\widehat{G}(\lambda,\lambda z_0).
+\]
+Since $\lambda^2 z_0^2 / t = O(\varepsilon^5)$ is holomorphic at $0$ and $\lambda^\varepsilon - 1 = O(\varepsilon\ln\varepsilon)$, we have $R(\varepsilon) - R_1(\varepsilon) = O(\varepsilon^6\ln\varepsilon)$. Hence every term through $\varepsilon^5$ comes solely from $(1+\varepsilon) + A(\varepsilon)(\lambda^\varepsilon - 1)$. Expanding $\ln\lambda = \ln\varepsilon + \frac{1}{2}\varepsilon + \frac{17}{24}\varepsilon^2 + \frac{17}{24}\varepsilon^3 + O(\varepsilon^4)$ and $\lambda^\varepsilon - 1 = \sum_{k=1}^4 \frac{\varepsilon^k(\ln\lambda)^k}{k!} + O(\varepsilon^5(\ln\varepsilon)^5)$ and multiplying by $A(\varepsilon)$ yields \eqref{eq:T1-asymp}.
+
+(iii) Differentiating \eqref{eq:T1-exact-id} up to three times with $u(\varepsilon) := \lambda^\varepsilon - 1$ gives $u' = \ln\varepsilon + 1 + O(\varepsilon(\ln\varepsilon)^2)$, $u'' = \varepsilon^{-1} + O((\ln\varepsilon)^2)$, $u''' = -\varepsilon^{-2} + O(\varepsilon^{-1}\ln\varepsilon)$, and $(R - R_1)^{(k)} = O(\varepsilon^{6-k}(\ln\varepsilon)^{k+1}) \to 0$ ($k \le 3$). Multiplying by $A(\varepsilon) = -\varepsilon^2 - \frac{3}{2}\varepsilon^3 + O(\varepsilon^4)$ yields $(Au)' \to 0$, $(Au)'' \to 0$, and $(Au)''' = -6\ln\varepsilon - 11 + O(\varepsilon(\ln\varepsilon)^2) \to +\infty$, proving $C^2 \setminus C^3$.
+
+(iv) Integrating \eqref{eq:T1-asymp} termwise over $[0,\varepsilon]$ gives the expansion of $F_1(1+\varepsilon)$, and $F_1' = T_1(x,x) \in C^2 \setminus C^3$ implies $F_1 \in C^3 \setminus C^4$.
+\end{proof}
+
+\begin{remark}[Cancellation of $\varepsilon^2\ln\varepsilon$]\label{rem:cancel-eps2log}
+Although $\lambda(1+\varepsilon)^{1+\varepsilon} = \varepsilon + \varepsilon^2\ln\varepsilon + \cdots$ carries an $\varepsilon^2\ln\varepsilon$ branch term, in $T_1(x,x) = \psi_x^{-1}(\lambda^x\psi_x(1))$ it is multiplied by $\psi_{1+\varepsilon}(1) = -\varepsilon + O(\varepsilon^2)$, which vanishes because $1$ collides with $L(1) = 1$. That extra factor shifts the leading non-analytic term from $\varepsilon^2\ln\varepsilon$ to $-\varepsilon^3\ln\varepsilon$, upgrading $T_1(x,x)$ from $C^1 \setminus C^2$ to $C^2 \setminus C^3$.
+\end{remark}
+
+\subsection{Construction~A regularization across \texorpdfstring{$x = 1$}{x = 1} and the left-endpoint H\"older cusp}\label{sec:pent-regularize}
+
+Turning on Construction~A's parameter $q \in (0,1)$ moves the neutral element $\eq < 1$ strictly below $1$, moving the multiplier at $x = 1$ to $\lambda(q,1) = 1 - q \in (0,1)$ and removing the $x = 1^+$ branch singularity completely.
+
+\begin{theorem}[Real-analytic regularization of $\Tq(x,x)$ across $x = 1$]\label{thm:pent-regularize}
+Fix $q \in (0,1)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item $x \mapsto \Tq(x,x)$ is real-analytic on the entire Regime-(A) interval $(\eq, \aplus)$---in particular across $x = 1$---and agrees with $T^{(4)}_q(x,2)$ on $(1, \aplus)$.
+  \item At $a = 1$, for every real height $h \in \R$,
+    \begin{equation}\label{eq:dTa-at-1}
+      \partial_a \Tq(1,h) = \frac{1 - (1-q)^h}{q}.
+    \end{equation}
+  \item Consequently, at $x = 1$,
+    \begin{equation}\label{eq:Tq-curv-1}
+      \Tq(1,1) = 1, \qquad
+      \left.\frac{d}{dx}\Tq(x,x)\right|_{x=1} = 1, \qquad
+      \left.\frac{d^2}{dx^2}\Tq(x,x)\right|_{x=1} = \frac{2(1-q)}{q}\ln\!\left(\frac{1}{1-q}\right) > 0,
+    \end{equation}
+    interpolating smoothly from $2 = (x^x)''\big|_{x=1}$ as $q \to 0^+$ to $0 = T_1''(1^+)$ as $q \to 1^-$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $q \in (0,1)$, $\eq < 1 < \aplus$ and $\lambda(q,1) = 1-q \in (0,1)$ \cite[Proposition~5.6]{louderback-paper1}. By Lemma~\ref{lem:koenigs-quant}, $(a,h) \mapsto \Tq(a,h)$ is jointly real-analytic on an open neighborhood of $\{(x,x) : \eq < x < \aplus\}$ (since $x > 0$ lies in the $h$-domain for every $x \in (\eq,\aplus)$), so $x \mapsto \Tq(x,x)$ is real-analytic on $(\eq,\aplus)$, coinciding with $T^{(4)}_q(x,2) = g_x(x)$ on $(1,\aplus)$.
+
+(ii) Put $a = 1 + \delta$. From $\ln L / L = C_q(a) = \alq(a-1) + \ln a = \frac{1}{q}\delta + O(\delta^2)$ we obtain $L(1+\delta) = 1 + \frac{\delta}{q} + O(\delta^2)$ and $\lambda(1+\delta) = (1-q) + O(\delta)$. Smoothness of $\psi_a$ with $\psi_a(L(a)) = 0$ and $\psi_a'(L(a)) = 1$ gives $\psi_{1+\delta}(1) = 1 - L(1+\delta) + O(\delta^2) = -\frac{\delta}{q} + O(\delta^2)$, and $\psi_a^{-1}(u) = L(a) + u + O(u^2)$ yields
+\[
+  \Tq(1+\delta, h) = L(1+\delta) + \lambda(1+\delta)^h\psi_{1+\delta}(1) + O(\delta^2)
+  = 1 + \frac{1 - (1-q)^h}{q}\,\delta + O(\delta^2),
+\]
+proving \eqref{eq:dTa-at-1}.
+
+(iii) Since $\Tq(1,h) \equiv 1$ and $\Tq(a,1) \equiv a$, we have $\partial_h \Tq(1,1) = \partial_{hh}\Tq(1,1) = \partial_{aa}\Tq(1,1) = 0$ and $\partial_a \Tq(1,1) = 1$. Thus $\frac{d}{dx}\Tq(x,x)\big|_{x=1} = 1$ and
+\[
+  \left.\frac{d^2}{dx^2}\Tq(x,x)\right|_{x=1} = 2\,\partial_{ah}\Tq(1,1)
+  = 2\left.\frac{\partial}{\partial h}\frac{1-(1-q)^h}{q}\right|_{h=1}
+  = \frac{2(1-q)}{q}\ln\!\left(\frac{1}{1-q}\right) > 0,
+\]
+whose $q \to 0^+$ and $q \to 1^-$ limits are $2$ and $0$.
+\end{proof}
+
+\begin{theorem}[Left-endpoint H\"older-$\eq$ cusp, $0 < h < 1$ boundary limit, and deformed integral limits]\label{thm:pent-deformed-cusp}
+Fix $q \in (0,1)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{(H\"older-$\eq$ cusp and $0 < h < 1$ limit)} Writing $x = \eq + \delta$ ($\delta > 0$ small), one has $\lambda(q, \eq + \delta) = \delta + O(\delta^2)$, $\psi_x(1) = (1 - \eq) + O(\delta)$, and $|\psi_x(L+w) - w| = O(\delta|w|^2)$ uniformly on $|w| \le 1$. Consequently, for every fixed $h > 0$, $\lim_{a\downarrow \eq^+} \Tq(a,h) = \eq$ (closing the $0 < h < 1$ boundary gap for the super-root path), and along the diagonal
+    \begin{equation}\label{eq:eq-cusp}
+      \Tq(\eq+\delta, \eq+\delta) = \eq + (1 - \eq)\,\delta^{\eq}
+      + O\bigl(\delta^{\eq+1}\ln(1/\delta)\bigr) + O(\delta) \longrightarrow \eq \qquad (\delta \to 0^+).
+    \end{equation}
+    Since $\eq \in (0,1)$, $\Tq(x,x)$ is continuous at $\eq^+$ with vertical tangent $+\infty$.
+  \item \emph{(Global sandwiches)} $\eq < x < \Tq(x,x) < 1$ on $(\eq,1)$ and $1 < x < \Tq(x,x) < \Mq(x,x) < L(q,x) < e$ on $(1,\aplus)$. In particular, $I_{\mathrm{lo}}(q) := \int_{\eq}^1 \Tq(x,x)\,dx$ and $I_{\mathrm{hi}}(q) := \int_1^{\aplus} \Tq(x,x)\,dx$ are proper finite integrals.
+  \item \emph{(Proved endpoint limits)}
+    \begin{align*}
+      I_{\mathrm{lo}}(q) &= (1-q) + O((1-q)^2) \xrightarrow{q\to 1^-} 0, \qquad
+      I_{\mathrm{hi}}(q) = \frac{q}{e} + O(q^2) \xrightarrow{q\to 0^+} 0,\\
+      \lim_{q\to 1^-} I_{\mathrm{hi}}(q) &= \int_1^{e^{1/e}} T_1(x,x)\,dx.
+    \end{align*}
+  \item \emph{\textbf{[CONDITIONAL]} (Deformed pentation sophomore's dream)} Conditionally on pointwise convergence $\Tq(x,x) \to x^x$ on $(0,1)$ as $q \to 0^+$ \cite[Remark~5.9(a)]{louderback-paper1},
+    \[
+      \lim_{q\to 0^+} \int_{\eq}^1 \Tq(x,x)\,dx = \int_0^1 x^x\,dx = \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n^n}.
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Put $c := \Phiq(x) = \Phiq'(\eq)\delta + O(\delta^2) > 0$. From $\Phiq(L) = cL$ we get $L = \eq + \eq\delta + O(\delta^2)$ and $\lambda = \Phiq(x)/\Phiq'(L) = \delta + O(\delta^2)$. On $|w| \le 1$, $c(L+w)$ stays in a shrinking disc around $0$ where $\Phiq^{-1}$ has uniformly bounded derivatives, so $|f_{q,x}(L+w) - L - \lambda w| \le M c^2 |w|^2$ for a $q$-dependent $M$. Applying Lemma~\ref{lem:koenigs-quant} with $r = 1$, $K = Mc^2 = O(\delta^2)$, and $\theta = 2\lambda$ (for small $\delta$ with $\lambda < 1/4$ and $K \le \lambda$) gives $K^* = \frac{K}{\lambda}(1-4\lambda)^{-1} = O(\delta)$, hence $|\psi_x(L+w) - w| \le O(\delta)|w|^2$ on $|w| \le 1$ and $\psi_x^{-1}(u) = L + u + O(\delta|u|^2)$ on $|u| \le 1/2$. From $f_{q,x}(1) = x$ and $\Phiq(x) - \Phiq(L) = c(1-L)$ we obtain $x - L = \lambda(1-\eq) + O(\delta^2)$, so $\psi_x(1) = \lambda^{-1}\psi_x(x) = (1-\eq) + O(\delta)$. For any fixed $h > 0$, $\lambda^h\psi_x(1) = (1-\eq)\delta^h(1+O(\delta)) \to 0$, giving $\Tq(\eq+\delta,h) \to \eq$; setting $h = \eq + \delta$ yields \eqref{eq:eq-cusp}.
+
+(ii) On $(\eq,1)$, $h \mapsto \Tq(x,h)$ is strictly decreasing \cite[Proposition~5.8(ii)]{louderback-paper1}, so $0 < x < 1$ gives $1 = \Tq(x,0) > \Tq(x,x) > \Tq(x,1) = x > \eq$. On $(1,\aplus)$, $\Tq(x,\cdot)$ is strictly increasing and $1 < x < \aplus < 2$, giving $x < \Tq(x,x) < \Mq(x,x) < L < e$.
+
+(iii) By (ii), $\frac{1-\eq^2}{2} < I_{\mathrm{lo}}(q) < 1 - \eq$; since $\eq = 1 - (1-q) + O((1-q)^2)$ as $q \to 1^-$, $I_{\mathrm{lo}}(q) = (1-q) + O((1-q)^2)$. As $q \to 0^+$, $\aplus = 1 + \frac{q}{e} + O(q^2)$ \cite[Theorem~5.2]{louderback-paper1} and $x < \Tq(x,x) < \Mq(x,x) < x^2$ on $(1,2)$, giving $\frac{\aplus^2-1}{2} < I_{\mathrm{hi}}(q) < \frac{\aplus^3-1}{3}$ and $I_{\mathrm{hi}}(q) = \frac{q}{e} + O(q^2)$. As $q \to 1^-$, $\aplus \uparrow e^{1/e}$ and $\Tq(x,x) \to T_1(x,x)$ pointwise on $(1,e^{1/e})$ \cite[Theorem~5.10]{louderback-paper1}; dominated convergence via $0 < \mathbf{1}_{(1,\aplus)}\Tq(x,x) < e$ gives $\lim_{q\to 1^-} I_{\mathrm{hi}}(q) = \int_1^{e^{1/e}} T_1(x,x)\,dx$.
+
+(iv) Identical dominated convergence on $(0,1)$ using $0 < \mathbf{1}_{(\eq,1)}\Tq(x,x) < 1$ and $\eq \to 0^+$.
+\end{proof}
+
+\subsection{Diagonal derivative identity and transcendence obstructions}\label{sec:pent-transc}
+
+\begin{proposition}[Diagonal derivative identity in Koenigs/Abel coordinates]\label{prop:diag-deriv}
+Let $q \in (0,1]$ and $x \in (\eq,\aplus) \setminus \{1\}$, with flow generator $V_a(y) = (\ln\lambda_a)\psi_a(y)/\psi_a'(y)$ and $D_a(y) := \partial_a V_a(y)$. Then
+\begin{equation}\label{eq:diag-deriv}
+  \frac{d}{dx}\Tq(x,x) = V_x\bigl(\Tq(x,x)\bigr)\left[1 + \int_1^{\Tq(x,x)} \frac{D_x(y)}{V_x(y)^2}\,dy\right].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Between $1$ and $L(x)$, $V_x$ has constant nonzero sign, and the Abel function $\mathsf{A}_a(y) := \int_1^y dt/V_a(t)$ satisfies $\mathsf{A}_a(\Tq(a,h)) = h$. Thus $y(x) := \Tq(x,x)$ solves $\mathsf{A}_x(y(x)) = x$. Differentiating in $x$ (justified by joint real-analyticity) gives $1 = -\int_1^{y(x)} \frac{D_x(t)}{V_x(t)^2}\,dt + \frac{y'(x)}{V_x(y(x))}$, rearranging to \eqref{eq:diag-deriv}.
+\end{proof}
+
+Let $\DA$ denote the differential field of differentially algebraic germs over $\C(x)$ (satisfying a nontrivial algebraic ODE over $\C(x)$).
+
+\begin{proposition}[Singularity non-obstruction and differential-closure reduction]\label{prop:pent-closure}
+\mbox{}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item Neither $T_1(x,x)$ nor $F_1(x) = \int_1^x T_1(s,s)\,ds$ extends holomorphically, meromorphically, or as a logarithm-free Puiseux series across $x = 1$. However, the $-\varepsilon^3\ln\varepsilon$ singularity does not by itself obstruct membership in $\Elem$ or $\Elem(W_1)$: $E(x) := x - (x-1)^3\ln(x-1) \in \Elem$ has the same leading branch and elementary antiderivative, while $\lambda(x)^x = (-\W_0(-\ln x))^x \in \Elem(W_1)$ shares the full $\varepsilon^k(\ln\varepsilon)^j$ transseries structure.
+  \item For every $\mathcal{C} \in \{\Elem, \Elem(W_{\Z_{\ge 1}}), \DA\}$ and every $q \in (0,1]$, $\Tq(x,x) \notin \mathcal{C} \implies \int \Tq(x,x)\,dx \notin \mathcal{C}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Immediate from Theorem~\ref{thm:pent-asymp} and direct differentiation.
+(ii) Each class $\mathcal{C} \in \{\Elem, \Elem(W_{\Z_{\ge 1}}), \DA\}$ is closed under $d/dx$ (for $\DA$, $\trdeg_{\C(x)}\C(x,y,y',\dots) < \infty$ implies the same for $y'$), so $F \in \mathcal{C}$ with $F' = \Tq(x,x)$ forces $\Tq(x,x) \in \mathcal{C}$.
+\end{proof}
+
+\begin{proposition}[Kneser-regime growth obstruction for $x > e^{1/e}$]\label{prop:kneser-pent-growth}
+Let $f\colon (e^{1/e}, \infty) \to \R$ be any continuation of self-tetration satisfying $f(n) = n\uparrow\uparrow n$ for all integers $n \ge 2$. Then $f$ lies in no real Liouvillian Hardy field $\Hliouv$; if moreover $f \ge 0$ is eventually nondecreasing, then $\int_2^x f(s)\,ds \notin \Hliouv$.
+\end{proposition}
+
+\begin{proof}
+For every $K \ge 1$ and integer $n \ge \max(3, K+2)$, $f(n) = n\uparrow\uparrow n > e\uparrow\uparrow(K+2) > \exp^{\circ(K+1)}(n)$, contradicting Lemma~\ref{lem:hardy-growth}. If $f \ge 0$ is eventually nondecreasing, $\int_2^{n+1} f(s)\,ds \ge f(n) = n\uparrow\uparrow n$ rules out $\int_2^x f(s)\,ds \in \Hliouv$ identically.
+\end{proof}
+
+\subsection{Exact rank-\texorpdfstring{$5$}{5} pentation height integral \texorpdfstring{$\int_0^y T^{(4)}_q(a,\tau)\,d\tau$}{of the fourth strip}}\label{sec:pent-rank5}
+
+Fix $q \in (0,1]$ and $1 < a < \aplus$. Recall from Paper~1 \cite[Section~6]{louderback-paper1} that $g_a(x) := \Tq(a,x)$ extends real-analytically, strictly increasingly, and strictly concavely to $\mathfrak{D}_a = (h_{\min}-1,\infty)$ ($h_{\min} \le -1$, equality iff $q = 1$), with $g_a(h_{\min}) = 0$, $g_a(0) = 1$, $g_a(1) = a$, and exactly two hyperbolic fixed points $p_0 \in (h_{\min}-1, h_{\min})$ (repelling, $\mu := g_a'(p_0) > 1$) and $p_1 \in (a, L)$ (attracting, $0 < \lambda_5 := g_a'(p_1) = V_a(p_1) < 1$). Its Koenigs function $\psi_5\colon J_5 = (p_0,\infty) \to (-\infty, \lambda_5^{-1}\psi_5(L))$ satisfies $\psi_5(p_1) = 0$, $\psi_5'(p_1) = 1$, $\psi_5'' < 0$, $\psi_5(1) < 0$, and defines regular deformed pentation
+\[
+  T^{(4)}_q(a,y) := \psi_5^{-1}\bigl(\lambda_5^{\,y}\psi_5(1)\bigr) \qquad (y \in \R),
+\]
+a real-analytic strictly increasing sigmoid $\R \to (p_0, p_1)$ with flow field $V^{(5)} = (\ln\lambda_5)\psi_5/\psi_5' > 0$ and unique inflection point $y^* \in \R$ \cite[Theorem~6.6]{louderback-paper1}. Below we write $(L,\lambda_3,\psi_3,\varphi_3,R_3)$ for the rank-$3$ data of $f_{q,a}$ and $(p_0,p_1,\lambda_5,\mu,\psi_5,\varphi_5,R_5)$ for the rank-$4$ data of $g_a$, where $\varphi_3(v) = L + \sum_{m\ge 1} c_m^{(3)}v^m$ and $\varphi_5(u) = p_1 + \sum_{m\ge 1} c_m^{(5)} u^m$ ($c_1^{(3)} = c_1^{(5)} = 1$) with convergence radii $R_3, R_5 > 0$.
+
+\begin{theorem}[Rank-$5$ Koenigs change of variables]\label{thm:rank5-cov}
+For every $q \in (0,1]$, $1 < a < \aplus$, and every $y \in \R$,
+\begin{equation}\label{eq:rank5-cov}
+  \int_0^y T^{(4)}_q(a,\tau)\,d\tau
+  = \frac{1}{\ln\lambda_5}\int_{\psi_5(1)}^{\lambda_5^y\psi_5(1)} \psi_5^{-1}(u)\,\frac{du}{u}
+  = \int_1^{T^{(4)}_q(a,y)} \frac{x\,dx}{V^{(5)}(x)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $\lambda_5 \in (0,1)$ and $\psi_5(1) < 0$, $u(\tau) := \lambda_5^\tau\psi_5(1)$ is a strictly increasing real-analytic bijection $\R \to (-\infty,0) \subset \psi_5(J_5)$ with $u'(\tau) = (\ln\lambda_5)u(\tau) > 0$. For every $y \in \R$, the closed interval between $u(0)$ and $u(y)$ avoids $0$ and stays in $(-\infty,0)$, so substituting $u = u(\tau)$ yields the first equality; substituting $x = \psi_5^{-1}(u)$ ($du/u = (\ln\lambda_5)\,dx/V^{(5)}(x)$) yields the second.
+\end{proof}
+
+\begin{proposition}[Rank-$5$ Taylor transfer, strict convexity, and radius bounds]\label{prop:rank5-series-data}
+\mbox{}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item Write $g_a(p_1 + w) = p_1 + \sum_{k=1}^\infty g_k w^k$. Whenever $|\psi_3(p_1)| < R_3$,
+    \begin{equation}\label{eq:gk-series}
+      g_k = \frac{(\ln\lambda_3)^k}{k!}\sum_{m=1}^\infty c_m^{(3)}\,m^k\,\psi_3(p_1)^m \qquad (k \ge 1),
+    \end{equation}
+    whose $k = 1$ case recovers $g_1 = \lambda_5 = V_a(p_1)$.
+  \item Comparing $[u^M]$ in $\varphi_5(\lambda_5 u) = g_a(\varphi_5(u))$ yields the triangular recursion
+    \[
+      c_M^{(5)} = \frac{1}{\lambda_5^M - \lambda_5}\sum_{k=2}^M g_k\,[u^M]\!\left(\sum_{m\ge 1} c_m^{(5)} u^m\right)^{\!k} \quad (M \ge 2),
+      \qquad
+      c_2^{(5)} = \frac{g_a''(p_1)}{2\lambda_5(\lambda_5 - 1)} > 0.
+    \]
+  \item Choosing $r_5, K_5, \theta_5 \in (\lambda_5, \sqrt{\lambda_5})$ as in Lemma~\ref{lem:koenigs-quant} for $g_a$ at $p_1$ with $K_5^* = \frac{K_5}{\lambda_5}(1 - \theta_5^2/\lambda_5)^{-1}$, the convergence radius $R_5$ satisfies
+    \[
+      0 < \frac{1}{2}\min\!\left(r_5,\ \frac{1}{2K_5^*}\right) \le R_5 \le \frac{\psi_5(L)}{\lambda_5} < \infty.
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) From $g_a(p_1+w) = \varphi_3(\psi_3(p_1)e^{w\ln\lambda_3})$, $|\psi_3(p_1)| < R_3$ allows expanding $e^{mw\ln\lambda_3}$ and interchanging sums by absolute convergence on a small disc $|w| \le \rho$, yielding \eqref{eq:gk-series}.
+(ii) Immediate from matching coefficients in $\varphi_5(\lambda_5 u) = g_a(\varphi_5(u))$; $g_a''(p_1) < 0$ and $\lambda_5(\lambda_5 - 1) < 0$ give $c_2^{(5)} > 0$.
+(iii) The lower bound is Lemma~\ref{lem:koenigs-quant}(ii). For the upper bound, $\psi_5(J_5) = (-\infty, \lambda_5^{-1}\psi_5(L))$ and $\varphi_5(u) \to +\infty$ as $u \uparrow \lambda_5^{-1}\psi_5(L)$, obstructing analytic continuation across $\lambda_5^{-1}\psi_5(L)$.
+\end{proof}
+
+\begin{theorem}[Convergent rank-$5$ Koenigs series and total upper excess]\label{thm:rank5-series}
+Put $u_0 := \psi_5(1) < 0$ and $u_y := \lambda_5^y\psi_5(1) < 0$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item Whenever $|u_0| < R_5$, for every $y \in \R$ with $|u_y| < R_5$ (in particular for all $y \ge 0$),
+    \begin{equation}\label{eq:rank5-series}
+      \int_0^y T^{(4)}_q(a,\tau)\,d\tau
+      = p_1 y + \frac{1}{\ln\lambda_5}\left[(u_y - u_0) + \sum_{m=2}^\infty \frac{c_m^{(5)}}{m}\bigl(u_y^m - u_0^m\bigr)\right],
+    \end{equation}
+    and letting $y \to +\infty$ yields the strictly negative \emph{total upper excess}
+    \[
+      I_+ := \int_0^\infty \bigl(T^{(4)}_q(a,\tau) - p_1\bigr)\,d\tau
+      = \frac{1}{|\ln\lambda_5|}\left[u_0 + \sum_{m=2}^\infty \frac{c_m^{(5)}}{m} u_0^m\right] < 0.
+    \]
+  \item Unconditionally for every $1 < a < \aplus$, picking any $y_0 \ge 0$ with $|u_{y_0}| < R_5$ makes the shifted series for $\int_{y_0}^y T^{(4)}_q(a,\tau)\,d\tau$ converge for all $y \ge y_0$, so $I_+ \in (-\infty,0)$ always converges and $T^{(4)}_q(a,\tau) - p_1 = u_0\lambda_5^\tau + O(\lambda_5^{2\tau})$ as $\tau \to +\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On the closed segment between $u_{y_0}$ and $u_y$ inside $\{|u| < R_5\}$, $\varphi_5(u)/u = p_1/u + 1 + \sum_{m\ge 2} c_m^{(5)} u^{m-1}$ converges uniformly, so Theorem~\ref{thm:rank5-cov} integrates termwise with $\ln(u_y/u_{y_0}) = (y-y_0)\ln\lambda_5$. Letting $y \to +\infty$ sends $u_y \to 0$ geometrically, proving $I_+ < 0$ (since $T^{(4)}_q < p_1$).
+\end{proof}
+
+\begin{theorem}[Repelling-end asymptotic, lower excess, and global convexity of $F^{(4)}$]\label{thm:rank5-global}
+Let $q \in (0,1]$, $1 < a < \aplus$, and $F^{(4)}(y) := \int_0^y T^{(4)}_q(a,\tau)\,d\tau$ ($y \in \R$).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Universal zero at $y = -1$)} $T^{(4)}_q(a,-1) = 0$ and $T^{(4)}_q(a,-2) = h_{\min} \le -1$ (equality iff $q = 1$).
+  \item \emph{(Negative-height asymptotic and finite lower excess)} With $\mu := g_a'(p_0) > 1$, there exists a strictly positive, real-analytic, $1$-periodic function $P\colon \R \to \Rpos$ such that
+    \[
+      T^{(4)}_q(a,\tau) = p_0 + P(\tau)\,\mu^\tau + O(\mu^{2\tau}) \qquad (\tau \to -\infty).
+    \]
+    Hence the \emph{total lower excess} $I_- := \int_{-\infty}^0 (T^{(4)}_q(a,\tau) - p_0)\,d\tau \in (0,\infty)$ converges absolutely.
+  \item \emph{(Global convexity, unique minimum, and two-sided asymptotes)} $F^{(4)}\colon \R \to \R$ is real-analytic and strictly convex on all of $\R$, attains its unique global minimum at $y = -1$ with value $F^{(4)}(-1) = -\int_{-1}^0 T^{(4)}_q(a,\tau)\,d\tau < 0$, satisfies
+    \[
+      F^{(4)}(y) =
+      \begin{cases}
+        p_1 y + I_+ + O(\lambda_5^y), & y \to +\infty,\\
+        p_0 y - I_- + O(\mu^y), & y \to -\infty,
+      \end{cases}
+    \]
+    and its third derivative $(F^{(4)})'''(y) = \partial_y^2 T^{(4)}_q(a,y)$ changes sign exactly once on $\R$ (from $+$ to $-$) at Paper~1's unique inflection point $y^*$ \cite[Theorem~6.6]{louderback-paper1}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Applying $g_a^{-1}$ to $T^{(4)}_q(a,0) = 1 = g_a(0)$ and $g_a(h_{\min}) = 0$ gives $T^{(4)}_q(a,-1) = 0$ and $T^{(4)}_q(a,-2) = h_{\min}$.
+
+(ii) Because $g_a^{-1}$ is real-analytic on $(-\infty, L)$ with attracting fixed point $p_0$ of multiplier $\mu^{-1} \in (0,1)$ and basin containing $(p_0,p_1)$, Koenigs linearization yields a unique real-analytic strictly increasing $\tilde{\psi}_0$ on $(p_0,p_1)$ with $\tilde{\psi}_0(p_0) = 0$, $\tilde{\psi}_0'(p_0) = 1$, and $\tilde{\psi}_0 \circ g_a^{-1} = \mu^{-1}\tilde{\psi}_0$. Then $P(\tau) := \mu^{-\tau}\tilde{\psi}_0(T^{(4)}_q(a,\tau)) > 0$ is real-analytic and satisfies $P(\tau-1) = \mu^{-\tau+1}\mu^{-1}\tilde{\psi}_0(T^{(4)}_q(a,\tau)) = P(\tau)$, hence is $1$-periodic and bounded above and away from $0$. Expanding $\tilde{\psi}_0^{-1}(w) = p_0 + w + O(w^2)$ at $w = \mu^\tau P(\tau) \to 0$ gives $T^{(4)}_q(a,\tau) = p_0 + P(\tau)\mu^\tau + O(\mu^{2\tau})$, and $\mu > 1$ ensures $I_- \in (0,\infty)$.
+
+(iii) Since $(F^{(4)})' = T^{(4)}_q$ vanishes uniquely at $y = -1$ and $(F^{(4)})'' = \partial_y T^{(4)}_q = V^{(5)} \circ T^{(4)}_q > 0$ on $\R$, $F^{(4)}$ is strictly convex on $\R$ with unique global minimum $F^{(4)}(-1) = -\int_{-1}^0 T^{(4)}_q < 0$. The two-sided asymptotes follow directly from $F^{(4)}(y) - p_1 y = I_+ - \int_y^\infty (T^{(4)}_q - p_1)\,d\tau$ ($y \to +\infty$) and $F^{(4)}(y) - p_0 y = -I_- + \int_{-\infty}^y (T^{(4)}_q - p_0)\,d\tau$ ($y \to -\infty$), and the unique sign change of $(F^{(4)})'''$ is \cite[Theorem~6.6]{louderback-paper1}.
+\end{proof}
+
+\subsection{High-precision numerical evaluations \textbf{[NUMERICAL]}}\label{sec:pent-numerics}
+
+All computations below were carried out in \texttt{mpmath} at $42$--$55$ dps using exact algebraic recursions for both rank-$3$ and rank-$5$ Koenigs series, with independent cross-checks for every reported figure.
+
+\medskip
+\noindent\textbf{1. Classical diagonal pentation integral $\int_1^{e^{1/e}} (x\uparrow\uparrow x)\,dx$.}
+Two independent $42$-dps quadratures---composite $36$-node Gauss--Legendre with $x = 1 + u^3$ on $[1,1.05]$ (desingularizing $\varepsilon^3\ln\varepsilon$) vs.\ tanh--sinh on $[1,1.40]$ plus $32$-node Gauss--Legendre with $x = e^{1/e} - u^2$ on $[1.40,e^{1/e}]$---agree to $2.3 \times 10^{-33}$, yielding to $30$ verified digits:
+\begin{equation}\label{eq:pent-30digit}
+  \int_1^{e^{1/e}} (x\uparrow\uparrow x)\,dx
+  = \int_1^{e^{1/e}} T_1(x,x)\,dx
+  = 0.558853111146411041878961847521,
+\end{equation}
+lying strictly inside Theorem~\ref{thm:pent-domain}(i)'s sandwich $\frac{e^{2/e}-1}{2} = 0.543532614317266\ldots < 0.558853111146411\ldots < \int_1^{e^{1/e}} x^x\,dx = 0.579030801232154\ldots$. At the parabolic endpoint $x \uparrow e^{1/e}$, Richardson extrapolation gives the smooth limit $T_1(e^{1/e}, e^{1/e}) \approx 1.57381713889$ with finite left slope $\approx 1.8244$ (Open Problem~\ref{openp:parabolic-mono}). At $\varepsilon = 10^{-5}$, the full order-$\varepsilon^5$ expansion \eqref{eq:T1-asymp} has residual $4.728 \times 10^{-28}$, and Theorem~\ref{thm:pent-regularize}(iii)'s curvature at $x = 1$ matches $5$-point central differences to $\le 1.0 \times 10^{-29}$ across $q \in \{0.25, 0.50, 0.75, 0.90\}$.
+
+\medskip
+\noindent\textbf{2. Deformed diagonal pentation integrals $I_{\mathrm{lo}}(q)$ and $I_{\mathrm{hi}}(q)$.}
+Table~\ref{tab:pent-deformed} confirms all predictions of Theorem~\ref{thm:pent-deformed-cusp}: $I_{\mathrm{lo}}(q)$ descends from $\int_0^1 x^x\,dx$ to $0$ at rate $1 - q$, while $I_{\mathrm{hi}}(q)$ ascends from $0$ at rate $q/e$ to \eqref{eq:pent-30digit}. Remarkably, the total Regime-(A) integral $I_{\mathrm{lo}}(q) + I_{\mathrm{hi}}(q)$ is non-monotone on $[0.5, 1]$ ($0.56155 \to 0.56009 \to 0.56039 \to 0.55911 \to 0.55885$).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{\textbf{[NUMERICAL]} Deformed diagonal pentation integrals $I_{\mathrm{lo}}(q) = \int_{\eq}^1 \Tq(x,x)\,dx$ and $I_{\mathrm{hi}}(q) = \int_1^{\aplus}\Tq(x,x)\,dx$ (the $q = 0^+$ entry $I_{\mathrm{lo}}(0^+)$ is conditional on Theorem~\ref{thm:pent-deformed-cusp}(iv)).}
+\label{tab:pent-deformed}
+\begin{tabular}{cccccc}
+\toprule
+$q$ & $\eq$ & $\aplus$ & $I_{\mathrm{lo}}(q)$ & $I_{\mathrm{hi}}(q)$ & check (lo / hi) \\
+\midrule
+$0^+$ & $0$ & $1$ & $0.7834305107121344^*$ & $0$ & (soph.\ dream) \\
+$0.10$ & $0.186557$ & $1.036854$ & $0.6052919680157355$ & $0.0375494254993906$ & $2.4\!\cdot\!10^{-26}$ / $1.3\!\cdot\!10^{-36}$ \\
+$0.25$ & $0.349970$ & $1.092988$ & $0.4884188924046883$ & $0.0975544966497692$ & $6.2\!\cdot\!10^{-34}$ / $3.7\!\cdot\!10^{-42}$ \\
+$0.50$ & $0.567143$ & $1.192134$ & $0.3490598856350883$ & $0.2124923819622363$ & $1.7\!\cdot\!10^{-41}$ / $6.4\!\cdot\!10^{-42}$ \\
+$0.75$ & $0.772883$ & $1.305009$ & $0.2021211758123469$ & $0.3579696644001844$ & $6.7\!\cdot\!10^{-44}$ / $1.6\!\cdot\!10^{-31}$ \\
+$0.90$ & $0.904396$ & $1.384282$ & $0.0910624578437385$ & $0.4693240248162308$ & $2.2\!\cdot\!10^{-43}$ / $8.4\!\cdot\!10^{-23}$ \\
+$0.99$ & $0.990049$ & $1.438286$ & $0.0099011566285776$ & $0.54921294547060$ & $2.7\!\cdot\!10^{-44}$ / $2.8\!\cdot\!10^{-14}$ \\
+$1^-$ & $1$ & $1.444668$ & $0$ & $0.5588531111464110$ & $2.3\!\cdot\!10^{-33}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\medskip
+\noindent\textbf{3. Rank-$5$ pentation height integrals and total excesses.}
+Table~\ref{tab:pent-rank5} summarizes the $55$-dps verification of Theorems~\ref{thm:rank5-cov}--\ref{thm:rank5-global} across four classical and deformed bases ($N_3 \in [90,100]$ rank-$3$ terms and $N_5 = 55$ rank-$5$ Koenigs terms vs.\ $36$-node Gauss--Legendre quadrature). In all four columns, $|\psi_5(1)| < R_5 \le \psi_5(L)/\lambda_5$ holds, $T^{(4)}_q(a,-1) = 0$ holds to $< 10^{-53}$, and the series matches quadrature down to $1.2 \times 10^{-55}$ at $(q,a) = (0.5, 1.1)$ (with $|c_{55}^{(5)}|^{-1/55}$ sitting just above the proved upper bound $\psi_5(L)/\lambda_5$ in every row, motivating Open Problem~\ref{openp:parabolic-mono}).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{\textbf{[NUMERICAL]} Rank-$5$ Koenigs data, height integrals $\int_0^y T^{(4)}_q(a,\tau)\,d\tau$, global minimum $-F^{(4)}(-1)$, and total excesses $I_+, I_-$ (verified to $10^{-24}$--$10^{-55}$).}
+\label{tab:pent-rank5}
+\begin{tabular}{lllll}
+\toprule
+Quantity & $q=1,\ a=1.3$ & $q=1,\ a=1.2$ & $q=0.5,\ a=1.1$ & $q=0.75,\ a=1.2$ \\
+\midrule
+$p_0$ & $-1.481192521254$ & $-1.410907117821$ & $-3.946336149264$ & $-2.432759503635$ \\
+$p_1$ & $+1.349687362706$ & $+1.215796369246$ & $+1.108311547061$ & $+1.229742881239$ \\
+$\lambda_5$ & $0.118505475606$ & $0.062068152053$ & $0.074878519122$ & $0.120021676722$ \\
+$\mu = g_a'(p_0)$ & $5.001625033926$ & $5.359287583856$ & $81.566413165896$ & $8.249630920661$ \\
+$\psi_5(1)$ & $-0.431384061638$ & $-0.257716515918$ & $-0.111225200063$ & $-0.250546942634$ \\
+$\psi_5(L)/\lambda_5$ & $0.95657063$ & $0.65373306$ & $2.26607275$ & $1.52653930$ \\
+$|c_{55}^{(5)}|^{-1/55}$ & $1.02795$ & $0.70811$ & $2.39675$ & $1.62546$ \\
+$c_2^{(5)} > 0$ & $0.568355143432$ & $0.792876175875$ & $0.243256695103$ & $0.367749904902$ \\
+\midrule
+$\int_0^1 T^{(4)}_q\,d\tau$ & $1.19182868468639$ & $1.13690120191806$ & $1.06917685158181$ & $1.13074671122276$ \\
+$\int_0^2 T^{(4)}_q\,d\tau$ & $2.52072258384994$ & $2.34733579007406$ & $2.17451898570790$ & $2.34808467000584$ \\
+$\int_0^5 T^{(4)}_q\,d\tau$ & $6.56695379645565$ & $5.99436792514220$ & $5.49921314293699$ & $6.03561500898090$ \\
+$I_+$ & $-0.18148774429296$ & $-0.08461400650014$ & $-0.04234469337770$ & $-0.11310234051204$ \\
+$-F^{(4)}(-1)$ & $0.55575092702259$ & $0.57174755069009$ & $0.65866861365256$ & $0.60094837003211$ \\
+$I_-$ & $3.29142783328734$ & $3.09260651977585$ & $7.41402065532110$ & $5.06197665477814$ \\
+$|\text{ser}_{55}-\text{quad}|$ & $4.7 \times 10^{-24}$ & $1.3 \times 10^{-27}$ & $1.2 \times 10^{-55}$ & $2.5 \times 10^{-48}$ \\
+$I_-$ check & $1.4 \times 10^{-46}$ & $7.6 \times 10^{-41}$ & $1.2 \times 10^{-31}$ & $1.6 \times 10^{-47}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

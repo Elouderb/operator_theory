@@ -1,0 +1,159 @@
+\section{Machine-checked statements}\label{sec:formal}
+% Source: GROUPS_ELLIPTIC_FINDINGS.md, ROUND5_FINDINGS.md,
+% theorems/lie_algebra_structure.md, and lean/Hyperops/Groups/*.lean (19 verified files).
+
+The algebraic and elementary analytic cores of Sections~\ref{sec:prelim}--\ref{sec:calculus}
+are formalized in Lean~4 \cite{lean4} against Mathlib \lean{v4.34.0-rc2} \cite{mathlib2020}.
+The proofs live in nineteen files under the \lean{Hyperops.Groups} namespace; every file listed
+in Tables~\ref{tab:lean} and~\ref{tab:lean-calc} compiles with zero \lean{sorry} and introduces
+no custom \lean{axiom}: \lean{\#print axioms} on every headline declaration reports only the
+three standard Lean axioms \lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}. Seven
+files (\lean{Transport}, \lean{QuandlePath}, \lean{HomGmGa}, \lean{DeqBoxplus},
+\lean{BoxplusSpectral}, \lean{EllipticChar}, and \lean{EllipticStrip2}) are already imported by
+the root module \lean{Hyperops.lean}; the remaining twelve files compile cleanly on their own and
+await addition to the root import list.
+
+As in Papers~1--3, stating what is \emph{not} formalized is equally important. Mathlib at this
+pin does not carry the real Weierstrass functions $\wp, \zeta, \sigma$ with their addition
+theorems, so the geometric elliptic statements of Section~\ref{sec:elliptic}
+(Propositions~\ref{prop:ell-bijection}--\ref{prop:ell-pencil}, Theorem~\ref{thm:ell-loci},
+Corollary~\ref{cor:ell-twotwo}, the full meromorphic continuation of
+Theorem~\ref{thm:ell-strip2-rigid}, the split-nodal asymptotics of
+Proposition~\ref{prop:nodal-corner}, and elliptic Lie-infiniteness in
+Theorem~\ref{thm:ell-lie-inf}) are informal; Lean certifies the exact Vieta/trace kernel
+behind Theorem~\ref{thm:ell-f1-nonrigid} and the five algebraic/inequality cores of
+Lemma~\ref{lem:strip2-cores}. Likewise, in Sections~\ref{sec:surface}--\ref{sec:lie} Lean
+certifies the differential/algebraic cores (including $\sltwo/\affone$ closure, expansivity
+separation, Box--Cox triples, and the Heisenberg/Weyl and Minkowski/Cayley--Klein identities)
+rather than Stieltjes measure inversion (Theorem~\ref{thm:mixture-rep}) or the
+infinite-dimensional Lie-algebra, ODE/Schwarzian, cohomological-transversality, and
+Strip-$3$ Julia arguments (Theorems~\ref{thm:lie-1d}, \ref{thm:schwarzian-criterion},
+\ref{thm:lie-construction-a}--\ref{thm:strip3-julia}, and Propositions~\ref{prop:kubo-ando-witt}--\ref{prop:lax-deformation});
+Theorem~\ref{thm:lie-construction-a}(iv)(b)--(c) additionally relies on an exact symbolic
+$17 \times 17$ polynomial determinant over $\Q(r)$ computed via SymPy \texttt{DomainMatrix}.
+In Section~\ref{sec:calculus} Lean certifies the monoid and semimodule laws of $\boxp$ and
+$\star$ rather than the $h \to 0^+$ asymptotic limits \eqref{eq:boxplus-def}--\eqref{eq:star-def},
+the deficiency indices of $-iD_q$ (Remark~\ref{rem:hilbert-deficiency}), or
+Proposition~\ref{prop:frac-sophomore}.
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}
+                >{\raggedright\arraybackslash}p{0.25\textwidth}
+                >{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+\toprule
+Paper 4 statement & Lean file & Certified declarations (namespace prefix omitted) \\
+\midrule
+Prop.~\ref{prop:transport} (abelian obstruction) &
+\lean{Transport.lean}$^\dagger$ &
+\lean{transport\_comm}, \lean{transport\_assoc}, \lean{transport\_zero\_left},
+\lean{not\_forall\_eq\_transport}, \lean{not\_exists\_param\_eq\_transport},
+\lean{perm\_fin3\_not\_transport} \\
+Prop.~\ref{prop:quandle} (quandle path) &
+\lean{QuandlePath.lean}$^\dagger$ &
+\lean{tri\_self\_distrib}, \lean{tri\_idem}, \lean{tri\_bijective}, \lean{tri\_hom},
+\lean{zpow\_equivariant}, \lean{zpow\_tri\_hom}, \lean{PhiConj.quandle},
+\lean{PhiConj.zpowToConj} \\
+Prop.~\ref{prop:hom-gm-ga} ($\operatorname{Hom}(\Gm,\Ga)$ shadow) &
+\lean{HomGmGa.lean}$^\dagger$ &
+\lean{poly\_log\_eq\_zero}, \lean{poly\_exp\_trivial} \\
+Prop.~\ref{prop:rank-algebra}, Thm.~\ref{thm:distrib-classification} (distributivity) &
+\lean{RankAlgebra.lean} &
+\lean{tsmul\_tadd}, \lean{tsmul\_add}, \lean{tsmul\_mul}, \lean{tsmul\_one},
+\lean{zero\_eq\_of\_right\_distrib}, \lean{subsingleton\_of\_tadd\_distrib},
+\lean{eckmann\_hilton\_tadd}, \lean{Phi\_zero\_unique}, \lean{M\_right\_distrib\_A\_iff},
+\lean{M\_left\_distrib\_add}, \lean{A\_not\_distrib\_add} \\
+Prop.~\ref{prop:vieta-trace}, Thm.~\ref{thm:ell-f1-nonrigid} core &
+\lean{EllipticChar.lean}$^\dagger$ &
+\lean{fibre\_sum\_zero}, \lean{fibre\_power\_sum}, \lean{trace\_kernel},
+\lean{trace\_mul\_fibre\_const}, \lean{chord\_equation\_of\_trace} \\
+Lem.~\ref{lem:strip2-cores} (strip-2 corner cores) &
+\lean{EllipticStrip2.lean}$^\dagger$ &
+\lean{order\_corner}, \lean{cube\_factor\_ne}, \lean{cube\_factor\_six},
+\lean{bracket\_neg}, \lean{real\_ratio\_zero} \\
+Thm.~\ref{thm:tradeoff}, Props.~\ref{prop:aff-gauge}, \ref{prop:boxcox-triple} &
+\lean{GeneratorSurface.lean} &
+\lean{form\_and\_field\_linear}, \lean{deg\_gauge}, \lean{boxcox\_triple\_exponents} \\
+Thms.~\ref{thm:tradeoff}(i), \ref{thm:projective-nogo} core, Props.~\ref{prop:aff-gauge}(ii), \ref{prop:sl2-ceiling} &
+\lean{RankProjective.lean} &
+\lean{sl2\_bracket}, \lean{aff\_bracket}, \lean{homog\_assoc}, \lean{affPath\_two\_two},
+\lean{affPath\_off\_hyperbola}, \lean{sq\_not\_moebius},
+\lean{expansive\_ne\_mul\_div}, \lean{expansive\_limit} \\
+Thm.~\ref{thm:ambient-beta} (beta embedding) &
+\lean{AmbientFamily.lean} &
+\lean{W\_mul\_A}, \lean{oneSub\_W\_mul\_A}, \lean{embedding\_core},
+\lean{endpoint\_zero}, \lean{endpoint\_one}, \lean{endpoint\_one\_is\_mul\_iff} \\
+Prop.~\ref{prop:cross-interp} (cross-interpolation) &
+\lean{CrossInterpolation.lean} &
+\lean{dual\_pair\_product}, \lean{AH\_weighted\_product}, \lean{AHM\_limit\_sq},
+\lean{half\_mean\_AG}, \lean{half\_mean\_HG}, \lean{duality\_A\_H},
+\lean{quarter\_word}, \lean{H\_word\_center}, \lean{jet3\_affine} \\
+Prop.~\ref{prop:mixture-cores} (probability cores) &
+\lean{StatThread.lean} &
+\lean{gw\_progeny\_rank}, \lean{gw\_hom}, \lean{subordinator\_cgf},
+\lean{nu\_variance}, \lean{half\_mixture}, \lean{urn\_gf\_s1}, \lean{nef\_var\_s1\_at\_one} \\
+Rem.~\ref{rem:ambient-audit}(i) (Heisenberg cocycle) &
+\lean{WeylPhase.lean} &
+\lean{heis\_mul\_coord}, \lean{cocycle\_identity}, \lean{cocycle\_coboundary},
+\lean{cocycle\_antisymm}, \lean{cocycle\_weyl}, \lean{no\_finite\_ccr},
+\lean{swap\_conj\_inv}, \lean{comm\_law\_lower\_bound} \\
+Rem.~\ref{rem:ambient-audit}(i) ($\tau$-ordering flip) &
+\lean{WeylOrdering.lean} &
+\lean{heisInv\_spec}, \lean{coord\_inv}, \lean{cocycle\_reverse},
+\lean{cocycle\_affine}, \lean{cocycle\_reflect\_avg}, \lean{boxcox\_inv} \\
+Rem.~\ref{rem:ambient-audit}(ii) (Minkowski / Cayley--Klein) &
+\lean{Minkowski.lean} &
+\lean{pencil\_timelike\_iff}, \lean{boost\_cosh\_invariant}, \lean{velocity\_of\_rank},
+\lean{einstein\_odds}, \lean{zero\_on\_carrier}, \lean{cayley\_klein\_proj},
+\lean{deformed\_pencil} \\
+\bottomrule
+\end{tabular}
+\caption{Lean~4 formalization map, Part~I: group, elliptic, generator-surface, and ambient-audit
+modules (\lean{lean/Hyperops/Groups/}). Files marked $^\dagger$ are imported by
+\lean{Hyperops.lean}; \lean{Phi} denotes $\Phi$. Every Construction-A theorem in
+\lean{RankAlgebra.lean} assumes $q,q' \in (0,1)$, and \lean{AmbientFamily.lean} assumes
+$s \neq 0$, $q \in (0,1)$, and $x > 0$.}
+\label{tab:lean}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}
+                >{\raggedright\arraybackslash}p{0.25\textwidth}
+                >{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+\toprule
+Paper 4 statement & Lean file & Certified declarations (namespace prefix omitted) \\
+\midrule
+Thms.~\ref{thm:rank-calc}, \ref{thm:bilipschitz} (rank calculus) &
+\lean{RankCalculus.lean} &
+\lean{hasDerivAt\_Phi}, \lean{hasDerivAt\_delta}, \lean{delta\_hom},
+\lean{delta\_leibniz}, \lean{leibniz\_q0}, \lean{ratio\_upper},
+\lean{ratio\_lower}, \lean{Phi\_mono\_diff} \\
+Props.~\ref{prop:no-half-inv}, \ref{prop:twist-quasigroup} (midpoints) &
+\lean{RankMidpoint.lean} &
+\lean{no\_continuous\_sqrt\_neg}, \lean{twist\_medial}, \lean{twist\_assoc\_iff},
+\lean{twist\_comm\_iff}, \lean{half\_twist\_galois}, \lean{swap\_power\_eval},
+\lean{swap\_power\_first}, \lean{swapPow\_mul}, \lean{homog\_two\_two} \\
+Thm.~\ref{thm:boxplus-limit} ($\boxp$ monoid laws) &
+\lean{DeqBoxplus.lean}$^\dagger$ &
+\lean{transportRingEquiv}, \lean{boxplus\_comm}, \lean{zero\_boxplus},
+\lean{boxplus\_assoc}, \lean{boxplus\_idem}, \lean{smul\_boxplus},
+\lean{boxplus\_ne\_max}, \lean{boxplus\_ne\_add}, \lean{boxplus\_absorb},
+\lean{pow\_right\_distrib}, \lean{pow\_not\_left\_distrib}, \lean{pow\_not\_assoc} \\
+Thm.~\ref{thm:boxplus-semimodule} (semimodule laws) &
+\lean{BoxplusSpectral.lean}$^\dagger$ &
+\lean{star\_pos}, \lean{star\_nonpos}, \lean{star\_zero}, \lean{star\_one},
+\lean{star\_mul}, \lean{star\_boxplus}, \lean{star\_add}, \lean{star\_mono} \\
+Prop.~\ref{prop:hilbert-pick} (Pick/slit cores) &
+\lean{HilbertRank.lean} &
+\lean{im\_Phi\_pos}, \lean{im\_Phi\_negAxis}, \lean{dPhi\_omega\_zero},
+\lean{slit\_tip}, \lean{fold\_on\_carrier\_iff}, \lean{transition\_kernel\_identity},
+\lean{ratio\_sub\_left}, \lean{ratio\_sub\_right} \\
+\bottomrule
+\end{tabular}
+\caption{Lean~4 formalization map, Part~II: calculus, midpoint, dequantization, and
+Hilbert-space modules. Files marked $^\dagger$ are imported by \lean{Hyperops.lean}.}
+\label{tab:lean-calc}
+\end{table}

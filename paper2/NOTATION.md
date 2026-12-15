@@ -1,145 +1,64 @@
 # Paper 2 — style guide and label registry
 
-Inherits everything from `../paper/NOTATION.md` (engine, packages, macros, prose rules, "no new
-mathematics"). Additions and the registry for this note only.
+Unified manuscript: *Selection, wobbles, and obstructions in Construction A: rank flows, the
+deformed factorial hierarchy, and sharp extremal windows*.
 
-## Source of truth
-`../theorems/deformed_factorial.md` (refereed) and, for section `sec:hier`,
-`../theorems/deformed_hierarchy.md` (refereed; report `deformed_hierarchy_REFEREE.md`) — every
-numbered statement in this note is one of their statements, with the same hypotheses. Prior-art positioning: `../research/prior_art_round2.md`
-Part A and `../literature/deformed_arithmetic_prior_art.md`. Construction A facts may be cited
-to paper 1 (key `louderback2026` — the arXiv preprint; fill the arXiv id as `to appear`) or to
-`../lean/STATUS.md` for certified items.
+## Structure
+- Front matter (`sections/abstract.tex`)
+- Section 1: Introduction (`sections/intro.tex`)
+- Section 2: Preliminaries (`sections/prelim.tex`)
+- **Part I — Obstructions and selection on the multiplicative strip**
+  - Section 3: Stationarity at multiplication and a no-go theorem for rank flows (`sections/nogo.tex`)
+  - Section 4: Selecting the fractional-repetition continuation (`sections/selection.tex`)
+- **Part II — The deformed factorial, higher-order hierarchy, and sharp extremal windows**
+  - Section 5: The deformed factorial and the deformed Bohr--Mollerup theorem (`sections/main.tex`)
+  - Section 6: Sharpness: why order one does not suffice (`sections/sharpness.tex`)
+  - Section 7: The hierarchy: at level $k$, order $k$ fails and order $k+1$ selects (`sections/hierarchy.tex`)
+  - Section 8: Sharp extremal windows over all periodic profiles (`sections/extremal.tex`)
+  - Section 9: Properties of the deformed factorial (`sections/properties.tex`)
+  - Section 10: The fork above the additive strip (`sections/forks.tex`)
+- **Part III — Formal verification and open problems**
+  - Section 11: Formal verification (`sections/formal.tex`)
+  - Section 12: Open problems (`sections/open.tex`)
 
-## Extra macros (defined in main.tex)
+## Sources of truth
+- Part I: `../theorems/no_go.md`, `../theorems/wobble_selection.md`; Lean: `Hyperops/NoGo.lean`,
+  `Hyperops/RankFlow.lean`, `Hyperops/Wobble.lean`.
+- Part II: `../theorems/deformed_factorial.md`, `../theorems/deformed_hierarchy.md`,
+  `../theorems/window_sharpness.md` (§§1–5); Lean: `Hyperops/DeformedFactorial.lean`.
+- Citations: `../literature/citation_verification.md`, `../research/prior_art_round2.md`.
+- Companion paper: `louderback2026` (Construction A closed forms, degeneracy-locus
+  characterization, and strips from rank 0 to pentation).
+
+## Macros (defined in main.tex)
 | macro | renders | meaning |
 |---|---|---|
-| `\Fq` | `\mathfrak{F}_q` | the deformed factorial |
-| `\Gimp` | `\mathfrak{G}_\varepsilon` | the convex impostor of Prop. `prop:G` |
-| `\Tri` | `\tau` | the triangular polynomial `\tau(x) = x(x+1)/2` (the letter `T` is reserved for the interval endpoint in `[T,T+1]`; the Lean name is `Hyperops.T`) |
-| `\osc` | `osc` | oscillation |
-| `\Fhier{k}` | `\mathfrak{F}^{[k]}_q` | level-`k` member of the hierarchy; `\Fhier{1}` is `\Fq` |
-| `\Gimpk` | `\mathfrak{G}^{[k]}_\varepsilon` | the level-`k` impostor of `thm:hierB` (at `k=1`: `\Gimp`) |
-Paper-1 macros available: `\Phiq \Aq \Mq \alq \W \Om \eq \lean{}` etc. `\kappa = q/(1-q)` is
-defined **exactly once**, in the opening display of section `sec:prelim`; never redefine it.
-The periodic defect `f - f_q` is `w` (not `p`, which is reserved for the order of convexity);
-it must be defined in the statement of every result that mentions it.
+| `\R, \C, \N, \Z, \Q` | blackboard bold | standard number sets |
+| `\Rpos` | `\mathbb{R}_{>0}` | positive reals (never alias `X := \Rpos`; `X` is the rank-flow vector field) |
+| `\Phiq, \Aq, \Mq, \alq, \W, \Om, \eq` | Construction A objects | generator, addition, scalar action, `(1-q)/q`, Lambert `W`, `W(1)`, moving identity |
+| `\lociA, \lociB` | `\mathcal{L}_1, \mathcal{L}_2` | degeneracy loci `{a+b=ab}` and `{a^b=ab}` |
+| `\Ltan, \Rtan, \ev` | `L_u, R_v, \mathrm{ev}` | left/right strip tangents and point evaluation |
+| `\lean{...}` | `\texttt{...}` | Lean identifier |
+| `\Fq, \Tri, \Gimp` | `\mathfrak{F}_q, \tau, \mathfrak{G}_\varepsilon` | deformed factorial, triangular polynomial, level-1 impostor |
+| `\Fhier{k}, \Gimpk` | `\mathfrak{F}^{[k]}_q, \mathfrak{G}^{[k]}_\varepsilon` | level-`k` hierarchy member and impostor |
+| `\osc` | `\mathrm{osc}` | oscillation (`\max - \min`) |
 
-## Fixed notation
-- `\Fq(x) = \Phiq^{-1}[(1-q)\,\Tri(x) + q\ln\Gamma(x+1)]`, `x > -1`; recurrence `(R)`:
-  `\Fq(x+1) = \Aq(\Fq(x), x+1)`, normalization `\Fq(0) = \eq`.
-- Generator coordinates: `f(x) := \Phiq(\Fq(x-1))`, `x > 0`; Krull's equation `(K)`:
-  `f(x+1) - f(x) = \Phiq(x)` with `f(1) = 0`. **State the unit shift once, prominently.**
-- `p`-convexity in the Marichal–Zenaïdi sense (all divided differences of order `p+1`
-  nonnegative; for `C^p` functions: `f^{(p)}` nondecreasing). "Eventually" = on a neighbourhood
-  of `+\infty`.
-- `\psi = \Gamma'/\Gamma` (digamma), `\psi'`, `\psi''`.
-- Hierarchy (`sec:hier`, from `deformed_hierarchy.md` Defs. 0.1–0.3): generator coordinates
-  `G^{[k]} = (1-q)P_k + q L_k` with `P_k(x) = \binom{x+k}{k+1}` (**`P_1 = \Tri`**; never write
-  `\Tri` at a level `> 1`) and `L_k = \sum_m c_{k,m}(x)\lambda_m(x+1)`,
-  `\lambda_m(x) = \zeta'(-m,x) - \zeta'(-m)`; recurrence `(R_k)` = `eq:Rk`, Krull equation
-  `(K_k)` = `eq:Kk` with inhomogeneity `g_k = G^{[k-1]}`; unit-shifted coordinates
-  `f_k(x) = G^{[k]}(x-1) = (1-q)\mathcal P_k + q\ell_k`; `\delta_k = -f_k^{(k+2)} > 0`. The
-  perturbation is again `w_\varepsilon`, with window
-  `\varepsilon^{\max}_k(q) = (1-q)(2\pi)^{-(k+1)}`.
+Conventions:
+- Rank-flow axioms are `(RF1)`–`(RF5)` (never `(F1)`–`(F5)`, reserved for Paper 1's locus equations).
+- `\kappa = q/(1-q)` is defined once in Section 2 (`sec:prelim`).
+- Periodic defect in Part I is `p(a,b)` (wobble); in Part II it is `w` (`p` is reserved for convexity order).
+- Bernoulli oscillation in Section 8 is `\mathcal{B}_r := \osc_{[0,1]} B_r` (distinct from `\Om = W(1)`).
 
-## Label registry (use exactly these; auxiliary labels `sec:`-prefixed)
-Sections: `sec:intro sec:prelim sec:main sec:sharp sec:hier sec:prop sec:forks sec:formal sec:open`
-(`sec:hier` sits between `sec:sharp` and `sec:prop`; keep that `\input` order in `main.tex`.
-The subsection `What is not new` of `sec:intro` now carries the label `sec:intro-notnew`,
-referenced from `sec:intro` itself and from `sec:hier`.)
-Statements: `def:Fq lem:transport prop:closedform thm:F thm:F-selfcontained prop:G cor:least-order
-prop:H4 prop:sandwich prop:monoq prop:invariant prop:degen thm:stirling prop:fork2 rem:fold`
-Hierarchy statements (2026-08 addition): `def:Fk lem:sign thm:hierA thm:hierB thm:hierD thm:hierE
-rem:wrongorder rem:invariant2`
-(retired in the 2026-08 revision: `prop:fork1` and `prop:fold`, whose content is now unnumbered
-prose in `sec:forks`; do not reintroduce the labels.)
-Tables/figures: `tab:hyp fig:Fq`
-(retired 2026-08-27: `tab:hypk`. The `p = 2` and `p = k+1` hypothesis tables are now one
-three-column table, `tab:hyp`, sited in `sec:main` — columns "Theorem 3.3 asks | at `p = 2`,
-`g = \Phiq` | at `p = k+1`, `g = g_k`" — and `sec:hier` refers to its right-hand column from
-`thm:hierA` and to it "one order lower" from `thm:hierD`. Do not reintroduce `tab:hypk`.)
-Equations: `eq:Fq eq:R eq:K eq:Rk eq:Kk` (the displays `(E)` in `sec:prop` and `(M)` in
-`prop:monoq` carry a `\tag` only, no label)
+## Label registry
+- Sections: `sec:intro sec:intro-notnew sec:prelim sec:nogo sec:selection sec:main sec:sharp sec:hier sec:extremal sec:prop sec:forks sec:formal sec:open`
+- Part I statements: `def:nogo-generator lem:nogo-tangent rem:nogo-kernels thm:stationary rem:nogo-kink def:nogo-flow thm:nogo rem:F4 prop:wobble-counterexample lem:sel-periodic thm:bohr-mollerup cor:sel-selection prop:sharpness thm:kneser thm:doubling prop:locus-analytic rem:rank3`
+- Part II statements: `sec:def-pconvex def:Fq lem:transport prop:closedform sec:rem-shift sec:lem-inhomog sec:lem-fq sec:thm-mz thm:F sec:rem-existence sec:rem-p1 sec:lem-defect thm:F-selfcontained sec:rem-division sec:rem-c2 prop:G cor:least-order sec:rem-window prop:H4 sec:rem-essential sec:rem-moak def:Fk lem:sign thm:hierA rem:wrongorder thm:hierB thm:hierD thm:hierE rem:invariant2 lem:reduction lem:green-kernel lem:bernoulli-extrema thm:sharp-window prop:smooth-approx prop:parabola cor:closed-forms cor:unrepairable prop:invariant prop:sandwich prop:degen prop:monoq thm:stirling sec:rem-stirling prop:fork2 rem:fold`
+- Tables/figures: `tab:selection tab:hyp tab:windows fig:Fq sec:tab-lean`
+- Equations: `eq:nogo-tangents eq:nogo-star eq:nogo-rawtangents eq:nogo-wobble eq:nogo-scalaraction eq:sel-recursion eq:sel-wobble eq:Fq eq:R eq:K eq:Rk eq:Kk eq:conv-rep`
 
-## Citation keys (bib agent fills; all others already in ../paper/refs.bib may be copied)
-New: `marichal2024 mzbook2022 moak1980 niven2009 suyari2006 rassias2007 webster1997 krull1949
-louderback2026`; added 2026-08 for `sec:hier`: `barnes1900 vigneras1979` (**neither verified at
-source**; see the `% LEAD:` comment in `refs.bib` and the honesty rules below). Copied from ../paper/refs.bib: `krull1948 artin1964 kuczma1968 kcg1990
-borges2004 nivanen2003 tsallis1988 corless1996 mathlib2020 lean4 aczel1966`. All 22 entries are
-cited; `grossman1972` was removed. Cite `corless1996` at every first use of the Lambert `W`.
-
-## Length targets (pages)
-abstract ≤ 185 words; intro 2.5; prelim 1.5; main 4; sharpness 2; hierarchy 5; properties 4;
-forks 1; formal 1.5; open 1.5. Total ≈ 24. (Revised 2026-08: the note was 17 pp before the
-hierarchy section, `prop:monoq` and `rem:fold` were added. The hierarchy section overshoots the
-3–3.5 pp it was scoped at, because it carries five numbered statements with proofs, the MZ
-hypothesis table and two remarks; trim there first if length must come down.)
-
-**trimmed 2026-08-27 (consolidation).** Actual, from `build/main.aux` after the clean rebuild —
-first page of each section, so a section's length is the gap to the next entry:
-
-| section | before | after |
-|---|---|---|
-| front matter + `sec:intro` | 1–3 (3.0) | 1–3 (3.0) |
-| `sec:prelim` | 4 (1.0) | 4 (1.0) |
-| `sec:main` | 5–8 (4.0) | 5–8 (4.0) |
-| `sec:sharp` | 9–10 (2.0) | 9–10 (2.0) |
-| `sec:hier` | 11–15 (5.0) | 11–15 (5.0) |
-| `sec:prop` | 16–19 (4.0) | 16–18 (3.0) |
-| `sec:forks` | 20 (1.0) | 19 (1.0) |
-| `sec:formal` | 21–22 (2.0) | 20–21 (2.0) |
-| `sec:open` | 23 (1.0) | 22 (1.0) |
-| references | 24 (1.0) | 23 (1.0) |
-| **total** | **24** | **23** |
-
-The trim was compression only: no numbered statement was deleted and no hypothesis or conclusion
-was reworded. The proofs of `thm:hierA`, `thm:hierB`, `thm:hierD` and `prop:H4` are now
-`\begin{proof}[Proof sketch]`, each preceded by a `%` comment naming the full argument in
-`../theorems/` (Thm. A, Thm. B, Lem. D.0 + Thm. D of `deformed_hierarchy.md`; Prop. 4.4 of
-`deformed_factorial.md`) — a source comment, not a printed citation, because this note may not
-cite the `theorems/` files and `refs.bib` has no entry for them. `≤ 20 pp` was **not** reached:
-the remaining body is at the compression floor, and closing the last 3 pp would require either
-deleting numbered statements or shortening the sketches past the point where the paper still
-carries its own arguments. See the card 9458edd4 log (author `opus-consol-C`) for the options.
-
-## Page-fit note (2026-08)
-`rem:fold` in `sec:forks` carries a `\looseness=-1` with an explanatory comment: it is what
-keeps the first page of `sec:formal` (which has a four-line footnote) from going Overfull by
-~1.7pt. Re-check `Overfull`/`Underfull \vbox` in `build/main.log` after editing `sec:forks`,
-`sec:formal`, or anything upstream that shifts the page breaks.
-
-## Honesty rules specific to this note
-- The uniqueness engine is Marichal–Zenaïdi's order-2 theorem; say so in the abstract's second
-  sentence and cite it. The self-contained proof is a bonus, not the claim.
-- The "order 1 fails / order 2 selects" phenomenon is Moak 1980 / MZ Remark 10.3 — new family, not
-  new phenomenon. The Moak full text was not retrieved: cite via MZ and mark nothing as verbatim.
-- The fold-then-interpolate architecture is Suyari / Niven–Suyari; cite and distinguish (their
-  generator `ln_q`, fixed identity, endpoints `a+b-1`/`ab`).
-- **Hierarchy (`sec:hier`), added 2026-08.** Everything numbered there is a statement of
-  `../theorems/deformed_hierarchy.md` (refereed, round 1 clean) with identical hypotheses, under
-  the level-`k` ↔ level-1 map of that file's header: `thm:hierA` ↔ Thm. A ↔ `thm:F`,
-  `thm:hierB` ↔ Thm. B ↔ `prop:G`, `thm:hierD` ↔ Thm. D, `thm:hierE` ↔ Thm. E,
-  `lem:sign` ↔ Lem. 2.3, `def:Fk` ↔ Defs. 0.1–0.3 + Lem. 0.4 + Thm. 0.7,
-  `rem:wrongorder` ↔ Rem. 3.2 ↔ `sec:rem-p1`, `rem:invariant2` ↔ Prop. 6.2 + §6.4. Props. C and
-  C.1 of that file (the self-contained `C^{k+2}` argument) are **deliberately omitted**; do not
-  assert their conclusions in the paper without importing their proofs, since the paper may not
-  cite the `theorems/` files. Three claims must not be softened or strengthened: the impostor is
-  `j`-convex **eventually only** for `j < k` (globally only at `j = k`); the window endpoint
-  `\varepsilon = (1-q)(2\pi)^{-(k+1)}` **is** admissible; and `\ell_k^{(k+1)} > 0` holds on
-  **all** of `(0,\infty)`, with no domain restriction.
-- **Prior art at `q = 1`.** The classical hierarchy (Barnes' `G`, the Vignéras multiple gamma
-  functions, and their characterization at successive orders) is prior art and is flagged as
-  such in `sec:intro`. `barnes1900` and `vigneras1979` were **not verified at source**; the
-  identification of `e^{L_k}` with the multiple gamma functions past `k = 2` and the
-  Lerch–Barnes identity `\lambda_1 = (x-1)\ln\Gamma - \ln G` are [CITED-unverified] and are
-  said to be so in `sec:intro`. Nothing in `sec:hier` depends on either: `def:Fk` constructs
-  `L_k` from scratch. `thm:hierD` is proved from `sec:thm-mz` at `p = k`, not from the
-  attribution.
-- Lean: cite only declarations that exist in `../lean/STATUS.md` at the time of writing. §formal
-  now reports `Hyperops/DeformedFactorial.lean`. Two claims there are load-bearing and must not
-  be softened: `#print axioms` is asserted for the *headline* declarations generally and for
-  *every theorem* of `DeformedFactorial.lean`; and `thm:F-selfcontained` is **not**
-  machine-checked --- only its abstract argument (`krull_unique`) is, the instantiation at
-  `u = f_q` being blocked by the absence of a real digamma/polygamma in Mathlib. §formal must
-  also keep the sentence that **nothing at level `k >= 2` is machine-checked**.
+## Honesty rules
+- Marichal–Zenaïdi Theorem 1.4 (`sec:thm-mz`) is the cited uniqueness engine for `thm:F` and `thm:hierA`; never claim it as ours.
+- Barnes (`barnes1900`) and Vignéras (`vigneras1979`) are verified at source (`literature/citation_verification.md` §§5–6); the Lerch–Barnes identity is proved in 3 lines in Section 7 from `thm:hierD`(a) + `mzbook2022` Ex. 1.6.
+- Popoviciu's regularity theorem is NOT invoked: `prop:smooth-approx` is unconditional in `C^{k+1}`/`W^{k+1,\infty}`, `thm:sharp-window` is unconditional in the measure class `BV^k`, and `prop:parabola`(2) refutes `(C_2)` via elementary third divided differences.
+- Bernoulli zero counts in `lem:bernoulli-extrema` are proved self-containedly via induction and Rolle's theorem.
+- Lean scope notes in `sec:formal` must state exact theorem scope: `krull_unique` is abstract, uninstantiated at `f_q`, and assumes global `Differentiable ℝ u`; `invariant_set` certifies the positive root count only; `F_sandwich` certifies the non-strict bound only; `Fimp_convexOn` certifies non-strict `ConvexOn` in generator coordinates; `Wobble.lean` certifies `thm:bohr-mollerup`(1) and `prop:sharpness`(1) only; `tangent_of_strips` bridges an `E`-derivative + assumed one-sided derivatives to `(RF5)`; nothing in `sec:hier` ($k \ge 2$) or `sec:extremal` is machine-checked.

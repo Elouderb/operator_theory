@@ -1,0 +1,136 @@
+% ============================================================================
+% Section 5 (Part II): Entire Height-2 ODE Laboratory on e^e and pi^e
+% Source: theorems/entire_height2_ode_lab_ee_pie.md (39/39 checks PASS)
+% ============================================================================
+
+\section{Entire Height-2 Polynomial ODE Laboratory on \texorpdfstring{$e^e$}{e\^{}e} and \texorpdfstring{$\pi^e$}{pi\^{}e}}
+\label{sec:entire-ode}
+
+In Section~\ref{sec:height2-arch}, the logarithmic-branch-cut ODE $(x, \ln x, x^x)$ for $\pi^\pi$ had $m = 3$ and $\dtr = 2$ ($m - \dtr = 1$), hitting $\Thmax = \frac{2}{3}$. By contrast, the \emph{entire} closed height-$2$ $\Z$-ODE $(x, e^x, e^{e^x-1})$ targeting $e^e$ has \emph{zero} finite singularities, \emph{zero} branch cuts, and $m - \dtr = 3 - 1 = 2$ --- the exact codimension where finite-order entire functions prove algebraic independence. Here we analyze $e^e$ and $\pi^e$ in full ($39/39$ verified checks, $70/70$ perfect exact $\Q$ Hermite--Pad\'e orders, $14/14$ certified HiGHS LPs) and uncover the exact sub-polynomial critical-line mechanism separating Lindemann--Weierstrass from height-$2$ entire systems.
+
+\subsection{Systems E1a/E1b and M\"obius-E1 on \texorpdfstring{$e^e$}{e\^{}e}}
+\label{subsec:e1-mobius}
+
+Define $u(x) := e^x$ and the Bell-number exponential generating function $v(x) := e^{e^x-1} = \sum_{n=0}^\infty \frac{B_n}{n!} x^n$, obeying the closed entire degree-$2$ $\Z$-ODEs
+\begin{equation}\label{eq:e1ab-ode}
+  \textup{(E1a, } m=2\textup{): } D_2(u)=u,\; D_2(v)=uv;
+  \qquad
+  \textup{(E1b, } m=3\textup{): } D_3(x)=1,\; D_3(u)=u,\; D_3(v)=uv.
+\end{equation}
+At $x = 1$, $(u(1), v(1)) = (e, e^{e-1})$ with $u(1) v(1) = e^e$; assuming $e^e \in \Qbar$ leaves only $\dtr = 1$ ($e$).
+
+\begin{theorem}[Systems E1a/E1b: $D$-invariant primes, Bell rigidity, optimal Lambert-$W$ radius, and $\frac{\ln\ln D}{\sqrt{\ln D}}$-kill; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]
+\label{thm:e1ab-entire}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Complete $D$-invariant primes and sharp multiplicity.)} For both $D_2$ on $\C[u,v]$ and $D_3$ on $\C[x,u,v]$,
+  \[
+    \Spec^{D_2}_{\neq 0}(\C[u,v]) = \Spec^{D_3}_{\neq 0}(\C[x,u,v]) = \bigl\{\,(u),\; (v),\; (u, v-c) : c \in \C\,\bigr\}
+  \]
+  (Lean~4: \lean{derivE1a\_invariant\_u}, \lean{derivE1a\_invariant\_v}, \lean{derivE1a\_invariant\_u\_v\_sub\_c}). Zero invariant primes pass through $x=0$ or $x=1$, yielding sharp $O(D^2)$ and $O(D^3)$ Nesterenko--Binyamini multiplicity bounds \cite{nesterenko1989,binyamini2016}. Across all $29$ E1a spaces and $16$ E1b spaces (up to $D=5$, $N_{\mathrm{par}}=56$), exact $\Q$ Hermite--Pad\'e is $45/45$ perfect ($\Delta = 0$).
+  \item \emph{(Bell denominator rigidity.)} Every monomial satisfies $k! [x^k](x^a u^b v^c) \in \Z$, and Touchard congruences \cite{touchard1933} produce negligible cancellation ($\gcd(B_{40}, 40!) = 1$; at $n=80$, $\ln\den(B_{80}/80!)/\ln(80!) = 0.9949$, cumulative ratio $0.9788$). Combined with Moser--Wyman growth \cite{moserwyman1955}, Siegel's Lemma costs $H \asymp \frac{M_0^2 \ln M_0}{D^m}$.
+  \item \emph{(Exact Lambert-$W$ radius and sub-polynomial critical-line kill.)} Minimizing $-M_0\ln R + D e^R$ yields the unique optimal radius $R^* = W_0(M_0/D) \sim \ln(M_0/D)$ and doubly-logarithmic Schwarz decay $E_{\mathrm{Sch}}^{\mathrm{E1}} = M_0 \ln\ln(M_0/D) - H - O(M_0/\ln(M_0/D))$. Consequently:
+  \begin{equation}\label{eq:e1-kill}
+    \Thmax^{\mathrm{E1a}} = \frac{3}{4} \;(\text{Lean~4: \lean{thetaMax\_entire\_E1a}}), \qquad
+    \Thmax^{\mathrm{E1b}} = 1^- \;(\text{Lean~4: \lean{thetaMax\_entire\_E1b\_critical}}),
+  \end{equation}
+  and along the critical line $M_0 = D^2 \psi(D)$, E1b suffers the unconditional sub-polynomial kill
+  \begin{equation}\label{eq:e1b-subpoly}
+    \sup_{\psi > 0} \frac{E_{\mathrm{Sch}}^{\mathrm{E1b}}}{E_{\mathrm{Phil}}(1)}
+    \;\asymp\; \sup_{\psi > 0} \frac{\psi \ln\ln D}{\max(1, \psi^2 \ln D)}
+    \;=\; \frac{\ln\ln D}{\sqrt{\ln D}} \;\longrightarrow\; 0.
+  \end{equation}
+  Multi-point extrapolation at $x = 0, \dots, S-1$ (introducing $e^{e^2-1}$) or on $2\pi i k$ (decoupling $x$ or injecting $\pi$ or Blaschke-capping at $O(\ln D)$) all fail.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The prime classification repeats the three-case induction of Theorem~\ref{thm:sys2-primes} with $\bar{D}_3 = \partial_x + u\partial_u$ on $\C[x,u]$ and $\bar{D}_3(r_0)/r_0 = M u \notin \Z$.
+(3) $\frac{d}{dR}(-M_0\ln R + D e^R) = 0 \iff R e^R = M_0/D \iff R^* = W_0(M_0/D)$. At $M_0 = D^2\psi(D)$, $H \asymp D\psi^2 \ln D$, so $E_{\mathrm{Sch}}/E_{\mathrm{Phil}} \asymp \min(\psi\ln\ln D, \frac{\ln\ln D}{\psi\ln D}) \le \frac{\ln\ln D}{\sqrt{\ln D}}$ (attained at $\psi = (\ln D)^{-1/2}$).
+\end{proof}
+
+Changing variables to $t = e^x - 1$ hits a divergence wall $|t_1| = e - 1 > 1 = R_t$ ($\Thmax = 0$), whereas Cayley--M\"obius mapping $w = \frac{e^x-1}{e^x+1} = \tanh(\frac{x}{2})$ pulls $x=1$ inside $\Dbb(0,1)$ to $w_1 = \tanh(\frac{1}{2}) \approx 0.462117$ with $L(w_1) = 1 \in \Q$ and $E(w) := \exp(\frac{2w}{1-w}) = \sum_{n=0}^\infty e_n w^n$.
+
+\begin{theorem}[M\"obius-E1: exact Laguerre/LCM rigidity and the $(L-1)$ anisotropic trap; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:mobius-e1}
+Under $\delta_w = (1-w)^2(1+w)\frac{d}{dw}$, $(w, L, E)$ obeys the closed degree-$3$ $\Z$-ODE $\delta_w(w)=(1-w)^2(1+w)$, $\delta_w(L)=2(1-w)$, $\delta_w(E)=2(1+w)E$ with zero invariant primes on $(-1,1)$ and $16/16$ perfect exact $\Q$ Hermite--Pad\'e orders through $D=5$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Exact Laguerre form, Wilson--Fermat prime birth, and global LCM equality.)} For all $n \ge 1$, $e_n = \sum_{k=1}^n \binom{n-1}{k-1}\frac{2^k}{k!} = \frac{2}{n} L_{n-1}^{(1)}(-2) \in \Z_{(2)}$. For every odd prime $p \ge 3$, $p e_p \equiv -2 \pmod{p}$ and $v_p(e_n) = -v_p(n!)$ for all $n \in p\Z_{\ge 1}$, forcing the \emph{exact global LCM identity} (Lean~4: \lean{odd\_fact\_dvd\_mul}--\lean{factorial\_dvd\_two\_pow\_mul\_oddPart}):
+  \begin{equation}\label{eq:mobius-lcm}
+    D_n(E) := \lcm_{1 \le k \le n} \den(e_k) \;=\; \odd(n!) \qquad (\forall\, n \ge 1).
+  \end{equation}
+  \item \emph{(The $(L-1)$ anisotropic zero-order trap.)} Although $L(w_1) = 1 \in \Q$ drops out of the $e$-degree at $t=0$ --- creating an \emph{illusory} naive $t=0$ anisotropic ceiling $\Thmax^{\mathrm{naive}} = \frac{3}{2} > 1$ at $(\frac{1}{5}, \frac{3}{5}, \frac{1}{5}; \frac{3}{5})$ --- the entire ideal $(L-1)$ lies in $\ker(\mathrm{ev}_{w_1})$, and high-order differentiation $\delta_w^t$ converts $L$-degree into $w$-degree while Blaschke factors at $w_1$ satisfy $\frac{R}{R^2 - w_1^2} > \cosh^2(\frac{1}{2}) > 1$. Enforcing $(L-1)$-safety collapses the optimum uniquely to exact isotropy:
+  \[
+    \Thmax^{\text{M\"ob-E1, iso}} = \Thmax^{\text{M\"ob-E1, }(L-1)\text{-safe}} = 1^- \;\bigl(\tfrac{1}{\sqrt{\ln D}}\text{-killed}\bigr),
+    \qquad
+    \Thmax^{\text{M\"ob-E1, direct }\delta_w^t} = \frac{1}{2}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Expanding $\exp(\frac{2w}{1-w}) = \sum_{k \ge 0} \frac{2^k}{k!} w^k (1-w)^{-k}$ yields the Laguerre sum, and $v_2(2^k/k!) = s_2(k) \ge 1$ gives $e_n \in \Z_{(2)}$. For odd $p$ and $n \in p\Z_{\ge 1}$, every $k < n$ has $v_p(\binom{n-1}{k-1}\frac{2^k}{k!}) \ge -v_p((n-1)!) > -v_p(n!) = v_p(\frac{2^n}{n!})$, so the ultrametric inequality forces $v_p(e_n) = -v_p(n!)$; at $n=p$, Fermat and Wilson give $p e_p \equiv 2^p/(p-1)! \equiv -2 \pmod{p}$. Taking $m = p\lfloor n/p \rfloor \le n$ gives $v_p(D_n(E)) \ge v_p(m!) = v_p(n!)$, matching $D_n(E) \mid \odd(n!)$.
+(2) Under $(L-1)$-safety, $d_e \ge m_{\max} = \max_i \alpha_i \ge \frac{1}{3}$ yields $\Thmax = \frac{1+m_{\max}}{4 m_{\max}}$, uniquely maximized at $m_{\max} = \frac{1}{3}$ ($\Theta = 1$), killed by $\frac{\ln(1/w_1)}{\sqrt{\ln D}} \to 0$.
+\end{proof}
+
+\subsection{System E2 on \texorpdfstring{$\pi^e$}{pi\^{}e}, Simultaneous Two-Strip \texorpdfstring{$(e,e)$}{(e,e)} Rigidity, and the Critical-Line Law}
+\label{subsec:e2-crit-law}
+
+\begin{theorem}[System~E2 on $\pi^e$ and the $d_{\mathrm{tr}} \ge m$ regime; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:e2ab-pie}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(System~E2a, $m=4$.)} Under $D = x\frac{d}{dx}$, $(x, \ell, u, w) = (x, \ln x, e^{x-1}, x^{e^{x-1}})$ obeys the exact closed degree-$4$ $\Z$-ODE $D(x)=x$, $D(\ell)=1$, $D(u)=xu$, $D(w) = u(1 + x\ell)w$. Every nonzero proper $D$-invariant prime ideal of $\C[x,\ell,u,w]$ contains $x$, $u$, or $w$ (zero pass through $(1,0,1,1)$), giving sharp $O(D^4)$ multiplicity and $5/5$ perfect exact $\Q$ Hermite--Pad\'e through $D=4$ ($N_{\mathrm{par}}=70$). The LP ceilings are $\Thmax = \frac{5}{6}$ on $2^e$ ($\dtr=2$) and $\Thmax = \frac{5}{8}$ on $\pi^{e^{\pi-1}}$ or the $2$D $\pi^e$ PDE ($\dtr=3$; Lean~4: \lean{thetaMax\_E2a\_2e\_and\_pie}).
+  \item \emph{(System~E2b, direct $\pi^e$.)} $(z, e^z, \pi^{e^z})$ has $\lambda = \ln\pi \notin \Qbar$, leaving $\dtr = 3$ ($\{e, \pi, \ln\pi\}$) even under $\pi^e \in \Qbar$. This hits the $\dtr = m$ flat plateau $\Thmax = \frac{1}{2}$ at $m=3$ ($\mu^* \in [2,3]$) and the $\dtr > m$ upper-boundary branch $\Thmax = \frac{2}{5}$ at $m=2$ ($\mu^* = 2$; Lean~4: \lean{thetaMax\_pie\_over\_branch}, \lean{thetaMaxOver\_gt\_sing\_of\_over}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Simultaneous two-strip $(e, e)$ fixed-point theorem; \ep{PROVED (unconditional)} + \ep{CITED}]
+\label{thm:two-strip-ee}
+On Strip~$1$ and Strip~$2$ of $\Mfive$, evaluating the diagonal fold detectors at $y = a$ gives $h_{a,a}^{(1)}(a) = 1 - \ln a$ and $h_{a,a}^{(2)}(a) = (a-1)(1-\ln a)$. Hence $(e, e)$ is the \emph{unique} symmetric pair $(a, a) \in \Rpos^2 \setminus \{(1,1)\}$ that is simultaneously a lower-fold fixed point of both Strip~$1$ and Strip~$2$: $\yfold^{(1),-}(e,e) = \yfold^{(2),-}(e,e) = e$ with $r_{\min}^{(k)}(e,e) = (k+1) + \frac{1}{e-1}$ ($k=1,2$), and both $R_{e,e}^{(1)}(e^e)$ and $R_{e,e}^{(2)}({}^3 e)$ collapse logarithm-free into $\Q(e, e^e, {}^3 e)$ (all formalized in Lean~4: \lean{unique\_symm\_two\_strip\_fixed\_point\_e}, \lean{R1\_ee\_at\_e\_pow\_e}, \lean{R2\_ee\_at\_tet3\_e}).
+\end{theorem}
+
+\begin{theorem}[3-Branch Extended Barrier Law and Exact Critical-Line Separation Law; \ep{PROVED (unconditional)} + \ep{NULL}]
+\label{thm:3branch-crit}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Complete $3$-branch barrier law for all $(m, \dtr) \in \Z_{\ge 1}^2$.)} For $r = 1$ and $\delta \in \{0,1\}$,
+  \begin{equation}\label{eq:3branch-law}
+    \Thmax(m, \dtr, \delta) = \begin{cases}
+      \dfrac{m}{\dtr + 1} \;(\mu^* = m), & \delta = 0, \\[7pt]
+      \dfrac{m+1}{2(\dtr + 1)} \;(\mu^* = \tfrac{m+1}{2}), & \delta = 1,\; \dtr < m, \\[7pt]
+      \dfrac{1}{2} \;(\text{plateau } \mu^* \in [\tfrac{m+1}{2}, m]), & \delta = 1,\; \dtr = m, \\[7pt]
+      \dfrac{m}{m + \dtr} \;(\mu^* = m), & \delta = 1,\; \dtr > m
+    \end{cases}
+  \end{equation}
+  (Lean~4: \lean{thetaMaxOver\_lt\_one}, \lean{thetaMaxSing\_eq\_half\_of\_eq}, \lean{thetaMaxOver\_gt\_sing\_of\_over}).
+  \item \emph{(Exact sub-polynomial critical-line law.)} Along the critical line $\Thmax = 1$ ($\delta = 1$, $m = 2\dtr + 1$), writing $E_{\mathrm{Sch}} \sim M_0 S(D) - H$ and $H \asymp M_0^2 L_{\den}(D)/D^m$ ($L_{\den}(D) = (\ln D)^\beta$), optimizing over $M_0 = D^{(m+1)/2}\psi(D)$ yields
+  \begin{equation}\label{eq:crit-line-law}
+    \sup_{\psi > 0} \frac{E_{\mathrm{Sch}}}{E_{\mathrm{Phil}}} \;\asymp\; \frac{S(D)}{\sqrt{L_{\den}(D)}} \;=\;
+    \begin{cases}
+      \rho^{-1}\sqrt{\ln D} \to +\infty, & \text{finite order }\rho<\infty,\; \beta=1 \;(\text{LW breakthrough}), \\
+      \ln\ln D / \sqrt{\ln D} \to 0, & \text{entire double-exp E1b},\; \beta=1 \;(\text{kill on } e^e), \\
+      \ln(1/|w_1|) / \sqrt{\ln D} \to 0, & \text{M\"obius-E1},\; \beta=1 \;(\text{kill on } e^e), \\
+      \ln(1/|w_1|) = O(1), & G\text{-function},\; \beta=0 \;(\text{small-}w_1\text{ regime}).
+    \end{cases}
+  \end{equation}
+\end{enumerate}
+This establishes the strict ODE difficulty hierarchy $e^\pi (\frac{4}{3}) \prec e^e (1^-) \prec \pi^\pi (\frac{2}{3}) \prec \pi^e (\frac{5}{8}, \frac{1}{2})$ (Table~\ref{tab:ode-hierarchy}).
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Head-to-head height-$1$/height-$2$ polynomial ODE hierarchy: $e^\pi \prec e^e \prec \pi^\pi \prec \pi^e$ (Theorem~\ref{thm:3branch-crit}).}
+\label{tab:ode-hierarchy}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccl@{}}
+\toprule
+Target \& System & Growth / Radius & $(m, \dtr, \delta, \beta)$ & HP Exact $\Q$ & $\Thmax$ & Critical-Line Verdict \\
+\midrule
+$e^\pi$ (Nesterenko) & $|q|<1$, $\Z[[q]]$ & $(4,2,0,0)$ & --- & $\mathbf{4/3 > 1}$ & \textbf{PROVED} \\
+$e^e$ (E1a) & Entire double-exp & $(2,1,1,1)$ & $29/29$ perf. & $3/4$ & Power-law deficit \\
+$e^e$ (E1b) & Entire double-exp & $(3,1,1,1)$ & $16/16$ perf. & $\mathbf{1^-}$ & $\frac{\ln\ln D}{\sqrt{\ln D}} \to 0$ kill \\
+$e^e$ (M\"obius-E1) & Ess.\ sing.\ $|w|<1$ & $(3,1,1,1)$ & $16/16$ perf. & $\mathbf{1^-}$ ($\frac{1}{2}$ $\delta_w^t$) & $\frac{1}{\sqrt{\ln D}} \to 0$ + $(L-1)$ trap \\
+$\pi^\pi$ (System~II) & Log-ess.\ $|w|<1$ & $(3,2,1,1)$ & $19/19$ perf. & $2/3$ & $m-\dtr=1$ + Prime-Birth \\
+$\pi^e$ (E2a / E2b) & Log / double-exp & $(4,3,1,1)$ / $(3,3,1,1)$ & $9/9$ perf. & $5/8$ / $1/2$ & $\dtr = 3 \ge m$ wall \\
+\bottomrule
+\end{tabular}
+\end{table}

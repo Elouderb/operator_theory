@@ -1,0 +1,30 @@
+\contentsline {section}{\tocsection {}{1}{Introduction}}{4}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{Culmination of the eight-paper program}}{4}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Main results and structural contrasts}}{5}{subsection.1.2}%
+\contentsline {subsection}{\tocsubsection {}{1.3}{Epistemic rigor and formal verification}}{7}{subsection.1.3}%
+\contentsline {section}{\tocsection {}{2}{The 5D elliptic master space $(s,u,r,a,b)$ and its 6D decoupled lift}}{8}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{The 5D elliptic master space $\mathcal {M}_5(\tau )$, fixed-phase embedding, sawtooth flow, and degeneration}}{8}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{Seam regularity, integer-rung corners ($r = 1, 2, 3$), the $r = 3$ Left-Identity Obstruction, and smooth clocks}}{12}{subsection.2.2}%
+\contentsline {subsection}{\tocsubsection {}{2.3}{Elliptic Strip 3: the Whitney Cusp Conservation Dichotomy, rhombic cusp modulus, and tetration}}{17}{subsection.2.3}%
+\contentsline {subsection}{\tocsubsection {}{2.4}{Differential geometry, Kullback--Leibler $s$-sensitivity, holonomy, and the ambient 5D contact manifold}}{25}{subsection.2.4}%
+\contentsline {subsection}{\tocsubsection {}{2.5}{Modular covariance, elliptic negative-rank slices ($r \le 0$), $\mathbb {S}^1$ no-go, and symplectic seams}}{29}{subsection.2.5}%
+\contentsline {subsection}{\tocsubsection {}{2.6}{The decoupled 6D lift $(s,u,q,\nu ,a,b)$ and minimal-dimension atlas}}{33}{subsection.2.6}%
+\contentsline {section}{\tocsection {}{3}{Hypercomplex ranks, cross-algebra interactions, and Eisenstein/$E_8$ arithmetic}}{34}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{Dual numbers $\mathbb {D}$: free rank-1 modules and flat $(s,q)$ Lax curvature}}{35}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{Quaternions $\mathbb {H}$, octonions $\mathbb {O}$, Berry holonomy, and the $S^4 \subset S^7$ threshold}}{36}{subsection.3.2}%
+\contentsline {subsection}{\tocsubsection {}{3.3}{The $5 \times 5$ cross-algebra matrix, 5D/13D non-commuting loci, and biquaternionic Jordan poles}}{41}{subsection.3.3}%
+\contentsline {subsection}{\tocsubsection {}{3.4}{Eisenstein $\mathbb {Z}[\omega ]$, the $j=0$ $\mathbb {Z}_3$-action, $s=-3$, Hurwitz, and Coxeter--Octavian $E_8$}}{45}{subsection.3.4}%
+\contentsline {section}{\tocsection {}{4}{Interpolating between algebraic systems ($\mathbb {H}\leadsto \mathbb {O}$)}}{49}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Cohomological rigidity and the Universal Bilinear Algebra Pencil Theorem}}{49}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{The dual-quaternion-to-octonion pencil and division-algebra phase transition at $q = \frac {1}{2}$}}{50}{subsection.4.2}%
+\contentsline {subsection}{\tocsubsection {}{4.3}{The Cayley--Dickson $\gamma $-family $\mathcal {O}_\gamma $ and derivation Lie algebra jump $14 \to 15$}}{52}{subsection.4.3}%
+\contentsline {subsection}{\tocsubsection {}{4.4}{Albuquerque--Majid $U(1)$ 3-cocycle rotation and complex/hypercomplex parameters}}{53}{subsection.4.4}%
+\contentsline {section}{\tocsection {}{5}{Weyl--Heisenberg operators and operator-valued rank $Q$}}{55}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{Global $\mathrm {SPD}_n$ diffeomorphism, Weyl BCH phase, and trace rank-velocity}}{55}{subsection.5.1}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{Complete collapse of $\mathcal {L}_1^{\mathrm {op}}(n)$ and the $\cot $ vs.\ $\coth $ geometric bifurcation}}{57}{subsection.5.2}%
+\contentsline {subsection}{\tocsubsection {}{5.3}{Non-commuting operator-valued rank $Q$ and Global Diffeomorphism on $0 < Q \le I$}}{59}{subsection.5.3}%
+\contentsline {subsection}{\tocsubsection {}{5.4}{Elliptic Lam\'e potential and sharp dimensional asymmetry of $|s| \le 1$ operator monotonicity}}{62}{subsection.5.4}%
+\contentsline {section}{\tocsection {}{6}{Formal verification ledger and open problems}}{64}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{Machine-checked Lean\nonbreakingspace 4 certificates}}{64}{subsection.6.1}%
+\contentsline {subsection}{\tocsubsection {}{6.2}{Open problems}}{64}{subsection.6.2}%
+\contentsline {section}{\tocsection {}{}{References}}{67}{section*.2}%

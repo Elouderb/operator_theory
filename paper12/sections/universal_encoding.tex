@@ -1,0 +1,223 @@
+\section{Universal function encodings: global diffeomorphisms, meromorphic compression, harmonic analysis, neural universality, and distributions}\label{sec:universal-encoding}
+
+We now lift the 5D encoding machinery from finite-degree polynomials and local Taylor germs to arbitrary global functions---bounded, unbounded, nowhere-differentiable fractal, meromorphic, Fourier/$A(\Tbb)$, multivariate $C(K)$, and Schwartz distributions $\Dcal'(\R)$. On Construction~A ($s = +1$, $\gamma = 1$) with base $(a, b) \in \Rpos^2 \setminus \lociA$, recall $K(a,b) := ab e^{-(a+b)} \in (0, e^{-2}]$, the positive real Lambert-$\W$ poles $0 < f_-(a,b) := -\W_0(-K) < 1 < f_+(a,b) := -\W_{-1}(-K) < \infty$, denominator $D_{a,b}(y) := (a+b-y) + \ln(y/(ab))$, and rank map $R_{a,b}(y) := 1 + \frac{a+b-y}{D_{a,b}(y)}$ with $r_f^{(1)}(x) := R_{a,b}(f(x))$.
+
+\subsection{Global \texorpdfstring{$s = -1$}{s = -1} isometry and pole-free \texorpdfstring{$s = +1$}{s = +1} diffeomorphisms}
+
+\begin{theorem}[Universal global encoding at $s = -1$ Box--Cox and Strip-1 confinement; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:sneg-global}
+Let $X$ be any nonempty set and consider $A_{-1,r-1}^{\mathrm{BC}}(a,b) = (a+b-1) + (r-1)(a-1)(b-1)$ on $\C^3$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Global isometric bijection for arbitrary $f : X \to \C$.)} At base $(a, b) = (2, 2)$, every function $f : X \to \C$ (without continuity, boundedness, or positivity hypotheses) is encoded uniquely, pole-freely, and isometrically by
+  \begin{equation}\label{eq:sneg-isometry}
+    r_f^{(-1,\mathrm{BC})}(x) = f(x) - 2 \qquad (\forall x \in X),
+  \end{equation}
+  preserving $C^k, C^\infty, C^\omega, \Lip, C^{0,\alpha}, L^p, W^{k,p}$, and $\BV$ with unit isometric constant $1$.
+  \item \emph{(Strict Strip-1 confinement $r \in (1, 2)$ for bounded functions.)} If $f : X \to [m, M] \subset \R$:
+  \begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=1pt,topsep=1pt]
+    \item for positive range $0 < m \le M < \infty$, the positive base $(a, b) = (M + 1, \frac{m}{2(M+1)}) \in \Rpos^2$ satisfies $ab = \frac{m}{2} < m \le f(x) \le M < a + b - 1$ and confines $r_f^{(-1,\mathrm{BC})}(x) \in (1, 2)$ globally;
+    \item for arbitrary signed range $-\infty < m \le M < \infty$, setting $R := 2 + |m| + |M|$ and $a = b := 1 - R < 0$ confines $r_f^{(-1,\mathrm{BC})}(x) = 1 + \frac{f(x) + 2R - 1}{R^2} \in (1, 2)$ globally;
+    \item \emph{(Sharp \ep{NULL} positive-base bound.)} Requiring simultaneously $(a, b) \in \Rpos^2$ and $r_f^{(-1,\mathrm{BC})}(x) \in [1, 2]$ forces $f > -1$ everywhere and, whenever $m = \inf_X f \le 0$, forces $M = \sup_X f \le \frac{(1+m)^2}{4}$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At $(2, 2)$, $A_{-1,r-1}^{\mathrm{BC}}(2, 2) = r + 2$, proving (i). Parts~(ii)(a)--(b) follow directly from linear interpolation between $A_{-1,0}^{\mathrm{BC}}(a,b) = a + b - 1$ and $A_{-1,1}^{\mathrm{BC}}(a,b) = ab$. For (ii)(c), if $m \le 0$ lies between $a + b - 1 > -1$ and $ab > 0$, then $a + b - 1 \le m \implies a + b \le 1 + m$, whence AM--GM gives $ab \le (a+b)^2/4 \le (1+m)^2/4$.
+\end{proof}
+
+\begin{theorem}[Global pole-free Construction-A ($s = +1$) diffeomorphisms, regularity preservation, and unbounded \ep{NULL} obstruction; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{NUMERICAL}]\label{thm:spos-global}
+Fix $(a, b) \in \Rpos^2 \setminus \lociA$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact global monotonicity dichotomy.)} For all $y \in \Rpos \setminus \{f_-, f_+\}$,
+  \begin{equation}\label{eq:Rab-deriv}
+    R'_{a,b}(y) = -\frac{h_{a,b}(y)}{D_{a,b}(y)^2},
+    \quad
+    h_{a,b}(y) := \frac{a+b}{y} - 1 + \ln\!\left(\frac{y}{ab}\right),
+    \quad
+    \Phi'_{1, R_{a,b}(y)-1}(y) = \frac{h_{a,b}(y)}{D_{a,b}(y)}.
+  \end{equation}
+  The unique global minimum of $h_{a,b}$ on $\Rpos$ is $h_{a,b}(a+b) = \ln\frac{a+b}{ab}$. Hence $R'_{a,b}(y) < 0$ everywhere on $(f_-, f_+)$ \textbf{if and only if $a + b > ab$}, in which case $R_{a,b}$ gives global $C^\omega$ diffeomorphisms
+  \[
+    (0, f_-) \xrightarrow{\;\sim\;} (-\infty, 1), \qquad (f_-, f_+) \xrightarrow{\;\sim\;} (-\infty, +\infty), \qquad (f_+, \infty) \xrightarrow{\;\sim\;} (2, +\infty).
+  \]
+  Conversely, when $a + b < ab$, $R'_{a,b}$ vanishes at two interior fold points inside $(f_-, f_+)$, destroying global injectivity \ep{NULL}.
+  \item \emph{(Constructive pole-free bases for all bounded positive functions.)} Let $f : X \to [m, M] \subset \Rpos$ and set $\kappa(m, M) := \min(me^{-m}, Me^{-M}) > 0$. Both \textbf{Base~(A)} ($b = 1$, $a = \kappa(m,M)$) and the \textbf{Strip-1 Base~(B)} ($a = M + 1$, $b = \frac{m}{2(M+1)}$) satisfy $a + b > ab$ and $0 < f_-(a,b) < m \le f(x) \le M < f_+(a,b) < \infty$; Base~(B) additionally confines $r_f^{(1)}(x) \in (1, 2)$ strictly inside Strip~1 for all $x \in X$.
+  \item \emph{(Exact regularity preservation.)} Under either Base~(A) or Base~(B), $R_{a,b} : [m, M] \xrightarrow{\sim} R_{a,b}([m, M])$ is a $C^\omega$ bi-Lipschitz diffeomorphism, so $f \mapsto r_f^{(1)}$ preserves $C^k, C^\infty, C^\omega, \Lip$, H\"older spaces $C^{0,\alpha}$ (with identical sharp exponent $\alpha$ and nowhere-differentiability), and $L^p(X, \mu)$ ($1 \le p \le \infty$).
+  \item \emph{(Unbounded \ep{NULL} wall and $\sigma$-compact Strip-1 atlas.)} Because $f_\pm(a,b) \in (0, \infty)$ are finite for every fixed $(a, b) \in \Rpos^2 \setminus \lociA$, no fixed base encodes a surjective positive $f : X \to \Rpos$ without hitting $D_{a,b}(f(x)) = 0$ poles \ep{NULL}. Covering $X = \bigcup_{n=1}^\infty V_n$ with $V_n := \{x : (n+1)^{-1} < f(x) < n+1\}$ and bases $(a_n, b_n) := (n+2, \frac{1}{2(n+1)(n+2)})$ provides a global pole-free Strip-1 atlas with $C^\omega$ transition maps $R_{a_{n'},b_{n'}} \circ R_{a_n,b_n}^{-1}$ (complementing the single-chart $s = -1$ Box--Cox lift of Theorem~\ref{thm:sneg-global}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Differentiating $R_{a,b}(y) = 1 + N/D$ ($N = a+b-y$, $D = N + \ln(y/(ab))$) yields $R'_{a,b} = -(N/y + \ln(y/(ab)))/D^2 = -h_{a,b}/D^2$, and $\Phi'_{1,q(y)}(y) = 1 + \frac{N}{D}(y^{-1}-1) = h_{a,b}/D$. Since $h'_{a,b}(y) = (y - (a+b))/y^2$, $h_{a,b}$ attains its unique global minimum $\ln\frac{a+b}{ab}$ at $y = a + b$. If $a + b > ab$, then $h_{a,b} > 0$ globally and endpoint limits give the three diffeomorphisms; if $a + b < ab$, $h_{a,b}(a+b) < 0$ while $h_{a,b}(0^+) = h_{a,b}(+\infty) = +\infty$ creates two interior fold points.
+
+(ii) Since $g(y) = ye^{-y}$ is unimodal with maximum at $y = 1$, $\min_{[m,M]} g = \kappa(m,M)$. Base~(A) has $a+1 > a$ and $K(a,1) = e^{-1}ae^{-a} < \kappa$, giving $D_{a,1}(y) = \ln(g(y)/K) > 0$ on $[m,M]$. Base~(B) has $ab = \frac{m}{2} < m \le M < a + b$, $D_{a,b}(ab) = a+b-ab > 0$, $D_{a,b}(a+b) = \ln\frac{a+b}{ab} > 0$, and $D''_{a,b}(y) = -y^{-2} < 0$, so strict concavity forces $D_{a,b} > 0$ on $[ab, a+b]$ and $r_f^{(1)} \in (1, 2)$. Parts~(iii)--(iv) follow immediately from compactness of $[m, M]$ and finiteness of $f_\pm$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{60-digit verification of Theorem~\ref{thm:spos-global} on the nowhere-differentiable Weierstrass fractal $W(x) = 3 + \sum_{k=0}^\infty 2^{-k}\cos(7^k\pi x) \in [1, 5]$ (exact H\"older exponent $\alpha = \frac{\ln 2}{\ln 7} = 0.356207\ldots$) \ep{NUMERICAL}.}\label{tab:weierstrass}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Base $(a, b)$ & Window $(f_-, f_+)$ & Rank range & Max err (60 dps) & H\"older / check \\
+\midrule
+Base (A): $(5e^{-5}, 1)$ & $(0.0121, 6.2581)$ & pole-free & $1.56 \times 10^{-61}$ & $K = 0.012 < \kappa = 0.034$ \\
+Base (B): $(6, \frac{1}{12})$ & $(0.0011, 8.9704)$ & $[1.320, 1.880]$ & $4.67 \times 10^{-61}$ & $\alpha_{r_W} = 0.356206$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Meromorphic compression and \texorpdfstring{$\ell^2(\Z)$}{l2(Z)} Wiener harmonic analysis}
+
+\begin{theorem}[Meromorphic pole-to-rung-$2$ and zero-to-rung-$1$ compression; \ep{PROVED} + \ep{NUMERICAL}]\label{thm:mero-compression}
+Fix $(a, b) \in \Rpos^2 \setminus \lociA$, set $A := a + b$ and $B := ab$, and let $f$ be meromorphic on a domain $\Omega \subset \C$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Pole-to-rung-$2$ $C^{m-1}$ logarithmic cusp.)} Near an isolated pole $f(z) = c_{-m}(z - z_0)^{-m}(1 + O(z - z_0))$ ($m \ge 1$, $c_{-m} \neq 0$), on any punctured slit disk $0 < |z - z_0| < \delta$,
+  \begin{align}
+    r_f^{(1)}(z) &= 2 + \frac{\ln(f(z)/B)}{f(z)} + \frac{(\ln(f(z)/B))^2 + A\ln(f(z)/B)}{f(z)^2} + O\!\left(\frac{(\ln|f|)^3}{|f|^3}\right) \label{eq:pole-f-asymp} \\
+    &= 2 + \frac{m}{c_{-m}}(z - z_0)^m\ln\frac{1}{z - z_0} + \frac{\ln(c_{-m}/B)}{c_{-m}}(z - z_0)^m \notag \\
+    &\qquad + O\!\left(|z - z_0|^{m+1}\ln\frac{1}{|z - z_0|}\right) \to 2. \label{eq:pole-z-asymp}
+  \end{align}
+  Along every real ray with $f > 0$, $r_f^{(1)}$ extends to a $C^{m-1}$-smooth function taking the exact multiplication-rung value $r_f^{(1)}(z_0) = 2$ (with $m$-th derivative blowing up logarithmically), while a counterclockwise loop around $z_0$ induces vanishing monodromy $\Delta r_f^{(1)}(z) = -\frac{2\pi i m}{c_{-m}}(z - z_0)^m(1 + O(z - z_0))$.
+  \item \emph{(Zero-to-rung-$1$ compression.)} Near an isolated zero $f(z) = c_m(z - z_0)^m(1 + O(z - z_0))$ ($m \ge 1$, $c_m \neq 0$), putting $L(z) := \ln(f(z)/B)$, for every $N \ge 1$:
+  \begin{equation}\label{eq:zero-asymp}
+    \begin{aligned}
+      r_f^{(1)}(z) &= 1 + \sum_{k=1}^N (-1)^{k-1}\frac{A^k}{L(z)^k} + O\bigl(|L(z)|^{-N-1}\bigr) \\
+      &= 1 + \frac{a+b}{m\ln(z-z_0)} + O\!\left(\frac{1}{|\ln(z-z_0)|^2}\right) \to 1.
+    \end{aligned}
+  \end{equation}
+  \item \emph{(Laurent annulus closure.)} If $f$ is holomorphic on an annulus $\mathbb{A}(r_1, r_2)$ with $f(\mathbb{A}) \subset \C \setminus ((-\infty, 0] \cup \{f_-, f_+\})$, then $r_f^{(1)}(z) = \sum_{n \in \Z} \rho_n z^n$ is a globally convergent holomorphic Laurent series on $\mathbb{A}(r_1, r_2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Writing $w = f(z)$ and $L = \ln(w/B)$, $r_f^{(1)} = 1 + \frac{A-w}{A-w+L} = 2 + \frac{L}{w - A - L} = 2 + \frac{L}{w}(1 - \frac{A+L}{w})^{-1}$, expanding to \eqref{eq:pole-f-asymp}. Substituting $w = c_{-m}(z-z_0)^{-m}(1 + O(z-z_0))$ yields \eqref{eq:pole-z-asymp}, whose first $m - 1$ derivatives vanish at $z_0$. (ii) Near a zero, $w = O(e^{\re L})$ is exponentially negligible compared to $L^{-k}$, so $r_f^{(1)} = 1 + \frac{A-w}{L}(1 + \frac{A-w}{L})^{-1}$ expands to \eqref{eq:zero-asymp}. (iii) By Paper~10 \cite{louderback-paper10}, $D_{a,b}$ has no non-real zeros on $\C \setminus (-\infty, 0]$, so $R_{a,b} \circ f$ is holomorphic on $\mathbb{A}(r_1, r_2)$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{85-digit verification of meromorphic pole-to-$2$ and zero-to-$1$ compression at base $(2, \frac{1}{3})$ \ep{NUMERICAL}.}\label{tab:mero-num}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Function $f(z)$ & $z_0$ & Approach $z$ & $f$-series / $1/L$ err & $z$-log err \eqref{eq:pole-z-asymp} \\
+\midrule
+$(z-1)/(z-2)$ (pole) & $2$ & $2 + 10^{-25}$ & $2.11 \times 10^{-70}$ & $3.44 \times 10^{-47}$ \\
+$(z-1)/(z-2)$ (zero) & $1$ & $1 - 10^{-50}$ & $9.08 \times 10^{-53}$ & $r(z) = 0.979 \to 1$ \\
+$(z-2)^{-2}$ ($m=2$) & $2$ & $2 + 10^{-22}$ & $|r-2| = 1.02\times 10^{-42}$ & $1.06 \times 10^{-84}$ \\
+$\Gamma(z)$ ($m=1$) & $0,-1,-2$ & $z_0 \pm 10^{-25}$ & $2.1\times 10^{-70}$--$1.6\times 10^{-69}$ & $3.5\times 10^{-47}$--$1.4\times 10^{-46}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Wiener-algebra closure, bilateral commuting shift $Q_f$ on $\ell^2(\Z)$, and asymmetric nonlinear Gibbs distortion; \ep{PROVED} + \ep{CITED} + \ep{NUMERICAL}]\label{thm:wiener-shift-gibbs}
+Let $A(\Tbb) := \{f(\theta) = \sum_{k \in \Z} \hat{f}_k e^{ik\theta} : \|f\|_{A(\Tbb)} := \sum_{k\in\Z} |\hat{f}_k| < \infty\}$ be the Wiener algebra on $\Tbb = \R/2\pi\Z$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Wiener-algebra closure; \ep{CITED} \cite{levy1934}.)} For any $f : \Tbb \to [m, M] \subset \Rpos$ and pole-free base $(a, b)$ with $a + b > ab$ and $[m, M] \subset (f_-, f_+)$, we have $f \in L^2(\Tbb) \iff r_f^{(1)} \in L^2(\Tbb)$, $f \in C^\omega(\Tbb) \iff r_f^{(1)} \in C^\omega(\Tbb)$, and $f \in A(\Tbb) \iff r_f^{(1)} \in A(\Tbb)$.
+  \item \emph{(Bilateral commuting weighted-shift operator $Q_f$ on $\ell^2(\Z)$.)} Let $f \in A(\Tbb)$ be arbitrary (no positivity or analyticity required). Decompose $\ell^2(\Z) = \Hcal_+ \oplus \Hcal_-$ with orthonormal bases $\{e_n^\pm\}_{n \ge 0}$ and set $\tilde{e}_0 := (e_0^+ + e_0^-)/\sqrt{2}$, $\tilde{e}_1 := (e_1^+ + e_1^-)/\sqrt{2}$. Setting $a_m^\pm := |\hat{f}_{\pm(m+1)}|$ ($m \ge 1$), define the log-Lipschitz envelope
+  \[
+    \tilde{a}_m^\pm := \sum_{j=1}^\infty 2^{-|m-j|} a_j^\pm + 2^{-m}, \qquad \sigma_m^\pm := \sqrt{\frac{\tilde{a}_m^\pm}{\tilde{a}_1^\pm}}, \qquad w_m^\pm := \frac{\sigma_{m+1}^\pm}{\sigma_m^\pm} \in \left[\frac{1}{\sqrt{2}}, \sqrt{2}\right],
+  \]
+  and operators $Q_f := Q_+ \oplus Q_-$, $A_f(e^{i\theta}) := A_+(e^{i\theta}) \oplus A_-(e^{i\theta})$ by $Q_\pm e_0^\pm := 0$, $Q_\pm e_m^\pm := b_m^\pm e_0^\pm + w_m^\pm e_{m+1}^\pm$ ($b_m^\pm := 2(-1)^{m+1}\hat{f}_{\pm(m+1)}/\sigma_m^\pm$), $A_+(e^{i\theta}) := e^{i\theta}I_+ - 2(\hat{f}_0 + \hat{f}_1 e^{i\theta})E_{0,1}^+$, and $A_-(e^{i\theta}) := e^{-i\theta}I_- - 2\hat{f}_{-1}e^{-i\theta}E_{0,1}^-$. Then $Q_f, A_f(e^{i\theta}) \in \Bcal(\ell^2(\Z))$, $[Q_f, A_f(e^{i\theta})] = 0$ identically, and the Neumann series converges uniformly in $\ell^2(\Z)$-norm with
+  \begin{equation}\label{eq:bilateral-Qf}
+    \Bigl[M_{-1, Q_f}^{\mathrm{zero}}\bigl(A_f(e^{i\theta}), -1\bigr)\Bigr]_{0,1} := \left\langle \tilde{e}_0, \sum_{k=1}^\infty (-1)^k Q_f^{k-1} A_f(e^{i\theta})^k \tilde{e}_1 \right\rangle = \sum_{k \in \Z} \hat{f}_k e^{ik\theta} = f(\theta).
+  \end{equation}
+  \item \emph{(Asymmetric nonlinear Gibbs distortion.)} For the square wave $f_J(\theta) = y_0 + J\sgn(\sin\theta)$ ($y_\pm = y_0 \pm J$) with $N$-th Fourier sum $S_N$ and Wilbraham--Gibbs constant $G_{\mathrm{WG}} := \frac{1}{\pi}\Si(\pi) - \frac{1}{2} \approx 0.089490$, pushing $S_N$ through $R_{a,b}$ produces exact asymmetric overshoots
+  \begin{equation}\label{eq:gibbs-asym}
+    \begin{aligned}
+      \Gcal_\pm(J) &:= \lim_{N \to \infty} \frac{R_{a,b}(S_N(\pm\pi/N)) - R_{a,b}(y_\pm)}{R_{a,b}(y_\pm) - R_{a,b}(y_\mp)} \\
+      &= \frac{R_{a,b}(y_\pm \pm 2JG_{\mathrm{WG}}) - R_{a,b}(y_\pm)}{R_{a,b}(y_\pm) - R_{a,b}(y_\mp)} = G_{\mathrm{WG}}\frac{R'_{a,b}(y_\pm)}{R'_{a,b}(y_0)} + O(J^2),
+    \end{aligned}
+  \end{equation}
+  whereas $s = -1$ Box--Cox preserves exact symmetry $\Gcal_+ = \Gcal_- = G_{\mathrm{WG}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $R_{a,b}$ and $R_{a,b}^{-1}$ are holomorphic on open neighborhoods of the compact Gelfand spectra $f(\Tbb)$ and $r_f^{(1)}(\Tbb)$, the Wiener--L\'evy theorem \cite{levy1934} yields $f \in A(\Tbb) \iff r_f^{(1)} \in A(\Tbb)$.
+
+(ii) Tonelli's theorem gives $\sum \tilde{a}_m^\pm \le 3\sum a_j^\pm + 1 < \infty$, while $\frac{1}{2}\tilde{a}_m^\pm \le \tilde{a}_{m+1}^\pm \le 2\tilde{a}_m^\pm$ bounds $w_m^\pm \in [1/\sqrt{2}, \sqrt{2}]$. Moreover $\sum |b_m^\pm|^2 \le 4\tilde{a}_1^\pm \sum a_m^\pm < \infty$, so $Q_f \in \Bcal(\ell^2(\Z))$. Since $Q_\pm e_0^\pm = 0$ and $\langle e_1^\pm, Q_\pm e_m^\pm \rangle = 0$ for $m \ge 1$, $Q_\pm E_{0,1}^\pm = E_{0,1}^\pm Q_\pm = 0$, proving $[Q_f, A_f] = 0$. Inductively, $Q_\pm^m e_1^\pm = \sigma_m^\pm b_m^\pm e_0^\pm + \sigma_{m+1}^\pm e_{m+1}^\pm$, so summing $(-1)^k Q_\pm^{k-1} A_\pm(e^{\pm i\theta})^k e_1^\pm$ yields $2(\sum_{k=0}^N \hat{f}_k e^{ik\theta})e_0^+$ (and $2(\sum_{k=1}^N \hat{f}_{-k} e^{-ik\theta})e_0^-$) plus an orthogonal tail in $\ell^2$ whose squared norm is bounded by $\sum (\sigma_k^\pm)^2 < \infty$; pairing with $\tilde{e}_0$ yields \eqref{eq:bilateral-Qf}.
+
+(iii) Continuity of $R_{a,b}$ at $S_N(\pm\pi/N) \to y_\pm \pm 2JG_{\mathrm{WG}}$ yields the finite-jump ratio, and Taylor expansion around $y_\pm$ and $y_0$ yields the leading derivative ratio in \eqref{eq:gibbs-asym}.
+\end{proof}
+
+\begin{remark}[\ep{NUMERICAL}]
+At 55~dps, $Q_f$ reproduces trigonometric polynomials and the non-analytic Wiener series $2 + \sum k^{-2}\cos(k\theta) + \sum k^{-3}\sin(k\theta)$ to $2.04 \times 10^{-56}$ and $4.08 \times 10^{-56}$ with $\|[Q_f, A_f]\| = 0$. For the square wave $2 + \frac{1}{2}\sgn(\sin\theta)$ ($N = 200$) at base $(\frac{1}{2}, 2)$ ($f_+ = 3.8474$), pole proximity amplifies the upper overshoot by $+63\%$ to $\Gcal_+^{\mathrm{num}} = 0.145923$ (exact \eqref{eq:gibbs-asym}: $0.145915$) while suppressing the lower undershoot by $-24\%$ to $\Gcal_-^{\mathrm{num}} = 0.068230$ (exact: $0.068227$).
+\end{remark}
+
+\subsection{Multivariate \texorpdfstring{$C(K)$}{C(K)} universality, rational derivative transport, and Schwartz distributions}
+
+\begin{theorem}[Multivariate 5D universal approximation and zero-$\sigma$ Construction-A ridge networks; \ep{PROVED} + \ep{CITED} + \ep{NUMERICAL}]\label{thm:multivariate-uap}
+Let $K \subset \R^n$ ($n \ge 1$) be compact.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{($s = -1$ rank mixtures and tensor-Bernstein rates.)} Both
+  \begin{align*}
+    \Rcal_d^{\mathrm{mix}}(\R^n) &:= \spann_\R\bigl\{((1-q) + q\langle v, x\rangle)^d : q \in (0,1),\, v \in \R^n\bigr\}, \\
+    \Bcal_{d,\mathbf{Q}}^{\otimes n} &:= \spann_\R\Bigl\{\prod_{i=1}^n B_{d, q_{j_i}}(x_i) : 0 \le j_i \le d\Bigr\}
+  \end{align*}
+  exhaust $\R_{\le d}[x_1,\dots,x_n]$ and $\R_{\le (d,\dots,d)}[x_1,\dots,x_n]$ identically, hence are uniformly dense in $C(K)$. On $[0, 1]^n$, the tensor-Bernstein operator $B_d^{\otimes n}[f] \in \Bcal_{d,\mathbf{Q}}^{\otimes n}$ obeys $\|B_d^{\otimes n}[f] - f\|_\infty \le (1 + \frac{\sqrt{n}}{2})\omega_{f,2}(d^{-1/2})$, and for $f \in C^2([0, 1]^n)$,
+  \begin{equation}\label{eq:voronovskaya}
+    \begin{aligned}
+      \|B_d^{\otimes n}[f] - f\|_\infty &\le \frac{n}{8d}\sup_{z \in [0,1]^n}\|\nabla^2 f(z)\|_{\mathrm{op}}, \\
+      \lim_{d\to\infty} d\bigl(B_d^{\otimes n}[f](x) - f(x)\bigr) &= \frac{1}{2}\sum_{i=1}^n x_i(1-x_i)\frac{\partial^2 f}{\partial x_i^2}(x).
+    \end{aligned}
+  \end{equation}
+  \item \emph{(Sigmoidal Construction-A ridge networks; \ep{CITED} \cite{cybenko1989,barron1993}.)} For any $a > 0$, $q \in (0, 1)$, and continuous sigmoidal $\sigma : \R \to (0, 1)$, $\phi_{a,q;\sigma}(t) := A_{1,q}(a, \sigma(t))$ is a strictly increasing $C^\omega$ sigmoidal activation, so $\spann_\R\{A_{1,q}(a, \sigma(\langle v, x\rangle + c))\}$ is uniformly dense in $C(K)$ and attains Barron's dimension-free $O(M^{-1/2})$ $L^2$-rate.
+  \item \emph{(Pure zero-$\sigma$ Construction-A ridge networks.)} For any $q \in (0, 1)$ and any $a > 0$ with $\Phi_{1,q}(a) \neq 0$, the pure Strip-1 ridge span (requiring zero external activation $\sigma$)
+  \begin{equation}\label{eq:pure-ridge}
+    \Ncal_{a,q}^{(1)}(K) := \spann_\R\bigl\{A_{1,q}(a, \langle v, x\rangle + c) : v \in \R^n, c \in \R, \langle v, x\rangle + c > 0 \text{ on } K\bigr\}
+  \end{equation}
+  is uniformly dense in $C(K)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Differentiating $\Lambda_x[(1 + \langle w, x\rangle)^d] \equiv 0$ at $w = 0$ shows $\Lambda(x^\alpha) = 0$ for all $|\alpha| \le d$, proving $\Rcal_d^{\mathrm{mix}} = \R_{\le d}[x_1,\dots,x_n]$ by duality; tensoring Paper~10's Vandermonde basis gives $\Bcal_{d,\mathbf{Q}}^{\otimes n}$. Taking $X_i \sim \mathrm{Bin}(d, x_i)$ independent and $Y = X/d$, $\E[\|Y-x\|_2^2] = \sum x_i(1-x_i)/d \le n/(4d)$ yields both the modulus bound and Taylor--Voronovskaya limit \eqref{eq:voronovskaya}.
+
+(ii) As $t \to -\infty$, $\Phi_{1,q}(\sigma(t)) \to -\infty \implies A_{1,q}(a, \sigma(t)) \to 0^+$; as $t \to +\infty$, $A_{1,q}(a, \sigma(t)) \to A_{1,q}(a, 1) > 0$. Cybenko \cite{cybenko1989} and Barron \cite{barron1993} apply directly.
+
+(iii) By Paper~10's scalar non-algebraicity theorem \cite{louderback-paper10}, $\phi(t) := A_{1,q}(a, t) \in C^\omega(\Rpos)$ is transcendental and hence not a polynomial of degree $< d$ for any $d \ge 0$ (cf.\ \cite{leshnolinpinkusschocken1993}). Choosing $t_d > 0$ with $\phi^{(d)}(t_d) \neq 0$, the $d$-th forward finite difference $(h^d \phi^{(d)}(t_d))^{-1}\sum_{k=0}^d (-1)^{d-k}\binom{d}{k}\phi(t_d + kh\langle v, x\rangle) \in \Ncal_{a,q}^{(1)}(K)$ converges uniformly on $K$ as $h \to 0^+$ to $\langle v, x\rangle^d$. Thus $\overline{\Ncal_{a,q}^{(1)}(K)}$ contains $\R[x_1,\dots,x_n]$ by (i), hence all of $C(K)$ by Stone--Weierstrass.
+\end{proof}
+
+\begin{remark}[\ep{NUMERICAL}]
+Benchmarked on $f(x, y) = \exp(\sin(2x) + \cos(3y))$ on $[0, 1]^2$: tensor-Bernstein $B_d^{\otimes 2}[f]$ decays from $L^\infty$ error $0.9714$ ($d = 4$) to $0.0821$ ($d = 64$) with Voronovskaya ratio $0.9846$; the Strip-1 rank profile at base $(8.389, 0.02193)$ holds to $2.86 \times 10^{-55}$ inside $[1.217, 1.921]$; sigmoidal and pure zero-$\sigma$ Construction-A ridge networks ($M = 140$) reach $L^\infty$ test errors $1.46 \times 10^{-6}$ and $1.10 \times 10^{-4}$ respectively.
+\end{remark}
+
+\begin{theorem}[Functorial algebra and logarithm-free rational derivative transport; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{NUMERICAL}]\label{thm:rank-calculus}
+Fix a pole-free base $(a, b) \in \Rpos^2$ with $a + b > ab$, and let $F_{a,b} := R_{a,b}^{-1} : \R \xrightarrow{\sim} (f_-, f_+)$ ($F_{a,b}(r) = A_{1,r-1}(a, b)$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Composition equivariance.)} Across all $(s, \gamma)$, right-composition acts by pure pullback: $r_{f \circ g}^{(s,\gamma)} = r_f^{(s,\gamma)} \circ g$.
+  \item \emph{(Logarithm-free rational derivative transport at $s = +1$.)} The forward map $F(r) := F_{a,b}(r)$ satisfies the exact rational ODE
+  \[
+    \frac{dF}{dr} = \frac{F\bigl(F - (a+b)\bigr)}{(r-1)\bigl((2-r)F + (r-1)\bigr)},
+  \]
+  with removable limits $F'(1) = -\ln\frac{a+b}{ab}$ and $F'(2) = -ab(a+b-ab)$. Consequently, every $C^1$ function $f : I \to (f_-, f_+)$ obeys
+  \begin{equation}\label{eq:rat-deriv-transport}
+    f'(x) = -\frac{f(x)\bigl(a + b - f(x)\bigr)}{(r_f(x) - 1)\bigl((2 - r_f(x))f(x) + (r_f(x) - 1)\bigr)}\,r_f'(x),
+  \end{equation}
+  conjugating differentiation to $r_{f'}^{(-1,\mathrm{BC})} = (r_f^{(-1,\mathrm{BC})})' - 2$ at $s = -1$ Box--Cox $(2,2)$ versus $r_{f'}^{(1)} = R_{a,b}(F'_{a,b}(r_f^{(1)})(r_f^{(1)})')$ at $s = +1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating $(1-q)f + q\ln f = (1-q)(a+b) + q\ln(ab)$ ($q = r - 1$) yields $((1-q) + q/f)f' = -r' D_{a,b}(f)$. Substituting $D_{a,b}(f) = (a+b-f)/(r-1)$ eliminates the logarithm identically, proving \eqref{eq:rat-deriv-transport} (verified symbolically in \texttt{SymPy} and to $1.02 \times 10^{-56}$ at 55~dps).
+\end{proof}
+
+\begin{theorem}[Schwartz distributions $\Dcal'(\R)$ at $s = -1$ and $s = +1$ Dirac-collapse \ep{NULL} obstruction; \ep{PROVED} + \ep{CITED} + \ep{NULL} + \ep{NUMERICAL}]\label{thm:distributions}
+Distributional encoding on $\Mfive$ exhibits a sharp dichotomy between $s = -1$ and $s = +1$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Topological isomorphism of $\Dcal'(\R)$ at $s = -1$ Box--Cox.)} At base $(2, 2)$, the map $T \mapsto r_T^{(-1,\mathrm{BC})} := T - 2$ is a global topological isomorphism of $\Dcal'(\R)$ (and of $\Scal'(\R), \Ecal'(\R)$) obeying $r_{T'}^{(-1,\mathrm{BC})} = (r_T^{(-1,\mathrm{BC})})' - 2$.
+  \item \emph{(Weak-* limits of finite-rank and smooth $s = -1$ measures.)} For any $x_0 \in \R$, $k \ge 0$, and distinct nodes $\lambda_0 < \dots < \lambda_k$, the $(k+1)$-atom $s = -1$ signed rank measure
+  \[
+    \mu_{\delta_{x_0}^{(k)}, \varepsilon} := \sum_{j=0}^k \frac{(-1)^k k!}{\varepsilon^k \prod_{i\neq j}(\lambda_j - \lambda_i)}\delta_{x_0 + \varepsilon\lambda_j} \;\xrightarrow[\Dcal'(\R)]{\varepsilon \to 0^+}\; \delta_{x_0}^{(k)}
+  \]
+  converges at rate $O(\varepsilon)$ (and $O(\varepsilon^2)$ for symmetric nodes). Every $T \in \Ecal'(\R)$ is a weak-* limit of smooth $s = -1$ profiles $T * \eta_\varepsilon - 2$ and finite-rank atomic measures \cite{hormander1990}; explicitly, $H_\varepsilon(x) := \frac{1}{2}(1 + \erf(x/\varepsilon)) \to H$ with $\langle H_\varepsilon - H, \psi\rangle = \frac{\varepsilon^2}{4}\psi'(0) + O(\varepsilon^4)$, and $\PV_\varepsilon(1/x) := \frac{x}{x^2+\varepsilon^2} \to \PV(1/x)$ with $\langle \PV_\varepsilon - \PV, \psi\rangle = -\pi\varepsilon\psi'(0) + O(\varepsilon^2)$.
+  \item \emph{(Sharp \ep{NULL} $s = +1$ Dirac-mass collapse.)} For any fixed base $(a, b) \in \Rpos^2 \setminus \lociA$ and any Dirac mass $c > 0$, feeding $f_{c,\varepsilon}(x) := 1 + \frac{c}{\varepsilon\sqrt{\pi}} e^{-x^2/\varepsilon^2} \to 1 + c\delta_0$ into $R_{a,b}$ collapses the peak height to $R_{a,b}(f_{c,\varepsilon}(0)) \to 2$ independently of $c > 0$ and creates two non-integrable simple poles at $x_\pm(\varepsilon) = \pm\varepsilon\sqrt{\ln\frac{c}{\varepsilon\sqrt{\pi}(f_+(a,b)-1)}}$, so $R_{a,b}(f_{c,\varepsilon}) \notin L^1_{\mathrm{loc}}(\R)$ for all small $\varepsilon > 0$ \ep{NULL}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Continuity of $\varphi \mapsto \int \varphi$ makes $T \mapsto T - 2$ a linear homeomorphism of $\Dcal'(\R)$. (ii) Peano's divided-difference formula yields $\langle \mu_{\delta_{x_0}^{(k)},\varepsilon}, \varphi \rangle = (-1)^k \varphi^{(k)}(\xi_\varepsilon) \to \langle \delta_{x_0}^{(k)}, \varphi \rangle$, and direct change of variables $u = x/\varepsilon$ gives the $H_\varepsilon$ and $\PV_\varepsilon$ asymptotics (verified at 50~dps on $C_c^\infty$ bump and Schwartz test functions to $10^{-13}$, matching $\varepsilon^2/4$ to ratio $1.000000$ and $\pi\varepsilon$ to $0.999887$). (iii) By Theorem~\ref{thm:mero-compression}(i), $f_{c,\varepsilon}(0) \to +\infty \implies R_{a,b}(f_{c,\varepsilon}(0)) = 2 + O(\varepsilon\ln\varepsilon^{-1}) \to 2$ regardless of $c$; once $f_{c,\varepsilon}(0) > f_+(a,b)$, $f_{c,\varepsilon}$ crosses $f_+$ transversely at $x_\pm(\varepsilon)$ with $D'_{a,b}(f_+) = (1-f_+)/f_+ \neq 0$, yielding non-integrable simple poles.
+\end{proof}

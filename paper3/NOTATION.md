@@ -58,7 +58,7 @@ Out of scope (paper 4): the third strip, Koenigs coordinates, `super_root_path.m
 | `\Om` | `\Omega` | the omega constant `W(1)` |
 | `\eq` | `e_q` | the moving identity |
 | `\lean{...}` | typewriter | Lean declaration names |
-| `\Ltan` `\Rtan` | `L_u` `R_v` | the tangent kernels of paper 1's no-go |
+| `\Ltan` `\Rtan` | `L_u` `R_v` | the tangent kernels of paper 2's no-go |
 
 ### New in paper 3
 | macro | renders | meaning |
@@ -165,8 +165,9 @@ Use `\eqref`. Displays that need only a `\tag` carry no label.
 Base: `refs.bib` is a copy of `../paper2/refs.bib` plus the paper-3 additions. Cite **only**
 keys listed here.
 
-- **Required, new in paper 3**: `louderback2026a` (paper 1 — the characterization Theorem 4 and
-  the no-go), `louderback2026b` (paper 2 — cite only if a cross-reference is genuinely needed),
+- **Required, new in paper 3**: `louderback2026a` (paper 1 — Construction A, the characterization
+  theorem, and strips from rank 0 to pentation), `louderback2026b` (paper 2 — the stationarity
+  and rank-flow no-go theorem, wobble selection, and the deformed factorial hierarchy),
   `ritt1925`, `rosenlicht1969`, `bronstein2008` (all three for `sec:ladder`; all three verified
   at source in `../literature/citation_verification.md`).
 - **Inherited and expected to be used**: `corless1996` (Lambert `W`; cite at first use, and use
@@ -194,9 +195,10 @@ keys listed here.
    the accumulation rate of `complex_rank.md` Thm. 2.5, the extent in Thm. 3.4, the components
    of `\corner` in Thm. 5.4, and `stationary_rigidity.md` Prop. 3.5 for Family I.
    `complex_rank.md` Cor. 5.6b is `[NUMERICAL]` **and superseded** — do not state it at all.
-4. **Paper 1 is cited, not reproved.** The characterization Theorem 4 and the no-go theorem are
-   `\cite{louderback2026a}`. `rank_velocity.md` Cor. 3.3 and `pencil.md` Cor. 7.1 both rest on
-   them; present them as consequences of a cited result.
+4. **Papers 1 and 2 are cited, not reproved.** The characterization theorem is
+   `\cite{louderback2026a}` and the stationarity/rank-flow no-go theorem is
+   `\cite{louderback2026b}`. `rank_velocity.md` Cor. 3.3 and `pencil.md` Cor. 7.1 rest on
+   them; present them as consequences of cited results.
 5. **Rigidity is a limitation, not a result.** `sec:rigidity` exists so that `sec:pencil` is not
    read as a characterization. State the bump counterexample (`stationary_rigidity.md` Thm. 3.3,
    Thm. 6.2′) as what it is: the locus data cannot replace analyticity.
@@ -362,3 +364,27 @@ remaining five pages, for the lead:
 
 This is the same escalation both Phase 2 writers made: **which mandated content comes out is the
 lead's decision, not the integrator's.**
+
+---
+
+## Phase 5 note (refocusing and mathematical repair)
+
+Paper 3 has been refocused into a ~20–22 page manuscript around the **five descriptions of the
+degeneracy locus $\mathcal{L}$**:
+
+- **Title tightened** to *Rank as a variable: one degeneracy locus, five descriptions*.
+- **Retired and removed from `paper3/sections/`:** `sections/inverse.tex`, `sections/selfroot.tex`,
+  `sections/ladder.tex` (no longer included in `main.tex`). Unused macros (`\sroot`, `\dsub`,
+  `\iq`, `\Elem`, `\ElemW`, `\Kr`) removed from `main.tex`, and `refs.bib` pruned to the 5 cited
+  keys (`corless1996`, `lean4`, `mathlib2020`, `louderback2026a`, `louderback2026b`).
+- **New registered label:** `lem:rigidity-crit` in `sec:rigidity` (Cauchy-defect reduction,
+  exactness criterion `(E\infty)`--`(E0)`, and end identity, restored so `thm:rigidity-false`
+  and `thm:rigidity-B` carry complete, self-contained proofs).
+- **Retired labels** (with the removed sections): all labels of `sec:inverse`, `sec:selfroot`,
+  `sec:ladder`, and `openp:selfroot2`.
+- **Symbol clash resolved:** the local square root in `sec:complexrank` is renamed from
+  `\sigma` to `\tau`, avoiding any collision with `\sigma` in `sec:rigidity` and
+  `\sigma_1,\sigma_2` in `sec:velocity`.
+- **Cross-paper citations:** raw theorem numbers (`Theorem 4 of \cite{louderback2026a}`)
+  replaced throughout by title/role references (*the characterization theorem of
+  \cite{louderback2026a}*).

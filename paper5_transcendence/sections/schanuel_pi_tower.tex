@@ -1,0 +1,193 @@
+\section{Complete Schanuel-Conditional Theory of the \texorpdfstring{$\pi$}{pi}-Tower}\label{sec:schanuel}
+
+Every theorem in this section is \textbf{conditional on Schanuel's Conjecture} \cite[pp.~30--31]{lang1966}:
+
+\begin{conjecture}[Schanuel's Conjecture]\label{conj:schanuel}
+If $z_1, \dots, z_n \in \C$ are $\Q$-linearly independent, then
+\[
+  \trdeg_{\Q}\Q\bigl(z_1, \dots, z_n, e^{z_1}, \dots, e^{z_n}\bigr) \;\ge\; n.
+\]
+\end{conjecture}
+
+In every proof below, we verify the $\Q$-linear independence hypothesis explicitly without shortcuts. Comparing this section with Section~\ref{sec:functional-ax} shows that Schanuel's Conjecture transfers the unconditional functional Ax--Schanuel theory verbatim to the constant $x = \pi$.
+
+\subsection{Arbitrary-height \texorpdfstring{$\pi$}{pi}-tower independence}
+
+\begin{theorem}[Arbitrary-height $\pi$-tower independence, conditional on Schanuel]\label{thm:schanuel-tower}
+Assume Conjecture~\ref{conj:schanuel}. For every integer $n \ge 1$, the $n + 1$ numbers $\pi, \ln\pi, \pi_2, \pi_3, \dots, \pi_n$ are algebraically independent over $\Q$:
+\begin{equation}\label{eq:schanuel-tower}
+  \trdeg_{\Q}\Q\bigl(\pi,\; \ln\pi,\; \pi^\pi,\; \pi^{\pi^\pi},\; \dots,\; \pi \uparrow\uparrow n\bigr) \;=\; n + 1.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Recall $L := \ln\pi > 0$ and $\pi_k = \exp(\pi_{k-1} L)$ for $k \ge 1$ ($\pi_0 = 1$, $\pi_1 = \pi$). We induct on $n \ge 1$.
+
+\emph{Base case $n = 1$.} Take $z = (i\pi, L)$. Because $i\pi \in i\R \setminus \{0\}$ and $L \in \R \setminus \{0\}$, $z$ is $\Q$-linearly independent. Its exponentials are $(-1, \pi)$, and all four numbers lie in $\Q(i)(\pi, L)$. Schanuel's Conjecture yields
+\[
+  2 \;\le\; \trdeg_{\Q}\Q(i\pi, L, -1, \pi) \;\le\; \trdeg_{\Q}\Q(\pi, L) \;\le\; 2,
+\]
+giving $\trdeg_{\Q}\Q(\pi, L) = 2$.
+
+\emph{Inductive step ($n - 1 \to n$, $n \ge 2$).} Assume $\pi_1, L, \pi_2, \dots, \pi_{n-1}$ are algebraically independent over $\Q$. Consider the $n + 1$ complex numbers
+\[
+  z_0 := i\pi, \qquad z_1 := L, \qquad z_2 := \pi_1 L, \qquad \dots, \qquad z_n := \pi_{n-1} L.
+\]
+Suppose $c_0(i\pi) + c_1 L + \sum_{k=2}^n c_k \pi_{k-1} L = 0$ with $c_j \in \Q$. Taking imaginary parts gives $c_0 \pi = 0 \implies c_0 = 0$. Dividing the real part by $L > 0$ yields $c_1 + \sum_{k=2}^n c_k \pi_{k-1} = 0$, a linear polynomial over $\Q$ vanishing on the algebraically independent tuple $(\pi_1, \dots, \pi_{n-1})$, forcing $c_1 = \dots = c_n = 0$. Thus $z_0, \dots, z_n$ are $\Q$-linearly independent. Their exponentials are $e^{z_0} = -1$ and $e^{z_k} = \pi_k$ ($1 \le k \le n$), and all $2(n+1)$ numbers lie in $\Q(i)(\pi_1, L, \pi_2, \dots, \pi_n)$. Schanuel's Conjecture yields
+\begin{align*}
+  n + 1 &\;\le\; \trdeg_{\Q}\Q(z_0, \dots, z_n, e^{z_0}, \dots, e^{z_n}) \\
+  &\;\le\; \trdeg_{\Q}\Q(\pi_1, L, \pi_2, \dots, \pi_n) \;\le\; n + 1,
+\end{align*}
+proving~\eqref{eq:schanuel-tower}.
+\end{proof}
+
+\begin{proposition}[Joint independence with $e, e^e, e^\pi, \pi^e$, conditional on Schanuel]\label{prop:schanuel-e-pi}
+Assume Conjecture~\ref{conj:schanuel}. For every $n \ge 1$, the $n + 5$ numbers
+\[
+  e,\; \pi,\; \ln\pi,\; e^e,\; e^\pi,\; \pi^e,\; \pi_2,\; \dots,\; \pi_n
+\]
+are algebraically independent over $\Q$.
+\end{proposition}
+
+\begin{proof}
+We build the transcendence basis in four stages:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+  \item $z = (1, i\pi)$ (real vs.\ imaginary, $\Q$-independent) yields $\trdeg_{\Q}\Q(e, \pi) = 2$.
+  \item $z = (1, i\pi, L)$: if $c_0 + c_1(i\pi) + c_2 L = 0$ ($c_j \in \Q$), imaginary parts give $c_1 = 0$, and $c_2 \ne 0$ would force $L = -c_0/c_2 \in \Q$, hence $\pi = e^{-c_0/c_2}$ algebraic over $\Q(e)$, contradicting Stage~1. Thus $\trdeg_{\Q}\Q(e, \pi, L) = 3$.
+  \item $z = (1, i\pi, L, e, \pi, eL)$: imaginary parts kill the $i\pi$-coefficient, and the real part $c_0 + c_3 e + c_4 \pi + c_2 L + c_5 eL = 0$ is a $\Q$-linear combination of five distinct monomials in the algebraically independent triple $(e, \pi, L)$, forcing all coefficients to vanish. Since $\exp(z) = (e, -1, \pi, e^e, e^\pi, \pi^e)$, Schanuel yields $\trdeg_{\Q}\Q(e, \pi, L, e^e, e^\pi, \pi^e) = 6$.
+  \item Induction on $k = 2, \dots, n$: take $z = (1, i\pi, L, e, \pi, eL, \pi_1 L, \dots, \pi_{k-1} L)$ ($k + 5$ entries). Imaginary parts eliminate $i\pi$, and the real part
+  \[
+    c_0 + c_3 e + c_4 \pi + \biggl(c_2 + c_5 e + \sum_{j=1}^{k-1} d_j \pi_j\biggr) L = 0
+  \]
+  is a $\Q$-linear combination of distinct monomials in the algebraically independent set $\{e, \pi, L, \pi_2, \dots, \pi_{k-1}\}$, forcing all coefficients to vanish. Schanuel gives $\trdeg_{\Q}\Q(e, \pi, L, e^e, e^\pi, \pi^e, \pi_2, \dots, \pi_k) = k + 5$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Joint Construction~A rank-deformation independence at \texorpdfstring{$\pi$}{pi}}
+
+\begin{theorem}[Joint rank-deformation independence at $(\pi,\pi)$, conditional on Schanuel]\label{thm:schanuel-deform}
+Assume Conjecture~\ref{conj:schanuel}. Let $n \ge 2$, let $q_1, \dots, q_\ell \in (0,1) \cap \Qbar$ be pairwise distinct, and let $p_1, \dots, p_m \in (0,1) \cap \Qbar$ be pairwise distinct. Then the $n + 1 + \ell + m$ numbers
+\[
+  \pi,\; \ln\pi,\; \pi_2,\; \dots,\; \pi_n,\; A_{q_1}(\pi,\pi),\; \dots,\; A_{q_\ell}(\pi,\pi),\; M_{p_1}(\pi,\pi),\; \dots,\; M_{p_m}(\pi,\pi)
+\]
+are algebraically independent over $\Q$. In particular, for any distinct algebraic $p_1, \dots, p_m \in (0,1)$,
+\[
+  \trdeg_{\Q}\Q\bigl(\pi,\; \ln\pi,\; \pi^\pi,\; M_{p_1}(\pi,\pi),\; \dots,\; M_{p_m}(\pi,\pi)\bigr) \;=\; m + 3.
+\]
+\end{theorem}
+
+\begin{proof}
+Set $\alpha_j := (1 - q_j)/q_j \in \Qbar_{>0}$ (pairwise distinct), $\beta_i := (1 - p_i)/p_i \in \Qbar_{>0}$ (pairwise distinct), $w_j := A_{q_j}(\pi,\pi)$, and $y_i := M_{p_i}(\pi,\pi)$. By definition of Construction~A,
+\begin{equation}\label{eq:schanuel-constA-logs}
+  \ln y_i = \beta_i(\pi^2 - y_i) + \pi L \quad (1 \le i \le m),
+  \qquad
+  \ln w_j = \alpha_j(2\pi - w_j) + 2L \quad (1 \le j \le \ell).
+\end{equation}
+We adjoin $y_1, \dots, y_m$ inductively to $\{\pi, L, \pi_2, \dots, \pi_n\}$, and then $w_1, \dots, w_\ell$ inductively.
+
+\emph{Phase 1: Adjoining $y_1, \dots, y_m$.}
+Assume by induction on $r \in \{1, \dots, m\}$ that $S_{r-1} := \{\pi, L, \pi_2, \dots, \pi_n, y_1, \dots, y_{r-1}\}$ is algebraically independent over $\Q$ and that $Z_{r-1} := \{i\pi, L, \pi_1 L, \dots, \pi_{n-1} L, \ln y_1, \dots, \ln y_{r-1}\}$ is $\Q$-linearly independent (the base $r = 1$ is Theorem~\ref{thm:schanuel-tower}). Suppose for contradiction that $Z_r := Z_{r-1} \cup \{\ln y_r\}$ is $\Q$-linearly dependent. Taking imaginary parts eliminates $i\pi$, and the coefficient of $\ln y_r$ is nonzero by the inductive hypothesis; dividing by it yields a rational relation
+\begin{equation}\label{eq:phase1-rel}
+  \ln y_r \;=\; \sum_{k=0}^{n-1} c_k \pi_k L + \sum_{i=1}^{r-1} s_i \ln y_i \qquad (c_k, s_i \in \Q).
+\end{equation}
+Exponentiating~\eqref{eq:phase1-rel} expresses $y_r$ algebraically over $\Qbar(\pi, \pi_2, \dots, \pi_n, y_1, \dots, y_{r-1})$, independent of $L$:
+\begin{equation}\label{eq:phase1-E1}
+  y_r \;=\; \biggl(\prod_{k=0}^{n-1} \pi_{k+1}^{c_k}\biggr)\prod_{i=1}^{r-1} y_i^{s_i}.
+\end{equation}
+Substituting~\eqref{eq:schanuel-constA-logs} into~\eqref{eq:phase1-rel} and solving for $y_r$ (dividing by $\beta_r \ne 0$) yields
+\begin{align}\label{eq:phase1-E2}
+  y_r &\;=\; \biggl(1 - \sum_{i=1}^{r-1} s_i \frac{\beta_i}{\beta_r}\biggr)\pi^2
+  + \sum_{i=1}^{r-1} s_i \frac{\beta_i}{\beta_r}\,y_i \nonumber \\
+  &\qquad + \frac{1}{\beta_r}\Biggl[\biggl(1 - c_1 - \sum_{i=1}^{r-1} s_i\biggr)\pi - c_0 - \sum_{k=2}^{n-1} c_k \pi_k\Biggr] L.
+\end{align}
+Since $L$ is transcendental over $\Qbar(\pi, \pi_2, \dots, \pi_n, y_1, \dots, y_{r-1})$ while~\eqref{eq:phase1-E1} is algebraic over it, the coefficient of $L$ in~\eqref{eq:phase1-E2} must vanish identically. Algebraic independence of $\pi, \pi_2, \dots, \pi_{n-1}$ over $\Qbar$ forces $c_0 = 0$, $c_2 = \dots = c_{n-1} = 0$, and $c_1 + \sum_{i=1}^{r-1} s_i = 1$. Equating~\eqref{eq:phase1-E1} and~\eqref{eq:phase1-E2} then gives
+\[
+  \pi_2^{c_1} \prod_{i=1}^{r-1} y_i^{s_i}
+  \;=\; \biggl(1 - \sum_{i=1}^{r-1} s_i \frac{\beta_i}{\beta_r}\biggr)\pi^2 + \sum_{i=1}^{r-1} s_i \frac{\beta_i}{\beta_r}\,y_i.
+\]
+Let $D \in \Z_{\ge 1}$ clear all denominators of $c_1, s_1, \dots, s_{r-1}$ and raise both sides to the $D$-th power in the Laurent polynomial ring $\Qbar[\pi^{\pm 1}, \pi_2^{\pm 1}, \allowbreak y_1^{\pm 1}, \dots, y_{r-1}^{\pm 1}]$. By Lemma~\ref{lem:single-monomial}, at most one term on the right-hand side is nonzero:
+\begin{itemize}[leftmargin=1.5em]
+  \item If the $\pi^2$-term is nonzero, then all $s_i = 0$ and $c_1 = 1$, forcing $\pi_2 = \pi^2$, contradicting algebraic independence of $\pi$ and $\pi_2$.
+  \item Otherwise a single term $s_{i_0}(\beta_{i_0}/\beta_r)y_{i_0}$ survives, forcing $\pi_2^{c_1} y_{i_0}^{s_{i_0}} = s_{i_0}(\beta_{i_0}/\beta_r)y_{i_0}$. Matching exponents and coefficients yields $c_1 = 0$, $s_{i_0} = 1$, and $\beta_{i_0}/\beta_r = 1$, contradicting $\beta_{i_0} \ne \beta_r$.
+\end{itemize}
+Thus $Z_r$ is $\Q$-linearly independent. Because $\exp(Z_r) = \{-1, \pi, \allowbreak \pi_2, \dots, \pi_n, \allowbreak y_1, \dots, y_r\}$ and $Z_r \cup \exp(Z_r) \subset \Qbar(S_r)$, Schanuel's Conjecture forces $\trdeg_{\Q}\Q(S_r) = n + 1 + r$.
+
+\emph{Phase 2: Adjoining $w_1, \dots, w_\ell$.}
+By identical induction on $u \in \{1, \dots, \ell\}$, suppose
+\[
+  \ln w_u \;=\; \sum_{k=0}^{n-1} c_k \pi_k L + \sum_{i=1}^m t_i \ln y_i + \sum_{j=1}^{u-1} s_j \ln w_j \qquad (c_k, t_i, s_j \in \Q).
+\]
+Vanishing of the $L$-coefficient after substituting~\eqref{eq:schanuel-constA-logs} forces $c_2 = \dots = c_{n-1} = 0$, $c_0 + 2\sum_{j=1}^{u-1} s_j = 2$, and $c_1 + \sum_{i=1}^m t_i = 0$. Equating multiplicative and linear forms gives
+\begin{align*}
+  \pi^{c_0} \pi_2^{c_1} \prod_{i=1}^m y_i^{t_i} \prod_{j=1}^{u-1} w_j^{s_j}
+  &= 2\biggl(1 - \sum_{j=1}^{u-1} s_j\frac{\alpha_j}{\alpha_u}\biggr)\pi
+    - \biggl(\sum_{i=1}^m t_i\frac{\beta_i}{\alpha_u}\biggr)\pi^2 \\
+  &\qquad + \sum_{i=1}^m t_i\frac{\beta_i}{\alpha_u}\,y_i
+    + \sum_{j=1}^{u-1} s_j\frac{\alpha_j}{\alpha_u}\,w_j.
+\end{align*}
+By Lemma~\ref{lem:single-monomial}, the right-hand side reduces to a single monomial:
+\begin{itemize}[leftmargin=1.5em]
+  \item A single $\pi$-term forces all $t_i = 0$, all $s_j = 0$, $c_0 = 2$, $c_1 = 0$, giving $\pi^2 = 2\pi$, impossible.
+  \item A single $\pi^2$-term forces all $t_i = 0$, making the $\pi^2$-coefficient $-\sum t_i\beta_i/\alpha_u = 0$, impossible.
+  \item A single $y_{i_0}$-term forces $t_{i_0} = 1$, all other $t_i = 0$, all $s_j = 0$, hence $c_1 = -t_{i_0} = -1 \ne 0$, leaving $\pi_2^{-1}$ on the left while $\pi_2$ is absent on the right, impossible.
+  \item A single $w_{j_0}$-term forces $s_{j_0} = 1$, all other $s_j = 0$, all $t_i = 0$, $c_0 = c_1 = 0$, and $\alpha_{j_0}/\alpha_u = 1$, contradicting $\alpha_{j_0} \ne \alpha_u$.
+\end{itemize}
+Hence $Z_m \cup \{\ln w_1, \dots, \ln w_u\}$ is $\Q$-linearly independent, and Schanuel yields full transcendence degree $n + 1 + m + \ell$.
+\end{proof}
+
+\subsection{Deformed \texorpdfstring{$\pi$}{pi}-tetration \texorpdfstring{$T_q(\pi,n)$}{T\_q(pi,n)} and inverse ranks}
+
+\begin{theorem}[Deformed $\pi$-tetration and inverse ranks, conditional on Schanuel]\label{thm:schanuel-Tq}
+Assume Conjecture~\ref{conj:schanuel}.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item For every algebraic rank $q \in (0,1) \cap \Qbar$ and every integer $n \ge 1$, the $n + 1$ numbers $\pi, \ln\pi, T_q(\pi, 2), \dots, T_q(\pi, n)$ are algebraically independent over $\Q$. In particular, $T_q(\pi, n)$ is transcendental for every $n \ge 2$.
+  \item For every algebraic $c \in \Qbar \cap \Rpos$, every rank $r_* \in [1,3]$ solving $\pi[r_*]\pi = c$ (namely $r_* = 1 + q_*$ with $A_{q_*}(\pi,\pi) = c$ for $c \in (2\pi, \pi^2)$, or $r_* = 2 + q_*$ with $M_{q_*}(\pi,\pi) = c$ for $c \in (\pi^2, \pi^\pi)$) is transcendental.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Put $t_1 := \pi$, $t_k := T_q(\pi, k) = M_q(\pi, t_{k-1})$ ($k \ge 2$), and $\alpha := (1-q)/q \in \Qbar_{>0}$, so $\ln t_k = t_{k-1}(\alpha\pi + L) - \alpha t_k$ ($k \ge 2$). We induct on $n \ge 1$ (base $n = 1$: Theorem~\ref{thm:schanuel-tower}). For $n \ge 2$, assume $\{\pi, L, t_2, \dots, t_{n-1}\}$ is algebraically independent over $\Q$ and $\{i\pi, L, \ln t_2, \dots, \ln t_{n-1}\}$ is $\Q$-linearly independent. If $\ln t_n$ is $\Q$-dependent on them, taking imaginary parts removes $i\pi$ and gives $\ln t_n = r L + \sum_{k=2}^{n-1} s_k \ln t_k$ ($r, s_k \in \Q$). Exponentiating gives $t_n = \pi^r \prod_{k=2}^{n-1} t_k^{s_k}$ (algebraic over $\Qbar(\pi, t_2, \dots, t_{n-1})$), while substituting $\ln t_k = t_{k-1}(\alpha\pi + L) - \alpha t_k$ yields
+\begin{align*}
+  t_n &\;=\; \frac{1}{\alpha}\biggl(t_{n-1} - r - \sum_{k=2}^{n-1} s_k t_{k-1}\biggr) L \\
+  &\qquad + \pi t_{n-1} - \sum_{k=2}^{n-1} s_k(\pi t_{k-1} - t_k).
+\end{align*}
+Because $L$ is transcendental over $\Qbar(\pi, t_2, \dots, t_{n-1})$, the coefficient of $L$ must vanish:
+\[
+  t_{n-1} - r - s_2 \pi - s_3 t_2 - \dots - s_{n-1} t_{n-2} \;=\; 0.
+\]
+This is impossible because $t_{n-1}$ appears with coefficient $1$ and $\{\pi, t_2, \dots, t_{n-1}\}$ is algebraically independent over $\Q$. Thus $\{i\pi, L, \ln t_2, \dots, \ln t_n\}$ is $\Q$-linearly independent, and Schanuel's Conjecture gives $\trdeg_{\Q}\Q(\pi, L, t_2, \dots, t_n) = n + 1$.
+
+(ii) At the integer boundaries $r_* \in \{1, 2, 3\}$, $\pi[r_*]\pi \in \{2\pi, \pi^2, \pi^\pi\}$ is never algebraic (Lindemann for $1, 2$; Theorem~\ref{thm:schanuel-tower} for $3$). If $r_* = 1 + q_* \in (1,2) \cap \Qbar$ (resp.\ $r_* = 2 + q_* \in (2,3) \cap \Qbar$), then $q_* \in (0,1) \cap \Qbar$ and $A_{q_*}(\pi,\pi) = c \in \Qbar$ (resp.\ $M_{q_*}(\pi,\pi) = c \in \Qbar$), contradicting Theorem~\ref{thm:schanuel-deform}.
+\end{proof}
+
+\subsection{Arbitrary-order super-root towers of \texorpdfstring{$\pi$}{pi}}
+
+We close Section~\ref{sec:schanuel} by returning to the super-roots $\sroot_n = \exp \circ W_{n-1} \circ \ln$ of Part~I, proving complete inverse-tower algebraic independence at $\pi$ for every order $n \ge 2$ via a greedy $\Q$-basis argument.
+
+\begin{theorem}[Arbitrary-order super-root towers of $\pi$, conditional on Schanuel]\label{thm:schanuel-sroot}
+Assume Conjecture~\ref{conj:schanuel}. For every integer $n \ge 2$, let $x := \sroot_n(\pi) > 1$ be the unique positive solution of $x \uparrow\uparrow n = \pi$, and set $u_k := x \uparrow\uparrow k$ ($1 \le k \le n$, so $u_1 = x$ and $u_n = \pi$). Then the $n + 1$ numbers $\ln x, x, x^x, \dots, x \uparrow\uparrow (n-1), \pi$ are algebraically independent over $\Q$:
+\begin{equation}\label{eq:schanuel-sroot}
+  \trdeg_{\Q}\Q\bigl(\ln\sroot_n(\pi),\; \sroot_n(\pi),\; \dots,\; \sroot_n(\pi) \uparrow\uparrow (n-1),\; \pi\bigr) \;=\; n + 1.
+\end{equation}
+In particular, for every $n \ge 2$, $\sroot_n(\pi)$ is transcendental and algebraically independent of $\pi$; at $n = 2$, $\trdeg_{\Q}\Q(W_1(\ln\pi), \sroot_2(\pi), \pi) = 3$.
+\end{theorem}
+
+\begin{proof}
+Put $u_0 := 1$ and $\ell := \ln x > 0$ (since $x > 1$), so that $1 = u_0 < u_1 < \dots < u_n = \pi$ and $u_{k+1} = \exp(u_k \ell)$ for $0 \le k \le n - 1$.
+
+Construct a subset $J \subseteq \{0, 1, \dots, n-1\}$ greedily from left to right: put $0 \in J$ (as $u_0 = 1 \ne 0$), and for $1 \le k \le n - 1$, include $k \in J$ if and only if $u_k \notin \operatorname{span}_{\Q}\{u_0, \dots, u_{k-1}\}$. Then $\{u_j : j \in J\}$ is a $\Q$-basis of $\operatorname{span}_{\Q}\{u_0, \dots, u_{n-1}\}$ of cardinality $r := |J| \in \{1, \dots, n\}$.
+
+Consider the $r + 1$ complex numbers $Z := \{i\pi\} \cup \{u_j \ell : j \in J\}$. If $a(i\pi) + \sum_{j \in J} b_j (u_j \ell) = 0$ ($a, b_j \in \Q$), taking imaginary parts yields $a = 0$, and dividing the real part by $\ell > 0$ yields $\sum_{j \in J} b_j u_j = 0$, whence all $b_j = 0$. Hence $Z$ is $\Q$-linearly independent of cardinality $r + 1$.
+
+Put $T := \{u_{j+1} : j \in J\} \subseteq \{u_1, \dots, u_n\}$. Because $u_1 < \dots < u_n$, we have $|T| = r$. For every $k \in \{0, 1, \dots, n-1\}$, express $u_k = \sum_{j \in J} c_{k,j} u_j$ with $c_{k,j} \in \Q$. Exponentiating $u_k \ell$ gives
+\[
+  u_{k+1} \;=\; \exp(u_k \ell) \;=\; \prod_{j \in J} \exp(u_j \ell)^{c_{k,j}} \;=\; \prod_{j \in J} u_{j+1}^{c_{k,j}} \;\in\; \overline{\Q(T)}.
+\]
+Thus all of $u_1, u_2, \dots, u_n = \pi$ lie in $\overline{\Q(T)}$, so every element of $Z \cup \exp(Z) = \{i\pi, -1\} \cup \{u_j \ell, u_{j+1} : j \in J\}$ lies in $\overline{\Q(\ell, T)}$. Applying Schanuel's Conjecture to $Z$ gives
+\[
+  r + 1 \;\le\; \trdeg_{\Q}\Q(Z \cup \exp(Z)) \;\le\; \trdeg_{\Q}\Q(\ell, T) \;\le\; 1 + |T| \;=\; r + 1,
+\]
+so $\{\ell\} \cup T$ is algebraically independent over $\Q$.
+
+Suppose for contradiction that $r < n$, and let $k_0 := \min(\{0, 1, \dots, n-1\} \setminus J)$. Because $0 \in J$, we have $1 \le k_0 \le n - 1$ and $\{0, 1, \dots, k_0 - 1\} \subseteq J$, whence $\{u_1, \dots, u_{k_0}\} \subseteq T$. On the other hand, by the greedy construction of $J$, $k_0 \notin J$ means $u_{k_0} = \sum_{j=0}^{k_0 - 1} c_j u_j$ for some $c_0, \dots, c_{k_0 - 1} \in \Q$---a nontrivial linear relation over $\Q$ among $\{u_1, \dots, u_{k_0}\} \subseteq T$, contradicting the algebraic independence of $T$. Therefore $r = n$, $J = \{0, 1, \dots, n-1\}$, $T = \{u_1, \dots, u_n\}$, and $\{\ell\} \cup T$ satisfies~\eqref{eq:schanuel-sroot}. At $n = 2$, $W_1(\ln\pi) = \ln\sroot_2(\pi) = \ell$, giving $\trdeg_{\Q}\Q(W_1(\ln\pi), \sroot_2(\pi), \pi) = 3$.
+\end{proof}

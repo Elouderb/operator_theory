@@ -1,0 +1,60 @@
+\section{Exact Differential Order}\label{sec:order}
+
+In this section we prove Theorem~\ref{thm:main-order}. We begin with a self-contained discrete-valuation transcendence bound (the rank-one case of Abhyankar's inequality).
+
+\begin{lemma}\label{lem:abhyankar}
+Let $K / \C$ be a field extension equipped with a discrete valuation $v : K^\times \to \Z$ trivial on $\C$, with valuation ring $\Ocal_v$, maximal ideal $\mfrak_v$, and residue field $\kappa(v) = \Ocal_v/\mfrak_v$. If $v(K^\times) = \Z$, then
+\[
+  \trdeg_{\C} K \;\ge\; \trdeg_{\C} \kappa(v) + 1.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $a_1, \dots, a_d \in \Ocal_v$ have images $\bar{a}_1, \dots, \bar{a}_d \in \kappa(v)$ algebraically independent over $\C$, and pick $\pi \in K^\times$ with $v(\pi) = -1$. If $\sum_{j=0}^M P_j(a_1, \dots, a_d)\,\pi^j = 0$ with $P_j \in \C[X_1, \dots, X_d]$ not all zero, then for every $j$ with $P_j \ne 0$ we have $P_j(\bar{a}_1, \dots, \bar{a}_d) \ne 0$ in $\kappa(v)$, so $v(P_j(a_1,\dots,a_d)) = 0$ and $v(P_j(a_1,\dots,a_d)\,\pi^j) = -j$. The nonzero terms thus have pairwise distinct valuations, contradicting the ultrametric triangle inequality. Hence $a_1, \dots, a_d, \pi$ are algebraically independent over $\C$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-order}]
+Work first in the forward variable $t$ with $D = d/dt$ ($\dot{}$), and recall $B_0 = \C(t)$, $B_k = \C(t, E_1, \dots, E_k)$ ($\trdeg_{\C} B_k = k + 1$ by Lemma~\ref{lem:alg-indep}). On $(0,\infty)$, $\dot{N}_0 = 1$, $\ddot{N}_0 = 0$, and for every $k \ge 1$ both $E_k, R_k$ and $\dot{E}_k, \dot{R}_k$ are strictly positive, so $\dot{N}_k = E_k R_k > 0$ and $\ddot{N}_k > 0$. Define
+\[
+  \alpha_k := \frac{\ddot{N}_k}{\dot{N}_k} = \frac{\dot{E}_k}{E_k} + \frac{\dot{R}_k}{R_k} = \dot{N}_{k-1} + \frac{\dot{R}_k}{R_k} \;\in\; \C\langle N_k\rangle \qquad (k \ge 1),
+\]
+and set $K_k := \C\langle \alpha_k\rangle \subseteq \C\langle N_k\rangle$.
+
+We prove by induction on $k \ge 1$ that $K_k \subseteq B_{k-1}$ and $\trdeg_{\C} K_k = k$. For $k = 1$, $\dot{N}_0 = 1$ and $R_1 = 1 + t$ give $\alpha_1 = 1 + 1/(1+t)$, so $t = 1/(\alpha_1 - 1) - 1 \in K_1$ and $K_1 = \C(t) = B_0$ has $\trdeg_{\C} K_1 = 1$.
+
+Now let $k \ge 2$ and assume $\trdeg_{\C} K_{k-1} = k - 1$. Since $R_{k-1} \in \Z[t, E_1, \dots, E_{k-2}] \subset B_{k-2}^\times$, $R_k = 1 + t R_{k-1} E_{k-1}$, and $\dot{E}_{k-1} = \dot{N}_{k-2} E_{k-1}$ with $\dot{N}_{k-2} = E_{k-2} R_{k-2} \in B_{k-2}^\times$, differentiating $R_k$ gives $\dot{R}_k = A_k E_{k-1}$ with $A_k := (t R_{k-1})\dot{} + t R_{k-1} \dot{N}_{k-2} \in B_{k-2}$. Therefore
+\[
+  \alpha_k = R_{k-1} E_{k-1} + \frac{A_k E_{k-1}}{1 + t R_{k-1} E_{k-1}} \;\in\; B_{k-2}(E_{k-1}) = B_{k-1}.
+\]
+Because $B_{k-1}$ is a differential field ($D(t)=1$, $D(E_j) = E_j \dot{N}_{j-1} \in B_j$), we have $K_k \subseteq B_{k-1}$.
+
+Let $v : B_{k-1}^\times \to \Z$ be the $u$-adic discrete valuation on $B_{k-1} = B_{k-2}(u)$, where $u := E_{k-1}^{-1}$ (so $v(B_{k-2}^\times) = 0$ and $v(u) = 1$), with valuation ring $\Ocal_v$, maximal ideal $\mfrak_v$, and residue map $\pi_v : \Ocal_v \to \Ocal_v/\mfrak_v = B_{k-2}$. Since $D(B_{k-2}) \subseteq B_{k-2}$ and $D(u) = -\dot{N}_{k-2} u \in u B_{k-2}[u]$, the ring $B_{k-2}[u]$ is $D$-invariant. For any $f = u^m p(u)/q(u)$ with $p, q \in B_{k-2}[u]$ and $p(0), q(0) \in B_{k-2}^\times$,
+\begin{equation}\label{eq:val-deriv}
+  D(f) \;=\; u^m\,\frac{-m \dot{N}_{k-2}\,p q + D(p)\,q - p\,D(q)}{q^2}.
+\end{equation}
+Taking $m = 0$ and $m \ge 1$ in~\eqref{eq:val-deriv} shows that $D(\Ocal_v) \subseteq \Ocal_v$ and $D(\mfrak_v) \subseteq \mfrak_v$. Moreover, $D(c_0 + u h) = \dot{c}_0 + u(-\dot{N}_{k-2} h + D(h))$ gives $(D(p))(0) = (p(0))\dot{}$ and $(D(q))(0) = (q(0))\dot{}$, so taking $m = 0$ in~\eqref{eq:val-deriv} shows that $\pi_v(D(f)) = D(\pi_v(f))$ for all $f \in \Ocal_v$: $\pi_v : \Ocal_v \to B_{k-2}$ is a differential ring homomorphism.
+
+Writing $\alpha_k = R_{k-1} u^{-1} + A_k/(t R_{k-1} + u)$ with $t R_{k-1} \in B_{k-2}^\times$, we have $v(\alpha_k) = -1$ with leading coefficient $R_{k-1}$. By~\eqref{eq:val-deriv} with $m = -1$, the $u^{-1}$-coefficient of $D(\alpha_k)$ is
+\[
+  \dot{R}_{k-1} + \dot{N}_{k-2} R_{k-1} \;=\; R_{k-1}\left(\frac{\dot{R}_{k-1}}{R_{k-1}} + \dot{N}_{k-2}\right) \;=\; R_{k-1}\,\alpha_{k-1} \;\in\; B_{k-2}^\times.
+\]
+Hence $v(D(\alpha_k)) = -1 = v(\alpha_k)$, so $\beta_k := D(\alpha_k)/\alpha_k \in K_k \cap \Ocal_v$ satisfies $\pi_v(\beta_k) = \alpha_{k-1}$.
+
+Restrict $v$ to $w := v|_{K_k}$. Since $v(\alpha_k) = -1$, we have $w(K_k^\times) = \Z$. Because $K_k$, $\Ocal_v$, and $\mfrak_v$ are $D$-invariant, $\kappa(w) = (K_k \cap \Ocal_v)/(K_k \cap \mfrak_v) \hookrightarrow B_{k-2}$ is a differential subfield of $B_{k-2}$ containing $\C$ and $\alpha_{k-1}$, whence $K_{k-1} = \C\langle \alpha_{k-1}\rangle \subseteq \kappa(w)$. By Lemma~\ref{lem:abhyankar},
+\[
+  k \;=\; \trdeg_{\C} B_{k-1} \;\ge\; \trdeg_{\C} K_k \;\ge\; \trdeg_{\C} \kappa(w) + 1 \;\ge\; \trdeg_{\C} K_{k-1} + 1 \;=\; k,
+\]
+completing the induction. In particular, $B_{n-1}$ is algebraic over $K_n$.
+
+Now $K_n \subseteq \C\langle N_n\rangle \subseteq B_n = B_{n-1}(E_n)$. Since $t \in B_{n-1}^\times$ and $E_n$ is transcendental over $B_{n-1}$ (Lemma~\ref{lem:alg-indep}), $N_n = t E_n$ is transcendental over $B_{n-1}$ and hence over $K_n$. Therefore
+\[
+  n + 1 \;=\; \trdeg_{\C} K_n(N_n) \;\le\; \trdeg_{\C} \C\langle N_n\rangle \;\le\; \trdeg_{\C} B_n \;=\; n + 1,
+\]
+establishing $\trdeg_{\C}\C\langle N_n\rangle = n + 1$.
+
+For $y = W_n(x)$, put $L := \C(x)\langle y\rangle$. By~\eqref{eq:Wn-system}, $L \subseteq \C(x, y, E_1(y), \dots, E_{n-1}(y)) = \C(y, E_1(y), \dots, E_n(y))$, which has transcendence degree $n + 1$ over $\C$. Conversely, $y' \in L^\times$, so $\delta := (y')^{-1} \frac{d}{dx}$ preserves $L$ and satisfies $\delta(f(y)) = \dot{f}(y)$ for every analytic germ $f$. Since $N_n(y) = x \in L$, all $\delta^j(x) = N_n^{(j)}(y)$ lie in $L$. By Lemma~\ref{lem:alg-indep}, precomposition with $y$ embeds $(\C\langle N_n\rangle, D) \hookrightarrow (L, \delta)$, so $\trdeg_{\C} L \ge \trdeg_{\C}\C\langle N_n\rangle = n + 1$. Hence $\trdeg_{\C} L = n + 1$ and $\trdeg_{\C(x)} L = n$.
+
+To equate $\trdeg_{\C(x)} L$ with the minimal order $d$ of a nontrivial algebraic differential equation for $y$ over $\C(x)$: the $n + 1$ elements $y, y', \dots, y^{(n)}$ in $L$ are algebraically dependent over $\C(x)$, so $d \le n$. Conversely, let $P(Y_0, \dots, Y_d) \in \C(x)[Y_0, \dots, Y_d]$ be an irreducible polynomial of minimal $Y_d$-degree with $P(y, \dots, y^{(d)}) = 0$ and $d$ minimal. Because $\operatorname{char}\C(x) = 0$, $\frac{\partial P}{\partial Y_d}(y, \dots, y^{(d)}) \ne 0$, so differentiating expresses $y^{(d+1)}$ (and inductively all $y^{(j)}$, $j > d$) rationally in $\C(x, y, \dots, y^{(d)})$, giving $n = \trdeg_{\C(x)} L = \trdeg_{\C(x)}\C(x, y, \dots, y^{(d-1)}) \le d$. Thus $d = n$.
+
+Finally, recall that a \emph{Ritt chain of length $\le m$} \cite{ritt1925} is a composition $F = A_0 \circ \gamma_1 \circ A_1 \circ \dots \circ \gamma_m \circ A_m$ with each $A_i$ a univariate algebraic function and each $\gamma_i \in \{\exp, \log\}$ (class $\Cchain_m$). Putting $v_0 := t$, $v_i := \gamma_{m-i+1}(A_{m-i+1}(v_{i-1}))$, and $L_i := \overline{\C(t, v_1, \dots, v_i)}$ ($1 \le i \le m$), each $L_i$ is $D$-closed by induction and satisfies $\trdeg_{\C} L_m \le m + 1$, whence $\trdeg_{\C}\C\langle F\rangle \le m + 1$. Comparing with $\trdeg_{\C}\C\langle N_n\rangle = n + 1$ shows $N_n \notin \Cchain_{n-1}$, and since $\Cchain_{n-1}$ is closed under compositional inversion, $W_n \notin \Cchain_{n-1}$ as well.
+\end{proof}

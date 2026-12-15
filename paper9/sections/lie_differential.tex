@@ -1,0 +1,312 @@
+\section{Krichever--Novikov Lie algebroids, finite-gap Lam\'e operators, and 5D differential constructions}\label{sec:lie-differential}
+
+We now work natively on the 5D elliptic master space $\Mfive(\tau) = \{(s, u, r, a, b)\}$ ($r = \lfloor r \rfloor + q$) and its 6D modular bundle $\Msixmod \to \Mcal_{1,1}$. On each fixed integer strip $\lfloor r \rfloor = n$, the strip weight is $q = r - n \in [0, 1)$ (continued to $\R$ or $\C$ where indicated), the generator derivative and translation/scaling fields on $I_0 = \{u \in (0, 2\omega_1) : \wp(u;\tau) > 0\}$ are
+\begin{align*}
+  \Phi'_{s,q;\tau}(u) &= F_{s,q}(\wp(u;\tau)), &
+  \omega_{s,q;\tau} &:= \Phi'_{s,q;\tau}(u)\,du, \\
+  V_{s,q;\tau}^{\mathrm{ell}} &:= \frac{1}{\Phi'_{s,q;\tau}(u)}\,\partial_u, &
+  S_{s,q;\tau}^{\mathrm{ell}} &:= \frac{\Phi_{s,q;\tau}(u)}{\Phi'_{s,q;\tau}(u)}\,\partial_u,
+\end{align*}
+and the 4D incidence hypersurfaces inside the fixed-strip 5D space are $\Hcal_4^{(1)} = \{\Phi_{s,q}(u) = \Phi_{s,q}(a) + \Phi_{s,q}(b)\}$ and $\Hcal_4^{(2)} = \{\Phi_{s,q}(u) = b\,\Phi_{s,q}(a)\}$.
+
+\subsection{Elliptic Krichever--Novikov algebras and Virasoro central extensions}
+
+On the $s = -1$ slice, every distinct pair of translation fields generates $\mathfrak{g}_{-1;\tau} := \Lie(\partial_u, \wp(u;\tau)^{-1}\partial_u)$. Let $Z := \wp^{-1}(0) \subset E_\tau$ ($Z = \{\pm u_0\}$ if $g_3 \neq 0$; $Z = \{\omega_k\}$ if $g_3 = 0, g_2 \neq 0$), and let $\Kcal(\tau; Z)$ denote the elliptic Krichever--Novikov (KN) algebra \cite{krichevernovikov1987,schlichenmaier2014} of meromorphic vector fields on $E_\tau$ holomorphic away from $Z$.
+
+\begin{theorem}[Codimension-$0$ identification $\mathfrak{g}_{-1;\tau} = \Kcal(\tau; Z)$; {\rm [PROVED]} + {\rm [PROVED (computer-assisted)]}]\label{thm:kn-codim0}
+Let $E_\tau$ be any Weierstrass curve with $(g_2, g_3) \neq (0, 0)$ (smooth or nodal), and set $e_k := \wp(u)^{-k}\partial_u$ ($k \ge 0$), $o_k := \wp'(u)\wp(u)^{-k}\partial_u$ ($k \ge 2$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item $\Kcal(\tau; Z)$ has exact basis $\{e_k : k \ge 0\} \cup \{o_k : k \ge 2\}$, $\Z_2$-graded under $\iota(u) = -u$, with vanishing orders $\ord_0(e_k) = 2k$ and $\ord_0(o_k) = 2k - 3$ covering $\Z_{\ge 0}$ bijectively, and exact brackets
+  \begin{align}
+    [e_j, e_k] &= (j - k)\,o_{j+k+1}, \qquad
+    [o_j, o_k] = (j - k)(4 o_{j+k-2} - g_2 o_{j+k} - g_3 o_{j+k+1}), \nonumber\\
+    [e_j, o_k] &= (6 + 4j - 4k)e_{j+k-2} + \bigl(k - j - \tfrac{1}{2}\bigr)g_2 e_{j+k} + (k - j)g_3 e_{j+k+1}. \label{eq:kn-brackets}
+  \end{align}
+  \item For \emph{every} $(g_2, g_3) \neq (0, 0)$, $\mathfrak{g}_{-1;\tau} = \Kcal(\tau; Z)$ (exact codimension~$0$), solving Open~Problem~1 of Paper~7's elliptic surface analysis. Its real form is $C^r$-dense in $\Vect^r(K)$ for every $r \ge 0$ and compact $K \subset (0, \omega_1) \setminus Z$.
+  \item At the cuspidal limit $g_2 = g_3 = 0$ ($\wp(u) = u^{-2}$), $\mathfrak{g}_{-1;\mathrm{cusp}} = \operatorname{span}\{e_0, e_1, o_2\} \cong \sltwo(\R)$ collapses to dimension~$3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Every elliptic function decomposes as $A(\wp) + \wp' B(\wp)$; holomorphy on $E_\tau \setminus Z$ forces $A \in \C[\wp^{-1}]$ and $B \in \wp^{-2}\C[\wp^{-1}]$. Direct differentiation via $\wp'^2 = 4\wp^3 - g_2\wp - g_3$ and $\wp'' = 6\wp^2 - \frac{g_2}{2}$ gives~\eqref{eq:kn-brackets}.
+
+(ii) Clearly $e_0, e_1, o_2 = -[e_0, e_1] \in \mathfrak{g}_{-1;\tau}$. If $g_3 = 0, g_2 \neq 0$, $[e_0, o_k] = (6-4k)e_{k-2} + (k-\frac{1}{2})g_2 e_k$ and $[e_0, e_k] = -k o_{k+1}$ yield all $e_k, o_k$ inductively. If $g_3 \neq 0$, once $e_2 \in \mathfrak{g}_{-1;\tau}$, the same $[e_0, o_n]$ induction generates all $e_k, o_k$ since $n g_3 \neq 0$. For $g_2 = 0, g_3 \neq 0$, $[e_0, o_2] + 2e_0 = 2g_3 e_3$, $[e_1, o_2] - 2e_1 = g_3 e_4$, $[e_0, e_3] = -3 o_4$, $[e_1, e_4] = -3 o_6$, $[o_2, o_4] = -8o_4 + 2g_3 o_7$ yield the $2\times 2$ system $[e_0, o_7] = -22e_5 + 7g_3 e_8$, $[e_1, o_6] = -14e_5 + 5g_3 e_8$ of determinant $-12g_3 \neq 0$, giving $e_5$ and hence $e_2$ via $[e_0, o_4] = -10e_2 + 4g_3 e_5$. For $g_2 g_3 \neq 0$, setting $A_1 = [e_0,o_2]+2e_0$, $A_2 = [e_1,o_2]-2e_1$, $B_1 = [e_0,A_1]$, $B_2 = [e_1,A_1]$, exact symbolic determinants of $(A_1, A_2, [e_0,B_1], [e_1,B_1], [e_0,B_2])$ in $\operatorname{span}\{e_2,\dots,e_6\}$ and $(A_1, A_2, [e_0,B_1], [e_1,B_1], [e_1,B_2], [A_2,o_2])$ in $\operatorname{span}\{e_2,\dots,e_7\}$ equal
+\[
+  \det M_5 = 18 g_2 g_3^4(3g_2^3 - 256 g_3^2), \qquad \det M_6 = -\frac{9}{2} g_2^2 g_3^5(177 g_2^3 - 7904 g_3^2),
+\]
+which never vanish simultaneously (at $g_2^3 = \frac{256}{3}g_3^2$, the second factor is $+7200 g_3^2 \neq 0$), placing $e_2 \in \mathfrak{g}_{-1;\tau}$. Density follows from Weierstrass approximation in $w = \wp(u)^{-1}$. (iii) Immediate from~\eqref{eq:kn-brackets} at $g_2 = g_3 = 0$.
+\end{proof}
+
+Because the uniformizing coordinate $u$ on $E_\tau$ has vanishing Schwarzian transition maps, every closed cycle $C \in H_1(E_\tau \setminus Z, \Z)$ defines a Krichever--Novikov--Virasoro $2$-cocycle on $\mathfrak{g}_{-1;\tau} = \Kcal(\tau; Z)$:
+\begin{equation}\label{eq:virasoro-cocycle}
+  \gamma_C(f\partial_u, g\partial_u) := \frac{1}{12\pi i}\oint_C f'''(u)\,g(u)\,du.
+\end{equation}
+
+\begin{theorem}[Non-trivial Virasoro central extensions of $\mathfrak{g}_{-1;\tau}$; {\rm [PROVED]} + {\rm [PROVED (computer-assisted)]}]\label{thm:virasoro-h2}
+Let $E_\tau$ be smooth ($\Delta \neq 0$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item For every $n \ge 4$, $R_n := [e_0, o_n] - 2[e_1, o_{n-1}] + [e_2, o_{n-2}] \equiv 0$ is an exact commutator $0$-cycle in $\mathfrak{g}_{-1;\tau}$, and $I_m(C) := \oint_C \wp^{-m}\,du$ obeys $m g_3 I_{m+1} + (m-\frac{1}{2})g_2 I_m + (6-4m)I_{m-2} = 0$.
+  \item \emph{($g_3 \neq 0$, two punctures $Z = \{\pm u_0\}$, $s_3 := \wp'(u_0) = \sqrt{-g_3}$):} On $C_+ := \partial D_\varepsilon(+u_0)$,
+  \begin{align*}
+    \gamma_{C_+}(R_5) &= -\frac{g_2(g_2^3 - 32g_3^2)(3g_2^3 - 64g_3^2)}{2048\,g_3^5\,s_3}, \\
+    \gamma_{C_+}(R_7) &= -\frac{143g_2^9 - 8064g_2^6 g_3^2 + 122880g_2^3 g_3^4 - 262144g_3^6}{65536\,g_3^7\,s_3},
+  \end{align*}
+  which never vanish simultaneously for any $g_3 \neq 0$. Hence $[\gamma_{C_+}] \neq 0 \in H^2(\mathfrak{g}_{-1;\tau}, \C)$ for every $g_3 \neq 0$.
+  \item \emph{($g_3 = 0, g_2 \neq 0$, $j = 1728$, single puncture $Z = \{\omega_k\}$):} The local residue cocycle vanishes identically ($\gamma_{\partial D_\varepsilon(\omega_k)} \equiv 0$), whereas the global period cocycles $\gamma_{C_A}, \gamma_{C_B}$ satisfy $12\pi i\,\gamma_{C_A}(R_5) = \frac{1024\omega_1}{77 g_2}$ and $12\pi i\,\gamma_{C_A}(R_6) = \frac{8192\eta_1}{65 g_2^2}$ (and $(\omega_1,\eta_1) \mapsto (\omega_3,\eta_3)$ for $C_B$). By Legendre's relation,
+  \[
+    \det\!\begin{pmatrix} 12\pi i\,\gamma_{C_A}(R_5) & 12\pi i\,\gamma_{C_A}(R_6) \\ 12\pi i\,\gamma_{C_B}(R_5) & 12\pi i\,\gamma_{C_B}(R_6) \end{pmatrix} = -\frac{4194304\pi i}{5005\,g_2^3} \neq 0,
+  \]
+  proving $[\gamma_{C_A}], [\gamma_{C_B}]$ are non-trivial and linearly independent in $H^2(\mathfrak{g}_{-1;\tau}, \C)$ ($\dim H^2 \ge 2$ at $j = 1728$; $\ge 3$ for $g_3 \neq 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~\eqref{eq:kn-brackets}, $[e_j, o_{n-j}]$ is affine-linear in $j$, so its second difference $R_n$ vanishes identically. Integrating $\frac{d}{du}(\wp'\wp^{-m})$ around $C$ gives the $I_m$-recurrence. A coboundary $\gamma(X,Y) = \varphi([X,Y])$ must vanish on every $R_n$; symbolic evaluation via the $I_m$-recurrence shows $\gamma_{C_+}(R_5)$ and $\gamma_{C_+}(R_7)$ never vanish simultaneously (at the three roots of $\gamma_{C_+}(R_5)$, the numerator of $\gamma_{C_+}(R_7)$ evaluates to $-262144 g_3^6$, $+98304 g_3^6$, and $+\frac{2097152}{27}g_3^6$) and yields the Legendre determinant at $g_3 = 0$.
+\end{proof}
+
+\begin{theorem}[$s = +1$ Krichever--Novikov subalgebras; {\rm [PROVED]} + {\rm [PROVED (computer-assisted)]}]\label{thm:kn-s-plus1}
+Write $W_\alpha := (\wp(u)+\alpha)^{-1}\partial_u$ ($\alpha_q = (1-q)/q$, $Z_\alpha = \wp^{-1}(-\alpha)$). Then $\mathfrak{g}_{1;\tau}(0, q) = \Kcal(\tau; Z_{\alpha_q})$ has zero $u = 0$ jet obstruction, whereas for $0 < q_1 < q_2 \le 1$ ($\alpha_1 \neq \alpha_2$), $[W_{\alpha_1}, W_{\alpha_2}] = (2(\alpha_1-\alpha_2)u^5 + O(u^7))\partial_u$ forces
+\[
+  \mathfrak{g}_{1;\tau}(q_1, q_2) \subseteq \C W_{\alpha_1} \oplus \C W_{\alpha_2} \oplus \Ical_{Z_1, Z_2}^{(5)} \subset \Kcal(\tau; Z_1 \cup Z_2), \qquad \codim \ge 3,
+\]
+missing $\operatorname{span}\{\partial_u, u\partial_u, u^3\partial_u\}$ in $J_0^4$ (with exact codimension~$3$ confirmed over $\mathbb{F}_{10007}$ up to pole order~$8$).
+\end{theorem}
+
+\begin{proof}
+Since $W_{\alpha_i} = (u^2 - \alpha_i u^4 + O(u^6))\partial_u$ and $[W_{\alpha_1}, W_{\alpha_2}]$ vanishes to order~$5$, $\Ical_{Z_1, Z_2}^{(5)} := \{h\partial_u \in \Kcal(\tau; Z_1 \cup Z_2) : \ord_0(h) \ge 5\}$ is an ideal containing the commutator, leaving $5 - 2 = 3$ missing $4$-jets.
+\end{proof}
+
+\subsection{Exponential-family rank-\texorpdfstring{$1$}{1} curvature, 5D Lie algebroid, and CM conic-quotient classification}
+
+On $P_3 := B \times I_0 \to B$ ($B = \R_s \times (0,1)_q$), let $\psi(s,q,u) := \ln\Phi'_{s,q;\tau}(u)$ and $p_{s,q}(w) := \frac{qw^s}{(1-q)+qw^s}$. The Atiyah--Cartan connection $1$-form $\Acal := d_B\psi = \Acal_s\,ds + \Acal_q\,dq$ on $\Vcal = \operatorname{span}\{V_{s,q}^{\mathrm{ell}}\}$ ($[\partial_\alpha, V] = -\Acal_\alpha V$) is
+\begin{equation}\label{eq:atiyah-conn}
+  \Acal = \frac{\DKL(\Bern(p_{s,q}(\wp))\|\Bern(q))}{s^2}\,ds + \frac{\wp(u)^s - 1}{s((1-q) + q\wp(u)^s)}\,dq,
+\end{equation}
+and its vertical-horizontal curvature $2$-form $\Om_{\mathrm{Lie}} := d_B d_u\psi$ governs $[V, \partial_\alpha V] = -\frac{\Om_{\mathrm{Lie}}(\partial_\alpha, \partial_u)}{(\Phi'_{s,q})^2}\partial_u$.
+
+\begin{theorem}[Exponential-family cumulant origin of rank-$1$ curvature and $s$-independent holonomy; {\rm [PROVED]}]\label{thm:expfam-curvature}
+Set $\theta(u) := \ln\wp(u;\tau)$ and $\sigma(\eta) := (1 + e^{-\eta})^{-1}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item $\partial_\theta \ln F_{s,q}(e^\theta) = p_{s,q}(e^\theta) = \sigma(\logit(q) + s\theta)$ depends on $(s,q,\theta)$ solely through the single natural parameter $\eta = \logit(q) + s\theta$.
+  \item Consequently $\Om_{\mathrm{Lie}} = d\Acal$ is the exact rank-$1$ $2$-form
+  \begin{equation}\label{eq:Omega-Lie}
+    \Om_{\mathrm{Lie}} = p_{s,q}(\wp)\bigl(1 - p_{s,q}(\wp)\bigr)\,\frac{\wp'(u)}{\wp(u)}\left(\ln\wp(u)\,ds + \frac{dq}{q(1-q)}\right)\wedge du,
+  \end{equation}
+  whose variance factor $p(1-p) > 0$ cancels identically in the $s$-independent holonomy ratio $[V,\partial_s V]/[V,\partial_q V] = q(1-q)\ln\wp(u)$ and null-holonomy direction $\ker\Om_{\mathrm{Lie}}(\cdot, \partial_u) = \operatorname{span}\{\partial_s - q(1-q)\ln\wp(u)\,\partial_q\}$, degenerating on $\{u = \omega_1\}$ (with $s$-holonomy also vanishing on $\{\wp(u) = 1\}$).
+  \item For \emph{any} $1$-parameter exponential family with cumulant generator $A(\lambda)$ and reparametrization $\lambda(q)$, $F_{s,q}(w) := \exp(\frac{1}{s}[A(\lambda(q)+s\ln w) - A(\lambda(q))])$ universally obeys $[V_{s,q}, \partial_s V_{s,q}]/[V_{s,q}, \partial_q V_{s,q}] = \ln w(u)/\lambda'(q)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct differentiation yields $\partial_\theta\psi = \sigma(\eta)$ and $d_B\partial_\theta\psi = \sigma'(\eta)(\theta\,ds + \frac{dq}{q(1-q)})$, giving~\eqref{eq:Omega-Lie} upon wedging with $d\theta = \frac{\wp'}{\wp}du$. Part~(iii) follows identically from $\partial_\theta(\frac{1}{s}[A(\lambda(q)+s\theta)-A(\lambda(q))]) = A'(\lambda(q)+s\theta)$. (All parts are machine-checked in Lean~4; see Table~\ref{tab:lean-part2}.)
+\end{proof}
+
+\begin{theorem}[5D Lie-algebroid architecture and $r = 2, 3$ symmetry transitions; {\rm [PROVED]}]\label{thm:algebroid-strips}
+Let $Z_\alpha(x) := \partial_\alpha\Phi_{s,q}(x)/\Phi'_{s,q}(x)$ ($\alpha \in \{s, q\}$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Strip~1, $\Hcal_4^{(1)} \subset \Mfive(\tau)$):} The coordinate lifts $\widehat{\partial}_\alpha = \partial_\alpha + (\partial_\alpha u)\partial_u$ and $\widehat{V}_a^{(1)} = V(a)+V(u)$, $\widehat{V}_b^{(1)} = V(b)+V(u)$ satisfy $[\widehat{\partial}_s, \widehat{\partial}_q] = [\widehat{V}_a^{(1)}, \widehat{V}_b^{(1)}] = 0$ and $[\widehat{\partial}_\alpha, \widehat{V}_x^{(1)}] = -\Acal_\alpha(s,q,x)\widehat{V}_x^{(1)}$ ($x \in \{a,b\}$), forming a rank-$4$ $C^\infty$-Lie algebroid with abelian rank-$2$ vertical ideal (infinite-dimensional over $\R$ via $\Om_{\mathrm{Lie}}$). Replacing $\widehat{\partial}_\alpha$ by the Lax-covariant flat lifts $\widetilde{\partial}_\alpha^{(1)} := \partial_\alpha - Z_\alpha(a)\partial_a - Z_\alpha(b)\partial_b - Z_\alpha(u)\partial_u$ yields an exact abelian $\R^4$.
+  \item \emph{(Strip~2, $\Hcal_4^{(2)} \subset \Mfive(\tau)$):} The tangent lifts $\widehat{V}_a^{(2)} = V(a) + b V(u)$, $\widehat{S}_a^{(2)} = S(a) + S(u)$, $\widehat{D}_b^{(2)} = b\partial_b + S(u)$ upgrade fixed-$(s,q)$ fiber symmetry to non-abelian $\affone \oplus \R$ ($[\widehat{V}_a^{(2)}, \widehat{S}_a^{(2)}] = \widehat{V}_a^{(2)}$), extending via $\widetilde{\partial}_\alpha^{(2)} = \partial_\alpha - Z_\alpha(a)\partial_a - Z_\alpha(u)\partial_u$ to $(\affone \oplus \R) \oplus \R^2$.
+  \item \emph{(Strip~3 and cross-fiber explosion):} At $r = 3$, the Koenigs height-translation lift generates an infinite-dimensional Lie algebra with both $V_{s,q}^{\mathrm{ell}}$ and $S_{s,q}^{\mathrm{ell}}$; likewise combining any two distinct fibers $(s,q) \neq (s',q')$ explodes to infinite dimension.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Projection from $\Hcal_4^{(k)}$ onto $(s,q,a,b)$ is a diffeomorphism intertwining brackets; passing to the rectified chart $(A, B, U) = (\Phi(a), \Phi(b), \Phi(u))$ (resp.\ $(A, b, U)$) reduces all brackets in (i)--(ii) to constant-coefficient identities. Part~(iii) follows from non-M\"obius analyticity of $\Phi_{s,q}^{-1}$ and Paper~7's pairwise Lie obstruction.
+\end{proof}
+
+We now unify all six CM $\sltwo(\R)$ islands discovered in Paper~7 on $s = 0$---$\mathrm{L1} = \{-\frac{1}{2}, \frac{1}{2}\}$, $\mathrm{L2} = \{-\frac{3}{2}, \frac{1}{2}\}$, $\mathrm{L3} = \{-\frac{1}{2}, \frac{3}{2}\}$ at $j = 1728$ and $\mathrm{E1} = \{-1, \frac{1}{2}\}$, $\mathrm{E2} = \{-\frac{5}{2}, \frac{1}{2}\}$, $\mathrm{E3} = \{-1, 2\}$ at $j = 0$---and resolve Paper~7's extended $(s,q) \in \R^2$ classification problem.
+
+\begin{theorem}[Unified $\Z_4/\Z_6$ conic-quotient origin of the 6 CM $\sltwo(\R)$ islands and Witt closure; {\rm [PROVED]}]\label{thm:cm-conic-witt}
+Set $(m, c) := (2, g_2)$ for $j = 1728$ ($g_3 = 0$) and $(m, c) := (3, g_3)$ for $j = 0$ ($g_2 = 0$), and define $x := \wp^{m/2}$, $y := \frac{\wp'}{2\wp^{(3-m)/2}}$ on $I_0$, obeying the genus-$0$ conic $x^2 - y^2 = \frac{c}{4}$ and $\frac{dy}{du} = m\wp^{(m+1)/2}$, $\frac{dz_1}{du} = m\wp^{1/2} z_1$ for $z_1 := x + y$. Under $z_1$, $z_2 := z_1^2$, and $z_3 := y = \frac{1}{2}(z_1 - \frac{c}{4z_1})$, the three CM islands push forward identically to $\sltwo(\R)_z = \operatorname{span}\{\partial_z, z\partial_z, z^2\partial_z\}$; they are pairwise distinct with $\mathrm{Island\;1}\cap\mathrm{Island\;2} = \R\wp^{-1/2}\partial_u$, $\mathrm{Island\;1}\cap\mathrm{Island\;3} = \R\wp^{(m-1)/2}\partial_u$, $\mathrm{Island\;2}\cap\mathrm{Island\;3} = \{0\}$, and combining Islands~$1$ and~$2$ generates the \emph{full Laurent Witt algebra}:
+\[
+  \Lie(\mathrm{L1}, \mathrm{L2}) = \Lie(\mathrm{E1}, \mathrm{E2}) = \operatorname{span}_\C\{z_1^n\partial_{z_1} : n \in \Z\} = \mathfrak{W}.
+\]
+\end{theorem}
+
+\begin{proof}
+Direct differentiation gives $y^2 = x^2 - \frac{c}{4}$, $\frac{dy}{du} = m\wp^{(m+1)/2}$, and $\frac{dz_1}{du} = m\wp^{1/2} z_1$. Computing $\theta_*(f\partial_u) = f\theta'\partial_\theta$ for $z_1, z_2, z_3$ yields quadratic polynomials in each coordinate. In $z = z_1$, $\operatorname{span}(\text{Island 1}, \text{Island 2})$ spans $\{z^{-1}\partial_z, \dots, z^3\partial_z\}$ (exact $5\times 5$ determinant $+g_2^2/8$ at $j = 1728$ and $+27g_3^2/64$ at $j = 0$), which generates all $z^n\partial_z$ ($n \in \Z$) by repeated brackets with $z^2\partial_z$ and $\partial_z$.
+\end{proof}
+
+\begin{theorem}[Exhaustive extended $(s,q) \in \R^2$ pairwise Lie classification; {\rm [PROVED]} + {\rm [NULL]}]\label{thm:extended-lie-nogo}
+On any smooth elliptic curve $E_\tau$ ($\Delta \neq 0$) and arbitrary $(s,q), (s',q') \in \R \times \C$ with linearly independent $V_{s,q}^{\mathrm{ell}}, V_{s',q'}^{\mathrm{ell}}$, if $s \neq 0$ or $s' \neq 0$ then $\dim\Lie(V_{s,q}^{\mathrm{ell}}, V_{s',q'}^{\mathrm{ell}}) = \infty$. Thus the 6 CM $s = 0$ islands of Theorem~\ref{thm:cm-conic-witt} are globally exhaustive across the $\beta = 0$ elliptic surface. In particular, at $g_3 = 0, q_* = \frac{4}{4-g_2}$, $V_{2,q_*}^{\mathrm{ell}} \propto \partial_{\sqrt{\wp}}$ fails to close with any other $\beta = 0$ field ({\rm [NULL]}) by an exponent-sign obstruction.
+\end{theorem}
+
+\begin{proof}
+Assuming finite dimension, Paper~7's Master Elliptic Schwarzian Identity $A(w)^2 f(w) - \frac{2H}{F_1}(A'f + \frac{1}{2}Af') = 2\Acal + 2\Bcal H^2$ ($H = F_1/F_2$, $A = H'/F_1$) continues analytically along sectors $w \to \infty$ and $w \to 0$. Exhausting all seven sign pairs of $(s, s')$ with at least one nonzero compares leading power-law exponents at $w \to \infty$ and $w \to 0$: for $(q=0)$ vs.\ $s'\neq 0$, $h(u)$ has finite poles/branch points; for $s, s' > 0$ (or $q=1, s'>0$), the leading LHS term $w^{-\alpha-1}$ cannot match RHS $c_0 + c_1 w^{-\alpha}$; for $s > 0, s' = 0$ (resp.\ $s = 0, s' < 0$), matching at $\infty$ forces $q' = \frac{1}{2}$ (resp.\ $q = \frac{1}{2}$), which then contradicts evaluating at $q w_0^s = 1-q$ (resp.\ $w \to 0$ with $(g_2,g_3) \neq (0,0)$); for $s > 0, s' < 0$ or $s, s' < 0$, $w \to 0$ produces $O(w^{-4})$ or $O(w^{-3})$ divergence on the LHS against $O(w^{-1})$ or $O(1)$ on the RHS, contradicting $\Delta \neq 0$.
+\end{proof}
+
+\begin{theorem}[Ambient incomplete-beta $\sltwo(\R)$ resurrection at $j = 1728$ and $j = 0$; {\rm [PROVED]}]\label{thm:ambient-beta-sl2}
+In the 3-parameter elliptic incomplete-beta family $V_{s,\beta,q;\tau}^{\mathrm{ell}} := ((1-q) + q\wp^s)^{\beta - 1/s}\partial_u$:
+(i) at $g_3 = 0$, $q_* = \frac{4}{4-g_2}$, and $t := \sqrt{\wp}$, $\Lie(V_{2,0,q_*}^{\mathrm{ell}}, V_{-2,-1,1-q_*}^{\mathrm{ell}}) = \operatorname{span}_\R\{\partial_t, t\partial_t, t^2\partial_t\} \cong \sltwo(\R)$;
+(ii) at $g_2 = 0$, $q_* = \frac{4}{4-g_3}$, and $x := \wp$, $V_{3,-1/6,q_*}^{\mathrm{ell}} = -\frac{2}{\sqrt{q_*}}\partial_x$ embeds directly in $\sltwo(\R)_\wp = \operatorname{span}_\R\{\frac{1}{\wp'}\partial_u, \frac{\wp}{\wp'}\partial_u, \frac{\wp^2}{\wp'}\partial_u\}$.
+\end{theorem}
+
+\begin{proof}
+At $g_3 = 0$, $(1-q_*)+q_*\wp^2 = \frac{q_*}{4}\frac{\wp'^2}{\wp}$ and $q_*+(1-q_*)\wp^{-2} = \frac{q_*}{4}\frac{\wp'^2}{\wp^3}$; since $\frac{dt}{du} = \frac{\wp'}{2\sqrt{\wp}}$, this yields $V_{2,0,q_*}^{\mathrm{ell}} = -q_*^{-1/2}\partial_t$ and $V_{-2,-1,1-q_*}^{\mathrm{ell}} = -q_*^{-1/2}t^2\partial_t$. Similarly at $g_2 = 0$, $(1-q_*)+q_*\wp^3 = \frac{q_*}{4}\wp'^2$ gives $V_{3,-1/6,q_*}^{\mathrm{ell}} = -2q_*^{-1/2}\partial_x$.
+\end{proof}
+
+\subsection{5D rank-dropping calculus, PDEs, \texorpdfstring{$\sltwo(\R)$}{sl2(R)} Lax triple, and modular \texorpdfstring{$q$}{q}-Burgers PDE}
+
+Lifting Paper~4's Maurer--Cartan derivative $\delta_q f = (\Phi_q\circ f)'$ and rectified derivative $D_q = (\Phi_q')^{-1}\partial_x$ to $\Mfive(\tau)$ defines $\delta_{s,q;\tau}^{\mathrm{ell}}[f] := (\Phi_{s,q;\tau}\circ f)'$ (with inverse $\Ical_{s,q;\tau}^{\mathrm{MC}}[g](x;x_0,y_0) = \Phi^{-1}(\Phi(y_0)+\int_{x_0}^x g)$) and $D_{s,q;\tau}^{\mathrm{ell}} := (\Phi'_{s,q;\tau})^{-1}\partial_u = V_{s,q;\tau}^{\mathrm{ell}}$ (with Haar inverse $I_{s,q;\tau}^{\mathrm{ell}}[F](u;u_0) = \int_{u_0}^u F\,\omega_{s,q;\tau}$).
+
+\begin{theorem}[5D elliptic rank-dropping calculus and $\Sbb^1$ quantization; {\rm [PROVED]}]\label{thm:rank-calc-5d}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item For $h = A_{s,q;\tau}^{\mathrm{ell}}(f,g)$ and $m = M_{s,q;\tau}^{\mathrm{ell}}(f,k)$, $\delta_{s,q;\tau}^{\mathrm{ell}}[h] = \delta_{s,q;\tau}^{\mathrm{ell}}[f] + \delta_{s,q;\tau}^{\mathrm{ell}}[g]$ (Strip-1 rank drop) and $\delta_{s,q;\tau}^{\mathrm{ell}}[m] = k'(\Phi\circ f) + k\,\delta_{s,q;\tau}^{\mathrm{ell}}[f]$ (Strip-2 deformed Leibniz rule); moreover $D_{s,q;\tau}^{\mathrm{ell}}[\Phi^n] = n\Phi^{n-1}$.
+  \item In the non-compact $\R$-phase, $\Ical^{\mathrm{MC}}$ and $I^{\mathrm{ell}}$ are global inverses. In the compact $\Sbb^1$-phase ($s < 0$, finite period $\Pi_A = 2L_{s,q;\tau}$), every smooth degree-$d$ circle map $f : E_\tau(\R)^\circ \to E_\tau(\R)^\circ$ has quantized Maurer--Cartan period $\int_0^{2\omega_1}\delta_{s,q;\tau}^{\mathrm{ell}}[f]\,dx = 2d L_{s,q;\tau}$, and $I_{s,q;\tau}^{\mathrm{ell}}[G]$ is single-valued iff $\oint_{E_\tau(\R)^\circ} G\,\omega_{s,q;\tau} = 0$ (Stokes obstruction).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) follows by differentiating $\Phi\circ h = \Phi\circ f + \Phi\circ g$ and $\Phi\circ m = k(\Phi\circ f)$. For~(ii), a degree-$d$ lift $\tilde{f}(x+2\omega_1) = \tilde{f}(x)+2d\omega_1$ satisfies $\widetilde{\Phi}(\tilde{f}(x+2\omega_1)) = \widetilde{\Phi}(\tilde{f}(x)) + 2d L_{s,q;\tau}$, and $(D_{s,q}^{\mathrm{ell}} F)\omega_{s,q} = dF$ integrates to $0$ over $E_\tau(\R)^\circ$.
+\end{proof}
+
+\begin{theorem}[Cartan structure equations and 3D covariant differential $d_k^{\Acal}$; {\rm [PROVED]}]\label{thm:cartan-covariant}
+On $P_3 = B \times I_0$ with coframe $\{ds, dq, \omega\}$ and connection~\eqref{eq:atiyah-conn}, $[D_{s,q}^{\mathrm{ell}}, \partial_\alpha] = \Acal_\alpha D_{s,q}^{\mathrm{ell}}$, $d\omega = \Acal \wedge \omega$, $d_B\Acal = 0$, $d\Acal = -\Om_{\mathrm{Lie}}$, and the weight-$k$ covariant exterior differential $d_k^{\Acal} := d + k\Acal\wedge$ satisfies $(d_k^{\Acal})^2(\eta) = -k\,\Om_{\mathrm{Lie}}\wedge\eta$ (flat horizontally, curving vertically precisely by $\Om_{\mathrm{Lie}}$).
+\end{theorem}
+
+\begin{proof}
+Immediate from $D_{s,q}^{\mathrm{ell}} = e^{-\psi}\partial_u$, $\Acal = d_B\psi$, $d\omega = d_B\psi\wedge\omega$, and $(d + k\Acal\wedge)^2 = k(d\Acal)\wedge = -k\,\Om_{\mathrm{Lie}}\wedge$.
+\end{proof}
+
+\begin{theorem}[Universal Strip-1 and Strip-2 nonlinear PDEs on $\Mfive(\tau)$; {\rm [PROVED]}]\label{thm:strip12-pdes}
+Define the Arrow--Pratt curvature $\kappa_{s,q;\tau}(u) := -\Phi''/\Phi' = -p_{s,q}(\wp)\frac{\wp'}{\wp}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Every Strip-1 law $u = A_{s,q;\tau}^{\mathrm{ell}}(a,b)$ solves $u_{ab} = \kappa(u) u_a u_b$ (supermodular for $u < \omega_1$, submodular for $u > \omega_1$) and the equivalent parameter-free 3rd-order Blaschke flat 3-web \cite{blaschke1955} and Abel-web PDEs $\partial_a\partial_b\ln(u_a/u_b) = 0$ and $d(\frac{u_{ab}}{u_a u_b})\wedge du = 0$.
+  \item Every Strip-2 law $u = M_{s,q;\tau}^{\mathrm{ell}}(a,b)$ solves $u_{ab} = \frac{u_a}{b} + \kappa(u)u_a u_b$ and the parameter-free 2nd-order PDE $b(u_a u_{bb} - u_b u_{ab}) + u_a u_b = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On Strip~1, $u_a = \Phi'(a)/\Phi'(u)$ and $u_b = \Phi'(b)/\Phi'(u)$ give $\ln(u_a/u_b) = \ln\Phi'(a) - \ln\Phi'(b)$ and $u_{ab} = \kappa(u)u_a u_b$. On Strip~2, $u_a = b\Phi'(a)/\Phi'(u)$ and $b u_b = \Phi(a)/\Phi'(a)\cdot u_a$ give $\partial_b(b u_b/u_a) = 0$ and $u_{ab} = \frac{u_a}{b} + \kappa(u)u_a u_b$.
+\end{proof}
+
+\begin{theorem}[Exact $2\times 2$ $\sltwo(\R)$ spectral-parameter Lax triple and KdV coadjoint flow; {\rm [PROVED]}]\label{thm:sl2-lax-triple}
+Let $V_{\mathrm{eff}} := -\frac{1}{2}S(\Phi) = \frac{3}{4}(\Phi''/\Phi')^2 - \frac{1}{2}\Phi'''/\Phi'$ and $Z_\alpha := \partial_\alpha\Phi/\Phi'$ ($\alpha \in \{s, q\}$). For all $\lambda \in \C$, the traceless $\sltwo(\R)$ matrices
+\[
+  L_u(\lambda) := \begin{pmatrix} 0 & 1 \\ V_{\mathrm{eff}} + \lambda(\Phi')^2 & 0 \end{pmatrix}, \qquad
+  L_\alpha(\lambda) := \begin{pmatrix} -\frac{1}{2}Z_\alpha' & Z_\alpha \\ Z_\alpha(V_{\mathrm{eff}} + \lambda(\Phi')^2) - \frac{1}{2}Z_\alpha'' & \frac{1}{2}Z_\alpha' \end{pmatrix}
+\]
+obey the triple zero-curvature system $\partial_\mu L_\nu(\lambda) - \partial_\nu L_\mu(\lambda) - [L_\mu(\lambda), L_\nu(\lambda)] = 0$ for all $(\mu,\nu) \in \{(s,u), (q,u), (s,q)\}$ via the unimodular frame
+\[
+  M_\lambda = \begin{pmatrix} (\Phi')^{-1/2} & 0 \\ -\frac{1}{2}(\Phi')^{-3/2}\Phi'' & (\Phi')^{1/2} \end{pmatrix}\exp\!\left(\Phi\begin{pmatrix} 0 & 1 \\ \lambda & 0 \end{pmatrix}\right).
+\]
+Its $\lambda^0$ compatibility is the Virasoro/KdV coadjoint flow $\partial_\alpha V_{\mathrm{eff}} = -\frac{1}{2}Z_\alpha''' + 2V_{\mathrm{eff}}Z_\alpha' + V_{\mathrm{eff}}' Z_\alpha$, and pulling back to any graph $u = U(s,q)$ (including $\Hcal_4^{(1)}, \Hcal_4^{(2)}$) preserves $(s,q)$ zero-curvature identically.
+\end{theorem}
+
+\begin{proof}
+Direct differentiation confirms $(\partial_\mu M_\lambda) M_\lambda^{-1} = L_\mu(\lambda)$ for $\mu \in \{u, s, q\}$, implying all three compatibility equations and pullback flatness for $\widetilde{L}_\alpha = L_\alpha + U_\alpha L_u$.
+\end{proof}
+
+\begin{theorem}[Weierstrass modular heat PDE and Cole--Hopf $q$-Burgers PDE on $\Msixmod$; {\rm [PROVED]}, {\rm [NUMERICAL]} to $10^{-28}$--$10^{-37}$]\label{thm:modular-heat-burgers}
+Fix $\omega_1 > 0$ and vary $\tau \in \Hbb$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item $\zeta(u;\tau)$ and $\wp(u;\tau)$ satisfy the exact modular heat equations
+  \begin{align}\label{eq:weierstrass-heat}
+    \frac{i\pi}{\omega_1^2}\partial_\tau\zeta &= -\wp' - 2\left(\zeta - \frac{\eta_1}{\omega_1}u\right)\wp - 2\frac{\eta_1}{\omega_1}\zeta + \frac{g_2}{6}u, \nonumber\\
+    \frac{i\pi}{\omega_1^2}\partial_\tau\wp &= 2\left(\zeta - \frac{\eta_1}{\omega_1}u\right)\wp' + 4\wp^2 - 4\frac{\eta_1}{\omega_1}\wp - \frac{2}{3}g_2.
+  \end{align}
+  \item For every $q \in (0, 1]$, $\Phi(u,\tau) := \Phi_{1,q;\tau}^{\mathrm{orig}}(u) = (1-q)u - q\zeta(u;\tau)$ solves the closed $q$-deformed modular viscous Burgers PDE
+  \begin{equation}\label{eq:q-burgers}
+    \frac{i\pi}{\omega_1^2}\partial_\tau\Phi = \Phi'' + \frac{2}{q}\left((1-q)u - \Phi - q\frac{\eta_1}{\omega_1}u\right)\bigl(\Phi' - (1-q)\bigr) + 2\frac{\eta_1}{\omega_1}\bigl((1-q)u - \Phi\bigr) - \frac{q g_2}{6}u,
+  \end{equation}
+  reducing at $q = 1$ to the modular viscous Burgers equation $\frac{i\pi}{\omega_1^2}\partial_\tau\Phi = \Phi'' - 2\Phi\Phi' - 2\frac{\eta_1}{\omega_1}(u\Phi' + \Phi) - \frac{g_2}{6}u$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating Jacobi's heat equation $\frac{i\pi}{\omega_1^2}\partial_\tau\theta_1 = \partial_u^2\theta_1$ for $h = \ln\theta_1(\frac{\pi u}{2\omega_1}|\tau)$ gives $\frac{i\pi}{\omega_1^2}\partial_\tau h_u = h_{uuu} + 2h_u h_{uu}$. Substituting $h_u = \zeta - \frac{\eta_1}{\omega_1}u$ and matching the $O(u)$ Laurent coefficient as $u \to 0$ gives $\frac{i\pi}{\omega_1^2}\partial_\tau(\frac{\eta_1}{\omega_1}) = \frac{g_2}{6} - 2\frac{\eta_1^2}{\omega_1^2}$ and~\eqref{eq:weierstrass-heat}; $-\partial_u$ yields the $\wp$-equation, and substituting $q\zeta = (1-q)u - \Phi$ yields~\eqref{eq:q-burgers} (the Cole--Hopf and $q$-Burgers reductions are machine-checked in Lean~4; see Table~\ref{tab:lean-part2}).
+\end{proof}
+
+\subsection{Finite-gap Lam\'e / Darboux--Treibich--Verdier Schr\"odinger operators}
+
+On $I = (0, 2\omega_1)$ (or $E_\tau(\R)^\circ$ in the compact phase), the pullback Laplace--Beltrami operator $\Delta_{s,q;\tau} = (D_{s,q;\tau}^{\mathrm{ell}})^2$ intertwines with the flat Schr\"odinger operator $H_{\mathrm{eff}} := -\partial_u^2 + V_{\mathrm{eff}}(u;s,q,\tau)$ via $V_{\mathrm{eff}} = -\frac{1}{2}S(\Phi)$.
+
+\begin{theorem}[Liouville intertwining and Darboux factorization; {\rm [PROVED]}]\label{thm:darboux-susy}
+With superpotential $W := -\frac{1}{2}\Phi''/\Phi' = \frac{1}{2}\kappa_{s,q;\tau}$ and $A := \partial_u - W$, $A^\dagger := -\partial_u - W$, we have $H_{\mathrm{eff}} = (\Phi')^{3/2}(-\Delta_{s,q;\tau})(\Phi')^{1/2} = A^\dagger A = -\partial_u^2 + W^2 + W'$ and SUSY partner $H_+ := A A^\dagger = -\partial_u^2 + W^2 - W'$, where $V_+ = V_{\mathrm{eff}}((\Phi')^{-1})$ acts on $s = 0$ as $q \mapsto -q$. In the compact $\Sbb^1$-phase ($s < 0$), $H_{\mathrm{eff}}$ and $H_+$ have smooth periodic ground states $(\Phi')^{\mp 1/2}$ and identical discrete spectra $\sigma(H_{\mathrm{eff}}) = \sigma(H_+)$ (Witten index $0$).
+\end{theorem}
+
+\begin{proof}
+Direct operator expansion gives $A^\dagger A = -\partial_u^2 + W^2 + W' = -\partial_u^2 - \frac{1}{2}S(\Phi)$ (machine-checked as \lean{schwarzian\_darboux\_riccati}) and $AA^\dagger = -\partial_u^2 + W^2 - W'$. For $s < 0$, $\Phi' > 0$ is smooth and $2\omega_1$-periodic, so $E^{-1/2}A$ unitarily intertwines positive eigenspaces.
+\end{proof}
+
+\begin{theorem}[Master Schwarzian potential and five finite-gap Lam\'e / DTV families; {\rm [PROVED]} + {\rm [PROVED (computer-assisted)]}]\label{thm:master-lame}
+With $p := p_{s,q}(\wp(u))$ ($p \equiv q$ at $s = 0$), for all $(s,q) \in \R^2$ and every smooth $E_\tau$,
+\begin{multline}\label{eq:master-Veff}
+  V_{\mathrm{eff}}(u; s, q, \tau) = (2s + 1)p(p - 1)\wp(u) \\
+  - \frac{p\bigl(p + 1 - 2s(1-p)\bigr)g_2}{4\wp(u)} - \frac{p\bigl(p + 2 - 2s(1-p)\bigr)g_3}{4\wp(u)^2}.
+\end{multline}
+In particular, along $s = -\frac{1}{2}$ both $\wp$ and all $p^2$-terms cancel identically ($V_{\mathrm{eff}} = -p(\frac{g_2}{2\wp} + \frac{3g_3}{4\wp^2})$), and $V_{\mathrm{eff}}$ realizes five exact finite-gap Lam\'e / Darboux--Treibich--Verdier (DTV) \cite{treibichverdier1990} Schr\"odinger families (summarized in Table~\ref{tab:lame-atlas}):
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=1pt,topsep=1pt]
+  \item \emph{($s = +1$, universal 2-torsion walls, any $E_\tau$):} At $\alpha = -e_k$ ($q_k = \frac{1}{1-e_k}$, including $q_{\max}(\tau)$), $V_{\mathrm{eff}} = 2\wp(u + \omega_k) + e_k$ (exact shifted 1-gap Lam\'e).
+  \item \emph{($s = 0$, $j = 1728$):} $V_{\mathrm{eff}} = q(q-1)\wp(u) + q(q+1)\wp(u+\omega_2)$ (exact 2-pole finite-gap DTV for all $q \in \Z$; 1-gap Lam\'e $2\wp(u)$ and $2\wp(u+\omega_2)$ at $q = \mp 1$).
+  \item \emph{($s = 0$, $j = 0$, $Z = \{\pm u_0\}$):} $V_{\mathrm{eff}} = q(q-1)\wp(u) + \frac{q(q+2)}{4}(\wp(u-u_0)+\wp(u+u_0))$ (finite-gap for all $q \in 2\Z$; 2-gap Lam\'e $6\wp(u)$ at $q = -2$, whose Darboux partner at $q = +2$---CM island $\mathrm{E3}$---is the 3-isogenous 1-gap Lam\'e potential $2\wp_{\Lambda'}(u) = -6\wp(i\sqrt{3}\,u;\omega)$).
+  \item \emph{($s = -1$, $j = 1728$, 2-torsion walls):} At $q_k = \frac{-e_k}{1-e_k}$ ($k = 1, 3$), both $(\wp - e_k)$-poles cancel and $V_{\mathrm{eff}} = 2\wp(u + \omega_2) - e_k$ (shifted 1-gap Lam\'e).
+  \item \emph{($s = +2$, ambient CM $j = 1728$, $q_* = \frac{4}{4-g_2}$):} $V_{\mathrm{eff}} = \frac{3}{4}(\wp(u+\omega_1) + \wp(u+\omega_3))$ ($\ell = \frac{1}{2}$ Brioschi--Halphen 2-pole DTV).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Using $W = -\frac{1}{2}p\frac{\wp'}{\wp}$ and $p' = s p(1-p)\frac{\wp'}{\wp}$, substituting $\wp'^2 = 4\wp^3 - g_2\wp - g_3$ and $\wp'' = 6\wp^2 - \frac{g_2}{2}$ into $W^2 + W'$ yields~\eqref{eq:master-Veff} (the general formula, $s = -\frac{1}{2}$ cancellation, and $s = \pm 1$ 2-torsion reductions are machine-checked in Lean~4; see Table~\ref{tab:lean-part2}). Parts~(i)--(v) follow from the shift identities $\wp(u+\omega_k) = e_k + \frac{f'(e_k)}{4(\wp-e_k)}$, $-\frac{g_2}{4\wp} = \wp(u+\omega_2)$ ($g_3 = 0$), and $-\frac{g_3}{\wp^2} = \wp(u-u_0)+\wp(u+u_0)$ ($g_2 = 0$).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Atlas of the five exact finite-gap Lam\'e / DTV reductions of $V_{\mathrm{eff}}(u;s,q,\tau)$.}
+\label{tab:lame-atlas}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{1.2cm}p{1.9cm}p{1.85cm}p{3.9cm}p{2.65cm}@{}}
+\toprule
+Slice & Moduli $\tau$ & Parameter $q$ & Exact $V_{\mathrm{eff}}(u;s,q,\tau)$ & Finite-gap class \\
+\midrule
+$s = +1$ & Any smooth $E_\tau$ & $q_k = \frac{1}{1-e_k}$ & $2\wp(u+\omega_k) + e_k$ & Shifted 1-gap Lam\'e \\
+$s = 0$ & $j = 1728$ ($g_3=0$) & $q = n \in \Z$ & $n(n-1)\wp(u)+n(n+1)\wp(u+\omega_2)$ & 2-pole DTV (1-gap at $n=\pm 1$) \\
+$s = 0$ & $j = 0$ ($g_2=0$) & $q = 2k \in 2\Z$ & $2k(2k-1)\wp(u)+k(k+1)(\wp(u\pm u_0))$ & 3-pole CM ($6\wp$ at $-2$, 3-isog.\ at $+2$) \\
+$s = -1$ & $j = 1728$ ($g_3=0$) & $q_k = \frac{-e_k}{1-e_k}$ & $2\wp(u+\omega_2) - e_k$ ($k=1,3$) & Shifted 1-gap Lam\'e \\
+$s = +2$ & $j = 1728$ ($g_3=0$) & $q_* = \frac{4}{4-g_2}$ & $\frac{3}{4}(\wp(u+\omega_1)+\wp(u+\omega_3))$ & $\ell=\frac{1}{2}$ Brioschi--Halphen DTV \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Strip-2 \texorpdfstring{$b$}{b}-Poisson geometry and 5D vertical contact / Legendrian geometry on \texorpdfstring{$\Mfive(\tau)$}{M5(tau)}}
+
+We conclude Section~\ref{sec:lie-differential} by sharpening the Poisson and contact structures on $\Mfive(\tau)$ across the $r = 1, 2$ strips.
+
+\begin{theorem}[Folded-symplectic vs.\ smooth $b$-Poisson geometry on Strip~2; {\rm [PROVED]} + {\rm [NULL]}]\label{thm:b-poisson-strip2}
+Fix $(s,q,\tau)$ with $\Phi' > 0$ and let $Z_{\mathrm{id}} := \{\Phi(a) = 0\} \subset I \times \R$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item On Strip~1, $\Pi^{(1)} := V_{s,q}^{\mathrm{ell}}(a)\wedge V_{s,q}^{\mathrm{ell}}(b)$ is globally symplectic dual to $\varpi^{(1)} = d\Phi(a)\wedge d\Phi(b)$, with Hamiltonian $H_1 = \Phi(A_{s,q}(a,b))$ generating $X_{H_1} = V(a) - V(b)$.
+  \item On Strip~2, the pullback $\varpi^{(2)} := \sigma_2^*(d\Phi(a)\wedge d\Phi(u)) = \Phi(a)\Phi'(a)\,da\wedge db$ is a genuine Martinet folded-symplectic form \cite{cannasdasilva2000} ($\partial_a(\Phi\Phi')|_{Z_{\mathrm{id}}} = (\Phi'(e_\Phi))^2 > 0$), whose literal inverse $(\Phi\Phi')^{-1}\partial_a\wedge\partial_b$ has a simple pole on $Z_{\mathrm{id}}$ and is \emph{not} a smooth Poisson bivector ({\rm [NULL]}).
+  \item Replacing the singular inverse by $\Pi_b^{(2)} := S_{s,q}^{\mathrm{ell}}(a)\wedge\partial_b = \frac{\Phi(a)}{\Phi'(a)}\partial_a\wedge\partial_b$ defines a genuine smooth Guillemin--Miranda--Pires $b$-Poisson structure \cite{guilleminmirandapires2014} dual to $\omega_b^{(2)} = \frac{d\Phi(a)}{\Phi(a)}\wedge db$ ($\varpi^{(2)} = \Phi(a)^2\omega_b^{(2)}$), with Weinstein modular field $\mathcal{X}_{\mathrm{mod}}(\Pi_b^{(2)}, \Phi'(a)\,da\wedge db) = -\partial_b$ tangent to $Z_{\mathrm{id}}$. Moreover $\Pi_{bb}^{(2)} := S_{s,q}^{\mathrm{ell}}(a)\wedge b\partial_b$ is a normal-crossing log-Poisson structure for which $\sigma_2(a,b) = (a, M_{s,q}(a,b))$ is an exact log-symplectomorphism:
+\[
+  \sigma_2^*\!\left(\frac{d\Phi(a)}{\Phi(a)}\wedge\frac{d\Phi(u)}{\Phi(u)}\right) = \frac{d\Phi(a)}{\Phi(a)}\wedge\frac{db}{b}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In rectified coordinates $(A, b) = (\Phi(a), b)$, $\varpi^{(2)} = A\,dA\wedge db$, $\Pi_b^{(2)} = A\,\partial_A\wedge\partial_b$, and $X_f^{\Pi_b} = A(f_A\partial_b - f_b\partial_A)$ has $dA\wedge db$-divergence $-f_b$, proving $\mathcal{X}_{\mathrm{mod}} = -\partial_b$. Since $d\ln|\Phi(u)| = d\ln|\Phi(a)| + d\ln|b|$, $\sigma_2^*\omega_{bb}^{(2)} = \omega_{bb}^{(2)}$.
+\end{proof}
+
+On a fixed-strip 5D ambient copy of $\Mfive(\tau)$ with coordinates $(s, u, q, a, b)$, the total differential $dF^{(1)} = \omega(u) - \omega(a) - \omega(b) - \Delta_q\Phi\,dq - \Delta_s\Phi\,ds$ is exact ($d^2 F^{(1)} \equiv 0$, hence integrable, \emph{not} contact; {\rm [NULL]}). Dropping the horizontal parameter differentials yields genuine 5D contact forms:
+
+\begin{theorem}[5D vertical contact forms, convex Martinet locus, Cramer Reeb field, and 2D Legendrians; {\rm [PROVED]} + {\rm [PROVED (computer-assisted)]}]\label{thm:contact-5d-vertical}
+On the fixed-strip 5D space $\{(s,u,q,a,b)\} \subset \Mfive(\tau)$ ($u,a,b \in I_0$, $q \in (0,1)$):
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item The vertical Strip-1 $1$-form $\alpha_5^{(1)} := \omega(u) - \omega(a) - \omega(b)$ has exact contact volume
+  \begin{equation}\label{eq:alpha5-vol}
+    \alpha_5^{(1)} \wedge (d\alpha_5^{(1)})^2 = -2\,\Jcal(s,q;u,a,b)\,\Phi'(u)\Phi'(a)\Phi'(b)\,ds\wedge dq\wedge du\wedge da\wedge db,
+  \end{equation}
+  where $\Jcal := \det\bigl(\begin{smallmatrix} 1 & 1 & 1 \\ \Acal_s(u) & \Acal_s(a) & \Acal_s(b) \\ \Acal_q(u) & \Acal_q(a) & \Acal_q(b) \end{smallmatrix}\bigr)$. On $w = \wp(x) > 0$, the plane curve $w \mapsto (\Acal_q(w), \Acal_s(w))$ has strictly positive speed $\frac{d\Acal_q}{dw} = \frac{w^{s-1}}{Z^2} > 0$, slope $q(1-q)\ln w$, and strictly positive curvature $\frac{d^2\Acal_s}{d\Acal_q^2} = \frac{q(1-q)Z^2}{w^s} > 0$, proving that $\alpha_5^{(1)}$ is a genuine 5D contact form off the exact Martinet locus $\Sigma_{\mathrm{Martinet}}^{(1)} = \{\wp(u)=\wp(a)\} \cup \{\wp(u)=\wp(b)\} \cup \{\wp(a)=\wp(b)\}$, with purely vertical Cramer Reeb field
+  \[
+    R_5^{(1)} = \frac{1}{\Jcal}\Bigl[\det(\Acal(a),\Acal(b))V(u) - \det(\Acal(b),\Acal(u))V(a) - \det(\Acal(u),\Acal(a))V(b)\Bigr].
+  \]
+  \item Every fixed-$(s,q)$ operational graph $\Gamma_{s_0,q_0}^{(1)} \subset \Hcal_4^{(1)}$ \emph{and} every lifted degeneracy locus $\widetilde{\loci}_1(s_0;\tau)$ ($\Delta_q^{(1)}\Phi = 0$) are exact 2D Legendrian submanifolds of $\alpha_5^{(1)}$.
+  \item On Strip~2, $\alpha_5^{(2)} := \omega(u) - b\,\omega(a) - \Phi(a)\,db$ is a genuine 5D contact form away from $\{b=0\} \cup \{\Jcal_2 = 0\}$ ($\Jcal_2 := \det(\begin{smallmatrix} 1 & 1 & \Phi(a) \\ \Acal_s(u) & \Acal_s(a) & \partial_s\Phi(a) \\ \Acal_q(u) & \Acal_q(a) & \partial_q\Phi(a) \end{smallmatrix})$), with 2D Legendrian submanifolds $\Gamma_{s_0,q_0}^{(2)}$ and $\widetilde{\loci}_2(s_0;\tau)$; at fixed $(s,q)$, $\alpha_{\mathrm{Leg}} = d\Phi(u) - b\,d\Phi(a)$ is a global 3D contact form with Reeb field $V_{s,q}^{\mathrm{ell}}(u)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Using $d\omega(x) = \Acal(x)\wedge\omega(x)$ from Theorem~\ref{thm:cartan-covariant}, exterior multiplication gives~\eqref{eq:alpha5-vol}. Strict convexity $\frac{d^2\Acal_s}{d\Acal_q^2} = q(1-q)Z^2 w^{-s} > 0$ implies three points on the curve are collinear iff two coincide, identifying $\Sigma_{\mathrm{Martinet}}^{(1)}$; solving $\iota_R d\alpha_5^{(1)} = 0$ and $\alpha_5^{(1)}(R) = 1$ yields $R_5^{(1)}$. On $\Hcal_4^{(1)}$, $dF^{(1)} = 0$ implies $\alpha_5^{(1)}|_{\Hcal_4^{(1)}} = \Delta_q^{(1)}\Phi\,dq + \Delta_s^{(1)}\Phi\,ds$, which vanishes on both $\Gamma_{s_0,q_0}^{(1)}$ and $\widetilde{\loci}_1(s_0;\tau)$. Part~(iii) follows identically after the cancellation $-db\wedge\omega(a) - \omega(a)\wedge db = 0$ in $d\alpha_5^{(2)}$.
+\end{proof}

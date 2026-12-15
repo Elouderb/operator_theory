@@ -1,0 +1,62 @@
+\section{Verification ledger and open problems}\label{sec:verif-open}
+
+\subsection{Computational verification ledger}
+
+Every computer-assisted symbolic, finite-field, exact-rational, and high-precision numerical claim across Sections~\ref{sec:mod-arith}--\ref{sec:dual-numbers} is backed by one of seven self-contained deterministic Python verification scripts in the companion repository, each executed under a strict 4-CPU-thread cap with zero failures. Table~\ref{tab:verif-ledger} summarizes their pass counts, runtimes, precision, and mathematical scope.
+
+\begin{table}[t]
+\centering
+\caption{Deterministic verification ledger for Paper~11 (all seven scripts pass with exit code~$0$ at $\le 4$ CPU threads).}
+\label{tab:verif-ledger}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}p{3.45cm}c@{\;\;}c@{\;\;}c@{\;\;}p{3.75cm}@{}}
+\toprule
+Verification script & Sec. & Pass / time & Prec. & Key verified scope \\
+\midrule
+\code{verify\_modulo\_}\allowbreak\code{arithmetic\_5d.py} & \S\ref{sec:mod-arith} & 29/29 (2.34\,s) & Exact+40\,d & 4,929 pairs, 48 primes, $P_7$, $L^2$, $\Fbb_{13}$ 3-cycle \\
+\code{verify\_primes\_5d.py} & \S\ref{sec:primes} & 5,385/5,385 (8.97\,s) & Exact+80\,d & Euler/Hadamard, Wilson, 1,229 primes, $p_n\#$, $r_\zeta$ \\
+\code{verify\_pi\_pi\_taylor\_}\allowbreak\code{euler\_5d.py} & \S\ref{sec:pi-synthesis} & All (9.09\,s) & Exact+120\,d & Complex-Euler, $[12/12]$ Pad\'e, $D_{24}$, PSLQ null \\
+\code{verify\_arithmetic\_}\allowbreak\code{elliptic\_pi\_synthesis\_5d.py} & \S\ref{sec:pi-synthesis} & 59/59 (1.24\,s) & Exact+80\,d & 93 CM primes, CS ($10^{-81}$), $q_*(E)$, mod-$p^7$ $L_p$ \\
+\code{verify\_complex\_}\allowbreak\code{sphere\_5d.py} & \S\ref{sec:complex-sphere} & 30/30 (5.14\,s) & Exact+45\,d & $\Sigma_7$ Reeb, $\lociA^{\C}\cap S^3$ Stokes, pinch ladder, $S^9$ \\
+\code{verify\_cr\_geometry\_}\allowbreak\code{7d\_5d.py} & \S\ref{sec:cr-geometry} & 39/39 (28.01\,s) & Exact+45\,d & Cartan FD, RK4 Floquet \& orbit, 7D Christoffel \\
+\code{verify\_dual\_numbers\_}\allowbreak\code{5d.py} & \S\ref{sec:dual-numbers} & 18/18 (20.30\,s) & Exact+60\,d & 5-ch.\ AD, dual $(\wp,\zeta,\sigma)$, Lam\'e, $\kappa$-Reeb \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Consolidated open problems}
+
+We conclude Paper~11 with six sharp open problems spanning arithmetic dynamics, prime-number theory, Archimedean and $p$-adic transcendence, complex-sphere contact topology, and generalized-complex geometry.
+
+\begin{openproblem}[Composite jet-ring Construction~A shadows and supersingular companion cycles]\label{openp:mod-cycles}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Extending Paper~9's jet-ring shadow on $\Fp[t]/(t^{2p})$ \cite{louderback-paper9} to composite prime-power jet rings $(\Z/p^e\Z)[t]/(t^N)$ (and $(\Z/12\Z)[t]/(t^N)$), determine the maximal nilpotency index $N(p, e)$ supporting an associative Construction~A group law and whether a $2$-adic non-cyclic split analogous to Theorem~\ref{thm:mod-crt}(ii) occurs at $p = 2, q \equiv 2 \pmod 4$.
+  \item Theorem~\ref{thm:mod-companion-graphs}(iii) discovered the $\Q(\zeta_7)^+$ period-$3$ cycle $5\text{ (SS)} \to 7\text{ (ORD)} \to 6\text{ (ORD)} \to 5$ of $\phi(j) = \frac{j^2}{4(j-1728)}$ over $\Fbb_{13}$. Classify all pairs $(p, L)$ for which a supersingular invariant $j \in \SSloc(\Fp) \setminus \{0\}$ lies on a periodic cycle of $\phi$ (rather than a pre-periodic tree), and determine whether infinitely many primes $p > 200$ satisfy $(P_p/\Delta)(3456) \equiv 0 \pmod p$ (Theorem~\ref{thm:ss-filtration}(iii)).
+\end{enumerate}
+\end{openproblem}
+
+\begin{openproblem}[Riemann Hypothesis on the $s = -1$ zero fold and prime-adapted Borel rescaling]\label{openp:rh-primorial}
+Under the Riemann Hypothesis, every paired summand $w_\rho(\frac{1}{2} + it) = -\frac{1/4 + t^2}{q(1/4 + \gamma_\rho^2)}$ of Theorem~\ref{thm:euler-hadamard-fold}(ii) is strictly negative real on the critical line; can Li's positivity constants $\lambda_n = \sum_\rho (1 - (1 - 1/\rho)^n)$ be expressed directly as Strip-$2$ moments of $U_{\mathrm{zero}}$? On the growth side, since $p_n\#$ skips $(0, 1)$ at every integer Borel level $k \ge 1$ (Theorem~\ref{thm:prime-growth-atlas}(ii)), does replacing $(n!)^k$ by the prime-adapted denominator $n!\,\Gamma(1 + n\ln\ln n)$ or Paper~10's deformed factorial $\mathfrak{F}_{-1,q}^{\mathrm{BC}}(n)$ yield an interior convergence rank $q_{\max}^{\mathrm{prim}}(p\#) \in (0, 1)$?
+\end{openproblem}
+
+\begin{openproblem}[Archimedean $\pi^\pi$ and the $p$-adic twins $L_p(1, \chi_{12})^{L_p(1, \chi_{12})}$ and $M_{1,q}^{(p)}(L_p^{\mathrm{MSD}}, L_p^{\mathrm{MSD}})$]\label{openp:pipi-padic}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Prove unconditionally that $\pi^\pi$, $\ln\pi$, $e^{\pi^2}$, $(1+\pi)^{1+\pi}$, or $r_{\pi^\pi}(2, \frac{1}{2})$ is transcendental (surmounting the $\Delta_{\mathrm{Sch}} = 1$ decoupling barrier of Theorem~\ref{thm:pipi-disjunctions}(v) and the non-holonomic Pad\'e barrier of Theorem~\ref{thm:pade-barrier}).
+  \item Prove that the true $p$-adic $\pi^\pi$ twin $L_p(1, \chi_{12})^{L_p(1, \chi_{12})} \in 1 + p\Zp$ ($p \ge 5$, Theorem~\ref{thm:padic-pipi-trichotomy}(iii)) is transcendental over $\Q$, extend the unconditional boundary transcendence $(L_p^{\mathrm{MSD}}(E, 1))^{L_p^{\mathrm{MSD}}(E, 1)} \notin \Qbar$ of Theorem~\ref{thm:padic-pipi-trichotomy}(iv) to interior $p$-adic Construction~A evaluations $M_{1,q}^{(p)}(L_p^{\mathrm{MSD}}, L_p^{\mathrm{MSD}})$ for $q \in (1 + p\Zp) \cap \Qbar$, and test whether Katz's unnormalized $p$-adic period $\Om_p L_p^{\mathrm{MSD}}(E_1, 1)$ satisfies a $p$-adic Nesterenko independence theorem with $\log_p(2+\sqrt{3})$ and $\Gamma_p(1/4)$.
+\end{enumerate}
+\end{openproblem}
+
+\begin{openproblem}[Knot/link topology of $\lociB^{\C} \cap S^3$, higher pinch re-entries, and elliptic $S^9$ surgery]\label{openp:sphere-knots}
+Determine the connected components, transverse knot/link types, and accumulation behavior near $\{a = 0\} \cap S^3$ of the infinitely sheeted Strip-$2$ complex stationary locus $\lociB^{\C} \cap S^3 = \{a^b = ab\} \cap S^3$ (extending Theorem~\ref{thm:l1-unknot}), classify the higher-winding re-entries of Construction~A's pinch locus $\Pcal_\alpha$ onto the Clifford torus for $\alpha > \pi/\sqrt{2}$ (Theorem~\ref{thm:pinch-ladder}), and determine whether the contact structure on $\Sigma_7^{\mathrm{ell}}(\tau) \subset S^9$ undergoes an explicit Legendrian/contact surgery across the lattice-systole thresholds $\lambda_1 = 1$ and $\lambda_1 = 1/\sqrt{2}$ (Theorem~\ref{thm:elliptic-s9}).
+\end{openproblem}
+
+\begin{openproblem}[Global CR Yamabe sign, chaotic Reeb dynamics, and Legendrian contact homology of $\Sigma_5^{(-1)}$ and $\Sigma_7$]\label{openp:cr-yamabe-reeb}
+Does the Tanaka--Webster scalar curvature $R_{\mathrm{TW}}$ of Theorem~\ref{thm:tw-sneg1} remain strictly positive everywhere on $\Sigma_5^{(-1)}$, and what is its CR Yamabe invariant relative to round $S^5$? On the 4D Noether level sets $\Sigma_4(r_q) = \Sigma_5^{(-1)} \cap \{|q| = r_q\}$, does the homoclinic/heteroclinic tangle of the transversely hyperbolic antipodal-resonant torus $\Tbb^2(r_q^*)$ (Theorem~\ref{thm:reeb-dynamics}(iv)) generate positive-topological-entropy chaotic Reeb orbits in the non-symmetric bulk $a \neq b$? Finally, are the real Legendrian $\Lambda_2^{\R}$ and conjugate Legendrian $\Lambda_2^{\mathrm{conj}}$ of Theorem~\ref{thm:legendrians-7d} Legendrian isotopic in $(\Sigma_5^{(-1)}, \alpha_{\mathrm{std}})$, and what is their Chekanov--Eliashberg DGA?
+\end{openproblem}
+
+\begin{openproblem}[$b$-tangent desingularization, modular hyperdual curvature, and split-complex lightcones]\label{openp:dual-akappa}
+Does replacing $T\Mfive$ by Melrose's $b$-tangent bundle ${}^b T\Mfive$ along $\{r \in \Z\}$ resolve the Martinet dual jump of Theorem~\ref{thm:dual-transport}(iii) compatibly with Paper~9's $b$-Poisson geometry \cite{louderback-paper9}? Does the single-pass hyperdual modular curvature $\Om_{\mathrm{Lie}}(\partial_\tau, \partial_u) = [\varepsilon_1\varepsilon_2]\ln F_{s,q}(\wp(u + \varepsilon_1; \tau + \varepsilon_2))$ close into a finite-rank differential ideal over $\C[E_2, E_4, E_6, \wp, \wp', \zeta]$? And what is the contact/Legendrian switching topology of the split-complex manifold $\Sigma_7^{(+1)} \subset S_{+1}^9$ across the null lightcone $\{N_{+1}(g) = N_{+1}(E_{+1} G_1)\}$ where the Universal $\kappa$-Reeb field \eqref{eq:kappa-reeb} degenerates?
+\end{openproblem}

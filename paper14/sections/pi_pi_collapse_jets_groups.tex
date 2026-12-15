@@ -1,0 +1,188 @@
+\section{Unified \texorpdfstring{$\pi^\pi$}{pi\textasciicircum pi} Collapse, 5D/7D Jets, Iterated Picard--Vessiot Towers, and Group-Theoretic Axioms}\label{sec:pi-pi-jets-groups}
+
+We now specialize the operator-collapse, 5D/7D jet-prolongation, and 7D CR geometry frameworks of Papers~11 and~13 \cite{louderback-paper11,louderback-paper13} directly to the diagonal transcendental base $(a, b) = (\pi, \pi)$ and the flagship constant $\pi^\pi = 36.4621596072\ldots$. All symbolic, differential-Galois, and $100$-dps calculations below are certified in \code{verify\_pi\_pi\_unified\_}\allowbreak\code{group\_jets\_5d7d.py} (Table~\ref{tab:verif-scripts}).
+
+\subsection{Exact \texorpdfstring{$(\pi, \pi)$}{(pi, pi)} fold-overhang landmarks and five new unconditional disjunctions}
+
+Because $A_1(\pi, \pi) = 2\pi < \pi^2 = B_1(\pi, \pi)$ and $A_2(\pi, \pi) = \pi^2 < \pi^\pi = B_2(\pi, \pi)$, the pair $(\pi, \pi)$ lies strictly in Regime~I on both Strip~$1$ and Strip~$2$.
+
+\begin{theorem}[$(\pi, \pi)$ Strip-1/Strip-2 fold landmarks and conjugate partners of $\pi^\pi$ and $\pi \uparrow\uparrow 3$; \ep{PROVED (unconditional)} + \ep{NUMERICAL}]\label{thm:pipi-fold-atlas}
+At $(a, b) = (\pi, \pi)$ on Construction~A ($s = +1$):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Strip-1 fold ordering:} The six Strip-$1$ poles and folds obey the strict ordering
+  \[
+    0 < f_-(\pi, \pi) < 1 < y_{\mathrm{fold}}^-(\pi, \pi) < f_+(\pi, \pi) < 2\pi < \pi^2 < y_{\mathrm{fold}}^+(\pi, \pi) < \pi^\pi < \infty,
+  \]
+  with $f_\pm(\pi, \pi) = -W_{-1/0}(-\pi^2 e^{-2\pi})$, $y_{\mathrm{fold}}^\pm(\pi, \pi) = -2\pi / W_{0/-1}(-2/(e\pi))$, and $r_{\max/\min}(\pi, \pi) = 2 + (y_{\mathrm{fold}}^\pm(\pi, \pi) - 1)^{-1}$.
+  \item \textbf{Strip-2 conjugate partner $y^*(\pi, \pi)$ of $\pi^\pi$:} Since $\pi^\pi > y_{\mathrm{fold}}^+(\pi, \pi)$, $\pi^\pi$ collapses to $r_{\mathrm{eff}}(\pi^\pi; \pi, \pi) = 1 + \frac{2\pi - \pi^\pi}{(2\pi - \pi^\pi) + (\pi - 2)\ln\pi} \in (2, r_{\max}(\pi, \pi))$ and pairs with the unique Strip-$2$ conjugate partner $y^*(\pi, \pi) := \Sigma_{\pi,\pi}(\pi^\pi) \in (\pi^2, y_{\mathrm{fold}}^+(\pi, \pi))$ given by
+  \[
+    y^*(\pi, \pi) = -\frac{r_{\mathrm{eff}} - 1}{r_{\mathrm{eff}} - 2} W_0\!\bigl(-\Lambda_{\pi,\pi}(r_{\mathrm{eff}})\bigr), \qquad
+    \Lambda_{\pi,\pi}(r) := \frac{r - 2}{r - 1}\pi^2 \exp\!\left(-\frac{r - 2}{r - 1}2\pi\right),
+  \]
+  realized on Strip~$2$ as $M_{1, \sigma_{\pi,\pi}(3) - 2}(\pi, \pi)$ at $\sigma_{\pi,\pi}(3) = R_{\pi,\pi}^{(2)}(y^*(\pi, \pi)) \in (2, 3)$.
+  \item \textbf{Strip-2 collapse of tetration $\pi \uparrow\uparrow 3 = \pi^{\pi^\pi}$:} On Strip~$2$, $y_{\mathrm{fold}}^{(2),\pm}(\pi, \pi) = -\pi^2 / W_{0/-1}(-\pi^2/(e\pi^\pi))$ and $r_{\max/\min}^{(2)}(\pi, \pi) = 3 + (y_{\mathrm{fold}}^{(2),\pm}(\pi, \pi) - 1)^{-1}$. Because $\pi^{\pi^\pi} \approx 1.34016 \times 10^{18} > y_{\mathrm{fold}}^{(2),+}(\pi, \pi) \approx 88.6746$, tetration collapses to $r_{\mathrm{eff}}^{(2)}(\pi^{\pi^\pi}; \pi, \pi) \in (3, r_{\max}^{(2)}(\pi, \pi))$ and pairs with a unique Strip-$3$ partner $y^{*(2)}(\pi^{\pi^\pi}) = \pi^\pi + 2.759687\ldots \times 10^{-14}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Everything follows from Paper~13's Regime-I fold classification \cite{louderback-paper13} once $y_{\mathrm{fold}}^+(\pi, \pi) < \pi^\pi$ and $y_{\mathrm{fold}}^{(2),+}(\pi, \pi) < \pi^{\pi^\pi}$ are verified analytically. Since $\pi > 3$ and $\ln\pi > 1$, $h_{\pi,\pi}^{(1)}(\pi^\pi) = \frac{2\pi}{\pi^\pi} - 1 + (\pi - 2)\ln\pi > \frac{2\pi}{\pi^\pi} > 0$; strict increase of $h_{\pi,\pi}^{(1)}$ on $(2\pi, \infty)$ forces $y_{\mathrm{fold}}^+(\pi, \pi) < \pi^\pi$. Identically, $h_{\pi,\pi}^{(2)}(\pi^{\pi^\pi}) = \frac{\pi^2}{\pi^{\pi^\pi}} - 1 + (\pi^\pi - \pi)\ln\pi > 0$ forces $y_{\mathrm{fold}}^{(2),+}(\pi, \pi) < \pi^{\pi^\pi}$.
+\end{proof}
+
+Table~\ref{tab:pipi-fold-atlas} records the certified constants (verified to $60$ digits at $100$ dps working precision).
+
+\begin{table}[t]
+\centering
+\caption{Certified $(\pi, \pi)$ Strip-1 and Strip-2 fold-overhang landmarks and conjugate partners (\ep{NUMERICAL}, $100$ dps working precision, $30$ digits shown).}
+\label{tab:pipi-fold-atlas}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l@{\;\;\;}l@{\;\;\;}l@{}}
+\toprule
+Landmark & Certified value (first $30$ digits) & Residual \\
+\midrule
+$\pi^\pi$ & \code{36.4621596072079117709908260227} & --- \\
+$f_-(\pi, \pi)$ / $f_+(\pi, \pi)$ & \code{0.018780330535734620} / \code{5.741434654367857687} & $|D| < 10^{-95}$ \\
+$y_{\mathrm{fold}}^-(\pi, \pi)$ & \code{2.76495787115961558906284458204} & $|h| < 10^{-95}$ \\
+$y_{\mathrm{fold}}^+(\pi, \pi)$ & \code{19.4089295776097709085301981463} & $|h| < 10^{-95}$ \\
+$r_{\max}(\pi, \pi)$ & \code{2.05432146371053915144870426559} & $< 10^{-95}$ \\
+$r_{\min}(\pi, \pi)$ & \code{2.56658576181366772117898947461} & $< 10^{-95}$ \\
+$r_{\mathrm{eff}}(\pi^\pi; \pi, \pi)$ & \code{2.04526212344465050083621504290} & $0.0$ \\
+$y^*(\pi, \pi)$ (Strip-2 partner) & \code{13.4764519720162694182097190445} & $0.0$ \\
+$\sigma_{\pi,\pi}(3)$ (partner rank) & \code{2.78372610036252651512921409897} & $0.0$ \\
+$y_{\mathrm{fold}}^{(2),+}(\pi, \pi)$ & \code{88.6746140336608639911465306261} & $|h^{(2)}| < 10^{-95}$ \\
+$r_{\max}^{(2)}(\pi, \pi)$ & \code{3.01140581011986058560630252811} & $< 10^{-95}$ \\
+$y^{*(2)}(\pi^{\pi^\pi}; \pi, \pi)$ & \code{36.4621596072079393678624955512} & rel $< 10^{-75}$ \\
+$y^*_{2,3}(\pi^\pi)$ / $r_{\mathrm{eff}}(\pi^\pi; 2, 3)$ & \code{6.562554680087398171} / \code{2.060844871083956882} & $1.46 \times 10^{-99}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Five brand-new unconditional transcendence disjunctions from $(\pi, \pi)$ collapse; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{OPEN}]\label{thm:pipi-five-disj}
+At $(a, b) = (\pi, \pi)$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{$\pi$-free Hermite--Lindemann conjugate-pair disjunctions:} Eliminating $\pi$ and $\ln\pi$ yields $\frac{\pi^\pi}{y^*(\pi,\pi)} = \exp\bigl(\frac{r_{\mathrm{eff}} - 2}{r_{\mathrm{eff}} - 1}(\pi^\pi - y^*(\pi, \pi))\bigr)$ (and identically on Strip~$2$ with $\frac{r_{\mathrm{eff}}^{(2)} - 3}{r_{\mathrm{eff}}^{(2)} - 2}$). By Hermite--Lindemann \cite{lindemann1882} alone, at least one number is unconditionally transcendental in each triple
+  \begin{equation}\label{eq:conj-disj}
+  \begin{aligned}
+    &\bigl\{\pi^\pi,\; y^*(\pi, \pi),\; r_{\mathrm{eff}}(\pi^\pi; \pi, \pi)\bigr\}, \\
+    &\bigl\{\pi^{\pi^\pi},\; y^{*(2)}(\pi^{\pi^\pi}; \pi, \pi),\; r_{\mathrm{eff}}^{(2)}(\pi^{\pi^\pi}; \pi, \pi)\bigr\},
+  \end{aligned}
+  \end{equation}
+  as well as $\{\pi^\pi, y^*_{a,b}(\pi^\pi), r_{\mathrm{eff}}(\pi^\pi; a, b)\}$ at every Regime-I base $(a, b)$ with $y_{\mathrm{fold}}^+(a, b) < \pi^\pi$ (e.g.\ $(2, 3)$).
+  \item \textbf{2-term Gelfond--Schneider fold-pair and HL pole-pair disjunctions:} From
+  \begin{equation}\label{eq:fold-pair-id}
+  \begin{aligned}
+    \frac{y_{\mathrm{fold}}^+(\pi, \pi)}{y_{\mathrm{fold}}^-(\pi, \pi)} &= (e^\pi)^\gamma, \qquad
+    \gamma := 2\frac{y_{\mathrm{fold}}^+ - y_{\mathrm{fold}}^-}{y_{\mathrm{fold}}^+ y_{\mathrm{fold}}^-} \approx 0.620293, \\
+    \frac{f_+(\pi, \pi)}{f_-(\pi, \pi)} &= \exp\bigl(f_+(\pi, \pi) - f_-(\pi, \pi)\bigr),
+  \end{aligned}
+  \end{equation}
+  at least one of $\{y_{\mathrm{fold}}^+(\pi, \pi), y_{\mathrm{fold}}^-(\pi, \pi)\}$ (equivalently $\{r_{\max}(\pi, \pi), r_{\min}(\pi, \pi)\}$) is unconditionally transcendental by Gelfond--Schneider \cite{gelfond1934,schneider1934}, and at least one of $\{y_{\mathrm{fold}}^+/\pi, y_{\mathrm{fold}}^-/\pi\}$ and of $\{f_+(\pi, \pi), f_-(\pi, \pi)\}$ is unconditionally transcendental by Hermite--Lindemann \cite{lindemann1882}.
+  \item \textbf{Baker-only Strip-1 fold/pole triples:} By Baker's inhomogeneous theorem \cite{baker1966} alone, at least one element is unconditionally transcendental in each triple
+  \begin{align*}
+    &\bigl\{\pi^\pi, \pi^{\pi^\pi}, y_{\mathrm{fold}}^\pm(\pi, \pi)\bigr\}, \qquad
+    \bigl\{\pi^\pi, \pi^{\pi^\pi}, r_{\max/\min}(\pi, \pi)\bigr\}, \\
+    &\bigl\{\pi^\pi, \pi^{\pi^\pi}, y_{\mathrm{fold}}^\pm(\pi, \pi)/\pi\bigr\}, \qquad
+    \bigl\{\pi^\pi, \pi^{\pi^\pi}, f_\pm(\pi, \pi)\bigr\}.
+  \end{align*}
+  \item \textbf{Roy+Baker Strip-2 fold triple:} From $\pi^2 = y_{\mathrm{fold}}^{(2),\pm}(\pi, \pi)(1 - \ln y_{\mathrm{fold}}^{(2),\pm}(\pi, \pi) + \ln(\pi^\pi))$, Roy's Strong Six Exponentials \cite{roy1992} + Baker \cite{baker1966} unconditionally force transcendence of at least one element in
+  \[
+    \bigl\{\pi^\pi,\; \pi^{\pi^\pi},\; y_{\mathrm{fold}}^{(2),\pm}(\pi, \pi)\bigr\}
+    \qquad \text{and equivalently} \qquad
+    \bigl\{\pi^\pi,\; \pi^{\pi^\pi},\; r_{\max/\min}^{(2)}(\pi, \pi)\bigr\}.
+  \]
+  \item \textbf{Sharp $(2, 3)$ rationality dichotomy:} At any algebraic Regime-I base $(a, b) \in \Qbar_{>0}^2$ with $y_{\mathrm{fold}}^+(a, b) < \pi^\pi$ (such as $(2, 3)$), $(y^*_{a,b}/(ab)) = (\pi^\pi/(ab))^{\beta_{a,b}}$ with $\beta_{a,b} := \frac{y^*_{a,b} - (a + b)}{\pi^\pi - (a + b)} \in (0, 1)$. Thus if both $\pi^\pi$ and $y^*_{a,b}(\pi^\pi)$ were algebraic, Gelfond--Schneider forces $\beta_{a,b} \in \Q \cap (0, 1)$ while Hermite--Lindemann forces $r_{\mathrm{eff}}(\pi^\pi; a, b) \notin \Qbar$. Individual transcendence of $y_{\mathrm{fold}}^+(\pi, \pi)$ or $y^*(\pi, \pi)$ alone remains \ep{OPEN}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Specialize Theorem~\ref{thm:ab-free-fold}(i) (and its Strip-$2$ counterpart \lean{conjugate\_pair\_}\allowbreak\lean{strip2\_AB\_free}) to $(a, b) = (\pi, \pi)$ and $y = \pi^\pi$ (resp.\ $\pi^{\pi^\pi}$).
+(ii) Subtracting $h_{\pi,\pi}^{(1)}(y_{\mathrm{fold}}^-) = 0$ from $h_{\pi,\pi}^{(1)}(y_{\mathrm{fold}}^+) = 0$ yields \eqref{eq:fold-pair-id}; if both $y_{\mathrm{fold}}^\pm \in \Qbar$, then $\gamma \in \Qbar \cap \Rpos$, so $(-1)^{-i\gamma} = e^{\gamma\pi} = y_{\mathrm{fold}}^+/y_{\mathrm{fold}}^- \in \Qbar$ contradicts Gelfond--Schneider \cite{gelfond1934}. The $\pi$-normalized and pole-pair statements contradict Hermite--Lindemann \cite{lindemann1882} directly.
+(iii) Set $A := \pi^\pi$, $B := \pi^A = \pi^{\pi^\pi}$, so $\pi = -i\ln(-1)$ and $\ln\pi = A^{-1}\ln B$. If $A, B, y \in \Qbar$ for $y = y_{\mathrm{fold}}^\pm$, then $h_{\pi,\pi}^{(1)}(y) = -1 - \frac{2i}{y}\ln(-1) + \ln y - \frac{2}{A}\ln B = 0$ has nonzero algebraic constant term $-1$, contradicting Baker \cite{baker1966}. Identically, $u = y/\pi$ gives $(\frac{2}{u} - 1) + \ln u - A^{-1}\ln B = 0$ ($\frac{2}{u} - 1 \neq 0$ as $\ln 2 \neq \ln\pi$), and $f = f_\pm$ gives $-f - 2i\ln(-1) + \ln f - \frac{2}{A}\ln B = 0$.
+(iv) Assuming $A, B, y := y_{\mathrm{fold}}^{(2),\pm} \in \Qbar$, $\pi^2 = y(1 - \ln y + \ln A) \in \Ltilde$. By Baker \cite{baker1966} and Lindemann \cite{lindemann1882}, $(1, \pi, \ln\pi)$ and $(1, \pi)$ are each $\Qbar$-linearly independent, yet all six products $\{1, \pi, \pi, \pi^2, A^{-1}\ln B, \ln A\}$ lie in $\Ltilde$, contradicting Roy's Strong Six Exponentials Theorem \cite{roy1992}.
+(v) Cross-multiplying $R_{a,b}^{(1)}(\pi^\pi) = R_{a,b}^{(1)}(y^*)$ gives $(y^*/(ab)) = (\pi^\pi/(ab))^{\beta_{a,b}}$, to which Gelfond--Schneider applies directly.
+\end{proof}
+
+\subsection{Iterated Picard--Vessiot towers, 5D jet defects, and 7D Tanaka--Webster curvature}
+
+Consider the two analytic $\pi^\pi$-curves from Paper~11 \cite{louderback-paper11}: the arcsine $\pi$-Taylor curve $f_2(t) := 6\arcsin(\frac{1}{2} + t)$, $g_2(t) := f_2(t)^{f_2(t)}$ over $K_2 := \C(t, s(t))$ ($s(t) = \sqrt{1 - (\frac{1}{2} + t)^2}$), and the elliptic-AGM Picard--Fuchs curve $f_4(k) := 2K(k)$, $g_4(k) := (2K(k))^{2K(k)}$ over $K_4 := \C(k)$ (with Picard--Fuchs field $E_1^{(4)} := \C(k)(K, K', \widetilde{K}, \widetilde{K}')$, $\widetilde{K}(k) = K(\sqrt{1 - k^2})$).
+
+\begin{theorem}[Differential Galois classification of $g_2(t)$ and $g_4(k)$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{CITED}]\label{thm:pipi-pv-galois}
+\mbox{}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Finite-dimensional Picard--Vessiot obstruction \ep{NULL}:} Neither $g_2(t)$ over $K_2$ (or $K_2(f_2)$) nor $g_4(k)$ over $\C(k)$ (or $E_1^{(4)}$) embeds in \emph{any} finite-dimensional Picard--Vessiot extension (strictly strengthening non-$D$-finiteness!). On the raw tower $E_3 := K_2(f_2, \ln f_2, g_2)$, $\Aut_\partial(E_3/K_2) \cong \Z \times \Gm$, while $\Aut_\partial(E_3^{(4)}/E_1^{(4)}) \cong \Gm$.
+  \item \textbf{Exact 3-step iterated Picard--Vessiot towers:} Both curves are exact 3-step iterated PV towers with consecutive Galois factors
+  \begin{align}
+    K_2 &\xrightarrow{\;\Ga\;} K_2(f_2) \xrightarrow{\;\Ga\;} E_2 = K_2(f_2, \ln f_2) \xrightarrow{\;\Gm\;} E_3 = E_2(g_2), \label{eq:pv-tower-g2}\\
+    \C(k) &\xrightarrow{\;\SL_2(\C)\;} E_1^{(4)} \xrightarrow{\;\Ga\;} E_2^{(4)} = E_1^{(4)}(\ln(2K)) \xrightarrow{\;\Gm\;} E_3^{(4)} = E_2^{(4)}(g_4), \label{eq:pv-tower-g4}
+  \end{align}
+  with $\trdeg_{K_2} E_3 = 3$ and $\trdeg_{\C(k)} E_3^{(4)} = 5$, while on the $K$-branch fixed by the 1D unipotent stabilizer $\Stab_{\SL_2}(K)$ one has $\trdeg_{\C(k)} \C(k, \allowbreak K, \allowbreak K', \allowbreak \ln(2K), \allowbreak g_4) = 4$.
+  \item \textbf{Variational jet-tangent trivialization and height-1 companion PV groups:} The 1st-order variational ODE for $(\delta f, \delta L, \delta g/g)$ trivializes algebraically inside $E_2$ via the Heisenberg-type fundamental matrix
+  \[
+    \Phi_{\mathrm{var}} = \begin{pmatrix} 1 & 0 & 0 \\ 1/f & 1 & 0 \\ \ln f & f & 1 \end{pmatrix} \in \SL_3(E_2).
+  \]
+  Replacing height-$2$ $f^f$ by height-$1$ companions $h_2(t) = \pi^{f_2(t)}$ with $w_2' = h_2/t$ and $h_4(k) = \pi^k$ with $w_4' = \pi^k/(k - \frac{1}{2})$ yields explicit $4 \times 4$ linear PV ODEs realizing the 3D solvable non-abelian group $\Ga \rtimes (\Ga \times \Gm)$ and the 5D non-solvable group $\SL_2(\C) \times (\Ga \rtimes \Gm)$ (where Levi splitting is forced by the perfection lemma $\Hom(\SL_2(\C), \Aut(\Ga)) = \{1\}$, whereas a nontrivial semidirect action requires $\SL_2(\C) \ltimes \Ga^2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Let $F_1$ be $K_2(f_2)$ or $E_1^{(4)}$ and $f$ be $f_2$ or $2K$. If $E/F_1$ were a finite-dimensional PV extension containing $g = f^f$, then $\ln f = \frac{g'}{g f'} - 1 \in E$. Since $(\ln f)' = f'/f \in F_1$ and $\ln f \notin F_1$, the algebraic Galois group $G = \Gal_\partial(E/F_1)$ acts via a surjective homomorphism $\chi : G \to \Ga(\C) = \C$. For every $c \in \C$, pick $\sigma_c \in G$ with $\sigma_c(\ln f) = \ln f + c$; then $\partial(\sigma_c(g)/g)/(\sigma_c(g)/g) = c f'$, so $e^{cf} \in E$ for all $c \in \C$. Choosing $N$ $\Q$-independent $c_j$ (avoiding $\frac{i}{6}\Q$ for $f_2$), Ax's theorem \cite{ax1971} yields $\trdeg_\C E \ge N + 1$ for every $N$, contradicting $\trdeg_{F_1} E < \infty$. On $E_3/K_2$, any $\sigma$ fixes $f_2$ (by residue analysis of $\frac{f_2'}{f_2 + c_1}$) and shifts $\ln f_2 \mapsto \ln f_2 + c_2$ with $e^{c_2 f_2} \in E_3 \iff c_2 \in \frac{i}{6}\Z$, giving $\Z \times \Gm$.
+
+(ii) $\trdeg_{K_2} E_3 = 3$ is established in Paper~11 \cite{louderback-paper11} via Ax \cite{ax1971}; each step is a rank-$1$ primitive or exponential PV extension. For \eqref{eq:pv-tower-g4}, $\Gal_\partial(E_1^{(4)}/\C(k)) = \SL_2(\C)$ by Beukers--Heckman / van der Put--Singer \cite{beukersheckman1989,vanderputsinger2003}; near $k = 1$, $E_1^{(4)} \subset \C(\!(1 - k)\!)[\ln(1 - k)]$ excludes the iterated logarithm $\ln(2K)$, so Ostrowski's theorem \cite{ostrowski1946} yields $\Gal_\partial(E_2^{(4)}/E_1^{(4)}) = \Ga$; finally $u = g_4^m \in E_2^{(4)} = E_1^{(4)}(X)$ ($X = \ln(2K)$) would give $\deg_X(u'/u) \le 0$, contradicting $u'/u = 2m K'(1 + X)$, so $\Gal_\partial(E_3^{(4)}/E_2^{(4)}) = \Gm$.
+
+(iii) Matrix differentiation and $[\sltwo, \sltwo] = \sltwo$ are certified in \code{SymPy}; logarithmic branch points of $w_2$ at $t = 0$ and $w_4$ at $k = \frac{1}{2}$ (plus irregular singularity of $\pi^k$ at $k = \infty$ vs.\ Fuchsian $E_1^{(4)}$) pin down the exact PV groups.
+\end{proof}
+
+\begin{theorem}[5D jet defects $\delta_{1,2,3}$, $q > 1$ branch-cut wall, and 7D Tanaka--Webster curvature; \ep{PROVED (unconditional)} + \ep{NULL} + \ep{NUMERICAL}]\label{thm:pipi-jets-tw}
+\mbox{}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{5D jet-commutation defects:} Along the $W_{-1}$-overhang of Construction~A ($s = +1$) at $(2, 3)$ or $(\pi, \pi)$, $\Phi'_{1, r-1}(\pi^\pi) < 0$, so Map-2 resummation obeys $\delta_n(h) = c_{n+1} h^{n+1} + O(h^{n+2})$ \cite{louderback-paper13}. In $k$, $g_4(k)$ is even ($2$-osculating, $\delta_1 \equiv 0$); in $m = k^2$, generic velocity is restored ($c_2 = 5937.6833\ldots$ for $g_2$ at $(2, 3)$, $2934.6638\ldots$ at $(\pi, \pi)$; $c_2 = 76.3054\ldots$ for $g_4(\sqrt{m})$ at $(2, 3)$, $37.7135\ldots$ at $(\pi, \pi)$).
+  \item \textbf{$q > 1$ $s$-variation branch-cut wall \ep{NULL}:} At $(2, 3)$ and $(\pi, \pi)$, $q = r_{\mathrm{eff}} - 1 > 1$ makes $\Phi'_{1,q}(t) = (1 - q) + q t^{-1}$ vanish at $t_* = \frac{q}{q-1} < \pi^\pi$ ($17.4352\ldots$ and $23.0935\ldots$), hitting a logarithmic branch cut in $\partial_s \Phi_{s,q}$ for real-valued 7D $s$-variation on the overhang. Shifting to any interior Strip-$1$ base with $a + b < \pi^\pi < ab$ (such as $(6, 7)$, $r_{\mathrm{eff}}(\pi^\pi; 6, 7) = 1.994010\ldots \in (1, 2)$) keeps $\Phi'_{1,q} > 0$ globally and restores branch-cut-free 7D $\Sigma_7 \subset S^9$ geometry.
+  \item \textbf{7D Tanaka--Webster curvature reversal:} Applying the Tanaka--Webster formalism \cite{tanaka1975,webster1978,dragomirtomassini2006,louderback-paper11} on the rescaled unit sphere yields the certified $45$-digit invariants of Table~\ref{tab:pipi-tw} (torsion--curvature identity verified to $< 10^{-101}$). On full 7D $\widetilde{\Sigma}_7 \subset S^9(1)$ (round baseline $12$), $\pi^\pi$ at $(6, 7)$ sits strictly below $12$ ($\RTW = 9.0777\ldots$), whereas the CM elliptic Nesterenko $(E_1, \tau = i)$ lift sits strictly above $12$ ($\RTW = 12.4014\ldots$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Certified 5D and 7D Tanaka--Webster scalar curvature $\RTW$ and Webster torsion $\|A\|_F$ at $\pi^\pi$ and $(E_1, \tau = i)$ (\ep{NUMERICAL}, $45+$ dps, torsion--curvature law $< 10^{-101}$).}
+\label{tab:pipi-tw}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}l@{\;\;}c@{\;\;}c@{\;\;}l@{\;\;}l@{}}
+\toprule
+CR embedding (round baseline) & $R_0$ & $c_{\mathrm{Reeb}}$ & Unit $\RTW$ & Unit $\|A\|_F$ \\
+\midrule
+Pt.\ A: 5D $\widetilde{\Sigma}_5^{(+1)}$ at $(\pi^\pi, r_{\mathrm{eff}}(2,3), 2, 3)$ ($6$) & $36.70$ & $1.00348$ & $5.909942149401$ & $0.019644991389$ \\
+Pt.\ A': 5D $\widetilde{\Sigma}_5^{(+1)}$ at $(\pi^\pi, r_{\mathrm{eff}}(\pi,\pi), \pi, \pi)$ ($6$) & $36.79$ & $1.00336$ & $5.992851519489$ & $0.009576295351$ \\
+Pt.\ B: 7D $\widetilde{\Sigma}_7$ at $(1, \pi^\pi, r_{\mathrm{eff}}(6,7), 6, 7)$ ($12$) & $37.68$ & $1.00287$ & $9.077672763593$ & $0.092126118764$ \\
+Pt.\ C1: Unrescaled 5D $\Sigma_5^{(-1)} \cap S^7(1)$ ($\pi^{-\pi}$, $6$) & $1$ & $1.00648$ & $5.902062410585$ & $0.029767290889$ \\
+Pt.\ D1: 7D $\widetilde{\Sigma}_7$ Nesterenko $(E_1, \tau = i)$ ($12$) & $2.253$ & $1.04940$ & $12.40144071648$ & $0.097233118291$ \\
+Pt.\ D2: Elliptic 5D $\widetilde{\Sigma}_5^{\mathrm{ell}}(E_1, \tau = i)$ ($6$) & $1.502$ & $1.00046$ & $5.507615203742$ & $0.015159680912$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Minimal group-theoretic and motivic axiom hierarchy around \texorpdfstring{$\pi^\pi$}{pi\textasciicircum pi}}
+
+Consider $G_3 := \Ga^3 \times \Gm^3$ evaluated at the unconditionally $\Q$-linearly independent tuple $\bz_\pi := (i\pi, \ln\pi, \pi\ln\pi) \in \C^3$, giving
+\[
+  P_\pi := (i\pi, \ln\pi, \pi\ln\pi; -1, \pi, \pi^\pi) \in (\Ga^3 \times \Gm^3)(\C).
+\]
+
+\begin{theorem}[Group-theoretic and motivic axiom hierarchy; \ep{PROVED (unconditional)} + \ep{PROVED (conditional)} + \ep{CITED} + \ep{NULL} + \ep{OPEN}]\label{thm:group-motivic-hierarchy}
+\mbox{}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Insufficiency of $\trdeg \ge 2$ and $\SfourE$ \ep{NULL}:} Knowing that $\trdeg_\Q \Q(\pi, \allowbreak \ln\pi, \allowbreak \pi^\pi) \ge 2$ does not imply $\pi^\pi \notin \Qbar$ (since $\pi^\pi = A \in \Qbar_{>1}$ still leaves $\Q(\pi, \ln A, A)$ of expected transcendence degree~$2$). Four Exponentials on $\{i\pi, \ln\pi\} \times \{1, \pi\}$ is already satisfied by $\pi \notin \Qbar$, and Strong Four Exponentials yields only 2-term disjunctions.
+  \item \textbf{Minimal equivalent axiom $\AxTor(\pi)$:} The following are unconditionally equivalent: (a)~$\pi^\pi \notin \Qbar$; (b)~1-parameter torus avoidance $\AxTor(\pi): \exp_{\Gm}(\Z\pi\ln\pi) \cap \Qbar^\times = \{1\}$; (c)~$\ln\pi \notin \pi^{-1}\Lcal$; (d)~for every $A \in \Qbar^\times$, $P_\pi$ avoids the atypical intersection $\Gamma_{\exp} \cap V_{\pi, A}$ in $\Ga^3 \times \Gm^3$, where $V_{\pi, A} := \{x_3 = -i x_1 x_2, y_1 = -1, y_2 = -i x_1, y_3 = A\}$ has expected intersection dimension $3 + 2 - 6 = -1$.
+  \item \textbf{Single-point 3-torus axiom $\AxSch(\pi)$ \ep{PROVED (conditional)}:} The single-point axiom
+  \begin{equation}\label{eq:ax-sch3}
+    \AxSch(\pi) :\quad \trdeg_\Q \Q(P_\pi) = \trdeg_\Q \Q(i\pi, \ln\pi, \pi\ln\pi, -1, \pi, \pi^\pi) \ge 3
+  \end{equation}
+  is strictly weaker than Schanuel's Conjecture and implies in three lines both $\pi^\pi \notin \Qbar$ and $\trdeg_\Q \Q(\pi, \ln\pi, \pi^\pi) = 3$.
+  \item \textbf{Height-2 motivic placement \ep{CITED} + \ep{NULL}:} Classical Kontsevich--Zagier periods $\PKZ$ \cite{kontsevichzagier2001} contain $\pi, L(1, \chi_4), L(E_1, 1)$, while height-1 exponential periods $\Pexp$ of Fres\'an--Jossen \cite{fresanjossen2024} (integrals $\int_\gamma e^{-f}\omega$ with algebraic phase $f$) capture $e$ and $e^\pi$. Because $\pi^\pi = \exp(\pi\ln\pi)$ is a height-2 iterated exponential whose exponent $\pi\ln\pi$ is transcendental, neither Grothendieck's Period Conjecture on $\PKZ$ nor height-1 $\Pexp$ alone reaches $\pi^\pi$---sharply contrasting with our four unconditionally proved sibling families (Complex-Euler evaluations, CM elliptic Nesterenko $L$-values, $p$-adic Mahler self-powers, and functional Ax/PV 5D-jet towers).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)--(ii) If $\pi^{n\pi} = \alpha \in \Qbar^\times$ ($n \neq 0$), then $\pi^\pi = \alpha^{1/n} \in \Qbar$ since $\pi^\pi > 0$; the other equivalences are direct substitutions.
+(iii) Because $\Q(P_\pi)$ is algebraic over $\Q(\pi, \ln\pi, \pi^\pi)$, $\trdeg_\Q \Q(\pi, \ln\pi, \pi^\pi) = \trdeg_\Q \Q(P_\pi) \le 3$; combining with \eqref{eq:ax-sch3} gives equality $= 3$, whence $\pi^\pi \notin \Qbar(\pi, \ln\pi)$. (iv) follows directly from the period-ring definitions in \cite{kontsevichzagier2001,fresanjossen2024}.
+\end{proof}

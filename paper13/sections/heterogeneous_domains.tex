@@ -1,0 +1,227 @@
+\section{Heterogeneous 5D coordinate systems and emergent computational personas}\label{sec:heterogeneous-domains}
+
+Whereas Paper~8 \cite{louderback-paper8} fixed $s = +1$ and varied only a symmetric pair $(R_{\mathrm{rank}}, A_{\mathrm{carrier}})$ and Paper~11 \cite{louderback-paper11} applied homogeneous Weil lifts across all five coordinates, we now assign \emph{distinct} coordinate algebras $(s, u, r, a, b) \in S_s \times S_u \times S_r \times S_a \times S_b$ independently across the hierarchy
+\[
+  \Hcal_{\mathrm{dom}} := \bigl\{\Bbbset,\, \N_0,\, \N_{\ge 1},\, \Z,\, \Q,\, \Fp,\, \Z[i],\, \Z[\omega],\, \R,\, \C,\, \Dbb_{\varepsilon_j},\, \Dbb^{\otimes k},\, \Jbb_d,\, \C\otimes\Dbb^{\otimes k},\, \Hbb,\, \Obb\bigr\},
+\]
+where $\Bbbset := \{0,1\}$, $\N_0 := \Z_{\ge 0}$, $\N_{\ge 1} := \Z_{\ge 1}$, and distinct nilpotent variables $\varepsilon_j$ commute independently ($\Dbb_{\varepsilon_1}\otimes_{\R}\Dbb_{\varepsilon_2} = \Dbb^{\otimes 2}$ \cite{fikealonso2011}). On Strip~$\nu \in \{1, 2\}$, define the \emph{5D heterogeneous type functor} $\Ucal_\nu(S_s, S_r, S_a, S_b) := S_u^{\min}$, the minimal subring/subalgebra containing all regular outputs $u = H_{s,r}^{(\nu)}(a,b)$.
+
+\subsection{Tensor-hull upper bound, 4-type collapse atlas, and Strip-2 operand asymmetry}
+
+Write each commutative input algebra as $S_j = R_j \otimes_{\Z} \Wcal_j$, where $R_j$ is the primal ring/field and $\Wcal_j \in \{\R, \Dbb_{\varepsilon_j}, \Dbb^{\otimes k}, \Jbb_d\}$ is its local Artinian Weil factor, and set $\Wcal_{\mathrm{tot}} := \Wcal_s \otimes_{\R} \Wcal_r \otimes_{\R} \Wcal_a \otimes_{\R} \Wcal_b$ and $\mathbb{K}_{\mathrm{alg}} := \Alg(R_s, R_r, R_a, R_b)$.
+
+\begin{theorem}[Tensor-hull upper bound, 4-type algebra-collapse atlas, and Strip-2 operand asymmetry; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{CITED}]\label{thm:type-functor}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Tensor-hull upper bound.)} On any commutative regular domain where $\Phi_{s_0, q_0}$ is analytic with invertible primal derivative $\Phi'_{s_0,q_0}(u_0) \neq 0$, letting $\widehat{\mathbb{K}}_{\mathrm{an}}$ denote the analytic closure of $\mathbb{K}_{\mathrm{alg}}$,
+  \begin{equation}\label{eq:tensor-hull}
+    S_u^{\min} = \Ucal_\nu(S_s, S_r, S_a, S_b) \;\subseteq\; \widehat{\mathbb{K}}_{\mathrm{an}} \otimes_{\R} \bigl(\Wcal_s \otimes_{\R} \Wcal_r \otimes_{\R} \Wcal_a \otimes_{\R} \Wcal_b\bigr).
+  \end{equation}
+
+  \item \emph{(Exact 4-type algebra-collapse classification and 3-tier $s$-axis stratification.)} The minimal algebra $S_u^{\min}$ collapses strictly below~\eqref{eq:tensor-hull} in precisely four regimes:
+  \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+    \item \emph{Collapse Type~A ($s = -1$ polynomial ring closure):} In zero-centered gauge, $A_{-1,q}^{(0)}(a,b) = a+b+qab$ and $M_{-1,q}^{\mathrm{zero}}(a,b) = \sum_{k=1}^b \binom{b}{k} q^{k-1} a^k$ ($b \in \N_0$) require zero division by $q$ and close in $\Z[S_q, S_a, S_b]$ across $\Bbbset$, $\N_0$, $\Z$, $\Q$, $\Fp$, $\Z[i]$, and $\Z[\omega]$ in every characteristic.
+    \item \emph{Collapse Type~B ($s = 0$ algebraic radical closure):} For $r \in \Q\setminus\Z$ and $(a,b) \in \Qbar_{>0}^2$, both $A_{0,q}$ and $M_{0,q}$ collapse $\R_{\mathrm{trans}}$ down to the finite radical extension field $\Qbar \cap \Rpos$ (never transcendental).
+    \item \emph{Collapse Type~C ($s = +1$ Hermite--Lindemann transcendence explosion vs.\ exact exception loci \ep{CITED}):} For $q \in \Qbar\setminus\{0,1\}$ and $(a,b) \in \Qbar_{>0}^2$, $A_{1,q}(a,b) \in \R\setminus\Qbar$ is strictly transcendental for every $(a,b) \notin \lociA$ (over $\N_{\ge 1}^2$, unique collapse point $(2,2) \mapsto 4$) and $M_{1,q}(a,b) \in \R\setminus\Qbar$ is strictly transcendental for every $(a,b) \notin \lociB$ (over $\N_{\ge 1}^2$, exact collapse set $\lociB \cap \N_{\ge 1}^2 = \{(a,1) : a \in \N_{\ge 1}\} \cup \{(2,2)\}$).
+    \item \emph{Collapse Type~D (mixed-Hessian nilpotent annihilation):} For $(a,b) \in \Dbb_{\varepsilon_1} \times \Dbb_{\varepsilon_2}$ on Strip~$1$, $[\varepsilon_1\varepsilon_2]\,u \equiv 0 \iff \Phi''_{s,q}(u) = 0$ ($r = 1$ or the elliptic inflection $u = \omega_1$).
+  \end{itemize}
+
+  \item \emph{(Strip-$2$ operand asymmetry for unital power-associative $\Acal \in \{\C, \Dbb^{\otimes 2}, \Hbb, \Obb\}$.)}
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.6em,itemsep=2pt]
+    \item \emph{$(a \in \Acal,\; b \in \N_{\ge 1})$:} Since $b \in \N_{\ge 1}$ is central/nuclear and $\Alg_{\R}(a)$ is commutative and associative even in $\Obb$ (Artin's theorem \cite{schafer1966} \ep{CITED}), left and right Strip~$2$ coincide and obey the exact power law $M_{s,q}(M_{s,q}(a,b), c) = M_{s,q}(a, bc)$ unconditionally (verified on $\Obb$ to $1.74\times 10^{-61}$ \ep{NUMERICAL}).
+    \item \emph{$(a \in \N_{\ge 1},\; b \in \Acal)$:} Even at $s = -1$ ($q > 0$), $M_{-1,q}^{\mathrm{zero}}(a,b) = q^{-1}(\exp(b\ln(1+qa)) - 1)$ is entire transcendental in $b$ (breaking $\Z[i]$ and $\Fp$ closure) and strictly periodic in $\im b$ with period $2\pi/\ln(1+qa)$ (verified to $2.24\times 10^{-60}$ \ep{NUMERICAL}).
+    \item \emph{$(a \in \C_-,\; b \in \Dbb^{\otimes 2}) \to \C\otimes\Dbb^{\otimes 2}$:} Writing $b = b_0 + b_1\varepsilon_1 + b_2\varepsilon_2 + b_{12}\varepsilon_1\varepsilon_2$, $u_0 := \Phi_{s,q}^{-1}(b_0\Phi_{s,q}(a))$ ($\Phi'(u_0) \neq 0$),
+    \begin{equation}\label{eq:strip2-c-d2}
+      M_{s,q}(a,b) = u_0 + \frac{\Phi(a)}{\Phi'(u_0)}(b_1\varepsilon_1 + b_2\varepsilon_2) + \left(\frac{\Phi(a)}{\Phi'(u_0)} b_{12} - \frac{\Phi''(u_0)\Phi(a)^2}{(\Phi'(u_0))^3} b_1 b_2\right)\varepsilon_1\varepsilon_2,
+    \end{equation}
+    entangling all $8$ real slots of $\C\otimes\Dbb^{\otimes 2}$ (verified to $3.89\times 10^{-62}$ \ep{NUMERICAL}).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Over any Weil algebra $\Wcal = \R \oplus \mathfrak{m}$ ($\mathfrak{m}^{N+1} = 0$), analytic $\Phi$ lifts by terminating Taylor expansion, and invertible $\Phi'(u_0)$ yields a unique order-by-order Hensel/Newton lift inside $\widehat{\mathbb{K}}_{\mathrm{an}}\otimes_{\R}\Wcal_{\mathrm{tot}}$.
+(ii) Types~A and~B are immediate from the binomial polynomial and $x \mapsto x^{1-q}$. For Type~C ($q \in \Qbar\setminus\{0,1\}$, $\alpha = (1-q)/q \in \Qbar^\times$), Strip~$1$ rearranges to $e^{\alpha(u-a-b)} = ab/u$ and Strip~$2$ to $e^{\alpha(u-ab)} = a^b/u$. If $u \in \Qbar$, Hermite--Lindemann \cite{lindemann1882,baker1975} \ep{CITED} forces the algebraic exponent to vanish: on Strip~$1$, $u = a+b = ab$ (uniquely $(2,2)$ in $\N_{\ge 1}^2$); on Strip~$2$, $u = ab = a^b$ (giving $b=1$ or $a^{b-1}=b$, which for $b \ge 2$ has unique natural solution $(2,2)$ since $2^{b-1} > b$ for $b \ge 3$).
+(iii) Parts (a)--(b) follow from Artin's theorem and centrality of $\R$; expanding $\Phi^{-1}(b\Phi(a))$ in $\Dbb^{\otimes 2}$ yields~\eqref{eq:strip2-c-d2}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Condensed 14-signature heterogeneous atlas of $\Mfive$ across Strips~$1$ and~$2$ (\ep{PROVED} + \ep{PROVED (computer-assisted)}).}\label{tab:14-signatures}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}cllll@{}}
+\toprule
+\# & Strip & Input $(S_s, S_r, S_a, S_b)$ & Minimal $S_u^{\min}$ & Regime / Guard \\
+\midrule
+1--5 & S1,S2 & $(\{-1\}, R_r, R_a, \N_0)$ ($R \in \{\Bbbset,\N_0,\Z,\Fp,\Z[i]\}$) & $R$ & Collapse~A (polynomial) \\
+6 & S1 & $(\{-1\}, \Dbb^{\otimes k} \text{ or } \Jbb_k(\Ftwo), \Bbbset^n)$ & $\Dbb^{\otimes k}, \Jbb_k(\Ftwo)$ & Threshold engine (Thm.~\ref{thm:hyperdual-threshold}) \\
+7 & S1,S2 & $(\{0\}, \Q\setminus\Z, \N_{\ge 1}, \N_{\ge 1})$ & $\Qbar\cap\Rpos$ & Collapse~B (radical) \\
+8 & S1,S2 & $(\{+1\}, \Q\setminus\Z, \N_{\ge 1}, \N_{\ge 1})$ & $\R\setminus\Qbar$ (exc.\ $\loci_\nu$) & Collapse~C (Hermite--Lind.) \\
+9 & S1 & $(\{+1\}, \Q\setminus\Z, \Z_{<0}, \N_{\ge 1})$ & $\C\setminus\R$ & Obstruction~2 (\ep{NULL}) \\
+10 & S1,S2 & $(\Dbb_{\varepsilon_1}, \Dbb_{\varepsilon_2}, \N_{\ge 1}, \N_{\ge 1})$ & $\Dbb^{\otimes 2}$ & Emergent $\partial_s\partial_r u$ \\
+11 & S1,S2 & $(\Z, \R, \Dbb_{\varepsilon_1}, \Dbb_{\varepsilon_2})$ & $\Dbb^{\otimes 2}$ & Inflection det.\ ($u=\omega_1$) \\
+12 & S2 & $(\{+1\}, \R, \C_-, \Dbb^{\otimes 2})$ & $\C\otimes\Dbb^{\otimes 2}$ & Entangled $8$D flow~\eqref{eq:strip2-c-d2} \\
+13 & S1 & $(\{+1\}, \Dbb^{\otimes 2}, \C_-, \C_-)$ & $\C\otimes\Dbb^{\otimes 2}$ & Pinch radar (Thm.~\ref{thm:pinch-radar}) \\
+14 & S1,S2 & $(\{\pm 1\}, \C, \Hbb_-, \Hbb_-)$ & $\C\otimes\Hbb$ & Obstruction~3 (Jordan) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Emergent hyperdual detectors, characteristic-2 threshold engine, and complex pinch radar}
+
+\begin{theorem}[Emergent hyperdual synthesis in $(s,r)$ and $(a,b)$ and elliptic Whitney-inflection detector; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{thm:emergent-hyperdual}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Emergent $(s,r)$ KL-curvature synthesis.)} Assigning disjoint ordinary duals $\tilde{s} = s+\varepsilon_1 \in \Dbb_{\varepsilon_1}$, $\tilde{r} = \nu + q + \varepsilon_2 \in \Dbb_{\varepsilon_2}$ with pure natural operands $(a,b) \in \N_{\ge 1}^2$ ($\Phi'_{s,q}(u) \neq 0$) synthesizes $H_{\tilde{s},\tilde{r}}^{(\nu)}(a,b) \in \Dbb^{\otimes 2}$ whose emergent cross-channel extracts the exact mixed KL sensitivity:
+  \begin{equation}\label{eq:sr-mixed}
+    \begin{aligned}
+      [\varepsilon_1\varepsilon_2]\,H_{s+\varepsilon_1, r+\varepsilon_2}^{(\nu)}(a,b) &= \partial_s\partial_r u = -\frac{1}{\Phi'_{s,q}(u)}\Bigl(\partial_s\partial_q G_\nu + \partial_s\Phi'_{s,q}(u)\,\partial_r u \\
+      &\qquad + \partial_q\Phi'_{s,q}(u)\,\partial_s u + \Phi''_{s,q}(u)\,\partial_s u\,\partial_r u\Bigr).
+    \end{aligned}
+  \end{equation}
+  \item \emph{(Emergent $(a,b)$ mixed Hessians and exact elliptic Whitney-inflection detector.)} Assigning disjoint dual operands $a+\varepsilon_1 \in \Dbb_{\varepsilon_1}$, $b+\varepsilon_2 \in \Dbb_{\varepsilon_2}$ at scalar $(s, r)$ yields
+  \begin{equation}\label{eq:ab-mixed}
+    \begin{aligned}
+      [\varepsilon_1\varepsilon_2]\,A_{s,q}(a+\varepsilon_1, b+\varepsilon_2) &= -\frac{\Phi''_{s,q}(u)\Phi'_{s,q}(a)\Phi'_{s,q}(b)}{(\Phi'_{s,q}(u))^3}, \\
+      [\varepsilon_1\varepsilon_2]\,M_{s,q}(a+\varepsilon_1, b+\varepsilon_2) &= \frac{\Phi'_{s,q}(a)}{\Phi'_{s,q}(u)}\!\left(1 - \frac{\Phi_{s,q}(u)\Phi''_{s,q}(u)}{(\Phi'_{s,q}(u))^2}\right).
+    \end{aligned}
+  \end{equation}
+  On the elliptic master space $\Mfive(\tau)$ ($I = (0, 2\omega_1)$, $\Phi'_{s,q;\tau}(x) = F_{s,q}(\wp(x)) > 0$), since $\Phi''_{s,q;\tau}(u)$ vanishes uniquely at the $2$-torsion half-period $u = \omega_1$, the emergent $\varepsilon_1\varepsilon_2$ channel is an exact algebraic Whitney-inflection detector:
+  \begin{equation}\label{eq:ell-inflect-det}
+    [\varepsilon_1\varepsilon_2]\,A_{s,q;\tau}(a+\varepsilon_1, b+\varepsilon_2) \;\begin{cases} > 0, & u \in (0, \omega_1), \\ = 0, & u = \omega_1, \\ < 0, & u \in (\omega_1, 2\omega_1). \end{cases}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding $G_\nu(s+\varepsilon_1, q+\varepsilon_2, u + u_1\varepsilon_1 + u_2\varepsilon_2 + u_{12}\varepsilon_1\varepsilon_2) = 0$ in $\Dbb^{\otimes 2}$ yields~\eqref{eq:sr-mixed}. Expanding $\Phi(\tilde{u}) = \Phi(a+\varepsilon_1) + \Phi(b+\varepsilon_2)$ (zero $\varepsilon_1\varepsilon_2$ input term) and $\Phi(\tilde{u}) = (b+\varepsilon_2)\Phi(a+\varepsilon_1)$ (input term $+\Phi'(a)\varepsilon_1\varepsilon_2$) yields~\eqref{eq:ab-mixed} (\texttt{SymPy}). On $I = (0, 2\omega_1)$, $\wp' < 0$ on $(0,\omega_1)$, $\wp'(\omega_1) = 0$, and $\wp' > 0$ on $(\omega_1, 2\omega_1)$ yield~\eqref{eq:ell-inflect-det} (verified to $3.79\times 10^{-43}$ on $(s,r)$ across $s \in \{-1,0,\frac{1}{2},1\}$ and to $1.57\times 10^{-60}$ at $\tau = 1.3i$, $4.78\times 10^{-60}$ at $\tau = \frac{1}{2}+0.9i$ \ep{NUMERICAL}).
+\end{proof}
+
+\begin{theorem}[Hyperdual and characteristic-2 jet multi-threshold Boolean logic computer; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{thm:hyperdual-threshold}
+Let $n, k \ge 1$, let $x \in \Bbbset^n = \{0,1\}^n$ have Hamming weight $w := |x|$, and let $\Thr_j^n(x) := \ind[w \ge j]$. Let $F_{n,q}(x)$ be the $s = -1$ zero-centered $n$-ary Strip-$1$ fold $u_1 := x_1$, $u_j := u_{j-1} + x_j + q u_{j-1} x_j$ (Paper~12 \cite{louderback-paper12}).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{($k$-hyperdual multi-threshold synthesis in $\Dbb^{\otimes k}$.)} At $\tilde{q} := -1 + \sum_{j=1}^k \varepsilon_j \in \Dbb^{\otimes k}$, a single algebraic pass computes simultaneously all thresholds through level $k+1$ with zero division:
+  \begin{equation}\label{eq:hyperdual-thr}
+    F_{n,\, -1 + \varepsilon_1 + \cdots + \varepsilon_k}(x) = \sum_{m=0}^{\min(k, n-1)} m!\,\Thr_{m+1}^n(x) \sum_{\substack{I \subseteq [k] \\ |I| = m}} \varepsilon_I \in \Dbb^{\otimes k}.
+  \end{equation}
+  In particular, for odd $n = 2k+1$, $\frac{1}{k!}[\varepsilon_1\cdots\varepsilon_k]\,F_{2k+1, \tilde{q}}(x) \equiv \Maj_{2k+1}(x)$ (at $k=2, n=5$: one $\Dbb^{\otimes 2}$ pass computes $\OR_5, \Thr_2^5, \Maj_5$ across all $32$ inputs; at $k=3, n=7$: one $\Dbb^{\otimes 3}$ pass computes $\OR_7, \dots, \Maj_7$ across all $128$ inputs).
+  \item \emph{(Exponential dimension compression and characteristic-$2$ native evaluation in $\Jbb_k(\Ftwo)$.)} Compressing along $\Dbb^{\otimes k} \twoheadrightarrow \Jbb_k(R) := R[\varepsilon]/(\varepsilon^{k+1})$ ($\varepsilon_j \mapsto \varepsilon$, dimension $k+1$ vs.\ $2^k$) eliminates all $m!$ factors and holds over \emph{every} commutative unital ring $R$---including $\Z$ and $\Ftwo$ (where $-1 \equiv 1$, $\tilde{q} = 1 + \varepsilon \in \Ftwo[\varepsilon]/(\varepsilon^{k+1})$):
+  \begin{equation}\label{eq:jet-char2-thr}
+    F_{n,\, -1 + \varepsilon}(x) = \sum_{m=0}^{\min(k, n-1)} \Thr_{m+1}^n(x)\,\varepsilon^m \in \Jbb_k(R).
+  \end{equation}
+  Setting $k = n-1$ computes all $n$ threshold gates $\Thr_1^n, \dots, \Thr_n^n$ in one algebraic pass natively over $\Ftwo[\varepsilon]/(\varepsilon^n)$!
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In any commutative unital ring $\Acal$ with nilpotent $\eta$ ($\eta^{k+1} = 0$), induction on $j$ gives $1 + (-1+\eta)u_j = \prod_{i=1}^j (1 + (-1+\eta)x_i)$, so $(-1+\eta)F_{n,-1+\eta}(x) = \eta^w - 1 = (\eta - 1)\sum_{m=0}^{w-1} \eta^m$. Because $\eta - 1 = -(1-\eta)$ is a unit in $\Acal$ with inverse $-\sum_{j=0}^k \eta^j$, cancelling $\eta - 1$ gives $F_{n,-1+\eta}(x) = \sum_{m=0}^{\min(k,n-1)} \Thr_{m+1}^n(x)\,\eta^m$ identically in all characteristics (formally machine-checked in Lean~4 as \lean{schaeferPoly\_eval\_nilpotent\_jet} and \lean{schaeferPoly\_char2\_threshold}; Section~\ref{sec:formal-open}). Taking $\eta = \sum_{j=1}^k \varepsilon_j \in \Dbb^{\otimes k}$ gives $\eta^m = m!\sum_{|I|=m}\varepsilon_I$ and~\eqref{eq:hyperdual-thr}; taking $\eta = \varepsilon \in \Jbb_k(R)$ gives~\eqref{eq:jet-char2-thr} (exhaustively verified over all $32$ inputs at $n=5$ and $128$ inputs at $n=7$).
+\end{proof}
+
+\begin{theorem}[Complex operands $\times$ hyperdual rank: universal residue-$-1$ pinch radar; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{thm:pinch-radar}
+On Construction~A ($s = +1$), let $(a, b) \in \C_-^2$ and $\tilde{q} = q + \varepsilon_1 + \varepsilon_2 \in \Dbb^{\otimes 2}$ away from $\Phi'_q(u) = 0$ and $\lociA^{\C}$ ($u \neq a+b$), giving $A_{1,\tilde{q}}(a,b) = u(q) + u'(q)(\varepsilon_1+\varepsilon_2) + u''(q)\varepsilon_1\varepsilon_2 \in \C\otimes\Dbb^{\otimes 2}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Exact hyperdual pinch ratio.)} The nilpotent channels satisfy $[\varepsilon_1]u = \frac{u-a-b}{q\Phi'_q(u)}$ and
+  \begin{equation}\label{eq:Rpinch-def}
+    \Rpinch(q; a, b) := \frac{[\varepsilon_1\varepsilon_2]\,u}{([\varepsilon_1]\,u)^2} = \frac{q}{u^2\Phi'_q(u)} - \frac{2q(1-u)}{u(u-a-b)}.
+  \end{equation}
+  \item \emph{(Universal residue $-1$ and single-pass branch-point radar.)} Approaching any simple complex Lambert-$\W$ pinch $(q_*, u_*)$ with $u_* = -q_*/(1-q_*) \neq a+b$, $\Rpinch$ has a simple pole at $u = u_*$ with universal residue $-1$:
+  \begin{equation}\label{eq:Rpinch-res}
+    \begin{aligned}
+      \Rpinch(q; a, b) &= -\frac{1}{u - u_*} + O(1), \\
+      \bigl|[\varepsilon_1]u\bigr| &= \Theta(|\Delta q|^{-1/2}), \qquad \bigl|[\varepsilon_1\varepsilon_2]u\bigr| = \Theta(|\Delta q|^{-3/2}),
+    \end{aligned}
+  \end{equation}
+  and a single $\C\otimes\Dbb^{\otimes 2}$ evaluation yields the algebraic pinch radar:
+  \begin{equation}\label{eq:pinch-radar}
+    \hat{u}_* := u + \frac{([\varepsilon_1]u)^2}{[\varepsilon_1\varepsilon_2]u} = u_* + O(|\Delta q|), \qquad \hat{q}_* := q + \frac{[\varepsilon_1]u}{2[\varepsilon_1\varepsilon_2]u} = q_* + O(|\Delta q|^{3/2}).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating $G(q, u) = (1-q)(u-a-b) + q\ln(u/(ab)) = 0$ twice using $G_{qq} \equiv 0$, $G_{qu} = u^{-1}-1$, $G_{uu} = -q u^{-2}$, and $G_q = -(u-a-b)/q$ yields~\eqref{eq:Rpinch-def} (\texttt{SymPy}). Near $u = u_* = -q/(1-q)$, $\Phi'_q(u) = -\frac{q}{u_* u}(u - u_*)$, so $\frac{q}{u^2\Phi'_q(u)} = -\frac{1}{u-u_*} + O(1)$, while $u(q) = u_* + c_1 \Delta q^{1/2} + c_2\Delta q + O(\Delta q^{3/2})$ yields~\eqref{eq:Rpinch-res}--\eqref{eq:pinch-radar} (verified at $\Delta q = 10^{-14}$ on both the Clifford-torus pinch $q_* = e/(e+2)$ and the non-real complex $S^3$ symmetric pinch $q_* = 0.64297393\ldots$ of Paper~11 \cite{louderback-paper11} to radar accuracy $|\hat{q}_* - q_*| \le 4.77 \times 10^{-21}$ \ep{NUMERICAL}).
+\end{proof}
+
+\subsection{Complex rank \texorpdfstring{$\times$}{x} natural operands, mixed-domain obstructions, and 9-persona Hasse architecture}
+
+\begin{theorem}[Complex rank $\times$ natural operands across $s \in \{-1, 0, +1\}$; \ep{PROVED} + \ep{NULL}]\label{thm:complex-rank-nat}
+Fix $(a, b) \in \N_{\ge 1}^2$ and let $r = \nu + q \in \C$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{($s = -1$: circle-root theorem and $\Z[i]$ closure.)} On Strip~$2$, $q \mapsto M_{-1,q}^{\mathrm{zero}}(a,b)$ is an entire polynomial of degree $b-1$ whose $b-1$ simple zeros $q_k(a,b) = (e^{2\pi i k/b} - 1)/a$ ($k=1,\dots,b-1$) lie on the circle $|q + \frac{1}{a}| = \frac{1}{a}$. Both $A_{-1,q}^{(0)}$ and $M_{-1,q}^{\mathrm{zero}}$ close strictly in $\Z[i]$ for all $q \in \Z[i]$ and $(a,b) \in \N_0^2$ (contrasting $s = +1$'s Eisenstein/Gaussian exclusion $D(a,b)\cap\Z[i] = \{1\}$ of Paper~8 \cite{louderback-paper8}).
+  \item \emph{($s = 0$: vertical branch-point lattice.)} For $a \neq b$, $A_{0,q}^{(0)}(a,b) = (a^{1-q}+b^{1-q})^{1/(1-q)}$ has an essential singularity at $q = 1$ and vertical branch lattice $q_k^{(s=0)}(a,b) = 1 + i(2k+1)\pi/\ln(b/a)$ ($k \in \Z$).
+  \item \emph{($s = +1$: global singularity classification \ep{NULL} and exact branch-point tower.)} Off $\lociA$, $u(q) = A_{1,q}(a,b)$ has zero finite poles in $\C \setminus \{0, 1\}$ (\ep{NULL}); at $q = 1$, $u_0(q)$ is holomorphic ($u_0(1) = ab$) while every non-principal sheet $k \neq 0$ has a logarithmic pole; $q = 0$ is an essential accumulation point of the closed-form branch-point tower
+  \begin{equation}\label{eq:branch-tower}
+    \alpha_k(a,b) = \frac{1}{a+b}\,W_k\!\left(-\frac{a+b}{e\,ab}\right), \quad q_k(a,b) = \frac{a+b}{(a+b) + W_k\!\left(-\frac{a+b}{e\,ab}\right)} \quad (k \in \Z).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Dividing $(1+qa)^b - 1 = 0$ by $q$ removes $k=0$ and leaves $q_k = (e^{2\pi i k/b} - 1)/a$.
+(ii) Solving $(b/a)^{1-q} = -1$ gives $q_k^{(s=0)}$.
+(iii) For $q \in \C\setminus\{0,1\}$, $\alpha = (1-q)/q \in \C^\times$ is finite, so $|\alpha u + \ln u| \to \infty$ as $|u| \to \infty$ rules out finite poles; as $\alpha \to 0$, $W_0(\alpha ab e^{\alpha(a+b)})/\alpha \to ab$ while $W_k \sim \ln\alpha + 2\pi ik$ ($k \neq 0$). Multiplying $\alpha ab e^{\alpha(a+b)} = -e^{-1}$ by $(a+b)/(ab)$ yields~\eqref{eq:branch-tower}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Certified $s=+1$ complex-rank branch points $q_k(2,3)$ from~\eqref{eq:branch-tower} (\ep{NUMERICAL}; 60-dps residual $\le 3.11\times 10^{-61}$).}\label{tab:branch-23}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Sheet $k$ & Type & Exact branch point $q_k(2, 3)$ \\
+\midrule
+$k = 0$ & Real ($>1$) & $+1.1138504471432222409346595043533088\ldots$ \\
+$k = -1$ & Real ($>1$) & $+1.5295428125956579025222599630464521\ldots$ \\
+$k = +1, -2$ & Primary complex pair & $+0.14769385161979497821\ldots \mp 0.63794415397808169794\ldots\,i$ \\
+$k = +2, -3$ & Secondary complex pair & $+0.02972840209883102892\ldots \mp 0.35811566621115947705\ldots\,i$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Exact classification of mixed-domain obstructions \ep{NULL}; \ep{PROVED} + \ep{CITED} + \ep{NULL}]\label{thm:mixed-obstructions}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Obstruction~1: zero-divisor failure and Weil unit guard \ep{NULL}.)} At $s = -1$, forward evaluation on $a = \varepsilon\dot{a} \in (\varepsilon) \subset \Dbb$ succeeds, yet dual rank inversion fails because $\tilde{a}\tilde{b} \in (\varepsilon)$ annihilates $\dot{q}$ via $\varepsilon^2 = 0$; likewise on $\lociA$ at $s = +1$, $(a, b) = (2+\varepsilon\dot{a}, 2+\varepsilon\dot{b})$ collapses every $\dot{q} \in \R$ to the same output $4 + \varepsilon\frac{4-2q_0}{4-3q_0}(\dot{a}+\dot{b})$ (certified in Lean~4 as \lean{dual\_drift\_two\_two}; Section~\ref{sec:formal-open}). Generally, unique lifting over $\Wcal = \mathbb{K} \oplus \mathfrak{m}$ holds iff $\Phi'_{s_0, q_0}(u_0) \in \mathbb{K}^\times$.
+  \item \emph{(Obstruction~2: unconditional branch-cut escape $\R \to \C$ for $a \in \Z_{<0}$ \ep{NULL}.)} At $s = +1$, $q \in (0,1)$, $\alpha = (1-q)/q > 0$, $a < 0 < b$, a real solution to $u e^{\alpha u} = ab e^{\alpha(a+b)} < 0$ exists iff $\alpha|a|b e^{\alpha(a+b)} \le e^{-1}$. Whenever
+  \begin{equation}\label{eq:escape-threshold}
+    \alpha\,|a|\,b\,e^{\alpha(a+b)} > e^{-1}
+  \end{equation}
+  (e.g.\ $a = -1, b = 2, q = \frac{1}{2}$, where $2e > e^{-1}$ forces $u = 0.907516 + 1.997283\,i$), no real solution exists on \emph{any} branch of $\ln$. At $s = 0$, $A_{0,1/2}^{(0)}(-1, 1) = 2i \in i\R^\times$.
+  \item \emph{(Obstruction~3: non-commutative and non-associative quaternionic defects \ep{NULL}.)} For internal $q \in \C_{\bi} \subset \Hbb$ and $(a, b, c) \in \Hbb^3$, the left-rank $s=-1$ fold $a \oplus_q^L b := a+b+qab$ obeys exact commutator and associator defects
+  \begin{equation}\label{eq:quat-assoc}
+    (a \oplus_q^L b) - (b \oplus_q^L a) = q[a, b], \qquad (a \oplus_q^L b) \oplus_q^L c - a \oplus_q^L (b \oplus_q^L c) = q[q, a]bc,
+  \end{equation}
+  commuting iff $a, b$ share a complex slice $\C_{\bn} \subset \Hbb$ (or $q=0$) and associating iff $[q, a] = 0$. At $s = +1$ in $\C\otimes\Hbb \cong M_2(\C)$, non-commuting operands spawn the Jordan-block locus $q_{\mathrm{Jord}}^\pm(a,b)$ of Paper~8 \cite{louderback-paper8} \ep{CITED}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The Jacobian of $\Phi$ on $\operatorname{gr}\Wcal$ is multiplication by $\Phi'_{s_0, q_0}(u_0)$, invertible iff $\Phi'_{s_0, q_0}(u_0) \in \mathbb{K}^\times$.
+(ii) Since $\inf_{u\in\R} u e^{\alpha u} = -(\alpha e)^{-1}$, inequality~\eqref{eq:escape-threshold} forbids real roots unconditionally.
+(iii) Direct expansion in associative $\Hbb$ yields $(a+b+qab)+c+q(a+b+qab)c - [a+(b+c+qbc)+qa(b+c+qbc)] = q(qa-aq)bc = q[q,a]bc$ (verified to $6.32\times 10^{-61}$ \ep{NUMERICAL}).
+\end{proof}
+
+Varying the heterogeneous type signature $(S_s, S_r, S_a, S_b)$ turns the single collapsed $5$D space $\Mfive$ into nine distinct computational personas ordered by minimal output inclusion $S_u^{\min}$ (forming the Hasse poset rooted at $\Bbbset \subset \N_0 \subset \Z \subset \Q \subset \Qbar\cap\R \subset \R_{\mathrm{trans}} \subset \C$ with nilpotent branches $\Bbbset, \Fp \to \Jbb_k(\Ftwo) \to \Dbb^{\otimes 2} \to \C\otimes\Dbb^{\otimes 2}$ and quaternionic branch $\C \to \C\otimes\Hbb$), summarized in Table~\ref{tab:9-personas}.
+
+\begin{table}[ht]
+\centering
+\caption{The nine computational personas of $\Mfive$ induced by heterogeneous domain selection.}\label{tab:9-personas}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Persona & Input $(S_s, S_r, S_a, S_b)$ & $S_u^{\min}$ & Emergent capability \\
+\midrule
+1. Modular / Integer & $(\{-1\}, \Z/\Fp, \Z/\Fp, \N_0)$ & $\Z, \Fp$ & Division-free polynomial arith.\ ($\forall p$) \\
+2. Threshold Circuit & $(\{-1\}, \Dbb^{\otimes k}/\Jbb_k(\Ftwo), \Bbbset^n)$ & $\Dbb^{\otimes k}, \Jbb_k(\Ftwo)$ & One-pass $\OR_n..\Maj_{2k+1}$ in $\operatorname{char} 2$ \\
+3. Radical Engine & $(\{0\}, \Q\setminus\Z, \N_{\ge 1}, \N_{\ge 1})$ & $\Qbar\cap\Rpos$ & Purely algebraic radical extensions \\
+4. Transcendental & $(\{+1\}, \Q\setminus\Z, \N_{\ge 1}, \N_{\ge 1})$ & $\R\setminus\Qbar$ & Hermite--Lindemann off $(2,2), b=1$ \\
+5. Riemann Surface & $(\{+1\}, \C, \N_{\ge 1}, \N_{\ge 1})$ & $\C$ & Infinite Lambert-$\W$ branch tower \\
+6. KL-Curvature & $(\Dbb_{\varepsilon_1}, \Dbb_{\varepsilon_2}, \N_{\ge 1}, \N_{\ge 1})$ & $\Dbb^{\otimes 2}$ & Single-pass $\partial_s\partial_r u$ coupling to $\DKL$ \\
+7. Inflection Det. & $(\Z, \R, \Dbb_{\varepsilon_1}, \Dbb_{\varepsilon_2})$ & $\Dbb^{\otimes 2}$ & Exact algebraic zero iff $u = \omega_1$ \\
+8. Pinch Radar & $(\{+1\}, \Dbb^{\otimes 2}, \C_-, \C_-)$ & $\C\otimes\Dbb^{\otimes 2}$ & Residue-$-1$ estimator $(\hat{u}_*, \hat{q}_*)$ \\
+9. Non-Commutative & $(\{\pm 1\}, \C, \Hbb_-, \Hbb_-)$ & $\C\otimes\Hbb$ & Associator $q[q,a]bc$ \& Jordan locus \\
+\bottomrule
+\end{tabular}
+\end{table}

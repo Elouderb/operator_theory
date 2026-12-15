@@ -1,0 +1,324 @@
+\section{Higher-order 5D \texorpdfstring{$n$}{n}-jet bundles and self-encoding maps}\label{sec:jet-5d}
+
+In Paper~11 \cite{louderback-paper11}, extending every coordinate of $\Mfive = (s, u, r, a, b)$ by its first derivative ($n = 1$) via the dual-number Weil algebra $\Dbb = \R[\varepsilon]/(\varepsilon^2)$ realized the tangent bundle $\Mfive(\Dbb) \cong T\Mfive$ ($\dim \Mfiveamb(\Dbb) = 10$, $\dim \Hfour(\Dbb) = 8$). We now lift $\Mfiveamb$ and $\Hfour$ to arbitrary derivative order $n \ge 1$ using the Weil jet functor \cite{kolarmichorslovak1993}, construct three canonical self-encoding maps projecting $J^n\Hfour$ back into $\Hfour$, analyze their dynamical composition cocycle and pullback of the intrinsic $5$D contact form $\alpha_5^{(1)}$ of Paper~9 \cite{louderback-paper9}, and interpolate the discrete order $n \in \Z_{\ge 1}$ continuously to fractional order $\nu \in \Rpos$.
+
+Throughout this section we keep $\Mfiveamb \subset \R_s \times (0,\infty)_u \times (1,2)_r \times (0,\infty)_a \times (0,\infty)_b$ ($\dim = 5$) distinct from the Strip-$1$ hypersurface $\Hfour = \{G_1(z) = 0\}$ ($\dim = 4$). Our two benchmark slices are Construction~A ($s = +1$, canonical $\gamma = 1$), with $G_1^{(+1)}(u,r,a,b) = (2-r)(u-a-b) + (r-1)\ln(u/(ab))$, stationary locus $\lociA = \{a+b=ab\}$, Lambert-$\W$ poles $0 < f_-(a,b) := -W_0(-ab e^{-(a+b)}) < 1 < f_+(a,b) := -W_{-1}(-ab e^{-(a+b)}) < \infty$, denominator $D_{a,b}(y) := (a+b-y) + \ln(y/(ab))$, rank map $R_{a,b}(y) := 1 + (a+b-y)/D_{a,b}(y)$, and inverse $F_{a,b}(r) := A_{1,r-1}(a,b)$; and Box--Cox Picard ($s = -1$, $\gamma = 0$), with polynomialized constraint $G_1^{(-1,\mathrm{BC})} := u - (a+b-1) - (r-1)(a-1)(b-1) = 0$, stationary locus $\lociA^{\mathrm{BC}} = \{(a-1)(b-1) = 0\}$, and pole-free affine rank map $R_{a,b}^{(-1,\mathrm{BC})}(y) = 1 + (y - (a+b-1))/((a-1)(b-1))$.
+
+\subsection{Full \texorpdfstring{$n$}{n}-jet bundle \texorpdfstring{$J^n\Hfour$}{Jn H4}, \texorpdfstring{$n$}{n}-osculating collapse, and Fa\`a di Bruno obstruction}
+
+Fix $n \ge 1$. There are two distinct algebraic ways to attach $n$-th derivative data to every coordinate of $\Mfiveamb$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item the \emph{full $n$-jet prolongation} via the truncated polynomial Weil algebra $\Jbb_n := \R[\varepsilon]/(\varepsilon^{n+1})$ ($\dim_{\R} \Jbb_n = n+1$), storing $\tilde{z} = \sum_{k=0}^n \frac{\varepsilon^k}{k!} z^{(k)} \in J^n\Mfiveamb := \Mfiveamb(\Jbb_n) \subset \Jbb_n^5$ (ambient dimension $5(n+1)$); and
+  \item the \emph{pure $n$-th derivative ($n$-osculating) lift} storing only $(z, z^{(n)}) \in \R^{10}$, modeled on the degree-$n$ dual subalgebra $\Dosc{n} := \R[\eta]/(\eta^2) \hookrightarrow \Jbb_n$ ($\eta := \varepsilon^n/n!$, $\eta^2 = 0$).
+\end{enumerate}
+
+\begin{theorem}[Full $n$-jet prolongation $J^n\Hfour$, canonical $n$-osculating collapse $\Hfour(\Dosc{n}) \cong T\Hfour$, and Fa\`a di Bruno affine-torsor obstruction $\Bcal_n$; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:jet-5d-arch}
+Let $n \ge 1$ and let $\Hfour = \{G_1(z) = 0\} \subset \Mfiveamb$ with $\partial_u G_1(z) = \Phi'_{s,r-1}(u) > 0$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Full $n$-jet dimensions and lower-triangular submersion.)} The Weil constraint $G_1(\tilde{z}) = 0 \bmod \varepsilon^{n+1}$ expands into $n+1$ real scalar equations $G_1^{(k)}(z, \dots, z^{(k)}) = \frac{d^k}{dt^k}\big|_{t=0} G_1(z(t)) = 0$ ($0 \le k \le n$). Its $(n+1)\times(n+1)$ Jacobian with respect to $(u^{(0)}, \dots, u^{(n)})$ is strictly lower-triangular with constant nonzero diagonal $\Phi'_{s,r-1}(u) > 0$:
+  \begin{equation}\label{eq:jet5d-jac}
+    \det\!\left(\frac{\partial(G_1^{(0)}, G_1^{(1)}, \dots, G_1^{(n)})}{\partial(u^{(0)}, u^{(1)}, \dots, u^{(n)})}\right) = \bigl(\Phi'_{s,r-1}(u)\bigr)^{n+1} > 0.
+  \end{equation}
+  Hence $J^n\Hfour := \Hfour(\Jbb_n) \subset J^n\Mfiveamb$ is a globally smooth embedded submanifold of exact dimensions
+  \begin{equation}\label{eq:jet5d-dims}
+    \dim_{\R} J^n\Mfiveamb = 5(n+1), \qquad \codim J^n\Hfour = n+1, \qquad \dim_{\R} J^n\Hfour = 4(n+1),
+  \end{equation}
+  globally diffeomorphic to $J^n(\Omega_{\mathrm{in}})$ via the independent $n$-jet coordinates $(\tilde{s}, \tilde{r}, \tilde{a}, \tilde{b}) \in \Jbb_n^4$.
+
+  \item \emph{(Multivariate Fa\`a di Bruno prolongation and canonical $n$-osculating collapse.)} Along any smooth curve $z(t) \in \Hfour$,
+  \begin{equation}\label{eq:jet5d-fdb}
+    \frac{d^n}{dt^n} G_1\bigl(z(t)\bigr) = \sum_{j=1}^5 \partial_j G_1(z)\,z_j^{(n)} + \Bcal_n\bigl(z;\, z', \dots, z^{(n-1)}\bigr) = 0,
+  \end{equation}
+  where $\Bcal_1 \equiv 0$ and, for $n \ge 2$, $\Bcal_n$ sums over all set partitions $\pi = \{B_1,\dots,B_m\} \in \Pi(\{1,\dots,n\})$ with $m = |\pi| \ge 2$ blocks:
+  \begin{equation}\label{eq:jet5d-Bn}
+    \Bcal_n\bigl(z;\, z', \dots, z^{(n-1)}\bigr) = \sum_{m=2}^n \sum_{j_1,\dots,j_m=1}^5 \partial^m_{j_1\cdots j_m} G_1(z) \sum_{\substack{\pi \in \Pi(n)\\ |\pi| = m}} \prod_{\ell=1}^m z_{j_\ell}^{(|B_\ell|)}.
+  \end{equation}
+  On $n$-osculating curves ($z'(0) = \dots = z^{(n-1)}(0) = 0$, algebraically $\tilde{z} = z + \eta z^{(n)} \in \Mfiveamb(\Dosc{n})$), $\Bcal_n(z; 0, \dots, 0) \equiv 0$, so for \emph{every} integer $n \ge 1$ there is a canonical vector-bundle isomorphism
+  \begin{equation}\label{eq:jet5d-osc}
+    \Hfour(\Dosc{n}) = \bigl\{(z, z^{(n)}) \in \R^{10} : G_1(z) = 0,\; \nabla G_1(z)\cdot z^{(n)} = 0\bigr\} \;\cong\; T\Hfour
+  \end{equation}
+  ($\dim_{\mathrm{amb}} = 10$, $\dim \Hfour(\Dosc{n}) = 8$).
+
+  \item \emph{(Generic-curve decoupling obstruction \ep{NULL}, gauge invariance, and closed forms.)} For every $n \ge 2$ and generic curves ($z' \neq 0$), $\Bcal_n \neq 0$ identically; hence no $8$-dimensional submanifold of pure pairs $(z, z^{(n)}) \in \R^{10}$ captures generic $n$-th derivatives in $\Hfour$ independently of lower jets. Instead, $\pi^n_{n-1} : J^n\Hfour \to J^{n-1}\Hfour$ is an affine bundle (torsor) modeled on $\pi_{n-1,0}^* T\Hfour$ with vertical shift
+  \begin{equation}\label{eq:jet5d-shift}
+    \Delta u^{(n)}\bigl(z; z', \dots, z^{(n-1)}\bigr) := -\frac{\Bcal_n(z; z', \dots, z^{(n-1)})}{\Phi'_{s,r-1}(u)}.
+  \end{equation}
+  For any rescaled defining function $\widetilde{G}_1(z) = \mu(z) G_1(z)$ with $\mu(z) \neq 0$, $\Delta u^{(n)} = -\widetilde{\Bcal}_n / \partial_u \widetilde{G}_1$ is strictly gauge-invariant. On fixed-$s$ slices, $\Bcal_2$ and $\Bcal_3$ take the exact closed forms:
+  \begin{align}
+    \Bcal_2^{(-1,\mathrm{BC})} &= -2\bigl[(b-1) r' a' + (a-1) r' b' + (r-1) a' b'\bigr], \label{eq:B2-bc}\\
+    \Bcal_3^{(-1,\mathrm{BC})} &= -3\bigl[(b-1)(r' a'' + r'' a') + (a-1)(r' b'' + r'' b') \nonumber\\
+    &\qquad + (r-1)(a' b'' + a'' b')\bigr] - 6 r' a' b', \label{eq:B3-bc}\\
+    \Bcal_2^{(+1)} &= 2r'\!\left[\!\left(\tfrac{1}{u}-1\right)\!u' - \left(\tfrac{1}{a}-1\right)\!a' - \left(\tfrac{1}{b}-1\right)\!b'\right] \nonumber\\
+    &\quad - (r-1)\!\left[\frac{(u')^2}{u^2} - \frac{(a')^2}{a^2} - \frac{(b')^2}{b^2}\right], \label{eq:B2-ca}\\
+    \Bcal_3^{(+1)} &= 3r''\!\left[\!\left(\tfrac{1}{u}-1\right)\!u' - \left(\tfrac{1}{a}-1\right)\!a' - \left(\tfrac{1}{b}-1\right)\!b'\right] \nonumber\\
+    &\quad + 3r'\!\left[\!\left(\tfrac{1}{u}-1\right)\!u'' - \left(\tfrac{1}{a}-1\right)\!a'' - \left(\tfrac{1}{b}-1\right)\!b''\right] - 3r'\!\left[\frac{(u')^2}{u^2} - \frac{(a')^2}{a^2} - \frac{(b')^2}{b^2}\right] \nonumber\\
+    &\quad - 3(r-1)\!\left[\frac{u' u''}{u^2} - \frac{a' a''}{a^2} - \frac{b' b''}{b^2}\right] + 2(r-1)\!\left[\frac{(u')^3}{u^3} - \frac{(a')^3}{a^3} - \frac{(b')^3}{b^3}\right]. \label{eq:B3-ca}
+  \end{align}
+  In particular, at constant $(a, b)$, $\Bcal_n^{(-1,\mathrm{BC})} \equiv 0$ for all $n \ge 2$, whereas $\Bcal_2^{(+1)} = 2r'(\frac{1}{u}-1)u' - (r-1)(u'/u)^2 \neq 0$ generically.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) By induction on $k$, $G_1^{(k)}$ is affine linear in $u^{(k)}$ with coefficient $\partial_u G_1(z) = \Phi'_{s,r-1}(u) > 0$ and independent of $u^{(m)}$ for $m > k$, giving the lower-triangular Jacobian~\eqref{eq:jet5d-jac} and submanifold dimensions~\eqref{eq:jet5d-dims} (certified symbolically for $n=1,\dots,4$ in \code{verify\_jet\_self\_encoding\_5d.py}).
+(ii) Repeated differentiation of $G_1(z(t)) = 0$ yields~\eqref{eq:jet5d-fdb}--\eqref{eq:jet5d-Bn}. Every block $B_\ell$ of a partition with $|\pi| \ge 2$ satisfies $|B_\ell| \le n-1$; setting $z' = \dots = z^{(n-1)} = 0$ annihilates $\Bcal_n$ identically, establishing~\eqref{eq:jet5d-osc}.
+(iii) Along $G_1 = G_1' = \dots = G_1^{(n-1)} = 0$, Leibniz's rule gives $\frac{d^n}{dt^n}(\mu G_1) = \mu(z) G_1^{(n)}$, so $\widetilde{\Bcal}_n / \partial_u\widetilde{G}_1 = (\mu\Bcal_n)/(\mu\partial_u G_1) = \Bcal_n/\partial_u G_1$, proving intrinsic gauge invariance. Direct differentiation of $G_1^{(-1,\mathrm{BC})}$ and $G_1^{(+1)}$ gives~\eqref{eq:B2-bc}--\eqref{eq:B3-ca} (certified in \texttt{SymPy}).
+\end{proof}
+
+\begin{remark}[\ep{NUMERICAL}]
+Along the generic $s=+1$ test curve $r(t) = 1.35 + 0.4t - \frac{0.25}{2}t^2 + \frac{0.15}{6}t^3$, $a(t) = 2.5 + 0.3t + \frac{0.1}{2}t^2 - \frac{0.08}{6}t^3$, $b(t) = 0.7 - 0.12t + \frac{0.09}{2}t^2 + \frac{0.05}{6}t^3$, the obstructions $\Bcal_2 = 0.345496\ldots$ and $\Bcal_3 = -0.295609\ldots$ predict $u''(0)$ and $u'''(0)$ against $60$-digit Cauchy contour extraction to residuals $5.98 \times 10^{-59}$ and $1.14 \times 10^{-57}$.
+\end{remark}
+
+\subsection{Brouwer dimension rigidity versus three canonical self-encoding maps}
+
+We now establish the sharp topological impossibility wall for point-valued self-encodings alongside three canonical self-encoding constructions: Map~3 (lossless curve and $(n+1)$-scale Vandermonde embeddings), Map~1 (rank-absorption $\Rcal_n^{(h)}$), and Map~2 (Taylor-resummation $\Ecal_h$).
+
+\begin{theorem}[Brouwer dimension rigidity \ep{NULL} versus lossless curve and $(n+1)$-scale multipoint self-encoding; \ep{PROVED} + \ep{CITED} + \ep{NULL}]\label{thm:brouwer-map3}
+Let $n \ge 1$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Brouwer dimension rigidity \ep{NULL}.)} Because $\dim J^n\Hfour = 4(n+1) > 4$, $\dim J^n\Mfiveamb = 5(n+1) > 5$, and $\dim \Mfiveamb(\Dosc{n}) = 10 > 5$ ($\dim \Hfour(\Dosc{n}) = 8 > 4$), by Brouwer's Invariance of Domain \cite{brouwer1912} no continuous map $\Pi : J^n\Hfour \to \Hfour$, $J^n\Mfiveamb \to \Mfiveamb$, or $\Mfiveamb(\Dosc{n}) \to \Mfiveamb$ can be injective on any nonempty open set. Every smooth submersion $\Pi$ onto its target has smooth fibers of exact dimension $4n$ (for $J^n\Hfour \to \Hfour$), $5n$ (for $J^n\Mfiveamb \to \Mfiveamb$), or $4$ (resp.\ $5$) on $\Hfour(\Dosc{n})$ (resp.\ $\Mfiveamb(\Dosc{n})$).
+  \item \emph{(Map~3: lossless curve functor $\Ecal$ and $(n+1)$-scale Vandermonde embedding $\Ecal_{\bh}$.)} Write $\tilde{x}(t) := \sum_{k=0}^n \frac{t^k}{k!} x^{(k)}$ for $x \in \{s, r, a, b\}$. The $1$-parameter curve functor
+  \begin{equation}\label{eq:map3-curve}
+    \begin{aligned}
+      \Ecal &: J^n\Hfour \hookrightarrow C^\omega\bigl((-\delta,\delta), \Hfour\bigr), \\
+      \Ecal(\tilde{z})(t) &:= \Bigl(\tilde{s}(t),\, A_{\tilde{s}(t),\tilde{r}(t)-1}\bigl(\tilde{a}(t),\tilde{b}(t)\bigr),\, \tilde{r}(t),\, \tilde{a}(t),\, \tilde{b}(t)\Bigr)
+    \end{aligned}
+  \end{equation}
+  is strictly injective (100\% lossless), satisfying $j^n_0(\Ecal(\tilde{z})) = \tilde{z}$ identically. Moreover, for any $n+1$ distinct sufficiently small evaluation scales $\bh = (h_0, \dots, h_n) \in (-\delta,\delta)^{n+1}$, the multipoint self-encoding map
+  \begin{equation}\label{eq:map3-multi}
+    \Ecal_{\bh} : J^n\Hfour \hookrightarrow (\Hfour)^{n+1}, \qquad \Ecal_{\bh}(\tilde{z}) := \bigl(\Ecal_{h_0}(\tilde{z}),\, \dots,\, \Ecal_{h_n}(\tilde{z})\bigr),
+  \end{equation}
+  is strictly injective ($\dim J^n\Hfour = 4(n+1) = \dim(\Hfour)^{n+1}$), with exact algebraic inverse obtained by $(n+1)\times(n+1)$ Vandermonde inversion $V(\bh)^{-1}$ ($V_{j,k} = h_j^k/k!$) on $(\tilde{s}, \tilde{r}, \tilde{a}, \tilde{b})$ followed by solving~\eqref{eq:jet5d-jac} for $\tilde{u}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If a continuous map $\Pi : M^m \to N^k$ ($m > k$) were injective on an open neighborhood $U \subset M$, choosing a closed $m$-ball $\overline{B}^m \subset U$ and an embedded open $k$-ball $B^k \subset B^m$ would yield a homeomorphism $\Pi|_{\overline{B}^m}$ onto its image; by Brouwer Invariance of Domain \cite{brouwer1912}, $\Pi(B^k)$ is open in $N$, forcing nearby points of $B^m \setminus B^k$ into $\Pi(B^k)$, a contradiction. Fiber dimensions follow from the Preimage Theorem.
+(ii) Setting $\hat{u}(t) := A_{\tilde{s}(t),\tilde{r}(t)-1}(\tilde{a}(t),\tilde{b}(t))$, uniqueness of the lower-triangular system~\eqref{eq:jet5d-jac} forces $\hat{u}^{(k)}(0) = u^{(k)}$ for $0 \le k \le n$, proving $j^n_0(\Ecal(\tilde{z})) = \tilde{z}$. Since $\det V(\bh) = (\prod_{k=0}^n k!)^{-1} \prod_{i<j}(h_j - h_i) \neq 0$, evaluating the degree-$\le n$ polynomials $(\tilde{s}, \tilde{r}, \tilde{a}, \tilde{b})$ at $h_0, \dots, h_n$ recovers all $4(n+1)$ jet coefficients uniquely (verified on $J^3\Hfour$ at $\bh = (-0.03, -0.01, 0.01, 0.03)$ to maximum error $1.238 \times 10^{-55}$ \ep{NUMERICAL}).
+\end{proof}
+
+Next, using the 5D rank-profile bijection of Paper~12 \cite{louderback-paper12}, we define \emph{Map~1 (Rank-Absorption)}: for $\tilde{z} \in J^n\Hfour$ and $h \in \R$, set $u_n(h) := \sum_{k=0}^n \frac{h^k}{k!} u^{(k)}$ (specializing to $u_{(n)}(h) := u + \frac{h^n}{n!} u^{(n)}$ on $\Hfour(\Dosc{n})$) and define
+\begin{equation}\label{eq:map1-def}
+  \Rcal_n^{(h)}(\tilde{z}) := \bigl(s,\, u_n(h),\, \reff(h),\, a,\, b\bigr) \in \Hfour,
+\end{equation}
+where $\reff(h)$ solves $G_1(s, u_n(h), \reff(h), a, b) = 0$; explicitly, $\reff^{(+1)}(h) = R_{a,b}(u_n(h))$ at $s = +1$ and $\reff^{(-1,\mathrm{BC})}(h) = r + \frac{1}{(a-1)(b-1)}\sum_{k=1}^n \frac{h^k}{k!} u^{(k)}$ at $s = -1$ Box--Cox.
+
+\begin{theorem}[Map~1: retraction, $4n$-dimensional fibers, parity horizon $\hcrit$, and logarithm-free rational $h$-expansion; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{thm:map1-rank-abs}
+Let $\tilde{z} \in J^n\Hfour$ lie off the stationary locus ($\lociA$ at $s = +1$; $\lociA^{\mathrm{BC}}$ at $s = -1$) and let $h \in \R$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Exact retraction and $4n$-dimensional affine-hyperplane fibers.)} On the zero-jet section $\iota : \Hfour \hookrightarrow J^n\Hfour$, $\Rcal_n^{(h)} \circ \iota = \mathrm{id}_{\Hfour}$ for all $h \in \R$ and $\Rcal_n^{(0)} = \pi_0$. For any regular target $z_* = (s_*, u_*, r_*, a_*, b_*) \in \Hfour$ and $h \neq 0$, in the local chart $(s, u, a, b;\, s^{(k)}, u^{(k)}, a^{(k)}, b^{(k)})_{k=1}^n$, the fiber $(\Rcal_n^{(h)})^{-1}(z_*)$ is the exact $4n$-dimensional product of the $n$-dimensional affine hyperplane $\{u + \sum_{k=1}^n \frac{h^k}{k!} u^{(k)} = u_*\}$ with $\R^{3n}$ at fixed $(s,a,b) = (s_*,a_*,b_*)$.
+  \item \emph{(Critical step-size horizon $\hcrit$ and odd/even $n$-osculating parity dichotomy.)} At $s = -1$ Box--Cox off $\lociA^{\mathrm{BC}}$, $\Rcal_n^{(h)}$ is globally smooth for all $h \in \R$ ($\hcrit = +\infty$). At $s = +1$ for $u \in (f_-(a,b), f_+(a,b))$, $\Rcal_n^{(h)}(\tilde{z})$ stays smooth until $u_n(h)$ hits a Lambert-$\W$ pole wall $f_\pm(a,b)$, defining $\hcrit(\tilde{z}) := \min\{|h| : u_n(h) \in \{f_-(a,b), f_+(a,b)\}\}$. On the $n$-osculating lift $\Hfour(\Dosc{n})$ with $u^{(n)} \neq 0$, $\hcrit$ obeys the exact parity dichotomy:
+  \begin{equation}\label{eq:hcrit-parity}
+    \hcrit^{\mathrm{osc}}(\tilde{z}) = \begin{cases}
+      \left(\dfrac{n!}{|u^{(n)}|}\,\min\bigl(f_+(a,b)-u,\, u-f_-(a,b)\bigr)\right)^{1/n}, & n \text{ odd (two-sided)}, \\[10pt]
+      \left(\dfrac{n!\,(f_+(a,b)-u)}{u^{(n)}}\right)^{1/n}, & n \text{ even},\; u^{(n)} > 0, \\[10pt]
+      \left(\dfrac{n!\,(u-f_-(a,b))}{|u^{(n)}|}\right)^{1/n}, & n \text{ even},\; u^{(n)} < 0.
+    \end{cases}
+  \end{equation}
+  \item \emph{(Completely logarithm-free rational $h$-expansion.)} At $s = +1$, set
+  \begin{equation}\label{eq:lambda-Du}
+    \begin{aligned}
+      \lambda(u, r, a, b) &:= R'_{a,b}(u) = -\frac{(r-1)\bigl((2-r)u + (r-1)\bigr)}{u(a+b-u)} = -\frac{(r-1)\Phi'_{1,r-1}(u)}{a+b-u}, \\
+      D_u &:= \partial_u + \lambda\,\partial_r.
+    \end{aligned}
+  \end{equation}
+  Then \emph{every} higher derivative $R_{a,b}^{(m)}(u) = D_u^{m-1}(\lambda) \in \Q(u, r, a, b)$ ($m \ge 1$) is purely rational (100\% logarithm-free); in particular,
+  \begin{equation}\label{eq:Rpp-closed}
+    R''_{a,b}(u) = D_u(\lambda) = \frac{(r-1)^2\bigl[(a+b-u) - 2u(u-1)\Phi'_{1,r-1}(u)\bigr]}{u^2(a+b-u)^2}.
+  \end{equation}
+  Hence $\reff^{(+1)}(h) = r + \sum_{k=1}^n c_k(\tilde{z}) h^k + O(h^{n+1})$ has purely rational coefficients ($c_1 = \lambda u'$, $c_2 = \frac{1}{2}(\lambda u'' + D_u(\lambda)(u')^2)$, $c_3 = \frac{1}{6}(\lambda u''' + 3 D_u(\lambda) u' u'' + D_u^2(\lambda)(u')^3)$), collapsing on $\Hfour(\Dosc{n})$ to $\reff^{\mathrm{osc}}(h) = r + \frac{\lambda}{n!} u^{(n)} h^n + \frac{D_u(\lambda)}{2(n!)^2}(u^{(n)})^2 h^{2n} + O(h^{3n})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Immediate from $u_n(h) = u$ on $\iota(\Hfour)$ and solving $G_1(\tilde{z}) = 0 \bmod \varepsilon^{n+1}$ uniquely for $\tilde{r}$ where $\partial_r G_1 \neq 0$.
+(ii) The real zeros of $D_{a,b}(y)$ are $0 < f_- < 1 < f_+ < \infty$ (Paper~10 \cite{louderback-paper10}). For $u_{(n)}(h) = u + \frac{h^n}{n!} u^{(n)}$, odd $n$ sweeps $\R$ symmetrically as $h$ varies, hitting the nearer of $f_\pm$, whereas even $n$ enforces $h^n \ge 0$, restricting the trajectory to one side of $u$ according to $\sgn(u^{(n)})$ and giving~\eqref{eq:hcrit-parity}.
+(iii) Inverting Paper~12's rational derivative transport law \cite{louderback-paper12} (certified in Lean~4 as \lean{R\_strip\_deriv\_log\_free} in Section~\ref{sec:formal-open}) gives $R'_{a,b}(u) = \lambda \in \Q(u,r,a,b)$. By the chain rule, $\frac{d}{du} Q(u, R_{a,b}(u)) = D_u Q$, so induction yields $R_{a,b}^{(m)}(u) = D_u^{m-1}(\lambda) \in \Q(u,r,a,b)$ for all $m \ge 1$. Direct rational simplification yields~\eqref{eq:Rpp-closed} (certified in \texttt{SymPy} through $m = 3$), and composition with $u_n(h)$ yields the expansion.
+\end{proof}
+
+\begin{remark}[\ep{NUMERICAL}]
+At $(a, b) = (4, \frac{1}{6})$, $r = 1.45$, $u = 2.94985060\ldots$ ($f_- = 0.01044442\ldots$, $f_+ = 6.43367818\ldots$), the coefficients $c_1, c_2, c_3$ match complex Cauchy extraction to $6.42 \times 10^{-61}$, $1.28 \times 10^{-59}$, and $6.53 \times 10^{-59}$. At $|u^{(n)}| = 2$ (where $u - f_- = 2.9394 < 3.4838 = f_+ - u$), the parity horizons are $\hcrit = 1.46970309094$ ($n=1$, hits $f_-$), $\hcrit = 1.86650142830$ ($n=2$, $u''=+2$, forced to hit $f_+$), $\hcrit = 1.71446965032$ ($n=2$, $u''=-2$, hits $f_-$), and $\hcrit = 2.06598399447$ ($n=3$, $u'''=+2$, hits $f_-$), with $\max |D_{a,b}(u_{(n)}(\hcrit))| = 3.92 \times 10^{-59}$.
+\end{remark}
+
+Now define \emph{Map~2 (Taylor-Resummation Retraction)} by evaluating the four independent jets $\tilde{s}(h)$, $\tilde{r}(h)$, $\tilde{a}(h)$, and $\tilde{b}(h)$ and re-projecting onto $\Hfour$:
+\begin{equation}\label{eq:map2-def}
+  \begin{aligned}
+    \Ecal_h(\tilde{z}) &:= \bigl(\tilde{s}(h),\, \hat{u}(h),\, \tilde{r}(h),\, \tilde{a}(h),\, \tilde{b}(h)\bigr) \in \Hfour, \\
+    \hat{u}(h) &:= A_{\tilde{s}(h), \tilde{r}(h)-1}\bigl(\tilde{a}(h), \tilde{b}(h)\bigr),
+  \end{aligned}
+\end{equation}
+and define the \emph{jet-commutation defect} $\delta_n(h) := \hat{u}(h) - u_n(h)$.
+
+\begin{theorem}[Map~2: exact $O(h^{n+1})$ jet-commutation defect, vanishing criteria, and projective limit; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{thm:map2-taylor-resum}
+Let $\tilde{z} \in J^n\Hfour$ ($n \ge 1$).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Exact leading defect law.)} For all sufficiently small $h$, $\delta_n(h)$ is governed directly by the $(n+1)$-th Fa\`a di Bruno obstruction $\Bcal_{n+1}$ of Theorem~\ref{thm:jet-5d-arch}:
+  \begin{equation}\label{eq:delta-n-law}
+    \delta_n(h) = \hat{u}(h) - u_n(h) = -\frac{\Bcal_{n+1}\bigl(z;\, z', \dots, z^{(n)}\bigr)}{(n+1)!\,\Phi'_{s,r-1}(u)}\,h^{n+1} + O(h^{n+2}).
+  \end{equation}
+  \item \emph{(Exact vanishing criteria.)} On fixed-$s$ Box--Cox ($s = -1$), $\deg(\tilde{r}) + \deg(\tilde{a}) + \deg(\tilde{b}) \le n \implies \delta_n(h) \equiv 0$ for all $h \in \R$. On fixed-$s$ Construction~A ($s = +1$, interior Strip~$1$), $\delta_n(h) \equiv 0$ holds identically whenever $(\tilde{a}, \tilde{b}) \equiv (a_0, b_0) \in \lociA$, whereas at constant $(a_0, b_0) \notin \lociA$, transcendence of $r \mapsto A_{1,r-1}(a_0, b_0)$ (Paper~10 \cite{louderback-paper10}) forces $\delta_n(h) \equiv 0 \iff \tilde{r}$ is constant.
+  \item \emph{(Projective limit $n \to \infty$ on $J^\infty\Hfour$.)} If $\tilde{z} \in J^\infty\Hfour$ is a convergent analytic jet on $|h| < R_0$ staying inside the Lambert-$\W$ pinch radius $R_{\mathrm{pinch}}$ of Paper~10 \cite{louderback-paper10}, then $\delta_\infty(h) := \lim_{n\to\infty} \delta_n(h) \equiv 0$ identically on $|h| < \min(R_0, R_{\mathrm{pinch}})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Because $G_1(\tilde{s}(t), \hat{u}(t), \tilde{r}(t), \tilde{a}(t), \tilde{b}(t)) \equiv 0$ and $\tilde{z} \in J^n\Hfour$, uniqueness of~\eqref{eq:jet5d-jac} forces $\hat{u}^{(k)}(0) = u^{(k)}$ for $0 \le k \le n$. Differentiating $G_1 = 0$ $(n+1)$ times at $t = 0$ via~\eqref{eq:jet5d-fdb} and noting that the degree-$\le n$ polynomials $\tilde{s}, \tilde{r}, \tilde{a}, \tilde{b}$ have vanishing $(n+1)$-th derivatives gives $\Phi'_{s,r-1}(u)\,\hat{u}^{(n+1)}(0) + \Bcal_{n+1}(z; z', \dots, z^{(n)}) = 0$, proving~\eqref{eq:delta-n-law} (certified in \texttt{SymPy} for $n=1,\dots,4$). Parts (ii) and (iii) follow directly from polynomial degree counting in $A_{-1,q}^{\mathrm{BC}}$, transcendence of $A_{1,q}$ off $\lociA$, and analytic Taylor convergence.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{60-digit verification of the exact $O(h^{n+1})$ jet-commutation defect law~\eqref{eq:delta-n-law} along a generic $3$-channel $s=+1$ jet (\ep{NUMERICAL}).}\label{tab:delta-n}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Jet order $n$ & Exact coeff.\ $c_{n+1} = -\frac{\Bcal_{n+1}}{(n+1)!\Phi'(u)}$ & Match to $\frac{\hat{u}^{(n+1)}(0)}{(n+1)!}$ & Probe ratio at $h=10^{-8}$ \\
+\midrule
+$n = 1$ ($O(h^2)$) & $-0.224431828052$ & $9.548 \times 10^{-60}$ & $1 + O(10^{-8})$ \\
+$n = 2$ ($O(h^3)$) & $+0.064008531036$ & $2.622 \times 10^{-58}$ & $1 + O(10^{-8})$ \\
+$n = 3$ ($O(h^4)$) & $+0.011496424881$ & $2.074 \times 10^{-57}$ & $1 + O(10^{-8})$ \\
+$n = 4$ ($O(h^5)$) & $-0.007419393974$ & $1.113 \times 10^{-56}$ & $1 + O(10^{-8})$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[\ep{NUMERICAL}]
+Table~\ref{tab:delta-n} records the $60$-digit match on the $4$-jet extending the remark after Theorem~\ref{thm:jet-5d-arch}; along $r(t) = 1.4 + 0.15\sin t$ at $h = 0.25$, $|\delta_n(h)|$ decays geometrically across $n = 2, 4, 8, 16, 32$ from $3.471 \times 10^{-5}$ to $1.380 \times 10^{-35}$, witnessing $\delta_\infty \equiv 0$.
+\end{remark}
+
+\subsection{Composition cocycle, non-abelian commutator, contact pullback, and fractional \texorpdfstring{$D^\nu$}{D-nu}}
+
+Holding $(s, a, b)$ fixed, lift Map~1 to the \emph{rank-transport flow}
+\[
+  \Phi_1^{(h)}(r, r') := \bigl(R_{a,b}(F_{a,b}(r) + h F'_{a,b}(r) r'),\, r'\bigr)
+\]
+(analogously $\Phi_{(n)}^{(h)}(r, r^{(n)})$ on $\Hfour(\Dosc{n})$ with step $h^n/n!$, and $\widetilde{\Phi}_n^{(h)}$ translating $r^{(j)} \mapsto \sum_{k=j}^n \frac{h^{k-j}}{(k-j)!} r^{(k)}$).
+
+\begin{theorem}[Composition cocycle, non-abelian commutator, Lie--Trotter renormalization, and zero-cocycle wall; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{thm:cocycle-trotter}
+Fix regular $(a, b)$ off the stationary locus, let $F(r) := A_{s,r-1}(a,b)$, $R := F^{-1}$, and define the rank-space Arrow--Pratt curvature $\kappa_F(r) := F''(r)/F'(r) = -R''(F(r))(F'(r))^2$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Exact abelian semigroup closure at $s = -1$ Box--Cox.)} Because $F'(r) \equiv (a-1)(b-1)$ and $\kappa_F \equiv 0$, $\Phi_1^{(h_1)} \circ \Phi_1^{(h_2)} = \Phi_1^{(h_1+h_2)}$ and $\widetilde{\Phi}_n^{(h_1)} \circ \widetilde{\Phi}_n^{(h_2)} = \widetilde{\Phi}_n^{(h_1+h_2)}$ identically for all $n \ge 1$ and $h_1, h_2 \in \R$.
+  \item \emph{(Exact $O(h_1 h_2)$ cocycle and $O(h_1 h_2(h_1-h_2))$ non-abelian commutator at $s = +1$.)} Wherever $F'' \neq 0$,
+  \begin{align}
+    \Bigl(\Phi_1^{(h_1)} \circ \Phi_1^{(h_2)} - \Phi_1^{(h_1+h_2)}\Bigr)_r &= +\frac{F''(r)}{F'(r)}\,(r')^2\,h_1 h_2 + O(|h|^3), \label{eq:cocycle}\\
+    \Bigl(\Phi_1^{(h_1)} \circ \Phi_1^{(h_2)} - \Phi_1^{(h_2)} \circ \Phi_1^{(h_1)}\Bigr)_r &= -\frac{1}{2}\!\left(\frac{F''}{F'}\right)'\!(r)\,(r')^3\,h_1 h_2(h_1 - h_2) + O(|h|^4). \label{eq:commutator}
+  \end{align}
+  On $\Hfour(\Dosc{n})$, the additive-$h^n$ cocycle of $\Phi_{(n)}^{(h)}$ carries the exact coefficient $+\kappa_F(r)(r^{(n)})^2 \cdot \frac{h_1^n h_2^n}{(n!)^2}$.
+  \item \emph{(Lie--Trotter $N$-step renormalization law and zero-cocycle inflection wall.)} Iterating $N$ steps of size $h/N$ eliminates the cocycle defect at exact $O(1/N)$ rate:
+  \begin{equation}\label{eq:lie-trotter}
+    \Bigl(\bigl(\Phi_1^{(h/N)}\bigr)^{\circ N}(r, r')\Bigr)_r = (r + h r') - \frac{h r'}{2N}\,\ln\!\left(\frac{F'(r + h r')}{F'(r)}\right) + O(N^{-2}).
+  \end{equation}
+  Off $\lociA$, the $O(h_1 h_2)$ cocycle vanishes identically along the algebraic zero-cocycle inflection wall $F''(r) = 0 \iff R''_{a,b}(u) = 0$, which by~\eqref{eq:Rpp-closed} is
+  \begin{equation}\label{eq:zero-cocycle-wall}
+    a + b - u = 2u(u-1)\Phi'_{1,r-1}(u) = 2(u-1)\bigl((2-r)u + (r-1)\bigr).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Immediate from $R^{(-1,\mathrm{BC})}(F^{(-1,\mathrm{BC})}(r) + h(a-1)(b-1)r') = r + hr'$.
+(ii) Differentiating $R(F(r)) = r$ gives $R'(F) = 1/F'$, $R''(F) = -F''/(F')^3$, and $R'''(F) = (3(F'')^2 - F' F''')/(F')^5$. Expanding $r_1(r,h) := R(F(r) + h F'(r) r') = r + hr' - \frac{1}{2}\kappa_F(r)(r')^2 h^2 + \frac{1}{6}\mu(r)(r')^3 h^3 + O(h^4)$ and composing $r_1(r_1(r, h_2), h_1)$ to degree~$3$ in $(h_1, h_2)$ yields~\eqref{eq:cocycle} and~\eqref{eq:commutator} (certified in \texttt{SymPy}).
+(iii) Summing local $O(\Delta h^2)$ errors $-\frac{1}{2}\kappa_F(r_k)(r')^2 (h/N)^2$ along $r_k = r + \frac{k}{N}hr' + O(N^{-1})$ produces the Riemann sum $-\frac{h^2(r')^2}{2N}\int_0^1 \kappa_F(r + \theta hr')\,d\theta + O(N^{-2}) = -\frac{hr'}{2N}\ln(F'(r+hr')/F'(r)) + O(N^{-2})$, proving~\eqref{eq:lie-trotter}. Equation~\eqref{eq:zero-cocycle-wall} follows directly from~\eqref{eq:Rpp-closed}.
+\end{proof}
+
+\begin{remark}[\ep{NUMERICAL}]
+At $(a, b) = (4, \frac{1}{6})$, $r = 1.45$, $r' = 0.6$, the cocycle and commutator ratios at $(h_1, h_2) = (10^{-7}, 2\times 10^{-7})$ equal $0.99999964$ and $1.0000003$; the Lie--Trotter $O(1/N)$ ratio at $h=0.2$ converges as $0.9995984 \to 0.9998998 \to 0.9999750$ across $N = 100, 400, 1600$; and at the inflection root $r_* = 1.68604456590528\ldots$ ($u_* = 1.88982962492866\ldots$) of~\eqref{eq:zero-cocycle-wall}, the cocycle drops from $O(10^{-14})$ to $5.75 \times 10^{-21}$.
+\end{remark}
+
+We next examine the pullback of the intrinsic $5$D vertical Strip-$1$ contact $1$-form of Paper~9 \cite{louderback-paper9},
+\begin{equation}\label{eq:alpha5-def}
+  \alpha_5^{(1)} := \Phi'_{s,r-1}(u)\,du - \Phi'_{s,r-1}(a)\,da - \Phi'_{s,r-1}(b)\,db,
+\end{equation}
+with Atiyah--Cartan connection components $\Acal_s(s,q,x) := \partial_s\ln\Phi'_{s,q}(x)$ and $\Acal_q(s,q,x) := \partial_q\ln\Phi'_{s,q}(x)$.
+
+\begin{theorem}[Pullback of $\alpha_5^{(1)}$: on-shell rank-drop \ep{NULL} versus off-shell ambient lift and shifted Martinet walls; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:contact-5d-pullback}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Rational $5$D contact volume and Martinet wall.)} On $\Mfiveamb$,
+  \begin{equation}\label{eq:contact-vol5}
+    \begin{aligned}
+      \alpha_5^{(1)} \wedge \bigl(d\alpha_5^{(1)}\bigr)^2 &= -2\,\Jcal(s, r-1;\, u, a, b)\,\Phi'_{s,r-1}(u)\Phi'_{s,r-1}(a)\Phi'_{s,r-1}(b) \\
+      &\quad \times ds \wedge dr \wedge du \wedge da \wedge db,
+    \end{aligned}
+  \end{equation}
+  where $\Jcal(s,q; u,a,b) := \det\!\begin{pmatrix} 1 & 1 & 1 \\ \Acal_s(u) & \Acal_s(a) & \Acal_s(b) \\ \Acal_q(u) & \Acal_q(a) & \Acal_q(b) \end{pmatrix}$ vanishes precisely on the Martinet locus $\Sigma_{\mathrm{Martinet}}^{(1)} = \{u=a\} \cup \{u=b\} \cup \{a=b\}$.
+  \item \emph{(On-shell rank-drop \ep{NULL} and class-$3$ Pfaffian pullback.)} For the on-shell map $\Rcal_n^{(h)} : J^n\Mfiveamb \to \Hfour \subset \Mfiveamb$ ($U := u_n(h)$, $R := \reff(s, U, a, b)$),
+  \begin{equation}\label{eq:beta-onshell}
+    \beta := \bigl(\Rcal_n^{(h)}\bigr)^*\alpha_5^{(1)} = \Delta_q^{(1)}\Phi(s, R, U, a, b)\,dR + \Delta_s^{(1)}\Phi(s, R, U, a, b)\,ds,
+  \end{equation}
+  where $\Delta_\alpha^{(1)}\Phi := \partial_\alpha\Phi(a) + \partial_\alpha\Phi(b) - \partial_\alpha\Phi(U)$. Consequently $\beta \wedge (d\beta)^2 \equiv 0$ identically everywhere on $J^n\Mfiveamb$ (contact rank drop \ep{NULL}), leaving a generically class-$3$ even-contact Pfaffian structure on $\Hfour$ that vanishes identically (Legendrian) on fixed-$(s, R)$ slices and lifted fixed-$s$ stationary loci $\widetilde{\lociA}$.
+  \item \emph{(Off-shell ambient lift $\widehat{\Rcal}_n^{(h)}$, cancellation Jacobian, and shifted Martinet/fold walls.)} Define the off-shell lift $\widehat{\Rcal}_n^{(h)}(\tilde{z}) := (s,\, u_n(h),\, r + \reff(s, u_n(h), a, b) - \reff(s, u, a, b),\, a,\, b)$ agreeing with $\Rcal_n^{(h)}$ on $J^n\Hfour$. Along any smooth $5$D jet section $\sigma : \Mfiveamb \to J^n\Mfiveamb$ ($u^{(k)} = \phi_k(s,u,r,a,b)$), the composition $F_\sigma := \widehat{\Rcal}_n^{(h)} \circ \sigma$ obeys exact cancellation of $R'(U)\partial_u U\partial_r U$:
+  \begin{equation}\label{eq:offshell-jac}
+    \det(DF_\sigma) = \partial_u U + R'_{s;a,b}(u)\,\partial_r U = 1 + \sum_{k=1}^n \frac{h^k}{k!}\,X_{\Hcal}(\phi_k), \qquad X_{\Hcal} := \partial_u + R'_{s;a,b}(u)\,\partial_r,
+  \end{equation}
+  so $F_\sigma^*(\alpha_5^{(1)} \wedge (d\alpha_5^{(1)})^2) = -2\det(DF_\sigma)\,\Jcal(s, R-1; U, a, b)\,\Phi'(U)\Phi'(a)\Phi'(b)\,vol_5$. Thus $F_\sigma^*\alpha_5^{(1)}$ remains a non-degenerate $5$D contact form if and only if $\sigma$ avoids two codimension-$1$ walls: the \emph{shifted Martinet wall} $\{u_n(h) = a\} \cup \{u_n(h) = b\} \cup \{a = b\}$ and the \emph{fold wall} $\{1 + \sum_{k=1}^n \frac{h^k}{k!} X_{\Hcal}(\phi_k) = 0\}$ (automatically avoided when $\phi_k$ are constant, where $\det DF_\sigma \equiv 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Full $120$-permutation exterior expansion using $d(\Phi'(x)\,dx) = (\Acal_s(x)\,ds + \Acal_q(x)\,dr) \wedge \Phi'(x)\,dx$ proves~\eqref{eq:contact-vol5} (certified in \texttt{SymPy}), and strict convexity $d^2\Acal_s/d\Acal_q^2 > 0$ (Paper~9 \cite{louderback-paper9}) identifies $\{\Jcal = 0\}$.
+(ii) On $\Hfour$, $0 = dG_1 = \alpha_5^{(1)} - \Delta_q^{(1)}\Phi\,dR - \Delta_s^{(1)}\Phi\,ds$ yields~\eqref{eq:beta-onshell}. Since $\beta \in \spann\{ds, dR\}$, $(d\beta)^2$ is proportional to $ds \wedge dR$, whence $\beta \wedge (d\beta)^2 \equiv 0$, while $\beta \wedge d\beta \neq 0$ generically.
+(iii) Since $(S, A, B) = (s, a, b)$, $\det(DF_\sigma)$ reduces to the $2\times 2$ block
+\[
+  \det\!\begin{pmatrix} 1 + R'(U)\partial_r U & R'(U)\partial_u U - R'(u) \\ \partial_r U & \partial_u U \end{pmatrix} = \partial_u U + R'(u)\partial_r U,
+\]
+giving~\eqref{eq:offshell-jac} (certified in \texttt{SymPy} on the full $5\times 5$ Jacobian; at $(a, b) = (4, \frac{1}{6})$, $u' \equiv 1$, $|\Jcal(h_M)| = 0.0$ at $h_M = a - u = 1.05014940\ldots$ \ep{NUMERICAL}).
+\end{proof}
+
+Finally, replacing $u^{(n)}/n!$ in Map~1 by $D^\nu u / \Gamma(\nu+1)$ defines the continuous-order self-encoding map $\Rcal_\nu^{(h)}$ via $u_\nu(h) := u + \frac{h^\nu}{\Gamma(\nu+1)} D^\nu u$ and $\reff(\nu, h) := R_{s;a,b}(u_\nu(h))$ for $\nu \in \Rpos$. Recall the Riemann--Liouville and Caputo fractional derivatives of order $\nu > 0$ ($m := \lceil \nu \rceil \in \Z_{\ge 1}$) \cite{podlubny1999,kilbas2006}:
+\begin{align*}
+  {}^{\mathrm{RL}} D_0^\nu f(t) &:= \frac{1}{\Gamma(m-\nu)}\frac{d^m}{dt^m}\int_0^t (t-\tau)^{m-\nu-1} f(\tau)\,d\tau, \\
+  {}^C D_0^\nu f(t) &:= \frac{1}{\Gamma(m-\nu)}\int_0^t (t-\tau)^{m-\nu-1} f^{(m)}(\tau)\,d\tau,
+\end{align*}
+related for $t > 0$ by the bridge identity ${}^{\mathrm{RL}} D_0^\nu f(t) = {}^C D_0^\nu f(t) + \sum_{k=0}^{m-1} \frac{f^{(k)}(0)}{\Gamma(k+1-\nu)} t^{k-\nu}$.
+
+\begin{theorem}[Continuous-$n$ fractional-$D^\nu$ interpolation, Caputo crossing jump \ep{NULL}, and Mittag--Leffler self-similarity; \ep{PROVED} + \ep{NULL}]\label{thm:fractional-ml}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Globally $C^\omega$ interpolation across all integer orders via Riemann--Liouville and Weyl $D^\nu$.)} For any $u(t) = \sum_{k=0}^\infty \frac{u^{(k)}(0)}{k!} t^k$ real-analytic on $[0, R)$ and any $t_0 \in (0, R)$,
+  \begin{equation}\label{eq:rl-series}
+    {}^{\mathrm{RL}} D_0^\nu u(t_0) = \sum_{k=0}^\infty \frac{u^{(k)}(0)}{\Gamma(k+1-\nu)}\,t_0^{k-\nu}
+  \end{equation}
+  is entire in $\nu \in \C$, recovering $u^{(n)}(t_0)$ at every $\nu = n \in \Z_{\ge 1}$. Thus $\nu \mapsto \Rcal_\nu^{(h)}(u; t_0)$ is globally $C^\omega$ across $\nu \in (0, \infty)$ inside the pole-free window $u_\nu(h) \in (f_-, f_+)$, smoothly interpolating $\Mfive(\Dbb)$ ($\nu=1$) through every $\Mfive(\Dosc{n})$. Likewise, Weyl's $D_{-\infty}^\nu(e^{\lambda t}) = \lambda^\nu e^{\lambda t}$ yields globally $C^\omega$ $u_\nu(h) = e^{\lambda t}(1 + (\lambda h)^\nu/\Gamma(\nu+1))$.
+  \item \emph{(Caputo integer-crossing jump \ep{NULL}.)} Across every integer $n \in \Z_{\ge 1}$ at $t_0 > 0$,
+  \begin{equation}\label{eq:caputo-jump}
+    \lim_{\nu \to n^-} {}^C D_0^\nu u(t_0) - \lim_{\nu \to n^+} {}^C D_0^\nu u(t_0) = u^{(n)}(0).
+  \end{equation}
+  Thus ${}^C D_0^\nu u(t_0)$ is continuous across $\nu = n$ iff $u^{(n)}(0) = 0$.
+  \item \emph{(Mittag--Leffler eigenfunction self-similarity and fractional horizon for all $\nu > 0$.)} For every $\nu \in (0, \infty)$ and $\lambda \in \C$, the Mittag--Leffler function $E_\nu(\lambda t^\nu) := \sum_{j=0}^\infty \frac{(\lambda t^\nu)^j}{\Gamma(j\nu+1)}$ satisfies ${}^C D_0^\nu E_\nu(\lambda t^\nu) = \lambda E_\nu(\lambda t^\nu)$ identically on $t > 0$. Feeding $u(t) = E_\nu(\lambda t^\nu)$ into $\Rcal_\nu^{(h)}$ produces exact $t$-independent multiplicative self-similarity:
+  \begin{equation}\label{eq:ml-selfsim}
+    u_\nu(h; t) = \Lambda_\nu(\lambda, h)\,E_\nu(\lambda t^\nu), \qquad \Lambda_\nu(\lambda, h) := 1 + \frac{\lambda h^\nu}{\Gamma(\nu+1)},
+  \end{equation}
+  recovering exact $n$-osculating curves $E_n(\lambda t^n)$ at every integer $\nu = n \ge 1$ ($E_1 = e^{\lambda t}$, $E_2 = \cosh(\sqrt{\lambda} t)$), obeying $E_\nu(\lambda h^\nu) - u_\nu(h; 0) = \frac{\lambda^2 h^{2\nu}}{\Gamma(2\nu+1)} + O(h^{3\nu})$, and admitting the smooth closed-form fractional Lambert-$\W$ horizon ($\lambda > 0$):
+  \begin{equation}\label{eq:ml-horizon}
+    \hcrit(\nu; t) = \left(\frac{\Gamma(\nu+1)}{\lambda}\left(\frac{f_+(a,b)}{E_\nu(\lambda t^\nu)} - 1\right)\right)^{1/\nu}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Analyticity gives $|u^{(k)}(0)| \le C k! r^{-k}$ ($r \in (t_0, R)$), and Stirling's formula gives $k!/|\Gamma(k+1-\nu)| \sim k^{\re\nu}$, proving uniform convergence of~\eqref{eq:rl-series} on compact subsets of $\C_\nu$; at $\nu = n$, $1/\Gamma(k+1-n)$ vanishes for $k < n$ and equals $1/(k-n)!$ for $k \ge n$.
+(ii) As $\nu \to n^-$ ($m=n$), all terms $k \le n-1$ of the bridge identity vanish; as $\nu \to n^+$ ($m=n+1$), the added $k=n$ term approaches $u^{(n)}(0)/\Gamma(1) = u^{(n)}(0)$, yielding~\eqref{eq:caputo-jump}.
+(iii) For $m = \lceil \nu \rceil$, ${}^C D_0^\nu(1) = 0$ and every $j \ge 1$ satisfies $j\nu \ge \nu > m-1$, so termwise differentiation and the Euler Beta integral give ${}^C D_0^\nu(t^{j\nu}/\Gamma(j\nu+1)) = t^{(j-1)\nu}/\Gamma((j-1)\nu+1)$, proving ${}^C D_0^\nu E_\nu(\lambda t^\nu) = \lambda E_\nu(\lambda t^\nu)$ for all $\nu > 0$ and yielding~\eqref{eq:ml-selfsim}--\eqref{eq:ml-horizon} directly.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{60-digit certification of Mittag--Leffler fractional self-similarity $E_\nu(0.35\,t^\nu)$ at $t=0.8$, $h=0.25$, $(a,b)=(6, \frac{1}{12})$, $f_+ = 8.97041\ldots$ (\ep{NUMERICAL}; max eigenfunction error $2.72\times 10^{-61}$, max horizon error $2.80\times 10^{-60}$).}\label{tab:fractional-ml}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Order $\nu$ & $E_\nu(0.35\cdot 0.8^\nu)$ & Base rank $r_0(\nu)$ & Absorbed $\reff(\nu, 0.25)$ & Horizon $\hcrit(\nu)$ \\
+\midrule
+$0.5$ & $1.480210150$ & $1.809204545$ & $1.773053250$ & $164.1701123$ \\
+$1.0$ ($\Dbb$) & $1.323129812$ & $1.830265541$ & $1.814603808$ & $16.51340470$ \\
+$1.5$ & $1.199152853$ & $1.848103631$ & $1.842286874$ & $8.461681471$ \\
+$2.0$ ($\Dosc{2}$) & $1.114106340$ & $1.861154156$ & $1.859237113$ & $6.347852730$ \\
+$2.5$ & $1.060621127$ & $1.869776776$ & $1.869203154$ & $5.495980203$ \\
+$3.0$ ($\Dosc{3}$) & $1.029911283$ & $1.874893593$ & $1.874735265$ & $5.093821969$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[\ep{NUMERICAL}]
+Table~\ref{tab:fractional-ml} displays six of the nine certified fractional orders $\nu \in [0.5, 3.0]$. Separately, on $u(t) = 2 + e^{0.4 t}$ at $t_0 = 0.7$, ${}^{\mathrm{RL}} D_0^n u(t_0)$ matches $u^{(n)}(t_0)$ for $n = 1,2,3$ to $1.56 \times 10^{-61}$, the bridge identity at $\nu = 1.35$ holds to $7.78 \times 10^{-62}$, and the Caputo jump across $\nu = 1$ matches $u'(0) = 0.4$ to $1.32 \times 10^{-21}$.
+\end{remark}

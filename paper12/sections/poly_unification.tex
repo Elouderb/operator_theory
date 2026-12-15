@@ -1,0 +1,223 @@
+\section{Continuous unification of the four polynomial encodings and the \texorpdfstring{$s = \pm 1$}{s = +/- 1} mirror wall}\label{sec:poly-unification}
+
+In Paper~10 \cite{louderback-paper10}, we established four universal encodings of an arbitrary degree-$d$ polynomial $P(x) = \sum_{k=0}^d c_k x^k$: \textbf{E1} ($s = -1$ matrix-rank traces $\Tr(W_P B_{d,Q}(x))$ and zero-weight nilpotent matrices $Q_P$), \textbf{E2} ($s = -1$ root-factorization $A_{-1,q}^{\mathrm{zero}}$-folds over $\C, \Hbb, \Obb$), \textbf{E3} (5D jet rank profiles $r_P^{(s)}(x) \in \Jbb_d$), and \textbf{E4} ($s = +1$ higher potential bases $\sum \beta_m(q)\Psi^{(m)}_{1,q}(y)$ inverted by unsigned Stirling-1 numbers). In this section we prove that E1--E4 form a single connected moduli chain inside $\Mfive$, linked by five explicit $C^\omega$ bridges while separated along naive shortcuts by three exact codimension-$1$ walls.
+
+\subsection{Exact \texorpdfstring{$\varepsilon$}{epsilon}-homotopy inside E1 and the spectral--Vieta bridge E1 \texorpdfstring{$\leftrightarrow$}{<->} E2}
+
+Encoding~E1 appeared in Paper~10 in two superficially distinct forms: a diagonal Hermitian trace over $d + 1$ distinct eigenvalues $q_0, \dots, q_d$ with Vandermonde weights $W_P$, versus a single nilpotent matrix entry with spectrum $\{0\}$. We first show that these are the $\varepsilon > 0$ and $\varepsilon = 0$ endpoints of a single polynomial-in-$\varepsilon$ matrix homotopy whose functional-calculus limit is literally the passage from Newton divided differences to Taylor derivatives.
+
+\begin{theorem}[Nilpotent-to-diagonal matrix homotopy and distributional limit; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{NUMERICAL}]\label{thm:nilp-diag-homotopy}
+Let $P(x) = \sum_{k=0}^d c_k x^k = \sum_{k=0}^d a_k (x - 1)^k \in \R_{\le d}[x]$ ($d \ge 1$) with normalized Taylor moments $m_k := a_k / \binom{d}{k}$ ($0 \le k \le d$). Fix any $d$ distinct nonzero real numbers $\lambda_2, \dots, \lambda_{d+1} \in \R \setminus \{0\}$ (setting $\lambda_1 := 0$), let $J(\varepsilon) := \diag(\varepsilon\lambda_2, \dots, \varepsilon\lambda_{d+1}) + N_d \in M_d(\R)$ ($N_d$ the $d \times d$ superdiagonal shift), and define $E_P := a_0 E_{1,1} + E_{d+1,1} \in M_{d+1}(\R)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Unique $\varepsilon$-polynomial matrix homotopy.)} For every $\varepsilon \in \R$, the column matrix $U(\varepsilon) := [\be_d, J(\varepsilon)\be_d, \dots, J(\varepsilon)^{d-1}\be_d]$ is anti-triangular with unit anti-diagonal ($\det U(\varepsilon) = (-1)^{d(d-1)/2}$). Hence there exists a unique polynomial vector $\bb(\varepsilon) = (b_1(\varepsilon), \dots, b_d(\varepsilon))^\top \in \R[\varepsilon]^d$ solving $U(\varepsilon)^\top \bb(\varepsilon) = (m_1, \dots, m_d)^\top$ such that
+  \begin{equation}\label{eq:Q-eps-homotopy}
+    Q(\varepsilon) := \begin{pmatrix}
+      0 & b_1(\varepsilon) & b_2(\varepsilon) & \cdots & b_d(\varepsilon) \\
+      0 & \varepsilon\lambda_2 & 1 & \cdots & 0 \\
+      \vdots & & \ddots & \ddots & \vdots \\
+      0 & & & \varepsilon\lambda_d & 1 \\
+      0 & 0 & 0 & \cdots & \varepsilon\lambda_{d+1}
+    \end{pmatrix} \in M_{d+1}(\R[\varepsilon])
+  \end{equation}
+  encodes $P(x)$ identically for all $\varepsilon \in [0, 1]$ and all $x \in \R$:
+  \begin{equation}\label{eq:Q-eps-trace}
+    \Tr\bigl(E_P B_{d, Q(\varepsilon)}(x)\bigr) = a_0 + \bigl[B_{d, Q(\varepsilon)}(x)\bigr]_{1, d+1} \equiv P(x).
+  \end{equation}
+  \item \emph{(Endpoint interpolation.)} At $\varepsilon = 0$, $Q(0)$ is strictly upper-triangular nilpotent ($Q(0)^{d+1} = 0$, spectrum $\{0\}$) with $b_{d+1-k}(0) = m_k$ (and analogously a $d \times d$ bidiagonal $Q_P(\varepsilon)$ recovers Paper~10's zero-weight nilpotent matrix $Q_P$ at $\varepsilon = 0$). For every $\varepsilon > 0$, $Q(\varepsilon)$ has $d + 1$ distinct eigenvalues $q_j(\varepsilon) = \varepsilon\lambda_{j+1}$ ($0 \le j \le d$) and diagonalizes as $Q(\varepsilon) = S(\varepsilon) D(\varepsilon) S(\varepsilon)^{-1}$, with
+  \[
+    \Tr\bigl(E_P B_{d, Q(\varepsilon)}(x)\bigr) = \Tr\bigl(W_P(\varepsilon) B_{d, D(\varepsilon)}(x)\bigr),
+  \]
+  where $W_P(\varepsilon) := \diag((S(\varepsilon)^{-1} E_P S(\varepsilon))_{j,j})_{j=0}^d$ equals identically the unique Lagrange--Vandermonde weight matrix of Paper~10 \cite{louderback-paper10}.
+  \item \emph{(Distributional divided-difference limit.)} For every $\varepsilon > 0$, the discrete signed measure $\mu_{P,\varepsilon} := \sum_{j=0}^d w_j(\varepsilon)\delta_{\varepsilon\lambda_{j+1}}$ satisfies $\langle \mu_{P,\varepsilon}, f \rangle = \Tr(E_P f(Q(\varepsilon)))$ for all $f \in C^\infty(\R)$ and converges in $\Dcal'(\R)$ at exact $O(\varepsilon)$ rate to
+  \begin{equation}\label{eq:mu-dist-limit}
+    \mu_{P,\varepsilon} \;\xrightarrow[\Dcal'(\R)]{\varepsilon \to 0^+}\; \mu_{P,0} := \sum_{k=0}^d \frac{(-1)^k m_k}{k!}\,\delta_0^{(k)}, \qquad \langle \mu_{P,0}, f \rangle = \sum_{k=0}^d m_k \frac{f^{(k)}(0)}{k!}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Block induction on $k \ge 1$ yields $(Q(\varepsilon)^k)_{1,1} = \delta_{k,0}$ and $(Q(\varepsilon)^k)_{1,d+1} = \bb(\varepsilon)^\top J(\varepsilon)^{k-1}\be_d$. Since $J(\varepsilon)$ is upper bidiagonal with unit superdiagonal, $J(\varepsilon)^{k-1}\be_d$ has $1$ in entry $d+1-k$ and $0$ in entries $1, \dots, d-k$. Thus $U(\varepsilon)$ is anti-triangular with unit anti-diagonal and $\det U(\varepsilon) = (-1)^{d(d-1)/2}$, so back-substitution produces unique polynomials $\bb(\varepsilon) \in \R[\varepsilon]^d$ satisfying $(Q(\varepsilon)^k)_{1,d+1} = m_k$ ($1 \le k \le d$). Expanding $B_{d, Q(\varepsilon)}(x) = \sum_{k=0}^d \binom{d}{k} Q(\varepsilon)^k (x-1)^k$ and applying $\Tr(E_P M) = a_0 M_{1,1} + M_{1,d+1}$ yields \eqref{eq:Q-eps-trace}.
+
+(ii) At $\varepsilon = 0$, $J(0) = N_d$ forces $b_{d+1-k}(0) = m_k$ and $Q(0)^{d+1} = 0$. For $\varepsilon > 0$, $Q(\varepsilon)$ is upper triangular with distinct diagonal entries $\varepsilon\lambda_{j+1}$, hence diagonalizable as $S(\varepsilon) D(\varepsilon) S(\varepsilon)^{-1}$. Trace cyclicity gives $\Tr(E_P B_{d,Q(\varepsilon)}(x)) = \sum_{j=0}^d (S(\varepsilon)^{-1} E_P S(\varepsilon))_{j,j}(1 + \varepsilon\lambda_{j+1}(x-1))^d = P(x)$; uniqueness of the Vandermonde weights forces $(S(\varepsilon)^{-1} E_P S(\varepsilon))_{j,j} = w_j(\varepsilon)$.
+
+(iii) For $f \in C^\infty(\R)$ and $\varepsilon > 0$, matrix functional calculus gives $\langle \mu_{P,\varepsilon}, f \rangle = \Tr(E_P f(Q(\varepsilon)))$. Because $Q(\varepsilon)$ depends polynomially on $\varepsilon$ down to $0$, $f(Q(\varepsilon))$ is $C^\infty$ in $\varepsilon$ on $[0, 1]$ by Hermite--Cauchy functional calculus, so $\lim_{\varepsilon \to 0^+} \Tr(E_P f(Q(\varepsilon))) = \Tr(E_P f(Q(0))) = \sum_{k=0}^d \frac{f^{(k)}(0)}{k!}\Tr(E_P Q(0)^k) = \sum_{k=0}^d m_k \frac{f^{(k)}(0)}{k!}$, proving \eqref{eq:mu-dist-limit}.
+\end{proof}
+
+\begin{remark}[\ep{PROVED (computer-assisted)} + \ep{NUMERICAL}]
+Symbolic checks in \texttt{verify\_\allowbreak poly\_\allowbreak encoding\_\allowbreak unification\_\allowbreak 5d.py} confirm \eqref{eq:Q-eps-trace} for $P_3(x) = 1 + 2x - x^2 + 3x^3$ and $P_4(x) = 2 - 3x + 5x^2 - x^3 + 4x^4$. Testing \eqref{eq:mu-dist-limit} on $f(q) = e^{2q}$ for $P_3$ yields $|\langle \mu_{P_3,\varepsilon} - \mu_{P_3,0}, e^{2q}\rangle| = 1.20 \times 10^{-5}$ ($\varepsilon = 10^{-6}$), $1.20 \times 10^{-8}$ ($\varepsilon = 10^{-9}$), and $1.20 \times 10^{-11}$ ($\varepsilon = 10^{-12}$), confirming exact $O(\varepsilon)$ convergence despite individual weight blowup $w_j(\varepsilon) = O(\varepsilon^{-d})$.
+\end{remark}
+
+We next bridge matrix coefficients (E1) directly to root-factorization folds over $\C, \Hbb, \Obb$ (E2) inside $s = -1$.
+
+\begin{theorem}[Spectral/Fredholm determinant $\leftrightarrow$ Strip-1 fold and hypercomplex lifts; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:fredholm-vieta}
+The transition between matrix coefficients \textup{(E1)} and root-factorization folds \textup{(E2)} inside $s = -1$ obeys the following laws:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Spectral/Fredholm determinant identity.)} For every $U \in M_d(\C)$ with eigenvalues $\lambda_1(U), \dots, \lambda_d(U)$ (counted with algebraic multiplicity) and every $q \in \C^\times$ (extending holomorphically to $q = 0$),
+  \begin{equation}\label{eq:fredholm-fold}
+    \frac{\det(I_d + qU) - 1}{q} = \bigoplus_{k=1}^d{}_{\!(-1, q)}\,\lambda_k(U) = \sum_{k=1}^d q^{k-1}\Tr(\Lambda^k U),
+  \end{equation}
+  with limit $\lim_{q \to 0} q^{-1}(\det(I_d + qU) - 1) = \Tr(U)$.
+  \item \emph{(Companion--Vieta bridge and discriminant wall \ep{NULL}.)} For any monic $P(x) = x^d + \sum_{k=0}^{d-1} c_k x^k = \prod_{k=1}^d (x - r_k)$ with companion matrix $C_P \in M_d(\C)$, setting $U_P(x) := (x - q^{-1})I_d - C_P$ yields, for all $q \in \C^\times$ and $x \in \C$,
+  \begin{equation}\label{eq:companion-vieta}
+    \frac{\det(I_d + q U_P(x)) - 1}{q} = q^{d-1} P(x) - \frac{1}{q} = \bigoplus_{k=1}^d{}_{\!(-1, q)}\!\left(x - r_k - \frac{1}{q}\right).
+  \end{equation}
+  The transition E1 $\leftrightarrow$ E2 is governed by the Vieta quotient $\Vcal : \C^d/S_d \xrightarrow{\sim} \C^d$, whose Jacobian satisfies $(\det D\Vcal)^2 = \Delta(P)$. Off the discriminant wall $\Sigma_\Delta := \{\Delta(P) = 0\}$, $\Vcal$ is a local $C^\omega$ biholomorphism; at $\Sigma_\Delta$, $\Vcal^{-1}$ loses differentiability via $1/m$-root Puiseux branching with $S_d$-monodromy \ep{NULL}.
+  \item \emph{(Hypercomplex lift $\C \hookrightarrow \Hbb \hookrightarrow \Obb$.)} For every irreducible real quadratic $(x - \alpha)^2 + \beta^2$ ($\beta > 0$) and unit vector $\bn(\theta,\phi) \in S^2 \subset \im\Hbb \subset \im\Ocal_\gamma$ ($\gamma \in [-1, 0]$),
+  \[
+    \bigl(x - (\alpha + \beta\bn) - q^{-1}\bigr) \oplus_{q;\,\Ocal_\gamma} \bigl(x - (\alpha - \beta\bn) - q^{-1}\bigr) \equiv q\bigl((x-\alpha)^2 + \beta^2\bigr) - q^{-1}.
+  \]
+  Across Paper~8's bilinear algebra pencil $\star_{q_{\mathrm{alg}}} = (1 - q_{\mathrm{alg}})\star_0 + q_{\mathrm{alg}}\star_1$ ($q_{\mathrm{alg}} \in [0, 1]$) \cite{louderback-paper8} linking dual quaternions $\Hbb[\varepsilon]/(\varepsilon^2)$ to $\Obb$, the cubic E2 fold interpolates smoothly from zero parenthesization defect at $q_{\mathrm{alg}} = 0$ to the octonionic associator defect $-q^2[r_1, r_2, r_3]_{\Obb}$ at $q_{\mathrm{alg}} = 1$ as an exact polynomial of degree $\le 2$ in $q_{\mathrm{alg}}$ (and linear in $\gamma$ along $\Ocal_\gamma$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Upper-triangularizing $U$ over $\C$ gives $\det(I_d + qU) = \prod_{k=1}^d (1 + q\lambda_k) = 1 + \sum_{k=1}^d q^k \Tr(\Lambda^k U)$. By the multiplicative homomorphism $1 + q(u \oplus_q v) = (1 + qu)(1 + qv)$, this equals $1 + q\bigoplus_{k=1}^d{}_{\!(-1,q)} \lambda_k(U)$; subtracting $1$ and dividing by $q$ proves \eqref{eq:fredholm-fold}.
+
+(ii) Inserting $U_P(x) = (x - q^{-1})I_d - C_P$ gives $I_d + qU_P(x) = q(xI_d - C_P)$, with determinant $q^d P(x)$ and eigenvalues $x - r_k - q^{-1}$, yielding \eqref{eq:companion-vieta}. The Vieta Jacobian $\det D\Vcal = \pm \prod_{i<j}(r_j - r_i)$ squares to $\Delta(P)$, establishing both the biholomorphism off $\Sigma_\Delta$ and the branching wall on $\Sigma_\Delta$.
+
+(iii) Since $\Hbb \hookrightarrow \Ocal_\gamma$ for all $\gamma$, $\bn(\theta,\phi)^2 = -1$ gives the $S^2$-invariant quadratic identity. For $x \in \R$ (lying in the nucleus of every unital pencil $\star_{q_{\mathrm{alg}}}$ and $\Ocal_\gamma$), the cubic fold parenthesization defect is $q^2[u_1,u_2,u_3]_\star = -q^2[r_1,r_2,r_3]_\star$, which by Paper~8 \cite{louderback-paper8} is quadratic in $q_{\mathrm{alg}}$ and vanishes at $q_{\mathrm{alg}} = 0$. (All cases verified symbolically for $d = 2, 3, 4$ and on explicit octonionic triples in \texttt{verify\_\allowbreak poly\_\allowbreak encoding\_\allowbreak unification\_\allowbreak 5d.py}.)
+\end{proof}
+
+\subsection{Global \texorpdfstring{$C^\omega$ $(s, \gamma)$}{(s, gamma)}-homotopy of E3 and affine Box--Cox \texorpdfstring{$s = -1$}{s = -1} collapse}
+
+To bridge $s = -1$ (E1/E2) continuously to $s = +1$ (E3/E4), we first prove a universal monotonicity law valid for every $s \in \R$.
+
+\begin{lemma}[Universal Box--Cox rank monotonicity; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{lem:bc-monotonicity}
+For $(s, q, t) \in \R \times (0, 1) \times \Rpos$, put $h_{s,q}(t) := \partial_q \ln\Phi'_{s,q}(t) = \frac{t^{-s}-1}{s((1-q)+qt^{-s})}$ (with smooth value $h_{0,q}(t) = -\ln t$). Then
+\begin{equation}\label{eq:hsq-deriv}
+  \frac{\partial}{\partial t}\,h_{s,q}(t) = -\frac{t^{-s-1}}{((1-q) + qt^{-s})^2} < 0,
+\end{equation}
+so $h_{s,q} > 0$ on $(0, 1)$, $h_{s,q}(1) = 0$, and $h_{s,q} < 0$ on $(1, \infty)$. Consequently, whenever $y := A_{s,q}^{\mathrm{BC}}(a, b) > 0$ exists,
+\[
+  \sgn\bigl(\partial_q A_{s,q}^{\mathrm{BC}}(a, b)\bigr) = \sgn\bigl((a - 1)(b - 1)\bigr),
+\]
+so the Box--Cox stationary locus $\lociA^{\mathrm{BC}} = \{(a-1)(b-1) = 0\}$ is independent of $s \in \R$.
+\end{lemma}
+
+\begin{proof}
+Setting $u = t^{-s}$ ($s \neq 0$) gives
+\[
+  \partial_t\left(\frac{u-1}{s((1-q)+qu)}\right) = \frac{-s t^{-s-1}}{s((1-q)+qu)^2} = -\frac{t^{-s-1}}{((1-q)+qt^{-s})^2} < 0,
+\]
+matching $s = 0$. Differentiating $\Phi_{s,q}^{\mathrm{BC}}(y) = \Phi_{s,q}^{\mathrm{BC}}(a) + \Phi_{s,q}^{\mathrm{BC}}(b)$ with respect to $q$ gives
+\[
+  \Phi'_{s,q}(y)\partial_q A_{s,q}^{\mathrm{BC}}(a,b) = \int_1^a h\,d\mu + \int_1^b h\,d\mu - \int_1^y h\,d\mu,
+\]
+where $d\mu = \Phi'_{s,q}(t)\,dt > 0$. In each sign case ($a \ge b > 1$, $0 < a \le b < 1$, and $0 < b < 1 < a$), comparing equal-$\mu$-measure intervals via strict decrease of $h_{s,q}$ yields $\sgn(\partial_q A_{s,q}^{\mathrm{BC}}(a,b)) = \sgn((a-1)(b-1))$.
+\end{proof}
+
+\begin{theorem}[Global $C^\omega$ $(s,\gamma)$-homotopy of E3 and exact Box--Cox $s = -1$ affine collapse; \ep{PROVED} + \ep{NUMERICAL}]\label{thm:sgamma-homotopy}
+Let $P(x) = \sum_{k=0}^d c_k x^k \in \Jbb_d$ have $c_0 > 0$, and let $\Phi_{s,q}^{(\gamma)}(x) = \int_1^x \Phi'_{s,q}(t)\,dt + \gamma(1-q)$ for $(s, \gamma) \in \R \times [0, 1]$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact affine Box--Cox $s = -1$ collapse: 1-line link E3 $\leftrightarrow$ E1/E2.)} At $(s, \gamma) = (-1, 0)$ and any base $(a, b) \in \Rpos^2 \setminus \lociA^{\mathrm{BC}}$, the Strip-1 equation linearizes identically upon dividing by $q \neq 0$:
+  \begin{equation}\label{eq:bc-affine-law}
+    r_P^{(-1, \mathrm{BC})}(x) = 1 + q_P^{(-1, \mathrm{BC})}(x) = 1 + \frac{P(x) - (a + b - 1)}{(a - 1)(b - 1)}.
+  \end{equation}
+  The universal Box--Cox base $(a, b) := (c_0 + 1, \frac{c_0}{c_0 + 2})$ fixes $r_P^{(-1,\mathrm{BC})}(0) = \frac{3}{2}$ ($q_0 = \frac{1}{2}$) independently of $c_0 > 0$.
+  \item \emph{(Global singularity-free $C^\omega$ homotopy across $\R \times [0, 1]$.)} At $(a, b) = (c_0 + 1, \frac{c_0}{c_0 + 2})$, the residual $F^{(\gamma)}(s, q; c_0) := \Phi_{s,q}^{(\gamma)}(c_0) - \Phi_{s,q}^{(\gamma)}(a) - \Phi_{s,q}^{(\gamma)}(b)$ obeys $F^{(\gamma)}(s, 0; c_0) < 0 < F^{(\gamma)}(s, 1; c_0)$ and $\partial_q F^{(\gamma)}(s, q; c_0) > 0$ everywhere on $\R \times (0, 1) \times [0, 1]$. Hence there is a unique jet rank profile $(s, \gamma) \mapsto r_P^{(s,\gamma)}(x) \in \Jbb_d((0,1))$ solving $\Phi_{s, Q}^{\Jbb_d, (\gamma)}(P) = \Phi_{s, Q}^{\Jbb_d, (\gamma)}(a) + \Phi_{s, Q}^{\Jbb_d, (\gamma)}(b)$, jointly $C^\omega$ across $\R \times [0, 1]$ including the removable $s = 0$ seam, continuously linking the Box--Cox Picard law \eqref{eq:bc-affine-law} at $(-1, 0)$ to Paper~10's Construction-A log-quotient $q_P = \frac{a+b-P}{(a+b-P)+\ln(P/(ab))}$ at $(+1, 1)$.
+  \item \emph{(Global canonical-gauge $s$-homotopy.)} At $\gamma = 1$ with Paper~10's universal base $(\frac{1}{2}, c_0)$, $F^{(1)}(s, q; c_0) = -\Phi_{s,q}^{\mathrm{can}}(\frac{1}{2})$ is independent of $c_0 > 0$ and satisfies $\partial_q F^{(1)}(s, q; c_0) = 1 + \int_{1/2}^1 h_{s,q}(t)\Phi'_{s,q}(t)\,dt > 1$ globally on $\R \times (0, 1)$, yielding a global $C^\omega$ canonical homotopy $s \in \R \mapsto r_P^{(s, \mathrm{can})}(x) \in \Jbb_d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) At $(s, \gamma) = (-1, 0)$, exponentiating $q\Phi_{-1,q}^{\mathrm{BC}}(P) = q(\Phi_{-1,q}^{\mathrm{BC}}(a) + \Phi_{-1,q}^{\mathrm{BC}}(b))$ gives $1 + q(P - 1) = (1 + q(a-1))(1 + q(b-1))$; cancelling $1$ and dividing by $q$ yields \eqref{eq:bc-affine-law}. Substituting $(a, b) = (c_0 + 1, \frac{c_0}{c_0 + 2})$ yields $q_P^{(-1,\mathrm{BC})}(0) = \frac{1}{2}$.
+
+(ii) Since $\ln\Phi'_{s,q}(t) = s^{-1} K_q(-s\ln t)$ where $K_q(z) = \ln((1-q) + qe^z)$ is holomorphic on $\{|\im z| < \pi\}$ with $K_q(0) = 0$, $\Phi_{s,q}^{(\gamma)}(x)$ is jointly $C^\omega$ on $\R \times (0,1) \times \Rpos \times \R$ through $s = 0$. For $(a, b) = (c_0 + 1, \frac{c_0}{c_0 + 2})$, we have $0 < b < 1 < a$ and $b < c_0 < a$. By Lemma~\ref{lem:bc-monotonicity}, $\partial_q F^{(\gamma)}(s, q; c_0)$ decomposes into $\int_b^1 h\,d\mu - \int_{c_0}^a h\,d\mu + \gamma > 0$ when $c_0 \ge 1$ and $\int_b^{c_0} h\,d\mu - \int_1^a h\,d\mu + \gamma > 0$ when $c_0 < 1$. Endpoint evaluations $F^{(\gamma)}(s, 0; c_0) = -\frac{c_0}{c_0+2} - \gamma < 0 < \ln\frac{c_0+2}{c_0+1} = F^{(\gamma)}(s, 1; c_0)$ fix a unique $q_0(s,\gamma) \in (0,1)$. In $\Jbb_d$, the $\varepsilon^k$ equations are lower triangular with every diagonal entry equal to $\partial_q F^{(\gamma)}(s, q_0; c_0) > 0$, so the real-analytic Implicit Function Theorem yields joint $C^\omega$ dependence on $\R \times [0, 1]$.
+
+(iii) At $(\frac{1}{2}, c_0)$ and $\gamma = 1$, $\Phi_{s,q}^{\mathrm{can}}(c_0)$ cancels, leaving $F^{(1)}(s, q; c_0) = \int_{1/2}^1 \Phi'_{s,q}(t)\,dt - (1 - q)$ with $\partial_q F^{(1)} = 1 + \int_{1/2}^1 h_{s,q}\Phi'_{s,q}\,dt > 1$ (since $h_{s,q} > 0$ on $(\frac{1}{2}, 1)$) and $F^{(1)}(s, 0) = -\frac{1}{2} < 0 < \ln 2 = F^{(1)}(s, 1)$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{65-digit verification of the smooth $s$-homotopy $r_P^{(s,\gamma)}(x) \in \Jbb_3$ on $P(x) = 1 + 2x - x^2 + 3x^3$ in Box--Cox gauge ($\gamma = 0$, base $(2, \frac{1}{3})$) and canonical gauge ($\gamma = 1$, base $(\frac{1}{2}, 1)$) \ep{NUMERICAL}.}\label{tab:sgamma-num}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$(s, \gamma)$ & $r_0(s)$ & $r_1(s)$ & $r_2(s)$ & $r_3(s)$ & $\partial_q F$ & Jet res. \\
+\midrule
+$(-1, 0)$ (affine) & $1.50000000$ & $-3.0000000$ & $+1.5000000$ & $-4.500000$ & $0.6667$ & $7.1\times 10^{-66}$ \\
+$(0, 0)$ (seam) & $1.47669473$ & $-2.7690202$ & $+1.9457104$ & $-11.863995$ & $0.7223$ & $4.8\times 10^{-66}$ \\
+$(+1, 0)$ (log) & $1.45118305$ & $-2.7070983$ & $+2.5749460$ & $-14.238955$ & $0.7388$ & $2.4\times 10^{-66}$ \\
+\midrule
+$(-1, 1)$ (Pic.) & $1.43600677$ & $-1.7051413$ & $+1.4170156$ & $-6.198740$ & $1.1729$ & $1.9\times 10^{-65}$ \\
+$(0, 1)$ (seam) & $1.42780471$ & $-1.6874314$ & $+1.4662731$ & $-6.586529$ & $1.1852$ & $0.0$ \\
+$(+1, 1)$ (E3) & $1.41905978$ & $-1.6762391$ & $+1.5405640$ & $-6.963173$ & $1.1931$ & $0.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Borel Lax flow of E4 and the \texorpdfstring{$s = -1 \leftrightarrow s = +1$}{s = -1 <-> s = +1} Polynomiality Mirror Wall}
+
+Inside $s = +1$, let $T_d(q) \in B_d^-(\R) \subset \GL_d(\R)$ ($q \in [0, 1)$) be the lower-triangular change-of-basis matrix from monomials $(y, \dots, y^d)^\top$ to $(\Psi^{(0)}_{1,q}(y), \dots, \Psi^{(d-1)}_{1,q}(y))^\top$, with entries $(T_d(q))_{n,k} = a_{n-1,k}(1-q)^{k-1} q^{n-k}$ ($1 \le k \le n \le d$) and unsigned Stirling-1 inverse $(T_d(q)^{-1})_{n,k} = \frac{n}{(1-q)^{n-1}} (-1)^{n-k} |s(n, n+1-k)| q^{n-k}$ \cite{louderback-paper10}. Let $(A_d)_{n,k} := a_{n-1,k}$ and $N_d := \diag(0, 1, \dots, d-1)$.
+
+\begin{theorem}[Borel Lie-group Lax flow of $T_d(q)$, scaling PDE, and $q \to 1^-$ wall; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:borel-lax}
+For every $d \ge 1$ and $q \in (0, 1)$, set $\rho := \frac{q}{1-q}$ and $\alpha := \frac{1-q}{q} = \rho^{-1}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Borel adjoint factorization and Lax equation.)} $T_d(q)$ factors identically in $B_d^-(\R)$ as
+  \begin{equation}\label{eq:borel-factor}
+    T_d(q) = q^{N_d} A_d \alpha^{N_d} = (1-q)^{N_d}\widehat{T}_d(\rho),
+    \qquad
+    \widehat{T}_d(\rho) := \rho^{N_d} A_d \rho^{-N_d},
+  \end{equation}
+  so $\widehat{T}_d(\rho) = \Ad_{\exp((\ln\rho) N_d)}(A_d)$ satisfies the exact Lax equation $\rho\frac{d}{d\rho}\widehat{T}_d(\rho) = [N_d, \widehat{T}_d(\rho)]$.
+  \item \emph{(Regular rational logarithmic derivatives.)} Setting $G_d := [N_d, A_d] A_d^{-1}$ and $H_d := A_d^{-1}[N_d, A_d]$ (both strictly lower-triangular in $\mathfrak{n}_d(\Q)$), both logarithmic derivatives of $T_d(q)$ are regular at $q = 0$:
+  \begin{align*}
+    \widetilde{L}_d(q) &:= T_d'(q) T_d(q)^{-1} = \frac{1}{1-q}\bigl(-N_d + q^{-1} q^{N_d} G_d q^{-N_d}\bigr), \\
+    L_d(q) &:= T_d(q)^{-1} T_d'(q) = \frac{1}{1-q}\bigl(-N_d + \rho^{-1}\rho^{N_d} H_d \rho^{-N_d}\bigr),
+  \end{align*}
+  with distinguished closed entries $(G_d)_{n,n-1} = H_{n-1}$, $(H_d)_{n,n-1} = n H_{n-1}$, and $(H_d)_{n,1} = n(n-2)!$ for all $n \ge 2$ (where $H_{n-1} = \sum_{j=1}^{n-1} j^{-1}$).
+  \item \emph{(Exact scaling PDE and 2-term $q$-ODE.)} For every $m \ge 0$, $\Psi^{(m)}_{1,q}(y) = \frac{q^{m+1}}{1-q}\widehat{\Psi}^{(m)}(\alpha y)$ satisfies
+  \begin{equation}\label{eq:psi-pde}
+    \bigl(q(1-q)\partial_q + y\partial_y\bigr)\Psi^{(m)}_{1,q}(y) = (m + 1 - mq)\Psi^{(m)}_{1,q}(y),
+  \end{equation}
+  and for $m \ge 1$, $q(1-q)\partial_q \Psi^{(m)}_{1,q}(y) = (m+1-mq)\Psi^{(m)}_{1,q}(y) - ((1-q)y + q)\Psi^{(m-1)}_{1,q}(y)$.
+  \item \emph{(Continuous E3 $\leftrightarrow$ E4 bridge and $q \to 1^-$ wall \ep{NULL}.)} At $q = 0$, $T_d(0) = \diag(1, \frac{1}{2!}, \dots, \frac{1}{d!})$ recovers Taylor jet coordinates, and for every $q \in [0, 1)$, $\beta(q) = (T_d(q)^\top)^{-1}\bc$ is a $C^\omega$ diffeomorphism flowing along $\beta'(q) = -L_d(q)^\top \beta(q)$. At $q \to 1^-$, however, $\det T_d(q) = \frac{(1-q)^{\binom{d}{2}}}{\prod_{k=1}^d k!} \to 0$ and $T_d(1) = \mathbf{1}\be_1^\top$ suffers rank-$1$ collapse onto $\R\cdot y$, blowing up $\beta(q)$ as $O((1-q)^{-(d-1)})$ \ep{NULL}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Entrywise, $(q^{N_d} A_d \alpha^{N_d})_{n,k} = q^{n-1} a_{n-1,k}((1-q)/q)^{k-1} = a_{n-1,k}(1-q)^{k-1} q^{n-k} = (T_d(q))_{n,k}$, and differentiating $\widehat{T}_d(e^t) = e^{tN_d} A_d e^{-tN_d}$ gives the Lax equation.
+
+(ii) Differentiating \eqref{eq:borel-factor} via $(\ln\alpha)' = -\frac{1}{q(1-q)}$ yields $T_d' = q^{-1} N_d T_d - \frac{1}{q(1-q)} T_d N_d$. Multiplying on the right (resp.\ left) by $T_d^{-1}$ and applying $T_d N_d T_d^{-1} = N_d - q^{N_d} G_d q^{-N_d}$ (resp.\ $T_d^{-1} N_d T_d = N_d + \rho^{N_d} H_d \rho^{-N_d}$) yields $\widetilde{L}_d$ and $L_d$; strict lower-triangularity of $G_d, H_d$ ensures $n - k - 1 \ge 0$, cancelling the $q^{-1}$ pole identically. Evaluating the $k = n-1$ single-term sums gives $(G_d)_{n,n-1} = H_{n-1}$ and $(H_d)_{n,n-1} = n H_{n-1}$. For $k = 1$ ($a_{j-1,1} = 1$), writing $(t)_n = \sum_{r=1}^n (-1)^{n-r}|s(n,r)| t^r$ gives $(H_d)_{n,1} = n\sum_{r=1}^{n-1}(-1)^{r-1}|s(n,r)|(n-r) = (-1)^{n-1} n(n(t)_n - t(t)_n')|_{t=1} = n(n-2)!$.
+
+(iii) Differentiating $\Psi^{(m)}_{1,q}(y) = \frac{q^{m+1}}{1-q}\widehat{\Psi}^{(m)}(\alpha y)$ in $q$ and $y$ directly produces \eqref{eq:psi-pde}; substituting $\partial_y \Psi^{(m)}_{1,q}(y) = ((1-q) + q/y)\Psi^{(m-1)}_{1,q}(y)$ yields the 2-term $q$-ODE.
+
+(iv) Lower-triangularity gives $\det T_d(q) = (1-q)^{\binom{d}{2}}/\prod_{k=1}^d k!$ and $(T_d(1))_{n,k} = a_{n-1,1}\delta_{k,1} = \delta_{k,1}$. (Verified symbolically for $d = 2, \dots, 6$ in \texttt{verify\_\allowbreak poly\_\allowbreak encoding\_\allowbreak unification\_\allowbreak 5d.py}.)
+\end{proof}
+
+Finally, we explain why E1/E2 polynomiality is confined strictly to $s = -1$ while E4 polynomiality is confined strictly to $s = +1$.
+
+\begin{theorem}[The $s = -1 \leftrightarrow s = +1$ Polynomiality Mirror Theorem; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:mirror-wall}
+Fix $q \in (0, 1)$ and let $\Psi^{(0)}_{s,q;y_0}(y) := y$, $\Psi^{(m)}_{s,q;y_0}(y) := \int_{y_0}^y \Psi^{(m-1)}_{s,q;y_0}(t)\Phi'_{s,q}(t)\,dt$ ($m \ge 1$) for $y_0 \ge 0$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact mirror involution.)} Under $\Ical(s, q) := (-s, 1-q)$ (fixed line $s = 0$, self-dual point $(0, \frac{1}{2})$), $\Phi'_{s,q}$ and $V_{s,q}(y) := 1/\Phi'_{s,q}(y)$ satisfy identically on $\R \times [0,1] \times \Rpos$:
+  \begin{equation}\label{eq:mirror-involution}
+    \bigl(y\Phi'_{s,q}(y)\bigr)\Phi'_{-s, 1-q}(y) \equiv 1 \;\Longleftrightarrow\; y\Phi'_{s,q}(y) \equiv V_{-s, 1-q}(y),
+    \quad
+    \Phi'_{s,q}(y)\Phi'_{-s,q}(y^{-1}) \equiv 1.
+  \end{equation}
+  \item \emph{(Strict $s = +1$ uniqueness and anchor rigidity of E4 \ep{NULL}.)} For any $y_0 \ge 0$, $\Psi^{(1)}_{s,q;y_0}(y)$ is a polynomial in $y$ on a nonempty open interval $I \subset \Rpos$ if and only if $s = +1$. Moreover, the full tower $\{\Psi^{(m)}_{s,q;y_0}\}_{m \ge 0}$ (already for $m = 1, 2$) consists of polynomials if and only if both $s = +1$ and $y_0 = 0$.
+  \item \emph{(Uniqueness of E3 as cross-chasm bridge.)} Combined with Paper~10's scalar polynomial rigidity (direct operations $A_{s,q}, M_{s,q}(\cdot, n)$ are polynomial across all gauges and $n$ iff $s = -1$) \cite{louderback-paper10}, no direct-operation or iterated-integral polynomial homotopy can cross $s \in (-1, +1)$; E3 ($r_P^{(s,\gamma)}(x)$) is the unique continuous bridge among E1--E4 traversing the mirror wall smoothly.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $s \neq 0$, $y\Phi'_{s,q}(y) = ((1-q)y^s + q)^{1/s} = (\Phi'_{-s,1-q}(y))^{-1}$, and at $s = 0$, $y\cdot y^{-q}\cdot y^{-(1-q)} = 1$; similarly $\Phi'_{-s,q}(y^{-1}) = (\Phi'_{s,q}(y))^{-1}$.
+
+(ii) $\Psi^{(1)}_{s,q;y_0}$ is polynomial iff $R(y) := y\Phi'_{s,q}(y)$ is polynomial. At $s = 0$, $R(y) = y^{1-q}$ is non-polynomial. For $s = -\sigma < 0$, $R(y) = ((1-q)y^{-\sigma} + q)^{-1/\sigma}$ is strictly increasing yet bounded above by $q^{-1/\sigma}$ as $y \to +\infty$, never a polynomial. For $s > 0$, $R(y) = (1-q)^{1/s} y + \frac{q}{s}(1-q)^{1/s-1} y^{1-s} + O(y^{1-2s})$ as $y \to +\infty$, so polynomiality forces $R(y) = Ay + B$ with $B \neq 0$ (since $q > 0$) and hence $1 - s = 0 \implies s = +1$. At $s = +1$, the anchor-shift identity of Paper~10 \cite{louderback-paper10} yields $\Psi^{(2)}_{1,q;y_0}(y) = \Psi^{(2)}_{1,q;0}(y) - \Psi^{(2)}_{1,q;0}(y_0) - \Psi^{(1)}_{1,q;0}(y_0)(\Phi_{1,q}(y) - \Phi_{1,q}(y_0))$, which carries the logarithmic term $-q\Psi^{(1)}_{1,q;0}(y_0)\ln y$ unless $y_0 = 0$. (Part~(iii) follows immediately from (ii), Paper~10 \cite{louderback-paper10}, and Theorem~\ref{thm:sgamma-homotopy}.)
+\end{proof}
+
+\begin{corollary}[Unified 5D polynomial-encoding moduli chain; \ep{PROVED} + \ep{NULL}]\label{thm:unified-moduli}
+For every degree-$d$ polynomial $P$ with $c_0 > 0$ (and monic for the companion lift), all four universal encodings E1--E4 lie on the single connected, piecewise-$C^\omega$ moduli chain
+\begin{gather*}
+  \mathrm{E1}_{\mathrm{nilp}} \xleftrightarrow[\text{Thm.~\ref{thm:nilp-diag-homotopy}}]{\varepsilon \in [0,1]}
+  \mathrm{E1}_{\mathrm{diag}} \xleftrightarrow[\text{Thm.~\ref{thm:fredholm-vieta}}]{\det / \Vcal}
+  \mathrm{E2}_{\C/\Hbb/\Obb}, \\
+  \mathrm{E1} \xleftrightarrow[\text{Thm.~\ref{thm:sgamma-homotopy}(i)}]{(-1,0)\text{ affine}}
+  \mathrm{E3}_{s=-1} \xleftrightarrow[\text{Thm.~\ref{thm:sgamma-homotopy}(ii)}]{(s,\gamma)}
+  \mathrm{E3}_{s=+1} \xleftrightarrow[\text{Thm.~\ref{thm:borel-lax}}]{T_d(q)}
+  \mathrm{E4},
+\end{gather*}
+bounded by exactly three sharp \ep{NULL} walls: the $s = -1 \leftrightarrow s = +1$ Polynomiality Mirror Wall (Theorem~\ref{thm:mirror-wall}), the Vieta discriminant hypersurface $\Sigma_\Delta = \{\Delta(P) = 0\}$ (Theorem~\ref{thm:fredholm-vieta}), and the $q \to 1^-$ Stirling rank-$1$ degeneracy wall $\det T_d(q) \to 0$ (Theorem~\ref{thm:borel-lax}).
+\end{corollary}

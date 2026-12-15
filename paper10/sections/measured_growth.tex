@@ -1,0 +1,377 @@
+\section{The 5D measured-growth function: \texorpdfstring{$\Gamma$}{Gamma}, Barnes \texorpdfstring{$G$}{G}, and tetration}\label{sec:measured-growth}
+
+In the collapsed 5D master space $\Mcal_5(\tau) = \{(s, u, r, a, b)\}$ \cite{louderback-paper8}, the fractional strip weight $q = \{r\} = r - \lfloor r \rfloor \in [0, 1)$ interpolates addition ($r = 1$) to multiplication ($r = 2$) on Strip~$1$ and multiplication ($r = 2$) to exponentiation ($r = 3$) on Strip~$2$, with generator derivative $\Phi'_{s,q}(x) = ((1-q) + qx^{-s})^{1/s}$ ($s \neq 0$) and $\Phi'_{0,q}(x) = x^{-q}$ on the rational degeneration. Every antiderivative lies in the one-parameter additive gauge family $\Phi_{s,q;\,C_0}(x) := \Phi_{s,q}^{\mathrm{BC}}(x) + C_0$, where $\Phi_{s,q}^{\mathrm{BC}}(x) := \int_1^x \Phi'_{s,q}(t)\,dt$ is the Box--Cox unit-anchored gauge (neutral element $1$ across the entire $(s,q)$-plane), $C_0 = 1 - q$ at $s = 1$ gives Construction~A's $\Phi_{1,q}^{\mathrm{CA}}(x) = (1-q)x + q\ln x$ (neutral element $\eq = \alpha_q^{-1}\W_0(\alpha_q)$), and $C_0 = \frac{1}{1-q}$ at $s = 0$ ($q < 1$) gives the origin-zero gauge $\Phi_{0,q}^{\mathrm{orig}}(x) = \frac{x^{1-q}}{1-q}$. We write $\alpha_q := (1-q)/q$ and $c_q := q/(1-q) = \alpha_q^{-1}$.
+
+In this section we show how the $(s, r)$-plane measures classical super-quadratic growth benchmarks---$\Gamma(x+1)$, $x^x$, Barnes~$G(x+2)$, the hyperfactorial $H(x) = \prod_{j=1}^x j^j$, and tetration $e\uparrow\uparrow x$---both on the rational degeneration and on fixed smooth elliptic curves $E_\tau$, and we calibrate Paper~2's deformed factorial hierarchy $\Ffrak_{s,q}^{[k]}(x)$ across $s \in \{1, 0, -1\}$. To avoid any clash with the collapsed 5D rank coordinate $r$, we denote negative-$s$ magnitudes by $\rho := -s > 0$.
+
+\subsection{Growth collapse on \texorpdfstring{$s > 0$}{s > 0}, Box--Cox ruler at \texorpdfstring{$s = 0$}{s = 0}, and the \texorpdfstring{$s < 0$}{s < 0} Stirling--Gamma ruler}
+
+We begin by showing why Construction~A ($s = 1$)---and indeed every positive slice $s > 0$---cannot assign a fixed interior Strip-2 rank $r = 2 + q \in (2, 3)$ to any super-quadratic function.
+
+\begin{theorem}[$s > 0$ growth-collapse obstruction and exact Construction~A Gamma deficit]\label{thm:spos-collapse}
+Fix any $s > 0$, any $q \in [0, 1)$, and any additive gauge constant $C_0 \in \R$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Universal linear generator asymptotics and null obstruction.)} As $x \to +\infty$, $\Phi_{s,q;\,C_0}(x) = (1-q)^{1/s}x(1 + o(1))$ and $\Phi_{s,q;\,C_0}^{-1}(w) = (1-q)^{-1/s}w(1 + o(1))$. Consequently, for every $q \in [0, 1)$,
+  \[
+    A_{s,q}(x,x) \sim 2x, \qquad M_{s,q}(a,x) \sim \frac{\Phi_{s,q}(a)}{(1-q)^{1/s}}x \;\;(a > e_{s,q}), \qquad M_{s,q}(x,x) \sim x^2,
+  \]
+  jumping discontinuously at $q = 1$ to $e^{C_0}x^2$, $e^{-C_0}(e^{C_0}a)^x$, and $e^{-C_0}(e^{C_0}x)^x$. In particular, no function $f(x)$ with $f(x)/x^2 \to +\infty$ possesses a fixed interior asymptotic rank $q \in (0, 1)$ on any slice $s > 0$.
+  \item \emph{(Exact Construction~A running rank and factorial Gamma deficit.)} In Construction~A ($\Phi_{1,q}^{\mathrm{CA}}(t) = (1-q)t + q\ln t$), the diagonal equation $M_{1,q}(x,x) = y$ is linear in $q$: for every $x > 1$ and $y \in (x^2, x^x)$,
+  \begin{equation}\label{eq:ca-running-rank}
+    q_y^{(1)}(x) = \frac{y - x^2}{(y - x^2) + (x\ln x - \ln y)}, \qquad 1 - q_y^{(1)}(x) = \frac{x\ln x - \ln y}{(y - x^2) + (x\ln x - \ln y)}.
+  \end{equation}
+  Specializing to $y = \Gamma(x+1)$ yields the exact factorial collapse law
+  \begin{equation}\label{eq:ca-gamma-deficit}
+    1 - q_\Gamma^{(1)}(x) = \frac{1}{\Gamma(x)}\left(1 - \frac{\ln(2\pi x)}{2x} - \frac{1}{12x^2} + O(x^{-3})\right) \longrightarrow 0^+,
+  \end{equation}
+  with the identical leading asymptotic in Box--Cox gauge $C_0 = 0$ up to $O(x/\Gamma(x+1)^2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), $\Phi'_{s,q}(t) = (1-q)^{1/s}(1 + c_q t^{-s})^{1/s} \to (1-q)^{1/s} > 0$ as $t \to +\infty$, so L'H\^opital's rule gives $\Phi_{s,q;\,C_0}(x)/x \to (1-q)^{1/s}$ and $\Phi_{s,q;\,C_0}^{-1}(w)/w \to (1-q)^{-1/s}$. Substituting into $\Phi^{-1}(2\Phi(x))$, $\Phi^{-1}(x\Phi(a))$, and $\Phi^{-1}(x\Phi(x))$ yields all three asymptotics, whereas at $q = 1$, $\Phi_{s,1;\,C_0}(x) = \ln x + C_0$ gives the exponential endpoints.
+
+For (ii), applying $\Phi_{1,q}^{\mathrm{CA}}$ to $M_{1,q}(x,x) = y$ yields $(1-q)(y - x^2) = q(x\ln x - \ln y)$. Both parenthesized factors are strictly positive for $x > 1$ and $x^2 < y < x^x$, giving \eqref{eq:ca-running-rank}. Inserting Stirling's series $\ln\Gamma(x+1) = x\ln x - x + \frac{1}{2}\ln(2\pi x) + \frac{1}{12x} + O(x^{-3})$ gives $x\ln x - \ln\Gamma(x+1) = x(1 - \frac{\ln(2\pi x)}{2x} - \frac{1}{12x^2} + O(x^{-3}))$, while $\Gamma(x+1) = x\Gamma(x)$ dominates $x^2$ super-exponentially, proving \eqref{eq:ca-gamma-deficit}.
+\end{proof}
+
+At the Box--Cox boundary $s = 0$, the generator derivative becomes $x^{-q}$, unlocking a continuous polynomial ruler and softening the Gamma deficit from factorial to algebraic with an unexpected gauge split.
+
+\begin{theorem}[$s = 0$ Box--Cox polynomial growth ruler and gauge-split Gamma deficit]\label{thm:s0-ruler}
+At $s = 0$ and $q \in [0, 1)$, let $\varepsilon := 1 - q \in (0, 1]$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact continuous polynomial ruler.)} In origin-zero gauge $\Phi_{0,q}^{\mathrm{orig}}(x) = x^\varepsilon/\varepsilon$, $M_{0,q}^{\mathrm{orig}}(a,x) = a\,x^{1/(1-q)}$ and $M_{0,q}^{\mathrm{orig}}(x,x) = x^{1 + 1/(1-q)}$ identically; in Box--Cox gauge $\Phi_{0,q}^{\mathrm{BC}}(x) = (x^\varepsilon - 1)/\varepsilon$,
+  \[
+    M_{0,q}^{\mathrm{BC}}(x,x) = \bigl(x^{2-q} - x + 1\bigr)^{\frac{1}{1-q}} = x^{1 + \frac{1}{1-q}}\Bigl(1 - \frac{1}{1-q}x^{-(1-q)} + O\bigl(x^{-\min(2-q,\, 2(1-q))}\bigr)\Bigr).
+  \]
+  Hence in both gauges $q \mapsto 1 + \frac{1}{1-q}$ maps $[0, 1) \xrightarrow{\sim} [2, \infty)$ bijectively, assigning every power $x^p$ ($p \ge 2$) the exact interior rank $q^{(0)}(x^p) = 1 - \frac{1}{p-1} \in [0, 1)$ (and $q_{\mathrm{base}}^{(0)}(x^p) = 1 - \frac{1}{p}$ via fixed-base $M_{0,q}(a,x)$ for $p \ge 1$).
+  \item \emph{(Gauge-split algebraic Gamma deficit.)} For $y = \Gamma(x+1)$, the running Box--Cox rank approaches $1^-$ algebraically with a sharp gauge-dependent logarithmic split:
+  \begin{align}
+    1 - q_\Gamma^{(0,\mathrm{orig})}(x) &= \frac{1}{x} + \frac{1}{x\ln x} + \frac{1}{x(\ln x)^2} + O\!\left(\frac{1}{x(\ln x)^3}\right), \label{eq:s0-orig-def}\\
+    1 - q_\Gamma^{(0,\mathrm{BC})}(x) &= \frac{2}{x(\ln x)^2} + \frac{8}{3x(\ln x)^3} + O\!\left(\frac{1}{x(\ln x)^4}\right). \label{eq:s0-bc-def}
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) follows directly by inverting $\Phi_{0,q}^{\mathrm{orig}}$ and $\Phi_{0,q}^{\mathrm{BC}}$. For (ii), in origin-zero gauge $x^{1 + 1/\varepsilon} = \Gamma(x+1)$ gives $\varepsilon^{-1} = \frac{\ln\Gamma(x+1)}{\ln x} - 1 = x(1 - \frac{1}{\ln x} + O(x^{-1}))$, whose reciprocal yields \eqref{eq:s0-orig-def}. In Box--Cox gauge, $e^{\varepsilon\ln\Gamma(x+1)} = x(e^{\varepsilon\ln x} - 1) + 1$. Put $u := \varepsilon x\ln x > 0$ and $\delta := 1 - \frac{\ln\Gamma(x+1)}{x\ln x} = \frac{1}{\ln x} + O(\frac{\ln x}{x\ln x})$. Then $e^{u(1-\delta)} = 1 + u + O(u^2/x)$, so taking logarithms yields $u(1-\delta) = \ln(1+u) + O(u^2/x) = u - \frac{u^2}{2} + \frac{u^3}{3} + O(u^4) + O(u^2/x)$, hence $\frac{u}{2} - \frac{u^2}{3} + O(u^3) = \delta + O(u/x)$. Inverting gives $u = 2\delta + \frac{8}{3}\delta^2 + O(\delta^3)$, and dividing by $x\ln x$ proves \eqref{eq:s0-bc-def}.
+\end{proof}
+
+Crossing into the negative-$s$ half-plane $s = -\rho < 0$ ($\rho > 0$) transforms $\Phi'_{s,q}(x)$ into $q^{-1/\rho}x^{-1}(1 + \alpha_q x^{-\rho})^{-1/\rho}$ for every $q \in (0, 1)$, making every negative-$s$ slice a genuine continuous Stirling--factorial ruler.
+
+\begin{theorem}[Flagship: $s < 0$ Stirling--$\Gamma$ interior growth ruler and full Gamma rank curve]\label{thm:sneg-stirling}
+Fix $s = -\rho < 0$ ($\rho > 0$) and $q \in (0, 1)$ in Box--Cox gauge $\Phi_{-\rho,q}^{\mathrm{BC}}(x) = \int_1^x ((1-q) + qt^\rho)^{-1/\rho}\,dt$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact logarithmic generator expansion and offset constant.)} As $x \to +\infty$,
+  \begin{align}
+    q^{1/\rho}\Phi_{-\rho,q}^{\mathrm{BC}}(x) &= \ln x + C(-\rho, q) + \frac{\alpha_q}{\rho^2}x^{-\rho} + O(x^{-2\rho}), \label{eq:stirling-offset}\\
+    C(-\rho, q) &:= -\frac{1}{\rho}\int_0^{\alpha_q} \frac{1 - (1+u)^{-1/\rho}}{u}\,du. \notag
+  \end{align}
+  For every $\rho > 0$, $q \mapsto C(-\rho, q)$ is real-analytic and strictly increasing on $(0, 1)$ from $-\infty$ to $0$. At $\rho \in \{\frac{1}{2}, 1, 2\}$ (also verified symbolically in \texttt{SymPy} and machine-checked in Lean~4; Section~\ref{sec:formal-open}),
+  \begin{equation}\label{eq:stirling-offset-closed}
+    C\!\left(-\tfrac{1}{2}, q\right) = 2\ln q - 2(1 - q), \qquad C(-1, q) = \ln q, \qquad C(-2, q) = \ln\!\left(\frac{2\sqrt{q}}{1 + \sqrt{q}}\right).
+  \end{equation}
+  \item \emph{(Exact diagonal Strip-2 Stirling growth law.)} As $x \to +\infty$,
+  \begin{equation}\label{eq:stirling-strip2}
+    \frac{M_{-\rho,q}^{\mathrm{BC}}(x,x)}{e^{-C(-\rho,q)}\bigl(e^{C(-\rho,q)}x\bigr)^x} =
+    \begin{cases}
+      1 + \dfrac{\alpha_q}{\rho^2}x^{1-\rho} + O\bigl(x^{\max(1-2\rho,\, 2-2\rho)}\bigr), & \rho > 1, \\[6pt]
+      e^{\frac{1-q}{q}}\Bigl(1 - \dfrac{(1-q)^2}{2q^2 x} + O(x^{-2})\Bigr), & \rho = 1, \\[6pt]
+      \exp\!\Bigl(\dfrac{\alpha_q}{\rho^2}x^{1-\rho} + O\bigl(x^{\max(0,\, 1-2\rho)}\bigr)\Bigr), & 0 < \rho < 1,
+    \end{cases}
+  \end{equation}
+  with exact $s = -1$ closed form $M_{-1,q}^{\mathrm{BC}}(x,x) = q^{-1}[((1-q)+qx)^x - (1-q)]$. (In shifted gauge $C_0$, replace $C(-\rho, q)$ by $C(-\rho, q) + q^{1/\rho}C_0$.)
+  \item \emph{(Unique strictly interior Gamma rank $q_\Gamma(-\rho) \in (0, 1)$.)} For every $\rho > 0$, the running rank $q_\Gamma^{(-\rho)}(x)$ solving $M_{-\rho,q}^{\mathrm{BC}}(x,x) = \Gamma(x+1)$ converges as $x \to +\infty$ to the unique strictly interior solution $q_\Gamma(-\rho) \in (0, 1)$ of $C(-\rho, q) = -1$. In particular,
+  \begin{equation}\label{eq:qgamma-exact}
+    q_\Gamma\!\left(-\tfrac{1}{2}\right) = \W_0(\sqrt{e}), \qquad q_\Gamma(-1) = e^{-1}, \qquad q_\Gamma(-2) = (2e - 1)^{-2},
+  \end{equation}
+  with finite-$x$ convergence regimes: for $\rho > 1$, $q_\Gamma^{(-\rho)}(x) = q_\Gamma(-\rho) + \frac{\frac{1}{2}\ln(2\pi x) - 1}{x\,C'_q(-\rho, q_\Gamma)} + O(\frac{(\ln x)^2}{x^2})$ (approaching from above for $x > e^2/(2\pi)$); for $\rho = 1$,
+  \[
+    q_\Gamma^{(-1)}(x) = e^{-1}\left(1 + \frac{\ln(2\pi x)}{2x} - \frac{e}{x} + O\!\left(\frac{(\ln x)^2}{x^2}\right)\right)
+  \]
+  (crossing $e^{-1}$ from below to above near $x_* \approx e^{2e}/(2\pi) \approx 36.642$); and for $0 < \rho < 1$, $q_\Gamma^{(-\rho)}(x) = q_\Gamma(-\rho) - \frac{\alpha_{q_\Gamma}}{\rho^2 C'_q(-\rho, q_\Gamma)}x^{-\rho} + O(\frac{\ln x}{x} + x^{-2\rho})$ (approaching from below).
+  \item \emph{(Monotonicity and boundary asymptotics of the Gamma rank curve.)} The map $\rho \mapsto q_\Gamma(-\rho)$ is real-analytic and strictly decreasing on $(0, \infty)$, with exact asymptotics
+  \begin{align}
+    1 - q_\Gamma(-\rho) &= \rho^2 + \frac{1}{4}\rho^3 + O(\rho^4) && (\rho \to 0^+), \label{eq:qgamma-zero}\\
+    \ln\alpha_{q_\Gamma(-\rho)} &= \Lambda_*\rho - \frac{\pi^2}{6(1 - e^{-\Lambda_*})\rho} + \frac{\zeta(3)}{(1 - e^{-\Lambda_*})\rho^2} + O(\rho^{-3}) && (\rho \to +\infty), \label{eq:qgamma-inf}
+  \end{align}
+  where $\Lambda_* := 2 + \W_0(-e^{-2}) = 1.8414056604\ldots$ is the unique positive root of $\Lambda_* + e^{-\Lambda_*} = 2$; hence $q_\Gamma(-\rho) = e^{-\Lambda_*\rho}(1 + O(\rho^{-1})) \to 0^+$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), write $q^{1/\rho}\Phi'_{-\rho,q}(t) = t^{-1}(1 + \alpha_q t^{-\rho})^{-1/\rho}$ and split $\int_1^x = \int_1^\infty - \int_x^\infty$ after subtracting $t^{-1}$. Substituting $u = \alpha_q t^{-\rho}$ ($\frac{dt}{t} = -\frac{du}{\rho u}$) yields $C(-\rho, q)$ in \eqref{eq:stirling-offset}, while expanding $(1 + \alpha_q t^{-\rho})^{-1/\rho} - 1 = -\frac{\alpha_q}{\rho}t^{-\rho} + O(t^{-2\rho})$ integrates the tail to $+\frac{\alpha_q}{\rho^2}x^{-\rho} + O(x^{-2\rho})$. Differentiating \eqref{eq:stirling-offset} gives $\partial_q C(-\rho, q) = \frac{1 - q^{1/\rho}}{\rho q(1-q)} > 0$ on $(0, 1)$, with $C(-\rho, 1^-) = 0$ and $C(-\rho, 0^+) = -\infty$. Elementary integration at $\rho = \frac{1}{2}, 1, 2$ (for $\rho = 2$, setting $v = (1+u)^{-1/2}$ converts $-\frac{1}{2}\int_0^{\alpha_q}\frac{1-(1+u)^{-1/2}}{u}\,du = -\int_{\sqrt{q}}^1 \frac{dv}{v(1+v)} = \ln\frac{2\sqrt{q}}{1+\sqrt{q}}$) proves \eqref{eq:stirling-offset-closed}.
+
+For (ii), equating $q^{1/\rho}\Phi_{-\rho,q}^{\mathrm{BC}}(y) = x\,q^{1/\rho}\Phi_{-\rho,q}^{\mathrm{BC}}(x)$ via \eqref{eq:stirling-offset} yields $\ln y = x\ln x + C(-\rho,q)(x-1) + \frac{\alpha_q}{\rho^2}x^{1-\rho} + O(x^{1-2\rho}) + O(y^{-\rho})$, whose exponential gives all three branches of \eqref{eq:stirling-strip2}.
+
+For (iii), substituting $\ln y = \ln\Gamma(x+1) = x\ln x - x + \frac{1}{2}\ln(2\pi x) + O(x^{-1})$ gives
+\[
+  x\bigl(C(-\rho, q) + 1\bigr) = \frac{1}{2}\ln(2\pi x) + C(-\rho, q) - \frac{\alpha_q}{\rho^2}x^{1-\rho} + O\bigl(x^{\max(-1,\, 1-2\rho)}\bigr).
+\]
+Dividing by $x$ and invoking strict monotonicity of $q \mapsto C(-\rho, q)$ forces $q_\Gamma^{(-\rho)}(x) \to q_\Gamma(-\rho)$ uniquely solving $C(-\rho, q) = -1$. Solving \eqref{eq:stirling-offset-closed} equal to $-1$ gives $q e^q = \sqrt{e} \iff q = \W_0(\sqrt{e})$ ($\rho = \frac{1}{2}$), $\ln q = -1 \iff q = e^{-1}$ ($\rho = 1$), and $\frac{2\sqrt{q}}{1+\sqrt{q}} = e^{-1} \iff q = (2e-1)^{-2}$ ($\rho = 2$), proving \eqref{eq:qgamma-exact}. Linearizing $C(-\rho, q) + 1$ around $q_\Gamma(-\rho)$ yields all three finite-$x$ regimes (at $\rho = 1$, $C(-1, e^{-1}) - \alpha_{e^{-1}} = -e$ and $C'_q(-1, e^{-1}) = e$).
+
+For (iv), for $t > 1$ we have $\partial_\rho\bigl(-\frac{1}{\rho}\ln(1+\alpha t^{-\rho})\bigr) = \frac{1}{\rho^2}\bigl(\ln(1+\alpha t^{-\rho}) + \frac{\alpha\rho t^{-\rho}\ln t}{1+\alpha t^{-\rho}}\bigr) > 0$, so $\partial_\rho C(-\rho, q) > 0$; by the Implicit Function Theorem, $\frac{d}{d\rho}q_\Gamma(-\rho) = -\frac{\partial_\rho C}{\partial_q C} < 0$. As $\rho \to 0^+$, expanding $1 - (1+u)^{-1/\rho} = \frac{u}{\rho} - \frac{1+\rho}{2\rho^2}u^2 + O(u^3/\rho^3)$ for $u \le \alpha_q = O(\rho^2)$ gives $-C(-\rho,q) = \frac{\alpha_q}{\rho^2} - \frac{1+\rho}{4\rho^3}\alpha_q^2 + O(\rho^2) = 1$, whence $\alpha_q = \rho^2 + \frac{1}{4}\rho^3 + O(\rho^4)$ and $1 - q = \alpha_q/(1+\alpha_q)$ gives \eqref{eq:qgamma-zero}. As $\rho \to +\infty$, set $\Lambda := (\ln\alpha_q)/\rho > 0$ ($\alpha_q = e^{\rho\Lambda}$) and split $C(-\rho,q) = I_1 + I_2 + I_3$ at $u = 1$:
+\begin{align*}
+  I_2 &:= -\frac{1}{\rho}\int_1^{e^{\rho\Lambda}}\frac{1 - u^{-1/\rho}}{u}\,du = -(\Lambda - 1 + e^{-\Lambda}), \\
+  I_1 &:= -\frac{1}{\rho}\int_0^1 \frac{1 - (1+u)^{-1/\rho}}{u}\,du \\
+      &= -\frac{1}{\rho^2}\int_0^1 \frac{\ln(1+u)}{u}\,du + \frac{1}{2\rho^3}\int_0^1\frac{\ln^2(1+u)}{u}\,du + O(\rho^{-4}), \\
+  I_3 &:= -\frac{1}{\rho}\int_1^{e^{\rho\Lambda}} u^{-1/\rho}\frac{1 - (1+u^{-1})^{-1/\rho}}{u}\,du \\
+      &= -\frac{1}{\rho^2}\int_0^1 v^{1/\rho}\frac{\ln(1+v)}{v}\,dv + \frac{1}{2\rho^3}\int_0^1 v^{1/\rho}\frac{\ln^2(1+v)}{v}\,dv + O(\rho^{-4}).
+\end{align*}
+Expanding $v^{1/\rho} = 1 + \frac{\ln v}{\rho} + O(\rho^{-2})$ and using $\int_0^1 \frac{\ln(1+v)}{v}\,dv = \frac{\pi^2}{12}$, $\int_0^1 \frac{\ln^2(1+v)}{v}\,dv = \frac{1}{4}\zeta(3)$, and $-\int_0^1 \frac{\ln v\ln(1+v)}{v}\,dv = \frac{3}{4}\zeta(3)$ gives $C(-\rho,q) = -(\Lambda - 1 + e^{-\Lambda}) - \frac{\pi^2}{6\rho^2} + \frac{\zeta(3)}{\rho^3} + O(\rho^{-4})$. Setting this equal to $-1$ and inverting around $\Lambda_* = 2 + \W_0(-e^{-2})$ proves \eqref{eq:qgamma-inf}.
+\end{proof}
+
+\begin{remark}[High-precision calibration of $s \mapsto q_\Gamma(s)$]
+Table~\ref{tab:qgamma-curve} records 18-digit values of $q_\Gamma(s)$ verified in 35-digit \texttt{mpmath} alongside the exact closed forms \eqref{eq:qgamma-exact} (residual $\le 1.5 \times 10^{-36}$) and asymptotics \eqref{eq:qgamma-zero}--\eqref{eq:qgamma-inf}.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{The Gamma rank curve $s \mapsto q_\Gamma(s)$ on $s < 0$ (Theorem~\ref{thm:sneg-stirling}).}
+\label{tab:qgamma-curve}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Slice $s = -\rho$ & Exact closed form / asymptotic & $q_\Gamma(s)$ (18 significant digits) \\
+\midrule
+$s \to 0^-$ & $1 - \rho^2 - \frac{1}{4}\rho^3 + O(\rho^4)$ & $\to 1^-$ \\
+$-0.1$ & --- & $0.989821656704626732$ \\
+$-0.5$ & $\W_0(\sqrt{e})$ & $0.766248608161750259$ \\
+$-1$ & $e^{-1}$ & $0.367879441171442322$ \\
+$-2$ & $(2e - 1)^{-2}$ & $0.050805012841208850$ \\
+$-3$ & --- & $0.006787698832796501$ \\
+$-5$ & --- & $0.000141616422946595$ \\
+$-10$ & --- & $1.20843577159334438 \times 10^{-8}$ \\
+$s \to -\infty$ & $\sim \exp(-(2+\W_0(-e^{-2}))\rho)$ & $\to 0^+$ ($\Lambda_* = 1.8414056604\ldots$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the distinguished slice $s = -1$, the same Stirling mechanism extends cleanly to Barnes~$G$, the hyperfactorial $H$, and every multiple gamma function in Paper~2's hierarchy \cite{louderback-paper2}.
+
+\begin{theorem}[Exact $s = -1$ harmonic rank ladder for Barnes~$G$, hyperfactorial~$H$, and multiple gammas]\label{thm:harmonic-ladder}
+Let $e^{L_k(x)}$ be the level-$k$ Barnes--Vign\'eras multiple gamma function of Paper~2 \cite{louderback-paper2} ($e^{L_1(x)} = \Gamma(x+1)$, $e^{L_2(x)} = G(x+2)$, $L_k(n) = \sum_{j=1}^n \binom{n-j+k-1}{k-1}\ln j$), and let $H(x) := \Gamma(x+1)^{x+1}/G(x+2)$ be the hyperfactorial ($H(n) = \prod_{j=1}^n j^j$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item For every integer $k \ge 1$, $L_k(x) = \frac{x^k}{k!}(\ln x - H_k) + O(x^{k-1}\ln x)$ where $H_k := \sum_{j=1}^k j^{-1}$, while $\ln H(x) = \frac{x^2}{2}(\ln x - \frac{1}{2}) + \frac{1}{2}x\ln x + \frac{1}{12}\ln x + \ln A + O(x^{-2})$ ($A$ the Glaisher--Kinkelin constant).
+  \item Matching the $s = -1$ Strip-2 model $M_{-1,q}^{\mathrm{BC}}(x, x^k/k!) = q^{-1}[((1-q)+qx)^{x^k/k!} - (1-q)]$ assigns every multiple gamma $e^{L_k(x)}$ and $H(x)$ an exact strictly interior $s = -1$ rank:
+  \begin{align}
+    q_{\Gamma_k}(-1) &= e^{-H_k} \;\;(k \ge 1): \qquad q_\Gamma(-1) = e^{-1}, \quad q_G(-1) = e^{-3/2}, \label{eq:harmonic-ladder}\\
+    q_{\Gamma_3}(-1) &= e^{-11/6}, \quad \dots; \qquad q_H(-1) = e^{-1/2}. \notag
+  \end{align}
+  In particular, within the $k = 2$ Barnes class, $q_G(-1) = e^{-3/2} < e^{-1/2} = q_H(-1) < 1$ separates Barnes $G(x+2)$, $H(x)$, and $x^{x^2/2}$ by $O(1)$ gaps.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), induct on $k \ge 0$ with $L_0(x) = \ln x$, $H_0 = 0$: from $\Delta L_k(x) = L_{k-1}(x+1) = \frac{x^{k-1}}{(k-1)!}(\ln x - H_{k-1}) + O(x^{k-2}\ln x)$, Euler--Maclaurin summation yields
+\begin{align*}
+  L_k(x) &= \int_1^x \frac{t^{k-1}}{(k-1)!}(\ln t - H_{k-1})\,dt + O(x^{k-1}\ln x) \\
+         &= \frac{x^k}{k!}\left(\ln x - H_{k-1} - \frac{1}{k}\right) + O(x^{k-1}\ln x).
+\end{align*}
+Subtracting $L_2(x) = \frac{1}{2}x^2\ln x - \frac{3}{4}x^2 + x\ln x + O(x)$ from $(x+1)\ln\Gamma(x+1)$ gives the expansion of $\ln H(x)$. For (ii), $\ln M_{-1,q}^{\mathrm{BC}}(x, x^k/k!) = \frac{x^k}{k!}(\ln x + \ln q) + O(x^{k-1})$; equating the $x^k$ coefficient forces $\ln q \to -H_k$ (and $-\frac{1}{2}$ for $H$), yielding \eqref{eq:harmonic-ladder}.
+\end{proof}
+
+\subsection{Kneser super-logarithm shifts and the unified 3-tier measured-growth ruler}
+
+To measure functions outgrowing $x^x$ (such as $e^{e^x}$, $x^{x^x}$, and $e\uparrow\uparrow x$), we pair the $(s, r)$ surface with Kneser's real-analytic super-logarithm $\slog_e$ (the inverse of $f(x) = e\uparrow\uparrow x$ on $(-2, \infty)$, with Julia vector field $V_e(y) := f'(\slog_e y) = 1/\slog_e'(y) > 0$ solving $V_e(e^y) = e^y V_e(y)$; cf.\ Paper~6 \cite{louderback-paper6}) and define the \emph{asymptotic Kneser rank shift}
+\[
+  \Delta_{\mathrm{tet}}(g;\, x) := \slog_e\bigl(g(x)\bigr) - \slog_e(x).
+\]
+
+\begin{lemma}[Asymptotic Kneser differential lemma]\label{lem:kneser-diff}
+For every $y \ge e$, the logarithmic derivative $r_V(y) := V_e'(y)/V_e(y)$ satisfies $r_V(e^t) = e^{-t}(1 + r_V(t))$ and
+\begin{equation}\label{eq:ve-logderiv}
+  \frac{V_e'(y)}{V_e(y)} = \frac{1}{y}\left(1 + \frac{1}{\ln y} + \frac{1}{\ln y\,\ln\ln y} + O\!\left(\frac{1}{\ln y\,\ln\ln y\,\ln\ln\ln y}\right)\right) \qquad (y \to +\infty).
+\end{equation}
+Consequently, for any $u \to +\infty$ and any shift $c = c(u) = o(u)$,
+\begin{equation}\label{eq:slog-diff}
+  \slog_e(u + c) - \slog_e(u) = \frac{c}{V_e(u)}\left(1 + O\!\left(\frac{|c|}{u}\right)\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Differentiating $\ln V_e(e^t) = t + \ln V_e(t)$ yields $r_V(y) = y^{-1}(1 + r_V(\ln y))$ for all $y > 0$. By strict convexity of Kneser's $f$ on $[0, \infty)$ \cite{louderback-paper6}, the ratio $r_V(y) = f''(\slog_e y)/f'(\slog_e y)^2$ is strictly positive and continuous on $[1, e]$, hence bounded by some $M > 0$ on $[1, e]$. Iterating $r_V(y) = y^{-1}(1 + r_V(\ln y))$ across $[e, e^e], [e^e, e^{e^e}], \dots$ proves \eqref{eq:ve-logderiv}. For $c = o(u)$ and every $t$ between $u$ and $u + c$, integrating \eqref{eq:ve-logderiv} gives $|\ln(V_e(t)/V_e(u))| = O(|c|/u)$, so $1/V_e(t) = (1 + O(|c|/u))/V_e(u)$; integrating $\slog_e'(t) = 1/V_e(t)$ over $[u, u+c]$ proves \eqref{eq:slog-diff}.
+\end{proof}
+
+\begin{theorem}[Exact Kneser rank shift $\Delta_{\mathrm{tet}}(f; x)$ across the classical growth tower]\label{thm:kneser-tower}
+As $x \to +\infty$, $\Delta_{\mathrm{tet}}(g; x)$ obeys the following exact asymptotic laws:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Powers $x^p$ ($p > 1$):} $\Delta_{\mathrm{tet}}(x^p; x) = \frac{\ln p}{V_e(\ln\ln x)}(1 + O((\ln\ln x)^{-1})) \to 0^+$.
+  \item \emph{Exponentials:} $\Delta_{\mathrm{tet}}(e^x; x) \equiv 1$ and $\Delta_{\mathrm{tet}}(e^{e^x}; x) \equiv 2$ identically on $\R$.
+  \item \emph{Factorial $\Gamma(x+1)$ vs.\ $x^x$:} both satisfy $\Delta_{\mathrm{tet}} = 1 + \frac{\ln\ln x}{V_e(\ln x)}(1 + O(\frac{\ln\ln x}{\ln x})) \to 1^+$, with separation
+  \[
+    \slog_e\bigl(\Gamma(x+1)\bigr) - \slog_e(x^x) = -\frac{1 + O(1/\ln x)}{\ln x\,V_e(\ln x + \ln\ln x)} \sim -\frac{1}{\ln x\,V_e(\ln x)} < 0.
+  \]
+  \item \emph{Barnes $G(x+2)$ vs.\ hyperfactorial $H(x)$:} $\Delta_{\mathrm{tet}}(G(x+2); x) = 1 + \frac{\ln 2}{V_e(\ln\ln x)}(1 + O((\ln\ln x)^{-1})) \to 1^+$, with separation
+  \[
+    \slog_e(H(x)) - \slog_e(G(x+2)) = \frac{(\ln x)^{-1} + (\ln x)^{-2} + O((\ln x)^{-3})}{V_e(2\ln x + \ln\ln x - \ln 2)} \sim \frac{1}{\ln x\,V_e(2\ln x)}.
+  \]
+  \item \emph{Fixed-height self-tetration ($n \ge 2$ fixed):} $\Delta_{\mathrm{tet}}(x\uparrow\uparrow n; x) = (n-1) + \frac{\ln\ln x}{V_e(\ln x)}(1 + O(\frac{\ln\ln x}{\ln x})) \to (n-1)^+$.
+  \item \emph{Tetration $e\uparrow\uparrow x$ vs.\ $n\uparrow\uparrow n$:} $\slog_e(e\uparrow\uparrow x) \equiv x$ and $\slog_e(n\uparrow\uparrow n) = (n-1) + \slog_e(n) + \frac{\ln\ln n}{V_e(\ln n)}(1 + o(1))$, so $\slog_e(n\uparrow\uparrow n) - \slog_e(e\uparrow\uparrow n) \sim \slog_e(n) - 1 \to +\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Repeatedly apply $\slog_e(y) = 1 + \slog_e(\ln y)$ until the difference of iterated logarithms is $o(u)$, then apply Lemma~\ref{lem:kneser-diff}. Specifically: (i) uses $\ln\ln(x^p) = \ln\ln x + \ln p$; (ii) is immediate from $\slog_e(e^y) = 1 + \slog_e(y)$; (iii) uses $\ln\ln\Gamma(x+1) = \ln x + \ln\ln x - (\ln x)^{-1} + O((\ln x)^{-2})$ versus $\ln\ln(x^x) = \ln x + \ln\ln x$; (iv) uses $\ln\ln G(x+2) = 2\ln x + \ln\ln x - \ln 2 - \frac{3}{2\ln x} + O((\ln x)^{-2})$ and $\ln\ln H(x) - \ln\ln G(x+2) = \frac{1}{\ln x} + \frac{1}{(\ln x)^2} + O((\ln x)^{-3})$; (v) uses $\ln^{\circ n}(x\uparrow\uparrow n) = \ln x + \ln\ln x + O(\frac{\ln\ln x}{x\ln x})$; and (vi) sets $x = n$ in the $n$-fold $\ln$-tower.
+\end{proof}
+
+Combining Kneser height, the $s = 0$ Box--Cox polynomial ruler, and the $s = -1$ Stirling--Harmonic ruler resolves the complementary blind spots of all three scales into a single strictly monotone coordinate.
+
+\begin{theorem}[Unified 3-tier measured-growth map $\Rcal$]\label{thm:three-tier-ruler}
+For any smooth increasing germ $f(x) \to +\infty$, define the lexicographically ordered triple
+\[
+  \Rcal(f) := \bigl(r_{\mathrm{macro}}(f),\; s_{\mathrm{scale}}(f),\; q_{\mathrm{micro}}(f)\bigr),
+\]
+where: (1) $r_{\mathrm{macro}}(f)$ equals $\lim_{x\to\infty}\Delta_{\mathrm{tet}}(f; x) \in [0, \infty)$ when finite, or the pair $(\infty, \Delta_\infty)$ with $\Delta_\infty := \lim_{x\to\infty}(\slog_e(f(x)) - x)$ otherwise; (2) at integer $m = r_{\mathrm{macro}}(f) \ge 0$, peeling $g_m := \ln^{\circ m} f$ records $s_{\mathrm{scale}}(f) := (d, \sigma)$ with Box--Cox degree $d := \lim_{x\to\infty}(\ln g_m(x)/\ln x)$ (rank $q_{\mathrm{BC}}^{(a)}(x^d) = 1 - d^{-1}$) and logarithmic-factor indicator $\sigma \in \{0, 1\}$ distinguishing $g_m \asymp x^d$ from $g_m \asymp x^d\ln x$; and (3) on each $(m, d, 1)$ stratum where $g_m(x) = \frac{x^d}{d!}(\ln x + \mu + o(1))$ ($\mu \le 0$), $q_{\mathrm{micro}}(f) := e^\mu \in (0, 1]$ is the unique $s = -1$ Strip-2 rank matching $M_{-1,q}^{\mathrm{BC}}(x, x^d/d!)$. Then $\Rcal$ is strictly order-preserving across the eleven classical benchmarks in Table~\ref{tab:three-tier}.
+\end{theorem}
+
+\begin{proof}
+Immediate from Theorems~\ref{thm:s0-ruler}, \ref{thm:sneg-stirling}, \ref{thm:harmonic-ladder}, and~\ref{thm:kneser-tower}: consecutive rows of Table~\ref{tab:three-tier} increase strictly in Tier~1, Tier~2, or Tier~3, matching eventual domination $f_1(x) < f_2(x)$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Unified 3-tier measured-growth coordinates $\Rcal(f)$ and $10$-digit Kouznetsov--Kneser values at $x = 10$ (Theorem~\ref{thm:three-tier-ruler}).}
+\label{tab:three-tier}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Function $f(x)$ & $r_{\mathrm{macro}}$ & $(d, \sigma)$ & $q_{\mathrm{micro}}$ ($s=-1$) & $\slog_e(f(10))$ & $\Delta_{\mathrm{tet}}(f; 10)$ \\
+\midrule
+$x$ & $0$ & $(1, 0)$ & --- & $1.8425417879$ & $0.0000000000$ \\
+$x^p$ ($p=2$) & $0$ & $(p, 0)$ & --- & $2.4214774129$ & $0.5789356250$ \\
+$e^x$ & $1$ & $(1, 0)$ & $0$ & $2.8425417879$ & $1.0000000000$ \\
+$\Gamma(x+1)$ & $1$ & $(1, 1)$ & $e^{-1} \approx 0.3679$ & $2.9988887765$ & $1.1563469885$ \\
+$x^x$ & $1$ & $(1, 1)$ & $1$ & $3.1267072115$ & $1.2841654235$ \\
+Barnes $G(x+2)$ & $1$ & $(2, 1)$ & $e^{-3/2} \approx 0.2231$ & $3.3497815112$ & $1.5072397233$ \\
+Hyperfactorial $H(x)$ & $1$ & $(2, 1)$ & $e^{-1/2} \approx 0.6065$ & $3.4245256095$ & $1.5819838216$ \\
+$e^{e^x}$ & $2$ & $(1, 0)$ & $0$ & $3.8425417879$ & $2.0000000000$ \\
+$x^{x^x}$ & $2$ & $(1, 1)$ & $1$ & $4.1363079099$ & $2.2937661220$ \\
+$e\uparrow\uparrow x$ & $(\infty, 0)$ & --- & --- & $10.0000000000$ & $8.1574582121$ \\
+$x\uparrow\uparrow x$ & $(\infty, +\infty)$ & --- & --- & $11.1363079099$ & $9.2937661220$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Elliptic pole-growth ruler, hierarchy inversion, and modular scaling limits}
+
+On a fixed smooth real elliptic curve $E_\tau$ with real identity branch $I = (0, 2\omega_1)$ ($e_1 > 0$), all operations stay strictly inside $(0, 2\omega_1)$, so intrinsic unbounded growth is measured in the Weierstrass pole coordinate $X(u) := \wp(u;\tau) = \delta^{-2} + O(\delta^2) \to +\infty$ ($\delta := 2\omega_1 - u \to 0^+$). For any positive sequence $\{u_j\}_{j \ge 1} \subset (\omega_1, 2\omega_1)$, define the elliptic deformed factorial fold $\Ffrak_{s,q;\,\tau}^{\mathrm{ell}}(n; \{u_j\}) := (\Phi_{s,q;\,\tau}^{\mathrm{ctr}})^{-1}(G_n)$, where $G_n := \sum_{j=1}^n \Phi_{s,q;\,\tau}^{\mathrm{ctr}}(u_j)$.
+
+\begin{theorem}[Elliptic pole-growth ruler and factorial blowup at $(s=0, q=\frac{1}{2})$]\label{thm:ell-pole-ruler}
+Fix a smooth real elliptic curve $E_\tau$ ($e_1 > 0$) in center-gauge $\Phi^{\mathrm{ctr}}$, and let $\Delta_n := 2\omega_1 - \Ffrak_{s,q;\,\tau}^{\mathrm{ell}}(n)$ for the harmonic input sequence $u_j := 2\omega_1 - \frac{\omega_1}{j+1}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Pole asymptotics across $(s, q)$.)} As $\delta = 2\omega_1 - u \to 0^+$ ($X = \wp(u) \sim \delta^{-2}$): for $s > 0$, $\Phi^{\mathrm{ctr}}(2\omega_1-\delta) = q^{1/s}\delta^{-1} + O(\delta^{\min(0,2s-1)})$; for $s = 0, q \in (\frac{1}{2}, 1]$, $\Phi^{\mathrm{ctr}}(2\omega_1-\delta) = \frac{\delta^{1-2q}}{2q-1} + K_{q;\tau} + O(\delta^{5-2q})$; at the bielliptic boundary $(s=0, q=\frac{1}{2})$, $\Phi^{\mathrm{ctr}}(2\omega_1-\delta) = -\ln\delta + K_\tau + O(\delta^4)$ with $K_\tau := \ln\omega_1 + \int_0^{\omega_1}(\sqrt{\wp(t;\tau)} - t^{-1})\,dt$; and in the compact $\Sbb^1$-phase ($s < 0$, or $s = 0, q < \frac{1}{2}$), $\Phi^{\mathrm{ctr}}$ stays bounded ($< L < \infty$).
+  \item \emph{(Exact harmonic factorial pole-approach laws.)}
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=1pt]
+    \item For every $s > 0$ and $q \in (0, 1]$, $q^{1/s}$ cancels identically: $\Delta_n \sim \frac{2\omega_1}{n^2}$ and $X(\Ffrak_{s,q;\,\tau}^{\mathrm{ell}}(n)) \sim \frac{n^4}{4\omega_1^2}$.
+    \item For $s = 0$ and $q \in (\frac{1}{2}, 1]$, $\Delta_n \sim \omega_1 (2q)^{\frac{1}{2q-1}} n^{-\frac{2q}{2q-1}}$ and
+    \[
+      X\bigl(\Ffrak_{0,q;\,\tau}^{\mathrm{ell}}(n)\bigr) \sim \omega_1^{-2}(2q)^{-\frac{2}{2q-1}} n^{\frac{4q}{2q-1}},
+    \]
+    sweeping continuously over all polynomial degrees $[4, \infty)$.
+    \item At the sharp bielliptic boundary $(s=0, q=\frac{1}{2})$, letting
+    \[
+      S_{\mathrm{rem}}(\tau) := \sum_{j=1}^\infty \int_0^{\omega_1/(j+1)}\bigl(\sqrt{\wp(t;\tau)} - t^{-1}\bigr)\,dt < \infty,
+    \]
+    the pole coordinate exhibits exact factorial blowup:
+    \begin{align}
+      \Delta_n &= e^{S_{\mathrm{rem}}(\tau)}\frac{\omega_1^n e^{-(n-1)K_\tau}}{(n+1)!}\bigl(1 + O(n^{-3})\bigr), \label{eq:ell-fact-blowup}\\
+      X\bigl(\Ffrak_{0,1/2;\,\tau}^{\mathrm{ell}}(n)\bigr) &= e^{-2S_{\mathrm{rem}}(\tau)}\omega_1^{-2n}e^{2(n-1)K_\tau}\bigl((n+1)!\bigr)^2\bigl(1 + O(n^{-3})\bigr). \notag
+    \end{align}
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) follows by termwise integration of $F_{s,q}(\wp(\delta))$ using $\wp(\delta) = \delta^{-2} + \frac{g_2}{20}\delta^2 + O(\delta^4)$ (in particular $\sqrt{\wp(\delta)} - \delta^{-1} = \frac{g_2}{40}\delta^3 + O(\delta^5)$ integrates to $O(\delta^4)$). Substituting $\delta_j = \frac{\omega_1}{j+1}$ into (i) yields $G_n \sim \frac{q^{1/s}}{2\omega_1}n^2$ ($s > 0$), $G_n \sim \frac{\omega_1^{1-2q}}{2q(2q-1)}n^{2q}$ ($s = 0, q > \frac{1}{2}$), and $G_n = \ln((n+1)!) + n(K_\tau - \ln\omega_1) - S_{\mathrm{rem}}(\tau) + O(n^{-3})$ at $(s=0, q=\frac{1}{2})$, since each remainder $r_j = O(j^{-4})$ is summable. Inverting $\Phi^{\mathrm{ctr}}(2\omega_1 - \Delta_n) = G_n$ yields all three laws, including \eqref{eq:ell-fact-blowup}.
+\end{proof}
+
+\begin{theorem}[Elliptic factorial-versus-tetration hierarchy inversion]\label{thm:ell-inversion}
+Fix any smooth real elliptic curve $E_\tau$ ($e_1 > 0$), any $(s, q)$ in the non-compact $\R$-phase ($s > 0$, or $s = 0, q \in [\frac{1}{2}, 1]$), any gauge $C \in \R$, and any orientation-preserving base $a \in (e_C, 2\omega_1)$ (avoiding the repelling separatrix $x_0 = x_2(a)$ in Paper~8's bistable window \cite{louderback-paper8}). Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Elliptic Koenigs tetration $T_{s,q;\,\tau}^{\mathrm{ell}}(a, n; x_0)$ stays uniformly trapped inside $I = (0, 2\omega_1)$: it converges exponentially ($O(\lambda(a)^n)$, $0 < \lambda(a) < 1$) to an interior attracting fixed point $L(a) \in (e_C, 2\omega_1)$, so $\lim_{n\to\infty} X(T_{s,q;\,\tau}^{\mathrm{ell}}(a, n; x_0)) = \wp(L(a);\tau) < +\infty$.
+  \item By contrast, for every positive sequence $\{u_j\} \subset (e_C, 2\omega_1)$ with $\sum_{j=1}^\infty \Phi_C(u_j) = +\infty$, $\lim_{n\to\infty}\Ffrak_{s,q;\,\tau}^{\mathrm{ell}}(n; \{u_j\}) = 2\omega_1^-$ and $\lim_{n\to\infty} X(\Ffrak_{s,q;\,\tau}^{\mathrm{ell}}(n; \{u_j\})) = +\infty$.
+  \item Hence the real-line growth hierarchy inverts completely on every fixed smooth $E_\tau$:
+  \[
+    \sup_{n \ge 0} T_{s,q;\,\tau}^{\mathrm{ell}}(a, n; x_0) \;<\; \lim_{n \to \infty} \Ffrak_{s,q;\,\tau}^{\mathrm{ell}}(n; \{u_j\}) \;=\; 2\omega_1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Paper~8's elliptic tetration theorem \cite{louderback-paper8}, $f_{s,q;a}(y) = \Phi_C^{-1}(y\,\Phi_C(a))$ maps $I$ into $[e_C, U(a)] \Subset I$ with $U(a) = \Phi_C^{-1}(2\omega_1\Phi_C(a)) < 2\omega_1$, and every non-separatrix orbit converges exponentially to an interior attracting fixed point $L(a) \le U(a) < 2\omega_1$. Conversely, because $\Phi_C : I \xrightarrow{\sim} \R$ is an increasing homeomorphism, $G_n = \sum_{j=1}^n \Phi_C(u_j) \to +\infty$ forces $\Ffrak(n) = \Phi_C^{-1}(G_n) \to 2\omega_1^-$ and $X(\Ffrak(n)) \to +\infty$.
+\end{proof}
+
+Moving to the cuspidal and hyperbolic-nodal boundaries of the 6D modular bundle $\Mcal_6^{\mathrm{mod}} \to \Mcal_{1,1}$ untwists this inversion back into $\Gamma < x^x < e\uparrow\uparrow x$ and produces an exact nodal Gamma rank inside the $\mathrm{SO}(2)$ phase of Paper~9's $2$-torsion wall diagram \cite{louderback-paper9}.
+
+\begin{theorem}[Modular scaling limits: cuspidal release and hyperbolic-nodal $s = -1$ Gamma rank]\label{thm:modular-limits}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Cuspidal release on $(s=0, q=\frac{1}{2})$.)} Fix $\tau = i$ ($\Lambda_0 = 2\Z + 2i\Z$) and scale $\Lambda = \omega_1\Lambda_0$ with $\omega_1 \to +\infty$ in unit-anchored gauge $\Phi_{0,1/2;\,\omega_1\Lambda_0}^{(1)}(u) := \int_1^u \sqrt{\wp(t; \omega_1\Lambda_0)}\,dt$. On compact subsets of $\Rpos$, $\Phi^{(1)}(u) = \ln u + \frac{g_2(\Lambda_0)}{160\omega_1^4}(u^4 - 1) + O(\omega_1^{-8})$. For large $\omega_1$, the curve lies in the supercritical bistable regime with lower fold $x_*^-(\omega_1) = e + O(\omega_1^{-4})$, critical base $a_{\mathrm{high}}(\omega_1) = e^{1/e} + O(\omega_1^{-4})$, and upper attracting branch $x_3(e;\omega_1) = 2\omega_1 - O(\omega_1^2 e^{-2\omega_1}) \to +\infty$. Thus for every fixed $n \ge 3$, as $\omega_1 \to +\infty$,
+  \begin{align*}
+    \Fold_{A^{(1)}}(1,\dots,n) &= \Gamma(n+1) + O(\omega_1^{-4}) \;<\; M^{(1)}(n,n) = n^n + O(\omega_1^{-4}) \\
+    &<\; T^{\mathrm{ell}}(e,n;1) = e\uparrow\uparrow n + O(\omega_1^{-4}).
+  \end{align*}
+  \item \emph{(Hyperbolic-nodal $s = -1$ interior Gamma rank.)} In the hyperbolic nodal limit $\wp_{\mathrm{hyp}}(u) = \csch^2(u) + \frac{1}{3}$ (coordinate $z := e^{2u} \in (1, \infty)$), putting $\beta_q := (3 - 8q)/(3 - 2q)$, the $s = -1$ differential integrates from $z = 1$ to
+  \[
+    2\!\left(1 - \tfrac{2}{3}q\right)\widetilde{\Phi}_{-1,q;\,\mathrm{hyp}}(z) = \int_1^z \frac{(t-1)^2\,dt}{t(t^2 - 2\beta_q t + 1)} = \ln z + C_{\mathrm{hyp}}(q) + O(z^{-1}),
+  \]
+  where across the $2$-torsion wall $q_3^{\mathrm{hyp}} = \frac{3}{5}$ (Paper~9 \cite{louderback-paper9}),
+  \begin{equation}\label{eq:chyp}
+    C_{\mathrm{hyp}}(q) =
+    \begin{cases}
+      -(\pi - \theta_q)\tan(\theta_q/2), & 0 < q < \frac{3}{5} \;\;(\cos\theta_q = \beta_q,\; \theta_q \in (0,\pi)), \\
+      -2, & q = \frac{3}{5}, \\
+      -\phi_q\coth(\phi_q/2), & \frac{3}{5} < q < 1 \;\;(\cosh\phi_q = -\beta_q,\; \phi_q > 0).
+    \end{cases}
+  \end{equation}
+  Since $C_{\mathrm{hyp}}(q)$ decreases strictly from $0$ through $-2$ to $-\sqrt{\frac{3}{2}}\ln(5+2\sqrt{6}) \approx -2.80764$, matching $M_{-1,q;\,\mathrm{hyp}}(z,z) \sim e^{-C_{\mathrm{hyp}}(q)}(e^{C_{\mathrm{hyp}}(q)}z)^z$ to $\Gamma(z+1)$ yields a unique strictly interior hyperbolic-nodal Gamma rank inside the $\mathrm{SO}(2)$ phase:
+  \[
+    q_\Gamma^{\mathrm{hyp}} = \frac{3(1 - \cos\theta_*)}{8 - 2\cos\theta_*} = 0.1408292385877043859\ldots, \qquad (\pi - \theta_*)\tan(\theta_*/2) = 1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), homogeneity $\wp(t; \omega_1\Lambda_0) = \omega_1^{-2}\wp(t/\omega_1; \Lambda_0) = t^{-2} + \frac{g_2(\Lambda_0)}{20\omega_1^4}t^2 + O(\omega_1^{-8}t^6)$ gives the $O(\omega_1^{-4})$ expansion of $\Phi^{(1)}(u)$, whence $x_*^-(\omega_1) = e + O(\omega_1^{-4})$ and $a_{\mathrm{high}}(\omega_1) = e^{1/e} + O(\omega_1^{-4})$. At $a = e$ ($\Phi^{(1)}(e) = 1 + O(\omega_1^{-4})$) and $x = 2\omega_1 - \omega_1 d$, $\Phi^{(1)}(x) = 2\ln\omega_1 + 2K_i - \ln d + O(\omega_1^{-4})$, so solving $\Phi^{(1)}(x) = x\Phi^{(1)}(e) \approx 2\omega_1$ yields $d \sim \omega_1^2 e^{2K_i - 2\omega_1} \to 0$ and $x_3(e;\omega_1) \to +\infty$. Uniform $O(\omega_1^{-4})$ convergence on compacta gives the limit for every fixed $n$.
+
+For (ii), substituting $\wp_{\mathrm{hyp}}(u) = \frac{1}{3} + \frac{4z}{(z-1)^2}$ and $du = \frac{dz}{2z}$ into $\frac{du}{(1-q)+q\wp_{\mathrm{hyp}}(u)}$ and using partial fractions $\frac{(t-1)^2}{t(t^2-2\beta_q t+1)} = \frac{1}{t} + \frac{2(\beta_q-1)}{t^2-2\beta_q t+1}$ gives $C_{\mathrm{hyp}}(q) = 2(\beta_q-1)\int_1^\infty \frac{dt}{t^2-2\beta_q t+1}$, which integrates directly to \eqref{eq:chyp}. Since $\frac{d}{d\theta}[(\pi-\theta)\tan\frac{\theta}{2}] = \frac{\pi-\theta-\sin\theta}{2\cos^2(\theta/2)} > 0$, $\frac{d}{d\phi}[\phi\coth\frac{\phi}{2}] = \frac{\sinh\phi-\phi}{2\sinh^2(\phi/2)} > 0$, and $\beta_q' = -18/(3-2q)^2 < 0$, $C_{\mathrm{hyp}}$ is strictly decreasing and hits $-1$ uniquely in $(0, \frac{3}{5})$.
+\end{proof}
+
+\subsection{Three-slice calibration of Paper~2's deformed factorial hierarchy}
+
+Finally, we lift Paper~2's deformed factorial hierarchy \cite{louderback-paper2}, defined recursively by $\Ffrak_{s,q}^{[0]}(x) := x$ and $\Ffrak_{s,q}^{[k]}(n) := \Fold_{A_{s,q}}(\Ffrak_{s,q}^{[k-1]}(1), \dots, \Ffrak_{s,q}^{[k-1]}(n))$, across $s \in \{1, 0, -1\}$.
+
+\begin{theorem}[Three-slice calibration of $\Ffrak_{s,q}^{[k]}(x)$ and zero Bohr--Mollerup order shift on $s = -1$]\label{thm:deformed-factorial-3slice}
+Fix $q \in (0, 1)$ and integer level $k \ge 1$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Slice $s = 1$: simplex collapse and order shift $p^{\min}_1 = k+1$.)} In Construction~A ($\Phi_{1,q}^{\mathrm{CA}}(\Ffrak_{1,q}^{[k]}(x)) = (1-q)P_k(x) + q L_k(x)$), the $(k+1)$-simplex polynomial $P_k(x) = \binom{x+k}{k+1}$ dominates $L_k(x)$ for every $q \in [0, 1)$:
+  \[
+    \Ffrak_{1,q}^{[k]}(x) = \frac{x^{k+1}}{(k+1)!}\left(1 + \frac{q}{1-q}\frac{k+1}{x}\ln x + O(x^{-1})\right) \sim P_k(x),
+  \]
+  jumping discontinuously to $e^{L_k(x)}$ at $q = 1$, where Paper~2's Bohr--Mollerup selecting order drops from $k+1$ to $k$.
+  \item \emph{(Slice $s = 0$: continuous polynomial exponent ruler.)} In origin-zero gauge (and with the identical leading term in Box--Cox gauge),
+  \[
+    \Ffrak_{0,q}^{[k],\mathrm{orig}}(n) = \left(\sum_{j=1}^n \binom{n-j+k-1}{k-1} j^{1-q}\right)^{\frac{1}{1-q}} \sim \left(\frac{\Gamma(2-q)}{\Gamma(k+2-q)}\right)^{\frac{1}{1-q}} n^{1 + \frac{k}{1-q}},
+  \]
+  sweeping continuously over all polynomial degrees $[k+1, \infty)$ as $q \in [0, 1)$.
+  \item \emph{(Slice $s = -1$: exact Pochhammer--Gamma and Barnes-$G$ closed forms with zero order shift.)} In Box--Cox gauge $\Phi_{-1,q}^{\mathrm{BC}}(x) = q^{-1}\ln((1-q)+qx)$, for all $x > -1/q$ and $q \in (0, 1]$,
+  \begin{align}
+    \Ffrak_{-1,q}^{\mathrm{BC}}(x) &= \frac{1}{q}\left(q^x\frac{\Gamma(x + 1/q)}{\Gamma(1/q)} - (1-q)\right), \label{eq:sneg1-closed-fact}\\
+    \Ffrak_{-1,q}^{[2],\mathrm{BC}}(x) &= \frac{1}{q}\left(q^{\binom{x+1}{2}}\frac{G(x+1+1/q)}{G(1+1/q)\Gamma(1/q)^x} - (1-q)\right). \notag
+  \end{align}
+  These interpolate $\Gamma(x+1)$ and $G(x+2)$ at $q = 1$ down to $1 + \binom{x}{2}$ as $q \to 0^+$, exhibit genuine Stirling-factorial growth $\Ffrak_{-1,q}^{\mathrm{BC}}(x) \sim \frac{\sqrt{2\pi}}{q\Gamma(1/q)}x^{1/q - 1/2}(qx/e)^x$ for every $q \in (0, 1]$, and satisfy \emph{zero Bohr--Mollerup order shift} at every level $k \ge 1$:
+  \[
+    p^{\min}_{-1}(k, q) \equiv k \qquad (\forall k \ge 1,\; \forall q \in (0, 1]).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) follows by iterating $y = P_k(x) + c_q(L_k(x) - \ln y)$ using $P_k(x) = \frac{x^{k+1}}{(k+1)!}(1 + O(x^{-1}))$ and $L_k(x) = \frac{x^k}{k!}(\ln x - H_k) + O(x^{k-1}\ln x)$. Part (ii) follows from Euler--Maclaurin summation and the Beta integral
+\[
+  \int_0^n \frac{(n-t)^{k-1}}{(k-1)!}\,t^{1-q}\,dt = n^{k+1-q}\frac{\Gamma(2-q)}{\Gamma(k+2-q)}.
+\]
+
+For (iii), $\Phi_{-1,q}^{\mathrm{BC}}(j) = \frac{1}{q}\ln(q(j - 1 + \frac{1}{q}))$, so $G_{-1,q}^{[1]}(n) = \sum_{j=1}^n \Phi_{-1,q}^{\mathrm{BC}}(j) = \frac{1}{q}(n\ln q + \ln\frac{\Gamma(n+1/q)}{\Gamma(1/q)})$. Applying $(\Phi_{-1,q}^{\mathrm{BC}})^{-1}(w) = q^{-1}(e^{qw} - (1-q))$ yields the first identity in \eqref{eq:sneg1-closed-fact}; summing $G_{-1,q}^{[1]}(j)$ via $\prod_{j=1}^n \Gamma(j+1/q) = G(n+1+1/q)/G(1+1/q)$ yields the second. Stirling's formula applied to $\Gamma(x+1/q) = \Gamma(x+1)x^{\frac{1-q}{q}}(1+O(x^{-1}))$ gives the $(qx/e)^x$ asymptotic, and setting $N = 1/q \to \infty$ gives $N^{-x}(N)_x = 1 + \frac{x(x-1)}{2N} + O(N^{-2}) \implies \Ffrak_{-1,q}^{\mathrm{BC}}(x) \to 1 + \binom{x}{2}$. At general level $k \ge 1$, $G_{-1,q}^{[0]}(x) = \frac{1}{q}\ln(x + \alpha_q) + \frac{\ln q}{q}$, so by induction $G_{-1,q}^{[k]}(x) = \frac{1}{q}\ell_k(x + 1/q) + Q_{k,q}(x)$ where $Q_{k,q}$ has degree $\le k$ (never $k+1$). Hence $\Delta^k G_{-1,q}^{[k-1]}(x) = \frac{1}{q}\ln\frac{x+k+\alpha_q}{x+k-1+\alpha_q} \to 0$ and $(G_{-1,q}^{[k]})^{(k+1)}(x) = \frac{1}{q}\ell_k^{(k+1)}(x + 1/q) > 0$ globally on $(-1/q, \infty)$ by Paper~2's Sign Lemma \cite{louderback-paper2}, while $Q_{k,q}^{(k+1)} \equiv 0$. Paper~2's Marichal--Zena\"idi selection theorem at order $p = k$ (together with non-selection for $j \le k-1$) proves $p^{\min}_{-1}(k, q) \equiv k$.
+\end{proof}

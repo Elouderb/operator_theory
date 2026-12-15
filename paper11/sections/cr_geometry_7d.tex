@@ -1,0 +1,148 @@
+\section{Intrinsic 7D Tanaka--Webster geometry, closed Reeb orbits, 3D Legendrians, and Fubini--Study projection}\label{sec:cr-geometry}
+
+We now determine the intrinsic pseudohermitian (Tanaka--Webster) geometry, Reeb orbit spectrum, maximal Legendrian submanifolds, and projective Fubini--Study curvature of any smooth transverse strictly pseudoconvex hypersurface $\Sigma^{2m+1} := \{z \in \C^n : G(z) = 0,\; \|z\|^2 = 1\}$ ($m := n - 2$: $m = 2$ for $\Sigma_5^{(-1)} \subset S^7$, $m = 3$ for $\Sigma_7 \subset S^9$), equipped with the pulled-back Sasakian contact form $\theta := \alpha_{\mathrm{std}}|_{\Sigma}$ (in the Lee--Webster convention $L_\theta(V, W) = -i\,d\theta(V, \bar{W}) = \langle V, W \rangle_{\C^n}$, so round $S^{2m+1}$ has $K_{\mathrm{TW}} = +2$ and $R_{\mathrm{TW}} = m(m+1)$). Set $N := \overline{\partial G}$, $D_{\mathrm{tr}} := \|\partial G\|^2 - |E_{\C} G|^2 > 0$, $c_{\mathrm{Reeb}} := \|\partial G\|^2/D_{\mathrm{tr}} = \csc^2\vartheta \ge 1$, $\hat{N} := N - \overline{E_{\C} G}\,z$ ($\|\hat{N}\|^2 = D_{\mathrm{tr}}$), and let $P : \Sigma \times \C^n \to H^{1,0}\Sigma$ be the Hermitian orthogonal projection $P = I_n - zz^* - D_{\mathrm{tr}}^{-1}\hat{N}\hat{N}^*$.
+
+\subsection{Tanaka--Webster connection, curvature, torsion, and Sasakian classification}
+
+\begin{theorem}[Exact Tanaka--Webster connection, curvature, torsion, and universal torsion--curvature law; \texttt{[PROVED]} + \texttt{[PROVED (computer-assisted)]} + \texttt{[CITED]} + \texttt{[NUMERICAL]}]\label{thm:tw-master}
+Let $\{Z_\alpha\}_{\alpha=1}^m$ be a local $\C^n$-orthonormal frame of $H^{1,0}\Sigma$, $M := \Hess_{\C}(G)$, $H_{\alpha\gamma} := M(Z_\alpha, Z_\gamma)$, $T := R_\Sigma = R + \bar{R}$ ($R = T^{(1,0)}$ from \eqref{eq:reeb-sigma7}), and $D$ flat differentiation in $\C^n$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Tanaka--Webster connection.} The unique Tanaka--Webster connection \cite{tanaka1975,webster1978,dragomirtomassini2006} (\texttt{[CITED]}) on $H^{1,0}\Sigma$ is given for $V, W \in \Gamma(H^{1,0}\Sigma)$ by
+  \begin{equation}\label{eq:tw-conn}
+    \nabla_V W = P(D_V W), \quad \nabla_{\bar{V}} W = P(D_{\bar{V}} W), \quad \nabla_T W = D_T W - D_W R, \quad \nabla T = 0,
+  \end{equation}
+  with Gauss--Weingarten decompositions $D_V W = \nabla_V W - \frac{M(V, W)}{D_{\mathrm{tr}}}\hat{N}$ and $D_{\bar{V}} W = \nabla_{\bar{V}} W + i\langle W, V \rangle R$.
+  \item \emph{Webster torsion tensor.} The symmetric Webster torsion $A(V, W) := -i\,d\theta(V, \tau(W))$ ($\tau(W) = D_W\bar{R}$) is
+  \begin{equation}\label{eq:tw-torsion}
+    A(V, W) = \frac{i\,\overline{E_{\C} G(z)}}{D_{\mathrm{tr}}(z)}\,\Hess_{\C}(G)(V, W), \qquad A_{\alpha\beta} = \frac{i\,\overline{E_{\C} G}}{D_{\mathrm{tr}}}\,H_{\alpha\beta}.
+  \end{equation}
+  Hence $(\Sigma, \theta)$ is locally Sasakian ($A = 0$) at $z$ iff either $E_{\C} G(z) = 0$ or the restriction $\Hess_{\C}(G)|_{H^{1,0}_z \times H^{1,0}_z}$ vanishes.
+  \item \emph{Curvature tensor, scalar curvature, and universal torsion--curvature law.} In any unitary frame $\{Z_\alpha\}$,
+  \begin{align}
+    R_{\alpha\bar{\beta}\gamma\bar{\delta}} &= c_{\mathrm{Reeb}}\bigl(\delta_{\gamma\beta}\delta_{\alpha\delta} + \delta_{\gamma\delta}\delta_{\alpha\beta}\bigr) - \frac{H_{\gamma\alpha}\overline{H_{\delta\beta}}}{D_{\mathrm{tr}}}, \label{eq:tw-curv} \\
+    K_{\mathrm{TW}}(\bX) &= 2c_{\mathrm{Reeb}} - \frac{|\Hess_{\C}(G)(\bX, \bX)|^2}{D_{\mathrm{tr}}}, \qquad
+    R_{\mathrm{TW}} = m(m + 1)c_{\mathrm{Reeb}} - \Qcal_G, \label{eq:tw-scalar}
+  \end{align}
+  where $\Qcal_G := \|H_{\mathrm{hor}}\|_F^2 / D_{\mathrm{tr}} = \Tr(\bar{P} M P \bar{M})/D_{\mathrm{tr}}$. Moreover, the Frobenius torsion norm obeys the universal basis-free identity
+  \begin{equation}\label{eq:tw-universal-law}
+    \|A(z)\|_F^2 = \cot^2\vartheta(z)\,\Qcal_G(z) = \bigl(c_{\mathrm{Reeb}}(z) - 1\bigr)\bigl(m(m + 1)c_{\mathrm{Reeb}}(z) - R_{\mathrm{TW}}(z)\bigr).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $N^\perp = H^{1,0}\Sigma \oplus_\perp \C R$ with $\|R\|^2 = c_{\mathrm{Reeb}}$, differentiating $\langle W, z \rangle = 0$ and $\langle W, N \rangle = 0$ along $V$ and $\bar{V}$ yields the exact Gauss--Weingarten equations, matching the torsion axiom $T_\nabla(V, \bar{W}) = i\langle V, W \rangle T$. Differentiating $R$ along $V \in H^{1,0}\Sigma$ gives $\langle D_V R, W \rangle = i c_{\mathrm{Reeb}}\langle V, W \rangle$, ensuring metric compatibility $T\langle V, W \rangle = \langle \nabla_T V, W \rangle + \langle V, \nabla_T W \rangle$; uniqueness of the Tanaka--Webster connection proves \eqref{eq:tw-conn}.
+
+(ii) Contracting $A(V, W) = \sum V^k(D_W\bar{R})^k$ annihilates all scalar-derivative terms since $V \perp z, N$, leaving $i c_{\mathrm{Reeb}}\frac{\overline{E_{\C} G}}{\|\partial G\|^2}M(V, W) = \frac{i\overline{E_{\C} G}}{D_{\mathrm{tr}}}M(V, W)$.
+
+(iii) Expanding the ambient flatness identity $0 = \langle (D_V D_{\bar{U}} - D_{\bar{U}} D_V - D_{[V, \bar{U}]})W, S \rangle$ via the Gauss--Weingarten equations and $\langle D_V R, S \rangle = i c_{\mathrm{Reeb}}\langle V, S \rangle$ yields \eqref{eq:tw-curv}; contracting gives \eqref{eq:tw-scalar}, and squaring \eqref{eq:tw-torsion} yields \eqref{eq:tw-universal-law}. Verified independently against Cartan Lie-bracket finite differences to $8.70 \times 10^{-24}$ (torsion) and $7.52 \times 10^{-16}$ (curvature) in \code{verify\_cr\_geometry\_7d\_5d.py}.
+\end{proof}
+
+\begin{theorem}[Torsion-free arrangement, hemispherical Sasakian rescaling, and fold-locus $R_{\mathrm{TW}}$ on $\Sigma_5^{(-1)}$ and $\Sigma_7$; \texttt{[PROVED]} + \texttt{[PROVED (computer-assisted)]} + \texttt{[NUMERICAL]}]\label{thm:tw-sneg1}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Exact torsion-free locus.} On $\Sigma_5^{(-1)} = \{u - a - b - qab = 0\} \cap S^7$, $\{A = 0\}$ equals precisely the three-sphere fold arrangement $\Fcal_3 := \{qab = 0\} \cap \Sigma_5^{(-1)} = S^3_{\{q=0\}} \cup S^3_{\{a=0\}} \cup S^3_{\{b=0\}}$. On $\{qab \neq 0\}$, $A \neq 0$ everywhere even along weighted-$U(1)$ orbits.
+  \item \emph{Hemispherical Sasakian rescaling.} Since $\alpha_{\mathrm{std}}(X_{\mathrm{wU1}}) = 1 - 2|q|^2$, the rescaled contact form $\tilde{\theta} := \frac{\alpha_{\mathrm{std}}}{1 - 2|q|^2}$ on the open hemisphere $\Sigma_5^{(-1)} \cap \{|q| < 1/\sqrt{2}\}$ has $X_{\mathrm{wU1}}$ as its Reeb field and is strictly Sasakian ($A_{\tilde{\theta}} \equiv 0$), blowing up along the equatorial wall $\{|q| = 1/\sqrt{2}\}$.
+  \item \emph{Closed-form rational $R_{\mathrm{TW}}$ on $\Fcal_3$.} On $S^3_{\{q=0\}}$ and $S^3_{\{a=0\}}$,
+  \begin{align}
+    R_{\mathrm{TW}}\big|_{q=0} &= 6 - \frac{2(3 - 4|u|^2 - 12|a|^2|b|^2)(3 + |a|^2|b|^2) + 4|a|^2|b|^2|u|^2}{(3 + |a|^2|b|^2)^3}, \label{eq:rtw-q0} \\
+    R_{\mathrm{TW}}\big|_{a=0} &= 6 - \frac{2(1 - 2|q|^2)^2(2 + |1 + qb|^2) + 4|q|^2|1 + qb|^2}{(2 + |1 + qb|^2)^3}, \label{eq:rtw-a0}
+  \end{align}
+  yielding $R_{\mathrm{TW}}(C_q) = \frac{152}{27}$, $R_{\mathrm{TW}}(C_a) = R_{\mathrm{TW}}(C_b) = \frac{52}{9}$, and an exact \textbf{CR-umbilic circle} $R_{\mathrm{TW}} \equiv 6, A \equiv 0$ along $\{q = 0, b = -a, u = 0\}$. High-precision evaluations on $\Sigma_5^{(-1)}$, Construction~A, and full 7D $\Sigma_7 \subset S^9$ appear in Table~\ref{tab:tw-eval}.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Tanaka--Webster scalar curvature $R_{\mathrm{TW}}$ and torsion $\|A\|_F^2$ across $\Sigma_5^{(-1)}$ and 7D $\Sigma_7$ (Theorem~\ref{thm:tw-sneg1}).}
+\label{tab:tw-eval}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Manifold / slice ($m$) & Sphere $R_{\mathrm{TW}}$ & $c_{\mathrm{Reeb}}$ & $R_{\mathrm{TW}}$ & $\|A\|_F^2$ \\
+\midrule
+$\Sigma_5^{(-1)} \subset S^7$ generic ($m=2$) & $6$ & $1.029012$ & $6.084866676$ & $2.5880 \times 10^{-3}$ \\
+Construction~A $s=+1$ on $S^7$ ($m=2$) & $6$ & $1.007968$ & $5.403849964$ & $5.1310 \times 10^{-3}$ \\
+Full 7D $\Sigma_7 \subset S^9$ generic ($m=3$) & $12$ & $1.000548$ & $11.775312059$ & $1.2676 \times 10^{-4}$ \\
+7D $\Sigma_7$ ($s=-1$ in $S^9(\sqrt{2})$, $m=3$) & $6$ & $1.000366$ & $5.943907280$ & $1.0679 \times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+(i) For $qab \neq 0$, the projection $\pi_{qab} : H^{1,0}_z\Sigma_5^{(-1)} \to \C^3_{(q,a,b)}$ is injective (since $\partial_u F_{-1} = 1$), giving a $2$-dimensional subspace of $\C^3$. The lower-right $3 \times 3$ block of $\Hess_{\C}(F_{-1})$ has determinant $-2qab \neq 0$, so its maximal totally isotropic subspace has dimension $\lfloor 3/2 \rfloor = 1 < 2$; thus $H_{\mathrm{hor}} \neq 0$ and $A \neq 0$ everywhere on $\{qab \neq 0\}$. (ii) Weighted-$U(1)$ preserves $\alpha_{\mathrm{std}}$ and $|q|^2$, so $\mathcal{L}_{X_{\mathrm{wU1}}}\tilde{\theta} = 0$ and $\tilde{\theta}(X_{\mathrm{wU1}}) = 1$ on $\{|q| < 1/\sqrt{2}\}$, making $X_{\mathrm{wU1}}$ a CR-automorphism Reeb field ($A_{\tilde{\theta}} \equiv 0$). (iii) Explicit orthogonal frames of $H^{1,0}\Sigma_5^{(-1)}$ on $\{q = 0\}$ and $\{a = 0\}$ yield \eqref{eq:rtw-q0}--\eqref{eq:rtw-a0} (certified symbolically in \code{verify\_cr\_geometry\_7d\_5d.py}).
+\end{proof}
+
+\subsection{Reeb dynamics, Noether conservation, and hyperbolic non-Hopf closed orbits}
+
+\begin{theorem}[Noether $|q|$-conservation, weighted-$U(1)$ \texttt{[NULL]} obstruction, elliptic Hopf Floquet multipliers, and hyperbolic super-Hopf closed Reeb orbits; \texttt{[PROVED]} + \texttt{[PROVED (computer-assisted)]} + \texttt{[NULL]} + \texttt{[NUMERICAL]}]\label{thm:reeb-dynamics}
+Consider the Reeb flow $\dot{z} = R_{\Sigma}(z)$ from \eqref{eq:reeb-sigma7} (contact action $\Acal(\gamma) = \oint_\gamma \alpha_{\mathrm{std}} = T$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Exact Noether first integral.} Along every Reeb orbit of $\Sigma_5^{(-1)}$, $\dot{q} = i\Om_q(z)q$ with $\Om_q(z) = c_{\mathrm{Reeb}}(1 - 2|a|^2|b|^2/\|\partial F_{-1}\|^2) \in \R$, so $|q(t)| \equiv r_q \in [0, 1]$ is strictly conserved.
+  \item \emph{Weighted-$U(1)$ \texttt{[NULL]} obstruction.} On $\{qab \neq 0\}$, $R_{\Sigma_5^{(-1)}}$ is never parallel to $X_{\mathrm{wU1}}$: collinearity reduces to $X^2 + 3X + 3 = 0$ ($X = uq \in \R$, $\Delta = -3 < 0$).
+  \item \emph{Exact elliptic Hopf Floquet multipliers on $\Fcal_3$.} Every point of $\Fcal_3$ generates a Hopf closed Reeb orbit $e^{it}z_0$ ($T = \Acal = 2\pi$). On $S^3_{\{q=0\}} \setminus (C_a \cup C_b)$ ($P_0 := |a_0||b_0|$) and $S^3_{\{a=0\}}$ ($r := |q_0 b_0|$), the transverse return map has family multipliers $(1, 1)$ plus exact strictly elliptic normal multipliers
+  \begin{equation}\label{eq:hopf-floquet}
+    \mu_\pm^{(q)} = \exp\!\left(\mp\,2\pi i\,\frac{2P_0^2}{3 + P_0^2}\right), \qquad
+    \mu_\pm^{(a)} = \exp\!\left(\pm\,2\pi i\,\frac{3 - r^2}{\sqrt{9 + 2r^2 + r^4}}\right),
+  \end{equation}
+  while along $C_q, C_a, C_b$ the linearized return map is $I_4$.
+  \item \emph{Non-Hopf transversely positive-hyperbolic antipodal-resonant closed Reeb orbits.} On the $3$D invariant diagonal $\Sigma_3^{\mathrm{sym}} := \{a = b\} \cap \Sigma_5^{(-1)} \cong S^3$, the invariant $2$-tori $\Tbb^2(r_q) = \{|q| = r_q\}$ reduce in $w = qa = re^{i\psi}$ to the quartic polar oval $r^4 + 4r^3\cos\psi + 6r^2 = r_q^2(1 - r_q^2)$, with exact $1$D action-angle integrals $T_{\mathrm{red}}(r_q)$ and $\Delta\theta_q(r_q)$. Its rotation number $\rho_{\mathrm{rot}}(r_q) = \Delta\theta_q/(2\pi)$ rises from $\frac{107}{216}$ at $0^+$, crosses $\frac{1}{2}$ uniquely at
+  \begin{equation}\label{eq:nonhopf-orbit}
+  \begin{aligned}
+    r_q^* &= 0.580146214132537522\ldots, \\
+    \Acal^* &= T^* = 2T_{\mathrm{red}}(r_q^*) = 6.3009348036161813\ldots > 2\pi,
+  \end{aligned}
+  \end{equation}
+  peaks at $\rho_{\max} \approx 0.501605$, and returns to $\frac{1}{2}^+$ as $r_q \to 1^-$. Thus there is a dense countable family of resonant non-Hopf closed-orbit tori, and at $r_q = r_q^*$ every orbit on $\Tbb^2(r_q^*)$ is an antipodally symmetric ($z(T^*/2) = -z(0)$) super-Hopf closed Reeb orbit that is \textbf{transversely positive-hyperbolic} in the normal antisymmetric plane $\{\delta a = -\delta b\}$ ($\det M_{\mathrm{as}} = 1$, $\Tr M_{\mathrm{as}} = 2.02275936\ldots > 2$, $\lambda_+ = 1.16267033\ldots$, $\lambda_- = 0.86008903\ldots$).
+  \item \emph{7D $\Sigma_7$ Hopf families and generic flow.} On shifted-rank $S^9$, $\{q = 0, u = a + b\} \cap S^9 \cong S^5$ carries a $\C\Pbb^2$-family of minimal Hopf Reeb orbits ($\Acal = 2\pi$); on Construction~A along $\lociA^{\C}$, $E_{\C} G_1^{\mathrm{A}} = -q$, so Hopf orbits occur precisely at $q = 0$. Direct 10D RK4 integration on full 7D $\Sigma_7$ confirms $\|z\|^2 - 1 = 5.55 \times 10^{-17}$ and $|G_1| = 4.50 \times 10^{-15}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Substituting $E_{\C} F_{-1} = -2qab$ and $\overline{\partial_q F_{-1}} = -\bar{a}\bar{b}$ into \eqref{eq:reeb-sigma7} yields $\dot{q} = i\Om_q q$ with $\Om_q \in \R$, hence $\frac{d}{dt}|q|^2 = 0$. (ii) Setting $R_{\Sigma_5^{(-1)}} = \omega X_{\mathrm{wU1}}$ (taking $u > 0$ via weighted-$U(1)$) gives $a - b = u\bar{q}(\bar{a} - \bar{b})$; since $u|q| < \frac{1}{2} < 1$, $a = b$ is forced, then $a, q \in \R$ and $a = -u/(1+uq)$, substituting into $u = 2a + qa^2$ to yield $u\frac{(uq)^2 + 3(uq) + 3}{(1+uq)^2} = 0$. (iii) Linearizing $\dot{q}$ on $\{q = 0\}$ gives $\dot{\delta q} = i\frac{3 - P_0^2}{3 + P_0^2}\delta q$; linearizing $\dot{a}$ on $\{a = 0\}$ and integrating $\int_0^{2\pi}\frac{3 - r^2}{3 + r^2 + 2r\cos\theta}\,d\theta = \frac{2\pi(3 - r^2)}{\sqrt{9 + 2r^2 + r^4}}$ yields \eqref{eq:hopf-floquet}. (iv) Invariance of $\{a = b\}$ follows from $\partial_a F_{-1} = \partial_b F_{-1}$; the Intermediate Value Theorem between $\rho_{\mathrm{rot}}(0^+) = \frac{107}{216} < \frac{1}{2}$ and $\rho_{\mathrm{rot}}(0.6) > \frac{1}{2}$ gives $r_q^*$ where $z(T_{\mathrm{red}}^*) = -z(0)$, and oddness $R_{\Sigma_5^{(-1)}}(-z) = -R_{\Sigma_5^{(-1)}}(z)$ closes the orbit at $T^* = 2T_{\mathrm{red}}^*$. Spectral 45-digit integrals ($7.01 \times 10^{-46}$) and 8D Richardson-RK4 integration (closure $2.01 \times 10^{-13}$, $\det M_{\mathrm{as}} = 1.0$) certify \eqref{eq:nonhopf-orbit} in \code{verify\_cr\_geometry\_7d\_5d.py}. (v) Direct evaluation of $E_{\C} G_1$ at $q = 0$ and along $\lociA^{\C}$.
+\end{proof}
+
+\subsection{Explicit 3D Legendrians in 7D \texorpdfstring{$\Sigma_7$}{Sigma7} and the Fubini--Study curvature bridge}
+
+\begin{theorem}[Explicit real and non-real 3D Legendrians in 7D $\Sigma_7$; \texttt{[PROVED]} + \texttt{[PROVED (computer-assisted)]} + \texttt{[NULL]} + \texttt{[NUMERICAL]}]\label{thm:legendrians-7d}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Canonical real 3D Legendrian and isotopy dichotomy.} Because $\alpha_{\mathrm{std}}|_{\R^5} \equiv 0$, the entire real unit-sphere slice $\Lambda_3^{\R} := \Sigma_7^{\R} = \Mfive^{\R} \cap S^4$ is automatically an embedded $3$-dimensional Legendrian submanifold of $(\Sigma_7, \alpha_{\mathrm{std}})$ (and $\Sigma_5^{(-1),\R} \cong S^2$ is a Legendrian $2$-sphere in $\Sigma_5^{(-1)}$). Global $e^{i\phi}$-rotation leaves $\Sigma_7$ wherever $E_{\C} G_1 \neq 0$ (\texttt{[NULL]}), whereas the induced Reeb flow $\phi_t^{R_{\Sigma_7}}(\Lambda_3^{\R})$ (all $\Sigma_7$) and $\rho_{(1,-1,1,1)}(\phi)(\Sigma_5^{(-1),\R})$ (on $\Sigma_5^{(-1)}$) generate exact intrinsic Legendrian isotopies.
+  \item \emph{Non-real conjugate-operand 3D Legendrian $\Lambda_3^{\mathrm{conj}}$ and Clifford torus.} For $(s, r) \in \R^2$ in the real-coefficient domain of $\Phi_{s, r-1}$, setting $a = \rho e^{i\alpha}$, $b = \bar{a} = \rho e^{-i\alpha}$ forces $u \in \R$; intersecting with $s^2 + u^2 + r^2 + 2\rho^2 = 1$ yields a genuinely non-real $3$D Legendrian $\Lambda_3^{\mathrm{conj}} \subset \Sigma_7$ ($\alpha_{\mathrm{std}} = \rho^2 d\alpha + \rho^2(-d\alpha) \equiv 0$), meeting $\Lambda_3^{\R}$ along $\{a = b \in \R\}$. On $\Sigma_5^{(-1)}$, $\rho_{(1,-1,1,1)}(\phi_0)(\Lambda_2^{\mathrm{conj}})$ gives an all-non-real $2$D Legendrian, while $\{q = 0\} \cap \Sigma_7$ contains a minimal Clifford Legendrian $2$-torus $T^2_{\mathrm{Clif}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In polar coordinates $z_j = r_j e^{i\theta_j}$, $\alpha_{\mathrm{std}} = \sum r_j^2 d\theta_j$ vanishes identically on real coordinates, on conjugate pairs $(a, \bar{a})$, under constant phase shifts $\phi_0$, and on $T^2_{\mathrm{Clif}}$ ($\frac{1}{3}(d\theta_1 + d\theta_2 - d(\theta_1+\theta_2)) = 0$). Complex transversality $|E_{\C} G_1| < \|\partial G_1\|$ implies real transversality of $\Lambda_3^{\R}$, and both $\Lambda_3^{\R}$ and $\Lambda_3^{\mathrm{conj}}$ are verified to $0.0$ contact residual at 45~dps in \code{verify\_cr\_geometry\_7d\_5d.py}.
+\end{proof}
+
+Finally, equip $\C\Pbb^{n-1}$ with the Fubini--Study metric $g_{\mathrm{FS}}$ of constant holomorphic sectional curvature $+4$, making $\pi_{n-1} : (S^{2n-1}, g_{\mathrm{round}}) \to (\C\Pbb^{n-1}, g_{\mathrm{FS}})$ a Riemannian submersion \cite{oneill1966}.
+
+\begin{theorem}[2-to-1 antipodal cover $\Sigma_5^{(-1)} \setminus \Fcal_3 \to \C\Pbb^3$ and exact Fubini--Study curvature bridge; \texttt{[PROVED]} + \texttt{[PROVED (computer-assisted)]} + \texttt{[CITED]} + \texttt{[NUMERICAL]}]\label{thm:fubini-study}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Hopf-fold locus and exact 2-to-1 double cover.} $\pi_{n-1}|_\Sigma$ is an immersion away from $\Fcal_{2n-5} := \Sigma \cap \{E_{\C} G = 0\}$. On $\Sigma_5^{(-1)}$, $\Fcal_3 = \{qab = 0\}$ collapses onto the projective-line triangle $L_q \cup L_a \cup L_b \subset \C\Pbb^3$, while the full image is the real-algebraic hypersurface
+  \begin{equation}\label{eq:y5-hypersurf}
+    \Ycal_5 = \bigl\{[u : q : a : b] \in \C\Pbb^3 : |u - a - b|\,(|u|^2 + |q|^2 + |a|^2 + |b|^2) = |qab|\bigr\},
+  \end{equation}
+  and $\pi_3 : \Sigma_5^{(-1)} \setminus \Fcal_3 \to \Ycal_5 \setminus (L_q \cup L_a \cup L_b)$ is an exact unbranched $2$-to-$1$ antipodal double cover ($z \sim -z$).
+  \item \emph{Pullback metric and Hessian-free curvature bridge.} On $\Sigma \setminus \Fcal$, the pullback metric splits as $g_\Sigma^{\mathrm{FS}} = g_{\mathrm{round}}|_{H\Sigma} \oplus \cot^2\vartheta\,\theta^2$, and for every unit $X \in H_z\Sigma$ ($\|\bX\| = 1$), the intrinsic Fubini--Study holomorphic sectional curvature of $\Ycal = \pi_{n-1}(\Sigma \setminus \Fcal) \subset \C\Pbb^{n-1}$ is
+  \begin{equation}\label{eq:fs-curv}
+  \begin{aligned}
+    K_{\Ycal}^{\mathrm{FS}}(X, JX) &= 4 + \cot^2\vartheta(z) - \frac{|\Hess_{\C}(G)(\bX, \bX)|^2}{D_{\mathrm{tr}}(z)} \\
+    &= 3 + c_{\mathrm{Reeb}}(z) - \frac{|\Hess_{\C}(G)(\bX, \bX)|^2}{D_{\mathrm{tr}}(z)},
+  \end{aligned}
+  \end{equation}
+  obeying the universal Hessian-free bridge to Tanaka--Webster curvature \eqref{eq:tw-scalar}:
+  \begin{equation}\label{eq:fs-tw-bridge}
+    K_{\Ycal}^{\mathrm{FS}}(X, JX) - K_{\mathrm{TW}}(\bX) = 3 - c_{\mathrm{Reeb}}(z) = 2 - \cot^2\vartheta(z).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $[z] \in \pi_3(\Sigma_5^{(-1)})$ iff $\exists\,\lambda \in \C^\times$ with $|\lambda| = \|z\|^{-1}$ and $u - a - b = \lambda^2 qab$; taking moduli yields \eqref{eq:y5-hypersurf}, and for $qab \neq 0$, $\lambda^2 = (u - a - b)/(qab)$ determines $\pm\lambda$ uniquely.
+
+(ii) On $T_z\Sigma$, $g_\Sigma^{\mathrm{FS}}(v, w) = g_{\mathrm{round}}(v, w) - \alpha_{\mathrm{std}}(v)\alpha_{\mathrm{std}}(w)$ gives $g_\Sigma^{\mathrm{FS}}(R_\Sigma, R_\Sigma) = c_{\mathrm{Reeb}} - 1 = \cot^2\vartheta$. The horizontal unit normal to $\Ycal$ is $\nu_{\mathrm{FS}} = \frac{E_{\C} G}{|E_{\C} G|\sqrt{D_{\mathrm{tr}}}}\hat{N}$. By O'Neill's submersion formula \cite{oneill1966} (\texttt{[CITED]}), the Riemannian second fundamental form on $H_z\Sigma$ is $h_{\mathrm{FS}}(X, Y) = \cot\vartheta\,g_{\mathrm{FS}}(X, Y) + B(X, Y)$ with $B(X, Y) = -\re\bigl(\frac{\overline{E_{\C} G}}{|E_{\C} G|\sqrt{D_{\mathrm{tr}}}}\Hess_{\C}(G)(\bX, \bY)\bigr)$. Since $B(JX, JX) = -B(X, X)$ and $B(X, X)^2 + B(X, JX)^2 = |\Hess_{\C}(G)(\bX, \bX)|^2/D_{\mathrm{tr}}$, the Gauss equation in $(\C\Pbb^{n-1}, g_{\mathrm{FS}})$ ($K_{\C\Pbb^{n-1}}(X, JX) = 4$) gives \eqref{eq:fs-curv}, and subtracting \eqref{eq:tw-scalar} yields \eqref{eq:fs-tw-bridge}. Independently verified by brute-force 5D and 7D Christoffel-symbol Riemann tensors to $6.79 \times 10^{-16}$ ($\Sigma_5^{(-1)} \to \C\Pbb^3$) and $6.32 \times 10^{-14}$ (full 7D $\Sigma_7 \to \C\Pbb^4$) in \code{verify\_cr\_geometry\_7d\_5d.py}.
+\end{proof}

@@ -1,0 +1,195 @@
+\section{Complex 7D CR \texorpdfstring{$n$}{n}-jet prolongations and self-folding maps}\label{sec:jet-7d-cr}
+
+We now lift the higher-order jet and self-encoding theory of Section~\ref{sec:jet-5d} onto the complex unit-sphere CR hierarchy introduced in Paper~11 \cite{louderback-paper11}: let
+\[
+  \Sigma^{2m+1} := \bigl\{z \in \Omega \subset \C^N : G(z) = 0,\; \rho(z) := \|z\|^2 - 1 = 0\bigr\} \qquad (m := N - 2)
+\]
+be a smooth transverse intersection, specializing to full $7$D $\Sigtr = \Mfive^{\C} \cap S^9 \subset \C^5$ ($N=5, m=3$), the globally smooth $5$D $s=-1$ cubic slice $\Sigfive = \{F_{-1}(u,q,a,b) := u - a - b - qab = 0\} \cap S^7 \subset \C^4$ ($N=4, m=2$), and the silver-ratio transverse unknot $\gamma = \lociA^{\C} \cap S^3 \subset \C^2$ ($N=2, m=0$). Using the Tanaka--Webster conventions of \cite{tanaka1975,webster1978,dragomirtomassini2006} and Paper~11 \cite{louderback-paper11}, write $\langle v, w\rangle := \sum_{j=1}^N v_j \bar{w}_j$, $Jv := iv$, $N(z) := \overline{\partial G(z)}$, $E_{\C} G(z) := \sum_{j=1}^N z_j \partial_{z_j} G = \langle z, N\rangle$, $\Dtr(z) := \|\partial G(z)\|^2 - |E_{\C} G(z)|^2 > 0$, $\cReeb(z) := \|\partial G(z)\|^2 / \Dtr(z) \ge 1$, contact form $\theta := \alpha_{\mathrm{std}}|_{\Sigma} = \im\langle dz, z\rangle|_{\Sigma}$ ($d\theta(X,Y) = -2\im\langle X,Y\rangle$), maximal complex distribution $H_z\Sigma = \ker(\theta|_z)$, Reeb field $R_\Sigma(z) = i\cReeb(z)(z - \frac{E_{\C} G}{\|\partial G\|^2} N(z))$, and Webster torsion tensor $A(V,W) = \frac{i\overline{E_{\C} G}}{\Dtr}\,\Hess_{\C}(G)(V,W)$ on $H^{1,0}_z\Sigma$.
+
+Because $S^{2N-1}$ is a real CR hypersurface in $\C^N$, $n$-jets of smooth real-parameter curves $t \mapsto z(t) \in \Sigma$ are encoded in the real-parameter complex Weil jet algebra
+\begin{equation}\label{eq:JbbC-def}
+  \JbbC := \C \otimes_{\R} \frac{\R[\varepsilon]}{(\varepsilon^{n+1})} = \frac{\C[\varepsilon]}{(\varepsilon^{n+1})}, \qquad Z(\varepsilon) := \sum_{k=0}^n \frac{z^{(k)}}{k!}\,\varepsilon^k \in (\JbbC)^N,
+\end{equation}
+equipped with Hermitian conjugation $\overline{\sum c_k \varepsilon^k} := \sum \bar{c}_k \varepsilon^k$ fixing $\varepsilon$.
+
+\subsection{Coupled Leibniz sphere and holomorphic Fa\`a di Bruno towers, Webster-torsion acceleration, and 14D collapse}
+
+\begin{theorem}[Coupled CR $n$-jet prolongation, Webster-torsion horizontal acceleration law, and 14D $n$-osculating collapse; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:jet-7d-arch}
+Let $\Sigma^{\mathrm{tr}} = \{G=0\} \cap S^{2N-1} \subset \C^N$ be transverse ($\Dtr > 0$), and identify $J^n\C^N \cong (\C^N)^{n+1} \ni \tilde{z} = (z, z', \dots, z^{(n)})$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Coupled sphere Leibniz and holomorphic Fa\`a di Bruno towers.)} An $n$-jet $\tilde{z}$ lies in $J^n\Sigma^{\mathrm{tr}} := \{Z(\varepsilon) : \langle Z(\varepsilon), Z(\varepsilon)\rangle = 1,\; G(Z(\varepsilon)) = 0\}$ iff for every $k = 0, 1, \dots, n$,
+  \begin{align}
+    S_k(\tilde{z}) &:= \sum_{j=0}^k \binom{k}{j}\langle z^{(j)}, z^{(k-j)}\rangle - \delta_{k,0} \nonumber\\
+    &\phantom{:}= 2\re\langle z, z^{(k)}\rangle + \Scal_k(z', \dots, z^{(k-1)}) = 0, \label{eq:sphere-leibniz}\\
+    \left.\frac{d^k}{dt^k} G(z(t))\right|_{t=0} &= \partial G(z)\cdot z^{(k)} + \Bcal_k^{\C}(z; z', \dots, z^{(k-1)}) = 0, \label{eq:hol-fdb}
+  \end{align}
+  where $S_k$ is identically real ($\Scal_0 = \Scal_1 = 0$, $\Scal_2 = 2\|z'\|^2$, $\Scal_3 = 6\re\langle z', z''\rangle$, $\Scal_4 = 8\re\langle z', z'''\rangle + 6\|z''\|^2$) and $\Bcal_k^{\C}$ is the holomorphic Fa\`a di Bruno polynomial ($\Bcal_1^{\C} = 0$, $\Bcal_2^{\C} = \Hess_{\C}(G)(z',z')$). On $\Sigfive$, $D^r F_{-1} \equiv 0$ ($r \ge 4$) reduces~\eqref{eq:hol-fdb} to the exact trilinear Leibniz tower $u^{(k)} - a^{(k)} - b^{(k)} - \sum_{i+j+l=k} \frac{k!}{i!j!l!} q^{(i)} a^{(j)} b^{(l)} = 0$.
+
+  \item \emph{(Exact dimensions, canonical normal splitting, and Webster-torsion acceleration law.)} At every $z \in \Sigma^{\mathrm{tr}}$ and every order $k \ge 1$, $z^{(k)}$ splits uniquely and orthogonally as $z^{(k)} = z^{(k)}_{\mathrm{tan}} + \alpha_k z + \beta_k N(z)$ with $z^{(k)}_{\mathrm{tan}} \in T_z\Sigma^{\mathrm{tr}}$ and
+  \begin{equation}\label{eq:cr-normal-split}
+    \alpha_k = \frac{-\frac{1}{2}\|\partial G(z)\|^2\,\Scal_k + \re\bigl(\Bcal_k^{\C}\,\overline{E_{\C} G(z)}\bigr)}{\Dtr(z)} \in \R, \qquad \beta_k = \frac{-\Bcal_k^{\C} - \alpha_k\,E_{\C} G(z)}{\|\partial G(z)\|^2} \in \C.
+  \end{equation}
+  Hence $J^n\Sigma^{\mathrm{tr}}$ is a smooth iterated affine $T\Sigma^{\mathrm{tr}}$-bundle globally diffeomorphic to $(T\Sigma^{\mathrm{tr}})^{\oplus n}$ of exact real dimensions
+  \begin{equation}\label{eq:cr-jet-dims}
+    \dim_{\R} J^n\Sigtr = 7(n+1), \qquad \dim_{\R} J^n\Sigfive(R) = 5(n+1) \quad (\forall\, R > 0).
+  \end{equation}
+  For every horizontal velocity $z' \in H_z\Sigma^{\mathrm{tr}}$, the $k=2$ radial normal acceleration obeys the exact \emph{Webster-torsion horizontal acceleration law}:
+  \begin{equation}\label{eq:webster-accel}
+    \alpha_2(z') = -\cReeb(z)\,\|z'\|^2 + \im A(z', z').
+  \end{equation}
+
+  \item \emph{(14D/10D $n$-osculating collapse and generic $n=2$ obstruction \ep{NULL}.)} Over the pure $n$-th derivative subalgebra $\DoscC{n} := \C[\eta]/(\eta^2) \hookrightarrow \JbbC$ ($\eta \mapsto \varepsilon^n$), $\Scal_k \equiv 0$ and $\Bcal_k^{\C} \equiv 0$ for all $1 \le k \le n$, giving canonical isomorphisms for \emph{every} $n \ge 1$:
+  \begin{equation}\label{eq:cr-osc-collapse}
+    \Sigtr(\DoscC{n}) \cong T\Sigtr \quad (\dim_{\R} = 14), \qquad \Sigfive(\DoscC{n}) \cong T\Sigfive \quad (\dim_{\R} = 10).
+  \end{equation}
+  Conversely, for any generic curve with $z' \neq 0$, the $k=2$ sphere equation $\re\langle z, z''\rangle = -\|z'\|^2 < 0$ strictly forbids $z'' \in T_z\Sigma^{\mathrm{tr}}$, obstructing pure-tangent decoupling already at $n = 2$ (\ep{NULL}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Expanding $\langle Z(\varepsilon), Z(\varepsilon)\rangle = 1$ modulo $\varepsilon^{n+1}$ gives~\eqref{eq:sphere-leibniz}, with $\overline{S_k} = S_k$ by reindexing $j \mapsto k-j$. Holomorphicity $\bar{\partial} G \equiv 0$ yields~\eqref{eq:hol-fdb} without conjugate terms (both certified in \texttt{SymPy} in \code{verify\_jet\_self\_encoding\_7d\_cr.py}).
+(ii) Substituting $z^{(k)}_\perp = \alpha_k z + \beta_k N(z)$ into $2\re\langle z^{(k)}_\perp, z\rangle + \Scal_k = 0$ and $\langle z^{(k)}_\perp, N\rangle + \Bcal_k^{\C} = 0$ yields a $3\times 3$ real linear system with exact determinant $\det M_{\mathrm{orth}}(z) = 2\|\partial G(z)\|^2 \Dtr(z) > 0$ (\texttt{SymPy}), whose inverse is~\eqref{eq:cr-normal-split}. Induction on $k = 1, \dots, n$ yields~\eqref{eq:cr-jet-dims} (using all-radius smoothness of $\Sigfive(R) \cong S^5$ from Paper~11 \cite{louderback-paper11}). At $k = 2$ with $z' \in H_z\Sigma^{\mathrm{tr}}$, $\Scal_2 = 2\|z'\|^2$ and $\Bcal_2^{\C} = \Hess_{\C}(G)(z', z')$; since $\im A(z',z') = \re(\Hess_{\C}(G)(z',z')\overline{E_{\C} G})/\Dtr$,~\eqref{eq:cr-normal-split} reduces identically to~\eqref{eq:webster-accel}.
+(iii) Setting $z' = \dots = z^{(n-1)} = 0$ annihilates $\Scal_k$ and $\Bcal_k^{\C}$, giving~\eqref{eq:cr-osc-collapse}, while $\re\langle z, z''\rangle = -\|z'\|^2 < 0$ yields the $n=2$ obstruction.
+\end{proof}
+
+\begin{remark}[\ep{NUMERICAL}]
+At $50$-digit precision, the acceleration law~\eqref{eq:webster-accel} holds to $2.67 \times 10^{-51}$ on $\Sigfive$ and $1.34 \times 10^{-51}$ on full $7$D $\Sigtr \subset S^9$; generic $4$-jets satisfy both towers to $1.07 \times 10^{-50}$ on $J^4\Sigfive$ ($\dim_{\R} = 25$) and to $1.49 \times 10^{-51}$ (sphere) / $3.67 \times 10^{-42}$ (Fa\`a di Bruno) on $J^4\Sigtr$ ($\dim_{\R} = 35$).
+\end{remark}
+
+\subsection{Weighted algebraic projection versus globally smooth orthogonal retraction}
+
+For $\tilde{z} \in J^n\Sigma^{\mathrm{tr}}$ and real folding scale $h \in \R$, form the Taylor-resummed vector $Z_n(\tilde{z}; h) := \sum_{k=0}^n \frac{h^k}{k!} z^{(k)} \in \C^N$ (and $Z_{(n)}(z, z^{(n)}; h) := z + \frac{h^n}{n!} z^{(n)}$ on $\Sigma(\DoscC{n})$). We construct two canonical self-folding retractions $\Pi_n^{\mathrm{CR}, h} : J^n\Sigma^{\mathrm{tr}} \to \Sigma^{\mathrm{tr}}$:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Method~A (Weighted Algebraic Projection on $\Sigfive$):} Absorb the hypersurface defect of $Z = (Z_u, Z_q, Z_a, Z_b)$ via either \emph{Method~A1} ($w = (Z_u, \qeff, Z_a, Z_b)$ with $\qeff := (Z_u - Z_a - Z_b)/(Z_a Z_b)$ off $ab=0$) or \emph{Method~A2} ($w = (\ueff, Z_q, Z_a, Z_b)$ with $\ueff := Z_a + Z_b + Z_q Z_a Z_b$, globally polynomial across $\Fcal_3 = \{qab=0\}$), and apply positive weighted scaling $(\lambda w_u, \lambda^{-1} w_q, \lambda w_a, \lambda w_b)$ ($\lambda > 0$).
+  \item \textbf{Method~B (Globally Smooth Orthogonal Retraction on $\Sigma^{\mathrm{tr}}$):} Shoot from $Z_n(\tilde{z}; h)$ along $(T_z\Sigma)^{\perp_{\R}} = \R z \oplus \C N(z)$ via $\Pi^{\mathrm{orth}}(z, Z) := Z + \alpha z + \beta N(z) \in \Sigma^{\mathrm{tr}}$ ($\alpha \in \R, \beta \in \C$).
+\end{itemize}
+
+\begin{theorem}[Ambient defects, closed-form $4AB \le 1$ equatorial horizon \ep{NULL}, globally smooth $\Pi_n^{\mathrm{orth}, h}$, and $n$-osculating factorization; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]\label{thm:retract-7d}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Ambient defect orders.)} For every $\tilde{z} \in J^n\Sigma^{\mathrm{tr}}$, both $\|Z_n(\tilde{z}; h)\|^2 - 1$ and $G(Z_n(\tilde{z}; h)) = \frac{h^{n+1}}{(n+1)!}\Bcal_{n+1}^{\C} + O(h^{n+2})$ vanish to exact order $O(h^{n+1})$; on pure $n$-osculating jets $\Sigma^{\mathrm{tr}}(\DoscC{n})$, both improve to $O(h^{2n})$.
+  \item \emph{(Method~A: exact $4AB \le 1$ quadratic and unification with the equatorial Sasakian wall \ep{NULL}.)} On $\Sigfive$, $F_{-1}(\lambda w_u, \lambda^{-1} w_q, \lambda w_a, \lambda w_b) = \lambda F_{-1}(w) \equiv 0$ identically for all $\lambda > 0$. Setting $A := |w_u|^2 + |w_a|^2 + |w_b|^2 \ge 0$ and $B := |w_q|^2 \ge 0$, the unit-sphere equation reduces to $A\lambda^4 - \lambda^2 + B = 0$, which admits a positive real root $\lambda > 0$ \emph{if and only if} $4AB \le 1$:
+  \begin{equation}\label{eq:alg-proj-quad}
+    \begin{aligned}
+      \Pi_n^{\mathrm{alg}, h}(\tilde{z}) &= \bigl(\lambda_\pm w_u,\, \lambda_\pm^{-1} w_q,\, \lambda_\pm w_a,\, \lambda_\pm w_b\bigr), \\
+      \lambda_+^2 &= \frac{1+\sqrt{1-4AB}}{2A}, \qquad \lambda_-^2 = \frac{2B}{1+\sqrt{1-4AB}}.
+    \end{aligned}
+  \end{equation}
+  At $h = 0$, $A = 1 - |q|^2$ and $B = |q|^2$ satisfy the exact discriminant identity
+  \begin{equation}\label{eq:horizon-eq}
+    1 - 4AB\big|_{h=0} = 1 - 4(1-|q|^2)|q|^2 = (1 - 2|q|^2)^2,
+  \end{equation}
+  selecting $\lambda_+$ smoothly on $\{|q| < 1/\sqrt{2}\}$ and $\lambda_-$ smoothly on $\{|q| > 1/\sqrt{2}\}$, while hitting a sharp \ep{NULL} horizon wall ($4AB > 1$) precisely on the equatorial Sasakian wall $\{|q| = 1/\sqrt{2}\}$ of Paper~11 \cite{louderback-paper11} (where $V_{\mathrm{wscale}} = (u, -q, a, b)$ turns tangent to $S^7$). On full $7$D $\Sigtr$, complex rank-absorption $(\lambda Z_s, \lambda Z_u, \reff, \lambda Z_a, \lambda Z_b) \in \Sigtr$ has $h=0$ Jacobian determinant
+  \begin{equation}\label{eq:7d-rk-jac}
+    \det J_{\mathrm{rk}}(z) = 2|\partial_r G_1(z)|^2\left(1 - \re\!\left(\bar{r}\,\frac{E_{\C} G_1(z)}{\partial_r G_1(z)}\right)\right),
+  \end{equation}
+  specializing identically to $2|ab|^2(1 - 2|q|^2)$ on $\Sigfive$.
+  \item \emph{(Method~B: globally smooth orthogonal retraction and $n$-osculating factorization.)} Everywhere on $\Sigma^{\mathrm{tr}}$ (including across $\{|q| = 1/\sqrt{2}\}$ and $\Fcal_3$), $\det J_{(\alpha,\beta)}\Phi_z(z; 0,0) = 2\|\partial G(z)\|^2 \Dtr(z) > 0$. By the Implicit Function Theorem \ep{CITED}, $\Pi_n^{\mathrm{orth}, h}(\tilde{z}) := \Pi^{\mathrm{orth}}(z, Z_n(\tilde{z}; h))$ is a globally smooth tubular retraction. Both Method~A (off its horizon) and Method~B satisfy $\|\Pi_n^{\mathrm{CR}, h}(\tilde{z}) - Z_n(\tilde{z}; h)\| = O(h^{n+1})$, and on $\Sigma^{\mathrm{tr}}(\DoscC{n})$ every retraction via $Z_{(n)}(h)$ factors identically as
+  \begin{equation}\label{eq:osc-factor}
+    \begin{aligned}
+      \Pi_{(n)}^{\mathrm{CR}, h}(z, z^{(n)}) &\equiv \Pi_1^{\mathrm{CR},\, h^n/n!}(z, z^{(n)}), \\
+      \bigl\|\Pi_{(n)}^{\mathrm{CR}, h}(z, z^{(n)}) - Z_{(n)}(z, z^{(n)}; h)\bigr\| &= O(h^{2n}).
+    \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Expanding $\|Z_n(h)\|^2$ and $G(Z_n(h))$ cancels powers $h^0, \dots, h^n$ by~\eqref{eq:sphere-leibniz}--\eqref{eq:hol-fdb}; on $Z_{(n)}(h) = z + \tau z^{(n)}$ ($\tau = h^n/n!$), the linear $\tau$-terms vanish identically, leaving $O(\tau^2) = O(h^{2n})$.
+(ii) Direct substitution verifies $F_{-1}$-homogeneity, $A\lambda^4 - \lambda^2 + B = 0$,~\eqref{eq:horizon-eq}, and the $3\times 3$ determinant~\eqref{eq:7d-rk-jac} (certified in \texttt{SymPy}). Since $\partial_{\lambda^2}(A\lambda^4 - \lambda^2 + B)|_{\lambda^2=1} = 1 - 2|q|^2 + O(h) \neq 0$ off $\{|q| = 1/\sqrt{2}\}$ and $A + B - 1 = O(h^{n+1})$, we get $\lambda_\pm - 1 = O(h^{n+1})$.
+(iii) Positivity of $\det J_{(\alpha,\beta)}\Phi_z = 2\|\partial G\|^2 \Dtr > 0$ yields local existence, uniqueness, and $(\alpha,\beta) = O(h^{n+1})$ via the Implicit Function Theorem;~\eqref{eq:osc-factor} is immediate from $Z_{(n)}(z, z^{(n)}; h) = Z_1(z, z^{(n)}; h^n/n!)$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{50-digit log-log defect slopes across $h \in \{10^{-2}, 10^{-3}\}$ for Methods~A1, A2, and B on $\Sigfive$ and full $7$D $\Sigtr$ (\ep{NUMERICAL}; landing residuals $< 10^{-44}$).}\label{tab:cr-slopes}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Manifold & $n$ & $\|Z_n\|^2-1$ & Meth.~A1/A & Meth.~A2 & Meth.~B & Th. \\
+\midrule
+$\Sigfive \subset S^7$ & $1..4$ & $2.0,3.0,4.0,5.0$ & $2.0,3.0,4.0,5.0$ & $2.0,3.0,4.0,5.0$ & $2.0,3.0,4.0,5.0$ & $n+1$ \\
+$\Sigtr \subset S^9$ & $1..4$ & $2.0,3.0,4.0,5.0$ & $2.0,3.0,4.0,5.0$ & --- & $2.0,3.0,4.0,5.0$ & $n+1$ \\
+$\Sigtr(\DoscC{3})$ & $3$ (osc) & $6.000$ & --- & --- & $6.000$ & $2n$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cartan contact pullback, Webster-torsion CR-obstruction, and flagship geometric objects}
+
+\begin{theorem}[Cartan contact pullback, Webster-torsion CR-obstruction \ep{NULL}, and exact weighted-$U(1)$ orbit preservation; \ep{PROVED} + \ep{CITED} + \ep{NULL}]\label{thm:cr-pullback-torsion}
+Let $\Pi_n^{\mathrm{CR}, h} : J^n\Sigma^{\mathrm{tr}} \to \Sigma^{\mathrm{tr}}$ satisfy $\Pi_n^{\mathrm{CR}, h}(\tilde{z}) = Z_n(\tilde{z}; h) + O(h^{n+1})$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Cartan contact pullback and Reeb $n$-jet preservation.)} For any smooth vector-field section $V \in \Gamma(T\Sigma^{\mathrm{tr}})$, the local self-map $\phi_h(z) := \Pi_1^{\mathrm{CR}, h}(z, V(z))$ satisfies
+  \begin{equation}\label{eq:cartan-pullback}
+    \phi_h^*\theta = \theta + h\,\Lcal_V\theta + O(h^2) = \theta + h\bigl(d(\theta(V)) + \iota_V d\theta\bigr) + O(h^2).
+  \end{equation}
+  Hence $\phi_h$ preserves $H\Sigma = \ker\theta$ to $O(h^2)$ iff $V$ is a contact vector field. Along the exact Reeb $n$-jet section $\sigma_n^{\mathrm{Reeb}}(z) := j^n_0(\phi_t^{R_\Sigma}(z))$, $(\Pi_n^{\mathrm{CR}, h} \circ \sigma_n^{\mathrm{Reeb}})^*\theta = \theta + O(h^{n+1})$.
+  \item \emph{(Exact Webster-torsion CR-obstruction \ep{NULL}.)} Generic jet-folding breaks the CR structure $J$ on $H\Sigma$ at $O(h)$ (\ep{NULL}). Along the canonical Reeb section $V = R_\Sigma$, the exact $O(h)$ CR-structure distortion equals twice the Webster torsion:
+  \begin{equation}\label{eq:webster-cr-obst}
+    \begin{aligned}
+      \Lcal_{R_\Sigma} J &= 2J \circ \tau_{\R}, \qquad (\Lcal_{R_\Sigma} J)(W) = -2i\,\tau(W) \in H^{0,1}\Sigma, \\
+      d\theta\bigl(V, (\Lcal_{R_\Sigma} J)(W)\bigr) &= 2A(V, W)
+    \end{aligned}
+  \end{equation}
+  for all $V, W \in H^{1,0}\Sigma$, with Frobenius norm $\|\Lcal_{R_\Sigma} J\|_{H^{1,0}\to H^{0,1}, F} = 2\|A\|_F$. On $\Sigfive$, Reeb jet-folding is a CR-automorphism to $O(h^2)$ \emph{if and only if} $z$ lies on the torsion-free $3$-sphere fold locus $\Fcal_3 = \{qab = 0\}$!
+  \item \emph{(Exact Method~B weighted-$U(1)$ orbit preservation.)} Writing $P_n(ih) := \sum_{k=0}^n \frac{(ih)^k}{k!} = C_n(h) + i S_n(h)$ ($C_n, S_n \in \R$), on any weighted-$U(1)$ orbit $n$-jet $j^n_0(\rho_{(1,-1,1,1)}\cdot z) \in J^n\Sigfive$ with $|S_n(h)| \le 1$, Method~B incurs zero hypersurface correction ($\beta(h) \equiv 0$) and lands identically on the orbit:
+  \begin{equation}\label{eq:wu1-exact}
+    \begin{aligned}
+      \Pi_n^{\mathrm{orth}, h}\Bigl(j^n_0\bigl(\rho_{(1,-1,1,1)}\cdot z\bigr)\Bigr) &\equiv \rho_{(1,-1,1,1)}\bigl(\arcsin S_n(h)\bigr)\cdot z, \\
+      \alpha(h) &= \sqrt{1 - S_n(h)^2} - C_n(h),
+    \end{aligned}
+  \end{equation}
+  preserving $\Rtw$, $\|A\|_F^2$, $|q|$, $\theta$, and $J$ identically to all orders in $h$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Writing $w = z + hv + O(h^2)$ and using $d(\im\langle v, z\rangle) = \im\langle dv, z\rangle - \im\langle dz, v\rangle$ yields $(\Pi_1^{\mathrm{CR}, h})^*\theta = \pi^*\theta + h(d(\theta_{\mathrm{fib}}) + 2\im\langle dz, v\rangle) + O(h^2)$; restricting to $v = V(z)$ reproduces Cartan's formula~\eqref{eq:cartan-pullback} \ep{CITED}. Since $\Pi_n^{\mathrm{CR}, h} \circ \sigma_n^{\mathrm{Reeb}} = \phi_h^{R_\Sigma} + O(h^{n+1})$ in $C^1$ and $(\phi_h^{R_\Sigma})^*\theta \equiv \theta$, $O(h^{n+1})$ preservation follows.
+(ii) For $W \in \Gamma(H^{1,0}\Sigma)$ and $T = R_\Sigma$, $[T, W] = \nabla_T W - \tau(W)$ with $\nabla_T W \in H^{1,0}$ and $\tau(W) \in H^{0,1}$ (Paper~11 \cite{louderback-paper11}), so $(\Lcal_T J)(W) = [T, iW] - J[T, W] = i(\nabla_T W - \tau(W)) - (i\nabla_T W + i\tau(W)) = -2i\tau(W) = 2J\tau(W)$, proving~\eqref{eq:webster-cr-obst}. By Paper~11's torsion characterization on $\Sigfive$, $A = 0 \iff qab = 0$.
+(iii) On the weighted-$U(1)$ $n$-jet, $Z_n(h) = (P_n(ih) u, \overline{P_n(ih)} q, P_n(ih) a, P_n(ih) b)$; adding $\alpha z$ with $\alpha = \sqrt{1-S_n(h)^2} - C_n(h)$ and $\beta = 0$ replaces $C_n(h) \pm iS_n(h)$ by $e^{\pm i\arcsin S_n(h)}$, yielding~\eqref{eq:wu1-exact} by local uniqueness of Method~B.
+\end{proof}
+
+\begin{remark}[\ep{NUMERICAL}]
+Direct finite-difference extraction from $d\phi_h$ of $\Pi_1^{\mathrm{orth}, h}(\cdot, R_\Sigma)$ certifies~\eqref{eq:webster-cr-obst} to maximum matrix entry error $1.47 \times 10^{-20}$ on $\Sigfive$ ($\|A\|_F = 0.013513534$), $2.46 \times 10^{-33}$ on $S^3_{\{q=0\}} \subset \Fcal_3$, and $7.99 \times 10^{-19}$ on full $7$D $\Sigtr \subset S^9$ ($\|A\|_F = 0.011258971$). Equation~\eqref{eq:wu1-exact} holds to $1.43 \times 10^{-51}$ at $h = 0.2$, whereas Method~A2 exhibits $O(h^{n+1})$ $\Rtw$-drift (slope $4.0000$ at $n = 3$).
+\end{remark}
+
+\begin{theorem}[Action on the super-Hopf hyperbolic Reeb orbit, fold skeleton $\Fcal_3$, silver-ratio unknot, and real/conjugate 3D Legendrians; \ep{PROVED}]\label{thm:cr-flagship-objects}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Super-Hopf hyperbolic closed Reeb orbit $\gamma^*$.)} Along the non-Hopf antipodal-resonant closed Reeb orbit $\gamma^* \subset \Sigfive$ of Paper~11 \cite{louderback-paper11} ($r_q^* \approx 0.580146 < 1/\sqrt{2}$, action $\Acal^* \approx 6.300935$), Methods~A1, A2, and B are all globally smooth, preserve the symmetric diagonal $\Sigma_3^{\mathrm{sym}} = \{a=b\}$ identically, and conserve the Noether first integral $|q|$ to single-step order $O(h^{n+1})$.
+  \item \emph{(Exact invariance of $\Fcal_3$ and silver-ratio unknot $\gamma = \lociA^{\C} \cap S^3$.)} Every component of $\Fcal_3 = S^3_{\{q=0\}} \cup S^3_{\{a=0\}} \cup S^3_{\{b=0\}} \subset \Sigfive$ is identically invariant ($\beta(h) \equiv 0$) under $\Pi_n^{\mathrm{orth}, h}$ and $\Pi_n^{\mathrm{alg}, u, h}$. On $\gamma = \lociA^{\C} \cap S^3$ ($\min|\Delta_{\mathrm{tr}}| = \frac{\sqrt{7}}{2} > 0$), $\Pi_n^{\mathrm{orth}, h}$ is globally smooth and preserves the parabolic-cylinder Hopf oval $\{4X + Z^2 = -3\} \cap S^2$ identically with $O(h^{n+1})$ parameter lag.
+  \item \emph{(Exact invariance of both real and non-real 3D Legendrians.)} Whenever $G_1$ is real-analytic and operand-symmetric ($\overline{G_1(\bar{z})} = G_1(z)$, $G_1(s,u,r,b,a) = G_1(s,u,r,a,b)$), both the real $3$D Legendrian $\Sigma_7^{\R} = \Mfive^{\R} \cap S^4$ and the genuinely non-real conjugate-operand $3$D Legendrian $\Lambda_3^{\mathrm{conj}} = \{s,u,r \in \R,\, b = \bar{a}\} \cap \Sigma_7$ of Paper~11 \cite{louderback-paper11} are identically invariant under $\Pi_n^{\mathrm{orth}, h}$:
+  \begin{equation}\label{eq:legendrian-inv}
+    \Pi_n^{\mathrm{orth}, h}\bigl(J^n\Sigma_7^{\R}\bigr) \subset \Sigma_7^{\R}, \qquad \Pi_n^{\mathrm{orth}, h}\bigl(J^n\Lambda_3^{\mathrm{conj}}\bigr) \subset \Lambda_3^{\mathrm{conj}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Operand exchange $a \leftrightarrow b$ commutes with $F_{-1}$, $R_{\Sigfive}$, $\qeff$, $\ueff$, and $N(z)$, preserving $\Sigma_3^{\mathrm{sym}}$; single-step Noether error is $O(h^{n+1})$ by Theorem~\ref{thm:retract-7d}(iii).
+(ii) Each component of $\Fcal_3$ is a linear totally geodesic $3$-sphere $L \cap S^7$ ($L \cong \C^2$) on which $F_{-1}|_L \equiv 0$, so $Z_n(h) + \alpha z \in L$ forces $\beta \equiv 0$ by local uniqueness. On $\gamma = \lociA^{\C} \cap S^3$, Theorem~\ref{thm:retract-7d}(iii) applies directly with $N = 2$.
+(iii) Both $\iota_{\R}(z) := \bar{z}$ and $\iota_{\mathrm{conj}}(s,u,r,a,b) := (\bar{s},\bar{u},\bar{r},\bar{b},\bar{a})$ are anti-holomorphic isometries of $S^9$ satisfying $\overline{G_1(\iota(z))} = G_1(z)$, hence $N(\iota(z)) = \iota(N(z))$. For any $\tilde{z}$ fixed by $\iota$, $\iota(Z_n + \alpha z + \beta N(z)) = Z_n + \alpha z + \bar{\beta} N(z)$ solves the same normal equations $\Phi_z = (0,0)$; local uniqueness forces $\beta \in \R$ and $\iota(\Pi_n^{\mathrm{orth}, h}(\tilde{z})) = \Pi_n^{\mathrm{orth}, h}(\tilde{z})$, proving~\eqref{eq:legendrian-inv}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Multi-step $\Pi_n^{\mathrm{orth}, h}$ integration around one full period $T^* \approx 6.300935$ of the super-Hopf hyperbolic closed Reeb orbit $\gamma^*$ ($r_q^* \approx 0.580146$; \ep{NUMERICAL}). Even orders exhibit sharp Noether $|q|$ and $\det M_{\mathrm{as}}$ super-cancellation.}\label{tab:super-hopf}
+\footnotesize
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Order $n$ & Steps $N$ & Closure $\|z_N - z_0\|$ & Max $|q|$-drift & Floquet $\Tr(M_{\mathrm{as}})$ & $\det(M_{\mathrm{as}})$ \\
+\midrule
+$n = 1$ & $120$ & $3.210 \times 10^{-3}$ & $2.724 \times 10^{-5}$ & $2.016125225$ & $0.99380466$ \\
+$n = 2$ & $120$ & $3.210 \times 10^{-3}$ & $1.157 \times 10^{-6}$ & $2.022189670$ & $0.99999457$ \\
+$n = 3$ & $120$ & $1.001 \times 10^{-6}$ & $2.743 \times 10^{-7}$ & $2.022787869$ & $1.00002827$ \\
+$n = 4$ & $120$ & $9.448 \times 10^{-7}$ & $7.116 \times 10^{-10}$ & $2.022759878$ & $1.00000002$ \\
+$n = 4$ & $240$ & $5.900 \times 10^{-8}$ & $4.466 \times 10^{-11}$ & (ref.\ $2.022759364$) & (ref.\ $1$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[\ep{NUMERICAL}]
+Table~\ref{tab:super-hopf} witnesses order-$4.001$ global closure at $n=4$ and reproduces the hyperbolic Floquet trace $\Tr(M_{\mathrm{as}}) = 2.022759364\ldots > 2$. Invariance of $\Fcal_3$, $\gamma = \lociA^{\C}\cap S^3$, $\Sigma_7^{\R}$, and $\Lambda_3^{\mathrm{conj}}$ is verified to residuals $1.39\times 10^{-51}$, $1.07\times 10^{-50}$, $2.12\times 10^{-55}$, and $5.62\times 10^{-52}$, respectively.
+\end{remark}

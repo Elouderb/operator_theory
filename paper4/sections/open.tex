@@ -1,0 +1,98 @@
+\section{Open problems and external-notebook import list}\label{sec:open}
+% Source: GROUPS_ELLIPTIC_FINDINGS.md Sec. 5; ROUND5_FINDINGS.md Secs. 4, 18, 20, Referee pass;
+%         theorems/lie_algebra_structure.md Sec. 10.2.
+
+We list nine open problems raised by the ambient, Lie-algebraic, and analytic structures of
+this paper, followed by an explicit record of the external-notebook derivations marked for
+import.
+
+\begin{openproblem}[Elliptic rigidity for merely real-analytic generators]\label{openp:elliptic-analytic}
+Does Theorem~\ref{thm:ell-strip2-rigid} hold if $\Phi$ is assumed only real-analytic on the
+open interval $(0,2)$, without assuming meromorphic continuation to a neighborhood of the
+lattice rectangle $[0,2] \times [0,2T]$? The corner-continuation proof requires the germ of
+$\Phi$ at the complex lattice point $\mu = 1 + iT$; whether real-analyticity on the real
+identity branch alone forces $\Phi \in \operatorname{span}\{u,\zeta(u)\}$ is open.
+\end{openproblem}
+
+\begin{openproblem}[Compactified moduli space of pointed curve differentials]\label{openp:compact-moduli}
+Construct a compactified moduli space of triples $(C, \omega, P)$ (curve, differential of
+first/second/third kind, and base point) encompassing the smooth elliptic pencils $\Enat$,
+the Picard extensions $J_{\tau,p}$, the singular $\sltwo$ section, and the blow-up boundary
+where the zero of $\omega$, the identity, and the split node collide, in which Construction A
+appears as a regular boundary point.
+\end{openproblem}
+
+\begin{openproblem}[Higher-order elliptic deformation of Lambert $\W$]\label{openp:elliptic-W}
+Determine the higher-order nome expansion of the elliptic deformation of Lambert $\W$
+suggested by Proposition~\ref{prop:nodal-corner}, whose first correction takes the form
+$\ln x + \alpha x - \beta/x$ ($\beta \approx 2\lambda e^{\lambda} Q$), and analyze the
+double-scaling regime $\beta \sim \alpha$ where the second pole competes with the linear term.
+\end{openproblem}
+
+\begin{openproblem}[Spectral growth-rate theorem for $\boxp$-matrix maps]\label{openp:boxplus-spectral}
+Complete the rigorous proof of the asymptotic growth-rate formula for iterates $F_W^k$ of the
+leaky-ReLU $\boxp$-matrix maps of Theorem~\ref{thm:boxplus-semimodule}
+(Remark~\ref{rem:boxplus-growth}), showing that the growth rate splits cleanly into a Boolean
+max-plus indicator on coordinates reachable from the positive support and the
+Perron--Frobenius radius on the unreachable negative subgraph.
+\end{openproblem}
+
+\begin{openproblem}[Determinant-free proof of the two-pole Lie algebra]\label{openp:lie-two-pole}
+Find a conceptual, determinant-free pure-hand proof that the six base elements
+$Q_{3,1}$, $Q_{1,3}$, $Q_{4,0}$, $Q_{5,0}$, $Q_{0,4}$, $Q_{0,5}$ belong to $\mathfrak{g}(q,q')$
+for all $0 < q < q' < 1$, replacing the computer-assisted $17 \times 17$ exact polynomial
+determinant over $\Q(r)$ in Theorem~\ref{thm:lie-construction-a}(iv)(b).
+\end{openproblem}
+
+\begin{openproblem}[Pairwise Lie algebras of the continuous Bennett ladder]\label{openp:lie-bennett}
+On the continuous Bennett ladder (which is analytic in rank $\nu$ with zero-free invariant
+$1$-forms $\omega_\nu$), classify the pairwise Lie algebras
+$\operatorname{Lie}(V_\nu^{\mathrm{Ben}}, V_{\nu'}^{\mathrm{Ben}})$ for $\nu \neq \nu'$:
+in particular, determine whether finite-dimensionality occurs exclusively at adjacent integer
+pairs $\{\nu, \nu'\} = \{n, n+1\}$ (where the algebra is conjugate to $\affone$).
+\end{openproblem}
+
+\begin{openproblem}[Pairwise Lie classification on the full incomplete-beta family]\label{openp:lie-beta}
+Extend the global pairwise Lie classification of Theorem~\ref{thm:lie-surface-global} from the
+cusp edge $\beta = 0$ to the full $3$-parameter incomplete-beta / Schwarz--Christoffel family
+$\Phi'_{s,\beta,q}(x) = [(1-q) + q x^{-s}]^{1/s - \beta}$ of Theorem~\ref{thm:ambient-beta},
+determining in particular whether any complex-multiplication elliptic rung points admit
+nontrivial finite-dimensional pairwise Lie closures.
+\end{openproblem}
+
+\begin{openproblem}[Kneser-regime Strip $3 \to 4$ Lie breakout]\label{openp:lie-kneser}
+Theorem~\ref{thm:strip3-julia} establishes $\dim \operatorname{Lie}(V_q, V_{q,a}) = \dim \operatorname{Lie}(S_q, V_{q,a}) = \infty$
+in the attracting Regime A ($e_q < a < a_+(q)$) via the Koenigs Julia vector field. Extend this
+breakout directly to the Kneser regime $a > a_+(q)$ (where $f_{q,a}$ has no real fixed point)
+using the Kneser / Paulsen--Cowgill Abel coordinate.
+\end{openproblem}
+
+\begin{openproblem}[Prior-art audits]\label{openp:prior-art}
+Before asserting novelty for the elliptic formal-group aspects, the ordinal-sum dequantization
+endpoint $\boxp$, or the fractional sophomore's dream, complete source-level audits against:
+(i) Buchstaber and Bunkova \cite{buchstaber2010} on elliptic formal group laws and
+Baker--Akhiezer functions;
+(ii) Klement, Mesiar, and Pap \cite{klement2000} (specifically their ordinal-sum and
+Archimedean t-norm chapters) regarding $\boxp$ and Construction A recentered as a Ling-type
+t-norm; and
+(iii) the fractional-calculus literature for Proposition~\ref{prop:frac-sophomore}.
+\end{openproblem}
+
+\subsection*{External-notebook provenance note}
+
+In keeping with this series' epistemic rules, four longer analytic derivations developed in the
+external working notebook outside this repository are not reconstructed informally here and
+carry explicit import markers in the source files:
+\begin{enumerate}[label=(\arabic*)]
+\item the complex-analytic corner continuation of $\{k(u)=k(v)\}$ to $c \to \infty$ and
+  Laurent-coefficient induction completing Theorem~\ref{thm:ell-strip2-rigid}
+  (whose five algebraic/inequality cores are proved in Lemma~\ref{lem:strip2-cores} and Lean);
+\item the split-nodal theta/sigma asymptotics deriving \eqref{eq:nodal-law} from
+  \eqref{eq:picard-gen} in Proposition~\ref{prop:nodal-corner}(i);
+\item the Stieltjes-inversion derivation of the $|s| \le 1$ mixture measure and its
+  $0 \le 1-s\beta \le 1$ wedge extension in Theorem~\ref{thm:mixture-rep} (attributed to
+  \cite{kuboando1980,james2010}, with algebraic cores proved in Proposition~\ref{prop:mixture-cores});
+\item the functional-analytic deficiency-index proof for $-iD_q$ on $q \in (0,1]$ in
+  Remark~\ref{rem:hilbert-deficiency} (with Pick/fold algebraic cores proved in
+  Proposition~\ref{prop:hilbert-pick}).
+\end{enumerate}

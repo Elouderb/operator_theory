@@ -1,0 +1,916 @@
+\section{The 5D elliptic master space \texorpdfstring{$(s,u,r,a,b)$}{(s,u,r,a,b)} and its 6D decoupled lift}\label{sec:master-bundle}
+
+Throughout this section, $s \in \R$ denotes the power-mean duality exponent on the elliptic $(s,u,q)$ generator surface \cite{louderback-paper7}, $r \in \R$ is the single real operational rank coordinate with integer rung $\lfloor r \rfloor \in \Z$ and fractional strip weight
+\[
+  q := \{r\} = r - \lfloor r \rfloor \in [0,1),
+\]
+and $\Lambda = 2\omega_1\Z + 2\omega_3\Z \subset \C$ is a real-conjugation-invariant lattice ($\bar\Lambda = \Lambda$, $\omega_1 > 0$, $\tau := \omega_3/\omega_1 \in \mathbb{H}$, $\omega_2 := \omega_1 + \omega_3$, modular nome $q_\tau := e^{2\pi i\tau}$) defining the smooth real elliptic curve $E_\tau = \C/\Lambda$ with Weierstrass invariants $g_2, g_3 \in \R$, discriminant $\Delta = g_2^3 - 27g_3^2 \neq 0$, branch values $e_k = \wp(\omega_k)$, quasi-periods $\eta_k = \zeta(\omega_k)$, real identity branch $I := (0, 2\omega_1)$, and identity oval $E_\tau(\R)^\circ = \R/2\omega_1\Z$.
+
+\subsection{The 5D elliptic master space \texorpdfstring{$\Mcal_5(\tau)$}{M5(tau)}, fixed-phase embedding, sawtooth flow, and degeneration}
+
+On the positivity chamber $e_1 = \wp(\omega_1) > 0$ (all rectangular lattices $\tau = iT$, $T > 0$, and rhombic lattices $\tau = \frac{1}{2} + iT$, $T > \frac{1}{2}$ \cite{louderback-paper7}), the elliptic $(s,u,q)$ generator derivative on every open strip $r \in (n, n+1)$ ($s \in \R$, $q = \{r\} = r - n \in (0,1)$, extending continuously to $[0,1]$) is
+\begin{equation}\label{eq:mb-gen-deriv}
+  \Phi'_{s,q;\,\tau}(u) := F_{s,q}\bigl(\wp(u;\tau)\bigr)
+  = \begin{cases}
+      \bigl((1-q) + q\,\wp(u;\tau)^s\bigr)^{1/s}, & s \neq 0,\\
+      \wp(u;\tau)^q, & s = 0.
+    \end{cases}
+\end{equation}
+At $s = 1$, $\Phi'_{1,q;\,\tau}(u) = (1-q) + q\wp(u)$ remains strictly positive on $I$ even when $e_1 \le 0$, provided $\frac{1-q}{q} > -e_1$, i.e., $0 \le q < q_{\max}(\tau) := (1 - e_1)^{-1}$ \cite{louderback-paper4}. Because $\wp'(u) < 0$ on $(0,\omega_1)$, $\wp'(\omega_1) = 0$, $\wp'(u) > 0$ on $(\omega_1, 2\omega_1)$, and $F'_{s,q}(w) > 0$ for all $w > 0$ and $q \in (0,1]$, every generator derivative in \eqref{eq:mb-gen-deriv} obeys the \emph{universal inflection law}
+\begin{equation}\label{eq:mb-inflection}
+  \Phi''_{s,q;\,\tau}(u) < 0 \text{ on } (0,\omega_1), \qquad
+  \Phi''_{s,q;\,\tau}(\omega_1) = 0, \qquad
+  \Phi''_{s,q;\,\tau}(u) > 0 \text{ on } (\omega_1, 2\omega_1).
+\end{equation}
+
+Define the \emph{center-gauge} antiderivative
+\[
+  \Phi_{s,q;\,\tau}^{\mathrm{ctr}}(u) := \int_{\omega_1}^{u} \Phi'_{s,q;\,\tau}(t)\,dt,
+  \qquad \Phi^{\mathrm{ctr}}(\omega_1) = 0,
+  \qquad \Phi^{\mathrm{ctr}}(2\omega_1 - u) = -\Phi^{\mathrm{ctr}}(u),
+\]
+with half-period integral $L_{s,q;\,\tau} := \int_0^{\omega_1} \Phi'_{s,q;\,\tau}(t)\,dt \in (0,\infty]$. Every smooth antiderivative of $\Phi'_{s,q;\,\tau}$ lies in the one-parameter additive gauge family
+\begin{equation}\label{eq:mb-gauge}
+  \Phi_C(u) := \Phi_{s,q;\,\tau}^{\mathrm{ctr}}(u) + C \qquad (C \in \R).
+\end{equation}
+Three canonical gauges sit as distinguished slices of \eqref{eq:mb-gauge}:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Center-gauge} ($C = 0$): $\Phi^{\mathrm{ctr}}(\omega_1) = 0$, valid across the entire $(s,q)$-plane with neutral element $e_0 = \omega_1$.
+  \item \emph{Origin-gauge at $s = 1$} ($C = C_{1,q}^{\mathrm{orig}} := (1-q)\omega_1 - q\eta_1$): $\Phi_{1,q;\,\tau}^{\mathrm{orig}}(u) = (1-q)u - q\zeta(u;\tau)$, recovering the elliptic pencil of Paper~4 \cite{louderback-paper4}. More generally, for any $s > \frac{1}{2}$, subtracting the finite constant term $C_{s,q;\,\tau}^{\mathrm{reg}}$ in the Laurent expansion $\Phi_{s,q}^{\mathrm{ctr}}(u) = -q^{1/s}/u + C_{s,q;\,\tau}^{\mathrm{reg}} + O(u^{\min(1,2s-1)})$ defines the \emph{Hadamard origin-gauge} $\Phi_{s,q;\,\tau}^{\mathrm{orig}}(u) = \Phi^{\mathrm{ctr}}(u) - C_{s,q;\,\tau}^{\mathrm{reg}}$.
+  \item \emph{Compact-phase $0^+$-gauge} ($C = L_{s,q;\,\tau} < \infty$, valid for $s < 0$ or $s = 0$, $q < \frac{1}{2}$):
+    \begin{align*}
+      \widetilde{\Phi}_{s,q;\,\tau}(u) &:= \int_0^{u} \Phi'_{s,q;\,\tau}(t)\,dt
+      = \Phi_{s,q;\,\tau}^{\mathrm{ctr}}(u) + L_{s,q;\,\tau}, \\
+      \widetilde{\Phi}(0^+) &= 0, \qquad \widetilde{\Phi}(\omega_1) = L, \qquad \widetilde{\Phi}(2\omega_1) = 2L = \Pi_A.
+    \end{align*}
+\end{enumerate}
+While positive rescaling $\Phi \mapsto \kappa\Phi$ ($\kappa > 0$) leaves both Strip~1 and Strip~2 invariant, additive shifting $\Phi \mapsto \Phi + C$ moves the Strip-1 neutral element $e_C = \Phi_C^{-1}(0)$ and genuinely alters the Strip-2 and Strip-3 dynamics.
+
+\begin{definition}[The 5D elliptic master space $\Mcal_5(\tau)$, 4D incidence hypersurface $\Hcal_4(\tau)$, and 6D modular bundle $\Mcal_6^{\mathrm{mod}}$]\label{def:master-bundle}
+Let $\Mcal_{1,1} = \mathbb{H}/\mathrm{SL}_2(\Z)$ be the moduli stack of smooth elliptic curves, with real locus $\Mcal_{1,1}(\R)$ comprising rectangular ($\tau = iT$) and rhombic ($\tau = \frac{1}{2}+iT$) components.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Over each $\tau \in \Mcal_{1,1}(\R)$, the \emph{collapsed 5D elliptic master space} is the fiber
+    \[
+      \Mcal_5(\tau) := \bigl\{(s,u,r,a,b) \in \R_s \times I_u \times \R_r \times I_a \times \Bcal_{\lfloor r \rfloor}\bigr\},
+    \]
+    where the strip weight is locked to $q = \{r\} = r - \lfloor r \rfloor \in [0,1)$ on every open strip $\Mcal_5^{(n)}(\tau) := \{r \in (n, n+1)\}$ ($n \in \Z$), and the second-argument carrier $\Bcal_{\lfloor r \rfloor}$ equals $I = (0,2\omega_1)$ (or $E_\tau(\R)^\circ$ in the compact phase) on associative strips $r < 2$, $\R$ (or $I$ in $\Xi$-glued form) on Strip~$2 \to 3$, and the tetration height domain on Strip~$3 \to 4$. Assembling these fibers over $\Mcal_{1,1}$ forms the \emph{6D modular master bundle} $\Mcal_6^{\mathrm{mod}} \to \Mcal_{1,1}$.
+  \item The \emph{codimension-$1$ incidence hypersurface} $\Hcal_4(\tau) := \{u = H_{s;\,\tau}(r;a,b)\} \subset \Mcal_5(\tau)$ (dimension~$4$, the graph of a $4$-input operation $(s,r,a,b) \mapsto u$) is assembled strip-by-strip as follows:
+    \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+      \item \emph{Strip~$1 \to 2$ ($r \in [1,2)$, $q = r - 1$):}
+        \[
+          H_{s;\,\tau}(r;a,b) := A_{s,r-1;\,\tau}^{\mathrm{ell}}(a,b) = \Phi_{s,r-1;\,\tau}^{-1}\bigl(\Phi_{s,r-1;\,\tau}(a) + \Phi_{s,r-1;\,\tau}(b)\bigr),
+        \]
+        extending to Strip~$0 \to 1$ ($r \in [0,1)$, $q = r$) via $E_h^{-1}(A_{s,r}^{\mathrm{can}}(E_h(a), E_h(b)))$ on the $\R$-phase (and obstructing $r < 1$ on the compact $\Sbb^1$-phase by Theorem~\ref{thm:s1-nogo}), while discrete fixed-phase negative rungs $r_n = -n + q_0$ ($n \ge 0$) embed into $\Mcal_5(\tau)$ by Theorem~\ref{thm:collapse-bijection}(ii).
+      \item \emph{Strip~$2 \to 3$ ($r \in [2,3)$, $q = r - 2$):} in \emph{native 5D},
+        \begin{equation}\label{eq:mb-H-strip2}
+          H_{s;\,\tau}^{\mathrm{nat}}(r;a,b) := M_{s,r-2;\,\tau}^{\mathrm{ell}}(a,b) = \Phi_{s,r-2;\,\tau}^{-1}\bigl(b\,\Phi_{s,r-2;\,\tau}(a)\bigr),
+        \end{equation}
+        contrasted with the \emph{$\Xi$-glued 5D} branch $M_{s,q;\,\tau}^{\Xi}(a,b) = \Xi_{s,q;\,\tau}^{-1}(X_\tau(b)\,\Xi_{s,q;\,\tau}(a))$ ($q = r - 2$, $X_\tau(u) = e^{-\zeta(u;\tau)}$, $\Xi_{s,q;\,\tau} = \Phi_{s,q}^{\mathrm{can}} \circ X_\tau$) in Section~\ref{subsec:ell-strip3}.
+      \item \emph{Strip~$3 \to 4$ ($r \in [3,4)$, $q = r - 3$, height $b = y$):} on every attracting regime of $f_{s,r-3;\,a}(x) := M_{s,r-3;\,\tau}^{\mathrm{ell}}(a,x)$ (Section~\ref{subsec:ell-strip3}),
+        \begin{equation}\label{eq:mb-H-strip3}
+          H_{s;\,\tau}^{\mathrm{nat}}(r;a,b) := T_{s,r-3;\,\tau}^{\mathrm{ell}}(a,b) = \psi_{s,r-3;\,a}^{-1}\bigl(\lambda(s,r-3;a)^b\,\psi_{s,r-3;\,a}(x_0)\bigr),
+        \end{equation}
+        whose height $b = y$ is already the fifth coordinate of $\Mcal_5(\tau)$.
+    \end{itemize}
+\end{enumerate}
+\end{definition}
+
+The passage from a formal six-coordinate product $\{(s,u,q,r,a,b)\}$ along the Goodstein-strip diagonal $\Dcal := \{q = \{r\}\}$ to $\Mcal_5(\tau)$ is completely lossless for all strip-based operations and all discrete fixed-$q_0$ ladders, and induces an exact periodic homothety flow across integer rungs.
+
+\begin{theorem}[Strip bijection, Fixed-Phase Embedding Lemma, and periodic homothety-sawtooth flow]\label{thm:collapse-bijection}
+\mbox{}\footnote{Parts~(i) and~(ii) are machine-checked in Lean~4 in \lean{Hyperops.Groups.Collapse5D} as \lean{collapseMap\_bijective} and \lean{fixedPhase\_embedding} (together with \lean{fixedPhase\_\allowbreak embedding\_\allowbreak injective} and \lean{fixedPhase\_\allowbreak cosets\_\allowbreak disjoint}); see Table~\ref{tab:lean-collapse5d}.}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact strip bijection)} The map $(n, q) \mapsto n + q$ is a bijection $\Z \times [0,1) \xrightarrow{\sim} \R_r$ with explicit inverse $r \mapsto (\lfloor r \rfloor, \{r\})$, realizing $\pi_{rq} : \Dcal \xrightarrow{\sim} \Mcal_5(\tau)$, $(s,u,q,r,a,b) \mapsto (s,u,r,a,b)$, as a $C^\omega$-diffeomorphism on every open strip $\Mcal_5^{(n)}(\tau)$ ($n \in \Z$) and a homeomorphism on the endpoint-glued strip union $\bigsqcup_{n \in \Z} (\{n\} \times [0,1])/\!\sim\,\,\xrightarrow{\sim} \R_r$.
+  \item \emph{(Fixed-Phase Embedding Lemma)} For every fixed generator phase $q_0 \in [0,1)$, the coset map
+    \begin{equation}\label{eq:fixed-phase-emb}
+      \epsilon_{q_0} : \Z \hookrightarrow \R_r, \qquad n \longmapsto r_n := n + q_0,
+    \end{equation}
+    embeds every discrete-rung fixed-$q_0$ tower---in particular the downward negative-rung ladder $a[-n]_{s,q_0;\,c}^{\mathrm{ell}} b$ ($n \ge 0$, Theorem~\ref{thm:ell-neg}) and any higher Goodstein tower $L_n(y)$ ($n \ge 0$)---injectively into $\Mcal_5(\tau)$, uniquely recovering $n = \lfloor r_n \rfloor$ and $q_0 = \{r_n\}$. The cosets partition $\R_r$ disjointly:
+    \[
+      \R_r = \bigsqcup_{q_0 \in [0,1)} (\Z + q_0).
+    \]
+  \item \emph{(Periodic homothety-sawtooth flow on $\Mcal_6^{\mathrm{mod}}$)} Off the scale-invariant wall $s = 0$, set $\mu(r) := \bigl(\frac{\{r\}}{1-\{r\}}\bigr)^{1/(2s)}$, $\widetilde{\Lambda}(r) := \Lambda/\mu(r)$, and rescaled half-period
+    \begin{equation}\label{eq:homothety-sawtooth}
+      \widetilde{\omega}_1(r) := \frac{\omega_1}{\mu(r)} = \left(\frac{1-\{r\}}{\{r\}}\right)^{\!\frac{1}{2s}}\omega_1 \qquad (r \notin \Z).
+    \end{equation}
+    Then on every open strip $(n, n+1)$, the generator derivative gauges identically onto the symmetric $q' = \frac{1}{2}$ slice:
+    \begin{equation}\label{eq:sawtooth-id}
+      \Phi'_{s,\{r\};\,\Lambda}(u) = \bigl(2(1-\{r\})\bigr)^{1/s}\,\Phi'_{s,\frac{1}{2};\,\widetilde{\Lambda}(r)}\!\left(\frac{u}{\mu(r)}\right).
+    \end{equation}
+    As $r$ traverses each strip $(n, n+1)$, $\widetilde{\omega}_1(r)$ sweeps bijectively over $(0,\infty)$ (decreasing from $+\infty$ to $0^+$ for $s > 0$ and reversing for $s < 0$), passing through $\omega_1$ at $r = n + \frac{1}{2}$ and resetting periodically across every integer rung $r \in \Z$; thus $\R_r$ is the universal cover of the periodic generator circle $\Sbb^1_q = \R/\Z$ with fiber $\Z$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)--(ii) For every $r \in \R$, the Euclidean decomposition $r = \lfloor r \rfloor + \{r\}$ with $\lfloor r \rfloor \in \Z$ and $\{r\} \in [0,1)$ is unique; on each open interval $(n, n+1)$, $\{r\} = r - n$ is affine and real-analytic, and endpoint identification $(n,1) \sim (n+1,0)$ yields the standard topology on $\R_r$. For fixed $q_0 \in [0,1)$ and $n \in \Z$, $\lfloor n + q_0 \rfloor = n$ and $\{n + q_0\} = q_0$, giving injectivity of $\epsilon_{q_0}$, disjointness of $\Z + q_0$ across distinct $q_0 \in [0,1)$, and the partition $\R_r = \bigsqcup_{q_0 \in [0,1)} (\Z + q_0)$.
+
+(iii) By lattice homogeneity $\wp(u;\Lambda) = \mu^{-2}\wp(u/\mu;\Lambda/\mu)$, writing $q = \{r\} \in (0,1)$ gives
+\[
+  (1-q) + q\,\wp(u;\Lambda)^s
+  = (1-q) + q\mu^{-2s}\wp(u/\mu;\widetilde{\Lambda})^s
+  = 2(1-q)\left[\frac{1}{2} + \frac{1}{2}\wp(u/\mu;\widetilde{\Lambda})^s\right]
+\]
+precisely when $q\mu^{-2s} = 1-q$, i.e., $\mu = (q/(1-q))^{1/(2s)}$. Raising both sides to $1/s$ proves \eqref{eq:sawtooth-id}, and monotonicity of $q \mapsto ((1-q)/q)^{1/(2s)}$ on $(0,1)$ yields the periodic sawtooth sweep \eqref{eq:homothety-sawtooth}.
+\end{proof}
+
+The 5D master space $\Mcal_5(\tau)$ carries four interacting stratifications:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Base modular stratification ($\tau \in \Mcal_{1,1}(\R)$):} The rectangular stratum ($\Delta > 0$, $\tau = iT$, always $e_1 > 0$) splits at the lemniscatic CM point $T = 1$ ($j = 1728$, $e_2 = 0$) into $0 < T \le 1$ (one real $2$-torsion wall $q_3 = -e_3/(1-e_3)$ on $s = -1$) and $T > 1$ (two real $2$-torsion walls $0 < q_2 < q_3 < 1$). The rhombic stratum ($\Delta < 0$, $\tau = \frac{1}{2}+iT$, zero real $2$-torsion walls on $s = -1$) splits at the rotated-square CM boundary $T = \frac{1}{2}$ ($e_1 = 0$, $j = 1728$), the Eisenstein CM fibers $T = \frac{\sqrt{3}}{2}$ and $T = \frac{1}{2\sqrt{3}}$ ($g_2 = 0$, $j = 0$), and the rhombic cusp modulus $T_{\mathrm{cusp}} \approx 0.354730$ of Theorem~\ref{thm:rhombic-cusp} below.
+  \item \emph{$(s,\{r\})$-plane topological and algebraic-group stratification:} On each strip interior, the open non-compact $\R$-phase $\{s > 0,\, \{r\} \in (0,1)\} \cup \{s = 0,\, \{r\} \in [\frac{1}{2},1)\}$ ($L_{s,\{r\};\,\tau} = \infty$, $\Phi : I \xrightarrow{\sim} \R$) meets the open compact $\Sbb^1$-phase $\{s < 0,\, \{r\} \in (0,1)\} \cup \{s = 0,\, \{r\} \in (0,\frac{1}{2})\}$ ($L_{s,\{r\};\,\tau} < \infty$, $\overline{\Phi} : E_\tau(\R)^\circ \xrightarrow{\sim} \R/2L\Z$) along $(s=0, \{r\}=\frac{1}{2})$, which carries the bielliptic genus-$2$ cover $y^2 = 4z^6 - g_2 z^2 - g_3$. Codimension-$1$ algebraic-group strata sit at $s = +1$ ($\Ga$-extension $\Enat$) and $s = -1$ (Rosenlicht $\Gm$-extension $J_{\tau,[p]+[-p]}$); the Complete Bernstein/Picard mixture strip is $|s| \le 1$; and $s = \frac{1}{2}$ separates universal from gauge-controlled period-doubling (Theorem~\ref{thm:ell-pd}).
+  \item \emph{Complex monodromy stratification:} For $s = m/n \in \Q \setminus \{0\}$, $\omega_{s,\{r\};\,\tau}$ lifts to a finite Galois branched cover $C_{s,\{r\};\,\tau} \to E_\tau$ (genus $1 + |s|(|s|-1)$ for integer $s \neq 0$, generic $\{r\}$); for $s \in \R \setminus \Q$, monodromy has infinite order.
+  \item \emph{Integer-rung horizontal Martinet walls ($r \in \Z$):} The hyperplanes $\{r \in \Z\} \subset \Mcal_5(\tau)$ are characterized intrinsically as horizontal Martinet contact-degeneracy walls of the ambient 5D contact structure (Theorem~\ref{thm:contact-5d}), separating $r < 0$ (downward semigroups in the $\R$-phase, topologically obstructed in $\Sbb^1$), $r = 0$ (semigroup-to-group junction), $r = 1$ (abelian Lie group), $r = 2$ (modular-weight jump and folded/$b$-symplectic wall), and $r = 3$ (Left-Identity Obstruction and Whitney cusp vs.\ circle wrapping).
+\end{enumerate}
+
+Projecting $\Mcal_6^{\mathrm{mod}}$ through nodal/cuspidal degeneration, $s = 1$ specialization, and integer-rank restriction produces the streamlined degeneration tower (dropping redundant $q$ at every stage):
+\begin{equation}\label{eq:degen-tower}
+  (s,u,r,a,b;\,\tau)
+  \;\xrightarrow{\;\pi_{\mathrm{deg}}\;}\;
+  (s,r,a,b)
+  \;\xrightarrow{\;\pi_{s=1}\;}\;
+  (r,a,b)
+  \;\xrightarrow{\;\pi_{\Z}\;}\;
+  \text{Goodstein ladder}.
+\end{equation}
+
+\begin{proposition}[Exact feature survival across the degeneration tower]\label{prop:degen-tower}
+Under the morphisms \eqref{eq:degen-tower}, the geometric, Lie-algebraic, and dynamical features of $\Mcal_6^{\mathrm{mod}}$ transform precisely as catalogued in Table~\ref{tab:degen-tower}. In particular, under the hyperbolic nodal limit $\omega_1 \to +\infty$, the $2$-torsion walls on $s = -1$ survive identically onto the nodal law of Paper~4 \cite[Prop.~2.9]{louderback-paper4}, while the inflection point $u = \omega_1$ and upper saddle-node fold $x_*^+ \in (\omega_1, 2\omega_1)$ escape to $+\infty$, collapsing the bistable double-fold window of Theorem~\ref{thm:whitney-cusp} onto the single Shell--Thron fold $a_+(s,q)$ (for $s \le 1$ or $\kappa_{s,q}^{\mathrm{can}} > 0$) and Kneser escape regime of Proposition~\ref{prop:rat-c0-gluing} and Paper~1 \cite{louderback-paper1}.
+\end{proposition}
+
+\begin{proof}
+Each transition in Table~\ref{tab:degen-tower} follows by combining the elliptic $(s,u,q)$ surface classification and negative-rank ladder \cite{louderback-paper7}, the rational $(s,q)$ Lie and mixture classifications of Paper~4 \cite{louderback-paper4}, the Strip~$3\to 4$ theorems of Paper~1 \cite{louderback-paper1}, and Proposition~\ref{prop:rat-c0-gluing} and Theorems~\ref{thm:whitney-cusp}--\ref{thm:symplectic-seam} proved below. Specifically, as $\omega_1 \to +\infty$ in the hyperbolic nodal or cuspidal degeneration, the concave half-branch $(0,\omega_1)$ expands to $(0,\infty)$ while the convex half-branch $(\omega_1, 2\omega_1)$ (carrying the upper fold $x_*^+$ and second attracting branch $x_3(a)$ of Theorem~\ref{thm:whitney-cusp}) is pushed off to $+\infty$, leaving solely the lower fold $x_*^-$ (deforming to $L = e$ and $a_+(q)$ in Construction~A, or escaping to $+\infty$ for large $s \ge s_{\mathrm{crit}}(q)$ by Proposition~\ref{prop:rat-c0-gluing}(ii)) and unbounded divergence for $a > a_{\mathrm{sup}}$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact survival and vanishing of structures along the 5D/6D degeneration tower \eqref{eq:degen-tower}.}
+\label{tab:degen-tower}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{1.85cm}p{2.75cm}p{2.6cm}p{2.15cm}p{1.65cm}@{}}
+\toprule
+Structure & 5D/6D Elliptic $\Mcal_5(\tau)$ & Rational $(s,r,a,b)$ & Construction~A & Goodstein ($r \in \Z$) \\
+\midrule
+Phase split ($\R$ vs.\ $\Sbb^1$) & $\R$-phase vs.\ compact $\Sbb^1$-phase across $(0,\frac{1}{2})$ & Collapses to $\R$ vs.\ ray $(A,\infty)$ & Single $\R$-group ($\{r\} \in (0,1]$) & Discrete $+,\times,\wedge,\uparrow\uparrow$ \\
+$2$-torsion walls ($s=-1$) & $1$ ($T\le 1$), $2$ ($T>1$), $0$ (rhombic) & Survives hyperbolic nodal limit; vanishes in cusp & Vanishes (corner $\varepsilon \to 0$) & Vanishes \\
+Finite pairwise Lie algebras & Zero on $\R\times[0,1]$; $6$ CM $\sltwo$ islands on ext.\ $s=0$ & Three $\affone$ families ($s=-1$, $\{V_0,V_1\}$, $\{V_{0,q},V_1\}$) & Unique pair $\operatorname{Lie}(V_0,V_1)=\affone$ & Adjacent $r\le 1$ give $\affone$ \\
+Picard/Stieltjes mixture & Exact on $|s|\le 1$ & Survives on $|s|\le 1$ & $2$-atom $(1-q)+q/x$ & Endpoints only \\
+Strip-3 Shell--Thron & Native: Whitney cusp + bistability; $\Xi$-glued: no cusp & Single fold ($\kappa_{s,q}^{\mathrm{can}}>0$) or fold-to-$\infty$ ($s\ge s_{\mathrm{crit}}$) & Closed-form $a_+(q)\to e^{1/e}$ + Kneser & Euler interval $[e^{-e}, e^{1/e}]$ \\
+Negative rungs $r \le 0$ & Fixed-phase rays $r_n=-n+q_0$ ($\R$); rigid No-Go ($\Sbb^1$) & Global $C^0$ on $[-1,4]$ ($s>0$) & $\max(a,b,4)$ ($c=\sqrt{2}$) or $\max(a,b)$ & Bennett $[-n]_c$ \\
+5D contact \& $r=2$ seam & Piecewise 5D contact; $\{r\in\Z\}$ Martinet walls; folded/$b$-symplectic $r=2$ & Survives on rational $(s,u,r,a,b)$ & Survives at $a = \eq$ & $a = 1$ ($1^b \equiv 1$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Seam regularity, integer-rung corners (\texorpdfstring{$r = 1, 2, 3$}{r = 1, 2, 3}), the \texorpdfstring{$r = 3$}{r = 3} Left-Identity Obstruction, and smooth clocks}
+
+Collapsing $(r,q) \to r$ makes the regularity across integer rungs $r \in \Z$ an intrinsic global problem on a single rank axis. We first record global $C^0$ gluing and the large-$s$ Strip-3 transition on the rational collapsed 5D ladder, where the canonical $+ \to \times$ gauge is
+\begin{equation}\label{eq:rat-can-gen}
+  \Phi'_{s,q}(t) :=
+  \begin{cases}
+    \bigl((1-q) + q t^{-s}\bigr)^{1/s}, & s \neq 0,\\
+    t^{-q}, & s = 0,
+  \end{cases}
+  \qquad
+  \Phi_{s,q}^{\mathrm{can}}(x) := (1-q) + \int_1^x \Phi'_{s,q}(t)\,dt,
+\end{equation}
+satisfying $\Phi_{s,0}^{\mathrm{can}}(x) = x$, $\Phi_{s,1}^{\mathrm{can}}(x) = \ln x$, and $\Phi_{1,q}^{\mathrm{can}}(x) = (1-q)x + q\ln x$ (Construction~A). Set $h^* := \frac{2}{\ln 2}$, $E(x) := e^{x/h^*} = (\sqrt{2})^x$, and $E^{-1}(y) = h^*\ln y$, and define the collapsed 5D rational ladder $H_s(r;a,b)$ across $r \in [-1,4]$ by
+\begin{equation}\label{eq:rat-5d-ladder}
+  H_s(r;a,b) :=
+  \begin{cases}
+    E^{\circ(-2)}\!\bigl(A_{s,r+1}^{\mathrm{can}}(E^{\circ 2}(a), E^{\circ 2}(b))\bigr), & r \in [-1,0],\\
+    E^{-1}\!\bigl(A_{s,r}^{\mathrm{can}}(E(a), E(b))\bigr), & r \in [0,1],\\
+    A_{s,r-1}^{\mathrm{can}}(a,b) = (\Phi_{s,r-1}^{\mathrm{can}})^{-1}(\Phi_{s,r-1}^{\mathrm{can}}(a) + \Phi_{s,r-1}^{\mathrm{can}}(b)), & r \in [1,2],\\
+    M_{s,r-2}^{\mathrm{can}}(a,b) = (\Phi_{s,r-2}^{\mathrm{can}})^{-1}(b\,\Phi_{s,r-2}^{\mathrm{can}}(a)), & r \in [2,3],\\
+    T_{s,r-3}(a,b), & r \in [3,4],
+  \end{cases}
+\end{equation}
+where on Strip~$3 \to 4$ ($q = r-3 \in [0,1]$), $f_{s,q;\,a}(y) := M_{s,q}^{\mathrm{can}}(a,y)$ generates $T_{s,q}(a,n) := f_{s,q;\,a}^{\circ n}(1)$ ($n \in \Z_{\ge 0}$) and Koenigs tetration on Regime~(A).
+
+\begin{proposition}[Global $C^0$ gluing on {$r \in [-1,4]$} and large-$s$ rational Strip-3 fold-to-infinity transition]\label{prop:rat-c0-gluing}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Global $C^0$ gluing)} For every $s \in \R$, $H_s(r;a,b)$ is globally well-defined on $\Rpos^2$ ($s > 0$) and $[1,\infty)^2$ ($s \le 0$) across $r \in [1,4]$ (on $\R^2$ for $r \in [-1,0]$) and glues $C^0$-continuously across every integer rung $r \in \{0,1,2,3\}$ (with $b = n \in \Z_{\ge 0}$ at $r = 3$, or real $b$ on $a \in (0,1)$):
+    \begin{gather*}
+      H_s(-1) = a[-1]_{\sqrt{2}}b,\qquad
+      H_s(0^\pm) = \lse_{h^*}(a,b),\qquad
+      H_s(1^\pm) = a+b,\\
+      H_s(2^\pm) = ab,\qquad
+      H_s(3^\pm) = a^b,\qquad
+      H_s(4) = {}^{b}a.
+    \end{gather*}
+  \item \emph{(Large-$s$ Strip-3 fold-to-infinity transition)} For every $s \in \R$ and $q \in (0,1)$, the fold defect $g_{s,q}(x) := \Phi_{s,q}^{\mathrm{can}}(x) - x\Phi'_{s,q}(x)$ is strictly increasing on $(0,\infty)$ with $g_{s,q}(1) = -q < 0$ and asymptotic limit $g_{s,q}(+\infty) = +\infty$ for $s \le 1$, whereas for $s > 1$,
+    \[
+      g_{s,q}(+\infty) = \kappa_{s,q}^{\mathrm{can}} := (1-q) - (1-q)^{1/s} + \int_1^\infty \Bigl(\bigl((1-q)+qt^{-s}\bigr)^{1/s} - (1-q)^{1/s}\Bigr)\,dt \in \R.
+    \]
+    For $s \le 1$ or $\kappa_{s,q}^{\mathrm{can}} > 0$, $g_{s,q}(x) = 0$ has a unique root $L_+(s,q) \in (1,\infty)$ yielding a finite Shell--Thron saddle-node fold at $a_+(s,q) = (\Phi_{s,q}^{\mathrm{can}})^{-1}(\Phi'_{s,q}(L_+))$. Because $\lim_{s\to 1^+}\kappa_{s,q}^{\mathrm{can}} = +\infty$ while $\lim_{s\to+\infty}\kappa_{s,q}^{\mathrm{can}} = -q < 0$, for every $q \in (0,1)$ there exists a critical exponent $s_{\mathrm{crit}}(q) > 1$ (e.g., $s_{\mathrm{crit}}(\frac{1}{2}) \approx 2.266646$) beyond which $\kappa_{s,q}^{\mathrm{can}} \le 0$ and $g_{s,q} < 0$ everywhere on $(0,\infty)$: the finite fold escapes to $+\infty$, and every $a \in (e_{s,q}, a_\infty(s,q))$ (where $\Phi_{s,q}^{\mathrm{can}}(a_\infty) = (1-q)^{1/s}$) has a unique globally attracting fixed point diverging to $+\infty$ as $a \uparrow a_\infty(s,q)$. In both regimes, $a = 1$ lies in Koenigs Regime~(A) with multiplier $\lambda(s,q;1) = 1-q$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) For every $s \in \R$ and $q \in (0,1)$, $\Phi'_{s,q}(t) > 0$ and $\Phi''_{s,q}(t) = -q t^{-s-1}((1-q)+qt^{-s})^{1/s - 1} < 0$ on $(0,\infty)$, with $\Phi_{s,q}^{\mathrm{can}}(0^+) = -\infty$ for $s > 0$ and finite negative $m_{s,q} < 0$ for $s \le 0$ (since $\Phi_{s,q}^{\mathrm{can}}(1) = 1-q$ and strict concavity gives $\Phi'_{s,q}(t) > 1$ on $(0,1)$). Thus $\Phi_{s,q}^{\mathrm{can}}([1,\infty)) = [1-q,\infty)$ is closed under addition and $\R_{\ge 0}$-scaling. Evaluating \eqref{eq:rat-5d-ladder} at $q = 0, 1$ using $\Phi_{s,0}^{\mathrm{can}} = \mathrm{id}$ and $\Phi_{s,1}^{\mathrm{can}} = \ln$ proves $C^0$ gluing.
+
+(ii) We have $g'_{s,q}(x) = -x\Phi''_{s,q}(x) > 0$ on $(0,\infty)$ and $g_{s,q}(1) = (1-q) - 1 = -q < 0$. For $s \le 1$, $\Phi'_{s,q}(t) - (1-q)^{1/s}$ is non-integrable at $+\infty$ (with $\Phi_{s,q}^{\mathrm{can}}(x) - x\Phi'_{s,q}(x) \to +\infty$); for $s > 1$, $\Phi'_{s,q}(t) = (1-q)^{1/s} + O(t^{-s})$ is integrable on $[1,\infty)$, yielding $\Phi_{s,q}^{\mathrm{can}}(x) = (1-q)^{1/s}x + \kappa_{s,q}^{\mathrm{can}} + O(x^{1-s})$ and $g_{s,q}(+\infty) = \kappa_{s,q}^{\mathrm{can}}$. As $s \to +\infty$, $\Phi'_{s,q}(t) \downarrow 1$ on $[1,\infty)$, so $\kappa_{s,q}^{\mathrm{can}} \to (1-q) - 1 = -q < 0$ by dominated convergence, whereas $\kappa_{s,q}^{\mathrm{can}} \to +\infty$ as $s \to 1^+$. Since $Q'_{s,q}(x) = -g_{s,q}(x)/x^2$ (for $Q_{s,q}(x) := \Phi_{s,q}^{\mathrm{can}}(x)/x$) and $\lambda = 1 + g_{s,q}(L)/(L\Phi'_{s,q}(L))$, both regimes follow immediately, and $a = 1$ gives $f_{s,q;\,1}(1) = 1$ with $\lambda = \Phi_{s,q}^{\mathrm{can}}(1)/\Phi'_{s,q}(1) = 1-q$.
+\end{proof}
+
+Paper~7 \cite{louderback-paper7} derived the exact one-sided rank tangents $L_s^{(2)}, R_s^{(2)}$ at $r = 2$. We now complete the corner calculus across all three positive integer rungs by establishing exact closed-form one-sided tangents at $r = 1$ and $r = 3$ for every $s \in \R$.
+
+\begin{theorem}[Exact one-sided rank tangents at $r = 1$ and $r = 3$ across all $s \in \R$]\label{thm:corner-tangents}
+For the rational collapsed 5D ladder \eqref{eq:rat-5d-ladder}, set $L_s^{(m)}(a,b) := \partial_r H_s(r;a,b)\big|_{r=m^-}$ and $R_s^{(m)}(a,b) := \partial_r H_s(r;a,b)\big|_{r=m^+}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact $r = 1$ tangents, $a,b > 0$)}
+    \begin{align}
+      L_s^{(1)}(a,b) &=
+      \begin{cases}
+        \dfrac{h^*}{s^2}\Bigl[\bigl((\sqrt{2})^{sa}-1\bigr)\bigl((\sqrt{2})^{sb}-1\bigr) - s^2\Bigr], & s \neq 0,\\[8pt]
+        \dfrac{\ln 2}{2}\,ab - \dfrac{2}{\ln 2}, & s = 0,
+      \end{cases} \label{eq:L1-tan} \\
+      R_s^{(1)}(a,b) &=
+      \begin{cases}
+        \dfrac{a^{1-s} + b^{1-s} - (a+b)^{1-s} + s(s-2)}{s(1-s)}, & s \neq 0, 1,\\[8pt]
+        \ln\!\left(\dfrac{ab}{a+b}\right), & s = 1,\\[8pt]
+        (a+b)\ln(a+b) - a\ln a - b\ln b - 2, & s = 0.
+      \end{cases} \label{eq:R1-tan}
+    \end{align}
+  \item \emph{(Exact $r = 3$ tangents, $a > 0$, $b > 0$ for $L_s^{(3)}$ and $b = n \in \Z_{\ge 0}$ for $R_s^{(3)}$)}
+    \begin{align}
+      L_s^{(3)}(a,b) &=
+      \begin{cases}
+        \dfrac{a^b}{s^2}\Bigl[a^{bs} - b\,a^s + (b-1)(1-s^2)\Bigr], & s \neq 0,\\[8pt]
+        a^b(b-1)\left(\dfrac{b}{2}(\ln a)^2 - 1\right), & s = 0,
+      \end{cases} \label{eq:L3-tan} \\
+      &R_s^{(3)}(a,n) = \sum_{k=0}^{n-1} a^{n-1-k}\,R_s^{(2)}(a, a^k) \label{eq:R3-tan} \\
+      &\;=
+      \begin{cases}
+        0, & a = 1 \text{ or } n \in \{0,1\},\\[4pt]
+        \dfrac{1}{s(1-s)}\Bigl[a^{n-s}\!\bigl(n - \frac{1-a^{-ns}}{1-a^{-s}}\bigr) \\
+        \qquad\qquad +\, s(s-2)\!\bigl(n a^{n-1} - \frac{a^n - 1}{a-1}\bigr)\Bigr], & s \neq 0,1,\\[8pt]
+        \dfrac{\ln a}{(a-1)^2}\bigl[(n-1)a^{n+1} - 2n a^n \\
+        \qquad\qquad +\, n a^{n-1} + (n+1)a - n\bigr], & s = 1,\\[8pt]
+        \dfrac{n(n-1)}{2}\,a^n\ln a - 2n a^{n-1} + 2\,\dfrac{a^n - 1}{a-1}, & s = 0,
+      \end{cases} \nonumber
+    \end{align}
+    In particular, at $s = 1$ (Construction~A): $L_1^{(3)}(a,b) = a^b(a^b - ab)$, $R_1^{(3)}(a,2) = (a-2)\ln a$, $R_1^{(3)}(a,3) = (2a^2-2a-3)\ln a$, $L_1^{(3)}(2,3) = 16$, $R_1^{(3)}(2,3) = \ln 2$, and $R_1^{(3)}(2,4) = 6\ln 2$. Moreover, because $R_1^{(3)}(a,3) > 0$ for $a > \frac{1+\sqrt{7}}{2} \approx 1.822876$ while ${}^{3}a < a^3$ for $1 < a < e^{\W(\ln 3)} \approx 1.825455$, the map $q \mapsto T_{1,q}(a,3)$ is non-monotone on the narrow Kneser-regime window $a \in (\frac{1+\sqrt{7}}{2}, e^{\W(\ln 3)})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating \eqref{eq:rat-can-gen} under the integral sign at $q = 0^+$ and $q = 1^-$ yields the exact canonical generator perturbations $v_s(x) := \partial_q\Phi_{s,q}^{\mathrm{can}}(x)\big|_{q=0^+}$ and $u_s(x) := \partial_q\Phi_{s,q}^{\mathrm{can}}(x)\big|_{q=1^-}$:
+\begin{align*}
+  v_s(x) &=
+  \begin{cases}
+    -1 + \dfrac{x^{1-s}-1}{s(1-s)} - \dfrac{x-1}{s}, & s \neq 0,1,\\[6pt]
+    \ln x - x, & s = 1,\\
+    x - x\ln x - 2, & s = 0,
+  \end{cases} \\
+  u_s(x) &=
+  \begin{cases}
+    \dfrac{\ln x}{s} - \dfrac{x^s - 1}{s^2} - 1, & s \neq 0,\\[6pt]
+    -1 - \dfrac{1}{2}(\ln x)^2, & s = 0.
+  \end{cases}
+\end{align*}
+(i) On Strip~$1 \to 2$, differentiating $\Phi_{s,q}^{\mathrm{can}}(y) = \Phi_{s,q}^{\mathrm{can}}(a) + \Phi_{s,q}^{\mathrm{can}}(b)$ at $q = 0^+$ (where $\Phi'_{s,0} \equiv 1$, $y(0) = a+b$) yields $R_s^{(1)}(a,b) = v_s(a) + v_s(b) - v_s(a+b)$, simplifying directly to \eqref{eq:R1-tan}. At $q = 1^-$ (where $\Phi'_{s,1}(t) = 1/t$, $y(1) = ab$), the same differentiation gives $L_s^{(2)}(x,y) = xy(u_s(x) + u_s(y) - u_s(xy))$. On Strip~$0 \to 1$, differentiating $H_s(r;a,b) = E^{-1}(A_{s,r}^{\mathrm{can}}(E(a), E(b)))$ at $r = 1^-$ using $(E^{-1})'(z) = h^*/z$ gives
+\[
+  L_s^{(1)}(a,b) = \frac{h^*}{E(a)E(b)}\,L_s^{(2)}\bigl(E(a), E(b)\bigr) = h^*\Bigl(u_s(E(a)) + u_s(E(b)) - u_s(E(a)E(b))\Bigr),
+\]
+in which $\ln E(a) + \ln E(b) - \ln(E(a)E(b)) = 0$ cancels identically, yielding \eqref{eq:L1-tan}.
+
+(ii) On Strip~$2 \to 3$, differentiating $\Phi_{s,q}^{\mathrm{can}}(y) = b\,\Phi_{s,q}^{\mathrm{can}}(a)$ at $q = 1^-$ ($y(1) = a^b$, $\Phi'_{s,1}(a^b) = a^{-b}$) gives $L_s^{(3)}(a,b) = a^b(b\,u_s(a) - u_s(a^b))$, in which $s^{-1}(b\ln a - \ln(a^b)) = 0$ cancels identically, yielding \eqref{eq:L3-tan}. At $q = 0^+$, the same implicit differentiation gives $R_s^{(2)}(a,y) = y\,v_s(a) - v_s(ay)$, i.e., $(a^{1-s}(y-y^{1-s}) + s(s-2)(y-1))/(s(1-s))$ for $s \neq 0,1$, $(y-1)\ln a - \ln y$ for $s = 1$, and $ay\ln y - 2(y-1)$ for $s = 0$. On Strip~$3 \to 4$, differentiating the Goodstein recurrence $y_{n+1}(q) = M_{s,q}^{\mathrm{can}}(a, y_n(q))$ at $q = 0^+$ (where $y_n(0) = a^n$ and $\partial_y M_{s,0}^{\mathrm{can}}(a,y) \equiv a$) yields the linear recurrence $y'_{n+1}(0^+) = a\,y'_n(0^+) + R_s^{(2)}(a, a^n)$ with $y'_0(0^+) = 0$, whose unique solution is the sum in \eqref{eq:R3-tan}. Evaluating the resulting geometric and arithmetic-geometric sums in closed form gives \eqref{eq:R3-tan} (certified in Lean~4 in \lean{Hyperops.Groups.\allowbreak Collapse5D} as \lean{hasDerivAt\_\allowbreak strip3\_\allowbreak right\_\allowbreak goodstein}, \lean{R3\_\allowbreak closed\_\allowbreak general}, and \lean{R3\_\allowbreak closed\_\allowbreak zero}).
+\end{proof}
+
+Evaluating Theorem~\ref{thm:corner-tangents}(ii) at the left-identity locus $a = 1$ uncovers a structural obstruction at $r = 3$ exactly dual to the $r = 2$ Right-Identity Lock $H_s(r;a,1) \equiv a$.
+
+\begin{theorem}[The $r = 3$ Left-Identity Obstruction and global uniqueness of $(2,2)$]\label{thm:r3-obstruction}
+\mbox{}\footnote{Part~(i) and the impossibility of regular-clock $C^1$ gluing at $r = 3$ are machine-checked in Lean~4 in \lean{Hyperops.Groups.Collapse5D} as \lean{r3\_left\_identity\_obstruction} and \lean{r3\_no\_regular\_clock\_C1}; see Table~\ref{tab:lean-collapse5d}.}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{($r = 3$ Left-Identity Obstruction --- null boundary for regular $C^1$ and uniform $\C_s \times \C_r$ continuation)} At $a = 1$, for every $s \in \R$ and every integer $n \ge 2$,
+    \begin{equation}\label{eq:r3-left-id}
+      L_s^{(3)}(1, n) \equiv -(n - 1) \neq 0 \equiv R_s^{(3)}(1, n).
+    \end{equation}
+    Consequently, for every $s \in \R$ (and any $C^1$ path $s = s(r)$, since $\partial_s(a^n) \equiv 0$), no regular clock $(\lambda,\mu)$ with $\lambda \neq 0$ can satisfy $\lambda L_s^{(3)}(a,n) = \mu R_s^{(3)}(a,n)$ for all $a > 0$; and because $T_{s,r-3}(1,n) \equiv 1$ is identically constant in $(s,r)$ while $M_{s,r-2}^{\mathrm{can}}(1,n)$ varies non-trivially from $n$ to $1$, no analytic continuation in $\C_s \times \C_r$ can continue Strip~$2$ into Strip~$3$ uniformly in $a$.
+  \item \emph{(Global uniqueness of $(2,2)$ across all four strips at $s = 1$)} For Construction~A ($s = 1$), let $\loci_0 := \{(\sqrt{2})^{a+b} = (\sqrt{2})^a + (\sqrt{2})^b\}$, $\lociA := \{a+b = ab\}$, $\lociB := \{ab = a^b\}$, and $\loci_3 := \{a^b = {}^{b}a\}$ on $\Rpos^2$ (with $b \in \Z_{\ge 2}$ on $\loci_3$). Every adjacent pairwise intersection collapses to the exact singleton $\{(2,2)\}$:
+    \begin{equation}\label{eq:unique-22}
+      \loci_0 \cap \lociA \;=\; \lociA \cap \lociB \;=\; \lociB \cap \loci_3\big|_{b \in \Z_{\ge 2}} \;=\; \{(2,2)\}.
+    \end{equation}
+    Thus $(2,2)$ is the unique pair in $\Rpos \times \Z_{\ge 2}$ where $r \mapsto H_1(r;a,b)$ is globally constant ($2[r]2 \equiv 4$) and entire across $r = 0, 1, 2, 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Substituting $a = 1$ into \eqref{eq:L3-tan} gives $L_s^{(3)}(1,n) = s^{-2}(1 - n + (n-1)(1-s^2)) = -(n-1)$ for $s \neq 0$, and $1(n-1)(0-1) = -(n-1)$ at $s = 0$. Meanwhile, $\Phi_{s,q}^{\mathrm{can}}(1) = 1-q$ implies $M_{s,q}^{\mathrm{can}}(1,1) = 1$ identically, so induction on $n$ gives $T_{s,q}(1,n) \equiv 1$ and $R_s^{(3)}(1,n) \equiv 0$. Setting $a = 1$ in $\lambda L_s^{(3)}(a,n) = \mu R_s^{(3)}(a,n)$ forces $-\lambda(n-1) = 0 \implies \lambda = 0$, and the Identity Theorem in $\C_s \times \C_r$ rules out uniform continuation from $M_{s,r-2}^{\mathrm{can}}$ to $T_{s,r-3}$.
+
+(ii) That $\lociA \cap \lociB = \{(2,2)\}$ is proved in Paper~1 \cite{louderback-paper1}. For $\loci_0 \cap \lociA$: on $\lociA$, set $t := 1/a \in (0,1)$, so $1-t = 1/b$, converting $\loci_0$ into $h(t) := \phi(t) + \phi(1-t) = 1$ where $\phi(t) := 2^{-1/(2t)} = e^{-(\ln 2)/(2t)}$. Since $\phi''(t) = \frac{\ln 2}{2t^4}(\frac{\ln 2}{2} - 2t)\phi(t) < 0$ for all $t > \frac{\ln 2}{4} \approx 0.1733$, $\phi$ is strictly concave on $[\frac{1}{4}, \frac{3}{4}]$, giving $h(t) < 2\phi(\frac{1}{2}) = 1$ for $t \in [\frac{1}{4}, \frac{3}{4}] \setminus \{\frac{1}{2}\}$. For $t \in (0,\frac{1}{4})$ (and symmetrically $(\frac{3}{4}, 1)$), $\phi(t) < \phi(\frac{1}{4}) = \frac{1}{4}$ and $\phi(1-t) < \phi(1) = \frac{1}{\sqrt{2}}$, so $h(t) < \frac{1}{4} + \frac{1}{\sqrt{2}} < 1$. Thus $t = \frac{1}{2} \iff (a,b) = (2,2)$ is unique. For $\lociB \cap \loci_3|_{n \ge 2}$: on $\lociB$, $a = n^{1/(n-1)}$. At $n = 2$, $a = 2$ yields $(2,2) \in \loci_3$. Direct bounds give ${}^{n-1}a < n$ for $n \in \{3,4,5\}$ ($(\sqrt{3})^{\sqrt{3}} < 2.6 < 3$; ${}^{3}(4^{1/3}) < 2.62 < 4$; ${}^{4}(5^{1/4}) < 2.32 < 5$), hence ${}^{n}a < a^n$. For $n \ge 6$, $a = n^{1/(n-1)} \le 6^{1/5} \approx 1.43097 < e^{1/e} \approx 1.44467$, so by Paper~1 \cite{louderback-paper1} ${}^{n}a < a^n$ strictly.
+\end{proof}
+
+\begin{remark}[Pointwise $C^1$-closing slices and multi-rung rank integration on $\Mcal_5$]\label{rem:volume-slices}
+Although no fixed $s \in \R$ closes the corners $r = 1, 2, 3$ globally in $(a,b)$, at $(a,b) = (2,3)$ the jump $L_s^{(m)}(2,3) - R_s^{(m)}(2,3)$ changes sign across $(-1,1)$ at all three rungs, yielding pointwise $C^1$-closing slices clustered tightly near $s \approx \frac{1}{2}$: $s_\star^{(1)}(2,3) \approx 0.562836$, $s_\star^{(2)}(2,3) \approx 0.488614$, and $s_\star^{(3)}(2,3) \approx 0.507884$. Furthermore, collapsing $(r,q) \to r$ makes multi-rung rank integration globally unambiguous: at $s = 1$, $\int_0^3 H_1(r;2,3)\,dr = 16.31055102100662927\ldots$, and the continuous unit-square volume curve $V(1,r) := \iint_{[0,1]^2} H_1(r;a,b)\,da\,db$ drops from $V(1,0) \approx 2.507206$ through $V(1,1) = 1$ (slopes $(h^*)^2(\sqrt{2}-1)(h^*(\sqrt{2}-1)-2) \approx -2.7755$ vs.\ $-\frac{1}{2}-2\ln 2 \approx -1.8863$) to a sharp V-shaped global minimum $V(1,2) = \frac{1}{4}$ (slope jump $-\frac{2}{9} \to +\frac{3}{2}$, with non-analytic hyperbolic-corner correction $-c\,q^2(\ln(1/q))^3$, $c \approx 0.22$, at $r = 2^+$) before rising to $V(1,3) = \ln 2$ (left slope $\frac{5}{2}\ln 3 - 2\ln 2 - 1 \approx +0.3602$).
+\end{remark}
+
+Can replacing the piecewise-linear clock $q(r) = \{r\}$ by a smooth periodic clock $\sigma(\{r\})$ overcome the corners at $r = 1, 2, 3$? The answer is a sharp finite-jet tradeoff theorem.
+
+\begin{theorem}[Smooth-Clock $C^{k-1}$ Theorem vs.\ $C^k$ mismatch and $C^\omega$ obstruction]\label{thm:smooth-clock}
+Let $\sigma : [0,1] \to [0,1]$ be a $C^\infty$ strictly increasing bijection with $\sigma(0) = 0$, $\sigma(1) = 1$, and exact endpoint vanishing order $k \in \Z_{\ge 1} \cup \{\infty\}$:\footnote{Monotonicity and endpoint vanishing of the cubic ($k = 2$) and quintic ($k = 3$) Hermite smoothstep clocks, $C^1$ corner elimination, and the even-$k$ second-derivative sign flip are machine-checked in Lean~4 in \lean{Hyperops.Groups.Collapse5D} (\lean{clockCubic\_\allowbreak strictMonoOn}, \lean{clockQuintic\_\allowbreak strictMonoOn}, \lean{hasDerivWithinAt\_\allowbreak reparam\_\allowbreak zero}, \lean{cubic\_\allowbreak clock\_\allowbreak second\_\allowbreak deriv\_\allowbreak sign\_\allowbreak flip}); see Table~\ref{tab:lean-collapse5d}.}
+\[
+  \sigma(t) = c_0 t^k + O(t^{k+1}), \qquad 1 - \sigma(1-t) = c_1 t^k + O(t^{k+1}) \qquad (t \to 0^+,\ c_0, c_1 > 0),
+\]
+and set $\widetilde{H}_s(r;a,b) := H_s(\lfloor r \rfloor + \sigma(\{r\}); a, b)$. Fix $s \in \R$, $(a,b) \in \Rpos^2$ ($b = n \in \Z_{\ge 2}$ at $r = 3$), and $m \in \{1,2,3\}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{($C^{k-1}$ stationary zero-jet gluing)} If $2 \le k < \infty$, then $r \mapsto \widetilde{H}_s(r;a,b)$ is $C^{k-1}$-smooth across every integer rung $m \in \{1,2,3\}$, with $\partial_r^j \widetilde{H}_s(m^\pm; a, b) = 0$ for all $1 \le j \le k-1$.
+  \item \emph{(Exact $C^k$ mismatch and even-$k$ sign flip)} At order $k$,
+    \begin{equation}\label{eq:clock-ck-jump}
+      \partial_r^k \widetilde{H}_s(m^-; a, b) = (-1)^{k+1} k!\,c_1\,L_s^{(m)}(a,b), \qquad
+      \partial_r^k \widetilde{H}_s(m^+; a, b) = k!\,c_0\,R_s^{(m)}(a,b).
+    \end{equation}
+    In particular, the cubic smoothstep $\sigma_2(t) = 3t^2 - 2t^3$ ($k=2, c_0=c_1=3$) and $\sin^2(\frac{\pi}{2}t)$ ($k=2, c_0=c_1=\frac{\pi^2}{4}$) achieve $C^1$ stationarity while flipping the sign of the left second derivative ($-6L_s^{(m)}$ vs.\ $+6R_s^{(m)}$, resp.\ $-\frac{\pi^2}{2}L_s^{(m)}$ vs.\ $+\frac{\pi^2}{2}R_s^{(m)}$), and the quintic smoothstep $\sigma_3(t) = 10t^3 - 15t^4 + 6t^5$ ($k=3, c_0=c_1=10$) achieves $C^2$ stationarity with third-derivative jump $+60L_s^{(m)}$ vs.\ $+60R_s^{(m)}$. No finite-$k$ clock yields $C^k$ smoothness globally in $(a,b)$.
+  \item \emph{(Flat $C^\infty$ bump vs.\ unconditional $C^\omega$ No-Go)} Choosing the flat bump $\sigma_\infty(t) := e^{-1/t}/(e^{-1/t}+e^{-1/(1-t)})$ yields a globally $C^\infty$-smooth ladder on $[-1,4]$ with infinitely flat stationary plateaus ($\partial_r^j\widetilde{H}_s(m) = 0$ for all $j \ge 1$). Conversely, no clock $\sigma$ can render $\widetilde{H}_s$ real-analytic ($C^\omega$) across $r = 1, 2, 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $h := r - m$ and $y_m := H_s(m;a,b)$. For $h > 0$ small, $\{r\} = h$ and $\sigma(h) = c_0 h^k + O(h^{k+1})$, so $\widetilde{H}_s(m+h) = y_m + c_0 R_s^{(m)} h^k + O(h^{k+1})$, giving zero right derivatives through order $k-1$ and $k$-th right derivative $k! c_0 R_s^{(m)}$. For $h < 0$ small, set $\varepsilon := -h > 0$; then $\{r\} = 1-\varepsilon$ and $1 - \sigma(1-\varepsilon) = c_1\varepsilon^k + O(\varepsilon^{k+1})$, so
+\begin{align*}
+  \widetilde{H}_s(m+h)
+  &= H_s\bigl(m - c_1\varepsilon^k + O(\varepsilon^{k+1})\bigr)
+   = y_m - c_1 L_s^{(m)}(-h)^k + O(|h|^{k+1}) \\
+  &= y_m + (-1)^{k+1}c_1 L_s^{(m)} h^k + O(|h|^{k+1}),
+\end{align*}
+proving (i) and \eqref{eq:clock-ck-jump}. Because $(-1)^{k+1}c_1 L_s^{(m)} \equiv c_0 R_s^{(m)}$ fails identically in $(a,b)$ for every $m \in \{1,2,3\}$ (at $m = 3$ by Theorem~\ref{thm:r3-obstruction}(i), at $m = 2$ by the right-identity lock $R_s^{(2)}(a,1) \equiv 0 \neq L_s^{(2)}(a,1)$, and at $m = 1$ by comparing exponential vs.\ algebraic growth in \eqref{eq:L1-tan}--\eqref{eq:R1-tan}), global $C^k$ smoothness is impossible for every finite $k$. For $k = \infty$, $\sigma_\infty$ satisfies $\sigma_\infty(t) = O(e^{-1/t}) = o(t^N)$ for every $N \ge 1$, yielding global $C^\infty$ smoothness with zero $\infty$-jet. Finally, any real-analytic clock $\sigma$ on $[0,1]$ is non-constant and therefore has finite vanishing order $k < \infty$ at $0$ or $1$, hitting the exact $C^k$ mismatch \eqref{eq:clock-ck-jump}.
+\end{proof}
+
+\subsection{Elliptic Strip 3: the Whitney Cusp Conservation Dichotomy, rhombic cusp modulus, and tetration}\label{subsec:ell-strip3}
+
+We now lift Strip~$3 \to 4$ ($r = 3 + q \in (3, 4]$, height $b = y$) onto the elliptic 5D master space $\Mcal_5(\tau)$. Recall from Paper~7 \cite{louderback-paper7} that on any smooth elliptic curve $E_\tau$ ($\Delta \neq 0$, $e_1 > 0$), the native Strip-1 endpoint $A_\zeta$ cannot glue continuously to native Strip-2 multiplication $\times$ at $r = 2$, whereas the exponential-Weierstrass diffeomorphism $X_\tau(u) := e^{-\zeta(u;\tau)} : I \xrightarrow{\sim} \Rpos$ defines the \emph{$\Xi$-glued collapsed 5D elliptic ladder} across $r \in [0,4]$ (with $\Xi_{s,q;\,\tau} := \Phi_{s,q}^{\mathrm{can}} \circ X_\tau$):
+\begin{equation}\label{eq:ell-xi-ladder}
+  H_{s;\,\tau}^{\mathrm{ell},\,\Xi}(r;a,b) :=
+  \begin{cases}
+    E_h^{-1}\!\bigl(A_{s,r}^{\mathrm{can}}(E_h(a), E_h(b))\bigr), & r \in [0,1],\\
+    A_{s,r-1;\,\tau}^{\mathrm{ell}}(a,b), & r \in [1,2],\\
+    M_{s,r-2;\,\tau}^{\Xi}(a,b) := \Xi_{s,r-2;\,\tau}^{-1}\bigl(X_\tau(b)\,\Xi_{s,r-2;\,\tau}(a)\bigr), & r \in [2,3],\\
+    T_{s,r-3;\,\tau}^{\Xi}(a,b) := X_\tau^{-1}\bigl(T_{s,r-3}(X_\tau(a), X_\tau(b))\bigr), & r \in [3,4].
+  \end{cases}
+\end{equation}
+Our first elliptic Strip-3 theorem establishes a sharp conservation law separating this $\Xi$-glued branch from the native collapsed 5D branch \eqref{eq:mb-H-strip2}--\eqref{eq:mb-H-strip3}.
+
+\begin{theorem}[Whitney Cusp Conservation Dichotomy on $\Mcal_5(\tau)$]\label{thm:whitney-dichotomy}
+Let $E_\tau$ be a smooth real elliptic curve ($\Delta \neq 0$, $e_1 > 0$).\footnote{The exact conjugacy \eqref{eq:xi-conj}, the abstract inflection-composition chain rule (\lean{second\_\allowbreak deriv\_\allowbreak comp\_\allowbreak at\_\allowbreak inflection}, \lean{xi\_\allowbreak glued\_\allowbreak no\_\allowbreak inflection\_\allowbreak convex}, \lean{xi\_\allowbreak glued\_\allowbreak no\_\allowbreak inflection\_\allowbreak concave}), and the native 5D cusp criticality criteria (\lean{native\_\allowbreak elliptic\_\allowbreak inflection}, \lean{cuspCond\_\allowbreak unique\_\allowbreak root}, \lean{cuspGauge\_\allowbreak pos}) are machine-checked in Lean~4 in \lean{Hyperops.Groups.Collapse5D}; see Table~\ref{tab:lean-collapse5d}.}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{($\Xi$-glued 5D: global $C^0$ gluing kills the Whitney cusp --- null boundary)} The $\Xi$-glued ladder \eqref{eq:ell-xi-ladder} is $C^0$-continuous across all integer rungs $r = 1, 2, 3$ for every $s \in \R$ (in the $\R$-phase globally on $I^2$, with $X_\tau(b) = n \in \Z_{\ge 0}$ or $X_\tau(a)$ in Koenigs Regime~(A) at $r = 3$). However, its Strip-2 self-map $f_{s,q;\,\tau;\,a}^{\Xi}(x) := M_{s,q;\,\tau}^{\Xi}(a,x)$ ($q = r - 3$) is globally real-analytically conjugate via $X_\tau : I \xrightarrow{\sim} \Rpos$ to the rational Strip-2 self-map:
+    \begin{equation}\label{eq:xi-conj}
+      X_\tau\!\Bigl(f_{s,q;\,\tau;\,a}^{\Xi}\bigl(X_\tau^{-1}(Y)\bigr)\Bigr)
+      = M_{s,q}^{\mathrm{can}}\bigl(X_\tau(a), Y\bigr)
+      = f_{s,q;\,X_\tau(a)}^{\mathrm{rat}}(Y)
+      \qquad (\forall\,Y > 0).
+    \end{equation}
+    Because $(\Phi_{s,q}^{\mathrm{can}})'' < 0$ everywhere on $(0,\infty)$ with no inflection point, the Whitney cusp catastrophe and bistable hysteresis window of Theorem~\ref{thm:whitney-cusp} do not exist on $\Xi$-glued Strip~$3 \to 4$; instead, $f_{s,q;\,\tau;\,a}^{\Xi}$ exhibits exclusively the rational single-fold (or large-$s$ tangent-at-infinity) bifurcation of Proposition~\ref{prop:rat-c0-gluing}(ii).
+  \item \emph{(Native collapsed 5D: full Whitney cusp survival)} On the native collapsed 5D Strip~$3 \to 4$ ($r = 3 + q \in (3,4]$, height $b = y$), iterating the native self-map $f_{s,r-3;\,a}(x) := M_{s,r-3;\,\tau}^{\mathrm{ell}}(a,x)$ preserves the elliptic inflection law $\Phi''_{s,r-3;\,\tau}(\omega_1) = 0$ intact inside $\Mcal_5(\tau)$, retaining the exact collapsed 5D Whitney cusp hypersurface $C_{\mathrm{cusp}}(s,r;\tau) = \omega_1 F_{s,r-3}(e_1)$ and bistable hysteresis window of Theorems~\ref{thm:whitney-cusp}--\ref{thm:ell-tetration}, at the exact cost of the non-split $r = 2$ discontinuity $A_\zeta \neq \times$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Continuity at $r = 1$ follows from $E_h^{-1}(A_{s,1}^{\mathrm{can}}(E_h(a),E_h(b))) = a + b = A_{s,0;\,\tau}^{\mathrm{ell}}(a,b)$, at $r = 2$ from Paper~7 \cite{louderback-paper7}, and at $r = 3$ from $X_\tau^{-1}(T_{s,0}(X_\tau(a), X_\tau(b))) = X_\tau^{-1}(X_\tau(a)^{X_\tau(b)}) = M_{s,1;\,\tau}^{\Xi}(a,b)$. Substituting $\Xi_{s,q;\,\tau} = \Phi_{s,q}^{\mathrm{can}} \circ X_\tau$ into $M_{s,q;\,\tau}^{\Xi}(a,x) = \Xi^{-1}(X_\tau(x)\Xi(a))$ immediately yields \eqref{eq:xi-conj}. Since $X_\tau$ is a global real-analytic diffeomorphism, fixed-point counts and multipliers of $f^{\Xi}$ coincide identically with those of $f^{\mathrm{rat}}$, where strict concavity $(\Phi_{s,q}^{\mathrm{can}})'' < 0$ (Proposition~\ref{prop:rat-c0-gluing}(ii)) permits at most one fold and forbids three coexisting fixed points or a Whitney cusp.
+(ii) Immediate by setting $q = r - 3 \in (0,1]$ in Theorems~\ref{thm:whitney-cusp}--\ref{thm:ell-tetration} below, combined with Paper~7's non-split $r = 2$ gluing obstruction \cite{louderback-paper7}.
+\end{proof}
+
+We now develop the full native collapsed 5D Strip~$3 \to 4$ theory ($r = 3 + q \in (3, 4]$, height $b = y$). Fix a real lattice $\Lambda$ with $I = (0, 2\omega_1)$, parameters $(s,r)$ with $q = r - 3 \in (0,1]$ and $\Phi'_{s,q;\,\tau} > 0$ on $I$, and gauge $\Phi_C(u) = \Phi_{s,q;\,\tau}^{\mathrm{ctr}}(u) + C$. Consider the native Strip-2 scalar-action self-map
+\begin{equation}\label{eq:ell-f}
+  f_{s,q;\,a}(x) := M_{s,q;\,\tau}^{\mathrm{ell}}(a,x) = \Phi_C^{-1}\bigl(x\,\Phi_C(a)\bigr),
+\end{equation}
+whose iterates generate native elliptic tetration in $\Mcal_5(\tau)$. Unlike Construction~A and $\Xi$-glued Strip~3, where strict concavity produces a single Shell--Thron fold and Kneser escape, the inflection flip \eqref{eq:mb-inflection} at $u = \omega_1$ folds the fixed-point curve into a Whitney cusp.
+
+\begin{theorem}[Elliptic Shell--Thron Whitney cusp catastrophe and bistable hysteresis window]\label{thm:whitney-cusp}
+Assume $(s,r)$ lies in the non-compact $\R$-phase on native Strip~$3 \to 4$ ($q = r - 3 \in (0,1]$, with $s > 0$, or $s = 0$ and $q \in [\frac{1}{2},1]$) with $\Phi'_{s,q;\,\tau} > 0$ on $I = (0,2\omega_1)$. Set $Q_C(x) := \Phi_C(x)/x$, $g_C(x) := \Phi_C(x) - x\,\Phi'_{s,q;\,\tau}(x)$, and define the collapsed 5D critical cusp gauge
+\begin{equation}\label{eq:C-cusp}
+  C_{\mathrm{cusp}}(s,r;\,\tau) := \omega_1\,\Phi'_{s,r-3;\,\tau}(\omega_1) = \omega_1\,F_{s,r-3}(e_1) > 0
+\end{equation}
+(reading $F_{1,q}(e_1) := (1-q) + qe_1 > 0$ when $s = 1$ and $e_1 \le 0$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Fixed-point and multiplier laws)} A point $x \in I$ is a fixed point of $f_{s,q;\,a}$ iff $Q_C(x) = \Phi_C(a)$. Its multiplier is
+    \begin{equation}\label{eq:ell-mult}
+      \lambda = f'_{s,q;\,a}(x) = \frac{\Phi_C(a)}{\Phi'_{s,q;\,\tau}(x)} = \frac{\Phi_C(x)}{x\,\Phi'_{s,q;\,\tau}(x)}
+      = 1 + \frac{g_C(x)}{x\,\Phi'_{s,q;\,\tau}(x)},
+      \qquad Q'_C(x) = -\frac{g_C(x)}{x^2}.
+    \end{equation}
+  \item \emph{(Global unimodality of $g_C$)} The function $g_C$ satisfies $g'_C(x) = -x\,\Phi''_{s,q;\,\tau}(x) > 0$ on $(0,\omega_1)$, $g'_C(x) < 0$ on $(\omega_1, 2\omega_1)$, and $\lim_{x \to 0^+} g_C(x) = \lim_{x \to 2\omega_1^-} g_C(x) = -\infty$. Hence $g_C$ attains a unique strict global maximum on $I$ at $x = \omega_1$:
+    \begin{equation}\label{eq:g-max}
+      \max_{x \in I} g_C(x) = g_C(\omega_1) = C - C_{\mathrm{cusp}}(s,r;\,\tau).
+    \end{equation}
+  \item \emph{(Exact Whitney cusp trichotomy for $a > e_C := \Phi_C^{-1}(0)$)}
+    \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+      \item \emph{Subcritical ($C < C_{\mathrm{cusp}}$, including center-gauge $C = 0$ for all $(s,r,\tau)$):} $g_C < 0$ everywhere on $I$, so $Q_C : I \xrightarrow{\sim} \R$ is strictly increasing; every $a \in (e_C, 2\omega_1)$ has a unique globally attracting fixed point $x_*(a) \in (e_C, 2\omega_1)$ ($0 < \lambda < 1$), with no Shell--Thron fold and no Kneser escape.
+      \item \emph{Critical cusp ($C = C_{\mathrm{cusp}}$):} $g_C(\omega_1) = 0$ and $g_C < 0$ on $I \setminus \{\omega_1\}$. At $a_{\mathrm{cusp}} := \Phi_C^{-1}(\Phi'_{s,q;\,\tau}(\omega_1))$ (equal to $\omega_1$ when $\omega_1 = 1$), $x = \omega_1$ is a codimension-$2$ supercritical pitchfork/cusp fixed point satisfying
+        \[
+          f'_{a_{\mathrm{cusp}}}(\omega_1) = 1, \qquad
+          f''_{a_{\mathrm{cusp}}}(\omega_1) = 0, \qquad
+          f'''_{a_{\mathrm{cusp}}}(\omega_1) = -\frac{\Phi'''_{s,q;\,\tau}(\omega_1)}{\Phi'_{s,q;\,\tau}(\omega_1)} < 0,
+        \]
+        which remains weakly globally attracting on $I$.
+      \item \emph{Supercritical bistable ($C > C_{\mathrm{cusp}}$):} $g_C(x) = 0$ has exactly two roots $x_*^- \in (0,\omega_1)$ and $x_*^+ \in (\omega_1, 2\omega_1)$ satisfying $\Phi'(x_*^+) = Q_C(x_*^+) < Q_C(x_*^-) = \Phi'(x_*^-)$, defining two distinct critical saddle-node bases
+        \begin{equation}\label{eq:bistable-window}
+          e_C < a_{\mathrm{low}} := \Phi_C^{-1}\bigl(\Phi'(x_*^+)\bigr) < a_{\mathrm{high}} := \Phi_C^{-1}\bigl(\Phi'(x_*^-)\bigr) < 2\omega_1.
+        \end{equation}
+        For $a \in (e_C, a_{\mathrm{low}})$, $f_{s,q;\,a}$ has a unique globally attracting fixed point $x_1(a) \in (e_C, x_*^-)$. At $a = a_{\mathrm{low}}$, a lower saddle-node fold forms at $x_*^+$. Across the \emph{bistable hysteresis window} $a \in (a_{\mathrm{low}}, a_{\mathrm{high}})$, $f_{s,q;\,a}$ possesses exactly three fixed points $x_1(a) < x_2(a) < x_3(a)$: an attracting lower branch $x_1(a) \in (e_C, x_*^-)$ with basin $(0, x_2(a))$, a repelling separatrix $x_2(a) \in (x_*^-, x_*^+)$ ($\lambda_2 > 1$), and a second attracting upper branch $x_3(a) \in (x_*^+, 2\omega_1)$ with basin $(x_2(a), 2\omega_1)$. At $a = a_{\mathrm{high}}$, $x_1$ and $x_2$ annihilate in an upper saddle-node (elliptic Shell--Thron) fold at $x_*^-$. For $a \in (a_{\mathrm{high}}, 2\omega_1)$, $x_3(a)$ survives as the unique globally attracting fixed point on all of $I$ (no Kneser escape).
+    \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Applying $\Phi_C$ to $f_{s,q;\,a}(x) = x$ gives $\Phi_C(x) = x\Phi_C(a) \iff Q_C(x) = \Phi_C(a)$. Differentiating $\Phi_C(f_{s,q;\,a}(y)) = y\Phi_C(a)$ gives $f'_{s,q;\,a}(y) = \Phi_C(a)/\Phi'(f_{s,q;\,a}(y))$, which at a fixed point becomes $\Phi_C(x)/(x\Phi'(x)) = 1 + g_C(x)/(x\Phi'(x))$. Direct differentiation gives $Q'_C(x) = (x\Phi'(x) - \Phi_C(x))/x^2 = -g_C(x)/x^2$.
+
+(ii) Direct differentiation yields $g'_C(x) = -x\Phi''_{s,q;\,\tau}(x)$, which by \eqref{eq:mb-inflection} is strictly positive on $(0,\omega_1)$ and strictly negative on $(\omega_1, 2\omega_1)$. Since $\wp(u) = u^{-2} + O(u^2)$ as $u \to 0^+$ and $\wp(2\omega_1 - \delta) = \delta^{-2} + O(\delta^2)$ as $\delta := 2\omega_1 - x \to 0^+$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item As $x \to 0^+$: for $s > 0$, $\Phi_C(x) \sim -q^{1/s}x^{-1}$ and $-x\Phi'(x) \sim -q^{1/s}x^{-1}$, so $g_C(x) \sim -2q^{1/s}x^{-1} \to -\infty$; for $s = 0$, $q > \frac{1}{2}$, $g_C(x) \sim -\frac{2q}{2q-1}x^{1-2q} \to -\infty$; for $s = 0$, $q = \frac{1}{2}$, $g_C(x) = \ln x + O(1) \to -\infty$.
+  \item As $\delta = 2\omega_1 - x \to 0^+$: $-x\Phi'(2\omega_1-\delta)$ diverges one full power of $\delta^{-1}$ faster than $\Phi_C(2\omega_1-\delta)$: for $s > 0$, $\Phi_C \sim q^{1/s}\delta^{-1}$ while $-x\Phi' \sim -2\omega_1 q^{1/s}\delta^{-2} \to -\infty$; for $s = 0$, $q > \frac{1}{2}$, $\Phi_C \sim (2q-1)^{-1}\delta^{1-2q}$ while $-x\Phi' \sim -2\omega_1\delta^{-2q} \to -\infty$; for $s = 0$, $q = \frac{1}{2}$, $\Phi_C \sim -\ln\delta$ while $-x\Phi' \sim -2\omega_1\delta^{-1} \to -\infty$.
+\end{itemize}
+Hence $g_C$ increases strictly from $-\infty$ to $g_C(\omega_1) = \Phi_C(\omega_1) - \omega_1\Phi'(\omega_1) = C - C_{\mathrm{cusp}}$ on $(0,\omega_1]$, then decreases strictly back to $-\infty$ on $[\omega_1, 2\omega_1)$, while $Q_C(0^+) = -\infty$ and $Q_C(2\omega_1^-) = +\infty$.
+
+(iii) The three cases follow from the sign of $g_C(\omega_1) = C - C_{\mathrm{cusp}}$. When $C < C_{\mathrm{cusp}}$, $g_C < 0$ everywhere forces $Q'_C > 0$ and $\lambda < 1$ on $I$, with $\lambda > 0$ for $a > e_C$. When $C = C_{\mathrm{cusp}}$, $Q_C(\omega_1) = \Phi'(\omega_1) = \Phi_C(a_{\mathrm{cusp}})$ gives $f_{a_{\mathrm{cusp}}}(\omega_1) = \omega_1$ and $f'_{a_{\mathrm{cusp}}}(\omega_1) = 1$; differentiating $\Phi_C(f(y)) = y\Phi_C(a_{\mathrm{cusp}})$ twice and three times at $y = \omega_1$ (using $\Phi''(\omega_1) = 0$) gives $\Phi'(\omega_1)f''(\omega_1) = 0$ and $\Phi'''(\omega_1) + \Phi'(\omega_1)f'''(\omega_1) = 0$. Since $\Phi'''(\omega_1) = F'_{s,q}(e_1)\wp''(\omega_1) = \frac{1}{2}F'_{s,q}(e_1)(12e_1^2 - g_2) > 0$ (as $e_1$ is the largest real root of $4x^3 - g_2 x - g_3$, where $f'(e_1) > 0$), we obtain $f'''(\omega_1) = -\Phi'''(\omega_1)/\Phi'(\omega_1) < 0$. Finally, when $C > C_{\mathrm{cusp}}$, $g_C(\omega_1) > 0$ creates unique roots $x_*^- \in (0,\omega_1)$ and $x_*^+ \in (\omega_1,2\omega_1)$. On $(x_*^-, x_*^+)$, $Q'_C = -g_C/x^2 < 0$, so $Q_C$ decreases strictly from its local maximum $Q_C(x_*^-) = \Phi'(x_*^-)$ to its local minimum $Q_C(x_*^+) = \Phi'(x_*^+)$, giving \eqref{eq:bistable-window}. Counting intersections of $Q_C(x) = \Phi_C(a)$, reading $\sgn(\lambda - 1) = \sgn(g_C(x))$ from \eqref{eq:ell-mult}, and using $f_{s,q;\,a}(y) > y \iff Q_C(y) < \Phi_C(a)$ establish the exact fixed-point counts, stabilities, and basins across all five base intervals.
+\end{proof}
+
+In Paper~4's canonical origin-gauge at $s = 1$ on native Strip~$3 \to 4$ ($q = r - 3$), $\Phi_{1,q;\,\tau}^{\mathrm{orig}}(u) = (1-q)u - q\zeta(u;\tau)$, we have $C = (1-q)\omega_1 - q\eta_1$ and $C_{\mathrm{cusp}} = \omega_1((1-q)+qe_1)$, so the cusp defect \eqref{eq:g-max} collapses to
+\[
+  g_{1,q;\,\tau}^{\mathrm{orig}}(\omega_1) = -q\bigl(\eta_1 + \omega_1 e_1\bigr).
+\]
+Its sign separates rectangular and rhombic lattices cleanly.
+
+\begin{theorem}[Exact $q_\tau$-series for $\eta_1 + \omega_1 e_1$ and the rhombic cusp modulus $T_{\mathrm{cusp}}$]\label{thm:rhombic-cusp}
+For every smooth lattice $\Lambda = 2\omega_1\Z + 2\omega_3\Z$ with $\tau = \omega_3/\omega_1 \in \mathbb{H}$ and modular nome $q_\tau = e^{2\pi i\tau}$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact $q_\tau$-series identity)}
+    \begin{equation}\label{eq:eta-e1-series}
+      \eta_1 + \omega_1 e_1
+      = \frac{\pi^2}{4\omega_1}\left[1 + 8\sum_{n=1}^{\infty} \frac{(-1)^{n-1}\,n\,q_\tau^n}{1 - q_\tau^n}\right].
+    \end{equation}
+  \item \emph{(Rectangular no-fold theorem)} For every rectangular lattice ($\Delta > 0$, $\tau = iT$, $T > 0$), $\eta_1 + \omega_1 e_1 > \frac{\pi^2}{4\omega_1} > 0$. Hence in origin-gauge at $s = 1$, $g_{1,r-3;\,iT}^{\mathrm{orig}}(\omega_1) < 0$ for all $T > 0$ and all $r \in (3,4]$: no origin-gauge Shell--Thron fold occurs on any rectangular lattice.
+  \item \emph{(Rhombic critical cusp modulus)} For every rhombic lattice ($\Delta < 0$, $\tau = \frac{1}{2}+iT$, $T > 0$), setting $p := e^{-2\pi T} = -q_\tau \in (0,1)$,
+    \begin{equation}\label{eq:eta-e1-rhombic}
+      \eta_1 + \omega_1 e_1
+      = \frac{\pi^2}{4\omega_1}\left[1 - 8\sum_{n=1}^{\infty} \frac{n\,p^n}{1 - (-1)^n p^n}\right],
+    \end{equation}
+    which increases strictly from $-\infty$ ($T \to 0^+$) to $+\frac{\pi^2}{4\omega_1}$ ($T \to +\infty$), vanishing at a unique critical rhombic cusp modulus $T_{\mathrm{cusp}} \in (0, \frac{1}{2})$. For every $0 < T < T_{\mathrm{cusp}}$ and every $r \in (3, 3 + q_{\max}(\tau))$ ($q_{\max}(\tau) = (1 - e_1)^{-1}$), the unshifted $s = 1$ origin-gauge generator $\Phi_{1,r-3;\,\tau}^{\mathrm{orig}}$ satisfies $g^{\mathrm{orig}}(\omega_1) > 0$ and exhibits the full bistable double-fold hysteresis window $(a_{\mathrm{low}}, a_{\mathrm{high}})$ of Theorem~\ref{thm:whitney-cusp}(iii).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Recall the classical Fourier expansion of Weierstrass $\zeta$ on $|\im(\pi u/\omega_1)| < 2\pi\im\tau$:
+\[
+  \zeta(u) = \frac{\eta_1}{\omega_1}u + \frac{\pi}{2\omega_1}\cot\frac{\pi u}{2\omega_1}
+  + \frac{2\pi}{\omega_1}\sum_{n=1}^{\infty}\frac{q_\tau^n}{1 - q_\tau^n}\sin\frac{n\pi u}{\omega_1}.
+\]
+Differentiating termwise in $u$ and using $\zeta' = -\wp$ gives
+\[
+  \wp(u) + \frac{\eta_1}{\omega_1}
+  = \frac{\pi^2}{4\omega_1^2}\csc^2\frac{\pi u}{2\omega_1}
+  - \frac{2\pi^2}{\omega_1^2}\sum_{n=1}^{\infty}\frac{n\,q_\tau^n}{1 - q_\tau^n}\cos\frac{n\pi u}{\omega_1}.
+\]
+Evaluating at $u = \omega_1$ (where $\wp(\omega_1) = e_1$, $\csc^2(\pi/2) = 1$, and $\cos(n\pi) = (-1)^n$) and multiplying by $\omega_1$ yields \eqref{eq:eta-e1-series}.
+
+(ii) For $\tau = iT$, $q_\tau = e^{-2\pi T} \in (0,1)$. Setting $a_n := \frac{n q_\tau^n}{1 - q_\tau^n} = \frac{1}{2\pi T}\frac{u_n}{e^{u_n}-1}$ with $u_n = 2\pi T n > 0$, strict decrease of $u \mapsto u/(e^u - 1)$ on $(0,\infty)$ gives $a_1 > a_2 > a_3 > \cdots > 0$ with $a_n \to 0$. Grouping pairs $(a_{2k-1} - a_{2k}) > 0$ yields $\sum_{n=1}^\infty (-1)^{n-1}a_n > 0$, so $\eta_1 + \omega_1 e_1 > \frac{\pi^2}{4\omega_1} > 0$.
+
+(iii) For $\tau = \frac{1}{2} + iT$, $q_\tau = -p$ with $p = e^{-2\pi T} \in (0,1)$, so $(-1)^{n-1}q_\tau^n = -p^n$ and $1 - q_\tau^n = 1 - (-1)^n p^n > 0$, giving \eqref{eq:eta-e1-rhombic}. Each term $b_n(p) := \frac{n p^n}{1 - (-1)^n p^n}$ is strictly positive and strictly increasing in $p \in (0,1)$ (for even $n$, $n p^n/(1-p^n) \uparrow +\infty$; for odd $n$, $n p^n/(1+p^n) \uparrow n/2$). Hence $\sum_{n=1}^\infty b_n(p)$ increases strictly and continuously from $0$ (at $p = 0$) to $+\infty$ (as $p \to 1^-$), yielding a unique root $T_{\mathrm{cusp}} > 0$. At $T = \frac{1}{2}$, $p = e^{-\pi} < 0.044$, and
+\[
+  8\sum_{n=1}^\infty b_n(p) < 8\sum_{n=1}^\infty \frac{n p^n}{1 - p^2} = \frac{8p}{(1 - p^2)(1 - p)^2} < 0.4 < 1,
+\]
+so $\eta_1 + \omega_1 e_1 > 0$ at $T = \frac{1}{2}$, forcing $T_{\mathrm{cusp}} < \frac{1}{2}$. For $0 < T < T_{\mathrm{cusp}}$, $e_1 < 0$ \cite{louderback-paper7}, and for $0 < q < (1 - e_1)^{-1}$ we have $\Phi'_{1,q;\,\tau} \ge (1-q)+qe_1 > 0$ on $I$ with $g^{\mathrm{orig}}(\omega_1) = -q(\eta_1 + \omega_1 e_1) > 0$, so Theorem~\ref{thm:whitney-cusp}(iii) applies directly.
+\end{proof}
+
+\begin{remark}[High-precision value of $T_{\mathrm{cusp}}$ and native 5D bistable witness]\label{rem:Tcusp-num}
+Numerical root-finding in 28-digit arithmetic gives the rhombic cusp modulus
+\[
+  T_{\mathrm{cusp}} = 0.354729892522431290272862\ldots,
+\]
+at which ($\omega_1 = 1$) $e_1 = -2.3424918696109\ldots$, $\eta_1 = +2.3424918696109\ldots$, and $q_{\max} = 0.299177990257\ldots$. At $T = 0.25$ and $r = 3.0823566$ ($q = 0.0823566 < q_{\max} \approx 0.137261$), unshifted origin-gauge yields $g^{\mathrm{orig}}(\omega_1) \approx +0.2832 > 0$, folds $x_*^- \approx 0.767590$, $x_*^+ \approx 1.194596$, and bistable hysteresis window $(a_{\mathrm{low}}, a_{\mathrm{high}}) \approx (0.924773, 1.111409)$.
+\end{remark}
+
+For orientation-reversing bases $a \in (0, e_C)$ ($\Phi_C(a) < 0$) on native Strip~$3 \to 4$ ($q = r - 3$), $f_{s,q;\,a}$ is strictly decreasing with a unique fixed point $x_*(a) \in (0, e_C)$ and multiplier $\lambda(a) < 0$. Setting $h_C(x) := \frac{d}{dx}(x\Phi_C(x)) = \Phi_C(x) + x\Phi'_{s,q;\,\tau}(x)$ gives $\lambda(a) = -1 + \frac{h_C(x_*)}{x_*\Phi'(x_*)}$, so period-doubling ($\lambda = -1$) occurs iff $h_C(x_*) = 0$.
+
+\begin{theorem}[Elliptic period-doubling dichotomy across $s = \frac{1}{2}$]\label{thm:ell-pd}
+In the non-compact $\R$-phase on native Strip~$3 \to 4$ ($q = r - 3 \in (0,1)$, $e_1 > 0$), we have $h_C(e_C) = e_C \Phi'_{s,q;\,\tau}(e_C) > 0$, while the $x \to 0^+$ asymptotics divide sharply across $s = \frac{1}{2}$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Universal period-doubling regime: $0 < s \le \frac{1}{2}$, or $s = 0$ with $q \in [\frac{1}{2},1)$)} For every gauge $C \in \R$, $\lim_{x \to 0^+} h_C(x) = -\infty$, with exact leading asymptotics
+    \[
+      h_C(x) \sim
+      \begin{cases}
+        \frac{2(1-q)}{2s-1}\,q^{\frac{1}{s}-1}\,x^{2s-1}, & 0 < s < \frac{1}{2},\\
+        2q(1-q)\ln x, & s = \frac{1}{2},\\
+        \ln x, & s = 0,\ q = \frac{1}{2},\\
+        \frac{2(q-1)}{2q-1}\,x^{1-2q}, & s = 0,\ q \in (\frac{1}{2}, 1).
+      \end{cases}
+    \]
+    Hence $h_C(x) = 0$ always has a root $x_{\mathrm{PD}} \in (0, e_C)$, producing a genuine period-doubling bifurcation ($\lambda = -1$) at $a_{\mathrm{PD}} = \Phi_C^{-1}(\Phi_C(x_{\mathrm{PD}})/x_{\mathrm{PD}})$.
+  \item \emph{(Pole-cancellation regime: $s > \frac{1}{2}$)} The leading $\mp q^{1/s}/x$ poles of $\Phi_C(x)$ and $x\Phi'(x)$ cancel identically, leaving the finite Hadamard limit
+    \[
+      \lim_{x \to 0^+} h_C(x) = K_C := C - C_{s,q;\,\tau}^{\mathrm{reg}} \in \R,
+      \qquad \lim_{a \to 0^+} \lambda(a) = -1.
+    \]
+    If $K_C < 0$, period-doubling occurs at some $a_{\mathrm{PD}} \in (0, e_C)$. At $s = 1$ in origin-gauge ($K_C = 0$),
+    \[
+      h_{1,q;\,\tau}^{\mathrm{orig}}(x) = 2(1-q)x + q\Bigl(\frac{g_2}{15}x^3 + \frac{g_3}{35}x^5 + O(x^7)\Bigr) > 0
+    \]
+    near $0^+$, so $\lambda(a) \to -1^+$ from above as $a \to 0^+$; in particular, whenever $g_2 \ge 0$ and $g_3 \ge 0$ (e.g., $\tau = i$, where $g_3 = 0$, $g_2 > 0$, so $x\wp(x) - \zeta(x) > 0$ on $(0,\omega_1)$), $h_{1,q;\,\tau}^{\mathrm{orig}}(x) > 0$ on all of $(0, e^{\mathrm{orig}})$ and no period-doubling occurs.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Near $x = 0^+$, $\wp(x) = x^{-2} + \frac{g_2}{20}x^2 + \frac{g_3}{28}x^4 + O(x^6)$. For $s > 0$,
+\[
+  \Phi'_{s,q;\,\tau}(x) = q^{1/s}x^{-2}\Bigl(1 + \frac{1-q}{sq}x^{2s} + O\bigl(x^{\min(4,4s)}\bigr)\Bigr).
+\]
+Integrating gives $\Phi_C(x) = -q^{1/s}x^{-1} + \frac{1-q}{s(2s-1)}q^{1/s - 1}x^{2s-1} + K_C + o(1)$ for $s \neq \frac{1}{2}$, and $\Phi_C(x) = -q^2 x^{-1} + 2q(1-q)\ln x + O(1)$ for $s = \frac{1}{2}$. Adding $x\Phi'_{s,q;\,\tau}(x) = q^{1/s}x^{-1} + \frac{1-q}{s}q^{1/s-1}x^{2s-1} + O(x^{\min(3,4s-1)})$ cancels $\pm q^{1/s}x^{-1}$ identically. For $0 < s < \frac{1}{2}$, the combined coefficient of $x^{2s-1}$ is $(\frac{1}{2s-1}+1)\frac{1-q}{s}q^{1/s-1} = \frac{2(1-q)}{2s-1}q^{1/s-1} < 0$; for $s = \frac{1}{2}$, the logarithmic term $2q(1-q)\ln x \to -\infty$ dominates; for $s = 0$, $q \in [\frac{1}{2}, 1)$, integrating $\wp(x)^q = x^{-2q}(1+O(x^4))$ gives $\Phi_C(x) + x\Phi'(x) \sim \frac{2(q-1)}{2q-1}x^{1-2q}$ ($q > \frac{1}{2}$) and $\ln x$ ($q = \frac{1}{2}$). Since $h_C(e_C) > 0$, the Intermediate Value Theorem supplies $x_{\mathrm{PD}} \in (0, e_C)$.
+
+For $s > \frac{1}{2}$, $x^{2s-1} \to 0$, so $h_C(0^+) = K_C$ and $\lambda(a) = -1 + h_C(x_*)/(x_*\Phi'(x_*)) \to -1$ because $x_*\Phi'(x_*) \sim q^{1/s}/x_* \to +\infty$ as $a \to 0^+$ (whence $x_*(a) \to 0^+$). At $s = 1$ in origin-gauge, $\Phi^{\mathrm{orig}}_{1,q;\,\tau}(x) = (1-q)x - q\zeta(x)$, so $h_{1,q;\,\tau}^{\mathrm{orig}}(x) = 2(1-q)x + q(x\wp(x) - \zeta(x))$. Since $(x\wp(x) - \zeta(x))' = x\wp'(x) + 2\wp(x)$ and $x\wp(x) - \zeta(x) = \frac{g_2}{15}x^3 + \frac{g_3}{35}x^5 + O(x^7)$, near $0^+$ we have $h^{\mathrm{orig}} > 0$. Moreover, for $\tau = i$ ($g_3 = 0, g_2 > 0$), all Laurent coefficients of $\wp(x) - x^{-2} = \sum_{k\ge 1} c_{2k} x^{4k-2}$ are nonnegative (by the Weierstrass recursion $(4k-1)(4k+2)c_{2k} = 3\sum c_{2j}c_{2k-2j}$ with $c_2 = g_2/20 > 0$), so $x\wp(x) - \zeta(x) = \sum_{k\ge 1} \frac{4k}{4k-1} c_{2k} x^{4k-1} > 0$ on $(0,\omega_1]$; on $(\omega_1, 2\omega_1)$, $\wp'(x) > 0$ and $\wp(x) \ge e_1 > 0$, so $(x\wp(x)-\zeta(x))' = x\wp'(x)+2\wp(x) > 0$ on $[\omega_1, 2\omega_1)$ as well. Thus $x\wp(x) - \zeta(x) > 0$ on all of $I$ whenever $g_2 > 0, g_3 \ge 0$, forcing $h_{1,q;\,\tau}^{\mathrm{orig}}(x) > 0$ everywhere on $I$.
+\end{proof}
+
+\begin{theorem}[Continuous-height elliptic tetration, KBM selection, and dual concavity/convexity flip]\label{thm:ell-tetration}
+On native collapsed 5D Strip~$3 \to 4$ ($r = 3 + q \in (3, 4]$, height $b = y$), let $a \in (e_C, 2\omega_1)$ lie in an attracting regime of Theorem~\ref{thm:whitney-cusp} (or the attracting compact-phase window of Theorem~\ref{thm:compact-s1}), and let $L \in I$ be a hyperbolic attracting fixed point of $f := f_{s,q;\,a}$ with multiplier $0 < \lambda = f'(L) < 1$ and immediate attracting basin $J \subseteq I$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Koenigs linearization and Abel recursion)} There is a unique strictly increasing real-analytic bijection $\psi : J \to \psi(J)$ solving $\psi(f(x)) = \lambda\,\psi(x)$, $\psi(L) = 0$, $\psi'(L) = 1$. For any seed $x_0 \in J$,
+    \begin{equation}\label{eq:ell-tet-def}
+      T_{s,q;\,\tau}^{\mathrm{ell}}(a,y;\,x_0) := \psi^{-1}\bigl(\lambda^y\,\psi(x_0)\bigr)
+    \end{equation}
+    is real-analytic on its maximal domain $D = \{y \in \R : \lambda^y\psi(x_0) \in \psi(J)\}$ and solves
+    \begin{equation}\label{eq:ell-abel}
+      T(a, y+1;\,x_0) = M_{s,q;\,\tau}^{\mathrm{ell}}\bigl(a,\,T(a,y;\,x_0)\bigr), \qquad T(a,0;\,x_0) = x_0.
+    \end{equation}
+  \item \emph{(Koenigs--Bohr--Mollerup uniqueness)} If $x_0 \neq L$ and $T : I_h \to J \setminus \{L\}$ is any continuous solution of \eqref{eq:ell-abel} on an interval $I_h + 1 \subseteq I_h$ ($0 \in I_h$) such that $y \mapsto \ln|\psi(T(y))|$ is convex or concave on some interval of length $> 1$, then $T \equiv T_{s,q;\,\tau}^{\mathrm{ell}}(a,\cdot;\,x_0)$.
+  \item \emph{(Dual concavity/convexity flip across $u = \omega_1$)} Exclusively in native 5D Strip~$3 \to 4$ (erased under $\Xi$-gluing by Theorem~\ref{thm:whitney-dichotomy}(i)), in the bistable regime $C > C_{\mathrm{cusp}}$ with $a \in (a_{\mathrm{low}}, a_{\mathrm{high}})$, the two coexisting attracting branches $x_1(a) \in (e_C, \omega_1)$ and $x_3(a) \in (\omega_1, 2\omega_1)$ have opposite global height curvatures:
+    \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+      \item \emph{Lower branch} ($L = x_1(a) < \omega_1$, seed $x_0 \in (e_C, x_1)$): $\partial_y^2 T_{s,q;\,\tau}^{\mathrm{ell}}(a,y;\,x_0) < 0$ on its entire domain (strictly concave).
+      \item \emph{Upper branch} ($L = x_3(a) > \omega_1$, seed $x_0 \in (x_3, 2\omega_1)$): $\partial_y^2 T_{s,q;\,\tau}^{\mathrm{ell}}(a,y;\,x_0) > 0$ on its entire domain (strictly convex).
+    \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)--(ii) Since $f$ is real-analytic on $I$ with $f' > 0$ on $J$ and $0 < \lambda < 1$, Koenigs' linearization theorem \cite{koenigs1884,milnor2006} produces $\psi(x) = \lim_{n\to\infty}\lambda^{-n}(f^{\circ n}(x)-L)$ on $J$, and the uniqueness argument of Paper~1 \cite[Thm.~5.8]{louderback-paper1} applies verbatim: writing $\psi(T(y)) = \lambda^y e^{p(y)}\psi(x_0)$ defines a $1$-periodic continuous function $p$ with $p(0) = 0$ differing from $\ln|\psi(T(y))|$ by an affine function, so convexity/concavity on an interval of length $> 1$ forces $p \equiv 0$.
+
+(iii) Differentiating $\Phi_C(f(x)) = x\Phi_C(a)$ twice gives
+\[
+  f''(x) = -\frac{\Phi_C(a)^2\,\Phi''_{s,q;\,\tau}(f(x))}{\bigl(\Phi'_{s,q;\,\tau}(f(x))\bigr)^3}.
+\]
+By \eqref{eq:mb-inflection}, $f''(x) > 0$ whenever $f(x) \in (0,\omega_1)$ and $f''(x) < 0$ whenever $f(x) \in (\omega_1, 2\omega_1)$. Setting $\eta := \psi/\psi'$ and differentiating $\eta(f(x)) = f'(x)\eta(x)$ along the forward orbit $x_n = f^{\circ n}(x) \to L$ (with $\eta'(L) = 1$) yields the Julia telescoping identity
+\[
+  \eta'(x) = 1 - \sum_{n=0}^{\infty} \frac{f''(x_n)}{f'(x_n)}\,\eta(x_n),
+  \qquad
+  \partial_y^2 T(a,y;\,x_0) = (\ln\lambda)^2\,(\eta\,\eta')\bigl(T(a,y;\,x_0)\bigr).
+\]
+On the lower branch, $x \in (e_C, x_1)$ implies $x_n, f(x_n) \in (e_C, x_1) \subset (0,\omega_1)$, so $f''(x_n) > 0$ and $\eta(x_n) < 0$ (as $\psi < 0$ on $(0, x_1)$); every summand is strictly negative, forcing $\eta' > 1$ and $\partial_y^2 T = (\ln\lambda)^2\eta\eta' < 0$. On the upper branch, $x \in (x_3, 2\omega_1)$ implies $x_n, f(x_n) \in (x_3, 2\omega_1) \subset (\omega_1, 2\omega_1)$, so $f''(x_n) < 0$ and $\eta(x_n) > 0$ (as $\psi > 0$ on $(x_3, 2\omega_1)$); again every summand $\frac{f''(x_n)}{f'(x_n)}\eta(x_n)$ is strictly negative, forcing $\eta' > 1$, and now $\eta > 0$ yields $\partial_y^2 T = (\ln\lambda)^2\eta\eta' > 0$.
+\end{proof}
+
+We now turn to the compact $\Sbb^1$-phase on native Strip~$3 \to 4$ ($q = r - 3$, with $s < 0$ and $q \in (0,1)$, or $s = 0$ and $q \in (0,\frac{1}{2})$) on a real lattice with $e_1 > 0$, in the canonical $0^+$-gauge $\widetilde{\Phi}(u) = \int_0^u \Phi'_{s,q;\,\tau}(t)\,dt$ ($\widetilde{\Phi}(0^+) = 0$, $\widetilde{\Phi}(\omega_1) = L < \infty$, $\widetilde{\Phi}(2\omega_1) = 2L$). Note that $\Xi$-gluing does not even exist in the compact phase because $X_\tau = e^{-\zeta}$ is an $\R$-phase diffeomorphism.
+
+\begin{theorem}[Compact $\Sbb^1$-phase dynamics, wrapping threshold, quantized circle endomorphisms, and Arnold tongues]\label{thm:compact-s1}
+Let $(s,r)$ lie in the compact $\Sbb^1$-phase on native Strip~$3 \to 4$ ($q = r - 3 \in (0,1)$, $e_1 > 0$), set $f_{s,q;\,a}(x) = \widetilde{\Phi}^{-1}(x\,\widetilde{\Phi}(a))$, and put $g(x) := \widetilde{\Phi}(x) - x\Phi'_{s,q;\,\tau}(x)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Universal saddle-node on $(\omega_1, 2\omega_1)$)} We have $g(0^+) = 0$, $g(\omega_1) = L - \omega_1 F_{s,q}(e_1) > 0$, and $g(2\omega_1^-) < 0$ (specifically $2(L - \omega_1(1-q)^{1/s}) < 0$ for $s < 0$, and $-\infty$ for $s = 0, q \in (0,\frac{1}{2})$). Hence $g(x) = 0$ has a unique root $x_*^+ \in (\omega_1, 2\omega_1)$, which is the unique global minimum of $Q(x) = \widetilde{\Phi}(x)/x$ on $I$, satisfying $\Phi'(x_*^+) = Q(x_*^+) < Q(2\omega_1^-) = L/\omega_1$.
+  \item \emph{(Non-wrapping window)} Define $a_{\mathrm{crit}}^+ := \widetilde{\Phi}^{-1}(\Phi'(x_*^+))$ and $a_{\mathrm{wrap}} := \widetilde{\Phi}^{-1}(L/\omega_1)$ (assuming $\omega_1 > \frac{1}{2}$; note $a_{\mathrm{wrap}} = \omega_1 = 1$ identically when $\omega_1 = 1$). For $a \le a_{\mathrm{wrap}}$, $f_{s,q;\,a}$ maps $[0, 2\omega_1]$ into $[0, 2\omega_1]$ with $x = 0$ an attracting fixed point ($0 \le f'_a(0) < 1$): there are no nontrivial fixed points for $0 < a < a_{\mathrm{crit}}^+$, a saddle-node at $x_*^+$ for $a = a_{\mathrm{crit}}^+$, and two nontrivial fixed points---a repeller $x_1(a) \in (0, x_*^+)$ and an attractor $x_2(a) \in (x_*^+, 2\omega_1)$ supporting Koenigs elliptic tetration---for $a_{\mathrm{crit}}^+ < a < a_{\mathrm{wrap}}$.
+  \item \emph{(Quantized degree-$d$ circle endomorphisms and Arnold tongues)} Extending $\widetilde{\Phi}$ quasi-periodically via $\widetilde{\Phi}(u + 2\omega_1) = \widetilde{\Phi}(u) + 2L$, the wrapped map $\bar{f}_{s,q;\,a}(x) := \widetilde{\Phi}^{-1}(x\,\widetilde{\Phi}(a)) \pmod{2\omega_1}$ descends to a continuous circle self-map $E_\tau(\R)^\circ \to E_\tau(\R)^\circ$ of exact topological degree $d \in \Z_{\ge 1}$ if and only if
+    \begin{equation}\label{eq:quantized-circle}
+      \widetilde{\Phi}(a) = d\,\frac{L}{\omega_1}
+      \iff a = a_d := \widetilde{\Phi}^{-1}\!\left(d\,\frac{L}{\omega_1}\right),
+      \qquad d \in \{1, 2, \dots, \lceil 2\omega_1 \rceil - 1\}.
+    \end{equation}
+    For non-integer $\beta := \frac{\omega_1}{L}\widetilde{\Phi}(a) > 1$, $\bar{f}_{s,q;\,a}$ has a single jump discontinuity at $0 \equiv 2\omega_1$. At $d = 1$ ($s < 0$), adding a phase shift $\alpha \in E_\tau(\R)^\circ$ yields a smooth orientation-preserving circle diffeomorphism family $F_{s,q;\,\alpha}(x) := \widetilde{\Phi}^{-1}(\frac{L}{\omega_1}x) + \alpha \pmod{2\omega_1}$ locked in the $0/1$ Arnold tongue at $\alpha = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Because $\Phi'(t)$ decreases strictly on $(0,\omega_1]$ and is even about $\omega_1$, $\Phi'(t) > \Phi'(\omega_1) = F_{s,q}(e_1)$ strictly on $(0,\omega_1)$, so $L = \int_0^{\omega_1}\Phi'(t)\,dt > \omega_1 F_{s,q}(e_1)$ and $g(\omega_1) > 0$. For $s < 0$, $\wp(t) > 0$ gives $(1-q)+q\wp(t)^s > 1-q$, and raising to $1/s < 0$ yields $\Phi'(t) < (1-q)^{1/s} = \Phi'(2\omega_1^-)$ strictly on $I$; integrating gives $L < \omega_1(1-q)^{1/s}$, so $g(2\omega_1^-) = 2(L - \omega_1(1-q)^{1/s}) < 0$, while $g(0^+) = 0$ since $\widetilde{\Phi}(0^+) = 0$ and $\Phi'(0^+) = (1-q)^{1/s}$. For $s = 0$, $q \in (0,\frac{1}{2})$, $\widetilde{\Phi}(x) \sim (1-2q)^{-1}x^{1-2q}$ gives $g(0^+) = 0$ while $\Phi'(2\omega_1 - \delta) \sim \delta^{-2q} \to +\infty$ gives $g(2\omega_1^-) = -\infty$. Since $g'(x) = -x\Phi''(x)$ is $> 0$ on $(0,\omega_1)$ and $< 0$ on $(\omega_1, 2\omega_1)$, $g$ stays strictly positive on $(0,\omega_1]$ and has a unique root $x_*^+ \in (\omega_1, 2\omega_1)$, where $Q' = -g/x^2$ changes sign from $-$ to $+$.
+
+(ii) Non-wrapping on $[0, 2\omega_1]$ is $2\omega_1\widetilde{\Phi}(a) \le 2L \iff \widetilde{\Phi}(a) \le L/\omega_1$. For $s < 0$, $f'_a(0) = \widetilde{\Phi}(a)/(1-q)^{1/s} \le L/(\omega_1(1-q)^{1/s}) < 1$; for $s = 0$, $q \in (0,\frac{1}{2})$, $f'_a(0) = 0$. Counting solutions of $Q(x) = \widetilde{\Phi}(a)$ and reading $\sgn(\lambda - 1) = \sgn(g(x))$ yields the repeller $x_1 \in (0, x_*^+)$ and attractor $x_2 \in (x_*^+, 2\omega_1)$.
+
+(iii) Shifting $x \mapsto x + 2\omega_1$ shifts $x\widetilde{\Phi}(a)$ by $2\omega_1\widetilde{\Phi}(a)$, which shifts $\widetilde{\Phi}^{-1}(x\widetilde{\Phi}(a))$ by an exact integer multiple $2d\omega_1$ for all $x$ iff $2\omega_1\widetilde{\Phi}(a) = 2dL$, proving \eqref{eq:quantized-circle}. Since $0 < \widetilde{\Phi}(a) < 2L$ for $a \in I$, $1 \le d < 2\omega_1$. At $d = 1$ and $s < 0$, $\widetilde{\Phi}$ is a $C^\infty$ diffeomorphism of $E_\tau(\R)^\circ$ with $F_{s,q;\,0}(0) = 0$, locking the rotation number at $\rho(0) = 0$.
+\end{proof}
+
+\subsection{Differential geometry, Kullback--Leibler \texorpdfstring{$s$}{s}-sensitivity, holonomy, and the ambient 5D contact manifold}
+
+On the collapsed 5D master space $\Mcal_5(\tau) = \{(s,u,r,a,b)\}$, the operational hypersurface $\Hcal_4(\tau)$ is already $4$-dimensional, and on every strip interior $r \in (n, n+1)$ we have $q = \{r\} = r - n$ and $dr = dq$. Work on the open Strip-1 and Strip-2 strata $\Hcal_4^{(1)} = \{u = A_{s,r-1;\,\tau}^{\mathrm{ell}}(a,b)\}$ ($r \in (1,2)$) and $\Hcal_4^{(2)} = \{u = M_{s,r-2;\,\tau}^{\mathrm{ell}}(a,b)\}$ ($r \in (2,3)$) at fixed $\tau$, with lower integration limit $u_0 \in \{\omega_1, 0\}$.
+
+\begin{theorem}[Exact tangent $1$-form $du$ on $\Hcal_4^{(1)}, \Hcal_4^{(2)}$ and Kullback--Leibler $s$-sensitivity]\label{thm:kl-tangent}
+For all $w > 0$, $q = \{r\} \in (0,1)$, and $s \in \R$, define the tilted Bernoulli weight $p_{s,q}(w) := \frac{q w^s}{(1-q)+qw^s} \in (0,1)$ and the Bernoulli Kullback--Leibler divergence
+\[
+  \DKL\bigl(\Bern(p)\,\|\,\Bern(q)\bigr) := p\ln\frac{p}{q} + (1-p)\ln\frac{1-p}{1-q} \ge 0.
+\]
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact generator variations and KL law)}\footnote{The nonnegativity of $\DKL(\Bern(p)\|\Bern(q))$ and both the logged and unlogged $s$-derivative identities \eqref{eq:kl-deriv} are machine-checked in Lean~4 in \lean{Hyperops.Groups.StolarskyPsi} (\lean{klBern\_nonneg}, \lean{hasDerivAt\_log\_powerMeanDeriv\_s}, \lean{hasDerivAt\_powerMeanDeriv\_s}, \lean{powerMeanDeriv\_s\_deriv\_nonneg}); see Table~\ref{tab:lean-all}.}
+    \begin{equation}\label{eq:q-deriv-F}
+      \partial_q F_{s,q}(w) =
+      \begin{cases}
+        \dfrac{w^s - 1}{s}\,\dfrac{F_{s,q}(w)}{(1-q)+qw^s}, & s \neq 0,\\[8pt]
+        w^q \ln w, & s = 0,
+      \end{cases}
+    \end{equation}
+    and
+    \begin{equation}\label{eq:kl-deriv}
+      \partial_s F_{s,q}(w) =
+      \begin{cases}
+        \dfrac{F_{s,q}(w)}{s^2}\,\DKL\!\Bigl(\Bern\bigl(p_{s,q}(w)\bigr)\,\Big\|\,\Bern(q)\Bigr), & s \neq 0,\\[8pt]
+        \dfrac{1}{2}\,q(1-q)\,w^q\,(\ln w)^2, & s = 0,
+      \end{cases}
+    \end{equation}
+    which is strictly positive for all $w \neq 1$ and vanishes solely at $w = 1$.
+  \item \emph{(Exact tangent $1$-forms on $\Hcal_4^{(1)}$ and $\Hcal_4^{(2)}$)} Integrating along $[u_0, u]$ gives $(\partial_\alpha \Phi_{s,q})(u) = \int_{u_0}^u \partial_\alpha F_{s,q}(\wp(t))\,dt$ ($\alpha \in \{r, s\}$, with $\partial_r = \partial_q$ on strip interiors), and
+    \begin{align}
+      du\big|_{\Hcal_4^{(1)}} &= \frac{\Phi'_{s,q}(a)}{\Phi'_{s,q}(u)}\,da + \frac{\Phi'_{s,q}(b)}{\Phi'_{s,q}(u)}\,db + \frac{\Delta_r^{(1)}\Phi}{\Phi'_{s,q}(u)}\,dr + \frac{\Delta_s^{(1)}\Phi}{\Phi'_{s,q}(u)}\,ds, \label{eq:du-H1}\\
+      du\big|_{\Hcal_4^{(2)}} &= \frac{b\,\Phi'_{s,q}(a)}{\Phi'_{s,q}(u)}\,da + \frac{\Phi_{s,q}(a)}{\Phi'_{s,q}(u)}\,db + \frac{\Delta_r^{(2)}\Phi}{\Phi'_{s,q}(u)}\,dr + \frac{\Delta_s^{(2)}\Phi}{\Phi'_{s,q}(u)}\,ds, \label{eq:du-H2}
+    \end{align}
+    where $\Delta_\alpha^{(1)}\Phi := (\partial_\alpha\Phi_{s,q})(a) + (\partial_\alpha\Phi_{s,q})(b) - (\partial_\alpha\Phi_{s,q})(u)$ and we set $\Delta_\alpha^{(2)}\Phi := b(\partial_\alpha\Phi_{s,q})(a) - (\partial_\alpha\Phi_{s,q})(u)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Set $Z := (1-q) + qw^s$, $p_1 := (1-q)/Z$, and $p_2 := qw^s/Z = p_{s,q}(w)$, so $p_1 + p_2 = 1$ and $\ln F_{s,q}(w) = s^{-1}\ln Z$. Differentiating in $q$ yields $\partial_q F = F\cdot\frac{w^s - 1}{sZ}$, giving \eqref{eq:q-deriv-F} (with $s \to 0$ limit $w^q\ln w$). Differentiating in $s$ yields
+\begin{align*}
+  \partial_s F_{s,q}(w)
+  &= \frac{F_{s,q}(w)}{s^2}\left(\frac{q s w^s\ln w}{Z} - \ln Z\right)
+   = \frac{F_{s,q}(w)}{s^2}\Bigl(p_2\ln(w^s) - (p_1+p_2)\ln Z\Bigr) \\
+  &= \frac{F_{s,q}(w)}{s^2}\left(p_1\ln\frac{1}{Z} + p_2\ln\frac{w^s}{Z}\right)
+   = \frac{F_{s,q}(w)}{s^2}\left(p_1\ln\frac{p_1}{1-q} + p_2\ln\frac{p_2}{q}\right),
+\end{align*}
+which is \eqref{eq:kl-deriv}. Expanding $s^{-1}\ln((1-q)+qe^{s\ln w}) = q\ln w + \frac{1}{2}q(1-q)s(\ln w)^2 + O(s^2)$ yields the $s = 0$ limit. By Gibbs' inequality (via $\ln t \le t - 1$, strict for $t \neq 1$), $\DKL(\Bern(p_2)\|\Bern(q)) \ge 0$ with equality iff $p_2 = q \iff w = 1$.
+
+(ii) Taking the total exterior derivative of $\Phi_{s,q}(u) = \Phi_{s,q}(a) + \Phi_{s,q}(b)$ (resp.\ $\Phi_{s,q}(u) = b\,\Phi_{s,q}(a)$) with $dq = dr$ on each strip interior and dividing by $\Phi'_{s,q}(u) > 0$ yields \eqref{eq:du-H1}--\eqref{eq:du-H2}.
+\end{proof}
+
+\begin{theorem}[Frobenius integrability vs.\ vertical Lie non-integrability and the $s$-independent holonomy ratio]\label{thm:frobenius-holonomy}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Horizontal integrability)} On $\Hcal_4^{(k)}$ ($k = 1,2$), the lifted parameter vector fields $\widehat{\partial}_s := \partial_s + (\partial_s u)\,\partial_u$ and $\widehat{\partial}_r := \partial_r + (\partial_r u)\,\partial_u$ commute identically: $[\widehat{\partial}_s, \widehat{\partial}_r] = 0$.
+  \item \emph{(Vertical holonomy and $s$-independent ratio)} On each strip interior ($q = \{r\} \in (0,1)$), for the vertical translation vector field $V_{s,q}^{\mathrm{ell}} := (\Phi'_{s,q;\,\tau}(u))^{-1}\partial_u$, any two distinct points in $\R \times [0,1]$ generate an infinite-dimensional Lie algebra \cite{louderback-paper7}, and at the infinitesimal $1$-jet level along $r$ and $s$,
+    \begin{align}
+      \bigl[V_{s,q}^{\mathrm{ell}},\,\partial_r V_{s,q}^{\mathrm{ell}}\bigr]
+      &= -\frac{\wp(u)^{s-1}\,\wp'(u)}{\bigl((1-q)+q\wp(u)^s\bigr)^{2+2/s}}\,\partial_u, \label{eq:hol-q}\\
+      \bigl[V_{s,q}^{\mathrm{ell}},\,\partial_s V_{s,q}^{\mathrm{ell}}\bigr]
+      &= -\frac{q(1-q)\,\wp(u)^{s-1}\ln\wp(u)\,\wp'(u)}{\bigl((1-q)+q\wp(u)^s\bigr)^{2+2/s}}\,\partial_u \label{eq:hol-s}
+    \end{align}
+    (with $s \to 0$ limits $-\wp'(u)\wp(u)^{-2q-1}\partial_u$ and $-q(1-q)\wp'(u)\wp(u)^{-2q-1}\ln\wp(u)\,\partial_u$). Consequently, their ratio is strictly independent of $s$ and vanishes identically on the integer-rung walls $\{r \in \Z\}$:
+    \begin{equation}\label{eq:hol-ratio}
+      \frac{\bigl[V_{s,q}^{\mathrm{ell}},\,\partial_s V_{s,q}^{\mathrm{ell}}\bigr]}{\bigl[V_{s,q}^{\mathrm{ell}},\,\partial_r V_{s,q}^{\mathrm{ell}}\bigr]}
+      = \{r\}\bigl(1-\{r\}\bigr)\,\ln\wp(u;\tau)
+      \qquad (\forall s \in \R,\ r \notin \Z,\ u \in I \setminus \{\omega_1\}).
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $\Hcal_4^{(k)}$ is the smooth graph $u = H^{(k)}(s,r,a,b)$, $[\widehat{\partial}_s, \widehat{\partial}_r] = (\partial_s\partial_r u - \partial_r\partial_s u)\partial_u = 0$ by Schwarz's theorem.
+
+(ii) Writing $V = f\partial_u$ with $f = 1/\Phi'$, we compute for $\alpha \in \{r, s\}$ (with $\partial_r = \partial_q$):
+\begin{align*}
+  [f\partial_u,\, (\partial_\alpha f)\partial_u]
+  &= \bigl(f\partial_u\partial_\alpha f - (\partial_\alpha f)\partial_u f\bigr)\partial_u
+   = f^2\partial_u(\partial_\alpha\ln f)\,\partial_u \\
+  &= -(\Phi')^{-2}\partial_u(\partial_\alpha\ln\Phi')\,\partial_u.
+\end{align*}
+With $w = \wp(u)$ and $Z = (1-q) + qw^s$, we have $\partial_q\ln F = \frac{w^s - 1}{sZ}$, whence
+\[
+  \partial_w(\partial_q\ln F) = \frac{w^{s-1}}{Z^2}\bigl(Z - q(w^s - 1)\bigr) = \frac{w^{s-1}}{Z^2}.
+\]
+Similarly, $\partial_s\ln F = \frac{q w^s\ln w}{sZ} - \frac{\ln Z}{s^2}$, so
+\[
+  \partial_w(\partial_s\ln F)
+  = \frac{qw^{s-1}}{sZ^2}\Bigl((s\ln w + 1)Z - qs w^s\ln w\Bigr) - \frac{qw^{s-1}}{sZ}
+  = \frac{q(1-q)\,w^{s-1}\ln w}{Z^2}.
+\]
+Multiplying both expressions by $-\wp'(u)/F^2 = -\wp'(u)Z^{-2/s}$ yields \eqref{eq:hol-q}--\eqref{eq:hol-s}, and dividing gives \eqref{eq:hol-ratio}.
+\end{proof}
+
+A decisive geometric payoff of collapsing to $5$ dimensions is that $\dim\Mcal_5(\tau) = 5 = 2(2) + 1$ is odd: the ambient master space $\Mcal_5(\tau)$ \emph{itself} carries a canonical piecewise 5D contact structure without artificially freezing any rank coordinate. Note first that the full total differential $\alpha_{\mathrm{tot}}^{(1)} := \Phi'(u)\,du - \Phi'(a)\,da - \Phi'(b)\,db - \Delta_r^{(1)}\Phi\,dr - \Delta_s^{(1)}\Phi\,ds$ equals $d(\Phi(u)-\Phi(a)-\Phi(b))$ and therefore satisfies $d\alpha_{\mathrm{tot}}^{(1)} \equiv 0$ (Frobenius-integrable, never contact). Dropping the horizontal parameter differentials instead produces maximally non-integrable vertical contact forms driven directly by the exponential-family connection
+\begin{gather*}
+  \Acal(x) := \Acal_s(s,q,x)\,ds + \Acal_r(s,q,x)\,dr,\\
+  \Acal_s := \partial_s\ln F_{s,q}(\wp(x)),
+  \qquad
+  \Acal_r := \partial_q\ln F_{s,q}(\wp(x)),
+\end{gather*}
+which satisfies Cartan's structure equation $d\omega(x) = \Acal(x) \wedge \omega(x)$ for $\omega(x) := \Phi'_{s,q;\,\tau}(x)\,dx$.
+
+\begin{theorem}[Ambient 5D contact manifold $(\Mcal_5(\tau), \alpha_5^{(k)})$, exact Martinet walls $\{r \in \Z\}$, and 2D Legendrians]\label{thm:contact-5d}
+Work on $\Mcal_5(\tau) = \{(s,u,r,a,b)\}$ with $e_1 > 0$ and $q = \{r\} \in (0,1)$ on each open strip interior.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Strip~$1 \to 2$ contact form, Martinet locus, and vertical Cramer Reeb field)} On $\Mcal_5^{(1)}(\tau)$ ($r \in (1,2)$), the vertical $1$-form $\alpha_5^{(1)} := \omega(u) - \omega(a) - \omega(b)$ has exact 5D contact volume
+    \begin{equation}\label{eq:contact-vol-5d}
+      \alpha_5^{(1)} \wedge \bigl(d\alpha_5^{(1)}\bigr)^2
+      = -2\,\mathcal{J}(s,\{r\};\,u,a,b)\,\Phi'(u)\Phi'(a)\Phi'(b)\,ds \wedge dr \wedge du \wedge da \wedge db,
+    \end{equation}
+    where $\mathcal{J}$ is the $3 \times 3$ connection determinant
+    \[
+      \mathcal{J}(s,q;\,u,a,b) := \det\!\begin{pmatrix}
+        1 & 1 & 1 \\
+        \Acal_s(s,q,u) & \Acal_s(s,q,a) & \Acal_s(s,q,b) \\
+        \Acal_r(s,q,u) & \Acal_r(s,q,a) & \Acal_r(s,q,b)
+      \end{pmatrix}.
+    \]
+    As $w = \wp(x)$ traverses $(0,\infty)$, the plane curve $w \mapsto (\Acal_r(w), \Acal_s(w))$ is strictly convex with $\frac{d\Acal_r}{dw} = w^{s-1}Z^{-2} > 0$, slope $\frac{d\Acal_s}{d\Acal_r} = q(1-q)\ln w$, and curvature $\frac{d^2\Acal_s}{d\Acal_r^2} = q(1-q)Z^2 w^{-s} > 0$. Hence $\alpha_5^{(1)}$ is a genuine 5D contact $1$-form on $\Mcal_5^{(1)}(\tau) \setminus \Sigma_{\mathrm{Martinet}}^{(1)}$, where the exact interior Martinet locus is
+    \[
+      \Sigma_{\mathrm{Martinet}}^{(1)} = \{\mathcal{J} = 0\} = \{\wp(u)=\wp(a)\} \cup \{\wp(u)=\wp(b)\} \cup \{\wp(a)=\wp(b)\}.
+    \]
+    Off $\Sigma_{\mathrm{Martinet}}^{(1)}$, the unique Reeb field $R_5^{(1)}$ is purely vertical (zero $\partial_s,\partial_r$ components):
+    \[
+      R_5^{(1)} = \frac{1}{\mathcal{J}}\Bigl[\det(\Acal(a),\Acal(b))\,V(u) - \det(\Acal(b),\Acal(u))\,V(a) - \det(\Acal(u),\Acal(a))\,V(b)\Bigr],
+    \]
+    with $\det(\Acal(x),\Acal(y)) := \Acal_s(x)\Acal_r(y) - \Acal_r(x)\Acal_s(y)$.
+  \item \emph{(Strip~$2 \to 3$ contact form and 2D Legendrian submanifolds)} On $\Mcal_5^{(2)}(\tau)$ ($r \in (2,3)$), the vertical $1$-form $\alpha_5^{(2)} := \omega(u) - b\,\omega(a) - \Phi_{s,q}(a)\,db$ has exact 5D contact volume
+    \begin{gather*}
+      \alpha_5^{(2)} \wedge \bigl(d\alpha_5^{(2)}\bigr)^2
+      = -2\,b\,\mathcal{J}_2(s,q;\,u,a)\,\Phi'(u)\Phi'(a)\,ds \wedge dr \wedge du \wedge da \wedge db,\\
+      \mathcal{J}_2 := \det\!\begin{pmatrix}
+        1 & 1 & \Phi(a) \\
+        \Acal_s(u) & \Acal_s(a) & \partial_s\Phi(a) \\
+        \Acal_r(u) & \Acal_r(a) & \partial_r\Phi(a)
+      \end{pmatrix}.
+    \end{gather*}
+    On $\Hcal_4^{(k)}$ ($k = 1, 2$), $\alpha_5^{(k)}\big|_{\Hcal_4^{(k)}} = \Delta_r^{(k)}\Phi\,dr + \Delta_s^{(k)}\Phi\,ds$; therefore every fixed-$(s,r)$ operational graph $\Gamma_{s_0,r_0}^{(k)}$ AND every lifted degeneracy locus $\widetilde{\loci}_k(s_0;\tau)$ (where $\Delta_r^{(k)}\Phi = 0$, including the identity wall $a = e_\Phi$ on Strip~$2$) are exact $2$-dimensional Legendrian submanifolds of $(\Mcal_5^{(k)}(\tau), \alpha_5^{(k)})$. (An analogous $E_h$-pullback $\alpha_5^{(0)}$ equips Strip~$0 \to 1$.)
+  \item \emph{(Intrinsic contact characterization of integer rungs $\{r \in \Z\}$)} As $q = \{r\} \to 0^+$ or $1^-$, $\Phi'_{s,0} \equiv 1$ and $\Phi'_{s,1} \equiv \wp$ become independent of $s$, forcing $\Acal_s(s,\{r\},x) = s^{-2}\DKL(\Bern(p_{s,q}(\wp(x)))\|\Bern(q)) = O(\{r\}(1-\{r\})) \to 0$ uniformly on compacta of $I$ and hence $\mathcal{J} \to 0$ identically. Thus the integer-rung hyperplanes $\{r \in \Z\} \subset \Mcal_5(\tau)$ are exact \emph{horizontal Martinet contact-degeneracy walls} of $\Mcal_5(\tau)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Using $d\omega(x) = \Acal(x)\wedge\omega(x)$, we have $d\alpha_5^{(1)} = \Acal(u)\wedge\omega(u) - \Acal(a)\wedge\omega(a) - \Acal(b)\wedge\omega(b)$. Because $\Acal(x) \wedge \Acal(y) = \det(\Acal(x),\Acal(y))\,ds\wedge dr$, expanding $\alpha_5^{(1)} \wedge (d\alpha_5^{(1)})^2$ collects the three cyclic terms into $-2\mathcal{J}\,\omega(u)\wedge\omega(a)\wedge\omega(b)\wedge ds\wedge dr$, which is \eqref{eq:contact-vol-5d}. From the proof of Theorem~\ref{thm:frobenius-holonomy}(ii), $\frac{d\Acal_r}{dw} = w^{s-1}Z^{-2} > 0$ and $\frac{d\Acal_s}{dw} = q(1-q)w^{s-1}\ln w\,Z^{-2}$, giving slope $\frac{d\Acal_s}{d\Acal_r} = q(1-q)\ln w$ and second derivative $\frac{d^2\Acal_s}{d\Acal_r^2} = \frac{q(1-q)/w}{w^{s-1}/Z^2} = q(1-q)Z^2 w^{-s} > 0$. By strict convexity of the graph $y = f(x)$, three points $(x_i, f(x_i))$ are collinear ($\mathcal{J} = 0$) iff two $x_i$ coincide; strict monotonicity of $w \mapsto \Acal_r(w)$ then identifies $\{\mathcal{J} = 0\}$ with $\Sigma_{\mathrm{Martinet}}^{(1)}$. Evaluating $\alpha_5^{(1)}(R_5^{(1)}) = 1$ and $\iota_{R_5^{(1)}} d\alpha_5^{(1)} = 0$ in the coframe $\{ds, dr, \omega(u), \omega(a), \omega(b)\}$ directly verifies the Cramer formula for $R_5^{(1)}$ (with zero $ds, dr$ components because $\mathcal{J} \neq 0$ implies $\{\Acal(u)-\Acal(a), \Acal(b)-\Acal(a)\}$ spans $\operatorname{span}(ds,dr)$).
+
+(ii) Since $d(-b\,\omega(a)) = -db\wedge\omega(a) - b\,\Acal(a)\wedge\omega(a)$ and $d(-\Phi(a)\,db) = -\omega(a)\wedge db - (\partial_s\Phi(a)\,ds + \partial_r\Phi(a)\,dr)\wedge db$, the $-db\wedge\omega(a) - \omega(a)\wedge db$ terms cancel identically, and full exterior multiplication yields $-2b\mathcal{J}_2\,\Phi'(u)\Phi'(a)\,ds\wedge dr\wedge du\wedge da\wedge db$. Because $d(\Phi(u)-\Phi(a)-\Phi(b)) = \alpha_5^{(1)} - \Delta_r^{(1)}\Phi\,dr - \Delta_s^{(1)}\Phi\,ds$ vanishes on $T\Hcal_4^{(1)}$ (and similarly on $T\Hcal_4^{(2)}$), restricting $\alpha_5^{(k)}$ to $\Hcal_4^{(k)}$ leaves $\Delta_r^{(k)}\Phi\,dr + \Delta_s^{(k)}\Phi\,ds$, which vanishes identically on both $\Gamma_{s_0,r_0}^{(k)}$ ($ds = dr = 0$) and $\widetilde{\loci}_k(s_0;\tau)$ ($ds = 0$, $\Delta_r^{(k)}\Phi = 0$).
+
+(iii) By Theorem~\ref{thm:kl-tangent}(i), as $q = \{r\} \to 0^+$ or $1^-$, $p_{s,q}(w) - q = O(q(1-q))$ uniformly on compacta of $I$, so $\Acal_s = s^{-2}\DKL(\Bern(p_{s,q})\|\Bern(q)) = O(q(1-q)) \to 0$, killing row~2 of $\mathcal{J}$ and forcing $\mathcal{J} \to 0$ identically along every hyperplane $\{r \in \Z\}$.
+\end{proof}
+
+\subsection{Modular covariance, elliptic negative-rank slices (\texorpdfstring{$r \le 0$}{r <= 0}), \texorpdfstring{$\Sbb^1$}{S1} no-go, and symplectic seams}
+
+We now record the modular covariance, discrete negative-rank descent, compact $\Sbb^1$-phase obstruction, and folded/$b$-symplectic seam geometry of the collapsed 5D space $\Mcal_5(\tau)$ and 6D modular bundle $\Mcal_6^{\mathrm{mod}} \to \Mcal_{1,1}$.
+
+\begin{theorem}[Modular covariance, modular-weight jump of $b$, and Strip-3 homothety obstruction]\label{thm:modular-cov}
+Let $\lambda \in \Rpos$ act by lattice homothety $\Lambda \mapsto \Lambda/\lambda$ (or let $\gamma = \left(\begin{smallmatrix} a' & b' \\ c' & d' \end{smallmatrix}\right) \in \mathrm{SL}_2(\Z)$ act analytically with $\lambda = c'\tau + d'$), inducing on each open strip ($q = \{r\} \in (0,1)$) the M\"obius rank flow $q \mapsto q'$ with $c_{q'} = \lambda^{2s} c_q$ (where $c_q := q/(1-q)$) and differential scaling $\omega_{s,q;\,\Lambda/\lambda}(u/\lambda) = \kappa\,\omega_{s,q';\,\Lambda}(u)$, where $\kappa := \lambda^{-1}((1-q)+q\lambda^{2s})^{1/s}$ \cite{louderback-paper7}. Work in center-gauge ($C = 0$) or compact $0^+$-gauge ($C = L$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Strip~$1$: $b$ of modular weight $-1$)} The hypersurface $\Hcal_4^{(1)}$ is strictly equivariant:
+    \begin{equation}\label{eq:mod-strip1}
+      A_{s,q;\,\Lambda/\lambda}^{\mathrm{ell}}\!\left(\frac{a}{\lambda},\,\frac{b}{\lambda}\right)
+      = \frac{1}{\lambda}\,A_{s,q';\,\Lambda}^{\mathrm{ell}}(a,b).
+    \end{equation}
+  \item \emph{(Strip~$2$: $b$ of modular weight $0$)} The hypersurface $\Hcal_4^{(2)}$ is strictly equivariant with $b$ invariant:
+    \begin{equation}\label{eq:mod-strip2}
+      M_{s,q;\,\Lambda/\lambda}^{\mathrm{ell}}\!\left(\frac{a}{\lambda},\,b\right)
+      = \frac{1}{\lambda}\,M_{s,q';\,\Lambda}^{\mathrm{ell}}(a,b).
+    \end{equation}
+  \item \emph{(Discrete negative rungs $r_n = -n + q_0$: temperature--weight coupling)} Along any fixed-phase discrete ray $r_n = -n + q_0$ ($n \in \Z_{\ge 0}$) in $\Mcal_5(\tau)$, rescaling the temperature parameter by $h \mapsto h/\kappa$ (equivalently base $c \mapsto c^\kappa$) gives
+    \[
+      \left(\frac{a}{\lambda}\right)[-n]_{s,q_0;\,\Lambda/\lambda;\,h}^{\mathrm{ell}}\left(\frac{b}{\lambda}\right)
+      = \frac{1}{\lambda}\Bigl(a\,[-n]_{s,q'_0;\,\Lambda;\,h/\kappa}^{\mathrm{ell}}\,b\Bigr) \qquad (n \in \Z_{\ge 0}).
+    \]
+    (The continuous-$\nu$ extension of this identity lifts to $\Mcal_6^{\mathrm{dec}}$ in Section~\ref{subsec:decoupled-6d}.)
+  \item \emph{(Strip-3 homothety breaking --- null boundary)} For $\lambda \neq 1$, the raw Strip-2 self-map $f_{s,q;\,\Lambda;\,a}(x) = M_{s,q;\,\Lambda}^{\mathrm{ell}}(a,x)$ fails homothety equivariance:
+    \[
+      \lambda\,f_{s,q;\,\Lambda/\lambda;\,a/\lambda}\!\left(\frac{x}{\lambda}\right)
+      = \Phi_{s,q';\,\Lambda}^{-1}\!\left(\frac{x}{\lambda}\,\Phi_{s,q';\,\Lambda}(a)\right)
+      \neq f_{s,q';\,\Lambda;\,a}(x).
+    \]
+    Strict homothety equivariance is restored if and only if either the lattice is normalized to $\omega_1 = 1$, or the dimensionless multiplier $\tilde{x} := x/\omega_1$ is used in $f_{s,q;\,\Lambda;\,a}^{\mathrm{norm}}(x) := \Phi^{-1}(\frac{x}{\omega_1}\Phi(a))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\omega_1(\Lambda/\lambda) = \omega_1(\Lambda)/\lambda$, integrating $\omega_{s,q;\,\Lambda/\lambda}(t/\lambda) = \kappa\,\omega_{s,q';\,\Lambda}(t)$ from $\omega_1$ (in center-gauge) or $0$ (in $0^+$-gauge) to $u$ yields $\Phi_{s,q;\,\Lambda/\lambda}(u/\lambda) = \kappa\,\Phi_{s,q';\,\Lambda}(u)$ with zero integration constant, and therefore $\Phi_{s,q;\,\Lambda/\lambda}^{-1}(\kappa w) = \lambda^{-1}\Phi_{s,q';\,\Lambda}^{-1}(w)$. In (i), $\Phi_{s,q;\,\Lambda/\lambda}(a/\lambda) + \Phi_{s,q;\,\Lambda/\lambda}(b/\lambda) = \kappa(\Phi_{s,q';\,\Lambda}(a) + \Phi_{s,q';\,\Lambda}(b))$, so $\kappa$ cancels upon applying $\Phi_{s,q;\,\Lambda/\lambda}^{-1}$, yielding \eqref{eq:mod-strip1}. In (ii), $b\,\Phi_{s,q;\,\Lambda/\lambda}(a/\lambda) = \kappa(b\,\Phi_{s,q';\,\Lambda}(a))$, so $\kappa$ cancels again and yields \eqref{eq:mod-strip2}. In (iii), $E_c^{\circ(n+1)}(\kappa y) = \kappa E_{c^\kappa}^{\circ(n+1)}(y)$ along the conjugated exponential iterates, so replacing $h$ by $h/\kappa$ pulls $\kappa$ outside the flow and cancels it via $\Phi_{s,q;\,\Lambda/\lambda}^{-1}(\kappa\,\cdot)$. In (iv), setting $b = x/\lambda$ in \eqref{eq:mod-strip2} produces the extra factor $\lambda^{-1}$ inside $\Phi^{-1}$; replacing $x$ by $x/\omega_1$ absorbs $\lambda^{-1}$ identically because $\omega_1(\Lambda/\lambda) = \omega_1(\Lambda)/\lambda$.
+\end{proof}
+
+In the non-compact $\R$-phase, for any fixed generator phase $q_0 \in [0,1)$, $\Phi := \Phi_{s,q_0;\,\tau} : I \xrightarrow{\sim} \R$ transports the discrete negative-rank Bennett/log-sum-exp ladder of \cite{louderback-paper7} for any temperature $h > 0$ (base $c := e^{1/h} > 1$, $E_c(t) = c^t = e^{t/h}$):
+\begin{align}\label{eq:ell-neg-def}
+  a\,[0]_{s,q_0;\,h}^{\mathrm{ell}}\,b &:= \Phi^{-1}\!\bigl(\lse_h(\Phi(a),\Phi(b))\bigr), \nonumber\\
+  a\,[-n]_{s,q_0;\,c}^{\mathrm{ell}}\,b &:= \Phi^{-1}\!\Bigl(E_c^{\circ(-n-1)}\bigl(E_c^{\circ(n+1)}(\Phi(a)) + E_c^{\circ(n+1)}(\Phi(b))\bigr)\Bigr) \qquad (n \in \Z_{\ge 0}).
+\end{align}
+By the Fixed-Phase Embedding Lemma (Theorem~\ref{thm:collapse-bijection}(ii)), this entire discrete ladder embeds injectively into collapsed 5D $\Mcal_5(\tau)$ along the arithmetic progression $r_n = -n + q_0 \to -\infty$ (symmetrically, any fixed-$q_0$ upward Goodstein tower embeds along $r_n = n + q_0 \to +\infty$, where boundedness of $I = (0,2\omega_1)$ keeps all iterates uniformly below $2\omega_1$).
+
+\begin{theorem}[Non-compact elliptic downward ladder, global Lipschitz tropical bound, and naive self-conjugation obstruction]\label{thm:ell-neg}
+Let $(s,q_0)$ lie in the non-compact $\R$-phase with $\Phi'_{s,q_0;\,\tau}(u) \ge F_{s,q_0}(e_1) > 0$ on $I = (0, 2\omega_1)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Global uniform Lipschitz tropical bound at rank~$0$)} For every $(a,b) \in I^2$ and every $h > 0$ (including at the endpoint $q_0 = 1$, where Construction~A loses global Lipschitzness),
+    \begin{align}\label{eq:ell-lip}
+      0 < a\,[0]_{s,q_0;\,h}^{\mathrm{ell}}\,b - \max(a,b) &\le \frac{h\ln 2}{F_{s,q_0}(e_1)}, \nonumber\\
+      \lim_{h \to 0^+} a\,[0]_{s,q_0;\,h}^{\mathrm{ell}}\,b &= \max(a,b) \quad\text{uniformly on } I^2.
+    \end{align}
+  \item \emph{(Bottom-limit trichotomy along $r_n = -n + q_0 \to -\infty$)} For every $(a,b) \in I^2$,
+    \begin{equation}\label{eq:ell-bottom}
+      \lim_{n \to \infty} a\,[-n]_{s,q_0;\,c}^{\mathrm{ell}}\,b =
+      \begin{cases}
+        \max(a,b), & c > e^{1/e},\\
+        \max\bigl(a,\,b,\,\Phi^{-1}(e)\bigr), & c = e^{1/e},\\
+        \max\bigl(a,\,b,\,\Phi^{-1}(p_2(c))\bigr), & 1 < c < e^{1/e},
+      \end{cases}
+    \end{equation}
+    where $p_2(c) = -\W_{-1}(-\ln c)/\ln c > e$ (with floor $\Phi^{-1}(4)$ and resonant convergence rate $2^{-n}$ at $c = \sqrt{2}$). (The continuous-$\nu$ limit $\nu \to -\infty$ at frozen $q_0$ lifts to $\Mcal_6^{\mathrm{dec}}$ in Section~\ref{subsec:decoupled-6d}.)
+  \item \emph{(Obstruction to naive $\Phi^{-1}$-self-conjugation and gauge tautology --- null boundary)} Because $\Phi^{-1}(\R) = I = (0,2\omega_1)$ is not closed under addition ($I + I = (0,4\omega_1) \not\subset I$), direct self-conjugation $x \star y := \Phi(\Phi^{-1}(x)+\Phi^{-1}(y))$ fails to be globally defined on $\R^2$. Moreover, pinning $a_0 [-n]_{s,q_0;\,\sqrt{2}}^{\mathrm{ell}} a_0 = 2a_0$ for all $n \ge 0$ at a single point $a_0 \in (0,\omega_1)$ holds tautologically for the unique affine gauge $\widetilde{\Phi}(u) := 2 + 2\frac{\Phi(u)-\Phi(a_0)}{\Phi(2a_0)-\Phi(a_0)}$ (which sets $\widetilde{\Phi}(a_0) = 2$ and $\widetilde{\Phi}(2a_0) = 4$), carrying no intrinsic elliptic rigidity.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Set $M := \max(\Phi(a), \Phi(b)) = \Phi(\max(a,b))$. Elementary bounds on log-sum-exp give $M < \lse_h(\Phi(a),\Phi(b)) \le M + h\ln 2$. Because $(\Phi^{-1})'(y) = 1/\Phi'(\Phi^{-1}(y)) \le 1/F_{s,q_0}(e_1)$ globally on $\R$, the Mean Value Theorem yields \eqref{eq:ell-lip}.
+
+(ii) Transporting the real negative-rank bottom-limit trichotomy \cite{louderback-paper7}---where $\lim_{n\to\infty} u[-n]_c v$ equals $\max(u,v)$ for $c > e^{1/e}$, $\max(u,v,e)$ for $c = e^{1/e}$, and $\max(u,v,p_2(c))$ for $1 < c < e^{1/e}$ (with rate $2^{-n}$ at $c = \sqrt{2}$, where $p_2(\sqrt{2}) = 4$)---across the real-analytic order-isomorphism $\Phi : I \xrightarrow{\sim} \R$ yields \eqref{eq:ell-bottom}.
+
+(iii) Immediate from $I + I = (0,4\omega_1) \not\subset I$ and the linear system $\widetilde{\Phi}(a_0) = 2$, $\widetilde{\Phi}(2a_0) = 4$.
+\end{proof}
+
+In the compact $\Sbb^1$-phase, by contrast, circle topology imposes an absolute obstruction below rank~$1$.
+
+\begin{theorem}[Compact $\Sbb^1$-phase rigidity and no-go theorem below rank~$1$]\label{thm:s1-nogo}
+Let $(G, \oplus) = (E_\tau(\R)^\circ, \oplus_{s,q;\,\tau}) \cong (\Sbb^1, +)$ be any compact-phase Strip-1 circle group ($r = 1 + q \in (1,2)$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Continuous-injective rigidity)} Every continuous injective map $\varphi : \Sbb^1 \to \Sbb^1$ is a homeomorphism of topological degree $\pm 1$. Hence for every continuous injection $\varphi : G \to G$, $(G, \star_\varphi)$ with $a \star_\varphi b := \varphi^{-1}(\varphi(a)\oplus\varphi(b))$ is a topological group isomorphic to $(\Sbb^1, +)$: continuous injective conjugation on $E_\tau(\R)^\circ$ can never produce a non-group semigroup without identity, a proper image, or a tropical $\max$ limit.
+  \item \emph{(Impossibility of multiplicative or exponential conjugates)} There is no continuous injection $\varphi : \Sbb^1 \to \Sbb^1$ satisfying $\varphi(a\oplus b) = \varphi(a)\odot\varphi(b)$ for any associative law $\odot$ on $\Sbb^1$ having an absorbing zero element, and no continuous injection $\varphi : \Sbb^1 \to \Rpos$.
+  \item \emph{(Collapse of non-injective $[m]$-endomorphism descent)} For $|m| \ge 2$, conjugating $\oplus$ by the degree-$m$ covering endomorphism $[m] : G \to G$ produces the $m$-valued correspondence $[m]^{-1}([m](a)\oplus[m](b)) = (a\oplus b)\oplus G[m]$. Every continuous single-valued branch selection $F : G \times G \to G$ collapses to a constant $m$-torsion shift $F(a,b) = a \oplus b \oplus t_0$ ($t_0 \in G[m]$), still isomorphic to $(\Sbb^1, +)$ via $u \mapsto u \oplus t_0$.
+  \item \emph{(Puncturing requirement)} Descending to a rank-$0$ or negative-rank semigroup in the compact phase is possible if and only if one punctures $E_\tau(\R)^\circ \setminus \{O\} = I \cong \R$, destroying periodicity at $O$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $\Sbb^1$ is compact and Hausdorff, a continuous injection $\varphi : \Sbb^1 \to \Sbb^1$ is a homeomorphism onto its compact connected image $K = \varphi(\Sbb^1) \subseteq \Sbb^1$. If $K \neq \Sbb^1$, pick $p \in \Sbb^1 \setminus K$; then $K$ is a compact connected subset of $\Sbb^1 \setminus \{p\} \cong \R$ with $|K| = |\Sbb^1| > 1$, hence a closed interval $[c,d]$ ($c < d$). Removing an interior point $m \in (c,d)$ disconnects $K$, whereas $\Sbb^1 \setminus \{\varphi^{-1}(m)\} \cong \R$ is connected, a contradiction. Thus $K = \Sbb^1$, so $\varphi$ is a homeomorphism ($\deg\varphi = \pm 1$) and an isomorphism $(G,\star_\varphi) \xrightarrow{\sim} (G,\oplus) \cong (\Sbb^1,+)$.
+
+(ii) By (i), any continuous injection $\varphi : \Sbb^1 \to \Sbb^1$ is bijective, forcing $(\Sbb^1,\odot) \cong (\Sbb^1,+)$ to be a group of cardinality $> 1$, which cannot have an absorbing element. If $\varphi : \Sbb^1 \to \Rpos$ were continuous, compactness gives global extrema $x_{\min}, x_{\max} \in \Sbb^1$; by the Intermediate Value Theorem, both open arcs between $x_{\min}$ and $x_{\max}$ map onto $(\varphi(x_{\min}), \varphi(x_{\max}))$, violating injectivity.
+
+(iii) Since $[m]$ is a group homomorphism, $[m]^{-1}([m](a)\oplus[m](b)) = (a\oplus b)\oplus\ker([m]) = (a\oplus b)\oplus G[m]$. For any continuous selection $F : G \times G \to G$, the difference $\delta(a,b) := F(a,b) \ominus (a\oplus b)$ maps the connected torus $G \times G$ continuously into the discrete finite subgroup $G[m]$, so $\delta \equiv t_0 \in G[m]$ is constant. Then $\tau(u) := u \oplus t_0$ satisfies $\tau(F(a,b)) = \tau(a)\oplus\tau(b)$.
+
+(iv) Immediate from (i)--(iii): any homeomorphism $\chi : (0,2\omega_1) \xrightarrow{\sim} \R$ satisfies $\chi(0^+) = \pm\infty \neq \mp\infty = \chi(2\omega_1^-)$, breaking continuity at $O$.
+\end{proof}
+
+\begin{theorem}[Canonical symplectic, folded-symplectic, and $b$-Poisson structure across the operational seams]\label{thm:symplectic-seam}
+Fix $(s,r,\tau)$ on a strip interior ($q = \{r\} \in (0,1)$) and consider the operational shear map $\sigma_r : (a,b) \mapsto (a,u) = (a, H_{s;\,\tau}(r;a,b))$ on a fixed $(a,b)$-fiber of $\Hcal_4(\tau)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Strip~$1 \to 2$: exact symplectomorphism)} The area $2$-form $\omega_2^{(1)} := d\Phi_{s,q}(a) \wedge d\Phi_{s,q}(b) = \Phi'_{s,q}(a)\Phi'_{s,q}(b)\,da \wedge db$ is everywhere symplectic on $I^2$, and $\sigma_r^*\omega_2^{(1)} = \omega_2^{(1)}$ (unit Jacobian $J_\Phi^{(1)} \equiv 1$). In the compact $\Sbb^1$-phase, $E_\tau(\R)^\circ \times E_\tau(\R)^\circ$ carries finite symplectic volume $4L_{s,q;\,\tau}^2 < \infty$.
+  \item \emph{(Discrete negative rungs $r_n = -n + q_0$)} In the non-compact $\R$-phase, $\sigma_{r_n}$ preserves the everywhere non-degenerate conjugated symplectic form $\omega_2^{(r_n)} := d\Psi_{r_n}(a) \wedge d\Psi_{r_n}(b)$, where $\Psi_{r_n} := E_c^{\circ(n+1)} \circ \Phi_{s,q_0}$; no symplectic degeneracy occurs on $r \le 0$.
+  \item \emph{(Strip~$2 \to 3$: folded-symplectic seam and smooth $b$-Poisson / log-symplectic upgrade)} Pulling back $d\Phi_{s,q}(a) \wedge d\Phi_{s,q}(u)$ along the native Strip-2 shear $\sigma_2(a,b) = (a, M_{s,q}^{\mathrm{ell}}(a,b))$ yields the exact folded-symplectic $2$-form
+    \begin{align}\label{eq:omega2-strip2}
+      \omega_2^{(2)} &:= \sigma_2^*\bigl(d\Phi_{s,q}(a) \wedge d\Phi_{s,q}(u)\bigr)
+      = \Phi_{s,q}(a)\,d\Phi_{s,q}(a) \wedge db
+      = d\!\left(\frac{1}{2}\Phi_{s,q}(a)^2\,db\right), \nonumber\\
+      \frac{\omega_2^{(2)}}{\omega_2^{(1)}} &= \frac{\Phi_{s,q}(a)}{\Phi'_{s,q}(b)},
+    \end{align}
+    which crosses zero transversely along the identity wall $Z_{\mathrm{id}} := \{a = e_\Phi = \Phi_{s,q}^{-1}(0)\}$ (since $\partial_a(\Phi\Phi')|_{a=e_\Phi} = (\Phi'(e_\Phi))^2 > 0$; on the $\Xi$-glued branch the folding wall shifts to $a = u_\zeta$). Moreover, while the literal inverse of $\omega_2^{(2)}$ has a simple pole on $Z_{\mathrm{id}}$, the scaling bivector $\Pi_b^{(2)} := \frac{\Phi(a)}{\Phi'(a)}\,\partial_a \wedge \partial_b$ defines a smooth $b$-Poisson (log-Poisson) structure dual to $\omega_b^{(2)} := \frac{d\Phi(a)}{\Phi(a)} \wedge db$ (with Weinstein modular vector field $-\partial_b$ tangent to $Z_{\mathrm{id}}$), and $\sigma_2$ is an exact normal-crossing log-symplectomorphism for $\omega_{bb}^{(2)} := \frac{d\Phi(a)}{\Phi(a)} \wedge \frac{db}{b}$:
+    \[
+      \sigma_2^*\!\left(\frac{d\Phi(a)}{\Phi(a)} \wedge \frac{d\Phi(u)}{\Phi(u)}\right) = \omega_{bb}^{(2)}.
+    \]
+  \item \emph{(Strip~$3 \to 4$: exponentially contracting Koenigs volume form)} On any attracting regime of Theorem~\ref{thm:ell-tetration}, pulling back $da \wedge du$ along $\sigma_3(a,y) = (a, T_{s,q;\,\tau}^{\mathrm{ell}}(a,y;\,x_0))$ gives
+    \begin{align*}
+      \sigma_3^*(da \wedge du) &= V_a(u)\,da \wedge dy = \frac{\ln\lambda(a)}{\psi'_a(u)}\,\psi_a(u)\,da \wedge dy, \\
+      \bigl|V_a(T(a,y))\bigr| &\sim \bigl|\psi_a(x_0)\ln\lambda(a)\bigr|\,\lambda(a)^y \xrightarrow{y\to+\infty} 0.
+    \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), $d\Phi(u) = d\Phi(a) + d\Phi(b)$, so $d\Phi(a) \wedge d\Phi(u) = d\Phi(a) \wedge d\Phi(b) = \omega_2^{(1)}$; integrating over $[0,2\omega_1]^2$ in the compact phase gives $(2L)^2 = 4L^2$. Part~(ii) is identical with $\Psi_{r_n}(u) = \Psi_{r_n}(a) + \Psi_{r_n}(b)$. For (iii), $d\Phi(u) = b\,d\Phi(a) + \Phi(a)\,db$ and $d\Phi(a) \wedge d\Phi(a) = 0$ give \eqref{eq:omega2-strip2} immediately, with $\partial_a(\Phi\Phi')|_{e_\Phi} = (\Phi'(e_\Phi))^2 > 0$. In rectified coordinates $(A,b) = (\Phi(a), b)$, $\Pi_b^{(2)} = A\,\partial_A\wedge\partial_b$ is trivially a smooth $b$-Poisson bivector whose divergence with respect to $dA\wedge db$ on $X_f = A(f_A\partial_b - f_b\partial_A)$ equals $-f_b$ (modular vector field $-\partial_b$ tangent to $A = 0$), and $d\ln|\Phi(u)| = d\ln|\Phi(a)| + d\ln|b|$ gives $\sigma_2^*(\frac{d\Phi(a)}{\Phi(a)}\wedge\frac{d\Phi(u)}{\Phi(u)}) = \omega_{bb}^{(2)}$. For (iv), $\partial_y T(a,y) = V_a(T(a,y)) = \frac{\ln\lambda(a)}{\psi'_a(T)}\psi_a(T)$ with $\psi_a(T) = \lambda(a)^y\psi_a(x_0)$ and $\psi'_a(T) \to \psi'_a(L) = 1$, giving $da \wedge dT = V_a(T)\,da \wedge dy$ with exponential contraction rate $\lambda(a)^y$.
+\end{proof}
+
+\subsection{The decoupled 6D lift \texorpdfstring{$(s,u,q,\nu,a,b)$}{(s,u,q,nu,a,b)} and minimal-dimension atlas}\label{subsec:decoupled-6d}
+
+Across every strip-based operation and every fixed-$q_0$ discrete-rung tower in Sections~2.1--2.5, the collapsed 5D space $\Mcal_5(\tau) = \{(s,u,r,a,b)\}$ is completely sufficient. A sixth fiber coordinate becomes mathematically irreducible if and only if a \emph{second independent continuous rank parameter} $\nu \in \R$ is varied independently of the continuous elliptic generator weight $q \in [0,1]$. Within the entire eight-paper framework, this arises for a single construction: the \emph{decoupled 6D lift}
+\[
+  \Mcal_6^{\mathrm{dec}}(\tau) := \bigl\{(s,u,q,\nu,a,b) \in \R_s \times I_u \times [0,1]_q \times \R_\nu \times I_a \times \Bcal_\nu\bigr\}
+\]
+(lifting over $\Mcal_{1,1}$ to $\Mcal_7^{\mathrm{dec}} \to \Mcal_{1,1}$), carrying the $\Phi_{s,q;\,\tau}$-transported continuous Bennett/Abel negative-rank flow (in the non-compact $\R$-phase, for a smooth one-parameter exponential flow $E_c^{\circ t}$ on $\R$ with $c > 1$, extending the decoupled geometry of Paper~7 \cite{louderback-paper7}):
+\begin{equation}\label{eq:mb-H-neg}
+  H_{s,q,\nu;\,\tau}^{\mathrm{int}}(a,b) := \Phi_{s,q;\,\tau}^{-1}\!\Bigl(E_c^{\circ(\nu-1)}\bigl(E_c^{\circ(1-\nu)}(\Phi_{s,q;\,\tau}(a)) + E_c^{\circ(1-\nu)}(\Phi_{s,q;\,\tau}(b))\bigr)\Bigr),
+\end{equation}
+for $(q,\nu) \in [0,1] \times \R$. On $\Mcal_6^{\mathrm{dec}}(\tau)$, the modular temperature-coupling law (Theorem~\ref{thm:modular-cov}(iii)), the downward bottom-limit trichotomy as $\nu \to -\infty$ (Theorem~\ref{thm:ell-neg}(ii)), and the conjugated symplectic form $\omega_2^{(\nu)} = d\Psi_\nu(a) \wedge d\Psi_\nu(b)$ (Theorem~\ref{thm:symplectic-seam}(ii), $\Psi_\nu = E_c^{\circ(1-\nu)} \circ \Phi_{s,q}$) extend verbatim to continuous $\nu \le 1$ at frozen $q$. The next theorem proves that $\Mcal_6^{\mathrm{dec}}$ is strictly larger than $\Mcal_5$, with separation already visible at the single integer slice $\nu = 0$.
+
+\begin{theorem}[Strict separation $\Mcal_5 \subsetneq \Mcal_6^{\mathrm{dec}}$ even at $\nu = 0$]\label{thm:decoupled-6d-sep}
+\mbox{}\footnote{The strict inequality $H_1(q;2,2) = 4 < H_{1,q,0}^{\mathrm{int}}(2,2)$ for all $q \in (0,1)$ is machine-checked in Lean~4 in \lean{Hyperops.Groups.Collapse5D} as \lean{decoupled6D\_ne\_collapsed5D} (and \lean{H1\_int0\_two\_two\_gt\_four}); see Table~\ref{tab:lean-collapse5d}.}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Irreducible 2D rank--weight base)} On $\Mcal_6^{\mathrm{dec}}(\tau)$, varying $(q,\nu) \in (0,1) \times \R$ independently produces linearly independent partials $\partial_q H_{s,q,\nu;\,\tau}^{\mathrm{int}}$ and $\partial_\nu H_{s,q,\nu;\,\tau}^{\mathrm{int}}$; hence $H^{\mathrm{int}}$ cannot factor through the collapsed 5D projection $(q,\nu) \mapsto r$.
+  \item \emph{(Sharp $\nu = 0$ non-commutativity separation --- null boundary for 5D collapse)} Even on the rational Construction~A slice ($s = 1$, $c = \sqrt{2}$, $E(x) = (\sqrt{2})^x$, $\Phiq(x) = (1-q)x + q\ln x$) at the single integer slice $\nu = 0$, the decoupled transported operation $H_{1,q,0}^{\mathrm{int}}(a,b) = \Phiq^{-1}(\lse_{h^*}(\Phiq(a), \Phiq(b)))$ strictly disagrees with collapsed 5D Strip~$0 \to 1$, $H_1(q;a,b) = E^{-1}(\Aq(E(a), E(b)))$, for every $q \in (0,1)$. Explicitly, at $(a,b) = (2,2)$,
+    \begin{equation}\label{eq:6d-5d-gap}
+      H_1(q; 2, 2) = 4 < H_{1,q,0}^{\mathrm{int}}(2, 2) \qquad (\forall\,q \in (0,1)),
+    \end{equation}
+    while at $q = \frac{1}{2}$ and $(a,b) = (2,3)$ one finds $H_1(\frac{1}{2}; 2, 3) = 4.620626665\ldots$ versus $H_{1,1/2,0}^{\mathrm{int}}(2,3) = 5.698379873\ldots$ (separation gap $1.077753208\ldots$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For fixed $(s, a, b, \tau)$ in the $\R$-phase, $\Phi_{s,q;\,\tau}$ varies non-affinely in $q$ (Theorem~\ref{thm:frobenius-holonomy}(ii)) while $E_c^{\circ(1-\nu)}$ varies in $\nu$, so the differential of $(q,\nu) \mapsto H_{s,q,\nu;\,\tau}^{\mathrm{int}}$ has rank~$2$ on $(0,1) \times \R$.
+
+(ii) Both $H_1(q;\cdot,\cdot)$ and $H_{1,q,0}^{\mathrm{int}}$ are associative additions generated by $\Phiq \circ E$ and $E \circ \Phiq$, respectively, so equality would force $E(\Phiq(x)) = \kappa_1\Phiq(E(x)) + \kappa_0$, which fails for every $q \in (0,1)$ by comparing $x \to +\infty$ growth rates ($2^{(1-q)x/2}x^{q/h^*}$ vs.\ $2^{x/2}$). More concretely, at $(a,b) = (2,2)$ we have $E(2) = 2$, $\Aq(2,2) = 4$, and $E^{-1}(4) = 4$, so $H_1(q;2,2) = 4$. On the other hand, $\lse_{h^*}(u,u) = u + h^*\ln 2 = u + 2$, so
+\[
+  \Phiq\bigl(H_{1,q,0}^{\mathrm{int}}(2,2)\bigr) = \Phiq(2) + 2 = 2(1-q) + q\ln 2 + 2
+  > 4(1-q) + 2q\ln 2 = \Phiq(4)
+\]
+because $q(2 - \ln 2) > 0$ for every $q \in (0,1)$. Strict monotonicity of $\Phiq$ on $\Rpos$ yields \eqref{eq:6d-5d-gap}.
+\end{proof}
+
+Table~\ref{tab:dim-arch} presents the resulting minimal-dimension architectural atlas of the series, showing how collapsing $(r,q) \to r$ removes artificial coordinate redundancy everywhere except on the quarantined 6D decoupled lift $\Mcal_6^{\mathrm{dec}}(\tau)$.
+
+\begin{table}[t]
+\centering
+\caption{Minimal-dimension architectural atlas of the 5D elliptic master space and its unique 6D decoupled lift.}
+\label{tab:dim-arch}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{2.35cm}cp{1.85cm}p{2.2cm}p{4.35cm}@{}}
+\toprule
+Space & Dim & Coordinates & Core object & Defining phenomena \\
+\midrule
+Generator bundle \cite{louderback-paper7} & 3D & $(s,u,r)$ & $\Phi'_{s,\{r\};\,\tau}(u)\,du$ & Universal cover of $\Sbb^1_q$; $\Enat$, $J_{\tau,p}$, $C_{0,1/2}$; $2$-torsion walls; Picard mixture on $|s|\le 1$ \\
+Operational graph (Sec.~\ref{sec:master-bundle}) & 4D & $(s,r,a,b)$ & $\Hcal_4 = \{u = H_s(r;a,b)\}$ & Global $C^0$ gluing; $r=1,2,3$ corners \& $r=3$ Left-Identity Obstruction; smooth $C^{k-1}$ clocks; KL $du$ \\
+\textbf{5D master space} (Sec.~\ref{sec:master-bundle}) & \textbf{5D} & $(s,u,r,a,b)$ & $(\Mcal_5(\tau),\alpha_5^{(k)})$ & \textbf{Ambient 5D contact manifold} with $\{r\in\Z\}$ Martinet walls; Whitney cusp dichotomy; fixed-phase rays $r_n=n+q_0$; $\Sbb^1$ No-Go \\
+\textbf{Modular bundle} (Sec.~\ref{sec:master-bundle}) & \textbf{6D} & $(s,u,r,a,b;\tau)$ & $\Mcal_6^{\mathrm{mod}} \to \Mcal_{1,1}$ & $\mathrm{SL}_2(\Z)$ M\"obius flow; periodic homothety-sawtooth; weight jump of $b$; rhombic $T_{\mathrm{cusp}} \approx 0.354730$ \\
+\midrule
+\textbf{Decoupled lift} (Sec.~\ref{subsec:decoupled-6d}) & \textbf{6D} & $(s,u,q,\nu,a,b)$ & $H_{s,q,\nu;\,\tau}^{\mathrm{int}}$ ($\Mcal_7^{\mathrm{dec}}$ over $\tau$) & \textbf{Unique irreducible 6D object:} continuous $\nu$ over frozen-$q$ $\Phi_{s,q;\,\tau}$; separated at $\nu=0$ (gap $1.07775$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark*}[Single-strip notation bridge to Sections~\ref{sec:hypercomplex}--\ref{sec:weyl}]
+On any single fixed strip $r = n + q \in [n, n+1]$ (as throughout Sections~\ref{sec:hypercomplex} and~\ref{sec:weyl}, where $n = 1$ or $2$), we retain Papers~1--4's compact shorthand $q = \{r\} \in [0,1]$ (and in Section~\ref{sec:algebra-interp}, $q$ denotes the bilinear algebra-pencil weight $\star_q = (1-q)\star_0 + q\star_1$).
+\end{remark*}

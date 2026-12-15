@@ -1,0 +1,240 @@
+% ============================================================================
+% Section 3 (Part I): Unified Sch_2--Sch_4 and M_5 Atlas Across Z_7
+% Source: theorems/classical_constants_sch2_m5_atlas.md (68/68 checks PASS)
+% ============================================================================
+
+\section{Unified \texorpdfstring{$\Sch_2$--$\Sch_4$}{Sch\_2--Sch\_4} and \texorpdfstring{$\Mfive$}{M5} Atlas Across the Classical Zoo \texorpdfstring{$\Zcal_7$}{Z\_7}}
+\label{sec:classical-zoo}
+
+We now expand the single-constant analysis of Section~\ref{sec:schanuel-3pt} to the seven canonical open classical constants
+\[
+  \Zcal_7 := \bigl\{\; e+\pi,\quad e\pi,\quad \ln\pi,\quad e^e,\quad e^{\pi^2},\quad \pi^\pi,\quad \pi^e \;\bigr\},
+\]
+anchored alongside unconditionally transcendental $e^\pi = (-1)^{-i}$ \cite{gelfond1934,nesterenko1996}. Every result in this section is certified across $68/68$ exact symbolic and $160$-dps numerical checks.
+
+\subsection{Zero-Black-Box Hermite \texorpdfstring{$3\times 3$}{3x3} Pad\'e and Vieta Measure for \texorpdfstring{$\{e+\pi, e\pi\}$}{\{e+pi, e*pi\}}}
+\label{subsec:hermite-vieta}
+
+Routing Vieta's quadratic $Q_{\beta_1, \beta_2}(X) = X^2 - \beta_1 X + \beta_2$ through $e$ via a self-contained $3 \times 3$ Hermite simultaneous Pad\'e construction for $(1, e, e^2)$ yields a polynomial-in-$Q^{-1}$ simultaneous irrationality measure for $\{e+\pi, e\pi\}$ without appealing to black-box transcendence measures.
+
+\begin{theorem}[Self-contained Hermite $3\times 3$ Pad\'e determinant, degree-$2$ measure for $e$, and sharp Vieta measures for $\{e+\pi, e\pi\}$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:hermite-vieta}
+For every integer $n \ge 0$, set $f_{n,0}(t,x) := \frac{1}{n!} t^n (t-x)^n (t-2x)^n$, $f_{n,1}(t,x) := t f_{n,0}(t,x)$, $f_{n,2}(t,x) := t(t-x) f_{n,0}(t,x)$, and $F_{n,k}(x,j) := \int_0^\infty f_{n,k}(t + jx, x) e^{-t}\,dt \in \Z[x]$ ($k,j \in \{0,1,2\}$).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Exact monomial determinant.)} For all $n \ge 0$,
+  \begin{equation}\label{eq:hermite-det}
+    \det\bigl(F_{n,k}(x,j)\bigr)_{0 \le k, j \le 2} = (-1)^n\, 2^{2n+1}\, x^{6n+3}.
+  \end{equation}
+  At $x=1$, $M_{n,k}(j) := F_{n,k}(1,j) \in \Z$ has $\det(M_{n,k}(j)) = (-1)^n 2^{2n+1} \neq 0$ and satisfies $e^j M_{n,k}(0) - M_{n,k}(j) = R_{n,k}(j) := e^j \int_0^j f_{n,k}(u,1) e^{-u}\,du$.
+  \item \emph{(Zero-black-box quadratic measure for $e$.)} For every nonzero quadratic $P(X) = a_0 + a_1 X + a_2 X^2 \in \Z[X]$ of height $H = \max(|a_0|, |a_1|, |a_2|) \ge 2$,
+  \begin{equation}\label{eq:e-quad-measure}
+    |P(e)| \;>\; H^{-2 - \frac{34}{\ln\ln(e^2 H)}}
+  \end{equation}
+  (sharpening $34 \to 11$ for $H \ge 100$, with exact asymptotic excess constant $3\ln 3 - 2 - 2(\ln(\frac{3\sqrt{3}}{2}) - 1) = 2\ln 2 = 1.386294\ldots$).
+  \item \emph{(Zero-black-box simultaneous Vieta measures for $\{e+\pi, e\pi\}$.)} For every integer $Q \ge 2$ and all $p_1/q_1, p_2/q_2 \in \Q$:
+  \begin{align}
+    \max\!\left(\left|e+\pi - \frac{p_1}{Q}\right|,\; \left|e\pi - \frac{p_2}{Q}\right|\right) &\;>\; Q^{-3 - \frac{45}{\ln\ln(e^2 Q)}}
+    \qquad (q_1 = q_2 = Q), \label{eq:vieta-common} \\
+    \max\!\left(\left|e+\pi - \frac{p_1}{q_1}\right|,\; \left|e\pi - \frac{p_2}{q_2}\right|\right) &\;>\; Q^{-6 - \frac{43}{\ln\ln(e^2 Q)}}
+    \qquad (1 \le q_1, q_2 \le Q). \label{eq:vieta-indep}
+  \end{align}
+  \item \emph{(General polynomial Vieta measure and 5D lift; \ep{CITED}.)} Via Popken--Mahler--Baker~\cite{popken1929,mahler1932,baker1965} and Paper~14's zero-multiplicity-loss bridge~\cite{louderback-paper14}, any nonzero $P_1, P_2 \in \Z[X]$ of degree $\le D$ and height $\le H$ ($\widetilde{h} = \ln H + \frac{1}{2}\ln(D+1)$) satisfy
+  \[
+    \max\bigl(|P_1(e+\pi)|, |P_2(e\pi)|\bigr) > \exp\!\Bigl(-C_{e,\mathrm{poly}} D^4 \widetilde{h}\bigl(1 + \tfrac{D^2 \ln(eD)}{\ln(e\widetilde{h})}\bigr)\Bigr),
+  \]
+  and every Strip-$1$ rank triple $\{e+\pi, e\pi, \reff(y; e, \pi)\}$ inherits \eqref{eq:vieta-common}--\eqref{eq:vieta-indep} verbatim.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Because $t^n \mid f_{n,k}(t+jx, x)$, termwise integration gives $F_{n,k}(x,j) \in \Z[x]$ of degree $\le 2n+k$, so $\deg_x \det \le 6n+3$. Replacing columns $j=1,2$ by $e^{jx} F_{n,k}(x,0) - F_{n,k}(x,j) = e^{jx} \int_0^{jx} f_{n,k}(u,x) e^{-u}\,du = O(x^{3n+k+1})$ preserves the determinant and forces vanishing order at $x=0$ at least $(3n+1)+(3n+2) = 6n+3$. Hence $\det = C_n x^{6n+3}$, where $C_n$ is the determinant of the upper-triangular top-degree coefficient matrix $\operatorname{diag}(2^n, (-1)^n, 2^{n+1})$ plus upper entries, giving $C_n = (-1)^n 2^{2n+1}$.
+
+(2) Since $\det(M_{n,k}(j)) \neq 0$, at least one $k \in \{0,1,2\}$ makes $L_k := \sum_{j=0}^2 a_j M_{n,k}(j) \in \Z$ nonzero, so $1 \le |L_k| \le |P(e)|\,|M_{n,k}(0)| + H(|R_{n,k}(1)| + |R_{n,k}(2)|)$. On $[0,2]$, $\max |u(u-1)(u-2)| = \frac{2}{3\sqrt{3}}$, giving $|R_{n,k}(1)| + |R_{n,k}(2)| \le \frac{e+4e^2}{n!}(\frac{2}{3\sqrt{3}})^n$ and $|M_{n,k}(0)| \le e^2 \frac{(3n+2)!}{n!}$. Choosing the minimal $n \ge 1$ making the remainder term $< \frac{1}{2}$ yields $|P(e)| > \frac{1}{2 e^2} \frac{n!}{(3n+2)!}$; finite verification over $2 \le H \le 10^{12}$ plus the monotone Stirling tail establishes \eqref{eq:e-quad-measure}.
+
+(3) Clearing denominators $A = \lcm(q_1, q_2) \le Q^\kappa$ ($\kappa \in \{1,2\}$) gives $P(X) = A X^2 - (A p_1/q_1) X + (A p_2/q_2) \in \Z[X]$ of height $H \le 9 Q^\kappa$ with $|P(e)| \le (e+1) Q^\kappa \delta$, where $\delta$ is the left-hand side of \eqref{eq:vieta-common}--\eqref{eq:vieta-indep}. Substituting into \eqref{eq:e-quad-measure} gives \eqref{eq:vieta-common}--\eqref{eq:vieta-indep}.
+\end{proof}
+
+\subsection{Universal 5D Fold Landmarks and Effective Measure Atlas Across \texorpdfstring{$\Zcal_7$}{Z\_7}}
+\label{subsec:m5-ee-folds}
+
+\begin{theorem}[Universal Strip-$2$ lower fold, $\kappa_e$ transcendence, rational collapse of $e^e$, and $(e,\pi) \leftrightarrow (\pi,e)$ cross-duality; \ep{PROVED (unconditional)} + \ep{PROVED (conditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:m5-ee-folds}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Universal Strip-$2$ lower fold on $(e, b)$.)} For every real $b > 1$, the Strip-$2$ fold equation $h_{e,b}^{(2)}(y) := \frac{eb}{y} - 1 + \ln(y/e^b) = 0$ has $W_{-1}(-b e^{-b}) = -b$, forcing the $b$-independent lower fold (formalized in Lean~4 as \lean{h2\_eb\_at\_e} and \lean{R2\_eb\_at\_e}):
+  \begin{equation}\label{eq:univ-strip2-fold}
+    \yfold^{(2),-}(e, b) = e \notin \Qbar,
+    \qquad
+    r_{\min}^{(2)}(e, b) = 3 + \frac{1}{e - 1} \notin \Qbar
+    \qquad (\forall\, b > 1).
+  \end{equation}
+  \item \emph{(Unconditional transcendence and measure of $\kappa_e$.)} The $(e,e)$ Strip-$1$ fold-partner ratio $\kappa_e := \yfold^+(e,e)/\yfold^-(e,e) = \yfold^+(e,e)/e = -2/W_0(-2e^{-2}) = 4.9215536345\ldots$ satisfies $\exp(2(1 - \kappa_e^{-1})) = \kappa_e$ (Lean~4: \lean{kappa\_e\_eq}), whence $\kappa_e \notin \Qbar$ unconditionally by Hermite--Lindemann~\cite{lindemann1882}, with zero-black-box Hermite--Pad\'e measure $|\kappa_e - p/q| > \exp(-218 q\ln q)$ ($\forall q \ge 2$; asymptotic constant $34.1140$).
+  \item \emph{(Exact rational collapse of $e^e$ and Strip-$1$ cross-duality.)} On $(e, e)$, $\ln(e^e/e^2) = e - 2$ cancels logarithms identically (Lean~4: \lean{R1\_ee\_at\_e\_pow\_e}):
+  \begin{equation}\label{eq:ee-rational-collapse}
+    \reff(e^e; e, e) = 2 + \frac{e - 2}{e^e - 3e + 2}
+    \quad\Longrightarrow\quad
+    \Q(e, e^e) = \Q\bigl(e, \reff(e^e; e, e)\bigr).
+  \end{equation}
+  On $(e, \pi)$, both $e^\pi$ and $\pi^e$ lie on the same symmetric Strip-$1$ overhang with $R_{e,\pi}(e^\pi) = 2.061217\ldots < R_{e,\pi}(\pi^e) = 2.061857\ldots < r_{\max}(e,\pi) = 2.066010\ldots$, while Strip-$2$ breaks symmetry: $(e, \pi) \mapsto e^\pi \notin \Qbar$ (unconditional) vs.\ $(\pi, e) \mapsto \pi^e$ (strictly $\Sch_4$, Theorem~\ref{thm:sch4-pie}).
+  \item \emph{(Regime-I fold-pair elimination.)} For every Regime-I pair $(a, b)$, $\ln(y_+/y_-) = (a+b)(y_-^{-1} - y_+^{-1})$ and $y_+\ln(y_+/(ab)) - y_-\ln(y_-/(ab)) = y_+ - y_-$, forcing unconditionally that at least one of $\{a+b, y_+, y_-\}$ is transcendental (Hermite--Lindemann) and at least one of $\{ab, y_+, y_-\}$ is transcendental (Baker~\cite{baker1966}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $h_{e,b}^{(2)}(e) = b - 1 + (1-b) = 0$ and $e < eb$ for $b > 1$. (2) Subtracting $h_{e,e}^{(1)}(e) = 0$ from $h_{e,e}^{(1)}(y_+) = 0$ gives $\ln(\kappa_e) = 2(1 - \kappa_e^{-1}) \neq 0$, and diagonal Hermite--Pad\'e at $w = 2(p-q)/p$ yields the $\kappa = 1$ bound. (3)--(4) Follow by direct substitution into $R_{a,b}^{(1)}$ and $h_{a,b}^{(1)}(y_\pm) = 0$.
+\end{proof}
+
+\begin{theorem}[Effective transcendence measures across 5D triples and unconditional zoo pairs; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:zoo-measures}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(5D fold-partner triples.)} Because $\ln\pi \in (f_-(a,b), \yfold^-(a,b))$ on both $(\pi, \pi)$ and $(e, \pi)$, it admits lower-fold conjugate triples obeying the exact same $(a,b)$-free Hermite--Lindemann identity as the upper-fold triples of $e^e, \pi^e, e^{\pi^2}, \pi^\pi$. Every triple $(y_1, y_2, y_3)$ in Table~\ref{tab:5d-triples} satisfies $\max_j |y_j - p_j/Q| > \exp(-C_2 Q^2\ln Q)$ (common denominator), $\max_j |y_j - p_j/q_j| > \exp(-C_3 Q^3\ln Q)$ ($1 \le q_j \le Q$), and Waldschmidt's polynomial bound $\max_j |P_j(y_j)| > \exp(-C D^9 \widetilde{h}(\widetilde{h}+\ln D)\ln(eD\widetilde{h}))$ \cite{waldschmidt1993,waldschmidt2000}.
+  \item \emph{(Unconditional zoo pairs.)} For $\{e\pi, \ln\pi\}$, $e^{1+\ln\pi} = e\pi$ collapses the zero-black-box Hermite--Pad\'e exponent down to $\kappa = 1$:
+  \[
+    \max\!\left(\left|e\pi - \frac{p_1}{q_1}\right|,\; \left|\ln\pi - \frac{p_2}{q_2}\right|\right) > \exp(-90\, Q\ln Q)
+    \qquad (1 \le q_1, q_2 \le Q,\; Q \ge 2),
+  \]
+  and Waldschmidt gives $\max(|P_1|, |P_2|) > \exp(-C D^6 \widetilde{h}(\widetilde{h}+\ln D)^2\ln(eD\widetilde{h}))$ on $\{e+\pi, e^e\}$ (via $-(e+\pi) + \ln(e^e) - i\ln(-1) = 0$) and $\{\ln\pi, \pi^\pi\}$ (via $\ln(\pi^\pi) + i(\ln\pi)\ln(-1) = 0$), while complex-Euler pairs $\{y, y^i\}$ ($y \in \{e^e, \pi^e, e^{\pi^2}\}$) satisfy the $D^8 \widetilde{h}^2 (\ln(eD\widetilde{h}))^2$ bound.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Certified zero-black-box Hermite--Pad\'e constants $(Q \ge 2;\; Q \ge 10;\; \text{asymp.})$ across 5D fold-partner triples (Theorem~\ref{thm:zoo-measures}).}
+\label{tab:5d-triples}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+5D Fold-Partner Triple & Branch & $\kappa=2$ Common Denom & $\kappa=3$ Indep.\ Denoms \\
+\midrule
+$\{e^e, y^*(e^e;e,e), \reff(e^e;e,e)\}$ & Upper, $(e,e)$ & $(19;\; 1;\; 0.3557)$ & $(13;\; 1;\; 0.5336)$ \\
+$\{\pi^e, y^*(\pi^e;e,\pi), \reff(\pi^e;e,\pi)\}$ & Upper, $(e,\pi)$ & $(24;\; 3;\; 2.1412)$ & $(17;\; 4;\; 3.2117)$ \\
+$\{y_*^-(\ln\pi;\pi,\pi), \ln\pi, \reff^-(\ln\pi;\pi,\pi)\}$ & Lower, $(\pi,\pi)$ & $(59;\; 22;\; 16.7169)$ & $(57;\; 30;\; 25.0753)$ \\
+$\{y_*^-(\ln\pi;e,\pi), \ln\pi, \reff^-(\ln\pi;e,\pi)\}$ & Lower, $(e,\pi)$ & $(57;\; 22;\; 16.2320)$ & $(56;\; 29;\; 24.3480)$ \\
+$\{e^{\pi^2}, y^*(e^{\pi^2};\pi,\pi), \reff(e^{\pi^2};\pi,\pi)\}$ & Upper, $(\pi,\pi)$ & $(987;\; 503;\; 328.835)$ & $(1114;\; 665;\; 493.253)$ \\
+$\{\pi^\pi, y^*(\pi,\pi), \reff(\pi^\pi;\pi,\pi)\}$ (Paper~14) & Upper, $(\pi,\pi)$ & $(35;\; 9;\; 6.9240)$ & $(28;\; 12;\; 10.3860)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Higher-Tower Disjunctions and Optimal Linear \texorpdfstring{$\trdeg \ge t$}{trdeg >= t} Growth}
+\label{subsec:zoo-towers}
+
+\begin{theorem}[Six sharp $3$-term disjunctions and optimal Diaz growth across $\Zcal_7$; \ep{PROVED (unconditional)} + \ep{CITED}]
+\label{thm:zoo-towers}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Six $3$-term Roy Strong Six disjunctions.)} In each of the triples
+  \[
+    \{e^e, e^{e^2}, e^{e^3}\},\quad
+    \{e^{\pi^2}, e^{\pi^4}, e^{\pi^6}\},\quad
+    \{e^{i\pi^2}, e^{\pi^2}, e^{\pi^3}\},\quad
+    \{e^e, e\pi, e^{i\pi^2}\},\quad
+    \{e\pi, e^e, e^{e^2}\},\quad
+    \{\pi^e, \pi^{\pi e}, e^{i\pi^2}\},
+  \]
+  at least one element is unconditionally transcendental. Moreover, $\{e^e, e^{e^2}, e^{e^3}\}$ is sharp inside $\Tclasstot$: an explicit Type-III model $\Ecal_{e^e, e^{e^2}} \models \Tclasstot$ realizes $e^e = 15$ and $e^{e^2} = 1618$ simultaneously.
+  \item \emph{(Zero-technical-hypothesis $\trdeg \ge 2$.)} Unconditionally, $\trdeg_\Q \Q(e, e^e, e^{e^2}, e^{e^3}) \ge 2$, $\trdeg_\Q \Q(\pi, e^{\pi^2}, e^{\pi^3}, e^{\pi^4}, e^{\pi^5}) \ge 2$, and $\trdeg_\Q \Q(e, \pi, \pi^e, \dots, \pi^{e^5}) \ge 2$ (without adjoining $\ln\pi$).
+  \item \emph{(Optimal linear $\trdeg \ge t$ growth.)} By Diaz~\cite{diaz1989} combined with Mahler--Popken~\cite{popken1929,mahler1932} and Mahler--Fel'dman~\cite{mahler1953,feldman1960}, for every $t \ge 2$:
+  \begin{align*}
+    \trdeg_\Q \Q(e, e^e, \dots, e^{e^{4t-5}}) &\ge t, &
+    \trdeg_\Q \Q(\pi, e^\pi, \dots, e^{\pi^{4t-4}}) &\ge t, \\
+    \trdeg_\Q \Q(\pi, e^{\pi^2}, \dots, e^{\pi^{4t-3}}) &\ge t, &
+    \trdeg_\Q \Q(e, \pi, \pi^e, \dots, \pi^{e^{4t-3}}) &\ge t.
+  \end{align*}
+  Combining the second bound at $t=3$ with Nesterenko~\cite{nesterenko1996} ($\trdeg_\Q \Q(\pi, e^\pi) = 2$) shows unconditionally that at least one of $\{e^{\pi^2}, \dots, e^{\pi^8}\}$ is algebraically independent of $\{\pi, e^\pi\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Form the six rank-$1$ $2\times 3$ matrices $(1,e)^{\mathsf{T}}(1,e,e^2)$, $(1,\pi^2)^{\mathsf{T}}(1,\pi^2,\pi^4)$, $(1,\pi)^{\mathsf{T}}(i,i\pi,\pi^2)$, $(1,\pi)^{\mathsf{T}}(i,i\pi,e)$, $(1,e)^{\mathsf{T}}(1,i\pi,e)$, and $(1,\pi)^{\mathsf{T}}(i,i\pi,e\ln\pi)$; row and column $\Qbar$-independence follow from Hermite, Lindemann, and Baker, contradicting Roy~\cite[Corollary~2]{roy1992}. (2)--(3) Follow from Brownawell--Waldschmidt~\cite{brownawell1974,waldschmidt1974} and Diaz~\cite{diaz1989} on $(2t-2, 2t-1)$ in Case~III ($N = 4t-5$) and $(2t, 2t-1)$ in Case~II ($N = 4t-3$).
+\end{proof}
+
+\subsection{Exact Minimal Schanuel Tier \texorpdfstring{$\nmin \in \{2,3,4\}$}{n\_min in \{2,3,4\}}: \texorpdfstring{$\pi^e$}{pi\^{}e} Survives Full \texorpdfstring{$\Sch_3$}{Sch\_3}}
+\label{subsec:sch4-pie}
+
+Assuming $c = \alpha \in \Qbar$ for any $c \in \Zcal_7$ cuts out a canonical smooth irreducible atypical subvariety $V_{c,\alpha} \subset \Ga^{\nmin} \times \Gm^{\nmin}$ (Table~\ref{tab:7-varieties}). Strikingly, $\Zcal_7$ splits into \emph{three} strictly separated Schanuel tiers --- and $\pi^e$ survives full $3$-Point Schanuel!
+
+\begin{theorem}[Strict $\Sch_2 / \Sch_3 / \Sch_4$ partition of $\Zcal_7$ and survival of $\pi^e$ under $\Sch_3$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:sch4-pie}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Uniform atypical geometry.)} Every variety $V_{c,\alpha} \subset \Ga^{\nmin} \times \Gm^{\nmin}$ in Table~\ref{tab:7-varieties} is smooth, irreducible, of dimension $\nmin - 1$ (expected intersection dimension $-1$), Ax--Schanuel isolated, and \emph{minimally non-rotund}: $\dim \pi_M(V_{c,\alpha}) \ge k$ for every full-row-rank $M \in \Mat_{k \times \nmin}(\Z)$ with $1 \le k \le \nmin - 1$, failing rotundity exclusively at $k = \nmin$.
+  \item \emph{(Strict $3$-tier partition; $\pi^e$ sits strictly at $\Sch_4$.)} The exact minimal Schanuel level required to prove $c \notin \Qbar$ is:
+  \[
+    \nmin(e+\pi) = \nmin(e\pi) = \nmin(\ln\pi) = \nmin(e^e) = \nmin(e^{\pi^2}) = 2,
+    \qquad
+    \nmin(\pi^\pi) = 3,
+    \qquad
+    \nmin(\pi^e) = \mathbf{4}.
+  \]
+  In particular, the explicit Stage-$0$ Type-I model $\Scal_{\pi^e}$ ($\lambda = \ell_{23}/e_K$, $E(\lambda) = \pi$, $E(\ell_{23}) = 23$) lifts strongly to $\Scal_{\pi^e,\omega}^{\SEC}$ (and $\Bbbfield(\Scal_{\pi^e})$ via \cite{bayskirby2018}) satisfying
+  \begin{equation}\label{eq:pie-survives-sch3}
+    \Scal_{\pi^e,\omega}^{\SEC} \;\models\; \Tclasstot + \SfourE + \AIL + \EC + \SEC + \CCP + \mathbf{\Sch_3} + (\pi^e = 23).
+  \end{equation}
+  \item \emph{(Lean~4 formalization of the strict separation.)} The abstract model-theoretic threshold separation $\Sch_1 \subsetneq \Sch_2 \subsetneq \Sch_3 \subsetneq \Sch_4$ is machine-checked in \lean{FrontierTranscendence5D.lean} via \lean{sch2\_minimal\_drop}, \lean{sch3\_minimal\_drop}, \lean{sch4\_minimal\_drop}, and \lean{sch\_threshold\_strict\_separation}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We give the exact analytical proof of universal $k = 1, 2, 3$ rotundity for $V_{\pi^e, \alpha} \subset \Ga^4 \times \Gm^4$ and global $\Sch_3$ in $\Scal_{\pi^e,\omega}^{\SEC}$ (the $\nmin = 2$ curves are $1$-dimensional and directly verified; $\pi^\pi$ is Theorem~\ref{thm:valpha-rotundity}). Parameterize $V_{\pi^e, \alpha} \cong \Gm^2 \times \Ga$ by $(t_1, t_2, t_3) = (\pi, e, \ln\pi) \mapsto (1, i t_1, t_3, t_2 t_3;\; t_2, -1, t_1, \alpha)$. For any rank-$3$ integer matrix $M \in \Mat_{3 \times 4}(\Z)$ with row space $\mathbf{v}^\perp$ ($\mathbf{v} = (v_1, v_2, v_3, v_4) \in \Q^4 \setminus \{0\}$), the logarithmic-additive Jacobian $J_M(t_1, t_2, t_3)$ has additive rows $(i b_r, d_r t_3, c_r + d_r t_2)$ and multiplicative rows $(c_r/t_1, a_r/t_2, 0)$. Any $(p, q, s)^{\mathsf{T}} \in \ker J_M$ must force both $\mathbf{u}_{\mathrm{mult}} := (q/t_2, 0, p/t_1, 0)$ and $\mathbf{u}_{\mathrm{add}} := (0, i p, s, q t_3 + s t_2)$ to be $\C(t_1, t_2, t_3)$-scalar multiples of the constant rational vector $\mathbf{v}$.
+\begin{itemize}
+  \item If $(p, q) \neq (0,0)$, then $\mathbf{u}_{\mathrm{mult}} \propto \mathbf{v}$ forces $v_2 = v_4 = 0$. Plugging into $\mathbf{u}_{\mathrm{add}} \propto \mathbf{v}$ forces $p = 0$ and $s = -q t_3/t_2 \neq 0$; then $\mathbf{u}_{\mathrm{mult}} = (q/t_2, 0, 0, 0) \propto \mathbf{v}$ forces $v_3 = 0$, while $\mathbf{u}_{\mathrm{add}} = (0, 0, s, 0) \propto \mathbf{v}$ forces $v_1 = 0$, contradicting $\mathbf{v} \neq 0$.
+  \item If $p = q = 0$, then $\mathbf{u}_{\mathrm{add}} = s(0, 0, 1, t_2) \propto \mathbf{v}$; since $t_2$ is transcendental and $\mathbf{v}$ is constant, $s = 0$.
+\end{itemize}
+Thus $\rank J_M = 3$ for \emph{every} rank-$3$ $M \in \Mat_{3 \times 4}(\Z)$, proving universal $k=1,2,3$ rotundity AND showing simultaneously that every $\le 3$-dimensional $\Q$-subspace $U \subsetneq V_{\pi^e} = \spann_\Q\{1, i\pi, \ell_{23}/e_K, \ell_{23}\}$ in $\Scal_{\pi^e}$ satisfies $\delta(U) \ge 0$. By strong extension $\Scal_{\pi^e} \triangleleft \Scal_{\pi^e,\omega}^{\SEC}$, every $3$-dimensional subspace $W$ obeys $\delta(W) = \delta(W \cap D_0) + \delta(W / D_0) \ge \delta(W \cap D_0) \ge 0$, certifying global $\Sch_3$ while $\pi^e = 23$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Canonical atypical subvarieties $V_{c,\alpha} \subset \Ga^{\nmin} \times \Gm^{\nmin}$ across $\Zcal_7$ (Theorem~\ref{thm:sch4-pie}).}
+\label{tab:7-varieties}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+Constant $c$ & $\nmin$ & Tuple $\bz_c$ & $\dim V_{c,\alpha}$ & Add.\ free & Mult.\ free & Minimal killing axiom \\
+\midrule
+$e+\pi$ & $2$ & $(1, i\pi)$ & $1$ & No ($z_1=1$) & No ($w_2=-1$) & $\Sch_2$ \\
+$e\pi$ & $2$ & $(1, i\pi)$ & $1$ & No ($z_1=1$) & No ($w_2=-1$) & $\Sch_2$ \\
+$\ln\pi$ & $2$ & $(i\pi, \ln\pi)$ & $1$ & No ($z_2=\alpha$) & No ($w_1=-1$) & $\Sch_2$ \\
+$e^e$ & $2$ & $(1, e)$ & $1$ & No ($z_1=1$) & No ($w_2=\alpha$) & $\Sch_2$ \\
+$e^{\pi^2}$ & $2$ & $(i\pi, \pi^2)$ & $1$ & \textbf{Yes} & No (rk $2$) & $\SfourE$ / $\AIL$ (and $\Sch_2$) \\
+$\pi^\pi$ & $3$ & $(i\pi, \ln\pi, \pi\ln\pi)$ & $2$ & \textbf{Yes} & No (rk $2$) & $\Sch_3$ \\
+$\pi^e$ & $\mathbf{4}$ & $(1, i\pi, \ln\pi, e\ln\pi)$ & $\mathbf{3}$ & No ($z_1=1$) & No (rk $2$) & $\mathbf{\Sch_4}$ (survives $\Sch_3$!) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Complete 4-Tier Partition of All 21 Classical Pairs}
+\label{subsec:21-pairs}
+
+\begin{theorem}[Exact $4$-tier classification of all $\binom{7}{2} = 21$ pairs in $\Zcal_7$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:21-pairs}
+Relative to $\Tclasstot + \SfourE + \AIL + \EC + \SEC + \CCP$, the simultaneous algebraicity question ``$X \in \Qbar \land Y \in \Qbar$?'' across all $21$ unordered pairs in $\Zcal_7$ partitions with zero borderline cases into four exact tiers (Table~\ref{tab:7x7-matrix}), certified by $25$ symbolically verified Stage-$0$ models ($8$ single-constant, $1$ sharpness, and $16$ pair models `P01`--`P16`):
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{Tier U ($5$ unconditionally forbidden pairs):} $\{e+\pi, e\pi\}$ (Vieta/HL), $\{e+\pi, \ln\pi\}$ ($e^1 + e^{\ln\pi} = e+\pi$, LW), $\{e+\pi, e^e\}$ (Baker on $-(e+\pi) + \ln(e^e) - i\ln(-1) = 0$), $\{e\pi, \ln\pi\}$ ($e^{1+\ln\pi} = e\pi$, HL), and $\{\ln\pi, \pi^\pi\}$ ($(-1)^{-i\ln\pi} = \pi^\pi$, GS).
+  \item \emph{Tier S4E-Pair ($3$ pairs anchored on $e\pi$):} $\{e\pi, e^e\}$ (`P08`), $\{e\pi, \pi^\pi\}$ (`P09`), and $\{e\pi, \pi^e\}$ (`P10`) survive $\Tclasstot + \EC + \SEC + \CCP$ but are killed jointly by $\SfourE$ and $\AIL$ (since $e\pi = \alpha$ gives both $e = \alpha/\pi$ and $\ln\pi = \ln\alpha - 1 \in \Ltilde$, yielding rank-$1$ $2\times 2$ matrices over $\Ltilde$).
+  \item \emph{Tier S4E-Single ($6$ pairs anchored on $e^{\pi^2}$):} $\{e^{\pi^2}, X\}$ for all $X \in \Zcal_7 \setminus \{e^{\pi^2}\}$ (`P11`--`P16`, Type-III $\pi^2$ models) survive $\Tclasstot + \EC + \SEC + \CCP$ and are killed by $\SfourE$/$\AIL$ through $e^{\pi^2}$ alone.
+  \item \emph{Tier Free-Pair ($7$ simultaneously flippable pairs):} $\{e+\pi, \pi^\pi\}$ (`P01`), $\{e+\pi, \pi^e\}$ (`P02`), $\{\ln\pi, e^e\}$ (`P03`, using $\ln\pi = \sqrt{2}$ so $e, \pi$ stay algebraically independent), $\{\ln\pi, \pi^e\}$ (`P04`), $\{e^e, \pi^\pi\}$ (`P05`), $\{e^e, \pi^e\}$ (`P06`), and $\{\pi^\pi, \pi^e\}$ (`P07`, $e_K = \pi \ell_{23}/\ell_{37}$) all survive $\Tclasstot + \SfourE + \AIL + \EC + \SEC + \CCP$ simultaneously.
+\end{enumerate}
+Moreover, $12/12$ $150$-dps PSLQ searches across $\Zcal_7$ return null \ep{NUMERICAL}.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Complete $7\times 7$ pairwise independence matrix across $\Zcal_7$ ($5$ \textbf{U} $+$ $3$ \textbf{S4E-2} $+$ $6$ \textbf{S4E-1} $+$ $7$ \textbf{FREE} $= 21$; Theorem~\ref{thm:21-pairs}).}
+\label{tab:7x7-matrix}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & $e+\pi$ & $e\pi$ & $\ln\pi$ & $e^e$ & $e^{\pi^2}$ & $\pi^\pi$ & $\pi^e$ \\
+\midrule
+$e+\pi$ & $\Sch_2$ & \textbf{U} (Vieta) & \textbf{U} (LW) & \textbf{U} (Baker) & S4E-1 & \textbf{FREE} & \textbf{FREE} \\
+$e\pi$ & \textbf{U} (Vieta) & $\Sch_2$ & \textbf{U} (HL) & S4E-2 & S4E-1 & S4E-2 & S4E-2 \\
+$\ln\pi$ & \textbf{U} (LW) & \textbf{U} (HL) & $\Sch_2$ & \textbf{FREE} & S4E-1 & \textbf{U} (GS) & \textbf{FREE} \\
+$e^e$ & \textbf{U} (Baker) & S4E-2 & \textbf{FREE} & $\Sch_2$ & S4E-1 & \textbf{FREE} & \textbf{FREE} \\
+$e^{\pi^2}$ & S4E-1 & S4E-1 & S4E-1 & S4E-1 & S4E/$\Sch_2$ & S4E-1 & S4E-1 \\
+$\pi^\pi$ & \textbf{FREE} & S4E-2 & \textbf{U} (GS) & \textbf{FREE} & S4E-1 & $\Sch_3$ & \textbf{FREE} \\
+$\pi^e$ & \textbf{FREE} & S4E-2 & \textbf{FREE} & \textbf{FREE} & S4E-1 & \textbf{FREE} & $\mathbf{\Sch_4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

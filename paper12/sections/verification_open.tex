@@ -1,0 +1,52 @@
+\section{Verification ledger and open problems}\label{sec:verification-open}
+
+\subsection{Consolidated verification ledger}
+
+All computer-assisted symbolic proofs, exhaustive truth-table verifications, high-precision \texttt{mpmath} checks, and deterministic SAT ensembles supporting Paper~12 were executed in six standalone Python scripts under a strict four-CPU-thread cap (\texttt{OMP\_\allowbreak NUM\_\allowbreak THREADS=4}, \texttt{OPENBLAS\_\allowbreak NUM\_\allowbreak THREADS=4}, \texttt{MKL\_\allowbreak NUM\_\allowbreak THREADS=4}, \texttt{NUMEXPR\_\allowbreak NUM\_\allowbreak THREADS=4}, \texttt{RAYON\_\allowbreak NUM\_\allowbreak THREADS=4}), with $100\%$ passing assertions and exit code~$0$. Table~\ref{tab:verification-ledger} summarizes the verification certificate.
+
+\begin{table}[ht]
+\centering
+\caption{Consolidated verification ledger for Paper~12 across all six companion scripts (strict $\le 4$ CPU thread cap; all scripts exit code~$0$).}\label{tab:verification-ledger}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Sec. & Verification Script (\texttt{scratch/verify\_...}) & Checks & Precision / Engine & Time \\
+\midrule
+\ref{sec:poly-unification} & \texttt{poly\_encoding\_unification\_5d.py} & $36/36$ & \texttt{SymPy} + $65$~dps & $61.3\,\mathrm{s}$ \\
+\ref{sec:universal-encoding} & \texttt{universal\_function\_encoding\_5d.py} & $34/34$ & \texttt{SymPy} + $50$--$85$~dps & $4.8\,\mathrm{s}$ \\
+\ref{sec:boolean-circuits} & \texttt{boolean\_circuits\_5d.py} & $100\%$ & \texttt{SymPy} + $40$~dps & $16.3\,\mathrm{s}$ \\
+\ref{sec:iterated-boolean}--\ref{sec:iterated-growth} & \texttt{iterated\_combinatorics\_boolean\_5d.py} & $380/380$ & \texttt{SymPy} + $50$~dps & $20.5\,\mathrm{s}$ \\
+\ref{sec:iterated-growth} & \texttt{iterated\_growth\_complexity\_5d.py} & $85/85$ & \texttt{SymPy} + $55$~dps & $22.0\,\mathrm{s}$ \\
+\ref{sec:det-perm} & \texttt{det\_perm\_deformation\_5d.py} & $15/15$ & Exact \texttt{SymPy} & $14.2\,\mathrm{s}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Consolidated open problems}
+
+We close Paper~12---and the twelve-paper series on $\Mfive(\tau)$---with six sharp open problems isolated by Part~I and Part~II (all tagged \ep{OPEN}).
+
+\begin{openproblem}[Infinite-dimensional lift of the nilpotent-to-diagonal homotopy; \ep{OPEN}]\label{openp:inf-homotopy}
+Does the $(d+1)\times(d+1)$ polynomial matrix homotopy $Q(\varepsilon)$ of Theorem~\ref{thm:nilp-diag-homotopy} lift under $q = \lambda/d$, $d \to \infty$, to a continuous operator homotopy in $\Bcal(\ell^2)$ connecting the infinite commuting shift operator $Q_f$ of Paper~10 \cite{louderback-paper10} (and Theorem~\ref{thm:wiener-shift-gibbs}) to the Bernstein--Widder Laplace--Borel spectral measure $d\nu(\lambda)$?
+\end{openproblem}
+
+\begin{openproblem}[Elliptic meromorphic compression and Colombeau $s = +1$ distributions; \ep{OPEN}]\label{openp:elliptic-meromorphic}
+On the elliptic 5D slice $r_f^{\mathrm{ell}}(z)$ of Paper~10 \cite{louderback-paper10}, every lattice hit $f(z) \to \omega \in \Lambda$ compresses to $r = 1$. Characterize the Riemann-surface dynamics of $r_f^{\mathrm{ell}}(z)$ near an isolated pole $z_0$ of $f(z)$. Separately, can an adaptive-base family $(a_\varepsilon, b_\varepsilon)$ with $a_\varepsilon \sim \varepsilon^{-1}$ embed positive distributions $\Ecal'_+(\R)$ into Colombeau's algebra while remaining strictly inside Strip~$1$ at $s = +1$?
+\end{openproblem}
+
+\begin{openproblem}[Multivariate 5D Boolean rank-profile tensor and minimum nilpotent dimension; \ep{OPEN}]\label{openp:multivar-rank-tensor}
+Lifting univariate $r_C(t)$ (obstructed by Theorem~\ref{thm:sn-obstruction}) to the $n$-variable product-measure reliability polynomial $p_C(t_1, \dots, t_n)$ encodes all $2^{2^n}$ Boolean functions bijectively. Characterize the complex Lambert-$\W$ hypersurface $D(1 + p_C(z_1,\dots,z_n)) = 0$ in $\C^n$ relative to multivariate Lee--Yang zero-free polydisks, and determine the exact minimum dimension of a commuting nilpotent matrix-rank pair $(Q_C, A_C(x))$ relative to $\dc(P_C)$ and $\mathrm{abp}(P_C)$.
+\end{openproblem}
+
+\begin{openproblem}[Hypercontractive noise-flow beyond $s = -1$ and direct Box--Cox PSD Boolean cone; \ep{OPEN}]\label{openp:noise-rg-flow}
+Does the Box--Cox or elliptic generalization $A_{s,q;\tau}^{\mathrm{ell}}$ admit an exact or approximate renormalization-group rank flow under Bonami--Beckner noise $T_\rho$ extending Theorem~\ref{thm:bonami-beckner-flow}? Independently, classify all Boolean functions $C : \{0, 1\}^n \to \{0, 1\}$ whose reliability polynomial $p_C(t)$ lies directly inside the degree-$n$ $s = -1$ Hausdorff Hankel PSD cone (Theorem~\ref{thm:shapley-hankel}(ii)).
+\end{openproblem}
+
+\begin{openproblem}[Exact inflection uniqueness of $q_\Gamma(s)$, kernel of $\{\beta_m(q)\}$, and graphic-Borel lift of LTFs; \ep{OPEN}]\label{openp:ltf-graphic-borel}
+Give a purely analytic proof that both $s_{\mathrm{infl}}$ and $s_{\mathrm{log\text{-}infl}}$ of Theorem~\ref{thm:delta-concavity-cm}(iii) are strictly unique on $(-\infty, 0)$; determine whether $\ker(\{\beta_m(q)\}_{m\ge 0})$ inside entire functions of exponential type $\le \alpha(q)$ is strictly $1$-dimensional (spanned by $y e^{\alpha(q)y}$, Proposition~\ref{prop:eigenfunction-kernel}); and determine whether rescaled Linear Threshold Function counts $L(n)/(2^{n^2}/n!)$ admit a finite nonzero exponential type yielding an interior 5D critical rank $\qmax^{\mathrm{LTF}} \in (0, 1)$.
+\end{openproblem}
+
+\begin{openproblem}[Exact $\dc$ and $\bdc$ of $D_3^{(q)}$, Stolarsky gap for $\perm_n$, and multiplicity obstructions; \ep{OPEN}]\label{openp:perm-stolarsky-multiplicity}
+Determine whether $\dc(E_3) = \dc(D_3^{(1/2)})$ equals $5, 6$, or $7$ and whether border complexity $\bdc(D_3^{(q)})$ drops below $\dc(D_3^{(q)})$ along the curve anchored at $\det_3$ (Theorem~\ref{thm:hessian-grenet}). At general $n$, resolve whether the strict Stolarsky gap $\frac{1}{3} \le \qmax(a^{\mathrm{ABP}}(\perm)) < \frac{1}{2}$ holds (Theorem~\ref{thm:eight-class-atlas}(i)) and whether explicit rectangular Kronecker multiplicity inequalities---or a projection-closed invariant analogous to monodromy solvability---can bypass the occurrence barrier of \cite{burgisserikenmeyerpanova2019}.
+\end{openproblem}

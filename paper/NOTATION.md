@@ -1,13 +1,27 @@
-# Paper style guide and label registry
+# Paper 1 style guide and label registry (restructured: Strips 0->1 through 4->5)
 
-Every section agent MUST follow this file. The lead integrates; deviations break the build.
+Every section in `paper/` MUST follow this file.
 
 ## Files
-- `main.tex` — preamble, macros, theorem environments, `\input{sections/...}`. Do not edit.
+- `main.tex` — preamble, macros, theorem environments, `\input{sections/...}`.
 - `sections/<name>.tex` — one file per section, **no preamble, no `\section` numbering tricks**;
   start with `\section{...}\label{sec:<name>}`.
-- `refs.bib` — BibTeX; keys fixed below. Cite only keys in the registry (the bib agent fills them).
-- `figures/*.pdf` — produced by `figures/make_figures.py` (matplotlib, run with `../.venv/bin/python`).
+  Active sections in Paper 1:
+  1. `sections/intro.tex` (`sec:intro`)
+  2. `sections/prelim.tex` (`sec:prelim`)
+  3. `sections/characterization.tex` (`sec:char`)
+  4. `sections/strip01.tex` (`sec:strip01`)
+  5. `sections/strip34.tex` (`sec:strip34`, alias `sec:bifurcation`)
+  6. `sections/strip45.tex` (`sec:strip45`)
+  7. `sections/comparison.tex` (`sec:comparison`)
+  8. `sections/formal.tex` (`sec:formal`)
+  9. `sections/open.tex` (`sec:open`)
+  Appendix A: `sections/appendix-readingc.tex` (`sec:app-readingc`)
+  *(Note: legacy `sections/nogo.tex`, `sections/selection.tex`, and `sections/bifurcation.tex`
+  have been retired and removed from `paper/sections/`; `nogo.tex` and `selection.tex` moved to
+  companion Paper 2, and `bifurcation.tex` was integrated into `sections/strip34.tex`.)*
+- `refs.bib` — BibTeX; ASCII only.
+- `figures/*.pdf` — `locus.pdf`, `bifurcation.pdf`.
 
 ## Engine and packages (nothing else)
 pdfLaTeX, `amsart` (10pt), `amsmath, amssymb, amsthm, mathtools, graphicx, booktabs, enumitem,
@@ -22,86 +36,55 @@ openproblem` (definition/remark style). Proofs in `\begin{proof} ... \end{proof}
 | macro | renders | meaning |
 |---|---|---|
 | `\R` `\C` `\N` `\Z` `\Q` | blackboard | number sets |
-| `\Rpos` | `(0,\infty)` written as `\mathbb{R}_{>0}` | positive reals |
+| `\Rpos` | `\mathbb{R}_{>0}` | positive reals |
 | `\Phiq` | `\Phi_q` | the generator `(1-q)x + q\ln x` |
 | `\Aq` `\Mq` `\Tq` | `A_q` `M_q` `T_q` | strip operations (ranks 1+q, 2+q, 3+q) |
-| `\alq` | `\alpha` | `(1-q)/q` (write `\alq = (1-q)/q` once in §2) |
-| `\W` | `W` | principal Lambert W (real branch on `[0,\infty)`; note where the other branch appears) |
+| `\alq` | `\alpha` | `(1-q)/q` |
+| `\W` | `W` | principal Lambert W (real branch on `[0,\infty)`; note where other branches appear) |
 | `\wright` | `\omega` | Wright omega |
 | `\Om` | `\Omega` | the omega constant `W(1)` |
 | `\lociA` `\lociB` | `\mathcal{L}_1` `\mathcal{L}_2` | first/second-strip degeneracy loci |
-| `\Ltan` `\Rtan` | `L_u` `R_v` | one-sided tangent forms `ab[u(a)+u(b)-u(ab)]`, `b\,v(a)-v(ab)` |
 | `\disc` | `\mathbb{D}` | unit disc |
-| `\zeta` | Greek zeta | `\zeta(z) = (1+z^2)/2` (use `\zeta` directly) |
-| `\ev` | `\operatorname{ev}` | point evaluations |
 | `\eq` | `e_q` | moving identity |
 | `\aplus` `\aminus` | `a_+(q)` `a_-(q)` | bifurcation curves |
-| `\fatou` | `\vartheta` | the Fatou coordinate of the parabolic germ (§3, §9) |
+| `\fatou` | `\vartheta` | Fatou coordinate of the parabolic germ (`\widetilde{\fatou}` on `\disc`) |
 | `\lean{...}` | typewriter | Lean declaration names |
 
 ## Fixed notation (paper-wide)
-- Rank convention: `H_1 = +`, `H_2 = \times`, `H_3 = {}^{\wedge}`, `H_4` = tetration. Strips: `\Aq` at rank `1+q`,
-  `\Mq` at rank `2+q`, `\Tq` at rank `3+q`, `q \in [0,1]`. Never use `t` for the strip parameter in
-  Construction A; use `t` only for a general generator family `\Phi_t` in §4.
+- Rank convention: `H_1 = +`, `H_2 = \times`, `H_3 = {}^{\wedge}`, `H_4` = tetration, `H_5` = pentation.
+  Strips: `A_q^{(0)}` at rank `q` (`0->1`), `\Aq` at rank `1+q`, `\Mq` at rank `2+q`, `\Tq` at rank `3+q`,
+  `T^{(4)}_q` at rank `4+q`, `q \in [0,1]`.
 - `\Phiq(x) = (1-q)x + q\ln x` on `\Rpos`; `\alq = (1-q)/q` for `q\in(0,1)`.
-- `\Aq(a,b) = \Phiq^{-1}(\Phiq(a)+\Phiq(b)) = \alq^{-1}\W(\alq\,ab\,e^{\alq(a+b)})`,
-  `\Mq(a,b) = \Phiq^{-1}(b\,\Phiq(a)) = \alq^{-1}\W(\alq\,a^b e^{\alq ab})`.
-- Degeneracy loci: `\lociA = \{(a,b)\in\Rpos^2 : a+b = ab\}`, `\lociB = \{(a,b)\in\Rpos^2 : a^b = ab\}`.
-  "`\Phi` preserves `\lociA`" means `\Phi(a)+\Phi(b) = \Phi(ab)` on `\lociA`; "preserves `\lociB`" means
-  `b\,\Phi(a) = \Phi(ab)` on `\lociB`. (These are the Lean predicates `L1`, `L2`.)
-- The invariant: write `2[r]2 = 4` in text as `$2\,[r]\,2 = 4$`.
-- Disc coordinates (§3): `D(z) = \Phi(2/(1-z))`, equation `(E)`: `D(z)+D(-z) = D(\zeta(z))`, `u = 1-z`,
-  `f(u) = u - u^2/2`, Fatou coordinate `\fatou(u) = 2/u + \ln u + O(u)`, rendered `\vartheta`.
-  Use `\fatou`, never `\alpha` and never `\varphi`: `\alpha` is `\alq` paper-wide and `\varphi` is
-  Naudts' deformation function (§1, §2, §7). The 1-periodic defect attached to the Fatou coordinate
-  is `\Lambda` (§3, §9); the standing hypothesis of §5 is written `(H)`, not `(\Lambda)`.
-  The Grönwall norm `t \mapsto \|f(t)\|` in §4 is `\nu(t)` (`\rho` there is the generator gauge).
-- §5: the Hamel-additive solution of Cauchy's equation in the sharpness proposition is `\eta`,
-  never `\alpha` (which is `\alq`). `\eta` in §4 is the orbit curve `t \mapsto \mathcal S_t(H_2)`.
-- Generator strips (§4): a family `\Phi_t`, `t\in[0,1]`, `\Phi_0 = \mathrm{id}`, `\Phi_1 = \ln`; rank clock
-  `\theta`; wobble `p(a,b)` with `\Phi(N(a,b)) = b\,\Phi(a) + p(a,b)`, `p(a,\cdot)` 1-periodic, `p(a,1)=0`.
-- Real power: `a^b` for `a>0`.
+- Strip `0->1`: `\operatorname{lse}_h(a,b) = h\ln(e^{a/h}+e^{b/h})`, `h^* = 2/\ln 2`, `E(x) = (\sqrt{2})^x`,
+  `\Phi_q^{(0)}(x) = \Phiq(E(x))`, `\mathcal{L}_0 = \{\operatorname{lse}_{h^*}(a,b) = a+b\}`.
+- Strip `3->4`: `f_{q,a} = \Mq(a,\cdot)`, `C_q(a) = \alq(a-1)+\ln a`, principal fixed point `L`,
+  multiplier `\lambda = f_{q,a}'(L)`, Koenigs function `\psi`, immediate basin `J`, `\ell = \ln\lambda`,
+  `\eta = \psi/\psi'`, `V_a = \ell\eta`, `\Upsilon = V_a(z)/z`.
+- Strip `4->5`: height map `g_a = \Tq(a,\cdot)` on `\mathfrak{D}_a = (h_{\min}-1,\infty)`,
+  fixed points `p_0 < p_1`, multipliers `\mu = g_a'(p_0) > 1` and `\lambda_5 = g_a'(p_1) \in (0,1)`,
+  basin `J_5 = (p_0,\infty)`, Koenigs function `\psi_5`, `\eta_5 = \psi_5/\psi_5'`,
+  `V^{(5)} = (\ln\lambda_5)\eta_5`, `T^{(4)}_q(a,y) = \psi_5^{-1}(\lambda_5^y\psi_5(1))`.
+- Comparison (§7): Tsallis index `\varsigma`, Naudts deformation function `\varphi`, integration variable `v`.
 
-## Label registry (use EXACTLY these; add new ones only with a `sec:`-prefixed unique name)
-Sections: `sec:intro sec:prelim sec:char sec:nogo sec:selection sec:bifurcation sec:comparison sec:formal sec:open`
+## Label registry
+Sections: `sec:intro sec:prelim sec:char sec:strip01 sec:strip34 (sec:bifurcation) sec:strip45 sec:comparison sec:formal sec:open sec:app-readingc`
 Statements:
-- §2: `def:constructionA thm:closedforms prop:identity prop:rankinverse prop:recurrence lem:degeneracy cor:twotwo`
-- §3: `thm:char thm:strip2 thm:cinf-fails thm:analytic-fails prop:singular-at-one cor:constructionA-selected openp:readingC prop:readingC-reduction`
-- §4: `thm:stationary thm:nogo prop:wobble-counterexample rem:F4`
-- §5: `thm:bohr-mollerup prop:sharpness thm:kneser thm:doubling prop:locus-analytic rem:rank3`
-- §6: `prop:fixedpoint thm:aplus thm:aminus prop:multiplier prop:period-doubling`
-- §7: `lem:endpoint-obstruction tab:comparison`
-- §8: `tab:lean`
-- §9: `openp:onestrip openp:wobble openp:rank3 openp:flow`
-Figures: `fig:bifurcation fig:locus`
+- §2 (`prelim`): `def:constructionA thm:closedforms prop:identity prop:recurrence prop:rankinverse lem:degeneracy cor:twotwo tab:notation`
+- §3 (`characterization`): `thm:strip2 thm:char sec:char-rem-sharp cor:constructionA-selected thm:cinf-fails thm:analytic-fails sec:char-rem-family prop:singular-at-one rem:singular-numerics`
+- §4 (`strip01`): `prop:rank0-obstructions thm:lse-forced thm:strip01 rem:junction-r1`
+- §5 (`strip34`): `prop:fixedpoint thm:aplus prop:multiplier thm:aminus prop:period-doubling prop:regime-map lem:strip34-basin def:strip34 prop:strip34-domain thm:kbm34 thm:q-to-1 rem:strip34-open thm:strip34-concave rem:strip34-lower thm:strip34-no-order thm:strip34-signlaw`
+- §6 (`strip45`): `lem:height-map thm:pentation-fixedpoints def:strip45 prop:strip45-props rem:strip45-trade thm:pentation-sigmoid thm:koenigs-concave thm:unique-inflection rem:strip45-numerics`
+- §7 (`comparison`): `lem:endpoint-obstruction tab:comparison`
+- §8 (`formal`): `tab:lean`
+- §9 (`open`): `openp:onestrip openp:readingC openp:rank3 openp:strip34-signs openp:higher-strips`
+- App. A (`appendix-readingc`): `prop:readingC-reduction`
+Figures: `fig:locus fig:bifurcation`
 
-## Citation keys (bib agent fills; others cite only these)
+## Citation keys
 `goodstein1947 bennett1915 crespo2016 urban2018 urban2015 galidakis2007 mezo2017 corless2024
 corless1996 corless2002 bashirov2008 grossman1972 borges2004 nivanen2003 kaniadakis2002 naudts2002
 naudts2011 tsallis1988 kneser1950 kouznetsov2009 paulsen2017 trappmann2011 hooshmand2006
 dudko2013fatou dudko2013ev milnor2006 aczel1966 marichal2022 nixon2022 mphlee artin1964
-mathlib2020 lean4 krull1948 pringsheim`
-
-## Writing rules
-1. **No new mathematics.** Every theorem/proposition must be a statement already proved in
-   `theorems/*.md` (refereed) or certified in `lean/`; cite the source file in a `%` comment
-   above the statement. If the informal file has a hypothesis, the paper has it too.
-2. **Provenance honesty.** Known results are attributed; the "not new" list (§1 and §7) is
-   drawn from `literature/deformed_arithmetic_prior_art.md` §4 and checkpoint §111.
-3. **Reading C is open.** Never write that the one-strip characterization holds under full
-   analyticity; §3 states it as an open problem with the reduction.
-4. **Lean.** Where a statement is certified, add `\lean{Hyperops.Foo}` in a footnote or in §8's
-   table — not in the theorem statement itself.
-5. Prose: plain, declarative, no hype. Avoid "novel", "remarkable", "elegant". Use "we".
-6. Each section file compiles inside main.tex: balanced environments, labels from the registry,
-   `\cite` keys from the registry, `\eqref` for numbered equations (`\begin{equation}\label{eq:...}`).
-7. Length targets (pages): intro 3, prelim 4, char 7, nogo 5, selection 4, bifurcation 3,
-   comparison 3, formal 1.5, open 1.5.
-
-## Round-2 additions (see REVISION_PLAN.md)
-- Appendices: `sec:bifurcation` is Appendix A (after `\appendix`); `sec:app-readingc` is Appendix B
-  (file `sections/appendix-readingc.tex`). `openp:readingC` now lives in `sections/open.tex`.
-- New citation keys: `kuczma1978 dhombresger1978 kuczma1968 kcg1990 boas1954 bernsteindoetsch1915
-  gronwall1919 osgood1898 seeley1964`.
-- Notation: flow time `\tau` (§4); Tsallis index `\varsigma` (§7); Naudts' integration variable `v`;
-  multipliers `\lambda` in Appendix A are unrelated to the clock speeds of §4 (say so once).
+mathlib2020 lean4 krull1948 pringsheim kuczma1978 dhombresger1978 kuczma1968 kcg1990 boas1954
+bernsteindoetsch1915 gronwall1919 osgood1898 seeley1964 koenigs1884 szekeres1958 kuczma1965
+louderback-paper2`

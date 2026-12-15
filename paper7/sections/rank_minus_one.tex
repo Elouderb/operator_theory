@@ -1,0 +1,346 @@
+\section{Below rank zero: rank \texorpdfstring{$-1$}{-1}, Strip \texorpdfstring{$-1 \to 0$}{-1 to 0}, and the \texorpdfstring{$\max(a,b,4)$}{max(a,b,4)} resonant floor}\label{sec:rank-minus-one}
+
+Paper~1 \cite[Section~4]{louderback-paper1} established that descending one rung below addition splits Goodstein's iteration recursion \cite{goodstein1947} from Bennett's exponential conjugation \cite{bennett1915}, and that among translation-iterated transport laws the invariant $2\,[0]\,2 = 4$ uniquely selects base-$\sqrt{2}$ log-sum-exp $\lse_{h^*}(a,b) = h^*\ln(e^{a/h^*} + e^{b/h^*})$ with $h^* = 2/\ln 2$. Here we descend below rank~$0$ to rank~$-1$ and all negative ranks $r \in (-\infty, 0]$. The descent reveals three sharp phenomena: total collapse or impossibility of Goodstein iteration below rank~$0$, automatic-regularity uniqueness of the double-exponential Bennett rank~$-1$ law, and a surprising first-order phase transition in the bottom limit $\lim_{r\to-\infty} a\,[r]\,b$ at Euler's threshold $c = e^{1/e}$, producing a resonant floor $\max(a,b,4)$ at the forced base $c = \sqrt{2}$.
+
+\subsection{Why Goodstein iteration collapses below rank \texorpdfstring{$0$}{0}}
+
+At rank~$0$, descending to a rank~$-1$ operation $H_{-1}$ via Goodstein's recursion requires
+\begin{equation}\label{eq:G0}
+  H_0(a, b+1) = H_{-1}\bigl(a, H_0(a, b)\bigr).
+\end{equation}
+We show that \eqref{eq:G0} either collapses trivially or admits no solution at all for every standard rank-$0$ candidate.\footnote{The discrete obstructions of Propositions~\ref{prop:goodstein-collapse} and~\ref{prop:zer-no-goodstein} are machine-checked in \lean{Hyperops.Groups.RankMinusOne} as \lean{goodstein\_below\_zero\_collapse} and \lean{zer\_no\_goodstein\_pred}; see Table~\ref{tab:lean-rankm1}.}
+
+\begin{proposition}[Collapse of classical Goodstein below rank~$0$]\label{prop:goodstein-collapse}
+Let $H_0(a,b) = b+1$ on $X \times X$, where $X \in \{\N, \Z, \R\}$. If $H_{-1}\colon X \times X \to X$ satisfies \eqref{eq:G0} for all $a, b \in X$, then
+\[
+  H_{-1}(a, y) = y + 1 = H_0(a, y) \qquad \text{for all } a \in X \text{ and } y \in \im\bigl(H_0(a,\cdot)\bigr).
+\]
+Inductively, $H_{-n} = H_0$ on the image of $H_0$ for every $n \ge 1$.
+\end{proposition}
+
+\begin{proof}
+Substituting $H_0(a, b) = b + 1$ into \eqref{eq:G0} yields $b + 2 = H_{-1}(a, b + 1)$ for all $a, b \in X$. Writing $y = b + 1 \in \im(H_0(a,\cdot))$ gives $H_{-1}(a, y) = y + 1 = H_0(a, y)$, and the induction on $n$ is immediate.
+\end{proof}
+
+\begin{proposition}[Impossibility of Goodstein descent for zeration]\label{prop:zer-no-goodstein}
+Let $\zer\colon X \times X \to X$ ($X \in \{\N, \Z\}$) be the Rubtsov--Romerio zeration
+\[
+  \zer(a, b) := \begin{cases} a + 2, & a = b, \\ \max(a, b) + 1, & a \neq b. \end{cases}
+\]
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item For every fixed $a \in X$, there exists no function $H_{-1}(a, \cdot)\colon X \to X$ satisfying $\zer(a, b+1) = H_{-1}(a, \zer(a, b))$ for all $b \in X$.
+  \item Likewise, for $z_0(a, b) := \max(a, b) + 1$ on $X \in \{\N, \Z\}$, there exists no $H_{-1}(a, \cdot)$ satisfying \eqref{eq:G0} for any $a \ge 1$ (and for $a = 0$ on $\N$, $z_0(0,b) = b+1$ collapses by Proposition~\ref{prop:goodstein-collapse}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Fix $a \in X$ and suppose such $H_{-1}(a,\cdot)$ exists. Evaluating at $b = a$ gives $\zer(a, a) = a + 2$ and $\zer(a, a+1) = \max(a, a+1) + 1 = a + 2$, forcing $H_{-1}(a, a+2) = a + 2$. Evaluating at $b = a + 1$ gives $\zer(a, a+1) = a + 2$ and $\zer(a, a+2) = a + 3$, forcing $H_{-1}(a, a+2) = a + 3$. Hence $a + 2 = a + 3$, a contradiction.
+
+(ii) For $a \ge 1$, comparing $b = a - 1$ and $b = a$ gives $z_0(a, a-1) = z_0(a, a) = a + 1$ while $z_0(a, a+1) = a + 2$, forcing $a + 1 = H_{-1}(a, a+1) = a + 2$, a contradiction.
+\end{proof}
+
+\begin{theorem}[No transport law Goodstein-iterates to $\lse_h$]\label{thm:no-lse-goodstein}
+Let $h \in \R \setminus \{0\}$ and $\lse_h(a,b) = h\ln(e^{a/h} + e^{b/h})$. Consider the Goodstein recursion \eqref{eq:G0} for $H_0 = \lse_h$ and a transport law $H_{-1} = A_\Psi$ of an injective generator $\Psi\colon \R \to \R$, which in $\Psi$-coordinates reads
+\begin{equation}\label{eq:lse-goodstein}
+  \Psi\bigl(\lse_h(a, n+1)\bigr) = \Psi(a) + \Psi\bigl(\lse_h(a, n)\bigr) \qquad \forall a \in \R,\ n \in \N.
+\end{equation}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(General $h \neq 0$, continuous or monotone $\Psi$.)} There exists no continuous injective (equivalently, strictly monotone) function $\Psi\colon \R \to \R$ satisfying \eqref{eq:lse-goodstein}.
+  \item \textup{(Forced base $h = h^* = 2/\ln 2$, no regularity assumed.)} There exists no injective function $\Psi\colon \R \to \R$ whatsoever (continuous or not) satisfying \eqref{eq:lse-goodstein} at $h = h^*$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $k := e^{1/h} \in \Rpos \setminus \{1\}$ and $g(x) := \Psi(h\ln x)$ for $x \in \Rpos$. Because $x \mapsto h\ln x$ is a homeomorphism $\Rpos \to \R$, $g$ is injective (and strictly monotone iff $\Psi$ is). Substituting $x = e^{a/h} > 0$, equation \eqref{eq:lse-goodstein} becomes
+\begin{equation}\label{eq:g-shift-diff}
+  g(x + k^{n+1}) - g(x + k^n) = g(x) \qquad \forall x > 0,\ n \in \N.
+\end{equation}
+Telescoping \eqref{eq:g-shift-diff} over $n = 0, 1, \dots, m - 1$ gives, for every $x > 0$ and every integer $m \ge 0$,
+\begin{equation}\label{eq:g-telescoped}
+  g(x + k^m) = g(x + 1) + m\,g(x).
+\end{equation}
+
+(i) Suppose $\Psi$ is continuous and injective; by the intermediate value theorem, $g$ is strictly monotone on $\Rpos$. Replacing $\Psi$ by $-\Psi$ if necessary, assume $g$ is strictly increasing.
+\begin{itemize}[leftmargin=1.8em,topsep=2pt]
+  \item If $h > 0$ ($k > 1$), then $x + k > x + 1$, so \eqref{eq:g-shift-diff} at $n = 0$ gives $g(x) = g(x+k) - g(x+1) > 0$ for every $x > 0$. Applying \eqref{eq:g-telescoped} twice at any $m \ge 1$ yields
+  \[
+    g(x + 2k^m) = g(x + k^m + 1) + m\,g(x + k^m) > g(x + k^m) + m\bigl(g(x+1) + m\,g(x)\bigr) > m^2 g(x).
+  \]
+  Fix an integer $d \ge 1$ with $k^d > 2$, so $2k^m < k^{m+d}$ for every $m \ge 1$. Monotonicity and \eqref{eq:g-telescoped} give
+  \[
+    m^2 g(x) < g(x + 2k^m) < g(x + k^{m+d}) = g(x+1) + (m+d)g(x) \qquad \forall m \ge 1.
+  \]
+  Dividing by $m^2$ and letting $m \to \infty$ forces $g(x) \le 0$, contradicting $g(x) > 0$.
+  \item If $h < 0$ ($0 < k < 1$), then $x + k < x + 1$, so \eqref{eq:g-shift-diff} at $n = 0$ gives $g(x) < 0$. By monotonicity, $g(x) < g(x + k^m) = g(x+1) + m\,g(x) \to -\infty$ as $m \to \infty$, a contradiction.
+\end{itemize}
+
+(ii) At $h = h^* = 2/\ln 2$, we have $k = \sqrt{2}$, so $k^2 = 2$ and $k^4 = 4$. Write $(T_\delta f)(x) := f(x + \delta)$ on functions $\Rpos \to \R$. Equation \eqref{eq:g-telescoped} reads $T_{k^m} g = (T_1 + m I)g$ for all $m \in \N$. At $m = 2$, $T_2 g = T_1^2 g = (T_1 + 2I)g$. At $m = 4$, on one hand $T_4 g = (T_1 + 4I)g$; on the other hand, since $T_4 = T_2^2$ and shifts commute with scalars,
+\[
+  T_4 g = T_2\bigl((T_1 + 2I)g\bigr) = (T_1 + 2I)^2 g = (T_1^2 + 4T_1 + 4I)g = (5T_1 + 6I)g.
+\]
+Subtracting yields $(4T_1 + 2I)g = 0$, i.e.\ $T_1 g = -\frac12 g$. Substituting back into $T_1^2 g = (T_1 + 2I)g$ gives $\frac14 g = \frac32 g$, forcing $g \equiv 0$ and contradicting injectivity.
+\end{proof}
+
+\begin{remark}[Sharpness of regularity for transcendental $k = e^{1/h}$]\label{rem:hamel-sharpness}
+Dropping continuity/monotonicity in Theorem~\ref{thm:no-lse-goodstein}(i) genuinely admits wild Hamel-basis solutions whenever $k = e^{1/h}$ is transcendental (e.g.\ $h = 1$, $k = e$). In that case $\{k^m : m \ge 0\}$ is $\Z$-linearly independent, so $G := \Z[k] \subset \R$ is free abelian on $\{k^m\}$. Choosing a transcendental real $r > 0$ (so $\{r + m : m \ge 0\}$ is multiplicatively independent over $\Z$ by unique factorization in $\Q[X]$) and coset representatives $\{x_\alpha\}$ of $\R/G$ with scalars $c_\alpha > 0$ in distinct cosets of $\langle r + m : m \ge 0 \rangle_{\mathrm{mult}} \subset \Rpos$, the map $g(x_\alpha + \sum_{m \ge 0} n_m k^m) := c_\alpha \prod_{m \ge 0} (r + m)^{n_m}$ is injective on $\Rpos$ and satisfies \eqref{eq:g-shift-diff} identically. Thus the unconditional collapse of Theorem~\ref{thm:no-lse-goodstein}(ii) is an arithmetic consequence of $k = \sqrt{2}$ being algebraic.
+\end{remark}
+
+\subsection{Automatic-regularity uniqueness via \texorpdfstring{$\lse_h$}{lse\_h}-shifts}
+
+In Paper~1 \cite[Theorem~4.2]{louderback-paper1}, asking the continuous iterate $M_\Psi(a,b) = \Psi^{-1}(b\Psi(a))$ to be an additive shift $a + f(b)$ forced $\lse_h$ (requiring continuity/measurability of $f$ to solve Cauchy's equation). One rung lower, asking $M_\Psi(a,b)$ to be an $\lse_h$-shift forces the double-exponential rank~$-1$ law \emph{without any regularity hypothesis whatsoever}.
+
+\begin{theorem}[$\lse_h$-shift uniqueness with automatic regularity]\label{thm:lse-shift-unique}
+Let $h \in \R \setminus \{0\}$, let $\Psi\colon \R \to \R$ be injective, and let $f\colon (1, \infty) \to \R$ satisfy
+\begin{equation}\label{eq:lse-shift-eq}
+  \Psi\bigl(\lse_h(a, f(b))\bigr) = b\,\Psi(a) \qquad \forall a \in \R,\ b > 1.
+\end{equation}
+\textup{(}The value $b = 1$ is excluded because $\lse_h$ has no neutral element in $\R$.\textup{)}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item There exist unique constants $c > 0$ and $C \in \R \setminus \{0\}$ such that
+    \[
+      f(b) = h\ln(c\ln b) \quad (b > 1), \qquad \Psi(x) = C\exp\!\left(\frac{e^{x/h}}{c}\right) \quad (x \in \R).
+    \]
+  \item The induced transport law is uniquely the double-exponential conjugate
+    \[
+      A_\Psi(a, b) = h\ln\!\left(c\ln\!\left(\exp\!\frac{e^{a/h}}{c} + \exp\!\frac{e^{b/h}}{c}\right)\right), \qquad a, b \in \R.
+    \]
+  \item When $h = h^* = 2/\ln 2$ (forced by $2\,[0]\,2 = 4$), the single condition $A_\Psi(2, 2) = 4$ holds if and only if $c = h^*$, selecting uniquely the base-$\sqrt{2}$ Bennett rank~$-1$ operation
+    \begin{equation}\label{eq:rank-m1-sqrt2}
+      a\,[-1]\,b = \log_{\sqrt{2}}\log_{\sqrt{2}}\!\left((\sqrt{2})^{(\sqrt{2})^a} + (\sqrt{2})^{(\sqrt{2})^b}\right).
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Set $g(u) := \Psi(h\ln u)$ on $\Rpos$ (injective) and $\phi(b) := e^{f(b)/h} > 0$ on $(1,\infty)$. Then \eqref{eq:lse-shift-eq} becomes $g(u + \phi(b)) = b\,g(u)$ for all $u > 0$ and $b > 1$. For any $b, d > 1$, applying this twice gives
+\[
+  g\bigl(u + \phi(b) + \phi(d)\bigr) = d\,g\bigl(u + \phi(b)\bigr) = bd\,g(u) = g\bigl(u + \phi(bd)\bigr),
+\]
+so injectivity of $g$ yields $\phi(bd) = \phi(b) + \phi(d)$ for all $b, d > 1$. Setting $\psi(t) := \phi(e^t)$ for $t > 0$, we obtain $\psi(s + t) = \psi(s) + \psi(t)$ together with automatic strict positivity $\psi(t) > 0$ for all $t > 0$. Therefore, for $0 < s < t$, $\psi(t) = \psi(s) + \psi(t-s) > \psi(s)$, so $\psi$ is automatically strictly increasing on $\Rpos$. Rational homogeneity $\psi(q) = q\psi(1)$ ($q \in \Q_{>0}$) and monotonicity force $\psi(t) = ct$ with $c := \psi(1) > 0$ \cite[\S 2.1]{aczel1966}, whence $\phi(b) = c\ln b$ and $f(b) = h\ln(c\ln b)$.
+
+Now for $u > 1$, taking $b = e^{(u-1)/c} > 1$ gives $g(u) = g(1 + c\ln b) = b\,g(1) = C e^{u/c}$ with $C := e^{-1/c}g(1)$. For $0 < u \le 1$, taking $b = e^{(2-u)/c} > 1$ gives $C e^{2/c} = g(2) = g(u + c\ln b) = e^{(2-u)/c} g(u)$, so $g(u) = C e^{u/c}$ on all of $\Rpos$, with $C \neq 0$ by injectivity. Undoing $u = e^{x/h}$ yields $\Psi(x) = C\exp(e^{x/h}/c)$.
+
+(ii) Scaling $\Psi$ by $C \neq 0$ leaves $A_\Psi$ invariant, yielding the stated formula.
+
+(iii) At $h = h^* = 2/\ln 2$, we have $e^{2/h^*} = 2$ and $4 = h^*\ln 4$, so
+\[
+  A_\Psi(2, 2) = h^*\ln\!\bigl(c\ln(2 e^{2/c})\bigr) = h^*\ln(2 + c\ln 2),
+\]
+which equals $4$ iff $2 + c\ln 2 = 4 \iff c = 2/\ln 2 = h^*$, producing \eqref{eq:rank-m1-sqrt2}.
+\end{proof}
+
+\subsection{Base-\texorpdfstring{$\sqrt{2}$}{sqrt(2)} negative ranks and the semigroup Strip \texorpdfstring{$-1 \to 0$}{-1 to 0}}
+
+Set $h^* := 2/\ln 2$, $E(x) := (\sqrt{2})^x = e^{x/h^*}$, and $E^{-1}(y) := \log_{\sqrt{2}} y = h^*\ln y$. Recall from \cite[Section~4]{louderback-paper1} that $E\colon \R \xrightarrow{\sim} \Rpos$ fixes both $2$ and $4$. Define the base-$\sqrt{2}$ exponential tower sequence $t_0 := 0$, $t_{k+1} := E(t_k)$, so $t_1 = 1$, $t_2 = \sqrt{2}$, $t_3 = (\sqrt{2})^{\sqrt{2}}$, and $t_k \uparrow 2^-$. For each $n \ge 0$, $E^{\circ(n+1)}\colon \R \xrightarrow{\sim} (t_n, \infty)$ is a real-analytic increasing bijection, and we define the negative integer rungs by
+\begin{equation}\label{eq:opneg-def}
+  a\,[-n]\,b := E^{\circ(-n-1)}\!\bigl(E^{\circ(n+1)}(a) + E^{\circ(n+1)}(b)\bigr) \qquad (a, b \in \R,\ n \ge 0).
+\end{equation}
+
+\begin{theorem}[Algebraic and image structure of {$a\,[-n]\,b$}]\label{thm:rank-minus-one-struct}
+% Lean: opNeg_comm, opNeg_assoc, opNeg_one_diag, opNeg_one_gt_inf, opNeg_sqrt2_two_two
+For every integer $n \ge 0$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item $a\,[-n]\,b$ is globally defined and real-analytic on all of $\R^2$, commutative, associative, strictly increasing in both arguments, and cancellative, with ordered semigroup isomorphism
+    \[
+      E^{\circ(n+1)}\colon (\R, [-n]) \xrightarrow{\;\sim\;} \bigl((t_n, \infty), +\bigr).
+    \]
+    In particular, $(\R, [-1]) \cong ((1, \infty), +)$.
+  \item For every $n \ge 1$, the exact image of $[-n]$ on $\R^2$ is $\im([-n]) = (m_n, \infty)$, where $m_n := E^{\circ(-n-1)}(2t_n) = \lim_{a,b\to-\infty} a\,[-n]\,b$. At $n = 1$, $m_1 = 2$, so $\im([-1]) = (2, \infty)$ and $a\,[-1]\,b > \max(a, b, 2)$ for all $a, b \in \R$. Consequently, $(\R, [-n])$ has no neutral element and no inverses for any $n \ge 0$.
+  \item On the diagonal, $a\,[-1]\,a = \log_{\sqrt{2}}((\sqrt{2})^a + 2)$ for every $a \in \R$, so $a\,[-1]\,a - a = \frac{4}{\ln 2} 2^{-a/2} + O(2^{-a}) \to 0^+$ as $a \to +\infty$ and $a\,[-1]\,a \to 2^+$ as $a \to -\infty$. Moreover, $2\,[-n]\,2 = 4$ for every $n \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $t_n \ge 0$, the ray $(t_n, \infty)$ is closed under addition: $u, v > t_n \implies u + v > 2t_n \ge t_n$, which lies in $\operatorname{dom}(E^{\circ(-n-1)})$. Thus $E^{\circ(n+1)}$ transports $((t_n,\infty), +)$ onto $(\R, [-n])$ real-analytically.
+
+(ii) The sumset $(t_n,\infty) + (t_n,\infty) = (2t_n, \infty)$ maps under $E^{\circ(-n-1)}$ onto $(m_n, \infty)$. At $n = 1$, $t_1 = 1$ gives $2t_1 = 2$ and $m_1 = E^{\circ(-2)}(2) = 2$. Because $E^{\circ 2}(a) + E^{\circ 2}(b) > \max(E^{\circ 2}(a), E^{\circ 2}(b), 2)$, applying $E^{\circ(-2)}$ yields $a\,[-1]\,b > \max(a, b, 2)$, ruling out any neutral element (and similarly $a\,[-n]\,b > a$ for all $n \ge 0$).
+
+(iii) Evaluating at $b = a$ gives $a\,[-1]\,a = E^{\circ(-2)}(2 E^{\circ 2}(a)) = E^{-1}((\sqrt{2})^a + 2) = \log_{\sqrt{2}}((\sqrt{2})^a + 2)$, and expanding $\log_{\sqrt{2}}(1 + 2\cdot 2^{-a/2})$ gives the asymptotic rate. Since $E^{\circ k}(2) = 2$ and $E^{\circ k}(4) = 4$ for all $k \ge 0$, $2\,[-n]\,2 = E^{\circ(-n-1)}(2+2) = 4$.
+\end{proof}
+
+Now conjugate Construction~A's pencil $\Phiq(x) = (1-q)x + q\ln x$ by $E^{\circ(n+1)}$ ($n \ge 1$, $q \in [0,1]$, rank $r = -n + q$):
+\begin{equation}\label{eq:phi-neg-n}
+  \Phi_q^{(-n)}(x) := \Phiq\bigl(E^{\circ(n+1)}(x)\bigr) = (1-q)\,E^{\circ(n+1)}(x) + \frac{q}{h^*}\,E^{\circ n}(x), \qquad x \in \R,
+\end{equation}
+and set
+\[
+  A_q^{(-n)}(a,b) := \bigl(\Phi_q^{(-n)}\bigr)^{-1}\!\bigl(\Phi_q^{(-n)}(a) + \Phi_q^{(-n)}(b)\bigr) = E^{\circ(-n-1)}\!\Bigl(\Aq\bigl(E^{\circ(n+1)}(a), E^{\circ(n+1)}(b)\bigr)\Bigr).
+\]
+
+\begin{theorem}[Strip $-1 \to 0$, higher negative strips, and the $r = 0$ junction]\label{thm:strip-m1-0}
+Let $n \ge 1$ and $q \in [0, 1]$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Closed form and semigroup structure --- no group on $\R$.)} For $q \in (0,1)$ ($\alq = (1-q)/q$), $A_q^{(-n)}$ is globally defined and real-analytic on $\R^2$ with
+    \begin{multline*}
+      A_q^{(-n)}(a, b) = E^{\circ(-n-1)}\!\Biggl[\frac{1}{\alq}\,\W\!\biggl(\alq\,E^{\circ(n+1)}(a)E^{\circ(n+1)}(b)\\
+      \times \exp\!\Bigl(\alq\bigl(E^{\circ(n+1)}(a) + E^{\circ(n+1)}(b)\bigr)\Bigr)\biggr)\Biggr],
+    \end{multline*}
+    endpoints $A_0^{(-n)}(a,b) = a\,[-n]\,b$ and $A_1^{(-n)}(a,b) = a\,[-(n-1)]\,b$, and exact image $(E^{\circ(-n-1)}(\Aq(t_n, t_n)), \infty)$. In contrast to Strip~$0 \to 1$ (which is a group on $\R$ for $q \in (0,1]$ \cite[Theorem~4.3]{louderback-paper1}), $\im(\Phi_q^{(-n)}) = (\Phiq(t_n), \infty)$ with $\Phiq(t_n) > 0$ for all $n \ge 1$ and $q \in [0,1)$, so $(\R, A_q^{(-n)}) \cong ((\Phiq(t_n), \infty), +)$ is a cancellative abelian \emph{semigroup without identity} for every $q \in [0,1]$. On Strip~$-1 \to 0$, the image infimum $E^{\circ(-2)}(\Aq(1,1))$ decreases continuously from $2$ (at $q = 0$) through $0$ (at $q_0 = \frac{2-\sqrt{2}}{2-\sqrt{2}+\ln\sqrt{2}} \approx 0.628284$) to $-\infty$ (as $q \uparrow 1$).
+  \item \textup{(Shrinking degeneracy loci and $2\,[r]\,2 = 4$ on $(-\infty, 4]$.)} Let $\mathcal{L}_{-n} := \{(a,b) \in \R^2 : a\,[-n]\,b = a\,[-(n-1)]\,b\}$. Then $(E^{\circ(n+1)}, E^{\circ(n+1)})$ maps $\mathcal{L}_{-n}$ bijectively onto $\lociA \cap (t_n, \infty)^2$. For $n = 1$ ($t_1 = 1$), $\mathcal{L}_{-1}$ is in bijection with all of $\lociA$, given by $(\sqrt{2})^{-\sqrt{2}^a} + (\sqrt{2})^{-\sqrt{2}^b} = 1$; for $n \ge 2$, $\mathcal{L}_{-n}$ corresponds to the bounded arc $\{(u, u/(u-1)) : t_n < u < t_n/(t_n-1)\}$, which shrinks monotonically to $\{(2,2)\}$ as $n \to \infty$. On every $\mathcal{L}_{-n}$, $A_q^{(-n)}(a,b) = a\,[-(n-1)]\,b$ for all $q \in [0,1]$; in particular $2\,[r]\,2 = 4$ holds for all $r \in (-\infty, 4]$.
+  \item \textup{(Characterization transfer with $-\infty$ boundary germ.)} Let $\Psi\colon \R \to \R$ be real-analytic and assume that $\Phi := \Psi \circ E^{\circ(-2)}\colon (1,\infty) \to \R$ extends real-analytically to a neighborhood of $[1, \infty)$ (equivalently, $\Psi$ admits a real-analytic germ at $-\infty$ in the coordinate $z = E(a) = (\sqrt{2})^a$). If $\Psi(a) + \Psi(b) = \Psi(a\,[0]\,b)$ for all $(a,b) \in \mathcal{L}_{-1}$ and $b\,\Psi(a) = \Psi(E^{\circ(-2)}(b\,E^{\circ 2}(a)))$ whenever $(E^{\circ 2}(a), b) \in \lociB$, then $\Psi(x) = A\,(\sqrt{2})^{(\sqrt{2})^x} + B\,(\sqrt{2})^x$ for constants $A, B \in \R$.
+  \item \textup{(The junction at $r = 0$.)} Both Strip~$-1 \to 0$ and Strip~$0 \to 1$ occupy the binary transport slot $A_\Psi$, so there is no associative-vs.-scalar rank-flow obstruction at $r = 0$. However, $E^{\circ 2}$, $E$, and $\mathrm{id}$ are linearly independent on $\R$, so $\operatorname{span}\{E^{\circ 2}, E\} \cap \operatorname{span}\{E, \mathrm{id}\} = \operatorname{span}\{E\}$ produces a chordal kink in generator space, and the algebraic structure jumps from semigroup ($r \le 0$) to group ($r > 0$) as the Strip~$0 \to 1$ identity $e_q^{(0)} = \log_{\sqrt{2}}(\eq)$ escapes to $-\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $n \ge 1$, $t_n \ge 1$, so $\Phiq(t_n) = (1-q)t_n + q\ln t_n > 0$ for all $q \in [0,1)$ (and $\Phi_1(t_1) = 0$). Whenever $u, v > t_n$, $\Phiq(u) + \Phiq(v) > 2\Phiq(t_n) \ge \Phiq(t_n)$, so $\Aq(u,v) > \Aq(t_n, t_n) > t_n$. Conjugating Construction~A's closed form \cite[Theorem~2.1]{louderback-paper1} by $E^{\circ(n+1)}$ gives the Lambert-$\W$ formula and exact image $(E^{\circ(-n-1)}(\Aq(t_n, t_n)), \infty)$. Since $0 \notin (\Phiq(t_n), \infty)$, no neutral element exists on $\R$. At $n = 1$, $E^{\circ(-2)}(\Aq(1,1)) = 0 \iff \Aq(1,1) = \sqrt{2}$; Paper~1's rational rank inverse \cite[Proposition~2.4]{louderback-paper1} gives $q_0 = \frac{1+1-\sqrt{2}}{1+1-\sqrt{2}+\ln(\sqrt{2}/1)} = \frac{2-\sqrt{2}}{2-\sqrt{2}+\ln\sqrt{2}}$.
+
+(ii) Setting $u = E^{\circ(n+1)}(a) > t_n$ and $v = E^{\circ(n+1)}(b) > t_n$, we have $a\,[-n]\,b = a\,[-(n-1)]\,b \iff E^{\circ(-n-1)}(u+v) = E^{\circ(-n)}(E^{-1}(u)+E^{-1}(v)) \iff u + v = E(E^{-1}(u)+E^{-1}(v)) = uv$, because $E$ is a homomorphism $(\R,+) \to (\Rpos,\times)$. Since $\lociA \subset (1,\infty)^2$, $\mathcal{L}_{-1}$ maps bijectively onto $\lociA$, while for $n \ge 2$ the condition $u > t_n$ and $u/(u-1) > t_n$ cuts out $t_n < u < t_n/(t_n-1)$, shrinking to $\{2\}$ as $t_n \uparrow 2^-$. Invariance of $A_q^{(-n)}$ on $\mathcal{L}_{-n}$ follows from $\Phiq(u)+\Phiq(v) = \Phiq(uv)$ on $\lociA$, and $(2,2) \in \mathcal{L}_{-n}$ gives $A_q^{(-n)}(2,2) = 4$. Combining with \cite[Theorem~4.3 and Corollary~2.6]{louderback-paper1} extends $2\,[r]\,2 = 4$ to $(-\infty, 4]$.
+
+(iii) Every $(u,v) \in \lociA$ satisfies $u, v, uv > 1$, and every $(u,b) \in \lociB$ satisfies $u = b^{1/(b-1)} > 1$ and $ub = u^b > 1$ (since $\frac{\ln b}{b-1} > 0$ for all $b \in \Rpos \setminus \{1\}$). Thus under $u = E^{\circ 2}(a) \in (1,\infty)$, the two hypotheses on $\Psi$ are equivalent to $\Phi = \Psi \circ E^{\circ(-2)}$ satisfying (F1) and (F2) of \cite{louderback-paper1} on $(1,\infty)$. Because Paper~1's characterization theorem \cite[Theorem~3.2]{louderback-paper1} uses real-analyticity of $\Phi$ on a neighborhood of $[1,\infty)$, we obtain $\Phi(u) = Au + B_0\ln u$ on $[1,\infty)$, hence $\Psi(x) = A\,E^{\circ 2}(x) + B\,E(x)$ with $B = B_0/h^*$. Note that $E^{\circ 2}(a) = (\sqrt{2})^{z} = 1 + \frac{\ln 2}{2}z + \cdots$ is a local biholomorphism between $z = 0$ and $u = 1$.
+
+(iv) If $c_1 E^{\circ 2}(x) + c_2 E(x) + c_3 x \equiv 0$, dividing successively by $E^{\circ 2}(x)$, $E(x)$, and $x$ as $x \to +\infty$ forces $c_1 = c_2 = c_3 = 0$, proving linear independence and the generator-space kink.
+\end{proof}
+
+\subsection{The surprise bottom limit \texorpdfstring{$\max(a,b,4)$}{max(a,b,4)} and the sharp phase transition at \texorpdfstring{$c = e^{1/e}$}{c = e\^{}(1/e)}}
+
+We now compute the bottom limit $a\,[-\infty]\,b := \lim_{n\to\infty} a\,[-n]\,b$ (and $\lim_{r\to-\infty} a\,[r]\,b$). Contrary to naive expectation from the tropical limit of $\lse_h$, the base-$\sqrt{2}$ ladder does \emph{not} converge to $\max(a,b)$ on $\R^2$: the fixed points $2$ and $4$ of $E(x) = (\sqrt{2})^x$ trap every pair below $4$ at the resonant floor $4$.
+
+\begin{theorem}[Base-$\sqrt{2}$ bottom limit: $\max(a,b,4)$ and resonant acceleration]\label{thm:bottom-limit-sqrt2}
+% Lean: tendsto_opNeg_sqrt2
+In base $\sqrt{2}$, write $a\,[r]\,b := A_q^{(-n)}(a,b)$ for $r = -n + q$ ($n \ge 1$, $q \in [0,1]$).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Global bottom limit.)} For every $(a, b) \in \R^2$,
+    \begin{equation}\label{eq:bottom-sqrt2}
+      \lim_{n\to\infty} a\,[-n]\,b \;=\; \lim_{r\to-\infty} a\,[r]\,b \;=\; \max(a, b, 4).
+    \end{equation}
+  \item \textup{(Exact convergence rates.)} Let $\lambda_1 := E'(2) = \ln 2$ and $\mu_2 := (E^{-1})'(4) = (2\ln 2)^{-1}$, and let $\psi_2\colon (-\infty, 4) \to \R$ and $\psi_4\colon (2, \infty) \to \R$ be the normalized Koenigs coordinates \cite{koenigs1884,milnor2006} of $E$ at $2$ ($\psi_2(2)=0$, $\psi_2'(2)=1$, $\psi_2(E(x)) = \lambda_1\psi_2(x)$) and of $E^{-1}$ at $4$ ($\psi_4(4)=0$, $\psi_4'(4)=1$, $\psi_4(E^{-1}(y)) = \mu_2\psi_4(y)$). Then:
+    \begin{itemize}[leftmargin=1.5em,topsep=2pt]
+      \item \emph{Region $a, b < 4$ (resonant acceleration):} whenever $\psi_2(a) + \psi_2(b) \neq 0$,
+        \[
+          a\,[-n]\,b - 4 = \frac{\psi_2(a) + \psi_2(b)}{2^{n+1}}\bigl(1 + o(1)\bigr) \qquad (n \to \infty),
+        \]
+        because $\lambda_1\mu_2 = (\ln 2)(2\ln 2)^{-1} = \frac12$. In particular $a\,[-n]\,b \uparrow 4^-$ for $a,b < 2$, $2\,[-n]\,2 \equiv 4$, and $a\,[-n]\,b \downarrow 4^+$ for $2 < a,b < 4$.
+      \item \emph{Boundary $\max(a,b) = 4$:} $a\,[-n]\,b - 4 \sim \psi_4(L)\,(2\ln 2)^{-(n+1)}$ with $L = 6$ if $\min(a,b) < 4$ and $L = 8$ if $a = b = 4$.
+      \item \emph{Region $\max(a,b) > 4$:} $a\,[-n]\,b \downarrow \max(a,b)$ super-exponentially.
+    \end{itemize}
+  \item \textup{(Image infima and algebraic structure.)} The image infima satisfy $m_n \uparrow 4^-$ with $4 - m_n \sim (-\psi_2(0)/\ln 2)\,2^{-n}$. The limit law $\max(a,b,4)$ is commutative, associative, monotone, satisfies $2\,[-\infty]\,2 = 4$, is idempotent on $[4,\infty)$ with neutral element $4$ there, and is a fixed point of $E$-conjugation: $E^{-1}(\max(E(a), E(b), 4)) = \max(a,b,4)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $k := n + 1$ and $S_k := E^{\circ k}(a) + E^{\circ k}(b)$, so $a\,[-n]\,b = E^{\circ(-k)}(S_k)$. Since $E$ is strictly convex on $\R$ with $E(2) = 2$ and $E(4) = 4$, we have $E(x) > x$ on $(-\infty, 2) \cup (4, \infty)$ and $E(x) < x$ on $(2, 4)$. Consequently, $E^{\circ k}(x) \to 2$ for every $x < 4$, $E^{\circ k}(4) = 4$, and $E^{\circ k}(x) \uparrow +\infty$ for every $x > 4$. Symmetrically, on $(2,\infty)$ the inverse $E^{-1}$ has $4$ as its unique globally attracting fixed point: $E^{\circ(-k)}(y) \to 4$ for every $y > 2$.
+
+\emph{Case 1 ($a, b < 4$).} We have $S_k \to 2 + 2 = 4$, so $3 < S_k < 5$ for all sufficiently large $k$. Monotonicity of $E^{\circ(-k)}$ on $(2,\infty)$ gives $E^{\circ(-k)}(3) < E^{\circ(-k)}(S_k) < E^{\circ(-k)}(5)$, and both bounds tend to $4$, so $a\,[-n]\,b \to 4$. For the rate, Koenigs linearization at $2$ gives $E^{\circ k}(a) - 2 = \psi_2(a)\lambda_1^k + O(\lambda_1^{2k})$ and similarly for $b$, so $\varepsilon_k := S_k - 4 = (\psi_2(a) + \psi_2(b))\lambda_1^k + O(\lambda_1^{2k})$. Applying $\psi_4$ (where $\psi_4(4+\varepsilon) = \varepsilon + O(\varepsilon^2)$) gives
+\[
+  \psi_4\bigl(E^{\circ(-k)}(4 + \varepsilon_k)\bigr) = \mu_2^k\psi_4(4 + \varepsilon_k) = \bigl(\psi_2(a) + \psi_2(b)\bigr)(\lambda_1\mu_2)^k + O\bigl((\lambda_1^2\mu_2)^k\bigr).
+\]
+Since $\lambda_1\mu_2 = \frac12$ and $\psi_4^{-1}(w) = 4 + w + O(w^2)$, this proves $a\,[-n]\,b - 4 = (\psi_2(a)+\psi_2(b))\,2^{-(n+1)}(1 + o(1))$.
+
+\emph{Case 2 ($\max(a,b) = 4$).} Assume $a = 4 \ge b$. Then $S_k \to L \in \{6, 8\}$ (according as $b < 4$ or $b = 4$), so $S_k \in [5, 9] \subset (2,\infty)$ for large $k$; the squeeze theorem gives $E^{\circ(-k)}(S_k) \to 4$, and $\psi_4(E^{\circ(-k)}(S_k)) = \mu_2^k \psi_4(S_k) \sim \psi_4(L)\mu_2^k$ gives the exact rate.
+
+\emph{Case 3 ($\max(a,b) > 4$).} Assume $a \ge b$ and $a > 4$. Put $x_k := E^{\circ k}(a)$, $y_k := E^{\circ k}(b)$, and for any $\varepsilon > 0$ put $z_k := E^{\circ k}(a + \varepsilon)$. Then $x_k < S_k \le 2x_k$. Because $z_j > x_j > 4$ and $E'$ is increasing, the mean value theorem gives $z_{j+1} - x_{j+1} \ge E'(4)(z_j - x_j) = (2\ln 2)(z_j - x_j)$. Since $2\ln 2 > 1$, $z_k - x_k \ge (2\ln 2)^k\varepsilon \to +\infty$, whence $z_{k+1}/x_{k+1} = (\sqrt{2})^{z_k - x_k} \to +\infty$. Thus $2x_k \le z_k$ for all sufficiently large $k$, and applying $E^{\circ(-k)}$ yields $a < a\,[-n]\,b \le a + \varepsilon$. Since $\varepsilon > 0$ is arbitrary, $a\,[-n]\,b \to a = \max(a,b)$.
+
+\emph{Continuous limit $r \to -\infty$.} For any $u, v > 0$ and $q \in [0,1]$, $\Phiq(u) + \Phiq(v) = (1-q)(u+v) + q\ln(uv)$ lies between $\Phiq(\min(u+v, uv))$ and $\Phiq(\max(u+v, uv))$, so $\min(u+v, uv) \le \Aq(u,v) \le \max(u+v, uv)$. Conjugating by $E^{\circ(n+1)}$ yields the universal strip sandwich
+\begin{equation}\label{eq:neg-strip-sandwich}
+  \min\bigl(a\,[-n]\,b,\, a\,[-(n-1)]\,b\bigr) \;\le\; A_q^{(-n)}(a, b) \;\le\; \max\bigl(a\,[-n]\,b,\, a\,[-(n-1)]\,b\bigr),
+\end{equation}
+forcing $\lim_{r\to-\infty} a\,[r]\,b = \max(a,b,4)$.
+
+\emph{Image infima and algebra.} Since $t_n = E^{\circ n}(0)$, we have $4 - 2t_n = (-2\psi_2(0))\lambda_1^n(1+o(1))$, so $4 - m_n = 4 - E^{\circ(-n-1)}(2t_n) \sim (-2\psi_2(0))\lambda_1^n\mu_2^{n+1} = (-\psi_2(0)/\ln 2)\,2^{-n}$. Algebraic properties and $E$-invariance of $\max(a,b,4)$ are immediate from $E(4) = 4$.
+\end{proof}
+
+Now drop the axiom $2\,[r]\,2 = 4$ and let $E_c(x) := c^x$ for $c > 0$, $c \neq 1$, with $a\,[-n]_c\,b := E_c^{\circ(-n-1)}(E_c^{\circ(n+1)}(a) + E_c^{\circ(n+1)}(b))$.
+
+\begin{proposition}[General base $c$: domain, image, and standalone uniqueness of $\sqrt{2}$]\label{prop:general-base-domain}
+% Lean: opNeg_one_two_two_iff_sqrt2
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item $a\,[-1]_c\,b$ is globally defined on $\R^2$ if and only if $c > 1$. \textup{(}When $0 < c < 1$, the image $E_c^{\circ 2}(\R) = (0,1)$ is not closed under addition.\textup{)}
+  \item For every $c > 1$ and $n \ge 0$, setting $t_0(c) = 0$ and $t_{k+1}(c) = c^{t_k(c)}$, $a\,[-n]_c\,b$ is globally defined and real-analytic on $\R^2$ with $(\R, [-n]_c) \cong ((t_n(c), \infty), +)$ and exact image $(m_n(c), \infty)$ where $m_n(c) := E_c^{\circ(-n-1)}(2t_n(c))$. At $n = 1$, $\im([-1]_c) = (\log_c\log_c 2, \infty)$ and $a\,[-1]_c\,a = \log_c(c^a + \log_c 2)$.
+  \item Among all bases $c > 1$, $2\,[-1]_c\,2 = 4$ holds if and only if $c = \sqrt{2}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i)--(ii) For $c > 1$, $E_c^{\circ(n+1)}(\R) = (t_n(c), \infty)$ with $t_n(c) \ge 0$ is closed under addition; for $0 < c < 1$, $E_c(\R) = \Rpos$ gives $E_c^{\circ 2}(\R) = (0,1)$, and e.g.\ $c^{c^0} + c^{c^0} = 2c$ exceeds $1$ whenever $c \ge 1/2$ (and in general taking $a = b \to -\infty$ gives $E_c^{\circ 2}(a) + E_c^{\circ 2}(b) \to 2 > 1$). The image and diagonal formulas follow identically to Theorem~\ref{thm:rank-minus-one-struct}.
+
+(iii) Using $2\,[-1]_c\,2 = \log_c(c^2 + \log_c 2)$, the equation $2\,[-1]_c\,2 = 4$ is equivalent to $c^4 - c^2 = \frac{\ln 2}{\ln c}$. On $(1,\infty)$, $f(c) = c^4 - c^2$ has $f'(c) = 2c(2c^2-1) > 0$ (strictly increasing from $0$ to $+\infty$) while $g(c) = \frac{\ln 2}{\ln c}$ has $g'(c) = -\frac{\ln 2}{c(\ln c)^2} < 0$ (strictly decreasing from $+\infty$ to $0$). Thus $c = \sqrt{2}$ is the unique solution.
+\end{proof}
+
+\begin{theorem}[Sharp trichotomy and phase transition at $c = e^{1/e}$]\label{thm:general-base-trichotomy}
+% Lean: tendsto_opNeg_gt_eta
+Let $\eta := e^{1/e}$. For $1 < c < \eta$, let $1 < p_1(c) < e < p_2(c)$ denote the two real fixed points of $E_c(x) = c^x$, namely $p_1(c) = -\W_0(-\ln c)/\ln c$ and $p_2(c) = -\W_{-1}(-\ln c)/\ln c$, with multipliers $\lambda_1(c) := p_1(c)\ln c \in (0,1)$ and $\mu_2(c) := (p_2(c)\ln c)^{-1} \in (0,1)$. For every $c > 1$ and $(a,b) \in \R^2$, the bottom limit $a\,[-\infty]_c\,b := \lim_{n\to\infty} a\,[-n]_c\,b$ (and $\lim_{r\to-\infty} a\,[r]_c\,b$) obeys a sharp trichotomy:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Regime~I: $c > e^{1/e}$, including $c = 2, e$.)} $E_c$ has no real fixed points ($E_c(x) \ge x + \delta_c$ with $\delta_c = (1 + \ln\ln c)/\ln c > 0$), $m_n(c) \to -\infty$, and
+    \[
+      a\,[-\infty]_c\,b = \max(a, b) \qquad \forall (a, b) \in \R^2.
+    \]
+  \item \textup{(Regime~II: $c = e^{1/e}$, parabolic threshold.)} $E_\eta$ has a unique parabolic fixed point at $x = e$, $m_n(\eta) \to e$, and
+    \[
+      a\,[-\infty]_\eta\,b = \max(a, b, e) \qquad \forall (a, b) \in \R^2,
+    \]
+    with algebraic convergence $a\,[-n]_\eta\,b - e = \frac{2e}{n} + O\!\left(\frac{\ln n}{n^2}\right)$ for $a, b \le e$, and super-exponential convergence to $\max(a,b)$ for $\max(a,b) > e$.
+  \item \textup{(Regime~III: $1 < c < e^{1/e}$, two fixed points.)} $m_n(c) \to p_2(c)$ and
+    \[
+      a\,[-\infty]_c\,b = \max\bigl(a, b, p_2(c)\bigr) \qquad \forall (a, b) \in \R^2.
+    \]
+    For $a, b < p_2(c)$, comparing $2p_1(c)$ against $p_2(c)$ splits Regime~III into three sub-regimes:
+    \begin{itemize}[leftmargin=1.5em,topsep=2pt]
+      \item \emph{$1 < c < \sqrt{2}$ ($2p_1(c) < p_2(c)$):} $a\,[-n]_c\,b \uparrow p_2(c)^-$ from below at rate $\mu_2(c)^n$, with $p_2(c) - a\,[-n]_c\,b \sim (-\psi_{p_2}(2p_1(c)))\,\mu_2(c)^{n+1}$.
+      \item \emph{$c = \sqrt{2}$ ($2p_1 = p_2 = 4$, resonant base):} $\psi_4(2p_1) = 0$ cancels the $\mu_2^n$ term, accelerating convergence to $2^{-n}$ (Theorem~\ref{thm:bottom-limit-sqrt2}).
+      \item \emph{$\sqrt{2} < c < e^{1/e}$ ($2p_1(c) > p_2(c)$):} $a\,[-n]_c\,b \downarrow p_2(c)^+$ from above at rate $\mu_2(c)^n$, with $a\,[-n]_c\,b - p_2(c) \sim \psi_{p_2}(2p_1(c))\,\mu_2(c)^{n+1}$.
+    \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $k := n + 1$, $x_k := E_c^{\circ k}(a)$, $y_k := E_c^{\circ k}(b)$, and $S_k := x_k + y_k$; the continuous-rank limit follows from the integer-rank limit by the base-$c$ analogue of \eqref{eq:neg-strip-sandwich}.
+
+We first establish a \emph{universal divergence lemma}: if $a \ge b$ and $x_k \to +\infty$, then $a\,[-n]_c\,b \to a$. Fix $\varepsilon > 0$ and put $z_k := E_c^{\circ k}(a + \varepsilon)$. Since $E_c'(x) = (\ln c)c^x \to +\infty$ as $x \to +\infty$, choose $K_0$ with $E_c'(x) \ge 2$ for all $x \ge x_{K_0}$. For $j \ge K_0$, the mean value theorem gives $z_{j+1} - x_{j+1} \ge 2(z_j - x_j)$, so $z_k - x_k \ge 2^{k-K_0}(z_{K_0} - x_{K_0}) \to +\infty$, whence $z_{k+1}/x_{k+1} = c^{z_k - x_k} \to +\infty$. Thus $x_k < S_k \le 2x_k \le z_k$ for all sufficiently large $k$, and applying $E_c^{\circ(-k)}$ gives $a < a\,[-n]_c\,b \le a + \varepsilon$, proving $a\,[-n]_c\,b \to a$.
+
+(i) For $c > e^{1/e}$, minimizing $c^x - x$ gives the unique minimum at $x_* = -\frac{\ln\ln c}{\ln c}$ with value $\delta_c := \frac{1 + \ln\ln c}{\ln c} > 0$. Thus $E_c^{\circ k}(x) \ge x + k\delta_c \to +\infty$ for every $x \in \R$, so the divergence lemma yields $a\,[-\infty]_c\,b = \max(a,b)$ on all of $\R^2$. Applying the divergence lemma at $a = b = 0$ gives $E_c^{\circ(-n)}(2E_c^{\circ n}(0)) \downarrow 0^+$, whence $m_n(c) = E_c^{-1}(E_c^{\circ(-n)}(2E_c^{\circ n}(0))) \to -\infty$.
+
+(ii) At $c = \eta = e^{1/e}$, $E_\eta(x) = e^{x/e} > x$ for $x \neq e$ and $E_\eta(e) = e$. If $\max(a,b) > e$, then $x_k \to +\infty$ and the divergence lemma gives $\max(a,b)$. If $a,b \le e$, then $E_\eta^{\circ k}(a), E_\eta^{\circ k}(b) \to e$, so $S_k \to 2e > e$. Since $E_\eta^{-1}(y) = e\ln y$ maps $(e,\infty)$ into itself with $E_\eta^{\circ(-k)}(y) \downarrow e$, squeezing $S_k \in [\frac32 e, 3e]$ gives $a\,[-n]_\eta\,b \to e$. For the parabolic rate, put $u_j := E_\eta^{\circ(-j)}(y_0) - e > 0$ for $y_0 \in [\frac32 e, 3e]$; from $E_\eta^{-1}(e + u) - e = e\ln(1 + u/e) = u - \frac{u^2}{2e} + \frac{u^3}{3e^2} + O(u^4)$ we obtain
+\[
+  \frac{1}{u_{j+1}} - \frac{1}{u_j} = \frac{1}{2e} - \frac{u_j}{12 e^2} + O(u_j^2).
+\]
+Summing $j = 0, \dots, k-1$ yields $u_k^{-1} = \frac{k}{2e} + O(\ln k)$ uniformly on $[\frac32 e, 3e]$, so $u_k = \frac{2e}{k} + O(\frac{\ln k}{k^2})$, giving the stated asymptotic rate.
+
+(iii) For $1 < c < \eta$, $E_c^{-1}$ maps $(p_1(c), \infty)$ into itself with unique globally attracting fixed point $p_2(c)$. If $\max(a,b) > p_2(c)$, the divergence lemma gives $\max(a,b)$. If $\max(a,b) = p_2(c)$, $S_k$ converges to $p_2(c)+p_1(c)$ or $2p_2(c)$, both in $(p_1(c),\infty)$, so squeezing gives $p_2(c)$. If $a,b < p_2(c)$, then $S_k \to 2p_1(c)$; crucially, since $p_1(c) > 1 > 0$, we always have $2p_1(c) > p_1(c)$, placing $2p_1(c)$ strictly inside the attracting basin $(p_1(c),\infty)$ of $p_2(c)$ under $E_c^{-1}$ and forcing $a\,[-n]_c\,b \to p_2(c)$ (and $m_n(c) \to p_2(c)$ via $t_n(c) \to p_1(c)$). In the normalized Koenigs coordinate $\psi_{p_2}$ of $E_c^{-1}$ at $p_2(c)$, $\psi_{p_2}(E_c^{\circ(-k)}(S_k)) = \mu_2(c)^k\psi_{p_2}(S_k)$. As $c$ increases across $(1, \eta)$, $p_1(c)$ increases strictly from $1$ to $e$ while $p_2(c)$ decreases strictly from $+\infty$ to $e$, so $2p_1(c) - p_2(c)$ increases strictly from $-\infty$ to $e$, vanishing uniquely at $c = \sqrt{2}$. Hence $\sgn(\psi_{p_2}(2p_1(c))) = \sgn(c - \sqrt{2})$, splitting Regime~III into the three stated sub-regimes.
+\end{proof}
+
+\begin{corollary}[Dynamical uniqueness of $\sqrt{2}$ and first-order floor jump]\label{cor:sqrt2-dynamical}
+% Lean: resonant_doubling_iff_sqrt2
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item For any $c \in (1, e^{1/e})$ with fixed points $1 < p_1(c) < p_2(c)$, the following four conditions are equivalent:
+    \begin{align*}
+      2p_1(c) = p_2(c) &\iff p_1(c)^2 = p_2(c) \\
+      &\iff p_1(c)\,[-n]_c\,p_1(c) = p_2(c)\ \forall n \in \Z \iff c = \sqrt{2}.
+    \end{align*}
+  \item The bottom floor $F(c) := \inf_{(a,b)\in\R^2} a\,[-\infty]_c\,b$ equals $p_2(c) \in (e,\infty)$ for $1 < c < e^{1/e}$, $e$ at $c = e^{1/e}$ (approached as $p_2(c) - e \sim e\sqrt{2(1 - e\ln c)}$ from the left), and drops discontinuously to $-\infty$ for every $c > e^{1/e}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) From $c^{p_1} = p_1$ and $c^{p_2} = p_2$: if $2p_1 = p_2$, then $p_2 = c^{2p_1} = (c^{p_1})^2 = p_1^2$, so $p_1^2 = 2p_1 \implies p_1 = 2$, $p_2 = 4$, and $c = \sqrt{2}$. Conversely, if $p_1^2 = p_2$, then $c^{p_1^2} = p_1^2 = (c^{p_1})^2 = c^{2p_1} \implies p_1^2 = 2p_1 \implies c = \sqrt{2}$. Finally, $p_1\,[-1]_c\,p_1 = E_c^{\circ(-2)}(2p_1) = p_2 \iff 2p_1 = p_2$.
+
+(ii) Immediate from Theorem~\ref{thm:general-base-trichotomy}; expanding $-e\ln c = -e^{-1} + \delta$ ($\delta = e^{-1}(1 - e\ln c) \to 0^+$) in the fold normal form $\W_{-1}(-e^{-1} + \delta) = -1 - \sqrt{2e\delta} + O(\delta)$ \cite{corless1996} yields $p_2(c) - e = e\sqrt{2(1 - e\ln c)} + O(1 - e\ln c)$.
+\end{proof}
+
+\subsection{Non-Bennett alternatives and the three-rung Lie obstruction}
+
+We conclude Section~\ref{sec:rank-minus-one} by recording why alternative rank~$-1$ proposals fail or encounter Lie-algebraic obstructions.
+
+\begin{proposition}[Obstructions for non-Bennett candidates and three-rung Lie failure]\label{prop:non-bennett-obstructions}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Tropical $\max$ is a terminal sink.)} For every strictly increasing bijection $f\colon \R \to I$, $f^{-1}(\max(f(a), f(b))) = \max(a,b)$; moreover $\max$ admits no Goodstein predecessor, since $\max(a, a-1) = \max(a,a) = a \neq a+1 = \max(a,a+1)$, and fails cancellation and $2\star 2 = 4$.
+  \item \textup{(Failure of negative-$q$ extrapolation.)} Neither Construction~A ($s = 1$, where $\Phi_q'(x) = (1-q) + q/x$ vanishes at $x = -q/(1-q) > 0$) nor the $\sltwo$ slice ($s = -1$, where $\Phi_{-1,q}'(x) = ((1-q)+qx)^{-1}$ has a pole at $x = (1-q)/(-q) > 0$) remains a monotone generator on $\Rpos$ for $q < 0$.
+  \item \textup{(Two-rung Lie closure vs.\ three-rung obstruction.)} For any base $c > 1$ ($h = 1/\ln c$), the translation vector fields of the integer rungs $1, 0, -1$ are
+    \[
+      X_1 = \partial_x, \qquad X_0 = h e^{-x/h}\partial_x, \qquad X_{-1} = h^2 e^{-x/h}\exp\!\bigl(-e^{x/h}/h\bigr)\partial_x.
+    \]
+    Every adjacent pair $\{X_k, X_{k-1}\}$ ($k \le 1$) satisfies $[X_k, X_{k-1}] = -\frac{1}{h}X_{k-1}$ and generates $\affone$, whereas no three consecutive rungs $\{X_{k+1}, X_k, X_{k-1}\}$ generate a finite-dimensional Lie algebra: in particular, $\dim\operatorname{Lie}(X_1, X_{-1}) = \infty$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) and (ii) are immediate from the stated formulas. For (iii), the generators of ranks $1, 0, -1$ are $\Psi_1(x) = x$, $\Psi_0(x) = e^{x/h}$, and $\Psi_{-1}(x) = \exp(e^{x/h}/h)$, whose reciprocated derivatives $X_k = (1/\Psi_k'(x))\partial_x$ are the displayed fields. Direct bracket computation gives $[X_1, X_0] = -h^{-1}X_0$, $[X_0, X_{-1}] = -h^{-1}X_{-1}$, and by $E_c$-conjugacy $[X_k, X_{k-1}] = -h^{-1}X_{k-1}$ for all $k \le 1$. On the other hand,
+\[
+  [X_1, X_{-1}] = -\left(\frac{1}{h} + \frac{1}{h^2}e^{x/h}\right)X_{-1}.
+\]
+By induction, $(\operatorname{ad} X_1)^m(X_{-1}) = P_m(e^{x/h})X_{-1}$ where $P_m$ is a polynomial of exact degree $m$ with leading coefficient $(-1)^m h^{-2m} \neq 0$, since $\partial_x(e^{m x/h}X_{-1}) = (m h^{-1} - h^{-1} - h^{-2}e^{x/h})e^{m x/h}X_{-1}$. Hence $\{(\operatorname{ad} X_1)^m(X_{-1})\}_{m\ge 0}$ are linearly independent, and by $E_c$-conjugacy the same holds for $\{X_{k+1}, X_{k-1}\}$.
+\end{proof}
+
+\begin{remark}[Numerical verification of Section~\ref{sec:rank-minus-one}]
+All identities and limits in Theorems~\ref{thm:lse-shift-unique}--\ref{thm:general-base-trichotomy} were checked in $60$-digit \texttt{mpmath} arithmetic: $2\,[-1]\,2 = 4$ holds to $3.1\times 10^{-61}$; the base-$\sqrt{2}$ image infima progress $m_1 = 2$, $m_2 \approx 3.3288974$, $m_3 \approx 3.7358164$, $m_{10} \approx 3.9986706$, $4 - m_{40} \approx 1.20\times 10^{-12}$; for $a,b < 4$ the consecutive error ratio $\Delta_{31}/\Delta_{30}$ lies within $6\times 10^{-6}$ of $0.5$, while at $(4,1)$ and $(4,4)$ it matches $\mu_2 = (2\ln 2)^{-1} \approx 0.7213475$; at $c = e^{1/e}$, $n(a\,[-n]_\eta\,b - e) \approx 5.4192 \to 2e \approx 5.4366$ at $n = 400$; and for $c \in \{1.5, 2, e\}$, convergence to $\max(a,b)$ reaches $60$ digits by $n \le 25$.
+\end{remark}

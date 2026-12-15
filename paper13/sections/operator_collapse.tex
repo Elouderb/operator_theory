@@ -1,0 +1,230 @@
+\section{Operator collapse dynamics, 2-to-1 hyperoperation pairing, and elliptic \texorpdfstring{$\wp$}{p}-peaks}\label{sec:operator-collapse}
+
+We now study the global dynamics of collapsing continuous hyperoperations $y = H_{s,r}(a,b)$ across all Goodstein strips $r \in [-1, 5]$ (Rank~$-1$, Strip~$0$ $\lse_{h^*}$ with $E(x) = (\sqrt{2})^x$, Strip~$1$ $A_{s,r-1}$, Strip~$2$ $M_{s,r-2}$, Strip~$3$ $T_{s,r-3}$, tetration $r=4$, pentation $r=5$) back onto a fixed target strip $k$ or target curvature slice $s_1$ at the \emph{same operands} $(a,b) \in \Rpos^2$. Throughout this section, on Strip~$1$ of Construction~A ($s = +1$, $\gamma = 1$) we write $A := a+b$, $B := ab$, $K(a,b) := B e^{-A} \in (0, e^{-2}]$, $D_{a,b}(y) := (A - y) + \ln(y/B)$, $h_{a,b}(y) := \frac{A}{y} - 1 + \ln\frac{y}{B}$, and $R_{a,b}(y) := 1 + \frac{A-y}{D_{a,b}(y)}$, defining the same-operand Strip-$1$ collapse map $\Ccal_{a,b}(r) := R_{a,b}(H_{1,r}(a,b))$.
+
+\subsection{Complete 3-regime phase diagram and exact 2-to-1 hyperoperation pairing involution}
+
+\begin{theorem}[Complete 3-regime phase diagram, exact Lambert-$\W$ fold peak, forbidden rank gap \ep{NULL}, and 2-to-1 pairing involution $\sigma_{a,b}$; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:collapse-3regime}
+Fix $(a, b) \in \Rpos^2$ and set $A := a+b$, $B := ab$. Globally on $\Rpos^2$, $K(a,b) \le e^{-2} < e^{-1}$ guarantees two real poles $0 < f_-(a,b) < 1 < f_+(a,b) < \infty$, with $R'_{a,b}(y) = -h_{a,b}(y)/D_{a,b}(y)^2$, $h'_{a,b}(y) = (y-A)/y^2$, and exact pole identity $h_{a,b}(f_\pm) = (f_\pm - 1)(f_\pm - A)/f_\pm$. Across $\lociA = \{A = B\}$, the collapse geometry partitions $\Rpos^2$ into three exact regimes:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Regime~I: fold-overhang / 2-to-1 collapse regime, $a+b < ab$.)} The fold equation $h_{a,b}(y) = 0$ has exactly two positive real roots,
+  \begin{equation}\label{eq:yfold-pm}
+    \yfold^-(a,b) := -\frac{a+b}{W_{-1}\!\left(-\dfrac{a+b}{e\,ab}\right)}, \qquad \yfold^+(a,b) := -\frac{a+b}{W_0\!\left(-\dfrac{a+b}{e\,ab}\right)},
+  \end{equation}
+  satisfying the strict universal ordering
+  \begin{equation}\label{eq:six-point-order}
+    0 < f_-(a,b) < 1 < \yfold^-(a,b) < f_+(a,b) < a+b < ab < \yfold^+(a,b) < \infty.
+  \end{equation}
+  At both folds, $D_{a,b}(\yfold^\pm) = (\yfold^\pm - 1)(A - \yfold^\pm)/\yfold^\pm$, giving the universal extremum formula
+  \begin{equation}\label{eq:rmax-rmin}
+    \begin{aligned}
+      \rmax(a,b) &:= R_{a,b}(\yfold^+) = 2 + \frac{1}{\yfold^+(a,b) - 1} \\
+      &< 2 + \frac{1}{\yfold^-(a,b) - 1} = R_{a,b}(\yfold^-) =: \rmin(a,b).
+    \end{aligned}
+  \end{equation}
+  \emph{Forbidden rank gap \ep{NULL}:} For every $r \in (\rmax(a,b), \rmin(a,b))$, the invariant $\Lambda_{a,b}(r) := \frac{r-2}{r-1} ab \exp(-\frac{r-2}{r-1}(a+b))$ strictly exceeds $e^{-1}$, so $R_{a,b}(y) = r$ has zero positive real roots.
+  \emph{Exact 2-to-1 pairing involution $\sigma_{a,b}$:} For every $\reff \in (2, \rmax(a,b))$, $R_{a,b}(y) = \reff$ has exact paired roots straddling $\yfold^+$:
+  \begin{equation}\label{eq:paired-roots}
+    \begin{aligned}
+      y_-(\reff) &= -\frac{\reff - 1}{\reff - 2}\,W_0\bigl(-\Lambda_{a,b}(\reff)\bigr) \in (ab, \yfold^+), \\
+      y_+(\reff) &= -\frac{\reff - 1}{\reff - 2}\,W_{-1}\bigl(-\Lambda_{a,b}(\reff)\bigr) \in (\yfold^+, \infty),
+    \end{aligned}
+  \end{equation}
+  defining a $C^\omega$ value-space involution $\Sigma_{a,b}$ on $(ab,\infty)\setminus\{\yfold^+\}$ ($R_{a,b} \circ \Sigma_{a,b} = R_{a,b}$). Whenever $r \mapsto H_{1,r}(a,b)$ is strictly increasing on $[2,\infty)$, conjugating $\Sigma_{a,b}$ by $H_{1,\cdot}(a,b)$ defines the exact $2$-to-$1$ rank-pairing involution $\sigma_{a,b} : (2,\infty)\setminus\{\rfold(a,b)\} \xrightarrow{\sim} (2,\infty)\setminus\{\rfold(a,b)\}$ satisfying $\Ccal_{a,b}(\sigma_{a,b}(r)) = \Ccal_{a,b}(r)$, pairing every arbitrarily high hyperoperation (tetration $r=4$, pentation $r=5$, \dots) with a unique low-strip partner in $(2, \rfold)$ converging to $2^+$ as $r \to \infty$.
+
+  \item \emph{(Regime~II: unfolded pole-crossing regime, $a+b > ab$.)} Here $h_{a,b}(y) \ge \ln(A/B) > 0$ globally on $\Rpos$, so $R_{a,b}$ has zero folds and is strictly decreasing ($1$-to-$1$) on each of $(0, f_-)$, $(f_-, f_+)$, and $(f_+, \infty)$, with $[B, A] \subset (f_-, f_+)$ and a transverse simple-pole crossing whenever $H_{1,r}$ crosses $f_\pm$.
+
+  \item \emph{(Regime~III: transcritical 5-point collision along $\lociA$, $a+b = ab$.)} Setting $\delta := B - A \to 0$, as $\delta \to 0^+$ the five points $(\yfold^-, f_+, A, B, \yfold^+)$ collide at exact Puiseux versus linear rates
+  \begin{equation}\label{eq:puiseux-collision}
+    \begin{aligned}
+      \yfold^+ - B &= +\sqrt{2B\delta} + \frac{1}{3}\delta + O(\delta^{3/2}), \qquad \yfold^- - A = -\sqrt{2A\delta} + O(\delta), \\
+      f_+ - B &= -\frac{B}{B-1}\delta + O(\delta^2),
+    \end{aligned}
+  \end{equation}
+  pinching the forbidden gap shut ($\rmin - \rmax = 2\sqrt{2ab\,\delta}/(ab-1)^2 + O(\delta)$). Exactly on $\lociA$ ($\delta = 0$), the double zero of $h_{a,b}$ cancels $D_{a,b}^2$ so $R_{a,b}$ is real-analytic through $y = B$ with
+  \begin{equation}\label{eq:L1-removable}
+    \lim_{y \to B} R_{a,b}(y)\big|_{\lociA} = 2 + \frac{1}{B-1}, \qquad R'_{a,b}(B)\big|_{\lociA} = -\frac{1}{2(B-1)^2} < 0.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $x e^{-x} \le e^{-1}$, $K(a,b) = (a e^{-a})(b e^{-b}) \le e^{-2} < e^{-1}$ and $D_{a,b}(1) \ge 1 > 0$; concavity $D''_{a,b} = -y^{-2} < 0$ yields $0 < f_- < 1 < f_+$. The derivative, pole, and peak identities are elementary and formally machine-checked in Lean~4 (\lean{hasDerivAt\_R\_strip}, \lean{h\_fold\_at\_pole}, \lean{R\_strip1\_at\_fold}, \lean{h\_fold\_eq\_zero\_iff\_wexp}, \lean{strictAntiOn\_R\_strip\_of\_gt}; Section~\ref{sec:formal-open}).
+(i) When $A < B$, AM--GM gives $A > 4 > 1$, so $D(A) = \ln(A/B) < 0$ places $1 < f_+ < A < B$. Rewriting $h_{a,b}(y) = 0$ as $-\frac{A}{y} e^{-A/y} = -\frac{A}{eB} \in (-e^{-1}, 0)$ yields~\eqref{eq:yfold-pm}. Checking signs $h(1) \ge 1 > 0$, $h(f_+) < 0$, $h(A) < 0$, $h(B) < 0$, $h(+\infty) = +\infty$ yields~\eqref{eq:six-point-order}. Rewriting $R_{a,b}(y) = r$ for $r > 2$ as $-\frac{r-2}{r-1} y e^{-\frac{r-2}{r-1}y} = -\Lambda_{a,b}(r)$ shows real roots exist iff $\Lambda_{a,b}(r) \le e^{-1}$, with $\Lambda_{a,b}(r)$ strictly $> e^{-1}$ on $(\rmax, \rmin)$ (peaking at $r = 2 + (A-1)^{-1}$), establishing the forbidden gap and~\eqref{eq:paired-roots}.
+(ii) For $A > B$, $h_{a,b}(y) \ge h_{a,b}(A) = \ln(A/B) > 0$ globally.
+(iii) Substituting the Lambert-$\W$ branch-point Puiseux series \cite{corless1996} $W_{0/-1}(-e^{-1}(1-\varepsilon)) = -1 \pm \sqrt{2\varepsilon} - \frac{2}{3}\varepsilon + O(\varepsilon^{3/2})$ ($\varepsilon := \delta/B$) into~\eqref{eq:yfold-pm} and expanding $D(B+\Delta y) = 0$ gives~\eqref{eq:puiseux-collision}; expanding $R_{a,b}$ at $y = B$ when $A = B$ gives~\eqref{eq:L1-removable} (certified in \texttt{SymPy}).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{50-digit Regime~I fold landmarks and 2-to-1 hyperoperation pairing partners $\sigma_{a,b}(r)$ at $(2,3)$ and $(3,3)$ (\ep{NUMERICAL}; closed-form residuals $\le 3.8\times 10^{-53}$).}\label{tab:pairing-involution}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$(a, b)$ & Landmark / rank $r$ & Value $H_{1,r}$ & Collapsed $\reff$ & Partner $\sigma_{a,b}(r)$ / peak \\
+\midrule
+$(2,3)$ & Fold $\yfold^+, \rmax, \rfold$ & $9.783452548$ & $2.113850447$ & $\rfold = 3.783815003$ (S3) \\
+$(2,3)$ & $r = 3$ ($2^3 = 8$) & $8$ & $2.106065026$ & $3.966381246$ (S3) \\
+$(2,3)$ & $r = 4$ ($2\uparrow\uparrow 3 = 16$) & $16$ & $2.097895253$ & $2.958190568$ (S2) \\
+$(2,3)$ & $r = 5$ ($2\uparrow\uparrow\uparrow 3 = 65536$) & $65536$ & $2.000141916$ & $2.002954875$ (S2) \\
+$(3,3)$ & Fold $\yfold^+, \rmax, \rfold$ & $17.29198272$ & $2.061379883$ & $\rfold = 2.949002576$ (S2) \\
+$(3,3)$ & $r = 3$ ($3^3 = 27$) & $27$ & $2.055202798$ & $2.842624313$ (S2) \\
+$(3,3)$ & $r = 4$ ($3\uparrow\uparrow 3 = 3^{27}$) & $7.626\times 10^{12}$ & $2.000000000004$ & $2.000000000089$ (S2) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[\ep{NUMERICAL}]
+Table~\ref{tab:pairing-involution} exhibits how Strip-$1$ collapse pairs tetration and pentation back onto Strip~$2$. At $(2,3)$, lower rungs also cross the pole $f_+(2,3) = 4.7707424797\ldots$ at $\rpole = 0.8330122332\ldots \in (0,1)$ (so Rank~$-1$ and Rank~$0$ land inside the $(f_-, f_+)$ well at $\Ccal_{2,3}^{(1)}(-1) = 2.912722$ and $\Ccal_{2,3}^{(1)}(0) = 3.556119$). Near $(3, \frac{3}{2}) \in \lociA$ at $\delta = \pm 2\times 10^{-16}$, all five asymptotics~\eqref{eq:puiseux-collision}--\eqref{eq:L1-removable} match to ratio $1.00000000$ ($\lociA$-slope residual $1.43 \times 10^{-35}$).
+\end{remark}
+
+\subsection{Universal Strip-\texorpdfstring{$k$}{k} self-similarity, Strip-2 S-wave phase, groupoid cocycle, and cross-\texorpdfstring{$s$}{s} KL flow}
+
+For source strip $m$ and target strip $k \in \{-1, 0, 1, 2\}$, define the \emph{same-operand strip-transfer map} $\Tcal_{m\to k}(r; s, a, b) := (H_{s,k}(\cdot; a, b))^{-1}(H_{s,m}(r; a, b))$.
+
+\begin{theorem}[Universal Strip-$k$ self-similarity, Strip-2 pole-free S-wave phase, groupoid monodromy, and fold-induced $C^1$ corner smoothing; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{thm:strip-k-groupoid}
+Fix $s = +1$ (Construction~A) and $(a, b) \in \Rpos^2$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Universal Strip-$k$ master formula for $k \in \{-1, 0, 1, 2\}$.)} Inverting $H_{1,k+q}(a,b) = y$ yields one self-similar rational-logarithmic law:
+  \begin{equation}\label{eq:strip-k-master}
+    R_{a,b}^{(k)}(y) := k + \frac{A_k - Y_k(y)}{(A_k - Y_k(y)) + \ln(Y_k(y)/B_k)},
+  \end{equation}
+  with $(Y_k(y), A_k, B_k)$ given by $(E^{\circ 2}(y), E^{\circ 2}(a)+E^{\circ 2}(b), E^{\circ 2}(a)E^{\circ 2}(b))$ ($k=-1$), $(E(y), E(a)+E(b), E(a+b))$ ($k=0$), $(y, a+b, ab)$ ($k=1$), and $(y, ab, a^b)$ ($k=2$, $\lociB = \{ab = a^b\}$). Whenever $A_k < B_k$, the folds and extrema obey $Y_k(\yfold^{(k),\pm}) = -A_k / W_{0/-1}(-A_k/(e B_k))$ and $r_{\mathrm{ext}}^{(k),\pm} = (k+1) + (Y_k(\yfold^{(k),\pm}) - 1)^{-1}$.
+
+  \item \emph{(Fourth phase unique to Strip~$2$: pole-free bounded $C^\omega$ S-wave.)} Whereas $K_k := B_k e^{-A_k} \le e^{-2} < e^{-1}$ forces two real poles for all $k \le 1$, on Strip~$2$ the maximum of $D_{a,b}^{(2)}(y)$ is $D_{a,b}^{(2)}(1) = b(a - \ln a) - 1$. Whenever $b(a - \ln a) < 1$ (equivalently $K_2(a,b) = a^b e^{-ab} > e^{-1}$, occurring for $0 < b < 1$ and $a$ near $1$), $D_{a,b}^{(2)}(y) < 0$ everywhere on $\Rpos$ (zero real poles!), $0 < \yfold^{(2),-} < 1 < \yfold^{(2),+} < \infty$, and $R_{a,b}^{(2)} : \Rpos \to [\rmin^{(2)}, \rmax^{(2)}]$ is a globally $C^\omega$, pole-free, bounded S-shaped wave with $\rmin^{(2)} < 2 < 3 < \rmax^{(2)}$.
+
+  \item \emph{(Strip-transfer groupoid cocycle, branched-cover defect, and $\Z/2\Z$ monodromy.)} On unfolded sheets (Regime~II or principal $W_0$-sheet $Y_k(y) \le Y_k(\yfold^{(k),+})$), $\Tcal_{k\to j} \circ \Tcal_{m\to k} = \Tcal_{m\to j}$ and $\Tcal_{k\to m} \circ \Tcal_{m\to k} = \mathrm{id}$. Passing through the principal $W_0$-evaluation on a folded $W_{-1}$-sheet yields the $2$-sheeted branched-cover defect $\Tcal_{k\to j}^{\mathrm{prin}} \circ \Tcal_{m\to k}(r) = R_{a,b}^{(j)}(\Sigma_{a,b}^{(k)}(H_{1,m}(r)))$. Encircling the complexified stationary locus $\loci_k^{\C} = \{A_k = B_k\}$ ($k=1,2$) induces the exact $\Z/2\Z$ sheet-swap monodromy $\yfold^{(k),+} \leftrightarrow \yfold^{(k),-}$.
+
+  \item \emph{(Corner-tangent transfer, $r=3$ Left-Identity Obstruction, and fold-induced $C^1$ smoothing.)} At integer rungs $m \in \{1, 2, 3\}$ ($y_m \neq f_\pm^{(k)}$), one-sided derivatives transform multiplicatively by $(R_{a,b}^{(k)})'(y_m)$. The $r=3$ Left-Identity Obstruction of Paper~8 \cite{louderback-paper8} ($a=1, b=n \ge 2$, $L_1^{(3)}(1,n) = -(n-1) \neq 0 = R_1^{(3)}(1,n)$) survives as $\partial_r\Ccal_{1,n}^{(1)}(3^-) = +\frac{n-1}{n-\ln n} \neq 0$ on Strip~$1$ and becomes the universal $n$-independent corner jump $+1 \to 0$ on Strip~$2$. Conversely, whenever $y_m = \yfold^{(k),+}(a,b)$, $(R_{a,b}^{(k)})'(y_m) = 0$ annihilates both one-sided derivatives simultaneously, rendering $\Ccal_{a,b}^{(k)}$ $C^1$-smooth across $r = m$; for $m=3, k=1, b=3$, this occurs at the unique smoothing base $a_{\mathrm{smooth}} = 2.292644860331991\ldots$ solving $\frac{a+3}{a^3} - 1 + \ln(a^2/3) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $k = 2$, $(1-q)y + q\ln y = b((1-q)a + q\ln a) = (1-q)ab + q\ln(a^b)$ gives~\eqref{eq:strip-k-master}; conjugating Strip~$1$ by $E$ and $E^{\circ 2}$ gives $k = 0, -1$. The universal peak formula is certified in Lean~4 as \lean{R\_strip\_at\_fold} (Section~\ref{sec:formal-open}).
+(ii) Strict concavity of $D^{(2)}$ places its global maximum at $y = 1$ with value $b(a-\ln a)-1$; when negative, $D^{(2)} < 0$ everywhere and $h^{(2)}(1) = D^{(2)}(1) < 0$ separates the two roots across $1$.
+(iii) Immediate on unfolded sheets; on the $W_{-1}$-sheet, $H_k^{\mathrm{prin}} \circ R^{(k)} = \Sigma^{(k)}$. Encircling $\loci_k^{\C}$ rotates $\delta_k \mapsto e^{2\pi i}\delta_k$, negating $\sqrt{2B_k \delta_k}$ in~\eqref{eq:puiseux-collision} and swapping $\yfold^{(k),\pm}$.
+(iv) Follows from the chain rule, $D_{1,n}^{(1)}(1) = h_{1,n}^{(1)}(1) = n - \ln n$, $D_{1,n}^{(2)}(1) = h_{1,n}^{(2)}(1) = n - 1$, and intermediate-value sign change $h_{2,3}(8) < 0 < h_{3,3}(27)$.
+\end{proof}
+
+\begin{remark}[\ep{NUMERICAL}]
+At $(2,3)$, $\yfold^{(2),+} = 14.2901850390\ldots$, $\rmax^{(2)} = 3.0752434971\ldots$ (Strip-$2$ involution partner of tetration $2\uparrow\uparrow 3 = 16$: $\sigma_{2,3}^{(2)}(4) = 3.9592593968\ldots$); at $(1.5, 0.5)$, the Strip-$2$ S-wave has $D_{\max}^{(2)} = -0.4527 < 0$ and bounded range $[1.5285946, 3.6887793]$. Groupoid cocycle error is $2.04\times 10^{-56}$, $\Z/2\Z$ monodromy error is $2.71\times 10^{-57}$ around $\lociA^{\C}$ and $1.63\times 10^{-55}$ around $\lociB^{\C}$, and $C^1$ smoothing at $a_{\mathrm{smooth}}$ gives $|\Ccal'(3^\pm)| \le 6.9 \times 10^{-27}$.
+\end{remark}
+
+Next, define the \emph{cross-$s$ curvature collapse map} $\Scal_{s_2\to s_1}(r; a, b)$ implicitly via the equation $H_{s_1, \Scal_{s_2\to s_1}(r)}(a,b) = H_{s_2, r}(a,b)$.
+
+\begin{theorem}[Cross-$s$ curvature collapse and exact KL-divergence infinitesimal generator; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{thm:cross-s-kl}
+Fix $(a, b) \in \Rpos^2$ with $(a-1)(b-1) \neq 0$ and $(a,b) \notin \lociA$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Forward unfolding versus reverse fold inheritance.)} Forward collapse
+  \[
+    \Scal_{+1 \to (-1,\mathrm{BC})}(r) = 1 + \frac{H_{1,r}(a,b) - (a+b-1)}{(a-1)(b-1)}
+  \]
+  is globally $1$-to-$1$ on every monotone interval of $H_{1,r}$, whereas reverse collapse
+  \[
+    \Scal_{(-1,\mathrm{BC})\to +1}(r) = R_{a,b}\bigl((a+b-1) + (r-1)(a-1)(b-1)\bigr)
+  \]
+  in Regime~I inherits the exact Construction-A overhang fold at $r_{\mathrm{fold}}^{(-1\to+1)} = 1 + (\yfold^+ - (a+b-1))/((a-1)(b-1))$ with the same peak $\rmax(a,b)$.
+  \item \emph{(Exact Bernoulli KL-divergence generator.)} For all $s \in \R$, $q \in (0,1)$, and $t > 0$,
+  \begin{equation}\label{eq:kl-generator}
+    \frac{\partial}{\partial s}\ln\Phi'_{s,q}(t) = \frac{1}{s^2}\,\DKL\bigl(\Bern(p_{s,q}(t))\,\|\,\Bern(q)\bigr) \ge 0, \qquad p_{s,q}(t) := \frac{q t^{-s}}{(1-q) + q t^{-s}}
+  \end{equation}
+  (smooth $s=0$ limit $\frac{1}{2}q(1-q)(\ln t)^2$). Consequently, wherever $\partial_r H_{s_0, r}(a,b) \neq 0$,
+  \begin{equation}\label{eq:cross-s-deriv}
+    \left.\frac{\partial \Scal_{s_0\to s}(r; a, b)}{\partial s}\right|_{s=s_0} = -\frac{\partial_s H_{s_0,r}(a,b)}{\partial_r H_{s_0,r}(a,b)} = -\frac{\partial_s F}{\partial_q F}, \qquad \left.\frac{\partial \Scal_{s\to s_0}(r; a, b)}{\partial s}\right|_{s=s_0} = +\frac{\partial_s F}{\partial_q F},
+  \end{equation}
+  where $F(s,q,y) = \Phi_{s,q}(y) - \Phi_{s,q}(a) - \Phi_{s,q}(b)$ on Strip~$1$ (verified across $s_0 \in \{-1, 0, \frac{1}{2}, 1\}$ to $1.07\times 10^{-24}$ \ep{NUMERICAL}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) follows directly from Paper~12's affine Box--Cox formula \cite{louderback-paper12} and Theorem~\ref{thm:collapse-3regime}(i). For (ii), writing $Z(s) := (1-q) + q t^{-s}$ gives $\partial_s(s^{-1}\ln Z) = (-sp\ln t - \ln Z)/s^2 = (p\ln(p/q) + (1-p)\ln((1-p)/(1-q)))/s^2$, proving~\eqref{eq:kl-generator} (\texttt{SymPy}); implicit differentiation of $H(s, \Scal_{s_0\to s}(r)) = H(s_0, r)$ yields~\eqref{eq:cross-s-deriv}.
+\end{proof}
+
+\subsection{Rank-space binary algebra \texorpdfstring{$\star_{s, r_0}$}{star} and the Goodstein collapse defect}
+
+Given an unfolded base $(a, b)$ with inverse $F_{a,b} = R_{a,b}^{-1}$, transporting a Strip-$m$ operation $H_{s,r_0}$ into rank space defines $r_1 \star_{s,r_0} r_2 := R_{a,b}(H_{s,r_0}(F_{a,b}(r_1), F_{a,b}(r_2)))$.
+
+\begin{theorem}[Rank-space binary algebra $\star_{s,r_0}$ and compressed tropical boundaries; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{thm:rank-space-star}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Exact ring isomorphism at $s=-1$ Box--Cox $(2,2)$.)} With $R(y) = y-2$, $F(r) = r+2$, one obtains $r_1 \star_+ r_2 = r_1 + r_2 + 2$ ($0_{\mathrm{rk}} = -2$), $r_1 \star_\times r_2 = r_1 r_2 + 2(r_1+r_2) + 2$ ($1_{\mathrm{rk}} = -1$), and $r_1 \star_{(-1,\mathrm{BC}), 1+q_0} r_2 = (r_1+r_2+1) + q_0(r_1+1)(r_2+1)$ ($r_e \equiv -1$), giving an exact ring isomorphism $(\R, \star_+, \star_\times) \cong (\R, +, \times)$.
+  \item \emph{(Transported abelian Lie group at $s=+1$ Regime~II.)} For $a+b > ab$ and $q_0 \in (0,1]$, $\star_{1, 1+q_0}$ is a commutative, associative Lie group on $(f_-, f_+) \xrightarrow{\sim} \R$ linearized by $\Phi_{1,q_0} \circ F_{a,b}$, with neutral element $r_e(q_0) = R_{a,b}(e_{1,q_0})$ whenever $e_{1,q_0} := \frac{q_0}{1-q_0} W_0(\frac{1-q_0}{q_0}) > f_-(a,b)$ and exact multiplicative identity $r_e(\times) = R_{a,b}(1) = 1 + \frac{a+b-1}{(a+b-1)-\ln(ab)}$.
+  \item \emph{(Compressed tropical boundary laws at $r = 1, 2$.)} Under Construction~A's compactification $0^+ \mapsto \mathbf{1}$, $+\infty \mapsto \mathbf{2}$ (Paper~12 \cite{louderback-paper12}), $\mathbf{1}$ is neutral for $\star_+$ and absorbing for $\star_{1,1+q_0}$ ($q_0 \in (0,1]$), $\mathbf{2}$ is absorbing for all $\star_{1,1+q_0}$ ($q_0 \in [0,1]$), and $\star_{\mathrm{pow}}$ exhibits a sharp phase-flip across $r_e(\times)$: $r \star_{\mathrm{pow}} \mathbf{2} = \mathbf{2}$ if $r < r_e(\times)$ ($y > 1$) versus $\mathbf{1}$ if $r > r_e(\times)$ ($y < 1$), while $r \star_{\mathrm{pow}} \mathbf{1} = r_e(\times)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct substitution proves (i) (\texttt{SymPy}). Transport of structure via the diffeomorphism $R_{a,b} : (f_-, f_+) \xrightarrow{\sim} \R$ and neutral element $\Phi_{1,q_0}^{-1}(0) = e_{1,q_0}$ proves (ii), and the boundary limits $R_{a,b}(0^+) = 1^-$, $R_{a,b}(+\infty) = 2^+$ prove (iii) (associativity verified to $1.55\times 10^{-54}$ and neutral element to $4.08\times 10^{-56}$ at $(4,\frac{1}{6})$ \ep{NUMERICAL}).
+\end{proof}
+
+\begin{theorem}[Goodstein collapse defect and Regime-I complex-escape obstruction \ep{NULL}; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:goodstein-defect}
+Let $\qeff(a,b)$ collapse exponentiation onto Strip~$1$ ($A_{s,\qeff}(a,b) = a^b$) and define the one-step \emph{Goodstein collapse defect} $\Delta_{\mathrm{Good}}^{(s)}(a,b) := a^{a^b} - A_{s,\qeff(a,b)}(a, a^b)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Exact $s=-1$ Box--Cox defect.)} For all $a, b \neq 1$,
+  \begin{equation}\label{eq:goodstein-bc}
+    \Delta_{\mathrm{Good}}^{(-1,\mathrm{BC})}(a,b) = a^{a^b} - \frac{a^{2b} - (a+1)a^b + ab}{b-1},
+  \end{equation}
+  yielding $\Delta_{\mathrm{Good}}^{(-1,\mathrm{BC})}(2,2) = 16 - 8 = 8$ and $\Delta_{\mathrm{Good}}^{(-1,\mathrm{BC})}(2,3) = 256 - 23 = 233$.
+  \item \emph{(Real $s=+1$ defect versus immediate Regime-I complex-sheet escape \ep{NULL}.)} When $\qeff \in (0,1)$ (e.g.\ $(\frac{1}{2}, \frac{1}{2})$, $\qeff = 0.219788\ldots$), $A_{1,\qeff}(a, a^b) \in \Rpos$ exists uniquely with $\Delta_{\mathrm{Good}}^{(1)} = -0.321029\ldots \neq 0$. Conversely, in Regime~I ($a^b > ab$, so $\qeff > 1$), $\Phi_{1,\qeff}(x)$ has finite global maximum $\Phi_{\max} = \qeff(\ln\frac{\qeff}{\qeff-1} - 1)$; whenever $2\Phi_{1,\qeff}(a) + \Phi_{1,\qeff}(b) > \Phi_{\max}$---in particular at $(2,3)$, where $2\Phi_{1,\qeff}(2) + \Phi_{1,\qeff}(3) = 2.0060132 > 1.4871173 = \Phi_{\max}$---the second iterate escapes $\Rpos$ immediately into complex-conjugate Lambert-$\W$ sheets ($y_{\mathrm{cx}} = 7.1322157 \mp 9.8402060\,i$) (\ep{NULL}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct rational expansion proves~\eqref{eq:goodstein-bc} (\texttt{SymPy}). For $\qeff > 1$, $\Phi'_{1,\qeff}(x) = (1-\qeff) + \qeff/x$ vanishes uniquely at $x_* = \qeff/(\qeff-1)$ with maximum $\Phi_{\max}$; since $\Phi_{1,\qeff}(a^b) = \Phi_{1,\qeff}(a) + \Phi_{1,\qeff}(b)$, iterating demands $\Phi_{1,\qeff}(y) = 2\Phi_{1,\qeff}(a) + \Phi_{1,\qeff}(b)$, which has no positive real solution once it exceeds $\Phi_{\max}$.
+\end{proof}
+
+\subsection{Elliptic strip-collapse on \texorpdfstring{$E_\tau$}{E tau}: universal \texorpdfstring{$\wp$}{p}-peak and 2-torsion wall unification}
+
+On a smooth real elliptic curve $E_\tau = \C/\Lambda$ ($e_1 = \wp(\omega_1;\tau) > 0$, $I = (0, 2\omega_1)$, $\Phi_{1,q;\tau}^{\mathrm{can}}(u) = (1-q)u - q\zeta(u;\tau)$) \cite{silverman2009}, solving $\Phi_{1,q;\tau}^{\mathrm{can}}(u) = \Phi_{1,q;\tau}^{\mathrm{can}}(a) + \Phi_{1,q;\tau}^{\mathrm{can}}(b)$ for $r = 1+q$ yields the \emph{elliptic Strip-$1$ collapse map}
+\begin{equation}\label{eq:R-ell-def}
+  R_{a,b}^{\mathrm{ell}}(u) := 1 + \frac{a+b-u}{D_{a,b}^{\mathrm{ell}}(u)}, \qquad D_{a,b}^{\mathrm{ell}}(u) := (a+b-u) - \bigl(\zeta(u;\tau) - \zeta(a;\tau) - \zeta(b;\tau)\bigr).
+\end{equation}
+
+\begin{theorem}[Elliptic strip-collapse, universal $\wp$-peak, 2-torsion coalescence, and Whitney-cusp band separation; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{thm:elliptic-collapse}
+Let $E_\tau = \C/\Lambda$ have $e_1 = \wp(\omega_1;\tau) > 0$ and fix $(a, b) \in I^2 = (0, 2\omega_1)^2$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Exact elliptic fold calculus and universal $\wp$-peak.)} On $I \setminus \{D_{a,b}^{\mathrm{ell}} = 0\}$,
+  \begin{equation}\label{eq:ell-derivs}
+    \begin{aligned}
+      \bigl(R_{a,b}^{\mathrm{ell}}\bigr)'(u) &= -\frac{h_{a,b}^{\mathrm{ell}}(u)}{(D_{a,b}^{\mathrm{ell}}(u))^2}, \qquad \bigl(h_{a,b}^{\mathrm{ell}}\bigr)'(u) = (a+b-u)\wp'(u), \\
+      h_{a,b}^{\mathrm{ell}}(u) &:= (a+b-u)\wp(u) - \bigl(\zeta(u) - \zeta(a) - \zeta(b)\bigr).
+    \end{aligned}
+  \end{equation}
+  At every elliptic fold $\ufold^{\mathrm{ell}} \in I$ solving $h_{a,b}^{\mathrm{ell}}(\ufold^{\mathrm{ell}}) = 0$ ($\ufold^{\mathrm{ell}} \neq a+b$, $\wp(\ufold^{\mathrm{ell}}) \neq 1$), $(a+b-\ufold^{\mathrm{ell}})$ cancels identically to yield the universal $\wp$-peak law:
+  \begin{equation}\label{eq:ell-peak}
+    R_{a,b}^{\mathrm{ell}}(\ufold^{\mathrm{ell}}) = 1 + \frac{1}{1 - \wp(\ufold^{\mathrm{ell}};\tau)} = 2 + \frac{1}{\wp(\ufold^{\mathrm{ell}};\tau)^{-1} - 1}.
+  \end{equation}
+
+  \item \emph{(2-torsion wall unification at $u = \omega_1$.)} Since $\wp'(\omega_1) = 0$, $u = \omega_1$ is always a critical point of $h_{a,b}^{\mathrm{ell}}$, and when $a+b \ge 2\omega_1$ it is the unique global minimum on $I$, with value $h_{a,b}^{\mathrm{ell}}(\omega_1) = (a+b-\omega_1)e_1(\tau) - \eta_1(\tau) + \zeta(a;\tau) + \zeta(b;\tau)$. Thus: (a) $h_{a,b}^{\mathrm{ell}}(\omega_1) > 0$ gives zero folds on $I$; (b) $h_{a,b}^{\mathrm{ell}}(\omega_1) = 0$ produces a degenerate cubic collapse fold right at $u = \omega_1$ with universal modulus-only rank
+  \begin{equation}\label{eq:ell-rcrit}
+    r_{\mathrm{crit}}^{\mathrm{ell}}(\tau) := 1 + \frac{1}{1 - e_1(\tau)};
+  \end{equation}
+  and (c) $h_{a,b}^{\mathrm{ell}}(\omega_1) < 0$ splits the fold into two simple folds $0 < \ufold^{\mathrm{ell},-} < \omega_1 < \ufold^{\mathrm{ell},+} < 2\omega_1$, unifying collapse-fold splitting with the Strip-$3$ Whitney cusp at $u = \omega_1$ (Paper~8 \cite{louderback-paper8}).
+
+  \item \emph{(Boundary reversal, compact bounded tower bands, and Whitney-cusp hysteresis separation.)} Unlike rational $R_{a,b}(+\infty) = 2^+$, both endpoints collapse to $r = 1$: $\lim_{u\to 0^+} R_{a,b}^{\mathrm{ell}}(u) = \lim_{u\to 2\omega_1^-} R_{a,b}^{\mathrm{ell}}(u) = 1$. Any native elliptic Strip-$3$ tower staying inside a compact subinterval $[u_{\min}, u_{\max}] \subset (0, 2\omega_1)$ avoiding $D^{\mathrm{ell}} = 0$ collapses into a compact rank band strictly separated from $r = 1$ and $r = 2$. In the Strip-$3$ bistable Whitney-cusp window ($C > \Ccusp$, attractors $p_- < \omega_1 < p_+$), any unfolded base with $h_{a_0,b_0}^{\mathrm{ell}}(\omega_1) > 0$ and $D_{a_0,b_0}^{\mathrm{ell}} > 0$ on $[p_-, p_+]$ separates the two hysteresis branches cleanly across the $2$-torsion wall: $R_{a_0,b_0}^{\mathrm{ell}}(p_-) > R_{a_0,b_0}^{\mathrm{ell}}(\omega_1) > R_{a_0,b_0}^{\mathrm{ell}}(p_+)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Using $\zeta' = -\wp$, direct differentiation of~\eqref{eq:R-ell-def} and cancellation of $\pm\wp(u)$ in $(h^{\mathrm{ell}})'$ yields~\eqref{eq:ell-derivs}--\eqref{eq:ell-peak} (formally machine-checked in Lean~4 as \lean{hasDerivAt\_R\_ell}, \lean{hasDerivAt\_h\_ell}, \lean{R\_ell\_at\_fold}, \lean{R\_ell\_at\_fold\_inv}; Section~\ref{sec:formal-open}).
+(ii) For $a+b \ge 2\omega_1$, $a+b-u > 0$ on $I$, so $\sgn((h^{\mathrm{ell}})') = \sgn(\wp')$ changes from $-$ to $+$ uniquely at $u = \omega_1$, while $h^{\mathrm{ell}}(0^+) = h^{\mathrm{ell}}(2\omega_1^-) = +\infty$; evaluating~\eqref{eq:ell-peak} at $u = \omega_1$ gives~\eqref{eq:ell-rcrit}.
+(iii) Near $u \to 0^+$ and $2\omega_1^-$, $|\zeta(u)| \to \infty$ forces $R^{\mathrm{ell}} \to 1$. Strict decrease on $I$ when $h^{\mathrm{ell}}(\omega_1) > 0$ and $D^{\mathrm{ell}} > 0$ yields the hysteresis separation.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{55-digit elliptic strip-collapse verification on the lemniscatic lattice $\tau = i$, $\omega_1 = 2$ ($e_1 = 0.4296991136\ldots$, $\eta_1 = \frac{\pi}{8}$; \ep{NUMERICAL}).}\label{tab:elliptic-collapse}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Structure ($\tau = i, \omega_1 = 2$) & Certified value / rank band & Residual \\
+\midrule
+$r_{\mathrm{crit}}^{\mathrm{ell}}(i,2)$ & $2.753460364332\ldots$ ($a_{\mathrm{crit}} = 3.38080629\ldots$) & $1.22 \times 10^{-55}$ \\
+Split folds ($a_{\mathrm{crit}} + 0.15$) & $\ufold^- = 1.3856$ ($R=3.470$) $< 2 < \ufold^+ = 2.6611$ ($R=3.679$) & $1.22 \times 10^{-55}$ \\
+Bounded tower ($a=2.5$) & $u_n \uparrow 3.3336 \mapsto \reff \in [1.6170,\, 1.9394] \subset (1, 2)$ & $\min D^{\mathrm{ell}} = 2.54$ \\
+Whitney ($C = 1.5\Ccusp$) & $R^{\mathrm{ell}}(p_-) = 2.5870 > R^{\mathrm{ell}}(\omega_1) = 2.0239 > R^{\mathrm{ell}}(p_+) = 1.3238$ & Separated \\
+\bottomrule
+\end{tabular}
+\end{table}

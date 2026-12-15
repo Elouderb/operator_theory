@@ -18,3 +18,4 @@ import Hyperops.Groups.DeqBoxplus
 import Hyperops.Groups.BoxplusSpectral
 import Hyperops.Groups.EllipticChar
 import Hyperops.Groups.EllipticStrip2
+import Hyperops.Groups.FrontierTranscendence5D

@@ -1,0 +1,27 @@
+\section{Open Problems}\label{sec:open}
+
+We close with six open problems bridging the functional differential-algebraic theory of Part~I and the numeric transcendence frontier of Part~II.
+
+\begin{openproblem}[Strictness of $\Elem(W_{\Z_{\ge 1}})$ inside $\ecl(\C(x))$]
+Theorem~\ref{thm:main-indep} embeds $\Pow(\Z_{\ge 1})$ strictly between $\Elem$ and $\ecl(\C(x))$. Is the union $\Elem(W_{\Z_{\ge 1}}) = \bigcup_{S \subseteq \Z_{\ge 1}} \Elem(W_S)$ strictly smaller than $\ecl(\C(x))$? For example, does the germ $y(x)$ solving $e^{e^y} + y = x$ lie outside $\Elem(W_{\Z_{\ge 1}})$?
+\end{openproblem}
+
+\begin{openproblem}[Exponential transcendence of $\int (x\uparrow\uparrow n)\,dx$, $\int W_n(x)\,dx$, and $\int M_q(x,x)\,dx$]
+By Theorem~\ref{thm:main-int}(ii) and Corollary~\ref{cor:Mq-nonint}, the antiderivatives $\int (x\uparrow\uparrow n)\,dx$, $\int N_n(t)\,dt$, $\int W_n(x)\,dx$ ($n \ge 2$), and $\int M_q(x,x)\,dx$ ($q \in (0,1)$) all lie outside $\Elem(W_{\Z_{\ge 1}})$. Do they also lie outside the full exponentially algebraic closure $\ecl(\C(x))$? Compare Jaoui and Kirby~\cite{jaouikirby2025}, who establish exponential transcendence results for indefinite integrals involving $W_1$.
+\end{openproblem}
+
+\begin{openproblem}[Index of $\C\langle N_n\rangle$ in $\C(t, E_1, \dots, E_n)$]
+Theorem~\ref{thm:main-order} shows that the field extension $\C(t, E_1, \dots, E_n) / \C\langle N_n\rangle$ is finite algebraic for every $n \ge 1$, with equality at $n = 1$. For $n \ge 2$, is $\C\langle N_n\rangle = \C(t, E_1, \dots, E_n)$, or is the degree strictly greater than~$1$?
+\end{openproblem}
+
+\begin{openproblem}[General Risch decision procedure over $W_1$-steps]
+Theorem~\ref{thm:main-int} reduces deciding whether a $W_1$-elementary germ $f \in F_0$ has an antiderivative in $\Elem(W_{\Z_{\ge 1}})$ to deciding whether $f = v' + \sum c_j u_j'/u_j$ inside $F_0$ itself, and Theorem~\ref{thm:theta0-descent} resolves the $W$-weighted class $f W_1(g)$ (including $M_q(x,x)$). Developing a complete Risch-style decision procedure for general rational functions of $W_1(g)$ over arbitrary $W_1$-elementary towers remains open.
+\end{openproblem}
+
+\begin{openproblem}[Unconditional transcendence of $\pi^\pi$, $\ln\pi$, and $M_q(\pi,\pi)$]
+Corollary~\ref{cor:pi-HL} shows unconditionally via Hermite--Lindemann alone that for any distinct rational $q_1, q_2 \in (0,1)$, at least one of $\{\pi^\pi, M_{q_1}(\pi,\pi), M_{q_2}(\pi,\pi)\}$ is transcendental, while Lemma~\ref{lem:GS-logpi} gives $\{\ln\pi, \pi^\pi\}$ and Theorem~\ref{thm:roy-four} gives four $3$-term Roy disjunctions around $\{\pi^\pi, \pi^{\pi^\pi}\}$. Can any unconditional method reduce the pure-$\pi$ triple $\{\pi^\pi, M_{q_1}(\pi,\pi), M_{q_2}(\pi,\pi)\}$ to a $2$-term disjunction $\{\pi^\pi, M_q(\pi,\pi)\}$, or prove $\pi^\pi \notin \Qbar$ or $\ln\pi \notin \Qbar$ individually?
+\end{openproblem}
+
+\begin{openproblem}[Transcendence along the $s = -1$ Strip~2 slice and non-CM elliptic curves]
+On the $(s,q)$ generator surface of \cite{louderback-paper4}, Theorem~\ref{thm:sq-contrast} leaves open the transcendence of $M_{-1,q}^{\mathrm{BC}}(\pi,\pi) = q^{-1}(((1-q)+q\pi)^\pi - (1-q))$ for algebraic $q \in (0,1]$. Likewise, Theorem~\ref{thm:nesterenko-bridge} establishes unconditional transcendence degree~$3$ for elliptic $(s,u,q)$ half-periods $\Phi_{1,q;\,\tau}(\omega_1)$ at the CM moduli $\tau = i, e^{\pi i/3}$; extending Nesterenko-type algebraic independence to higher-class-number CM curves or algebraic $j$-invariants beyond $j \in \{0, 1728\}$ remains open.
+\end{openproblem}

@@ -52,18 +52,24 @@ $\ln_\varphi(1) = 0$, and (B3) integrability at $0$. Since $\Phiq'(x) = ((1-q)x+
 \end{equation}
 so $\Phiq$ is an \emph{un-normalized} $\varphi$-logarithm: it satisfies (B1) and (B3) but
 violates (B2), since $\Phiq(1) = 1-q \neq 0$ for $q<1$. Axiom (B2) is not decoration: it
-forces the neutral element to be $1$ and the low endpoint to be $a+b-1$ rather than $a+b$
-($\ln_0 x = x-1$), and the shift cannot be absorbed by rescaling, conjugated addition
-being invariant under $\Phi \mapsto c\Phi$ but not under $\Phi \mapsto \Phi+d$. The
-constant $(1-q)$ in \eqref{eq:naudts-placement} is thus the entire difference between
-Construction~A and the family it lies in, and it buys exactly the additive endpoint and
-the moving identity $\eq$. The Naudts-normalized linear path is a clean control: $L_q$
-has endpoints $a+b-1$ and $ab$, identity $1$ for every $q$, and
-$2\,\square_{1/2}\,2 = 3.217644\ldots$, losing the invariant locus just as
-$2 \otimes_{1/2} 2 = 3.343145750\ldots$ and Kaniadakis' $2+\sqrt{3} = 3.732050807\ldots$
-do. In the other direction Kaniadakis' sum is defined on all of $\R$, which is the domain
-completion Construction~A lacks (Section~\ref{sec:open}), and his neutral element moves,
-so a moving identity is not by itself a distinguishing feature.
+forces the neutral element of the conjugated product to be $1$ at every parameter value, and for
+any normalized family whose low-end generator is linear ($\ln_0 x = x-1$, as in Tsallis--Borges
+and the normalized linear path $L_q$ below) it forces the low endpoint to be $a+b-1$ rather than
+$a+b$; the shift cannot be absorbed by rescaling, conjugated addition being invariant under
+$\Phi \mapsto c\Phi$ but not under $\Phi \mapsto \Phi+d$. The constant $(1-q)$ in
+\eqref{eq:naudts-placement} is thus the entire difference between Construction~A and the normalized
+linear family $L_q$, and it buys exactly the additive endpoint and the moving identity $\eq$. The
+control $L_q$ has endpoints $a+b-1$ and $ab$, identity $1$ for every $q$, and
+$2\,\square_{1/2}\,2 = 3.217644\ldots$, losing the invariant locus just as Tsallis--Borges
+$2 \otimes_{1/2} 2 = 3.343145750\ldots$ and Kaniadakis' product
+$2 \otimes_{\kappa=1/2} 2 = 2+\sqrt{3} = 3.732050807\ldots$ do. In Kaniadakis' formalism
+\cite{kaniadakis2002}, one should distinguish the conjugated product
+$x \otimes_\kappa y = \exp_\kappa(\ln_\kappa x + \ln_\kappa y)$ on $\Rpos$ (which has fixed
+identity $1$ and lacks an $a+b-1$ endpoint) from the $\kappa$-sum
+$x \oplus_\kappa y = x\sqrt{1+\kappa^2 y^2} + y\sqrt{1+\kappa^2 x^2}$ on all of $\R$ (which has
+fixed identity $0$, together with the field product distributing over $\oplus_\kappa$ via
+$\operatorname{arsinh}(\kappa x)/\kappa$); $\oplus_\kappa$ lives on all of $\R$, which is the
+domain completion Construction~A lacks, whereas it does not interpolate $+$ to $\times$.
 
 \emph{Urban and Nixon: exact endpoints.} The one published construction with
 \emph{exactly} the endpoints $a+b$ and $ab$ is Urban's
@@ -110,10 +116,13 @@ subtracting, $ab - a - b + 1 = (a-1)(b-1) = 0$.
 \end{proof}
 
 No continuity, monotonicity or associativity is used: only the two endpoints. So every
-deformation obtained from a Naudts-normalized generator --- the Tsallis--Borges and
-Kaniadakis families included --- admits no invariant triple beyond the trivial ones,
-whatever path it travels. Only a family with endpoints exactly $a+b$ and $ab$ can have a
-non-trivial invariant locus, and among those, the ones surveyed here do not.
+deformation with endpoints $a+b-1$ and $ab$ --- the Tsallis--Borges family and the
+Naudts-normalized linear path $L_q$ included --- admits no invariant triple beyond the trivial
+ones, whatever path it travels. By contrast, Kaniadakis' product $\otimes_\kappa$ lacks the
+$a+b-1$ endpoint altogether and does admit nontrivial invariant triples, namely $(a,1/a;1)$ for
+every $a>0$ (since $\ln_\kappa(1/a) = -\ln_\kappa(a)$ is odd in $\ln a$); however it fails to
+preserve $\lociA$ and even $(2,2;4)$, as noted above. Only a family with endpoints exactly $a+b$
+and $ab$ can preserve $\lociA$, and among those surveyed here, none but Construction~A does.
 
 \emph{What is not new.} The conjugacy representation and the calculus transported through
 it \cite{aczel1966,grossman1972,bashirov2008,marichal2022}, of which Bennett's
@@ -125,7 +134,7 @@ $\Phi^{-1}(b\,\Phi(a))$, which is Borges' $\varsigma$-power and Kaniadakis'
 $\kappa$-power, together with the fork between it and the iterated sum, which Borges
 states explicitly; exact interpolation of $+$ and $\times$, achieved by Urban
 \cite{urban2018,urban2015} and Nixon \cite{nixon2022}; a moving identity, which occurs in
-\cite{crespo2016,kaniadakis2002,urban2018} and is in any case \emph{forced}, since $0$
+\cite{crespo2016,urban2018} and is in any case \emph{forced}, since $0$
 and $1$ are the identities of the endpoint operations; the tautology that one parameter
 drives both strips; $2\,[r]\,2 = 4$ as a design criterion, which is Condition~11 of
 \cite{crespo2016}; and Lambert $\W$ in the study of exponential towers

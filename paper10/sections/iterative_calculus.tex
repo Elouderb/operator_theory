@@ -1,0 +1,346 @@
+\section{Iterative calculus on the 5D master space}\label{sec:iterative-calculus}
+
+We now develop all-order iterative calculus---both $m$-fold iterated antiderivatives $I_{x_0}^m[\varphi](x) := \frac{1}{(m-1)!}\int_{x_0}^x (x-t)^{m-1}\varphi(t)\,dt$ (with fractional Riemann--Liouville extension $I_{x_0}^\alpha$) and $m$-th order derivatives $\partial^m$---across every coordinate of the collapsed 5D master space $\Mcal_5(\tau) = \{(s, u, r, a, b)\}$. Throughout, $B_{m,k}(z_1,\dots,z_{m-k+1})$ and $B_m(z_1,\dots,z_m) = \sum_{k=1}^m B_{m,k}$ denote partial and complete exponential Bell polynomials.
+
+\subsection{The higher potential tower \texorpdfstring{$\Psi^{(m)}_{s,q}$}{Psi-(m)-(s,q)} and iterated Strip-1/Strip-2 antiderivatives}
+
+For any $C^\infty$ strictly increasing generator $\Phi : I \to J$ ($\Phi' > 0$) and anchor $y_0 \in \overline{I}$, define the \emph{higher potential tower} recursively by
+\begin{equation}\label{eq:psi-tower-def}
+  \Psi^{(0)}_{\Phi,\,y_0}(y) := y, \qquad \Psi^{(m)}_{\Phi,\,y_0}(y) := \int_{y_0}^y \Psi^{(m-1)}_{\Phi,\,y_0}(t)\,\Phi'(t)\,dt \qquad (m \ge 1).
+\end{equation}
+Thus $\Psi^{(1)} = \Psi$ and $\Psi^{(2)} = \Om$ recover Paper~7's first and second potentials \cite{louderback-paper7}.
+
+\begin{lemma}[Rectified derivatives, Cauchy representation, and anchor shift]\label{lem:psi-cauchy}
+In the rectified coordinate $w = \Phi(y) \in J$, put $\widetilde{\Psi}^{(m)}(w) := \Psi^{(m)}_{\Phi,\,y_0}(\Phi^{-1}(w))$. Then for every integer $m \ge 1$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item $\frac{d^j}{dw^j}\widetilde{\Psi}^{(m)}(w) = \widetilde{\Psi}^{(m-j)}(w)$ for $0 \le j \le m$, with $\frac{d^m}{dw^m}\widetilde{\Psi}^{(m)}(w) = \Phi^{-1}(w)$ and vanishing derivatives of orders $0 \le j \le m-1$ at $w_0 = \Phi(y_0)$.
+  \item \emph{($\Phi$-Cauchy integral.)} $\Psi^{(m)}_{\Phi,\,y_0}(y) = \frac{1}{(m-1)!}\int_{y_0}^y (\Phi(y) - \Phi(t))^{m-1}\,t\,\Phi'(t)\,dt$.
+  \item \emph{(Anchor shift.)} For any second anchor $y_1 \in \overline{I}$,
+  \[
+    \Psi^{(m)}_{\Phi,\,y_1}(y) = \Psi^{(m)}_{\Phi,\,y_0}(y) - \sum_{j=0}^{m-1} \Psi^{(m-j)}_{\Phi,\,y_0}(y_1)\,\frac{(\Phi(y) - \Phi(y_1))^j}{j!}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By the chain rule, $\frac{d}{dw}\widetilde{\Psi}^{(m)}(w) = (\Psi^{(m)})'(y)/\Phi'(y) = \widetilde{\Psi}^{(m-1)}(w)$, giving (i) by induction. Cauchy's iterated-integral formula in $w$ pulled back by $\xi = \Phi(t)$ proves (ii). Both sides of (iii) share $m$-th $w$-derivative $\Phi^{-1}(w)$ and vanish with their first $m-1$ $w$-derivatives at $\Phi(y_1)$.
+\end{proof}
+
+On the rational $(s, q)$ surface, all three canonical slices $s \in \{1, 0, -1\}$ integrate in exact closed form to all orders $m \ge 1$, with Construction~A ($s = 1$) producing an all-order logarithm-free polynomial tower.
+
+\begin{theorem}[Flagship: universal polynomiality of $\Psi^{(m)}_{1,q}$ and reciprocal Stirling-2 coefficients]\label{thm:psi-poly-tower}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Pure polynomiality and closed coefficients at $s = 1$.)} With $\Phi'_{1,q}(t) = (1-q) + q/t$ and anchor $y_0 = 0$, for every integer $m \ge 0$, $\Psi^{(m)}_{1,q}(y)$ is a pure degree-$(m+1)$ polynomial divisible by $y$ (zero logarithms):
+  \begin{equation}\label{eq:psi-s1-poly}
+    \Psi^{(m)}_{1,q}(y) = \sum_{k=1}^{m+1} c_{m,k}(q)\,y^k, \qquad c_{m,k}(q) = (1-q)^{k-1}q^{m+1-k}\,a_{m,k},
+  \end{equation}
+  where the rational coefficients $a_{m,k} \in \Q_{>0}$ satisfy the weighted Pascal recurrence $a_{0,1} = 1$, $k\,a_{m,k} = a_{m-1,k-1} + a_{m-1,k}$ ($1 \le k \le m+1$, $a_{m,0} = a_{m,m+2} = 0$) and admit the exact reciprocal-alphabet Stirling-2 closed forms (verified symbolically in \texttt{SymPy} and machine-checked in Lean~4):
+  \begin{equation}\label{eq:amk-closed}
+    a_{m,k} = \frac{1}{(k-1)!}\sum_{j=1}^k \frac{(-1)^{j-1}\binom{k-1}{j-1}}{j^{m-k+2}} = \frac{1}{k!}\,h_{m+1-k}\!\left(1, \frac{1}{2}, \dots, \frac{1}{k}\right),
+  \end{equation}
+  where $h_r$ is the complete homogeneous symmetric polynomial of degree $r$ (in particular $a_{m,1} = 1$, $a_{m,2} = 1 - 2^{-(m+1)}$, $a_{m,m} = H_m/m!$, $a_{m,m+1} = 1/(m+1)!$). Explicitly,
+  \begin{align*}
+    \Psi^{(1)}_{1,q}(y) &= qy + \tfrac{1-q}{2}y^2, \qquad \Psi^{(2)}_{1,q}(y) = q^2 y + \tfrac{3}{4}q(1-q)y^2 + \tfrac{(1-q)^2}{6}y^3, \\
+    \Psi^{(3)}_{1,q}(y) &= q^3 y + \tfrac{7}{8}q^2(1-q)y^2 + \tfrac{11}{36}q(1-q)^2 y^3 + \tfrac{(1-q)^3}{24}y^4.
+  \end{align*}
+  \item \emph{(Exact bivariate generating function.)} For all $y > 0$ and $|z| < 1/q$ ($\re(qz) < 1$),
+  \begin{align}
+    G_q(y, z) := \sum_{m=0}^\infty \Psi^{(m)}_{1,q}(y)\,z^m &= e^{z(1-q)y}y^{qz}\int_0^y e^{-z(1-q)t}t^{-qz}\,dt \label{eq:psi-gf}\\
+    &= \sum_{k=1}^\infty \frac{(1-q)^{k-1}z^{k-1}}{\prod_{j=1}^k (j - qz)}\,y^k. \notag
+  \end{align}
+  \item \emph{(All-order towers at $s = 0$ and $s = -1$.)} At $s = 0$ ($y_0 = 0$, $q \in [0, 1)$), $\Psi^{(m)}_{0,q}(y) = y^{1+m(1-q)}/\prod_{j=1}^m (1 + j(1-q))$. At $s = -1$ ($y_0 = 1$, $w := (1-q) + qy$, $q \in (0, 1]$),
+  \[
+    \Psi^{(m)}_{-1,q;\,1}(y) = \frac{w - 1}{q^{m+1}} - \frac{1}{q^{m+1}}\sum_{j=1}^{m-1}\frac{(\ln w)^j}{j!} - \frac{1-q}{q^{m+1}}\frac{(\ln w)^m}{m!} \qquad (m \ge 1).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), induct on $m$: multiplying $\Psi^{(m-1)}_{1,q}(t) = \sum_{j=1}^m c_{m-1,j}(q)t^j$ by $(1-q) + q/t$ produces no $t^{-1}$ term because $j \ge 1$, so integrating from $0$ to $y$ yields \eqref{eq:psi-s1-poly} with $k\,a_{m,k} = a_{m-1,k-1} + a_{m-1,k}$. Forming $A_k(z) := \sum_{m=k-1}^\infty a_{m,k}z^m$ gives $(1-z)A_1(z) = 1$ and $(k-z)A_k(z) = z A_{k-1}(z)$, hence $A_k(z) = z^{k-1}/\prod_{j=1}^k(j - z)$. Expanding $\prod_{j=1}^k(1 - z/j)^{-1}$ gives the $h_{m+1-k}$ formula, while partial fractions $\prod_{j=1}^k(j-z)^{-1} = \sum_{j=1}^k \frac{(-1)^{j-1}}{(k-1)!}\binom{k-1}{j-1}(j-z)^{-1}$ prove the alternating sum in \eqref{eq:amk-closed}.
+
+For (ii), $G_q(y, z)$ solves the linear ODE $\partial_y G_q = 1 + z\Phi'_{1,q}(y)G_q$ with $G_q(0, z) = 0$; multiplying by the integrating factor $e^{-z\Phi_{1,q}(y)}$ gives the integral in \eqref{eq:psi-gf}, and substituting $t = yu$, expanding $e^{z(1-q)y(1-u)}$, and evaluating $\int_0^1 (1-u)^n u^{-qz}\,du = n!/\prod_{j=1}^{n+1}(j-qz)$ gives the power series. Part (iii) follows by direct differentiation and checking initial values at $y_0 = 0$ and $y_0 = 1$.
+\end{proof}
+
+\begin{theorem}[Flagship: $m$-fold Strip-2 antiderivatives, Lambert-$\W$-free volumes, and $2^m$-corner hypercube law]\label{thm:iterated-strips}
+Let $\Phi : I \to J$ be any $C^\infty$ strictly increasing generator (rational or elliptic, any gauge) with neutral element $e_\Phi = \Phi^{-1}(0)$ (when $0 \in J$) and potential tower $\Psi^{(m)}_\Phi = \Psi^{(m)}_{\Phi,\,y_0}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Universal $m$-fold Strip-2 antiderivative.)} For every $m \ge 1$ and $a \in I$ with $\Phi(a) \neq 0$,
+  \begin{equation}\label{eq:strip2-antideriv}
+    I_{b_0}^m\bigl[M_\Phi(a, \cdot)\bigr](b) = \frac{\Psi^{(m)}_\Phi(M_\Phi(a, b))}{\Phi(a)^m} - \sum_{j=0}^{m-1} \frac{\Psi^{(m-j)}_\Phi(M_\Phi(a, b_0))}{\Phi(a)^{m-j}}\frac{(b - b_0)^j}{j!}.
+  \end{equation}
+  When $b_0 = 0$ and the tower is anchored at $y_0 = e_\Phi$, every boundary term vanishes identically: $I_0^m[M_\Phi(a, \cdot)](b) = \Phi(a)^{-m}\Psi^{(m)}_{\Phi,\,e_\Phi}(M_\Phi(a, b))$.
+  \item \emph{(Elementarity at rational $s = 1$ and Lambert-$\W$-free unit-square volumes.)} In Construction~A ($s = 1$, $y_0 = 0$), every $I_0^m[\Mq(a, \cdot)](b)$ is purely elementary (zero Lambert-$\W$ integrals), and integrating at $b = 1$ over $a \in (0, 1]$ yields
+  \begin{equation}\label{eq:vm-1d}
+    V_M^{(m)}(1, q) := \int_0^1 I_0^m\bigl[\Mq(a, \cdot)\bigr](1)\,da = \int_0^1 \left[\frac{\Psi^{(m)}_{1,q}(a)}{\Phiq(a)^m} - \sum_{j=0}^{m-1}\frac{\Psi^{(m-j)}_{1,q}(\eq)}{\Phiq(a)^{m-j}j!}\right]da,
+  \end{equation}
+  connecting $V_M^{(m)}(1, 0^+) = \frac{1}{2(m+1)!}$ to
+  \[
+    V_M^{(m)}(1, 1^-) = \frac{1}{(m-1)!}\left(2^{m-1}\ln 2 - \sum_{k=1}^{m-1}\frac{2^{m-1-k}}{k}\right).
+  \]
+  \item \emph{(Strip-1 $\Phi'$-weighted antiderivative and $2^m$-corner hypercube law.)} Define $(I_{\Phi,b_0}f)(b) := \int_{b_0}^b f(t)\Phi'(t)\,dt$. Then
+  \[
+    I_{\Phi, b_0}^m\bigl[A_\Phi(a, \cdot)\bigr](b) = \Psi^{(m)}_\Phi(A_\Phi(a, b)) - \sum_{j=0}^{m-1}\Psi^{(m-j)}_\Phi(A_\Phi(a, b_0))\frac{(\Phi(b) - \Phi(b_0))^j}{j!},
+  \]
+  and for the $m$-ary sum $A_\Phi(a_1,\dots,a_m) := \Phi^{-1}(\sum_{i=1}^m \Phi(a_i))$ on any admissible hyperrectangle $\prod_{i=1}^m [a_i^{(0)}, a_i^{(1)}]$,
+  \begin{multline}\label{eq:2m-corner}
+    \int_{a_1^{(0)}}^{a_1^{(1)}}\!\!\cdots\int_{a_m^{(0)}}^{a_m^{(1)}} A_\Phi(a_1,\dots,a_m)\,d\Phi(a_1)\cdots d\Phi(a_m) \\
+    = \sum_{\varepsilon \in \{0,1\}^m} (-1)^{m - |\varepsilon|}\,\Psi^{(m)}_\Phi\!\Bigl(A_\Phi\bigl(a_1^{(\varepsilon_1)},\dots,a_m^{(\varepsilon_m)}\bigr)\Bigr).
+  \end{multline}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), put $G_m(b) := \Phi(a)^{-m}\widetilde{\Psi}^{(m)}(b\Phi(a))$. By Lemma~\ref{lem:psi-cauchy}(i), $\partial_b^j G_m(b) = \Phi(a)^{-(m-j)}\Psi^{(m-j)}_\Phi(M_\Phi(a, b))$ for $0 \le j \le m$, so $\partial_b^m G_m(b) = M_\Phi(a, b)$. Subtracting its degree-$(m-1)$ Taylor polynomial at $b_0$ yields \eqref{eq:strip2-antideriv}. For (ii), integrating \eqref{eq:strip2-antideriv} at $b_0 = 0, b = 1$ gives \eqref{eq:vm-1d}; at $q = 1$, $V_M^{(m)}(1,1) = \frac{1}{(m-1)!}\int_0^1 \frac{(1-b)^{m-1}}{b+1}\,db = \frac{J_m}{(m-1)!}$ where $J_1 = \ln 2$ and $J_m = 2J_{m-1} - \frac{1}{m-1}$ unrolls to the stated closed form. For (iii), setting $v = \Phi(b)$ gives the Strip-1 identity identically to (i), and applying the Fundamental Theorem of Calculus iteratively to $\partial_{v_1}\cdots\partial_{v_m}\widetilde{\Psi}^{(m)}(v_1+\cdots+v_m) = \Phi^{-1}(v_1+\cdots+v_m)$ proves \eqref{eq:2m-corner}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact Lambert-$\W$-free Strip-2 unit-square volumes $V_M^{(m)}(1, q)$ (Theorem~\ref{thm:iterated-strips}(ii)).}
+\label{tab:vm-volumes}
+\scriptsize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Order $m$ & $V_M^{(m)}(1, 0^+) = \frac{1}{2(m+1)!}$ & $V_M^{(m)}(1, \frac{1}{2})$ (20 digits, \eqref{eq:vm-1d}) & $V_M^{(m)}(1, 1^-)$ (exact) \\
+\midrule
+$m = 1$ & $1/4 = 0.25$ & $0.51714275447759999394$ & $\ln 2 \approx 0.6931471806$ \\
+$m = 2$ & $1/12 \approx 0.0833333$ & $0.26389267356636053974$ & $2\ln 2 - 1 \approx 0.3862943611$ \\
+$m = 3$ & $1/48 \approx 0.0208333$ & $0.08912497909542158549$ & $2\ln 2 - \frac{5}{4} \approx 0.1362943611$ \\
+$m = 4$ & $1/240 \approx 0.0041667$ & $0.02248476208524376236$ & $\frac{4}{3}\ln 2 - \frac{8}{9} \approx 0.0353073519$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Lifting the potential tower onto a smooth real elliptic curve $E_\tau$ produces an $(s, q, \tau)$-invariant conservation law and a sharp decay dichotomy for the Iterated Elliptic Sophomore's Dream.
+
+\begin{theorem}[Elliptic higher potential tower, box conservation, and Iterated Elliptic Sophomore's Dream]\label{thm:ell-psi-tower}
+Let $E_\tau$ be a smooth real elliptic curve ($e_1 > 0$) and $(s, q) \in \R \times [0, 1]$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Center-gauge parity and all-order box conservation.)} Writing
+  \[
+    \Psi^{(m),\mathrm{ell,ctr}}_{s,q;\,\tau}(u) = \omega_1\frac{\Phi^{\mathrm{ctr}}(u)^m}{m!} + \widehat{\Psi}^{(m),\mathrm{ctr}}(u) \qquad (\widehat{\Psi}^{(0),\mathrm{ctr}}(u) := u - \omega_1),
+  \]
+  we have $\widehat{\Psi}^{(m),\mathrm{ctr}}(2\omega_1 - u) = (-1)^{m+1}\widehat{\Psi}^{(m),\mathrm{ctr}}(u)$. Hence the quotient
+  \[
+    \frac{\widehat{\Psi}^{(m),\mathrm{ctr}}\bigl(M^{\mathrm{ctr}}(a,b)\bigr)}{\Phi^{\mathrm{ctr}}(a)^m}
+  \]
+  is odd in $a - \omega_1$, and every symmetric strip $[\omega_1 - \delta, \omega_1 + \delta] \subset I$ obeys the universal conservation law
+  \begin{equation}\label{eq:ell-box-cons}
+    \int_{\omega_1-\delta}^{\omega_1+\delta} I_0^m\bigl[M_{s,q;\,\tau}^{\mathrm{ctr}}(a, \cdot)\bigr](b)\,da = 2\delta\,\omega_1\,\frac{b^m}{m!} \qquad (\forall m \ge 1,\; \forall (s, q, \tau)).
+  \end{equation}
+  \item \emph{($s = 1$ irreducible transcendents and Clausen/$\Li_2$ $q_\tau$-series.)} With $\Psi^{(1),\mathrm{ell}}_{1,q;\,\tau}(u) = \frac{1-q}{2}u^2 - q(u\zeta(u) - \ln\sigma(u))$ and $C_1 := \Psi^{(1),\mathrm{ell}}_{1,q;\,\tau}(\omega_1)$, the $\omega_1$-anchored second potential isolates exactly two irreducible primitives $S_1(u) := \int_{\omega_1}^u \ln\sigma(t;\tau)\,dt$ and $Z_2(u) := \int_{\omega_1}^u \zeta(t;\tau)^2\,dt$:
+  \begin{align*}
+    \Psi^{(2),\mathrm{ell}}_{1,q;\,\tau;\,\omega_1}(u)
+    &= \left[\frac{(1-q)^2}{6}t^3 - \frac{q(1-q)}{2}t^2\zeta(t) + q^2\left(\frac{1}{2}t\zeta(t)^2 - \zeta(t)\ln\sigma(t)\right)\right]_{\omega_1}^u \\
+    &\quad + q(1-q)S_1(u) + \frac{q^2}{2}Z_2(u) - C_1\Phi^{\mathrm{ctr}}_{1,q;\,\tau}(u),
+  \end{align*}
+  where $S_1(u)$ admits the exponentially convergent $q_\tau$-series with $q_\tau = e^{2\pi i\tau}$ and Clausen function $\Cl_2(\theta) := \im\Li_2(e^{i\theta})$:
+  \begin{align*}
+    S_1(u) &= \left[t\ln\frac{2\omega_1}{\pi} + \frac{\eta_1}{6\omega_1}t^3 - \frac{\ln 2}{2}t^2 - \frac{\omega_1}{\pi}\Cl_2\!\left(\frac{\pi t}{\omega_1}\right)\right]_{\omega_1}^u \\
+    &\quad - \left[2t\sum_{n=1}^\infty \ln(1-q_\tau^n) + \frac{2\omega_1}{\pi}\sum_{n=1}^\infty \im\Li_2(q_\tau^n e^{i\pi t/\omega_1})\right]_{\omega_1}^u.
+  \end{align*}
+  \item \emph{(Iterated Elliptic Sophomore's Dream decay dichotomy.)} Define
+  \[
+    I^{m,\mathrm{ell,ctr}}(s, q; \tau) := \frac{1}{(m-1)!}\int_0^{\omega_1}\!\left(1 - \frac{x}{\omega_1}\right)^{m-1} M_{s,q;\,\tau}^{\mathrm{ctr}}\!\left(x, \frac{x}{\omega_1}\right)\frac{dx}{\omega_1}.
+  \]
+  At $q = 0$, $I^{m,\mathrm{ell,ctr}}(s, 0; \tau) = \omega_1\frac{m^2+2m+2}{(m+2)!}$. As $m \to \infty$ (contrasting rational $m!\,I^m[x^x](1) \to 1$ \cite{louderback-paper6}),
+  \begin{equation}\label{eq:ell-sophomore-lim}
+    \lim_{m\to\infty} m!\,I^{m,\mathrm{ell,ctr}}(s, q; \tau) =
+    \begin{cases}
+      (\Phi^{\mathrm{ctr}}_{s,q;\,\tau})^{-1}(-q^{1/s}/\omega_1) \in (0, \omega_1), & s > 0 \text{ or } q = 1, \\
+      \omega_1, & s \le 0,\; q \in [0, 1).
+    \end{cases}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), induction on $m$ gives $\Psi^{(m),\mathrm{ell,ctr}}(u) = \widehat{\Psi}^{(m),\mathrm{ctr}}(u) + \omega_1\frac{\Phi^{\mathrm{ctr}}(u)^m}{m!}$ and $\widehat{\Psi}^{(m),\mathrm{ctr}}(2\omega_1 - u) = (-1)^{m+1}\widehat{\Psi}^{(m),\mathrm{ctr}}(u)$ (since $\Phi'$ is even about $\omega_1$). Because $M^{\mathrm{ctr}}(2\omega_1 - a, b) = 2\omega_1 - M^{\mathrm{ctr}}(a, b)$ and $\Phi^{\mathrm{ctr}}(2\omega_1 - a) = -\Phi^{\mathrm{ctr}}(a)$, the quotient $\widehat{\Psi}^{(m),\mathrm{ctr}}(M^{\mathrm{ctr}}(a, b))/\Phi^{\mathrm{ctr}}(a)^m$ is odd in $a - \omega_1$, so integrating over $[\omega_1 - \delta, \omega_1 + \delta]$ yields \eqref{eq:ell-box-cons}. For (ii), integrating $\Psi^{(1),\mathrm{ell}}\Phi'_{1,q}$ by parts cancels $u\ln\sigma$ identically (Paper~7 \cite{louderback-paper7}), and termwise integration of the Weierstrass $\sigma$ product via $\int\ln\sin\theta\,d\theta = -\theta\ln 2 - \frac{1}{2}\Cl_2(2\theta)$ and $\frac{d}{dt}\im\Li_2(q_\tau^n e^{i\pi t/\omega_1}) = -\frac{\pi}{2\omega_1}\ln(1 - 2q_\tau^n\cos(\pi t/\omega_1) + q_\tau^{2n})$ yields the $S_1(u)$ series. For (iii), $m\int_0^1 (1-v)^{m-1}f(v)\,dv \to f(0^+)$ reduces the limit to $\lim_{x\to 0^+} \frac{x}{\omega_1}\Phi^{\mathrm{ctr}}_{s,q;\,\tau}(x)$, which equals $-q^{1/s}/\omega_1$ for $s > 0$ (and $-1/\omega_1$ at $q = 1$) from the $x^{-1}$ pole of $\Phi^{\mathrm{ctr}}$, and $0 = \Phi^{\mathrm{ctr}}(\omega_1)$ for $s \le 0, q < 1$, proving \eqref{eq:ell-sophomore-lim}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Iterated Elliptic Sophomore's Dream on $\tau = 1.4i$, $\omega_1 = 1$ versus rational $I^m[x^x](1)$ (Theorem~\ref{thm:ell-psi-tower}(iii)).}
+\label{tab:ell-sophomore}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Order $m$ & Rational $I^m[x^x](1)$ ($m!\,I^m$) & Ell.\ $(1, 0.5; 1.4i)$ ($m!\,I^m$) & Ell.\ $(1, 1; 1.4i)$ ($m!\,I^m$) \\
+\midrule
+$m = 1$ & $0.78343051$ ($0.78343$) & $0.74635040$ ($0.74635$) & $0.71433731$ ($0.71434$) \\
+$m = 2$ & $0.38039607$ ($0.76079$) & $0.34687740$ ($0.69375$) & $0.32165177$ ($0.64330$) \\
+$m = 3$ & $0.12773962$ ($0.76644$) & $0.11257461$ ($0.67545$) & $0.10219023$ ($0.61314$) \\
+$m \to \infty$ ($m!\,I^m$) & $1.00000000$ & $0.65749330$ & $0.54248533$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Iterated \texorpdfstring{$V^{\mathrm{ell}}$}{V-ell}-derivatives and Bell/Fa\`a-di-Bruno calculus}
+
+Let $V_{s,q;\,\tau}^{\mathrm{ell}} := (\Phi'_{s,q;\,\tau}(u))^{-1}\frac{d}{du}$ be the elliptic translation Killing vector field, so $(V^{\mathrm{ell}})^m(u) = (\Phi^{-1})^{(m)}(\Phi(u))$, and define $Q_m(u; s, q, \tau) := (\Phi'(u))^{2m-1}(V^{\mathrm{ell}})^m(u)$ ($m \ge 1$).
+
+\begin{theorem}[All-order Strip-1/Strip-2 derivatives, Bell inversion for $Q_m$, and singularity orders]\label{thm:bell-v-derivs}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Strip-1 and Strip-2 partial derivatives.)} On $y = M_{s,q;\,\tau}^{\mathrm{ell}}(a,b)$ and $y_1 = A_{s,q;\,\tau}^{\mathrm{ell}}(a,b)$, for all $m, m_1, m_2 \ge 0$,
+  \begin{align*}
+    \partial_b^m M^{\mathrm{ell}}(a, b) &= \Phi(a)^m (V^{\mathrm{ell}})^m(y), \\
+    \partial_a^m M^{\mathrm{ell}}(a, b) &= \sum_{k=1}^m b^k (V^{\mathrm{ell}})^k(y)\,B_{m,k}\bigl(\Phi'(a), \dots, \Phi^{(m-k+1)}(a)\bigr), \\
+    \partial_a^{m_1}\partial_b^{m_2} A^{\mathrm{ell}}(a, b) &= \sum_{k_1=0}^{m_1}\sum_{k_2=0}^{m_2} (V^{\mathrm{ell}})^{k_1+k_2}(y_1)\,B_{m_1,k_1}(\Phi'(a),\dots)\,B_{m_2,k_2}(\Phi'(b),\dots).
+  \end{align*}
+  \item \emph{(Bell inversion and Weierstrass polynomials at $s = 1$.)} The functions $Q_m$ obey $Q_1 = 1$, $Q_{m+1} = \Phi' Q_m' - (2m-1)\Phi'' Q_m$, and for $m \ge 2$ the Lagrange--Comtet Bell inversion formula
+  \[
+    Q_m = \sum_{k=1}^{m-1} (-1)^k (\Phi')^{m-1-k} B_{m+k-1,k}\bigl(0, \Phi'', \dots, \Phi^{(m)}\bigr).
+  \]
+  At $s = 1$ ($\Phi'_{1,q} = (1-q) + q\wp$, verified symbolically in \texttt{SymPy}), $Q_m$ is a meromorphic elliptic function of parity $(-1)^{m-1}$ with its sole pole at $0 \pmod\Lambda$ of order $3(m-1)$: $Q_1 = 1$, $Q_2 = -q\wp'$, $Q_3 = q^2(6\wp^3 - \frac{5}{2}g_2\wp - 3g_3) - q(1-q)(6\wp^2 - \frac{1}{2}g_2)$, and $Q_4 = q\wp'[q^2(-12\wp^3 + 10g_2\wp + 15g_3) + q(1-q)(36\wp^2 - 5g_2) - 12(1-q)^2\wp]$.
+  \item \emph{(Exact pole and critical-point scaling.)} As $u \to 0^+$ ($q \in (0, 1]$), for $s > 0$ we have $Q_m \sim m!\,q^{(m-1)/s}u^{-3(m-1)}$ and $(V^{\mathrm{ell}})^m(u) \sim m!\,q^{-m/s}u^{m+1}$ (for $s = 0$, $Q_m \sim [\prod_{j=1}^{m-1}(1+j(2q-1))]u^{-(m-1)(2q+1)}$). Near any simple critical point $u_*$ where $\wp(u_*)^s = -c_q^{-1}$ ($\alpha_* := sq\wp(u_*)^{s-1}\wp'(u_*) \neq 0$, $s \neq 0$),
+  \[
+    Q_m(u; s, q, \tau) \sim \left[\prod_{j=1}^{m-1}\left(1 - j\frac{s+1}{s}\right)\right]\alpha_*^{(m-1)/s}(u - u_*)^{(m-1)(1-s)/s},
+  \]
+  which approaches the exact finite nonzero limit $(-1)^{m-1}(2m-3)!!\,\alpha_*^{m-1}$ at $s = 1$, and scales as $\alpha_*^{1-m}(u - u_*)^{-2(m-1)}$ at $s = -1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) is Fa\`a di Bruno's chain rule applied to $M^{\mathrm{ell}}(a,b) = \Phi^{-1}(b\Phi(a))$ and $A^{\mathrm{ell}}(a,b) = \Phi^{-1}(\Phi(a)+\Phi(b))$. For (ii), applying $V^{\mathrm{ell}} = (\Phi')^{-1}\partial_u$ to $(V^{\mathrm{ell}})^m = Q_m(\Phi')^{-(2m-1)}$ yields $Q_{m+1} = \Phi'Q_m' - (2m-1)\Phi''Q_m$, whose closed solution is the classical Bell inversion formula; reducing via $(\wp')^2 = 4\wp^3 - g_2\wp - g_3$, $\wp'' = 6\wp^2 - \frac{1}{2}g_2$, and $\wp''' = 12\wp\wp'$ yields $Q_1,\dots,Q_4$ at $s = 1$. For (iii), near $u \to 0^+$ ($s > 0$), $\Phi(u) \sim -q^{1/s}/u$ gives $\Phi^{-1}(w) \sim -q^{1/s}/w$, whose $m$-th derivative is $m!\,q^{1/s}(-w)^{-(m+1)} \sim m!\,q^{-m/s}u^{m+1}$. Near $u_*$, $\Phi'(u) \sim \alpha_*^{1/s}(u-u_*)^{1/s}$; inserting $Q_m \sim c_m\alpha_*^{(m-1)/s}(u-u_*)^{(m-1)(1/s - 1)}$ into the recurrence yields $c_{m+1} = c_m(1 - m(1 + 1/s))$, proving the product formula by induction.
+\end{proof}
+
+\subsection{Elliptic Koenigs calculus and saddle-node / Whitney cusp blowup}
+
+In any attracting regime of $f_a(x) := M_{s,q;\,\tau}^{\mathrm{ell}}(a,x) = \Phi_C^{-1}(x\,\Phi_C(a))$ with hyperbolic attracting fixed point $L \in I$, multiplier $\lambda := f_a'(L) = \Phi_C(a)/\Phi'(L) \in (0, 1)$, basin $J \subseteq I$, and Koenigs linearizer $\kappa : J \to \kappa(J)$ solving $\kappa(f_a(x)) = \lambda\kappa(x)$ ($\kappa(L) = 0, \kappa'(L) = 1$) \cite{koenigs1884,louderback-paper8}, continuous-height elliptic tetration is $T(y) := T_{s,q;\,\tau}^{\mathrm{ell}}(a, y; x_0) = \kappa^{-1}(\lambda^y\kappa(x_0))$.
+
+\begin{theorem}[Flagship: elliptic Julia vector field, Bell shift recursion, and dual bistable sign law]\label{thm:ell-julia-bell}
+Define the elliptic Julia vector field $J_{s,q;a}(x) := \kappa(x)/\kappa'(x)$ on $J$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item $J_{s,q;a}(f_a(x)) = f_a'(x)J_{s,q;a}(x) = \frac{\Phi_C(a)}{\Phi'(f_a(x))}J_{s,q;a}(x)$, and for every $m \ge 1$,
+  \[
+    T'(y) = (\ln\lambda)\,J_{s,q;a}(T(y)), \qquad T^{(m)}(y) = (\ln\lambda)^m\bigl(J_{s,q;a}\partial_x\bigr)^m(x)\big|_{x=T(y)}.
+  \]
+  \item \emph{(Exact elliptic Bell shift recursion.)} For every integer $m \ge 1$,
+  \begin{equation}\label{eq:ell-bell-shift}
+    T^{(m)}(y + 1) = \sum_{k=1}^m \Phi_C(a)^k\bigl(V_{s,q;\,\tau}^{\mathrm{ell}}\bigr)^k(T(y+1))\,B_{m,k}\bigl(T'(y), \dots, T^{(m-k+1)}(y)\bigr),
+  \end{equation}
+  degenerating at rational $s = q = 1$ ($\Phi = \ln$, $V^k(u) = u$) directly to Paper~6's Kneser Bell shift recursion \cite{louderback-paper6}.
+  \item \emph{(Dual opposite-sign law across the bistable window.)} In Paper~8's supercritical bistable regime $C > C_{\mathrm{cusp}}$, $a \in (a_{\mathrm{low}}, a_{\mathrm{high}})$, for $m = 1, 2$ globally and for every $m \ge 1$ as $y \to +\infty$, $\sgn(T^{(m)}(y)) = (-1)^{m-1}$ on the lower concave branch ($x_0 \in (e_C, x_1(a))$) and $\sgn(T^{(m)}(y)) = (-1)^m$ on the upper convex branch ($x_0 \in (x_3(a), 2\omega_1)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating $\kappa(f_a(x)) = \lambda\kappa(x)$ and dividing into it yields the Julia functional equation; differentiating $\kappa(T(y)) = \lambda^y\kappa(x_0)$ gives $T'(y) = (\ln\lambda)J_{s,q;a}(T(y))$ and (i) by induction. Applying Fa\`a di Bruno to $T(y+1) = f_a(T(y))$ and substituting $f_a^{(k)}(T(y)) = \Phi_C(a)^k(V^{\mathrm{ell}})^k(T(y+1))$ from Theorem~\ref{thm:bell-v-derivs}(i) yields \eqref{eq:ell-bell-shift}. Finally, $\kappa(x_0) < 0$ on the lower branch and $\kappa(x_0) > 0$ on the upper branch; since $\kappa^{-1}(u) = L + u + O(u^2)$ and $\ln\lambda < 0$, $T^{(m)}(y) = (\ln\lambda)^m\kappa(x_0)\lambda^y(1 + O(\lambda^y))$ proves (iii) (matching global $m = 1, 2$ signs from Paper~8 \cite{louderback-paper8}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Dual bistable derivatives of $T^{\mathrm{ell}}_{1,0.5;\,i}$ ($C = 1.5\,C_{\mathrm{cusp}}$, $a = 1.0726444$, 50-term Koenigs series; Theorem~\ref{thm:ell-julia-bell}).}
+\label{tab:bistable-derivs}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Branch & $T'(0.6)$ & $T''(0.6)$ & $T'''(0.6)$ & $T^{(4)}(0.6)$ & Bell err \\
+\midrule
+Lower ($x_0 < x_1$) & $+0.0120885$ & $-0.0082814$ & $+0.0061525$ & $-0.0052047$ & $1.16 \times 10^{-33}$ \\
+Upper ($x_0 > x_3$) & $-0.0165681$ & $+0.0175751$ & $-0.0195908$ & $+0.0238051$ & $6.16 \times 10^{-33}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Iterated and fractional height antiderivatives of elliptic tetration]\label{thm:ell-tet-antideriv}
+Let $\varphi(u) := \kappa^{-1}(u) = L + \sum_{k=1}^\infty c_k u^k$ ($c_1 = 1$, radius $R > 0$), $u_0 := \kappa(x_0)$, and fix $y_0$ with $|u_0|\lambda^{y_0} < R$. Then for all $y \ge y_0$, $m \in \Z_{\ge 1}$, and $\alpha > 0$:
+\begin{align*}
+  I_{y_0}^m[T(a,\cdot)](y) &= \frac{L}{m!}(y - y_0)^m + P_{m-1}(y) + \sum_{k=1}^\infty \frac{c_k u_0^k}{(k\ln\lambda)^m}\lambda^{ky}, \\
+  I_{y_0}^\alpha[T(a,\cdot)](y) &= \frac{L(y - y_0)^\alpha}{\Gamma(\alpha+1)} + (y - y_0)^\alpha\sum_{k=1}^\infty c_k u_0^k \lambda^{k y_0} E_{1,\alpha+1}\bigl(k(y - y_0)\ln\lambda\bigr), \\
+  W_+^\alpha[T(a,\cdot) - L](y) &:= \frac{1}{\Gamma(\alpha)}\int_y^\infty (t - y)^{\alpha-1}(T(a,t) - L)\,dt = \sum_{k=1}^\infty \frac{c_k u_0^k}{(k|\ln\lambda|)^\alpha}\lambda^{ky},
+\end{align*}
+where $P_{m-1}(y) := -\sum_{j=0}^{m-1}\frac{(y-y_0)^j}{j!}\sum_{k=1}^\infty \frac{c_k u_0^k\lambda^{ky_0}}{(k\ln\lambda)^{m-j}}$ and $E_{1,\alpha+1}$ is the Mittag-Leffler function.
+\end{theorem}
+
+\begin{proof}
+Uniform convergence of $T(y) = L + \sum_{k=1}^\infty c_k u_0^k\lambda^{ky}$ on $[y_0, Y]$ justifies termwise integration against $(y-t)^{\alpha-1}/\Gamma(\alpha)$ and $(t-y)^{\alpha-1}/\Gamma(\alpha)$, with $z^m E_{1,m+1}(z) = e^z - \sum_{j=0}^{m-1} z^j/j!$ specializing the Riemann--Liouville series to $I_{y_0}^m$ (matching Paper~6 \cite{louderback-paper6}).
+\end{proof}
+
+Approaching the boundary of Paper~8's bistable window $(a_{\mathrm{low}}, a_{\mathrm{high}})$ or its codimension-$2$ Whitney cusp $C = C_{\mathrm{cusp}} = \omega_1\Phi'(\omega_1)$ triggers universal fractional-power blowup across every derivative order $m \ge 1$.
+
+\begin{theorem}[Flagship: saddle-node $\frac{1}{2}-m$ and Whitney cusp $\frac{1}{3}-m$ derivative blowup laws]\label{thm:fold-cusp-blowup}
+Recall that fixed points $L(a)$ satisfy $Q_C(L(a)) = \Phi_C(a)$ where $Q_C(x) = \Phi_C(x)/x$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Saddle-node fold blowup, exponent $\frac{1}{2} - m$.)} At $C > C_{\mathrm{cusp}}$, let $x_* \in \{x_*^-, x_*^+\}$ be either fold with critical base $a_{\mathrm{fold}} = \Phi_C^{-1}(\Phi'(x_*))$ and bistable-side sign $\sigma := \sgn(a - a_{\mathrm{fold}}) \in \{\pm 1\}$. With $K_{\mathrm{fold}} := \sqrt{2x_*\Phi'(a_{\mathrm{fold}})/|\Phi''(x_*)|} > 0$, the colliding sheets $L_\pm(a) = x_* \pm K_{\mathrm{fold}}|a - a_{\mathrm{fold}}|^{1/2} + d_2|a - a_{\mathrm{fold}}| + O(|a - a_{\mathrm{fold}}|^{3/2})$ satisfy, for every $m \ge 1$ ($\delta_1 = \frac{1}{2}$, $\delta_m = 1$ for $m \ge 2$),
+  \[
+    \partial_a^m L_\pm(a) = \pm\sigma^m K_{\mathrm{fold}}\frac{(-1)^{m-1}(2m-3)!!}{2^m}|a - a_{\mathrm{fold}}|^{1/2 - m}\bigl(1 + O(|a - a_{\mathrm{fold}}|^{\delta_m})\bigr),
+  \]
+  and $1 - \lambda_\pm(a) \sim \sqrt{2x_*|\Phi''(x_*)|\Phi'(a_{\mathrm{fold}})/\Phi'(x_*)^2}\,|a - a_{\mathrm{fold}}|^{1/2}$.
+  \item \emph{(Whitney cusp blowup, exponent $\frac{1}{3} - m$.)} At $C = C_{\mathrm{cusp}} = \omega_1\Phi'(\omega_1)$ and $a_{\mathrm{cusp}} = \Phi_{C_{\mathrm{cusp}}}^{-1}(\Phi'(\omega_1))$, setting $K_{\mathrm{cusp}} := (6\omega_1\Phi'(a_{\mathrm{cusp}})/\Phi'''(\omega_1))^{1/3} > 0$, the unique real fixed point $L(a) = \omega_1 + K_{\mathrm{cusp}}(a - a_{\mathrm{cusp}})^{1/3} + O(|a - a_{\mathrm{cusp}}|^{2/3})$ satisfies, for every $m \ge 1$,
+  \begin{multline*}
+    \partial_a^m L(a) = K_{\mathrm{cusp}}\left[\prod_{j=0}^{m-1}\left(\frac{1}{3} - j\right)\right]\sgn(a - a_{\mathrm{cusp}})^{m-1} \\
+    \times |a - a_{\mathrm{cusp}}|^{1/3 - m}\bigl(1 + O(|a - a_{\mathrm{cusp}}|^{1/3})\bigr),
+  \end{multline*}
+  with multiplier scaling
+  \[
+    1 - \lambda(a) \sim \frac{1}{2\Phi'(\omega_1)}\bigl(36\omega_1^2\Phi'''(\omega_1)\Phi'(a_{\mathrm{cusp}})^2\bigr)^{1/3}|a - a_{\mathrm{cusp}}|^{2/3}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At a saddle-node fold $x_*$, $Q_C'(x_*) = 0$ and $Q_C''(x_*) = \Phi''(x_*)/x_* \neq 0$, so expanding $Q_C(L) - Q_C(x_*) = \Phi_C(a) - \Phi_C(a_{\mathrm{fold}})$ gives $\frac{\Phi''(x_*)}{2x_*}(L - x_*)^2(1 + O(L-x_*)) = \Phi'(a_{\mathrm{fold}})(a - a_{\mathrm{fold}})(1 + O(a - a_{\mathrm{fold}}))$. Taking real-analytic square roots in $\varepsilon^{1/2} = |a - a_{\mathrm{fold}}|^{1/2}$ and differentiating $m$ times yields (i) (the linear term $d_2\varepsilon$ vanishes for $m \ge 2$, upgrading $\delta_m$ from $\frac{1}{2}$ to $1$). At the Whitney cusp, $Q'(\omega_1) = Q''(\omega_1) = 0$ and $Q'''(\omega_1) = \Phi'''(\omega_1)/\omega_1 = \frac{1}{2\omega_1}F'_{s,q}(e_1)(12e_1^2 - g_2) > 0$; taking real-analytic cube roots of $\frac{\Phi'''(\omega_1)}{6\omega_1}(L - \omega_1)^3(1+O(L-\omega_1)) = \Phi'(a_{\mathrm{cusp}})(a - a_{\mathrm{cusp}})(1+O(a-a_{\mathrm{cusp}}))$ and differentiating $m$ times gives (ii). Inserting both expansions into $1 - \lambda(a) = L Q_C'(L)/\Phi'(L)$ gives the $\frac{1}{2}$ and $\frac{2}{3}$ multiplier laws.
+\end{proof}
+
+\subsection{All-order Bernoulli-cumulant \texorpdfstring{$s$}{s}-derivatives and uniqueness of Stolarsky duality}
+
+Writing $w = e^\theta > 0$ and $K_q(t) := \ln((1-q) + qe^t)$ for the cumulant-generating function (CGF) of $\Bern(q)$ (so $\ln F_{s,q}(e^\theta) = s^{-1}K_q(s\theta)$ for $s \neq 0$), we generalize Paper~8's KL-divergence $s$-sensitivity law \cite{louderback-paper8} to all derivative orders $m \ge 1$.
+
+\begin{theorem}[All-order Bernoulli-CGF Taylor-remainder identity and parity dualities]\label{thm:bernoulli-cgf}
+For every $q \in (0, 1)$, $\theta \in \R$, and integer $m \ge 1$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact Taylor-remainder and singularity-free integral.)} For all $s \neq 0$,
+  \begin{align}
+    \partial_s^m \ln F_{s,q}(e^\theta) &= \frac{(-1)^m m!}{s^{m+1}}\sum_{j=0}^m \frac{(-s\theta)^j}{j!}K_q^{(j)}(s\theta) \label{eq:bernoulli-cgf}\\
+    &= \frac{1}{s^{m+1}}\int_0^{s\theta} t^m K_q^{(m+1)}(t)\,dt = \int_0^\theta u^m K_q^{(m+1)}(su)\,du. \notag
+  \end{align}
+  The final integral holds smoothly for all $s \in \R$, yielding the exact $s = 0$ Bernoulli-cumulant limit $\partial_s^m \ln F_{s,q}(e^\theta)|_{s=0} = \frac{\theta^{m+1}}{m+1}\kappa_{m+1}(\Bern(q))$ and recovering $\partial_s \ln F_{s,q}(e^\theta) = s^{-2}\DKL(\Bern(p(s\theta))\|\Bern(q)) \ge 0$ at $m = 1$.
+  \item \emph{(All-order parity dualities and concavity flip at $q = \frac{1}{2}$.)} For all $s \in \R$,
+  \begin{align*}
+    \partial_s^m \ln F_{s,\,1-q}(e^\theta) &= (-1)^{m-1}\partial_s^m \ln F_{-s,\,q}(e^\theta), \\
+    \partial_s^m \ln F_{s,\,q}(e^{-\theta}) &= (-1)^{m-1}\partial_s^m \ln F_{-s,\,q}(e^\theta).
+  \end{align*}
+  At $q = \frac{1}{2}$, $\partial_s^2\ln F_{s,1/2}(e^\theta) = -\frac{1}{4}\int_0^\theta u^2\sech^2(\frac{su}{2})\tanh(\frac{su}{2})\,du$ has strict global sign $-\sgn(s)$ for all $\theta \neq 0, s \neq 0$ (universal inflection at $s = 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Leibniz's rule on $s^{-1}K_q(s\theta)$ gives the first equality in \eqref{eq:bernoulli-cgf}. Expanding $0 = K_q(0)$ around $t_0 = s\theta$ by Taylor's theorem with integral remainder gives $\sum_{j=0}^m \frac{(-s\theta)^j}{j!}K_q^{(j)}(s\theta) = \frac{(-1)^m}{m!}\int_0^{s\theta} t^m K_q^{(m+1)}(t)\,dt$; multiplying by $(-1)^m m!/s^{m+1}$ and substituting $t = su$ proves \eqref{eq:bernoulli-cgf} and the $s = 0$ limit. Since $K_{1-q}(-t) = -t + K_q(t)$ gives $\ln F_{s,1-q}(e^\theta) = \theta - \ln F_{-s,q}(e^\theta)$ and $\ln F_{s,q}(e^{-\theta}) = -\ln F_{-s,q}(e^\theta)$, differentiating $m \ge 1$ times yields (ii), and $K_{1/2}'''(t) = -\frac{1}{4}\sech^2(t/2)\tanh(t/2)$ gives the global concavity flip.
+\end{proof}
+
+Finally, along the strip-weight axis $q = \{r\}$, define the normalized $m$-fold Cauchy rank average $S_s^{(m)}(w) := m\int_0^1 (1-q)^{m-1}F_{s,q}(w)\,dq$ and the Beta-weighted Stolarsky average
+\[
+  \Bcal_{a,b}(s; w) := B(a,b)^{-1}\int_0^1 q^{a-1}(1-q)^{b-1}F_{s,q}(w)\,dq \qquad (a, b > 0),
+\]
+so $S_s^{(m)} = \Bcal_{1,m}$ and $S_s^{(1)} = \Bcal_{1,1} = E_{s+1,s}(1,w)$ is Paper~7's Stolarsky mean \cite{louderback-paper7}.
+
+\begin{theorem}[Beta-weighted Stolarsky averages, universal geometric collapse, and reflection uniqueness]\label{thm:beta-stolarsky}
+For all $w > 0$ ($w \neq 1$), $a, b > 0$, and $m \in \Z_{\ge 1}$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Hypergeometric and rational-binomial closed forms.)} We have $\Bcal_{a,b}(s; w) = {}_2F_1(-1/s, a; a+b; 1-w^s)$ ($s \neq 0$) and ${}_1F_1(a; a+b; \ln w)$ ($s = 0$); for $s \notin \{0, -1, -\frac{1}{2}, \dots, -\frac{1}{m}\}$,
+  \begin{multline*}
+    S_s^{(m)}(w) = \frac{m!\,s^m}{\prod_{\ell=1}^m(1+\ell s)}\frac{w^{ms+1}}{(w^s - 1)^m} \\
+    - \sum_{j=1}^m \frac{m!}{(m-j)!}\frac{s^j}{\prod_{\ell=1}^j(1+\ell s)}\frac{1}{(w^s - 1)^j}.
+  \end{multline*}
+  \item \emph{(Weight-swap duality, universal geometric collapse, and shifted elliptic phase boundary.)} $\Bcal_{a,b}(s; w) = w\,\Bcal_{b,a}(s; w^{-1})$ for all $s \in \R$; at $s = +1$ and $s = -\frac{1}{a+b}$,
+  \begin{align*}
+    \Bcal_{a,b}(+1; w) &= \frac{b + aw}{a+b} = \Phi'_{1,\,\frac{a}{a+b}}(w), \\
+    \Bcal_{a,b}\!\left(-\frac{1}{a+b}; w\right) &= w^{\frac{a}{a+b}} = \Phi'_{0,\,\frac{a}{a+b}}(w).
+  \end{align*}
+  On $E_\tau$ ($w = \wp(u;\tau)$), $\int_0^{\omega_1}\Bcal_{a,b}(s; \wp(u))\,du < \infty$ (compact $\Sbb^1$-phase) if and only if $s < -\frac{1}{2b}$.
+  \item \emph{(Sharp uniqueness of $(1, 1)$ Stolarsky reflection duality; computer-assisted in \texttt{SymPy}, null obstruction for $(a,b) \neq (1,1)$.)} Expanding $e^{-t}\Bcal_{a,b}(s; e^t)\Bcal_{b,a}(s'; e^t)$ around $t = 0$ forces the unique candidate dual exponent $s' = -\frac{2}{a+b} - s$ at $O(t^2)$, yielding
+  \begin{align*}
+    e^{-t}\Bcal_{a,b}(s; e^t)\Bcal_{b,a}\!\left(-\tfrac{2}{a+b} - s; e^t\right) &= 1 - \frac{ab(a-b)((a+b)s+1)}{3(a+b)^3(a+b+1)(a+b+2)}t^3 + O(t^4), \\
+    e^{-t}\Bcal_{a,a}(s; e^t)\Bcal_{a,a}\!\left(-\tfrac{1}{a} - s; e^t\right) &= 1 - \frac{(a-1)(2as+1)^2}{96a(2a+1)^2(2a+3)}t^4 + O(t^6)
+  \end{align*}
+  (the second identity holding for $a = b$). Consequently, global reflection duality $\Bcal_{a,b}(s; w)\Bcal_{b,a}(s'; w) \equiv w$ holds for $s \neq -\frac{1}{a+b}$ \emph{if and only if} $(a, b) = (1, 1)$ (breaking at $O((\ln w)^3)$ for $a \neq b$ and at $O((\ln w)^4)$ for $a = b \neq 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) is Euler's hypergeometric integral for $F_{s,q}(w) = (1 - q(1-w^s))^{1/s}$, and for $S_s^{(m)}$ integrating $J_{m,\alpha} = \int_1^{w^s}(w^s - v)^{m-1}v^\alpha\,dv$ by parts $m$ times. For (ii), $q \mapsto 1-q$ gives weight-swap duality; at $s = -\frac{1}{a+b}$, ${}_2F_1(a+b, a; a+b; 1 - w^{-\frac{1}{a+b}}) = w^{\frac{a}{a+b}}$ proves universal geometric collapse; and as $u \to 0^+$ ($w = \wp(u) \sim u^{-2}$), scaling $1-q = w^{-|s|}x$ for $-1/b < s < 0$ gives $\Bcal_{a,b}(s;\wp(u)) \asymp u^{-2(1-b|s|)}$, integrable iff $2(1-b|s|) < 1 \iff s < -\frac{1}{2b}$. For (iii), substituting $F_{s,q}(e^t) = \exp(\sum_{n=1}^4 \frac{\kappa_n(q)}{n!}s^{n-1}t^n + O(t^5))$, taking $\mathrm{Beta}(a,b)$ moments, and expanding the Cauchy product modulo $t^5$ (verified symbolically in \texttt{SymPy}) forces $s' = -\frac{2}{a+b} - s$ and yields both obstruction coefficients; for $(a+b)s + 1 \neq 0$, $[t^3] = 0 \iff a = b$ and then $[t^4] = 0 \iff a = 1$.
+\end{proof}

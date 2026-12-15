@@ -1,0 +1,36 @@
+\section{Consolidated Open Problems}\label{sec:open}
+
+We collect the principal open problems emerging from Sections~\ref{sec:sophomore}--\ref{sec:pentation}, preserving the \textbf{[OPEN]} epistemic boundary cleanly.
+
+\begin{openproblem}[Full exponential algebraic closure $\ecl(\C(x))$]\label{openp:ecl}
+Theorems~\ref{thm:tower-iter-nonint} and~\ref{thm:inf-nonint}, together with Paper~5's $\theta = 0$ descent theorem \cite[Section~6]{louderback-paper5}, exclude $I^m[x\uparrow\uparrow n]$ ($n \ge 2$), $I^m[x\uparrow\uparrow\infty]$, and $\int \Mq(x,x)\,dx$ ($q \in (0,1)$) from the entire iterated-Lambert field $\Elem(W_{\Z_{\ge 1}})$ for every $m \ge 1$. Do all of these antiderivatives also lie outside Kirby's full exponentially algebraic closure $\ecl(\C(x))$ \cite{kirby2010}?
+\end{openproblem}
+
+\begin{openproblem}[Hypertranscendence of Kneser $e\uparrow\uparrow x$]\label{openp:kneser-hyper}
+Theorem~\ref{thm:kneser-hardy} proves unconditionally that Kneser's $f(x) = e\uparrow\uparrow x$, all derivatives $f^{(m)}$, and all iterated antiderivatives $I^m[f]$ lie outside every real Liouvillian Hardy field $\Hliouv$. Does $e\uparrow\uparrow x$ satisfy no nontrivial algebraic differential equation over $\C(x)$---that is, is $e\uparrow\uparrow x \notin \DA$ (analogous to H\"older's theorem for $\Gamma$)?
+\end{openproblem}
+
+\begin{openproblem}[Non-elementarity and hypertranscendence on the Koenigs window]\label{openp:koenigs-nonint}
+On the bounded attracting regime $(\eq, \aplus)$ where growth bounds such as Proposition~\ref{prop:kneser-pent-growth} do not apply, prove unconditionally that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item $x \mapsto \Tq(x,x)$ and $\int \Tq(x,x)\,dx$ ($q \in (0,1]$) lie outside $\Elem$, $\Elem(W_{\Z_{\ge 1}})$, and $\DA$;
+  \item the fixed-base height integrals $\int_0^h \Tq(a,\tau)\,d\tau$ and $\int_0^y T^{(4)}_q(a,\tau)\,d\tau$ ($1 < a < \aplus$) are non-elementary (and outside $\DA$) as functions of height.
+\end{enumerate}
+\end{openproblem}
+
+\begin{openproblem}[Arithmetic nature of definite hyperoperation constants]\label{openp:constants}
+Determine whether any of the canonical definite constants computed in Sections~\ref{sec:sophomore}--\ref{sec:pentation}---in particular the parity limits $I_{\mathrm{conv}}$, $I_{\mathrm{even}}$, $I_{\mathrm{odd}}$, and gap $\Delta_\infty = 2\int_0^\infty (1 - t^2/\sinh^2 t)e^{-A(t)}\,dt$, the Kneser integrals $\int_0^1 (e\uparrow\uparrow t)\,dt$ and $\int_{-2}^0 (e\uparrow\uparrow t)\,dt$, the infinite-tower integral $I_{\mathrm{full}} = \int_{-1}^1 (1+w)e^{-we^w}\,dw$, or the pentation integral $\int_1^{e^{1/e}} (x\uparrow\uparrow x)\,dx$---are transcendental or admit closed forms in classical constants. Likewise, is the definite inverse-rank mean $(u,v) \mapsto \mathcal{F}(u,v)$ of Proposition~\ref{prop:inv-rank-F} non-elementary in $(u,v)$?
+\end{openproblem}
+
+\begin{openproblem}[Exact $s$-crossover locus of $I^{\mathrm{can}}(s,q)$]\label{openp:s-crossover}
+Table~\ref{tab:deformed-sophomore} reveals that $s \mapsto I^{\mathrm{can}}(s,q) = \int_0^1 M_{s,q}^{\mathrm{can}}(x,x)\,dx$ increases in $s$ at $q = 0.25$ and decreases in $s$ at $q = 0.50, 0.75$, crossing over near $q \approx 0.48$. Prove the existence and characterize the exact crossover curve $\partial_s I^{\mathrm{can}}(s,q) = 0$ on $[-1,1] \times (0,1)$.
+\end{openproblem}
+
+\begin{openproblem}[Parabolic endpoint regularity, monotonicity threshold, and exact rank-$5$ radius]\label{openp:parabolic-mono}
+For regular deformed pentation on Regime~(A):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item Prove that $x \mapsto \Tq(x,x)$ approaches its parabolic Fatou limit smoothly ($C^\infty$) as $x \uparrow \aplus^-$ (contrasting with the $C^2\setminus C^3$ singularity of $T_1(x,x)$ at $x = 1^+$).
+  \item Determine the critical threshold $q_{\mathrm{mono}} \in (0, 0.1)$ below which $x \mapsto \Tq(x,x)$ ceases to be monotone on $(\eq, 1)$ (forced conditionally by Theorem~\ref{thm:pent-deformed-cusp}(iv), since $\Tq(\eq^+,\eq^+) = \eq \to 0$ whereas $0.1^{0.1} \approx 0.7943 > e^{-1/e} \approx 0.6922$).
+  \item Determine whether Proposition~\ref{prop:rank5-series-data}(iii) holds with equality $R_5 = \psi_5(L)/\lambda_5$ (as suggested by Table~\ref{tab:pent-rank5}), and characterize the exact region of pairs $(q,a)$ with $|\psi_5(1)| < R_5$.
+\end{enumerate}
+\end{openproblem}

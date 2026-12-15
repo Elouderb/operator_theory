@@ -1,0 +1,70 @@
+\section{Liouville Descent Past \texorpdfstring{$W_m$-Steps}{W\_m-Steps} and Non-Integrability}\label{sec:implications}
+
+We now prove Theorem~\ref{thm:main-int}, showing that adjoining any subset of iterated Lambert functions creates no new antiderivatives of elementary functions, and separating $\int W_1(x)\,dx$ from $\int W_n(x)\,dx$ ($n \ge 2$).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-int}]
+Let $T \subseteq S \subseteq \Z_{\ge 1}$, let $F_0$ be a $W_T$-elementary field over $\C(x)$, let $f \in F_0$, and suppose $I \in \Elem(W_S)$ satisfies $I' = f$. Let $G_1$ be a $W_S$-elementary tower over $\C(x)$ containing $I$. The compositum $G := F_0 \cdot G_1$ is a $W_S$-elementary tower over $F_0$ containing $I$ (each generator of $G_1$ satisfies the same algebraic, exponential, logarithmic, or $W_m$ relation over the compositum). Applying Theorem~\ref{thm:minimal-pair} first to $F_0$ over $\C(x)$ and then to $G$ over $F_0$, we obtain a $W_S$-elementary tower $F_0 \subset F_1 \subset \dots \subset F_L = G$ over $F_0$ such that at every $W_m$-step $F_i = F_{i-1}(\theta, \eta_1, \dots, \eta_{m-1})$, the generators $\theta, \eta_1, \dots, \eta_{m-1}$ are algebraically independent over $F_{i-1}$.
+
+We prove by backward induction on $i = L, L-1, \dots, 0$ that there exist $v \in F_i$, $u_1, \dots, u_q \in F_i^\times$, and $c_1, \dots, c_q \in \C$ such that
+\begin{equation}\label{eq:liouv-rep}
+  f \;=\; v' + \sum_{j=1}^q c_j \frac{u_j'}{u_j}.
+\end{equation}
+The base case $i = L$ holds with $v = I \in F_L$ and $q = 0$. Assume~\eqref{eq:liouv-rep} holds in $F_i$ ($i \ge 1$) and put $K := F_{i-1}$.
+
+\emph{Algebraic step ($[F_i : K] = d < \infty$).} Applying $\frac{1}{d}\Tr_{F_i/K}$ to~\eqref{eq:liouv-rep} yields $f = (\frac{1}{d}\Tr(v))' + \sum_{j=1}^q \frac{c_j}{d}\,\Nm(u_j)'/\Nm(u_j)$ in $K$.
+
+\emph{Exponential or logarithmic step ($F_i = K(\theta)$).} In $\M$, the germ $J := v + \sum_{j=1}^q c_j \ln u_j$ lies in the elementary extension $K(\theta, \ln u_1, \dots, \ln u_q)$ of $K$ (with constant field $\C$) and satisfies $J' = f \in K$. Theorem~\ref{thm:liouville} descends~\eqref{eq:liouv-rep} to $K$.
+
+\emph{$W_m$-step ($F_i = K(\theta, \eta_1, \dots, \eta_{m-1})$, $N_m(\theta) = g \in K^\times$, $m \in S$).} By construction, $\theta, \eta_1, \dots, \eta_{m-1}$ are algebraically independent over $K$; in particular $g$ is nonconstant and $c := g'/g \in K^\times$. Set
+\begin{align*}
+  K' &:= \begin{cases} K & (m = 1), \\ K(\theta, \eta_1, \dots, \eta_{m-2}) & (m \ge 2), \end{cases}
+  &
+  \C' &:= \begin{cases} \C & (m = 1), \\ \C(\theta, \eta_1, \dots, \eta_{m-2}) & (m \ge 2), \end{cases}
+\end{align*}
+and $s := \theta^{-1}$ if $m = 1$, $s := \eta_{m-1}^{-1}$ if $m \ge 2$,
+so $F_i = K'(s) \subset K'((s))$. Let $\partial_K : K' \to K'$ denote the derivation differentiating only the $K$-coefficients (with $\partial_K(\theta) = \partial_K(\eta_j) = 0$ for $1 \le j \le m-2$; when $m = 1$, $\partial_K = '$). We have $\ker(\partial_K) = \C'$: if $P/Q \in K'$ ($P, Q \in K[\theta, \dots, \eta_{m-2}]$ coprime, $Q$ monic in lexicographic order) satisfies $\partial_K(P/Q) = 0$, then $P^D Q = P Q^D$, so $Q \mid Q^D$; since $Q$ is monic, $Q^D$ has strictly smaller leading monomial, forcing $Q^D = 0$ and $P^D = 0$, whence $P/Q \in \C'$.
+
+Expand $D = '$ on $K'((s))$. When $m = 1$, $D(s) = -c s^2/(1+s) = c \sum_{r=2}^\infty (-1)^{r-1} s^r$ ($\psi_r := (-1)^{r-1} \in \C'$, $\Delta_r := 0$). When $m \ge 2$, $R_m = s^{-1}(\theta R_{m-1} + s)$ with $R_{m-1} \in \Z[\theta, \eta_1, \dots, \eta_{m-2}] \setminus \{0\} \subset \C'$, giving
+\begin{align*}
+  \theta' &= \frac{c \theta s}{\theta R_{m-1} + s} = c \sum_{r=1}^\infty \phi_{0,r} s^r,
+  &
+  s' &= -s \eta_{m-2} R_{m-2}\theta' = c \sum_{r=2}^\infty \psi_r s^r,
+\end{align*}
+and $\eta_j' = \eta_j \eta_{j-1} R_{j-1}\theta' = c \sum_{r=1}^\infty \phi_{j,r} s^r$ ($1 \le j \le m-2$),
+with every $\phi_{j,r}, \psi_r \in \Q(\theta, \eta_1, \dots, \eta_{m-2}) \subset \C'$. Thus for every $a \in K'$, $D(a) = \partial_K(a) + c \sum_{r=1}^\infty \Delta_r(a) s^r$, where $\Delta_r := \phi_{0,r}\frac{\partial}{\partial\theta} + \sum_{j=1}^{m-2} \phi_{j,r}\frac{\partial}{\partial\eta_j}$ is a $K$-linear derivation on $K'$ preserving $\C'$, and $D(s^k) = k c \sum_{r=2}^\infty \psi_r s^{k+r-1}$.
+
+Writing each $u_j \in K'(s)^\times$ as $u_j = s^{n_j}(\alpha_{j,0} + O(s))$ with $\alpha_{j,0} \in (K')^\times$, we have $D(u_j)/u_j = \partial_K(\alpha_{j,0})/\alpha_{j,0} + O(s) \in K'[[s]]$. Since $f \in K \subset K'[[s]]$, \eqref{eq:liouv-rep} forces $v' \in K'[[s]]$. Expand $v = \sum_{k \ge -N} a_k s^k \in K'((s))$ ($N \ge 0$, $a_k \in K'$). For $-N \le j \le 0$,
+\begin{equation}\label{eq:laurent-coeff}
+  [s^j](v') \;=\; \partial_K(a_j) + c \sum_{k=-N}^{j-1} \bigl(\Delta_{j-k}(a_k) + k\,\psi_{j-k+1}\,a_k\bigr),
+\end{equation}
+and $[s^j](v') = 0$ for all $-N \le j \le -1$. Consider two cases on $K$:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Case I: there exists $L \in K$ with $L' = c$.} By induction on $j = -N, \dots, -1$, $a_j \in \C'[L]$: for $j = -N$, $\partial_K(a_{-N}) = 0$ gives $a_{-N} \in \C'$; for $j \le -1$, since $\Delta_r(L) = 0$ and $\Delta_r(\C') \subseteq \C'$, the sum in~\eqref{eq:laurent-coeff} equals $Q_j(L)$ for some $Q_j(T) \in \C'[T]$, and with a formal antiderivative $\widetilde{Q}_j(T) \in \C'[T]$ we get $\partial_K(a_j + \widetilde{Q}_j(L)) = 0$, hence $a_j \in \C'[L]$. At $j = 0$, the sum in~\eqref{eq:laurent-coeff} likewise equals $H(L)$ ($H(T) \in \C'[T]$), so $[s^0](v') = \partial_K(w_0)$ with $w_0 := a_0 + \widetilde{H}(L) \in K'$. Thus comparing $s^0$-coefficients in~\eqref{eq:liouv-rep} gives
+  \begin{equation}\label{eq:case1}
+    f \;=\; \partial_K(w_0) + \sum_{j=1}^q c_j \frac{\partial_K(\alpha_{j,0})}{\alpha_{j,0}} \qquad \text{in } K'.
+  \end{equation}
+  \item \emph{Case II: no $L \in K$ satisfies $L' = c$.} By induction on $j = -N, \dots, -1$, $a_j \in \C'$: if $a_k \in \C'$ for all $k < j$ ($j \le -1$), then the sum in~\eqref{eq:laurent-coeff} is $h_j \in \C'$, and $\partial_K(a_j) = -c h_j$. If $h_j \ne 0$, pick $p_0 \in \C^{m-1}$ (empty if $m = 1$) avoiding the denominators of $a_j, h_j$ and the numerator of $h_j$ (possible because $\C$ is infinite); since $p_0$ has constant coordinates, evaluation at $p_0$ commutes with $\partial_K$ and yields $(a_j(p_0))' = -c h_j(p_0)$, so $L := -a_j(p_0)/h_j(p_0) \in K$ satisfies $L' = c$, contradicting Case~II. Thus $h_j = 0$ and $a_j \in \C'$. At $j = 0$, the sum in~\eqref{eq:laurent-coeff} is $h_0 \in \C'$, giving
+  \begin{equation}\label{eq:case2}
+    f \;=\; \partial_K(a_0) + h_0\,\frac{g'}{g} + \sum_{j=1}^q c_j \frac{\partial_K(\alpha_{j,0})}{\alpha_{j,0}} \qquad \text{in } K'.
+  \end{equation}
+\end{itemize}
+Choosing a single point $p_0 \in \C^{m-1}$ avoiding the finitely many denominators of $w_0$ (or $a_0$), $h_0$, and the numerators and denominators of $\alpha_{1,0}, \dots, \alpha_{q,0}$, and evaluating~\eqref{eq:case1} or~\eqref{eq:case2} at $p_0$ converts $\partial_K$ into $'$ on $K$ and produces a representation~\eqref{eq:liouv-rep} in $K$.
+
+Backward induction to $i = 0$ proves the main statement. Part~(i) follows by taking $T = \varnothing$ and $F_0 \subset \Elem$ an elementary tower containing $f$.
+
+For part~(ii), we verify that neither $x \uparrow\uparrow n$ nor $N_n(t)$ has an elementary antiderivative for any $n \ge 2$. We use the standard exponential-monomial criterion \cite[Lemma, pp.~966--967]{rosenlicht1972}: if $F(s)$ has the same constants $\C$ as $F$, $s$ is transcendental over $F$ with $s'/s = \beta \in F$, and $h \in F^\times$, then $\int h s\,dx$ is elementary over $F(s)$ if and only if $a' + \beta a = h$ for some $a \in F$. (Indeed, in $h s = v' + \sum c_j u_j'/u_j$ with each $u_j \in F^\times$ or monic irreducible in $F[s]$, Rosenlicht's Lemma implies $p \nmid p'$ for every monic irreducible $p \ne s$, ruling out poles of $v$ or $u_j$ at $p \ne s$ and leaving $v \in F[s, s^{-1}]$, whose $s^1$-coefficient gives $a' + \beta a = h$.)
+
+\emph{Case $N_n(t) = t E_n(t)$ ($n \ge 2$).} Taking $F := B_{n-1} = B_{n-2}(s)$ ($s := E_{n-1}$, $s'/s = \dot{N}_{n-2} \in B_{n-2}^\times$) and exponential monomial $E_n$ ($E_n'/E_n = \dot{N}_{n-1} = R_{n-1} s$ with $\gamma := R_{n-1} \in B_{n-2}^\times$), an elementary antiderivative of $N_n$ forces $a \in B_{n-2}(s)$ with
+\begin{equation}\label{eq:Nn-risch}
+  a' + \gamma s a = t.
+\end{equation}
+If $a \notin B_{n-2}[s, s^{-1}]$, some monic irreducible $p \in B_{n-2}[s]$ ($p \ne s$) has $v_p(a) = -m \le -1$, giving $v_p(a') = -(m+1) < -m \le v_p(\gamma s a)$, contradicting $v_p(t) = 0$. If $a = \sum_{j=\mu}^d a_j s^j \in B_{n-2}[s, s^{-1}]$ ($a_\mu \ne 0 \ne a_d$), comparing $s^{d+1}$ in~\eqref{eq:Nn-risch} forces $d + 1 = 0$ (since $a'$ has $s$-degree $\le d$ and $\gamma a_d \ne 0$), so $\mu \le -1 < 0$; comparing $s^\mu$ then yields $(a_\mu s^\mu)' = 0$, contradicting Rosenlicht's Lemma (constants $\C$, $s$ transcendental over $B_{n-2}$). Hence $\int N_n(t)\,dt \notin \Elem$, so $\int N_n(t)\,dt \notin \Elem(W_{\Z_{\ge 1}})$ by~(i).
+
+\emph{Case $x \uparrow\uparrow n$ ($n \ge 2$).} Put $\ell := \ln x$, $T_0 := x$, and $T_k := x^{T_{k-1}} = e^{T_{k-1}\ell}$ ($k \ge 1$), so $x \uparrow\uparrow n = T_{n-1}$. By the same monomial-dominance argument as Lemma~\ref{lem:alg-indep} (ordering $\ell \prec x \prec T_1 \prec \dots \prec T_{n-1}$ as $x \to +\infty$), $\ell, x, T_1, \dots, T_{n-1}$ are algebraically independent over $\C$. Set $K_k := \C(x, \ell, T_1, \dots, T_{k-1})$ ($K_1 = \C(x, \ell)$) and $\eta_k := T_{k-1}\ell$. For $n = 2$, $T_1'/T_1 = \ell + 1$, so an elementary antiderivative of $x^x = T_1$ forces $a \in \C(x, \ell)$ with $a' + (\ell + 1) a = 1$; if $a \in \C(x)[\ell]$ of $\ell$-degree $d$, then $\deg_\ell(a') \le d < d + 1 = \deg_\ell((\ell+1)a)$, impossible; if $a$ has a pole at a monic irreducible $p \in \C(x)[\ell]$, its pole order increases by $1$ under differentiation ($p \nmid p'$ as $\ell' = 1/x \in \C(x)$), impossible. For $n \ge 3$, setting $s := T_{n-2}$ over $K_{n-2}$ gives $\eta_{n-1}' = \gamma_{n-2} s$ with $\gamma_{n-2} := \eta_{n-2}'\ell + 1/x \in K_{n-2}^\times$, so an elementary antiderivative of $T_{n-1}$ forces $a' + \gamma_{n-2} s a = 1$ in $K_{n-2}(s)$, ruled out identically to~\eqref{eq:Nn-risch}. Thus $\int (x\uparrow\uparrow n)\,dx \notin \Elem$, hence $\notin \Elem(W_{\Z_{\ge 1}})$ by~(i).
+
+\emph{Case $W_n(x)$ ($n \ge 2$).} Suppose $I \in \Elem(W_{\Z_{\ge 1}})$ satisfies $I'(x) = W_n(x)$. Then $F(x) := x W_n(x) - I(x) \in \Elem(W_{\Z_{\ge 1}})$ satisfies $F'(x) = x W_n'(x)$. Since $\Elem(W_{\Z_{\ge 1}})$ is closed under precomposition with the elementary function $N_n(t)$, the germ $H(t) := F(N_n(t)) \in \Elem(W_{\Z_{\ge 1}})$ satisfies $H'(t) = F'(N_n(t))\dot{N}_n(t) = N_n(t)$, contradicting $\int N_n(t)\,dt \notin \Elem(W_{\Z_{\ge 1}})$.
+\end{proof}
+
+\begin{remark}[Super-roots]\label{rem:sroots}
+Since $\sroot_{n+1} = \exp \circ W_n \circ \ln$ with $\exp, \ln \in \Elem$ mutual inverses, $\sroot_{n+1} \in \Elem(W_S)$ if and only if $W_n \in \Elem(W_S)$. Theorem~\ref{thm:main-indep} therefore shows that for every finite $h \ge 2$, the $h$-th super-root $\sroot_h$ lies in no Liouvillian extension of $\Elem(\{\sroot_m : m \ge 2,\ m \ne h\})$ and retains its full differential order $h - 1$ over every such tower.
+\end{remark}

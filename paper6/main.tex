@@ -1,0 +1,106 @@
+% !TEX program = pdflatex
+% !TEX encoding = UTF-8
+%
+% Paper 6 -- Higher-Order Calculus of Tetration, Pentation, and the Iterated Sophomore's Dream
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; consistent with Papers 1-5) ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Rnn}{\mathbb{R}_{\ge 0}}
+\newcommand{\Phiq}{\Phi_q}
+\newcommand{\Phisq}{\Phi_{s,q}}
+\newcommand{\Aq}{A_q}
+\newcommand{\Mq}{M_q}
+\newcommand{\Tq}{T_q}
+\newcommand{\alq}{\alpha}
+\newcommand{\W}{W}
+\newcommand{\Om}{\Omega}
+\newcommand{\eq}{e_q}
+\newcommand{\aplus}{a_+(q)}
+\newcommand{\aminus}{a_-(q)}
+\newcommand{\lociA}{\mathcal{L}_1}
+\newcommand{\lociB}{\mathcal{L}_2}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Elem}{\mathcal{E}}
+\newcommand{\Hliouv}{\mathcal{H}_{\mathrm{Liouv}}}
+\newcommand{\Helem}{\mathcal{H}_{\mathrm{elem}}}
+\newcommand{\DA}{\mathcal{DA}}
+\newcommand{\ecl}{\operatorname{ecl}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\DeclareMathOperator{\slog}{slog}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\Ein}{Ein}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\begin{document}
+
+\title[Higher-Order Calculus of Tetration and Pentation]{Higher-Order Calculus of Tetration, Pentation,\\ and the Iterated Sophomore's Dream}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{\today}
+
+\subjclass[2020]{Primary 30D05, 33E20, 26A33; Secondary 12H05, 39B22, 40A25, 05C05, 68V20}
+\keywords{tetration, pentation, sophomore's dream, Riemann--Liouville fractional integral,
+Kneser tetration, Koenigs linearization, Lambert $W$ function, Construction~A,
+Bell polynomials, Stirling numbers, Liouville's theorem, Hardy fields, Lean~4}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/intro}
+\input{sections/sophomore}
+\input{sections/kneser_calculus}
+\input{sections/power_towers}
+\input{sections/pentation}
+\input{sections/open}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

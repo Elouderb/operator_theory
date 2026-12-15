@@ -1,0 +1,125 @@
+% !TEX program = pdflatex
+% !TEX encoding = UTF-8
+%
+% Paper 4 -- Ambient structures and calculus of a deformed arithmetic
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\graphicspath{{figures/}}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; do not redefine in section files) ----------
+% -- inherited from papers 1-3 (house style) --
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Rnn}{\mathbb{R}_{\ge 0}}
+\newcommand{\Phiq}{\Phi_q}
+\newcommand{\Aq}{A_q}
+\newcommand{\Mq}{M_q}
+\newcommand{\alq}{\alpha}
+\newcommand{\W}{W}
+\newcommand{\Om}{\Omega}
+\newcommand{\eq}{e_q}
+\newcommand{\iq}{\iota_q}
+\newcommand{\lociA}{\mathcal{L}_1}
+\newcommand{\lociB}{\mathcal{L}_2}
+\newcommand{\loci}{\mathcal{L}}
+\newcommand{\Agr}{\operatorname{Agr}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+% -- new in paper 4 --
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Enat}{E^{\natural}}
+\newcommand{\lociAell}{\mathcal{L}_1^{\mathrm{ell}}}
+\newcommand{\lociBell}{\mathcal{L}_2^{\mathrm{ell}}}
+\newcommand{\Phis}{\Phi_s}
+\newcommand{\Phisq}{\Phi_{s,q}}
+\newcommand{\As}{A_s}
+\newcommand{\Ms}{M_s}
+\newcommand{\emin}{e_{\min}}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+\newcommand{\affone}{\mathfrak{aff}(1)}
+\newcommand{\boxp}{\mathbin{\boxplus}}
+\newcommand{\dq}{\delta_q}
+\newcommand{\qtr}{\mathbin{\triangleright}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Pic}{\operatorname{Pic}^0}
+\newcommand{\E}{\mathbb{E}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\begin{document}
+
+\title[Ambient structures and calculus of a deformed arithmetic]{Ambient structures and calculus of a deformed arithmetic:\\ the elliptic pencil, the $(s,q)$ generator surface,\\ and rank-dropping differentiation}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+% MSC 2020 (provisional -- confirm before submission):
+% Primary 39B22 (functional equations for real functions);
+% Secondary 33E05 (elliptic functions and integrals), 26E60 (means),
+% 33E20 (other special functions, Lambert W), 17B66 (Lie algebras of vector fields),
+% 16Y60 (semirings), 26A24 (differentiation), 68V20 (formalization of mathematics in theorem provers).
+\subjclass[2020]{Primary 39B22; Secondary 33E05, 26E60, 33E20, 17B66, 16Y60, 26A24, 68V20}
+\keywords{deformed arithmetic, Construction A, elliptic pencil, Weierstrass zeta function,
+Lambert $W$ function, power-mean generator surface, incomplete beta function,
+Lie algebras of vector fields, rank-dropping derivative, Maslov dequantization,
+leaky-ReLU semimodule, Lean 4}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+
+\input{sections/intro}
+\input{sections/prelim}
+\input{sections/elliptic}
+\input{sections/surface}
+\input{sections/lie}
+\input{sections/calculus}
+\input{sections/formal}
+\input{sections/open}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,303 @@
+\section{Iterated Derivatives and Antiderivatives of Kneser \texorpdfstring{$e\uparrow\uparrow x$}{tetration base e}}\label{sec:kneser}
+
+We now turn to higher-order calculus in the height variable $x$ for base-$e$ Kneser tetration $f(x) = e\uparrow\uparrow x$ and, in parallel, for regular Szekeres tetration $a\uparrow\uparrow x$ on the attracting interval $1 < a < e^{1/e}$.
+
+\medskip
+\noindent\textbf{Standing notation for iterated and fractional integrals.}
+For a locally integrable function $\varphi$ on an interval containing $x_0$ and $x$, we write
+\begin{align*}
+  I_{x_0}^m[\varphi](x) &:= \frac{1}{(m-1)!}\int_{x_0}^x (x - t)^{m-1}\,\varphi(t)\,dt \qquad (m \in \Z_{\ge 1}),\\
+  I_{x_0}^\alpha[\varphi](x) &:= \frac{1}{\Gamma(\alpha)}\int_{x_0}^x (x - t)^{\alpha - 1}\,\varphi(t)\,dt \qquad (\alpha > 0),
+\end{align*}
+abbreviating $I^m[\varphi] := I_0^m[\varphi]$ when $x_0 = 0$. In non-membership theorems (Theorems~\ref{thm:kneser-hardy}, \ref{thm:tower-iter-nonint}, and~\ref{thm:inf-nonint}), $I^m[\varphi]$ denotes \emph{any} $m$-fold antiderivative germ $y$ solving $y^{(m)} = \varphi$ (with arbitrary constants of integration).
+
+\subsection{Axiomatic Kneser setting, Julia product formula, and Julia vector field}
+
+By Kneser's construction \cite{kneser1950} and the uniqueness theorem of Paulsen and Cowgill \cite{paulsen2017}, there exists a unique holomorphic function $f\colon \C \setminus (-\infty,-2] \to \C$ satisfying:
+\begin{enumerate}[label=\textup{(K\arabic*)},leftmargin=2.8em,itemsep=2pt,topsep=2pt]
+  \item $f(0) = 1$ and $f(z+1) = e^{f(z)}$ for all $z \in \C \setminus (-\infty,-2]$;
+  \item $f(\bar{z}) = \overline{f(z)}$ (so $f$ is real-analytic on $(-2,\infty)$) and $f'(x) > 0$ strictly for all $x \in (-2,\infty)$;
+  \item $\lim_{\operatorname{Im} z \to \pm\infty} f(z) = L_\pm$ uniformly on vertical strips, where
+    \begin{align*}
+      L_+ &:= -W_{-1}(-1) = \overline{-W_0(-1)} \approx 0.3181315052047641 + 1.3372357014306894\,i,\\
+      L_- &:= \overline{L_+}
+    \end{align*}
+    are the primary complex-conjugate fixed points of $e^z = z$ (note $|L_\pm| \approx 1.374557 > 1$ and $|\operatorname{Im} L_\pm| < \pi$, so $\operatorname{Log} L_\pm = L_\pm$).
+\end{enumerate}
+
+\begin{remark}[Normalization and singularity location]\label{rem:kneser-norm}
+Under the standard tetration normalization (K1) with $f(0) = 1$, we have $f(1) = e$, $f(2) = e^e$, and stepping backward via $f(x) = \ln f(x+1)$ gives $f(-1) = 0$ (an analytic point) and $\lim_{x\to -2^+} f(x) = -\infty$. Under the $1$-unit shifted normalization $\tilde{f}(x) := f(x-1)$ ($\tilde{f}(0) = 0$, $\tilde{f}(1) = 1$), the logarithmic singularity moves from $x = -2^+$ to $x = -1^+$. All theorems in Subsections~\ref{sec:kneser-derivs}--\ref{sec:kneser-hardy} depend \emph{only} on (K1)--(K2) and are therefore unconditionally valid for any real-analytic (or $C^\infty$) strictly increasing solution of $f(x+1) = e^{f(x)}$ with $f(0) = 1$.
+\end{remark}
+
+\begin{theorem}[First derivative, Julia product formula, and Kneser Julia vector field]\label{thm:kneser-first}
+Let $f\colon (-2,\infty) \to \R$ be any $C^1$ strictly increasing solution of $f(x+1) = e^{f(x)}$ with $f(0) = 1$, and let $\slog_e := f^{-1}\colon \R \to (-2,\infty)$ be its inverse.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item For every $x > -2$ and every integer $n \ge 0$,
+    \begin{equation}\label{eq:kneser-prod}
+      f'(x+1) = f(x+1)\,f'(x),
+      \qquad
+      f'(n + \xi) = f'(\xi)\prod_{k=1}^n f(k + \xi) \quad (\xi > -2).
+    \end{equation}
+    In particular, $f'(-1) = f'(0)$ and $f'(x) = f'(x+1)/f(x+1)$ on $(-2,-1)$.
+  \item The \emph{Kneser Julia vector field} $V_e\colon \R \to \Rpos$, defined by
+    \[
+      V_e(y) := f'\bigl(\slog_e(y)\bigr) = \frac{1}{\slog_e'(y)},
+    \]
+    renders $f$ as the autonomous flow $f'(x) = V_e(f(x))$ on $(-2,\infty)$ and solves the Julia functional equation
+    \begin{equation}\label{eq:kneser-julia}
+      V_e(e^y) = e^y\,V_e(y) \qquad (y \in \R),
+    \end{equation}
+    with $V_e(0) = V_e(1) = f'(0)$ and asymptotic $V_e(y) = f'(0)e^{-y} + V_e'(0) + O(e^y)$ as $y \to -\infty$ (whenever $f$ is $C^2$ near $-1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Differentiating $f(x+1) = e^{f(x)}$ gives $f'(x+1) = e^{f(x)} f'(x) = f(x+1) f'(x)$, and induction on $n \ge 0$ yields \eqref{eq:kneser-prod}. Setting $x = -1$ gives $f'(0) = f(0)f'(-1) = f'(-1)$, while $f(x+1) > 0$ on $(-2,-1)$ justifies division.
+
+(ii) Since $f$ increases strictly from $-\infty$ to $+\infty$ on $(-2,\infty)$, $\slog_e = f^{-1}\colon \R \to (-2,\infty)$ is $C^1$ with $\slog_e(e^y) = \slog_e(y) + 1$ and $\slog_e'(y) = 1/V_e(y) > 0$. Setting $x = \slog_e(y)$ in \eqref{eq:kneser-prod} gives $V_e(e^y) = f'(x+1) = f(x+1)f'(x) = e^y V_e(y)$. Thus $V_e(0) = f'(-1) = f'(0) = V_e(1)$, and rewriting \eqref{eq:kneser-julia} as $V_e(y) = e^{-y}V_e(e^y)$ and expanding $V_e$ at $0$ as $e^y \to 0^+$ yields $V_e(y) = f'(0)e^{-y} + V_e'(0) + O(e^y)$.
+\end{proof}
+
+\subsection{Pure-pole Laurent singularity and higher derivatives}\label{sec:kneser-derivs}
+
+\begin{theorem}[Pure-pole Laurent decomposition at $x = -2^+$]\label{thm:kneser-laurent}
+Let $f$ satisfy \textup{(K1)--(K2)}, and put $\varepsilon := x + 2 > 0$. There exists $r_0 > 0$ such that on $(0,r_0)$,
+\begin{equation}\label{eq:kneser-log-decomp}
+  f(-2 + \varepsilon) = \ln\bigl(f'(0)\,\varepsilon\bigr) + g(\varepsilon),
+  \qquad
+  g(\varepsilon) := \ln\!\left(\frac{f(-1+\varepsilon)}{f'(0)\,\varepsilon}\right) = \sum_{k=1}^\infty \beta_k \varepsilon^k,
+\end{equation}
+where $g$ is real-analytic on $(-r_0,r_0)$ with $g(0) = 0$ and $\beta_1 = \frac{f''(-1)}{2f'(0)} = \frac{f''(0) - f'(0)^2}{2f'(0)}$. Consequently, for every integer $m \ge 1$,
+\begin{equation}\label{eq:kneser-pole}
+  f^{(m)}(x) = \frac{(-1)^{m-1}(m-1)!}{(x+2)^m} + g^{(m)}(x+2) \qquad \bigl(x \in (-2, -2+r_0)\bigr),
+\end{equation}
+so $f^{(m)}$ is meromorphic at $x = -2$ with a pure pole of order $m$ and zero lower-order Laurent terms (residue $1$ for $m = 1$, residue $0$ for every $m \ge 2$). Under the shifted normalization $\tilde{f}(x) = f(x-1)$, replacing $x+2$ by $x+1$ yields the identical pure-pole expansion at $x = -1^+$.
+\end{theorem}
+
+\begin{proof}
+Since $f$ is real-analytic at $-1$ with $f(-1) = 0$ and $f'(-1) = f'(0) > 0$, the quotient $q(\varepsilon) := f(-1+\varepsilon)/(f'(0)\varepsilon) = 1 + \frac{f''(-1)}{2f'(0)}\varepsilon + O(\varepsilon^2)$ is real-analytic near $0$ with $q(0) = 1$. Thus there exists $r_0 > 0$ such that $q > 0$ on $(-r_0,r_0)$ and $g(\varepsilon) := \ln q(\varepsilon)$ is real-analytic on $(-r_0,r_0)$ with $g(0) = 0$ and $g'(0) = \frac{f''(-1)}{2f'(0)}$. Differentiating $f'(x+1) = f(x+1)f'(x)$ at $x = -1$ gives $f''(0) = f'(0)^2 + f''(-1)$, whence $\beta_1 = (f''(0) - f'(0)^2)/(2f'(0))$. For $\varepsilon \in (0,r_0)$, $f(-2+\varepsilon) = \ln f(-1+\varepsilon) = \ln(f'(0)\varepsilon) + g(\varepsilon)$, proving \eqref{eq:kneser-log-decomp}. Differentiating $m$ times in $\varepsilon$ gives \eqref{eq:kneser-pole}.
+\end{proof}
+
+\begin{theorem}[Bell-polynomial shift recursion and autonomous Julia flow]\label{thm:kneser-higher}
+For every $C^\infty$ strictly increasing solution $f\colon (-2,\infty) \to \R$ of $f(x+1) = e^{f(x)}$ with $f(0) = 1$ and every integer $m \ge 1$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Bell-polynomial shift recursion)} For all $x > -2$,
+    \begin{equation}\label{eq:kneser-bell-shift}
+      f^{(m)}(x+1) = f(x+1)\,B_m\!\bigl(f'(x), f''(x), \dots, f^{(m)}(x)\bigr).
+    \end{equation}
+  \item \emph{(Autonomous Julia flow)} In terms of $V_e(y) = f'(\slog_e(y))$,
+    \begin{equation}\label{eq:kneser-flow-higher}
+      f^{(m)}(x) = \left.\left(V_e(y)\frac{d}{dy}\right)^{\!m}(y)\right|_{y = f(x)}
+      = \left[\left(V_e\frac{d}{dy}\right)^{\!m-1} V_e\right]\bigl(f(x)\bigr).
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Writing $f(x+1) = e^{f(x)}$, Fa\`a di Bruno's formula in exponential form $(e^u)^{(m)} = e^u B_m(u',\dots,u^{(m)})$ (proved by induction from $B_{m+1}(z_1,\dots,z_{m+1}) = \sum_{k=0}^m \binom{m}{k} B_{m-k}(z_1,\dots,z_{m-k}) z_{k+1}$) yields \eqref{eq:kneser-bell-shift} immediately.
+
+(ii) At $m = 1$, Theorem~\ref{thm:kneser-first}(ii) gives $f'(x) = V_e(f(x)) = (V_e \frac{d}{dy})(y)\big|_{y=f(x)}$. Assuming $f^{(m)}(x) = \phi_m(f(x))$ with $\phi_m = (V_e\frac{d}{dy})^m(y)$, the chain rule gives $f^{(m+1)}(x) = \phi_m'(f(x))f'(x) = (V_e \phi_m')(f(x)) = ((V_e\frac{d}{dy})^{m+1}(y))\big|_{y=f(x)}$.
+\end{proof}
+
+Explicitly, \eqref{eq:kneser-bell-shift} and \eqref{eq:kneser-flow-higher} yield for $m = 2, 3, 4$:
+\begin{align*}
+  f''(x+1) &= f(x+1)\bigl(f''(x) + f'(x)^2\bigr),\\
+  f'''(x+1) &= f(x+1)\bigl(f'''(x) + 3f''(x)f'(x) + f'(x)^3\bigr),\\
+  f^{(4)}(x+1) &= f(x+1)\bigl(f^{(4)} + 4f'''f' + 3(f'')^2 + 6f''(f')^2 + (f')^4\bigr)(x),
+\end{align*}
+together with the Julia-flow identities $f'' = (V_e V_e') \circ f$, $f''' = \bigl(V_e(V_e'^2 + V_e V_e'')\bigr) \circ f$, and $f^{(4)} = \bigl(V_e(V_e'^3 + 4V_e V_e' V_e'' + V_e^2 V_e''')\bigr)\circ f$.
+
+\subsection{Regular tetration \texorpdfstring{$a\uparrow\uparrow x$}{a tetrated to x} (\texorpdfstring{$1 < a < e^{1/e}$}{1 < a < exp(1/e)}) vs.\ Kneser base \texorpdfstring{$e$}{e}}
+
+In the attracting regime $1 < a < e^{1/e}$ of Paper~1 \cite[Section~5]{louderback-paper1} and Szekeres \cite{szekeres1958}, Koenigs linearization yields exact convergent series for derivatives and fractional integrals of all orders.
+
+\begin{theorem}[Iterated derivatives and fractional integrals of regular tetration]\label{thm:regular-tetration-calc}
+Fix $a \in (1, e^{1/e})$, and let $L = \W_0(-\ln a)/(-\ln a) \in (1,e)$, $\lambda = L\ln a = -\W_0(-\ln a) \in (0,1)$, $\psi$ be the Koenigs function ($\psi(L) = 0$, $\psi'(L) = 1$, $\psi(a^y) = \lambda\psi(y)$), $u_0 := \psi(1) < 0$, and $\varphi(u) := \psi^{-1}(u) = L + \sum_{k=1}^\infty c_k u^k$ ($c_1 = 1$) with convergence radius $R > 0$. Fix $x_0 \in \R$ with $|u_0|\lambda^{x_0} < R$. Then for every $x \ge x_0$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Iterated derivatives, all $m \ge 1$)}
+    \begin{equation}\label{eq:reg-deriv}
+      \frac{d^m}{dx^m}(a\uparrow\uparrow x) = (\ln\lambda)^m \sum_{k=1}^\infty c_k\,k^m\,u_0^k\,\lambda^{kx}.
+    \end{equation}
+  \item \emph{(Integer iterated antiderivatives, all $m \ge 1$)}
+    \begin{equation}\label{eq:reg-iter-int}
+      I_{x_0}^m[a\uparrow\uparrow\cdot](x)
+      = L\,\frac{(x-x_0)^m}{m!} + \sum_{k=1}^\infty c_k\,u_0^k\left[\frac{\lambda^{kx}}{(k\ln\lambda)^m}
+        - \lambda^{kx_0}\sum_{j=0}^{m-1}\frac{(x-x_0)^j}{j!\,(k\ln\lambda)^{m-j}}\right].
+    \end{equation}
+  \item \emph{(Riemann--Liouville fractional integral, all $\alpha > 0$)} With the entire Mittag-Leffler function $E_{1,\alpha+1}(z) := \sum_{n=0}^\infty z^n/\Gamma(n+\alpha+1)$,
+    \begin{equation}\label{eq:reg-RL}
+      I_{x_0}^\alpha[a\uparrow\uparrow\cdot](x)
+      = L\,\frac{(x-x_0)^\alpha}{\Gamma(\alpha+1)}
+        + (x-x_0)^\alpha \sum_{k=1}^\infty c_k\,u_0^k\,\lambda^{kx_0}\,E_{1,\alpha+1}\!\bigl(k(x-x_0)\ln\lambda\bigr),
+    \end{equation}
+    converging absolutely and uniformly on every compact $[x_0, X]$.
+  \item \emph{(Weyl fractional excess integral, all $\operatorname{Re}\alpha > 0$)}
+    \begin{equation}\label{eq:reg-Weyl}
+      W_+^\alpha[a\uparrow\uparrow\cdot - L](x)
+      := \frac{1}{\Gamma(\alpha)}\int_x^\infty (t-x)^{\alpha-1}(a\uparrow\uparrow t - L)\,dt
+      = \sum_{k=1}^\infty \frac{c_k\,u_0^k}{(k|\ln\lambda|)^\alpha}\,\lambda^{kx}.
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On $\{z \in \C : |u_0|\lambda^{\operatorname{Re} z} < R\}$, $a\uparrow\uparrow z = L + \sum_{k=1}^\infty c_k u_0^k \lambda^{kz}$ converges absolutely and uniformly on compacta; differentiating $m$ times termwise gives \eqref{eq:reg-deriv}. For \eqref{eq:reg-RL}, set $s := x - x_0 \ge 0$ and $\mu := k\ln\lambda < 0$. Expanding $e^{\mu\tau}$ and evaluating each Beta integral yields
+\[
+  \frac{1}{\Gamma(\alpha)}\int_{x_0}^x (x-t)^{\alpha-1} e^{\mu t}\,dt
+  = e^{\mu x_0}\,s^\alpha \sum_{n=0}^\infty \frac{(\mu s)^n}{\Gamma(n+\alpha+1)}
+  = \lambda^{kx_0}\,s^\alpha E_{1,\alpha+1}(\mu s).
+\]
+Because $0 < e^{\mu\tau} \le 1$ on $[0,s]$, we have $0 < E_{1,\alpha+1}(\mu s) \le 1/\Gamma(\alpha+1)$ uniformly, so $\sum_{k\ge 1}|c_k|(|u_0|\lambda^{x_0})^k E_{1,\alpha+1}(ks\ln\lambda) < \infty$, justifying termwise integration by Fubini--Tonelli and giving \eqref{eq:reg-RL}. At integer $\alpha = m$, $z^m E_{1,m+1}(z) = e^z - \sum_{j=0}^{m-1} z^j/j!$ reduces \eqref{eq:reg-RL} to \eqref{eq:reg-iter-int}. Finally, $\Gamma(\alpha)^{-1}\int_x^\infty (t-x)^{\alpha-1}e^{-k|\ln\lambda|t}\,dt = e^{-k|\ln\lambda|x}/(k|\ln\lambda|)^\alpha$ integrates termwise by Tonelli--Fubini to give \eqref{eq:reg-Weyl}.
+\end{proof}
+
+\begin{remark}[Kouznetsov's infinite-strip Cauchy equation for base $e$]\label{rem:kouznetsov}
+At base $a = e > e^{1/e}$, $e^z = z$ has no real fixed point; its primary complex-conjugate fixed points $L_\pm$ are repelling ($|L_\pm| > 1$), so Kneser's gluing introduces a $1$-periodic Riemann map $\theta$ on $\mathbb{H} = \{\operatorname{Im} z > 0\}$ rather than a real Koenigs series. On the vertical strip $|\operatorname{Re} z| < 1$, Cauchy's integral formula on $[-1,1] \times [-iY, iY]$ as $Y \to \infty$ (using $f(\pm 1 + it) - L_\pm = O(e^{-\operatorname{Im}(L_+)|t|})$) yields Kouznetsov's exact integral equation \cite{kouznetsov2009}:
+\begin{equation}\label{eq:kouznetsov}
+\begin{split}
+  f(z) &= L_+ I_+(z) + L_-(1 - I_+(z))\\
+       &\quad + \frac{1}{2\pi}\int_0^\infty
+         \left[\frac{e^{f(it)}-L_+}{1+it-z} - \frac{\ln f(it)-L_+}{-1+it-z}
+             + \frac{e^{\overline{f(it)}}-L_-}{1-it-z} - \frac{\ln\overline{f(it)}-L_-}{-1-it-z}\right]dt,
+\end{split}
+\end{equation}
+where $I_+(z) := \frac{1}{2\pi i}(\operatorname{Log}(i(z+1)) - \operatorname{Log}(i(z-1)))$. Solving \eqref{eq:kouznetsov} on $z = it$ ($t > 0$) pinned by $\operatorname{Re} f(0) = 1$ evaluates $f$ and all Cauchy-kernel derivatives $f^{(m)}$ to high precision (Subsection~\ref{sec:kneser-numerics}).
+\end{remark}
+
+\subsection{Iterated antiderivatives of \texorpdfstring{$e\uparrow\uparrow x$}{tetration base e} and exact \texorpdfstring{$C^{m-1}\setminus C^m$}{C(m-1) minus C(m)} branches}
+
+\begin{theorem}[$\slog_e$ Cauchy formula and $C^{m-1}\setminus C^m$ branch at $-2^+$]\label{thm:kneser-antideriv}
+Let $f$ satisfy \textup{(K1)--(K2)} with inverse $\slog_e$ and Julia field $V_e = 1/\slog_e'$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item For every $x > -2$ and every integer $m \ge 1$,
+    \begin{equation}\label{eq:kneser-cauchy-int}
+      I_0^1[f](x) = x\,f(x) - \int_1^{f(x)} \slog_e(y)\,dy = \int_1^{f(x)} \frac{y\,dy}{V_e(y)},
+    \end{equation}
+    \begin{equation}\label{eq:kneser-cauchy-m}
+      I_0^m[f](x) = \frac{1}{(m-1)!}\int_1^{f(x)} \bigl(x - \slog_e(y)\bigr)^{m-1}\frac{y\,dy}{V_e(y)}.
+    \end{equation}
+  \item Put $\varepsilon := x + 2 > 0$. For every $r \ge 0$, the improper integral $\int_{-2}^0 (-2-t)^r f(t)\,dt$ converges absolutely, and for every $m \ge 1$ and $\varepsilon \in (0,r_0)$ (with $r_0, g$ from Theorem~\ref{thm:kneser-laurent}),
+    \begin{equation}\label{eq:kneser-int-branch}
+      I_0^m[f](-2 + \varepsilon) = \frac{\varepsilon^m}{m!}\ln\varepsilon + A_m(\varepsilon),
+    \end{equation}
+    where $A_m$ is real-analytic on $(-r_0,r_0)$ and given explicitly (with $H_m := \sum_{k=1}^m k^{-1}$) by
+    \[
+      A_m(\varepsilon)
+      := \sum_{j=0}^{m-1}\frac{\varepsilon^j}{j!\,(m-1-j)!}\int_0^{-2} (-2-t)^{m-1-j} f(t)\,dt
+         + \frac{\varepsilon^m}{m!}\bigl(\ln f'(0) - H_m\bigr) + I_0^m[g](\varepsilon).
+    \]
+    Consequently, $I_0^m[f] \in C^{m-1}([-2,\infty)) \setminus C^m([-2,\infty))$ for every $m \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Substituting $y = f(t)$ ($t = \slog_e(y)$, $dt = dy/V_e(y)$, $f(0) = 1$) into $I_0^m[f](x) = \frac{1}{(m-1)!}\int_0^x (x-t)^{m-1}f(t)\,dt$ gives \eqref{eq:kneser-cauchy-m}; at $m = 1$, integrating $\int_1^{f(x)} y\,\slog_e'(y)\,dy$ by parts yields \eqref{eq:kneser-cauchy-int}.
+
+(ii) By Theorem~\ref{thm:kneser-laurent}, $f(-2+\varepsilon) = \ln\varepsilon + \ln f'(0) + g(\varepsilon) \in L^1(0,1)$, so all moments $\int_0^{-2}(-2-t)^r f(t)\,dt$ ($r \ge 0$) are finite. Splitting the integral at $t = -2$ gives
+\[
+  I_0^m[f](-2+\varepsilon)
+  = \frac{1}{(m-1)!}\int_0^{-2} (-2-t+\varepsilon)^{m-1} f(t)\,dt
+    + \frac{1}{(m-1)!}\int_0^\varepsilon (\varepsilon - s)^{m-1} f(-2+s)\,ds.
+\]
+Expanding $(-2-t+\varepsilon)^{m-1}$ by the binomial theorem gives the polynomial part of $A_m(\varepsilon)$. By induction on $m \ge 1$, $I_0^m[\ln\cdot](\varepsilon) = \frac{\varepsilon^m}{m!}(\ln\varepsilon - H_m)$ (base $m=1$: $\int_0^\varepsilon \ln s\,ds = \varepsilon(\ln\varepsilon - 1)$; step: $\frac{d}{d\varepsilon}[\frac{\varepsilon^m}{m!}(\ln\varepsilon - H_m)] = \frac{\varepsilon^{m-1}}{(m-1)!}(\ln\varepsilon - H_{m-1})$). Substituting \eqref{eq:kneser-log-decomp} yields \eqref{eq:kneser-int-branch}, with $I_0^m[g]$ real-analytic on $(-r_0,r_0)$. Since $\frac{d^k}{d\varepsilon^k}(\varepsilon^m\ln\varepsilon) = O(\varepsilon^{m-k}|\ln\varepsilon|) \to 0$ for $0 \le k \le m-1$ while $\frac{d^m}{d\varepsilon^m}I_0^m[f](-2+\varepsilon) = f(-2+\varepsilon) \sim \ln\varepsilon \to -\infty$, we conclude $I_0^m[f] \in C^{m-1}([-2,\infty)) \setminus C^m([-2,\infty))$.
+\end{proof}
+
+\subsection{Real-Liouvillian Hardy-field transcendence}\label{sec:kneser-hardy}
+
+Recall \cite{hardy1910,rosenlicht1983} that a \emph{Hardy field} is a differential field of germs of real-valued $C^\infty$ functions at $+\infty$. Every nonzero germ in a Hardy field eventually has constant sign and admits a limit in $[-\infty,+\infty]$, and if $h \to 0$ with $h \neq 0$, then $|h(x)| = \int_x^\infty |h'(s)|\,ds$ for large $x$. A \emph{real Liouvillian Hardy field} $\Hliouv$ is a Hardy field built from $\R(x)$ by a finite tower $\R(x) = F_0 \subset F_1 \subset \cdots \subset F_N = \Hliouv$ of Hardy fields where each step $F_k = F_{k-1}(t)$ adjoins either an algebraic germ, an exponential $t = e^g$ ($g \in F_{k-1}$), a logarithm $t = \ln|g|$ ($g \in F_{k-1}^\times$), or an antiderivative $t' = g \in F_{k-1}$.
+
+\begin{lemma}[Two-sided iterated-exponential growth bound for $\Hliouv$]\label{lem:hardy-growth}
+Let $\R(x) = F_0 \subset F_1 \subset \cdots \subset F_N$ be any real Liouvillian Hardy field tower. Then for every nonzero germ $h \in F_N^\times$, there exists an integer $K \ge 1$ such that for all sufficiently large $x$,
+\begin{equation}\label{eq:hardy-bound}
+  \frac{1}{\exp^{\circ K}(x)} \;\le\; |h(x)| \;\le\; \exp^{\circ K}(x).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We induct on $k \in \{0,\dots,N\}$. At $k = 0$, every nonzero rational function satisfies $x^{-d} \le |P/Q| \le x^d \le e^x$ eventually. Assume \eqref{eq:hardy-bound} holds on $F_{k-1}^\times$ and consider $F_k = F_{k-1}(t)$.
+
+\emph{Algebraic step:} Any $h \in F_k^\times$ satisfies a monic equation $h^d + a_{d-1}h^{d-1} + \cdots + a_0 = 0$ over $F_{k-1}$. Cauchy's root bound gives $|h(x)| \le 1 + \max_{j<d}|a_j(x)| \le 1 + \exp^{\circ K}(x) \le \exp^{\circ(K+1)}(x)$ eventually; applying the same bound to $1/h \in F_k^\times$ gives the lower bound.
+
+\emph{Exponential step ($t = e^g$, $g \in F_{k-1}$):} By hypothesis $|g(x)| \le \exp^{\circ K_0}(x)$ eventually, so $\exp^{\circ(K_0+1)}(x)^{-1} \le t(x) \le \exp^{\circ(K_0+1)}(x)$. Every polynomial $P(t) \in F_{k-1}[t]$ therefore satisfies the upper bound of \eqref{eq:hardy-bound}. Since $F_k = \operatorname{Frac}(F_{k-1}[t])$, it remains to prove the lower bound for every nonzero $P(t) = \sum_{j=0}^d c_j t^j \in F_{k-1}[t]$, by induction on $d = \deg P$. The case $d = 0$ is $F_{k-1}^\times$. For $d \ge 1$, factor out $t^r$ ($r \ge 0$) and divide by $c_r \in F_{k-1}^\times$ to obtain $\widehat{P}(t) = 1 + \sum_{j=1}^{d-r} b_j t^j \in F_k^\times$. Let $L := \lim_{x\to\infty}\widehat{P}(t)(x) \in [-\infty,+\infty]$. If $L \neq 0$, then $|\widehat{P}(t)| \ge \min(|L|/2, 1)$ eventually. If $L = 0$, differentiate: $\widehat{P}(t)' = t\,Q(t)$, where $Q(t) = \sum_{j=1}^{d-r}(b_j' + jg'b_j)t^{j-1} \in F_{k-1}[t]$ has $\deg Q \le d-1$ and $Q(t) \neq 0$ (otherwise $\widehat{P}(t)' = 0 \implies \widehat{P}(t) = L = 0$, contradiction). By degree induction, $|Q(t)(s)| \ge \exp^{\circ K_1}(s)^{-1}$ eventually, so $|\widehat{P}(t)'(s)| = t(s)|Q(t)(s)| \ge \exp^{\circ K_2}(s)^{-1}$ for $s \ge x_0$. Since $\widehat{P}(t) \to 0$ and $\widehat{P}(t)'$ has constant sign on $[x_0,\infty)$,
+\[
+  |\widehat{P}(t)(x)| = \int_x^\infty |\widehat{P}(t)'(s)|\,ds
+  \ge \int_x^{x+1} |\widehat{P}(t)'(s)|\,ds
+  \ge \frac{1}{\exp^{\circ K_2}(x+1)} \ge \frac{1}{\exp^{\circ(K_2+1)}(x)}
+\]
+for all sufficiently large $x$, completing the degree induction.
+
+\emph{Logarithmic or integral step ($t' = g \in F_{k-1}$):} Integrating $|g(s)| \le \exp^{\circ K_0}(s)$ gives $|t(x)| \le |t(x_0)| + x\exp^{\circ K_0}(x) \le \exp^{\circ(K_0+1)}(x)$, yielding the upper bound for all $P(t) \in F_{k-1}[t]$. For the lower bound, induct on $d = \deg P$: make $\widehat{P}(t) = t^d + \sum_{j=0}^{d-1} b_j t^j$ monic. If $\lim \widehat{P}(t) \neq 0$, done; if $\lim \widehat{P}(t) = 0$, then $\widehat{P}(t)' = \sum_{j=0}^{d-1} b_j' t^j + g\sum_{j=1}^d j b_j t^{j-1}$ ($b_d := 1$) is nonzero of degree $\le d-1$, so degree induction gives $|\widehat{P}(t)'(s)| \ge \exp^{\circ K_1}(s)^{-1}$ and integrating over $[x,x+1]$ yields $|\widehat{P}(t)(x)| \ge \exp^{\circ(K_1+1)}(x)^{-1}$.
+\end{proof}
+
+\begin{theorem}[{Growth transcendence of $e\uparrow\uparrow x$, $f^{(m)}$, and $I^m[e\uparrow\uparrow\cdot]$}]\label{thm:kneser-hardy}
+Let $f\colon (-2,\infty) \to \R$ be any $C^\infty$ strictly increasing solution of $f(x+1) = e^{f(x)}$ with $f(0) = 1$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item For every integer $K \ge 0$, $f(x) > \exp^{\circ K}(x)$ for all sufficiently large $x$.
+  \item Neither $f$, nor any derivative $f^{(m)}$ ($m \ge 1$), nor any $m$-fold antiderivative $I^m[f]$ ($m \ge 1$) lies in any real Liouvillian Hardy field $\Hliouv$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $e^u > 2u$ for all $u > 0$ and $f(1) = e$, induction gives $f(n) \ge e\cdot 2^{n-1}$ for all $n \ge 1$, so monotonicity yields $f(t) \ge f(\lfloor t\rfloor) \ge e\cdot 2^{t-2}$ for $t \ge 1$. Choose $T_K \ge 1$ such that $e\cdot 2^{t-2} > t + K$ for all $t \ge T_K$. Then for all $x \ge T_K + K$, $f(x-K) > x$, and applying $\exp^{\circ K}$ gives $f(x) = \exp^{\circ K}(f(x-K)) > \exp^{\circ K}(x)$.
+
+(ii) Let $\Hliouv$ be any real Liouvillian Hardy field. By (i) and Lemma~\ref{lem:hardy-growth}, $f \notin \Hliouv$. Since $\Hliouv$ is closed under $d/dx$, $I^m[f] \in \Hliouv$ would force $f = (I^m[f])^{(m)} \in \Hliouv$, impossible. Finally, if $f^{(m)} \in \Hliouv$ for some $m \ge 1$, Lemma~\ref{lem:hardy-growth} gives $K \ge 1$ and $x_0 \ge 1$ with $|f^{(m)}(s)| \le \exp^{\circ K}(s)$ for $s \ge x_0$; Taylor's theorem with integral remainder then yields
+\[
+  |f(x)| \le \sum_{j=0}^{m-1}\frac{|f^{(j)}(x_0)|}{j!}(x-x_0)^j
+  + \frac{1}{(m-1)!}\int_{x_0}^x (x-s)^{m-1}\exp^{\circ K}(s)\,ds
+  \le \exp^{\circ(K+1)}(x)
+\]
+for all sufficiently large $x$, contradicting (i).
+\end{proof}
+
+\subsection{High-precision benchmarks \textbf{[NUMERICAL]}}\label{sec:kneser-numerics}
+
+Tables~\ref{tab:reg-tet-bench} and~\ref{tab:kneser-bench} summarize our verified numerical benchmarks. For regular tetration at $a = 1.3$ ($L \approx 1.470988960090$, $\lambda \approx 0.385934936554$, $u_0 \approx -0.427356763088$), Theorem~\ref{thm:regular-tetration-calc} truncated at $M = 70$ matches direct numerical differentiation and tanh--sinh quadrature to $50$--$51$ digits. For Kneser $f(x) = e\uparrow\uparrow x$, Kouznetsov's equation \eqref{eq:kouznetsov} was solved on a $7$-panel composite Gauss--Legendre grid ($162$ nodes on $[0,38]$) using a bordered Newton solver at $28$ dps (max residual $3.68 \times 10^{-18}$, step norm $4.04 \times 10^{-28}$), with half-integer functional check $|f(0.5) - e^{f(-0.5)}| = 7.01 \times 10^{-16}$, integration-by-parts check $|I_0^1[f](1) - (e - \int_1^e \slog_e(y)\,dy)| = 1.72 \times 10^{-17}$, and $40$-pt vs.\ $28$-pt Gauss--Legendre agreement $\le 2.77 \times 10^{-18}$. For the improper integral $\int_{-2}^{-1} f(t)\,dt$, Theorem~\ref{thm:kneser-laurent} subtracts the logarithmic singularity analytically: $\int_{-2}^{-1} f(t)\,dt = \ln f'(0) - 1 + \int_0^1 g(\varepsilon)\,d\varepsilon$.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{[NUMERICAL]} Fifty-digit verification of Theorem~\ref{thm:regular-tetration-calc} for regular tetration $a = 1.3 \in (1,e^{1/e})$.}
+\label{tab:reg-tet-bench}
+\begin{tabular}{llc}
+\toprule
+Quantity & $32$-digit verified value & $|\text{series} - \text{ref}|$ \\
+\midrule
+$(1.3\uparrow\uparrow x)'\big|_{x=0.5}$ & $0.28453150833561337669431354483074$ & $0.0$ \\
+$(1.3\uparrow\uparrow x)''\big|_{x=0.5}$ & $-0.30438623730997112523161991680130$ & $1.34 \times 10^{-51}$ \\
+$(1.3\uparrow\uparrow x)'''\big|_{x=0.5}$ & $0.36039170420540248465213476814576$ & $0.0$ \\
+$I_0^1[1.3\uparrow\uparrow\cdot](1)$ & $1.1764385724248499336119850741892$ & $5.35 \times 10^{-51}$ \\
+$I_0^2[1.3\uparrow\uparrow\cdot](1)$ & $0.56374147290892318426715921855889$ & $6.68 \times 10^{-51}$ \\
+$I_0^3[1.3\uparrow\uparrow\cdot](1)$ & $0.18339874581403443428300747490513$ & $1.00 \times 10^{-51}$ \\
+$I_0^{1/2}[1.3\uparrow\uparrow\cdot](1)$ & $1.3772774524360562573172360020947$ & $2.67 \times 10^{-51}$ \\
+$W_+^{1/2}[1.3\uparrow\uparrow\cdot - L](0)$ & $-0.46893794985274006645687635626364$ & $0.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{[NUMERICAL]} Fifteen-digit Kouznetsov Cauchy-integral benchmark table for Kneser tetration $f(x) = e\uparrow\uparrow x$ ($f(0) = 1$, $f(-1) = 0$).}
+\label{tab:kneser-bench}
+\begin{tabular}{lll}
+\toprule
+Quantity & $15$-digit value & Notes \\
+\midrule
+$f(0.5) = e\uparrow\uparrow \tfrac{1}{2}$ & $1.64635423375119$ & $e^{f(-0.5)}$ agrees to $7.0 \times 10^{-16}$ \\
+$f(-0.5) = e\uparrow\uparrow (-\tfrac{1}{2})$ & $0.498563287941114$ & $\ln f(0.5)$ \\
+$f'(0) = f'(-1) = V_e(1)$ & $1.09176735125832$ & Strip center $z = 0$ \\
+$f''(0)$ & $0.542966425803389$ & Strictly convex at $0$ \\
+$f'''(0)$ & $1.27471948905754$ & \\
+$f^{(4)}(0)$ & $1.66896902735970$ & \\
+$f''(-1) = f''(0) - f'(0)^2$ & $-0.648989523470221$ & Concave at $-1$ \\
+$f'''(-1)$ & $2.09901761860294$ & \\
+$x_{\mathrm{infl}} \in (-1,0)$ & $-0.521764792623216$ & $f''(x_{\mathrm{infl}})=0$, $f(x_{\mathrm{infl}})=0.477743094766768$ \\
+$\int_0^1 (e\uparrow\uparrow t)\,dt = I_0^1[f](1)$ & $1.71452195889062$ & Matches \eqref{eq:kneser-cauchy-int} to $1.7 \times 10^{-17}$ \\
+$\int_{-1}^0 (e\uparrow\uparrow t)\,dt$ & $0.499218182829991$ & Smooth analytic integral \\
+$\int_{-2}^{-1} (e\uparrow\uparrow t)\,dt$ & $-0.987523348367173$ & Convergent improper integral \\
+$\int_{-2}^0 (e\uparrow\uparrow t)\,dt$ & $-0.488305165537182$ & $= -I_0^1[f](-2^+)$ \\
+$I_0^2[e\uparrow\uparrow\cdot](1)$ & $0.719015673705377$ & $40$- vs.\ $28$-pt diff $1.2 \times 10^{-18}$ \\
+$I_0^3[e\uparrow\uparrow\cdot](1)$ & $0.218960894383785$ & $40$- vs.\ $28$-pt diff $2.7 \times 10^{-19}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

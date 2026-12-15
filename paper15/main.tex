@@ -1,0 +1,233 @@
+% !TEX program = pdflatex
+% !TEX encoding = ASCII
+%
+% Paper 15: Schanuel Hierarchies, Universal Archimedean Zero-Estimate Barriers,
+% Adelic p-Curvature, and the Three-World Transcendence Rosetta Stone on the
+% 5D Master Space
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; do not redefine in section files) ----------
+% -- inherited from Papers 1-14 (house style) --
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\Cinf}{\mathbb{C}_\infty}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Rnn}{\mathbb{R}_{\ge 0}}
+\newcommand{\Abb}{\mathbb{A}}
+\newcommand{\Bbbfield}{\mathbb{B}}
+\newcommand{\Dbb}{\mathbb{D}}
+\newcommand{\Fbb}{\mathbb{F}}
+\newcommand{\Hbb}{\mathbb{H}}
+\newcommand{\Jbb}{\mathbb{J}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Sbb}{\mathbb{S}}
+\newcommand{\Tbb}{\mathbb{T}}
+\newcommand{\Phiq}{\Phi_q}
+\newcommand{\Aq}{A_q}
+\newcommand{\Mq}{M_q}
+\newcommand{\W}{W}
+\newcommand{\Om}{\Omega}
+\newcommand{\lociA}{\mathcal{L}_1}
+\newcommand{\lociB}{\mathcal{L}_2}
+\newcommand{\loci}{\mathcal{L}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Phis}{\Phi_s}
+\newcommand{\Phisq}{\Phi_{s,q}}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\code}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\lean}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\ep}[1]{\textup{[#1]}}
+
+% -- calligraphic & 5D/6D master space macros --
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Qcal}{\mathcal{Q}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Vcal}{\mathcal{V}}
+\newcommand{\Wcal}{\mathcal{W}}
+\newcommand{\Zcal}{\mathcal{Z}}
+\newcommand{\Mfive}{\mathcal{M}_5}
+\newcommand{\Msixmod}{\mathcal{M}_6^{\mathrm{mod}}}
+
+% -- algebraic, analytic, modular, p-adic, and Carlitz operators --
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Mat}{\mathrm{Mat}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\ldim}{\operatorname{ldim}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\ecl}{\operatorname{ecl}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Ti}{\operatorname{Ti}}
+\newcommand{\Si}{\operatorname{Si}}
+\newcommand{\Shi}{\operatorname{Shi}}
+\newcommand{\Chin}{\operatorname{Chin}}
+\newcommand{\Ein}{\operatorname{Ein}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\erfi}{\operatorname{erfi}}
+\newcommand{\expC}{\exp_C}
+\newcommand{\logC}{\log_C}
+\newcommand{\zetaC}{\zeta_C}
+\newcommand{\pitilde}{\tilde{\pi}}
+\newcommand{\pibar}{\bar{\pi}}
+
+% -- Paper 15 specific macros --
+\newcommand{\Ltilde}{\widetilde{\mathcal{L}}}
+\newcommand{\Tclass}{\mathcal{T}_{\mathrm{class}}}
+\newcommand{\Tclasstot}{\mathcal{T}_{\mathrm{class}}^{\mathrm{tot}}}
+\newcommand{\SfourE}{\textup{S4E}}
+\newcommand{\AIL}{\textup{AIL}}
+\newcommand{\EC}{\textup{EC}}
+\newcommand{\SEC}{\textup{SEC}}
+\newcommand{\CCP}{\textup{CCP}}
+\newcommand{\SP}{\textup{SP}}
+\newcommand{\ELA}{\textup{ELA}}
+\newcommand{\Sch}{\mathrm{Sch}}
+\newcommand{\AxTor}{\mathsf{Ax}_{\mathrm{Tor},1}}
+\newcommand{\AxSch}{\mathsf{Ax}_{\mathrm{Sch},3}}
+\newcommand{\AxIso}{\mathsf{Ax}_{\mathrm{iso}}}
+\newcommand{\AxAdelic}{\mathsf{Ax}_{\mathrm{adelic}}}
+\newcommand{\MVT}{\mathsf{MVT}}
+\newcommand{\PKZ}{\mathcal{P}_{\mathrm{KZ}}}
+\newcommand{\Pexp}{\mathcal{P}^{\mathrm{exp}}}
+\newcommand{\dtr}{d_{\mathrm{tr}}}
+\newcommand{\nmin}{n_{\min}}
+\newcommand{\Thmax}{\Theta_{\max}}
+\newcommand{\ThBost}{\Theta_{\mathrm{Bost}}}
+\newcommand{\Lmsd}{L_p^{\mathrm{MSD}}}
+\newcommand{\yfold}{y_{\mathrm{fold}}}
+\newcommand{\reff}{r_{\mathrm{eff}}}
+\newcommand{\taupipi}{\tau_{\pi^\pi}}
+\newcommand{\bz}{\mathbf{z}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\bm}{\mathbf{m}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\kbar}{\overline{k}}
+\newcommand{\BdR}{B_{\mathrm{dR}}}
+\newcommand{\Bcris}{B_{\mathrm{cris}}}
+\newcommand{\Grv}{\mathfrak{G}_{\mathrm{RV}}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\begin{document}
+
+\title[Schanuel hierarchies, Archimedean barriers, and the Rosetta Stone]{Schanuel Hierarchies, Universal Archimedean Zero-Estimate Barriers, Adelic \texorpdfstring{$p$}{p}-Curvature, and the Three-World Transcendence Rosetta Stone on the 5D Master Space}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+% MSC 2020:
+% Primary 11J81 (transcendence proofs), 11J85 (algebraic independence);
+% Secondary 11J82 (measures of irrationality and transcendence),
+% 11J86 (linear forms in logarithms), 11J93 (transcendence in char p),
+% 03C60 (model-theoretic algebra), 03C64 (o-minimality),
+% 12H05 (differential algebra), 11F11 (holomorphic modular forms),
+% 11F46 (Siegel modular groups and forms), 11G40 (L-functions of varieties),
+% 11S80 (p-adic analytic functions), 14G40 (Arakelov geometry),
+% 39B22 (functional equations), 68V20 (formalization in theorem provers).
+\subjclass[2020]{Primary 11J81, 11J85; Secondary 11J82, 11J86, 11J93, 03C60, 03C64, 12H05, 11F11, 11F46, 11G40, 11S80, 14G40, 39B22, 68V20}
+\keywords{5D elliptic master space, Schanuel hierarchy, 3-point Schanuel, 4-point Schanuel, Zilber pseudo-exponentiation, exponential-algebraic closedness, atypical intersections, minimal non-rotundity, Ax--Schanuel isolation, universal Archimedean zero-estimate barrier, height-2 exponential periods, D-invariant prime ideals, Supergolden ratio ceiling, Siegel quasi-modular forms, entire height-2 ODE, Bell numbers, Laguerre odd-factorial rigidity, Carlitz function field, p-adic Heegner L-values, Pell--Wieferich prime, Bost Arakelov slope inequality, p-curvature, Pila--Wilkie o-minimal counting, minimum-viable theorems, Lean 4 formalization}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/intro}
+
+\part*{Part I. Schanuel Predimension Hierarchies, Zilber Separation, and Classical Zoo Atlas on \texorpdfstring{$\Mfive$}{M5}}
+\addcontentsline{toc}{part}{Part I. Schanuel Predimension Hierarchies, Zilber Separation, and Classical Zoo Atlas on M5}
+\input{sections/schanuel_3point}
+\input{sections/classical_zoo_atlas}
+
+\part*{Part II. Universal Archimedean Zero-Estimate Barriers, Adelic \texorpdfstring{$p$}{p}-Curvature, the Three-World Rosetta Stone, and Formal Verification}
+\addcontentsline{toc}{part}{Part II. Universal Archimedean Zero-Estimate Barriers, Adelic p-Curvature, the Three-World Rosetta Stone, and Formal Verification}
+\input{sections/height2_archimedean_barriers}
+\input{sections/entire_ode_ee_pie}
+\input{sections/rosetta_stone}
+\input{sections/adelic_bost_ominimal}
+\input{sections/group_mvt_synthesis}
+\input{sections/formal_open}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

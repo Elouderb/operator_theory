@@ -1,0 +1,624 @@
+% Section 5. Sources: paper/sections/bifurcation.tex; theorems/third_strip.md;
+% theorems/third_strip_order.md; theorems/higher_strip_locus.md Part A;
+% lean/Hyperops/Groups/Strip34.lean.
+\section{The third strip $3\to 4$: deformed tetration}\label{sec:strip34}\label{sec:bifurcation}
+
+Iterating the second-strip map $f_{q,a}(y) := \Mq(a,y) = \Phiq^{-1}(y\,\Phiq(a))$ builds the
+third strip $\Tq(a,h)$ at rank $3+q$, deforming exponentiation toward regular tetration.
+Unlike strips $0\to 1$, $1\to 2$, and $2\to 3$, which are given by explicit algebraic conjugations
+on all of $\Rpos$, the third strip is dynamical: its real-analytic construction via Koenigs
+linearization lives on the attracting regime $\eq < a < \aplus$, bounded by two closed-form
+bifurcation curves deforming Euler's classical interval $[e^{-e}, e^{1/e}]$. Throughout this
+section $\lambda$ denotes the multiplier of a fixed point of $f_{q,a}$.
+
+\subsection{Fixed points, bifurcation curves, and the regime map}
+
+Recall that for $q \in (0,1]$, $\Phiq(x) = (1-q)x + q\ln x$ is a strictly increasing, strictly
+concave, real-analytic bijection $\Rpos \to \R$ (at $q = 1$, $\Phi_1 = \ln$ and $\eq = 1$).
+Consequently, for any $a > 0$, the formula $f_{q,a}(y) = \Phiq^{-1}(y\,\Phiq(a))$ defines a
+real-analytic map $\R \to \Rpos$ with derivative
+$f_{q,a}'(y) = \Phiq(a)/\Phiq'(f_{q,a}(y))$. When $a > \eq$ (equivalently $\Phiq(a) > 0$),
+$f_{q,a}\colon\R\to\Rpos$ is a strictly increasing, strictly convex bijection (being the
+composition of the convex increasing map $\Phiq^{-1}$ with positive scaling) with exact inverse
+\begin{equation}\label{eq:fqa-inv}
+  f_{q,a}^{-1}(z) = \frac{\Phiq(z)}{\Phiq(a)} \qquad (z \in \Rpos),
+\end{equation}
+and $f_{q,a}(\Rpos) = (\eq, \infty)$. When $a < \eq$, $f_{q,a}$ is strictly decreasing; when
+$a = \eq$, $f_{q,a} \equiv \eq$ is constant.
+
+% source: bifurcation.tex / checkpoint sections 35-36
+\begin{proposition}\label{prop:fixedpoint}
+Let $q \in (0,1)$, $\alq = (1-q)/q$, and set $C_q(a) = \alq(a-1) + \ln a$. A
+point $L \in \Rpos$ satisfies $f_{q,a}(L) = L$ if and only if
+$\ln L / L = C_q(a)$. Writing $C = C_q(a) \neq 0$, the solutions are
+$L = e^{-\W_k(-C)} = -\W_k(-C)/C$, one for each branch $\W_k$ of the Lambert
+function at which $-C$ lies.
+\end{proposition}
+
+\begin{proof}
+Applying the increasing bijection $\Phiq$ to $f_{q,a}(L) = L$ gives
+$\Phiq(L) = L\,\Phiq(a)$, i.e.\ $(1-q)L + q\ln L = L((1-q)a + q\ln a)$; dividing
+by $qL$ and cancelling $\alq L$ leaves $\ln L/L = \alq(a-1) + \ln a$. For the
+second claim put $u = \ln L$, so $(-u)e^{-u} = -C$, whence $-u = \W_k(-C)$ and
+$L = e^{-u}$; finally $\W_k(-C)e^{\W_k(-C)} = -C$ gives
+$e^{-\W_k(-C)} = -\W_k(-C)/C$.
+\end{proof}
+
+Since $L \mapsto \ln L/L$ increases on $(0,e)$, decreases on $(e,\infty)$ and peaks at
+$1/e$, there is one real fixed point for $C<0$ (that is, $0<a<1$), namely
+$L = e^{-\W(-C)} \in (0,1)$; one real fixed point $L = 1$ for $C = 0$ (that is, $a = 1$);
+two for $0<C<1/e$, the principal branch giving $L\in(1,e)$ and $\W_{-1}$ giving $L_2>e$;
+one double fixed point $L = e$ for $C = 1/e$; and none for $C>1/e$. Only the principal branch on
+$[0,\infty)$ is formalized in Lean (Section~\ref{sec:formal}); $\W_0$ on $[-1/e,0)$ and
+$\W_{-1}$ are used here at the level of the classical Lambert function \cite{corless1996}.
+
+% source: bifurcation.tex / checkpoint section 37; Lean Hyperops.C_a_plus
+\begin{theorem}\label{thm:aplus}
+Let $q \in (0,1)$ and $\alq = (1-q)/q$. The two real fixed points of $f_{q,a}$
+merge, at $L = e$ and with multiplier $1$, exactly when $a = \aplus$, where
+\[
+  \aplus \;=\; \frac{1}{\alq}\,\W\!\bigl(\alq\, e^{\alq + 1/e}\bigr).
+\]
+For $a > \aplus$ the map $f_{q,a}$ has no real fixed point. Moreover,
+$\aplus \to e^{1/e}$ as $q \to 1^{-}$, and $\aplus = 1 + \frac{q}{e(1-q)} + O(q^2)$ as
+$q \to 0^{+}$.\footnote{The defining relation $C_q(\aplus) = 1/e$ is certified in Lean as
+\lean{Hyperops.C\_a\_plus}.}
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:fixedpoint}, a real fixed point exists iff $C_q(a) \le 1/e$, with
+equality exactly at the merge point $L = e$, and $C_q'(a) = \alq + 1/a > 0$, so
+$C_q(a) = 1/e$ has a unique solution. Exponentiating $\alq a + \ln a = \alq + 1/e$ gives
+$(\alq a)e^{\alq a} = \alq e^{\alq+1/e}$, i.e.\ $\alq a = \W(\alq e^{\alq+1/e})$. As
+$q \to 1^{-}$, $\alq \to 0^{+}$ and $\W(x) = x + O(x^2)$, so $\aplus \to e^{1/e}$. As
+$q \to 0^{+}$, $\alq \to \infty$; putting $\epsilon = \aplus - 1 > 0$, the equation
+$\alq\epsilon + \ln(1+\epsilon) = 1/e$ gives $0 < \epsilon \le 1/(e\alq) \to 0$, whence
+$\ln(1+\epsilon) = O(1/\alq)$ and
+$\epsilon = \frac{1}{\alq}(\frac{1}{e} + O(1/\alq)) = \frac{q}{e(1-q)} + O(q^2)$. The
+multiplier at the merge point is Proposition~\ref{prop:multiplier} at $L = e$.
+\end{proof}
+
+% source: bifurcation.tex / checkpoint section 38
+\begin{proposition}\label{prop:multiplier}
+If $f_{q,a}(L) = L$ with $L \in \Rpos$, the multiplier of the fixed point is
+\[
+  \lambda \;=\; f_{q,a}'(L)
+  \;=\; \frac{(1-q)L + q\ln L}{(1-q)L + q}.
+\]
+\end{proposition}
+
+\begin{proof}
+Differentiating $\Phiq(f_{q,a}(y)) = y\,\Phiq(a)$ gives $\lambda = \Phiq(a)/\Phiq'(L)$.
+The fixed-point relation $\Phiq(L) = L\,\Phiq(a)$ replaces $\Phiq(a)$ by $\Phiq(L)/L$, and
+$\Phiq'(L) = (1-q) + q/L$, so $\lambda = \Phiq(L)/(L\Phiq'(L))$, the stated quotient.
+\end{proof}
+
+% source: bifurcation.tex / checkpoint section 39
+\begin{theorem}\label{thm:aminus}
+Let $q \in (0,1)$ and $\alq = (1-q)/q$. The fixed point of $f_{q,a}$ has
+multiplier $\lambda = -1$ exactly when $L = L_-(q)$ and $a = \aminus$, where
+\[
+  L_-(q) = \frac{\W(2\alq/e)}{2\alq},
+  \qquad
+  \aminus = \frac{1}{\alq}\,
+  \W\!\left[\alq \exp\!\left(\alq + \frac{\ln L_-(q)}{L_-(q)}\right)\right].
+\]
+As $q \to 1^{-}$, $L_-(q) \to 1/e$ and $\aminus \to e^{-e}$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:multiplier}, $\lambda = -1$ reads $2\alq L + \ln L + 1 = 0$.
+With $w = 2\alq L$ this is $L = e^{-1-w}$ and $we^{w} = 2\alq/e$, so $w = \W(2\alq/e)$
+and $L_-(q) = w/(2\alq)$. The base follows from Proposition~\ref{prop:fixedpoint}:
+$C_q(a) = \ln L_-/L_-$, and inverting $\alq a + \ln a = \alq + \ln L_-/L_-$ as in
+Theorem~\ref{thm:aplus} yields $\aminus$. As $\alq \to 0^{+}$,
+$\W(2\alq/e) = 2\alq/e + O(\alq^2)$, so $L_-(q) \to 1/e$ and $\aminus \to e^{-e}$.
+\end{proof}
+
+Both curves approach Euler's classical convergence thresholds $[e^{-e}, e^{1/e}]$ \cite{corless2024}
+from inside: at $q = 0.99$, $\aplus = 1.438286\ldots$ and $\aminus = 0.0639818\ldots$ against
+$e^{1/e} = 1.4446679\ldots$ and $e^{-e} = 0.0659880\ldots$ (Figure~\ref{fig:bifurcation}).
+
+% source: bifurcation.tex / checkpoint sections 39, 57-58
+\begin{remark}\label{prop:period-doubling}
+Period doubling coincides with the birth of a second inverse branch, and not only for $\Phiq$: for
+any conjugated scaling $f(y) = \Phi^{-1}(c\,y)$ (with $c = \Phi(a)$) one has
+$\lambda = \Phi(L)/(L\Phi'(L))$ at a fixed point, so $\lambda = -1 \iff (x\Phi(x))'(L) = 0$, which
+is the turning point at which $G(x) = x\Phi(x)$ acquires a second real inverse branch --- the
+branch carrying the two values of a $2$-cycle, since $f(p)=r$ and $f(r)=p$ force
+$p\,\Phi(p) = c\,pr = r\,\Phi(r)$. Numerically a stable $2$-cycle appears just below $\aminus$; at
+$q = 1$ this is the classical result of \cite{corless2024}.
+\end{remark}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.58\linewidth]{bifurcation}
+  \caption{The boundary curves of Theorems~\ref{thm:aplus} and~\ref{thm:aminus} for
+  $q \in [0.05,0.999]$. Top: $\aplus$, where the two real fixed points of $f_{q,a}$ merge
+  at $L=e$ with multiplier $1$. Bottom: $\aminus$, where the multiplier reaches $-1$ and
+  a stable $2$-cycle is born (logarithmic scale). Dashed: the classical thresholds
+  $e^{1/e}$ and $e^{-e}$, attained only as $q \to 1$.}
+  \label{fig:bifurcation}
+\end{figure}
+
+% source: theorems/third_strip.md Prop. 1.3, Cor. 1.4; theorems/higher_strip_locus.md Thm. A.1
+\begin{proposition}[Regime map and window geometry]\label{prop:regime-map}
+Fix $q \in (0,1)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item The map $a \mapsto \lambda(q,a)$ along the principal fixed-point branch is a strictly
+    increasing bijection $(0, \aplus) \to (-\infty, 1)$, with $\lambda(\aminus) = -1$,
+    $\lambda(\eq) = 0$, $\lambda(1) = 1-q$, and $\lambda(\aplus^{-}) = 1$. In particular
+    $\aminus < \eq < 1 < \aplus$.
+  \item Accordingly, $(0,\infty)$ splits into \emph{Regime (A)} ($\eq < a < \aplus$, where
+    $0 < \lambda < 1$: attracting, orientation-preserving), the degenerate base $a = \eq$
+    ($\lambda = 0$, $f_{q,\eq} \equiv \eq$), \emph{Regime (B)} ($\aminus < a < \eq$, where
+    $-1 < \lambda < 0$: attracting, orientation-reversing), $a < \aminus$ ($\lambda < -1$:
+    repelling), the parabolic boundary $a = \aplus$ ($\lambda = 1$), and the \emph{Kneser regime}
+    $a > \aplus$ (no real fixed point).
+  \item Viewing Regime~(A) as the window
+    $\mathcal{W} := \{(q,a) : q \in (0,1],\ \eq < a < \aplus\}$ (with $e_1 = 1$,
+    $a_+(1) = e^{1/e}$), the admissible $q$-slice $Q(a) := \{q : (q,a) \in \mathcal{W}\}$ for
+    fixed $a \neq 1$ reaches at most one classical endpoint:
+    $Q(a) = (0, q^*(a))$ for $0 < a < 1$ where $q^*(a) = a/(a - \ln a)$ solves $\eq = a$;
+    $Q(a) = (q_-(a), 1]$ for $1 < a < e^{1/e}$ where $q_-(a) = (a-1)/(a-1 + 1/e - \ln a)$ solves
+    $\aplus = a$; and $Q(a) = \varnothing$ for $a \ge e^{1/e}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) On $(0,\aplus)$, $C_q'(a) = \alq + 1/a > 0$ gives an increasing bijection
+$C_q\colon(0,\aplus)\to(-\infty,1/e)$, and $L \mapsto \ln L/L$ is an increasing bijection
+$(0,e)\to(-\infty,1/e)$, so $a \mapsto L(a)$ is an increasing bijection $(0,\aplus)\to(0,e)$.
+Writing $\beta = 1-q$ and $g(L) = (\beta L + q\ln L)/(\beta L + q)$ (Proposition~\ref{prop:multiplier}),
+\[
+  g'(L) = \frac{q\bigl(2\beta + q/L - \beta\ln L\bigr)}{(\beta L + q)^2}.
+\]
+The bracket $B(L) = 2\beta + q/L - \beta\ln L$ satisfies $B'(L) = -q/L^2 - \beta/L < 0$ and
+$B(e) = \beta + q/e > 0$, so $g' > 0$ on $(0,e]$. Since $g(0^+) = -\infty$ and $g(e) = 1$,
+$\lambda = g \circ L$ is an increasing bijection $(0,\aplus) \to (-\infty,1)$. The values at
+$\aminus$, $\eq$, $1$ follow from Theorem~\ref{thm:aminus}, $\Phiq(\eq)=0$, and $L(1)=1$
+($\lambda(1) = \Phiq(1)/\Phiq'(1) = 1-q$).
+
+(ii) Immediate from (i) and Proposition~\ref{prop:fixedpoint}.
+
+(iii) Solving $\Phiq(a) = 0$ for $q$ gives $q = a/(a-\ln a) = q^*(a)$ (certified in
+\lean{IdentityCurve.lean}), and solving $C_q(a) = 1/e$ for $q$ gives
+$q = (a-1)/(a-1+1/e-\ln a) = q_-(a)$. Since $q \mapsto \eq$ strictly increases from $0$ to $1$ and
+$q \mapsto \aplus$ strictly increases from $1$ to $e^{1/e}$, the slices $Q(a)$ have the stated
+forms.
+\end{proof}
+
+\subsection{Basin, Koenigs linearization, and the regular third strip}
+
+Throughout the remainder of Section~\ref{sec:strip34} we work in Regime~(A):
+$q \in (0,1]$ and $\eq < a < \aplus$ (at $q = 1$, this is $1 < a < e^{1/e}$, where
+$f_{1,a}(y) = a^y$).
+
+% source: theorems/third_strip.md Lemma 2.1
+\begin{lemma}[Immediate basin]\label{lem:strip34-basin}
+Let $q \in (0,1]$ and $\eq < a < \aplus$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item If $\eq < a \le 1$, then $f_{q,a}$ has a unique fixed point $L \in (0,1]$ on $\Rpos$, and
+    its immediate attracting basin is $J = \Rpos$.
+  \item If $1 < a < \aplus$, then $f_{q,a}$ has exactly two fixed points on $\Rpos$: $L \in (1,e)$
+    attracting ($0 < \lambda < 1$) and $L_2 > e$ repelling ($f_{q,a}'(L_2) > 1$), and the
+    immediate basin of $L$ is $J = (0, L_2)$.
+\end{enumerate}
+In both cases $J$ is an open interval containing both $L$ and $1$, with $f_{q,a}(J) \subseteq J$.
+\end{lemma}
+
+\begin{proof}
+Set $\Delta(y) := \Phiq(y) - y\,\Phiq(a)$ on $\Rpos$. Then $\Delta''(y) = -q/y^2 < 0$,
+$\Delta(0^+) = -\infty$, and $\Delta(y) = 0 \iff f_{q,a}(y) = y$, while
+$\Delta(y) > 0 \iff f_{q,a}(y) < y$.
+(i) For $\eq < a \le 1$ we have $0 < \Phiq(a) \le 1-q$, so $\Delta'(y) = (1-q) + q/y - \Phiq(a)
+\ge q/y > 0$ and $\Delta$ increases from $-\infty$ to $+\infty$, with $\Delta(1) \ge 0$; thus $L
+\in (0,1]$ is unique, $f_{q,a}(y) > y$ on $(0,L)$, and $f_{q,a}(y) < y$ on $(L,\infty)$. Since
+$f_{q,a}$ is increasing, every orbit in $\Rpos$ converges monotonically to $L$.
+(ii) For $1 < a < \aplus$, Proposition~\ref{prop:fixedpoint} gives exactly two roots
+$L \in (1,e)$ and $L_2 > e$, with $f_{q,a}'(L_2) = g(L_2) > 1$ because $L_2 > e$. Here
+$f_{q,a}(y) > y$ on $(0,L)\cup(L_2,\infty)$ and $f_{q,a}(y) < y$ on $(L,L_2)$, so $J = (0,L_2)$
+and $1 < e < L_2$ gives $1 \in J$.
+\end{proof}
+
+Since $f_{q,a}$ is real-analytic on $\Rpos$ and $0 < \lambda < 1$, Koenigs' linearization theorem
+\cite{koenigs1884,milnor2006} supplies a unique holomorphic germ $\psi = \psi_{q,a}$ near $L$
+solving the Schr\"oder equation
+\begin{equation}\label{eq:schroder34}
+  \psi\bigl(f_{q,a}(y)\bigr) = \lambda\,\psi(y), \qquad \psi(L) = 0, \qquad \psi'(L) = 1,
+\end{equation}
+namely $\psi(y) = \lim_{n\to\infty}\lambda^{-n}(f_{q,a}^{\circ n}(y) - L)$. Extending by
+$\psi(y) := \lambda^{-n}\psi(f_{q,a}^{\circ n}(y))$ (independent of $n$ large enough that
+$f_{q,a}^{\circ n}(y)$ lies in the local disc) yields a strictly increasing real-analytic
+bijection $\psi\colon J \to \psi(J)$ with $\psi' > 0$ on $J$, because $f_{q,a}' > 0$ on $J$.
+Since $\psi(L) = 0$ and $\psi$ increases, $\operatorname{sign}\psi(1) = \operatorname{sign}(1-L)$,
+so $\psi(1) > 0$ for $\eq < a < 1$, $\psi(1) < 0$ for $1 < a < \aplus$, and $\psi(1) = 0$ iff
+$a = 1$.
+
+% source: theorems/third_strip.md Def. 2.4, Prop. 2.5, Prop. 2.6
+\begin{definition}[Regular deformed tetration]\label{def:strip34}
+For $q \in (0,1]$ and $\eq < a < \aplus$, define
+\begin{equation}\label{eq:Tq-def}
+  \Tq(a,h) := \psi^{-1}\bigl(\lambda^{h}\,\psi(1)\bigr)
+\end{equation}
+wherever $\lambda^{h}\psi(1) \in \psi(J)$ (with $\lambda^{h} = e^{h\ln\lambda}$ unambiguous since
+$\lambda > 0$).
+\end{definition}
+
+\begin{proposition}[Domain and basic properties of $\Tq$]\label{prop:strip34-domain}
+Let $q \in (0,1]$ and $\eq < a < \aplus$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item $\lim_{y\to 0^+}\psi(y) = \lambda^{-1}\psi(\eq) \in (-\infty, 0)$.
+  \item If $\eq < a < 1$, then $\psi(J) = (\lambda^{-1}\psi(\eq), +\infty)$ and $\Tq(a,\cdot)$ is
+    defined on all of $\R$, real-analytic, strictly decreasing, with range $(L,\infty)$,
+    $\Tq(a,h) \downarrow L$ as $h \to +\infty$, and $\Tq(a,h) \uparrow +\infty$ as
+    $h \to -\infty$.
+  \item If $1 < a < \aplus$, then $\Tq(a,\cdot)$ has exact domain $(h_{\min}, \infty)$, where
+    \[
+      h_{\min} := h_e - 1 \le -1, \qquad
+      h_e := \frac{\ln\bigl(\psi(\eq)/\psi(1)\bigr)}{\ln\lambda} \le 0
+    \]
+    (with $h_e = 0$, $h_{\min} = -1$ if and only if $q = 1$). On $(h_{\min},\infty)$, $\Tq(a,\cdot)$
+    is real-analytic and strictly increasing with range $(0,L)$, $\Tq(a,h) \uparrow L$ as
+    $h \to +\infty$, $\Tq(a,h_e) = \eq$, and $\Tq(a,h) \downarrow 0$ as $h \downarrow h_{\min}$.
+  \item On its domain, $\Tq(a,\cdot)$ solves the strip-$3$ recursion
+    \begin{equation}\label{eq:R3}
+      T(h+1) = f_{q,a}\bigl(T(h)\bigr), \qquad T(0) = 1,
+    \end{equation}
+    hence $\Tq(a,1) = a$ and $\Tq(a,n) = f_{q,a}^{\circ n}(1)$ for all $n \in \N_0$; at $a = 1$,
+    $\Tq(1,h) \equiv 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By \eqref{eq:fqa-inv}, $f_{q,a}^{-1}(z) \to 0^+$ as $z \downarrow \eq$, and
+$\psi(f_{q,a}^{-1}(z)) = \lambda^{-1}\psi(z)$, so $\psi(0^+) = \lambda^{-1}\psi(\eq)$; since
+$\Phiq(L) = L\Phiq(a) > 0 = \Phiq(\eq)$ gives $\eq < L$ and $\eq \in J$, we have $\psi(\eq) < 0$.
+
+(ii) For $\eq < a < 1$, $J = \Rpos$; any $y_0 > L$ has backward iterates $f_{q,a}^{-n}(y_0)$
+strictly increasing to $+\infty$ with $\psi(f_{q,a}^{-n}(y_0)) = \lambda^{-n}\psi(y_0) \to +\infty$,
+so $\psi(\Rpos) = (\lambda^{-1}\psi(\eq), +\infty)$. Since $\psi(1) > 0$,
+$\{\lambda^h\psi(1) : h\in\R\} = (0,\infty) \subset \psi(\Rpos)$, giving domain $\R$, range
+$\psi^{-1}((0,\infty)) = (L,\infty)$, and strict decrease.
+
+(iii) For $1 < a < \aplus$, $\psi(1) < 0$ and $\psi(J) = (\lambda^{-1}\psi(\eq), \psi(L_2^-))$
+with $\psi(L_2^-) > 0$. Thus $\lambda^h\psi(1) \in \psi(J)$ iff
+$\lambda^h\psi(1) > \lambda^{-1}\psi(\eq)$, i.e.\ $h > h_e - 1 = h_{\min}$. Since
+$\eq \le 1 < L$ (with equality iff $q = 1$), $\psi(\eq) \le \psi(1) < 0$, so
+$\psi(\eq)/\psi(1) \ge 1$ and $h_e \le 0$ (equality iff $q = 1$). The range is
+$\psi^{-1}((\lambda^{-1}\psi(\eq), 0)) = (0,L)$.
+
+(iv) $\psi(\Tq(a,h+1)) = \lambda^{h+1}\psi(1) = \lambda\,\psi(\Tq(a,h)) =
+\psi(f_{q,a}(\Tq(a,h)))$, and $\psi$ is injective on $J$; $\Tq(a,0) = \psi^{-1}(\psi(1)) = 1$
+and $\Tq(a,1) = f_{q,a}(1) = a$.
+\end{proof}
+
+\subsection{Koenigs--Bohr--Mollerup selection and the Szekeres limit $q \to 1^-$}
+
+In the Koenigs coordinate $u(h) := \ln|\psi(T(h))|$, the nonlinear recursion \eqref{eq:R3}
+linearizes to $\Delta u = \ln\lambda$, and Bohr--Mollerup convexity selects $\Tq$ uniquely.
+We recall the elementary periodic-convexity lemma (also formalized in Lean as
+\lean{Hyperops.periodic\_convexOn\_const} and used in \cite{louderback-paper2}): a $1$-periodic
+function $p\colon\R\to\R$ that is convex on an interval $J'$ of length $|J'| > 1$ is constant
+(indeed, on the interior of $J'$, the right derivative $p'_+$ is nondecreasing and $1$-periodic,
+hence constant on an interval of length $> 1$, so $p$ is affine there and periodicity forces slope
+$0$; similarly if $p$ is convex on $[c,c+1]$ and differentiable at an endpoint).
+
+% source: theorems/third_strip.md Thm. 3.1
+\begin{theorem}[Koenigs--Bohr--Mollerup selection]\label{thm:kbm34}
+Fix $q \in (0,1]$ and $\eq < a < \aplus$ with $a \neq 1$. Let $I \subseteq \R$ be an interval with
+$I + 1 \subseteq I$ and $0 \in I$, and let $T\colon I \to J \setminus \{L\}$ be any continuous
+solution of \eqref{eq:R3}. Put $u(h) := \ln|\psi(T(h))|$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item There is a unique $1$-periodic continuous function $p\colon\R\to\R$ with $p(0) = 0$ such
+    that $\psi(T(h)) = \lambda^{h} e^{p(h)} \psi(1)$ on $I$, equivalently
+    $u(h) = h\ln\lambda + \ln|\psi(1)| + p(h)$.
+  \item If $u$ is convex or concave on some interval $J' \subseteq I$ of length $|J'| > 1$ --- or
+    on a closed unit interval $[c,c+1] \subseteq I$ with $u$ differentiable at $c$ or $c+1$ ---
+    then $p \equiv 0$ and $T = \Tq(a,\cdot)$ on $I$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The continuous map $w := \psi \circ T$ avoids $0$ on $I$ (as $T$ avoids $L$), hence keeps the
+constant sign of $w(0) = \psi(1) \neq 0$ (using $a \neq 1$). By \eqref{eq:schroder34} and
+\eqref{eq:R3}, $w(h+1) = \lambda\,w(h)$, so $h \mapsto \lambda^{-h}w(h)/\psi(1) > 0$ is
+$1$-periodic on $I \supseteq [0,\infty)$ and extends uniquely to a $1$-periodic function $e^{p(h)}$
+on $\R$ with $p(0) = 0$.
+
+(ii) Since $p$ differs from $u$ by an affine function, $p$ (or $-p$) is $1$-periodic and convex on
+$J'$ (resp.\ $[c,c+1]$ with endpoint differentiability). By the periodic-convexity lemma, $p$ is
+constant, so $p \equiv p(0) = 0$, whence $\psi(T(h)) = \lambda^h\psi(1)$ and injectivity of $\psi$
+gives $T = \Tq(a,\cdot)$.
+\end{proof}
+
+At $q = 1$ and $1 < a < e^{1/e}$, Definition~\ref{def:strip34} yields Szekeres's regular tetration
+$T_1(a,h) = \psi_1^{-1}(\lambda_1^h\psi_1(1))$ \cite{szekeres1958} (with $\lambda_1 = L_1\ln a
+\in (0,1)$ and domain $(-1,\infty)$). Note that Theorem~\ref{thm:kbm34} operates in the hyperbolic
+regime $0 < \lambda < 1$, which is disjoint from Kuczma's classical convexity theorem for Abel's
+equation \cite{kuczma1965} in the parabolic case $\lambda = 1$; at $a = 1$, $\psi(1) = 0$ and
+selection genuinely fails (e.g.\ $w(h) = \lambda^h\sin^2(\pi h)$).
+
+% source: theorems/third_strip.md Lemma 4.2, Thm. 4.3, Thm. 4.5
+\begin{theorem}[Convergence to Szekeres tetration as $q \to 1^-$]\label{thm:q-to-1}
+Fix $a \in (1, e^{1/e})$. Then there exist $\delta, r > 0$ such that
+$\Psi(q,x) := \psi_q(L(q)+x)$ extends holomorphically to $\{|q-1| \le \delta\} \times
+\overline{D(0,r)}$, and for every compact interval $[c,d] \subset (-1,\infty)$, $\Tq(a,\cdot)$ is
+defined on $[c,d]$ for $q$ sufficiently close to $1$ with
+\begin{equation}\label{eq:q-to-1-rate}
+  \sup_{h\in[c,d]}\bigl|\Tq(a,h) - T_1(a,h)\bigr| = O(1-q) \qquad (q \to 1^{-}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Regard $q$ as a complex parameter near $1$ with the principal logarithm in $\Phiq$. Since
+$\partial_z((1-q)z + q\ln z - s) = 1/L_1 \neq 0$ at $(1, L_1\ln a, L_1)$ and
+$\partial_L(F(q,L) - L) = \lambda_1 - 1 \neq 0$ at $(1, L_1)$, the holomorphic implicit function
+theorem yields $\delta, \rho > 0$ such that $F(q,y) := \Phiq^{-1}(y\,\Phiq(a))$ is holomorphic on
+$\mathcal{Q} \times \overline{D(L_1, 2\rho)}$ ($\mathcal{Q} = \{|q-1|\le\delta\}$) with holomorphic
+fixed point $L(q)$ ($L(1) = L_1$) and multiplier $\lambda(q) = \partial_y F(q, L(q))$. Shrinking
+$\delta$, we may ensure $|L(q)-L_1| \le \rho/2$ and
+$0 < \lambda_* := \inf_{\mathcal{Q}}|\lambda| \le \lambda^* := \sup_{\mathcal{Q}}|\lambda|
+< \sqrt{\lambda_*}$.
+
+With $R = 3\rho/2$, $F(q, L(q)+x) - L(q)$ is uniformly bounded on $\mathcal{Q} \times
+\overline{D(0,R)}$, so Cauchy's estimates give a $q$-uniform $K > 0$ with
+$|F(q, L(q)+x) - L(q) - \lambda(q)x| \le K|x|^2$ for $|x| \le R/2$. Choosing
+$\theta \in (\lambda^*, \sqrt{\lambda_*})$ and $r = \min\{R/2, (\theta - \lambda^*)/K\}$, the disc
+$\overline{D(0,r)}$ is forward invariant with $|x_n| \le \theta^n |x|$ along
+$x_n = F(q,\cdot)^{\circ n}(L(q)+x) - L(q)$, and the approximants
+$\Psi_n(q,x) := \lambda(q)^{-n} x_n$ satisfy
+\[
+  \bigl|\Psi_{n+1}(q,x) - \Psi_n(q,x)\bigr|
+  \le \frac{Kr^2}{\lambda_*}\Bigl(\frac{\theta^2}{\lambda_*}\Bigr)^{n},
+  \qquad \frac{\theta^2}{\lambda_*} < 1.
+\]
+Hence $\Psi_n \to \Psi$ uniformly on $\mathcal{Q} \times \overline{D(0,r)}$, so $\Psi$ is
+holomorphic by Weierstrass's theorem and $|\Psi(q,x) - \Psi(1,x)| = O(|q-1|)$ uniformly on
+$|x| \le r$.
+
+Now choose $r' \in (0, r/2]$ such that $|\partial_x\Psi(q,x) - 1| \le 1/2$ on
+$\mathcal{Q} \times \overline{D(0,r')}$, giving a local inverse $\sigma(q,\cdot)$ on
+$D(0, r'/4)$ satisfying $|\sigma(q,w) - \sigma(1,w)| = O(|q-1|)$ uniformly. Picking $N$ with
+$|f_{1,a}^{\circ N}(1) - L_1| < r/2$, continuity gives $\psi_q(1) = \lambda(q)^{-N}
+\Psi(q, F(q,\cdot)^{\circ N}(1) - L(q)) = \psi_1(1) + O(|q-1|)$. For $h \ge h_0$ large enough
+that $(\lambda^*)^{h_0}\sup_{\mathcal{Q}}|\psi_q(1)| < r'/4$, we obtain
+$\Tq(a,h) = L(q) + \sigma(q, \lambda(q)^h\psi_q(1)) = T_1(a,h) + O(|q-1|)$ uniformly in
+$h \ge h_0$. Finally, given $[c,d] \subset (-1,\infty)$, pick $m \in \N$ with $c + m \ge h_0$ and
+descend $m$ times via \eqref{eq:fqa-inv}, $\Tq(a,h-1) = \Phiq(\Tq(a,h))/\Phiq(a)$: at every step
+$h > 0$, $T_1(a,h)$ stays in a compact subset of $(1,\infty)$, where $(q,z) \mapsto
+\Phiq(z)/\Phiq(a)$ is holomorphic near $q = 1$ (since $\Phi_1(a) = \ln a \neq 0$) and hence
+Lipschitz, propagating the $O(1-q)$ bound down to $[c,d]$.
+\end{proof}
+
+\begin{remark}[Boundary regimes, $q \to 0^+$, and base-monotonicity]\label{rem:strip34-open}
+Four adjacent regimes lie outside the proofs above and are recorded with their exact status:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{The $q \to 0^+$ limit ($0 < a < 1$).} As $q \to 0^+$, Proposition~\ref{prop:regime-map}
+    shows that Regime~(A) shrinks to $(0,1)$, with $L(q) \to 0^+$ and $\lambda(q) \to a$ (since
+    $\ln L/L = C_q(a) \to -\infty$ forces $L \to 0^+$ and $\alq L \to \infty$, whence
+    $\lambda = \Phiq(a)/\Phiq'(L) \to a$). At $q = 0$ itself, $f_{0,a}(y) = ay$ has $\psi_0 =
+    \mathrm{id}$ and $T_0(a,h) = a^h$. However, because $L(q) \to 0$ escapes every compact subset
+    of $\Rpos$, the proof of Theorem~\ref{thm:q-to-1} does not transplant: convergence
+    $\Tq(a,h) \to a^h$ at non-integer $h$ is supported numerically at rate $O(q)$ (e.g.\
+    $\Tq(0.5,0.5) - \sqrt{0.5} \approx -0.2043\,q$) but remains unproved in general. Rescaling
+    $y = Lv$, $x = Lu$ puts the defining equation into the normal form
+    $(u-1) + \frac{q}{(1-q)L}\ln u = \frac{\Phiq(a)}{1-q}(v-1)$ (\lean{Strip34.rescale\_identity}).
+  \item \emph{The Kneser regime ($a > \aplus$).} Beyond $\aplus$, $f_{q,a}$ has no real fixed
+    point; numerical adaptations of the Paulsen--Cowgill/Kneser construction \cite{kneser1950,paulsen2017}
+    recover Kneser tetration as $q \to 1^-$ (to $22$--$33$ digits), while for every $q < 1$ the
+    pole of $1/\Phiq'$ at $x = -q/(1-q)$ introduces complex branch points absent at $q = 1$.
+  \item \emph{Regime (B) ($\aminus < a < \eq$).} Here $-1 < \lambda < 0$, so $\lambda^h$ is
+    necessarily complex; minimal exponential-type selection reduces to the unit-modulus pencil
+    property $|p\zeta + (1-p)| = 1$ on $|\zeta| = 1 \implies p \in \{0,1\}$
+    (\lean{Strip34.pencil\_unit\_modulus}).
+  \item \emph{Base-monotonicity $\partial_a\Tq(a,h) > 0$.} Positivity holds at all integer heights
+    $n \ge 1$ by elementary induction on $\partial_a\Tq(a,n+1) = \partial_a\Mq(a,y_n) +
+    f_{q,a}'(y_n)\partial_a\Tq(a,n)$, and is proved near $a = 1$ and computer-assisted at $15$
+    explicit deformed bases $(q,a)$, while global real-height base-monotonicity across Regime~(A)
+    remains open (Section~\ref{sec:open}).
+\end{enumerate}
+\end{remark}
+
+\subsection{Strict concavity and failure of finite-order selection in natural coordinates}
+
+Set $\ell := \ln\lambda < 0$, $\sigma := \operatorname{sign}\psi(1) = \operatorname{sign}(1-L)
+\in \{\pm 1\}$, and
+\begin{equation}\label{eq:eta-V}
+  \eta(y) := \frac{\psi(y)}{\psi'(y)}, \qquad V_a(y) := \ell\,\eta(y) \qquad (y \in J).
+\end{equation}
+Differentiating $\psi(\Tq(a,h)) = \lambda^h\psi(1)$ shows that $\Tq(a,\cdot)$ is the autonomous
+flow of $V_a$,
+\begin{equation}\label{eq:flow34}
+  \partial_h \Tq(a,h) = V_a\bigl(\Tq(a,h)\bigr), \qquad
+  \partial_h^2 \Tq(a,h) = \ell^2\,(\eta\,\eta')\bigl(\Tq(a,h)\bigr),
+\end{equation}
+and differentiating \eqref{eq:schroder34} gives the Julia equation
+$\eta(f_{q,a}(y)) = f_{q,a}'(y)\,\eta(y)$ on $J$. Notice also that for \emph{any} solution $T$ of
+\eqref{eq:R3}, $\Phiq(T(h)) = \Phiq(a)\,T(h-1)$ whenever $h-1$ lies in the domain; since
+$\Phiq(a) > 0$, raw $k$-convexity ($T^{(k+1)} \ge 0$) and $\Phiq$-$k$-convexity
+($(\Phiq\circ T)^{(k+1)} \ge 0$) are the same shift-invariant property.
+
+% source: theorems/third_strip_order.md Lemma 3.0, Thm. 3.1
+\begin{theorem}[Strict concavity of $\Tq$ for $1 < a < \aplus$]\label{thm:strip34-concave}
+Let $q \in (0,1]$ and $1 < a < \aplus$. Then
+\[
+  \eta'(y) \ge 1 + \frac{f_{q,a}''(y)}{f_{q,a}'(y)}\,|\eta(y)| > 1
+  \qquad \text{for all } y \in (0,L).
+\]
+Consequently $\partial_h^2\Tq(a,h) < 0$ on all of $(h_{\min},\infty)$: both $h \mapsto \Tq(a,h)$
+and $h \mapsto \Phiq(\Tq(a,h))$ are strictly concave on their entire domain (in particular, at
+$q = 1$, Szekeres's regular tetration $h \mapsto {}^{h}a$ is strictly concave on $(-1,\infty)$).
+\end{theorem}
+
+\begin{proof}
+Differentiating $\eta(f_{q,a}(y)) = f_{q,a}'(y)\,\eta(y)$ and dividing by $f_{q,a}'(y) > 0$ yields
+$\eta'(f_{q,a}(y)) - \eta'(y) = \frac{f_{q,a}''(y)}{f_{q,a}'(y)}\,\eta(y)$. Iterating along the
+forward orbit $y_n = f_{q,a}^{\circ n}(y) \to L$ and using
+$\eta'(L) = 1 - \psi(L)\psi''(L)/\psi'(L)^2 = 1$ gives the telescoping identity
+\begin{equation}\label{eq:eta-telescope}
+  \eta'(y) = 1 - \sum_{n=0}^{\infty}\frac{f_{q,a}''(y_n)}{f_{q,a}'(y_n)}\,\eta(y_n).
+\end{equation}
+For $1 < a < \aplus$ and $y \in (0,L)$, every $y_n \in (0,L)$, so $\psi(y_n) < 0$ and
+$\eta(y_n) < 0$, while $f_{q,a}' > 0$ and $f_{q,a}'' > 0$ (since $f_{q,a}$ is strictly increasing
+and strictly convex). Every summand in \eqref{eq:eta-telescope} is therefore strictly negative,
+so $\eta'(y) \ge 1 + (f_{q,a}''(y)/f_{q,a}'(y))|\eta(y)| > 1$. Since $\Tq(a,h) \in (0,L)$ by
+Proposition~\ref{prop:strip34-domain}(iii), \eqref{eq:flow34} gives
+$\partial_h^2\Tq(a,h) = \ell^2\eta\eta' < 0$. Finally,
+$(\Phiq \circ \Tq)'' = \Phiq''(\Tq)(\Tq')^2 + \Phiq'(\Tq)\Tq'' < 0$ on $(h_{\min},\infty)$
+because $\Phiq'' < 0 < \Phiq'$.
+\end{proof}
+
+\begin{remark}[The lower half $\eq < a < 1$]\label{rem:strip34-lower}
+For $\eq < a < 1$, $\eta > 0$ on $(L,\infty)$, so every summand in \eqref{eq:eta-telescope} is
+positive and $\eta' < 1$ on $(L,\infty)$. Since $\eta'(L) = 1$ and $\Tq(a,h) \downarrow L$,
+$\Tq(a,\cdot)$ is strictly convex on a half-line $[B,\infty)$. However, global convexity on $\R$
+fails in general: as $y \to \infty$, $\eta'$ acquires a log-periodic oscillation whose minimum can
+be negative (numerically at $(q,a) = (0.99, 0.999)$, $\eta'(6686.7) \approx -7.39\times 10^{-4}$
+and $\partial_h^2\Tq < 0$ near $h = -8.845$).
+\end{remark}
+
+In stark contrast to Theorem~\ref{thm:kbm34} (where convexity in the Koenigs coordinate selects
+$\Tq$ on any interval of length $>1$), no finite-order convexity axiom in the natural coordinate
+$\Tq$ or $\Phiq \circ \Tq$ selects $\Tq$ --- even among real-analytic solutions.
+
+% source: theorems/third_strip_order.md Thm. 4.1, Thm. 5.1, Cor. 5.2
+\begin{theorem}[No finite selecting order in natural coordinates]\label{thm:strip34-no-order}
+Fix $q \in (0,1]$ and $a \in (\eq, \aplus)\setminus\{1\}$, and set
+$p_\varepsilon(h) := \varepsilon(\cos 2\pi h - 1)$ and
+$T_\varepsilon(h) := \psi^{-1}(\lambda^h e^{p_\varepsilon(h)}\psi(1))$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item For every $\varepsilon > 0$, $T_\varepsilon$ is a real-analytic solution of \eqref{eq:R3}
+    on a domain containing that of $\Tq(a,\cdot)$, agrees with $\Tq(a,\cdot)$ at every integer,
+    and satisfies $T_\varepsilon \neq \Tq(a,\cdot)$.
+  \item \textup{(Global order-$1$ impostor for $1 < a < \aplus$.)} If $1 < a < \aplus$ and
+    \[
+      0 < \varepsilon < \varepsilon_*(q,a) := \frac{\ell^2}{4\pi\sqrt{\pi^2 + \ell^2}},
+    \]
+    then both $T_\varepsilon$ and $\Phiq \circ T_\varepsilon$ are strictly concave on their entire
+    domain $(h_{\min},\infty)$.
+  \item \textup{(Arbitrary order $k \ge 0$.)} For every integer $k \ge 0$ there exist $B_k \in \R$
+    and $\varepsilon_k > 0$ such that for all $0 < \varepsilon < \varepsilon_k$ and all $h \ge B_k$,
+    \[
+      \operatorname{sign} T_\varepsilon^{(k+1)}(h)
+      = \operatorname{sign}\partial_h^{k+1}\Tq(a,h)
+      = \sigma\,(-1)^{k+1},
+    \]
+    and the same holds for $\Phiq \circ T_\varepsilon$ on $[B_k+1,\infty)$. In particular, no
+    eventual $k$-convexity or $k$-concavity axiom in the natural coordinate $T$ or $\Phiq\circ T$
+    selects $\Tq$ (or Szekeres tetration at $q=1$), for any $k \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $p_\varepsilon \le 0$ is entire, $1$-periodic, and vanishes at $\Z$,
+$|\lambda^h e^{p_\varepsilon(h)}\psi(1)| \le \lambda^h|\psi(1)|$, so the domain contains that of
+$\Tq(a,\cdot)$; $T_\varepsilon(1/2) \neq \Tq(a,1/2)$ since $p_\varepsilon(1/2) = -2\varepsilon
+\neq 0$.
+
+(ii) Writing $u(h) = \ell h + \ln|\psi(1)| + p_\varepsilon(h)$, differentiating
+$\psi(T_\varepsilon) = \sigma e^{u}$ twice gives the transport identity
+$T_\varepsilon'' = \eta(T_\varepsilon)\bigl[u'^2\eta'(T_\varepsilon) + u''\bigr]$. For
+$1 < a < \aplus$, $\eta(T_\varepsilon) < 0$ and $\eta'(T_\varepsilon) > 1$
+(Theorem~\ref{thm:strip34-concave}), so with $\theta = 2\pi h$,
+\[
+  u'^2\eta'(T_\varepsilon) + u''
+  \ge \ell^2 + 2\ell\,p_\varepsilon' + p_\varepsilon''
+  = \ell^2 - 4\pi\ell\varepsilon\sin\theta - 4\pi^2\varepsilon\cos\theta
+  \ge \ell^2 - 4\pi\varepsilon\sqrt{\pi^2+\ell^2} > 0
+\]
+for $0 < \varepsilon < \varepsilon_*(q,a)$, whence $T_\varepsilon'' < 0$ and
+$(\Phiq \circ T_\varepsilon)'' < 0$ everywhere on $(h_{\min},\infty)$.
+
+(iii) Expand $G = \psi^{-1}$ near $0$ as $G(w) = L + \sum_{j\ge 1} g_j w^j$ ($g_1 = 1$) on
+$|w| < r$. Choose $B$ with $e^{\ell B + c} \le r/2$ ($c = \ln|\psi(1)|$). For $h \ge B$ and
+$0 < \varepsilon \le 1$, $e^{u(h)} \le e^{\ell h + c} \le r/2$, so
+$T_\varepsilon(h) - L = \sum_{j\ge 1} g_j \sigma^j e^{ju(h)}$ may be differentiated termwise.
+By Fa\`a di Bruno's formula, $(e^{ju})^{(k+1)} = e^{ju}\mathcal{B}_{k+1}(ju',\dots,ju^{(k+1)})$,
+where the complete Bell polynomial satisfies
+$\mathcal{B}_{k+1}(ju',\dots,ju^{(k+1)}) = (j\ell)^{k+1} + \varepsilon R_{j,k}(\varepsilon)$
+with $|R_{j,k}(\varepsilon)| \le C_k j^{k+1}$ for a constant $C_k$ depending only on $k$ and
+$\ell$ (as $|p_\varepsilon^{(i)}| \le (2\pi)^i\varepsilon$). Hence
+\[
+  T_\varepsilon^{(k+1)}(h) = \sigma e^{u(h)}\Bigl[\ell^{k+1} + \varepsilon R_{1,k}(\varepsilon)
+  + E(h)\Bigr],
+\]
+where $|E(h)| \le e^{u(h)}\sum_{j\ge 2}|g_j|(r/2)^{j-2}(|j\ell|^{k+1} + C_k j^{k+1}) =:
+e^{u(h)}D_k < \infty$. Choosing $B_k \ge B$ with $e^{\ell B_k + c}D_k \le |\ell|^{k+1}/4$ and
+$\varepsilon_k = \min\{1, |\ell|^{k+1}/(4C_k)\}$, the bracket has the sign of $\ell^{k+1}$ for
+all $h \ge B_k$ and $0 \le \varepsilon < \varepsilon_k$.
+\end{proof}
+
+\subsection{The third-strip sign law and $\mathcal{L}_3$}
+
+On the upper half of Regime~(A), Theorem~\ref{thm:strip34-concave} directly determines the sign of
+$\Tq(a,h) - a^h$ for all real heights.
+
+% source: theorems/higher_strip_locus.md Lemma A.4, Thm. A.6, Thm. A.7, Thm. A.8
+\begin{theorem}[Third-strip sign law]\label{thm:strip34-signlaw}
+Let $q \in (0,1]$ and $1 < a < \aplus$, and define $\Upsilon(z) := V_a(z)/z = \ell\,\eta(z)/z$ on
+$(0,L)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item $\Upsilon(z) > 0$ and $\Upsilon'(z) < 0$ for all $z \in (0,L)$.
+  \item For every $h \in (h_{\min}, \infty)$,
+    \begin{equation}\label{eq:strip34-sign}
+      \operatorname{sign}\bigl(\Tq(a,h) - a^h\bigr) =
+      \begin{cases}
+        0, & h \in \{0,1\},\\
+        +1, & 0 < h < 1,\\
+        -1, & h \in (h_{\min}, 0) \cup (1, \infty).
+      \end{cases}
+    \end{equation}
+    In particular, at $q = 1$, regular tetration satisfies ${}^{h}a > a^h$ on $(0,1)$ and
+    ${}^{h}a < a^h$ on $(-1,0)\cup(1,\infty)$.
+  \item The third-strip degeneracy locus $\mathcal{L}_3 := \{(a,h) : a^h = {}^{h}a\}$ intersects
+    Regime~(A) only on the trivial set $\{h = 0\} \cup \{h = 1\} \cup \{a = 1\}$ (taking $h\in\Z$
+    for $a < 1$); every nontrivial point of $\mathcal{L}_3$ --- including $(2,2)$ --- has
+    $a > e^{1/e} > \aplus$.
+  \item For every $(q,a)$ in Regime~(A) with $q \in (0,1)$ and every integer $n \in \N_0$,
+    $\operatorname{sign}\partial_q\Tq(a,n) = \operatorname{sign}(\Tq(a,n) - a^n)$, equal to $0$ for
+    $n \in \{0,1\}$ or $a = 1$, and equal to $\operatorname{sign}(1-a)$ for $n \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) By Theorem~\ref{thm:strip34-concave}, $\eta < 0$ and $\eta' > 1$ on $(0,L)$. Since
+$\ell = \ln\lambda < 0$, $\Upsilon = \ell\eta/z > 0$ and
+$\Upsilon'(z) = \ell(\eta'(z)z - \eta(z))/z^2 < 0$.
+
+(ii) On $(0,L)$, define the Abel functions $\mathsf{A}(y) := \int_1^y dt/V_a(t)$ (so
+$\mathsf{A}(\Tq(a,h)) = h$) and $\mathsf{A}_0(y) := \int_1^y dt/(t\ln a) = \ln y/\ln a$ (so
+$\mathsf{A}_0(a^h) = h$), and set $\Psi := \mathsf{A} - \mathsf{A}_0$. Then $\Psi(1) = 0$ and
+$\Psi(a) = 0$ (as $\Tq(a,1) = a$), while
+\[
+  \Psi'(y) = \frac{1}{V_a(y)} - \frac{1}{y\ln a}
+  = -\,\frac{\Upsilon(y) - \ln a}{V_a(y)\ln a}.
+\]
+Since $V_a(y)\ln a > 0$ and $\Upsilon$ is strictly decreasing by (i), $\Psi'$ changes sign at most
+once, from $-$ to $+$; by Rolle's theorem the sign change lies in $(1,a)$, so $\Psi < 0$ on
+$(1,a)$ and $\Psi > 0$ on $(0,1) \cup (a,L)$. Because $\mathsf{A}$ is strictly increasing, for
+$a^h < L$ we have $\Tq(a,h) > a^h \iff h > \mathsf{A}(a^h) = \Psi(a^h) + h \iff \Psi(a^h) < 0$,
+giving \eqref{eq:strip34-sign}; for $a^h \ge L$ (which requires $h > 1$), $\Tq(a,h) < L \le a^h$
+directly.
+
+(iii) For $1 < a \le e^{1/e}$, (ii) at $q = 1$ gives $a^h \neq {}^{h}a$ off $\{0,1\}$. For
+$0 < a < 1$ and integer $n \ge 2$, ${}^{n}a = a^n$ iff ${}^{n-1}a = n$, which is impossible since
+${}^{k}a \in (0,1)$ for all $k \ge 1$.
+
+(iv) At $n \in \{0,1\}$ or $a = 1$, $\Tq(a,n)$ is independent of $q$. For $1 < a < \aplus$ and
+$b \in (1,e]$, $a^{b-1} < e^{(b-1)/e} < b$ (since $b - e^{(b-1)/e}$ vanishes at $1$ with positive
+derivative on $(1,e+1)$), so $a^b < ab$; for $\eq < a < 1$ and $b \in [L,1)$, $a^{b-1} > 1 > b$,
+so $a^b > ab$. Along the orbit $y_n = \Tq(a,n)$, $y_n$ lies strictly between $1$ and $L$ for
+$n \ge 1$. Since $\Mq(a,y)$ lies strictly between $ay$ and $a^y$ (its defining relation
+$\Phiq(z) = y\,\Phiq(a)$ has $\partial_q\Mq(a,y) = (z - ay)/(q\Phiq'(z))$ of the same sign as
+$a^y - ay$), induction gives $\operatorname{sign}(y_n - a^n) = \operatorname{sign}(1-a)$ for
+$n \ge 2$. Differentiating $y_{n+1} = \Mq(a,y_n)$ gives
+$\partial_q y_{n+1} = \partial_q\Mq(a,y_n) + f_{q,a}'(y_n)\,\partial_q y_n$ with
+$f_{q,a}'(y_n) > 0$ and $\partial_q y_1 = 0$, so $\operatorname{sign}\partial_q y_n =
+\operatorname{sign}(1-a)$ for all $n \ge 2$ by induction.
+\end{proof}
+
+Extending part~(iv) to non-integer heights $h$ on $1 < a < \aplus$ reduces via
+$\partial_q\Tq(a,h) = V_a(y)\int_1^y (\partial_q\Upsilon_q(t))/(t\Upsilon_q(t)^2)\,dt$
+($y = \Tq(a,h)$) to verifying that $t \mapsto \partial_q\Upsilon_q(t)$ changes sign once from $+$
+to $-$ on $(0,L)$, which is supported numerically and remains open (Section~\ref{sec:open}).

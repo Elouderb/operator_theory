@@ -1,0 +1,172 @@
+\section{Iterated measured-growth calculus and the combinatorial complexity atlas}\label{sec:iterated-growth}
+
+We now connect Construction~A's higher potential tower $\Psi^{(m)}_{1,q}(y)$ and the negative-$s$ measured-growth ruler of Paper~10 \cite{louderback-paper10} directly to exponential generating functions (EGFs) of complexity sequences and enumerative circuit classes. Throughout this section, $\alpha(q) := (1-q)/q$, $\rho(q) := q/(1-q) = \alpha(q)^{-1}$, and on the negative-$s$ half-plane we write $s = -\sigma < 0$ ($\sigma > 0$) to avoid collision with the rank coordinate $r$.
+
+\subsection{The \texorpdfstring{$\Psi^{(m)}_{1,q}$}{Psi(m,1,q)} ETH phase-transition theorem, eigenfunction kernel, and Borel--EGF ladder}
+
+For any sequence $a = (a_n)_{n \ge 0} \subset \C$, let $F_a(y) := \sum_{n=0}^\infty a_n \frac{y^n}{n!}$, $\widetilde{F}_a(y) := F_a(y) - a_0$, $\tau(a) := \limsup_{n\to\infty} |a_n|^{1/n} \in [0, \infty]$, and
+\[
+  \qmax(a) := \sup\Bigl\{q \in (0, 1) : \sum_{m=0}^\infty \beta_m(q; \widetilde{F}_a)\Psi^{(m)}_{1,q}(y) = \widetilde{F}_a(y) \text{ globally on } \C\Bigr\}
+\]
+(with $\sup\emptyset := 0$), alongside the Tier-1 inner coefficient ceiling $\qTier(a) := \frac{R_{F_a}}{1 + R_{F_a}}$ where $R_{F_a} = (\limsup |a_n/n!|^{1/n})^{-1}$.
+
+\begin{theorem}[$\Psi^{(m)}_{1,q}$ complexity-class phase transition and integer forbidden gap; \ep{PROVED} + \ep{NULL} + \ep{NUMERICAL}]\label{thm:psi-phase-transition}
+For any sequence $a = (a_n)_{n \ge 0} \subset \C$ with EGF $F_a(y)$, the critical convergence rank $\qmax(a)$ obeys the following phase law:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact critical convergence rank.)} $F_a$ is entire of finite exponential type iff $\tau(a) < \infty$, with exact exponential type $\tau(F_a) = \tau(a)$, and
+  \begin{equation}\label{eq:qmax-law}
+    \qmax(a) = \frac{1}{1 + \tau(a)} = \frac{1}{1 + \limsup_{n\to\infty} |a_n|^{1/n}} \in [0, 1].
+  \end{equation}
+  For $q < \qmax(a)$, the $\Psi^{(m)}_{1,q}$-series converges uniformly on compacta of $\C$ to $\widetilde{F}_a$; for $q > \qmax(a)$, it diverges at every $y \neq 0$.
+  \item \emph{(Integer forbidden gap $(\frac{1}{2}, 1)$.)} Every non-terminating integer sequence $(a_n) \subset \Z$ has $\tau(a) \ge 1$ and hence $\qmax(a) \le \frac{1}{2}$ (whereas finite-support sequences have $\qmax = 1$). No integer complexity or counting sequence can attain $\qmax(a) \in (\frac{1}{2}, 1)$.
+  \item \emph{(Exact ETH phase boundary at $q = \frac{1}{2}$.)} Non-trivial sequences stratify into four sharp regimes: \textbf{Regime~0} ($\tau = 0$, $\qmax = 1$); \textbf{Regime~1} ($\tau = 1$, $\qmax = \frac{1}{2}$, encompassing all of $\Pcls$, $\QP$, and $\SUBEXP$); \textbf{Regime~2} ($\tau = c > 1$, $\qmax = \frac{1}{1+c} \in (0, \frac{1}{2})$, single-exponential ETH classes $\Theta^*(c^n)$); and \textbf{Regime~3} ($\tau = \infty$, $\qmax = 0$ \ep{NULL}, sub-stratified by $\qTier$ into sub-factorial 3a with $\qTier = 1$, factorial 3b with $\qTier = \frac{1}{1+c} \in (0, 1)$, and super-factorial 3c with $\qTier = 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Cauchy's estimate at $r = n/\sigma$ plus Stirling's formula proves $\tau(F_a) = \tau(a)$. By Paper~10's Two-Tier Convergence Law \cite{louderback-paper10}, global convergence holds for $\tau(a) < \alpha(q) \iff q < (1+\tau(a))^{-1}$ and fails at every $y \neq 0$ for $\tau(a) > \alpha(q)$, giving \eqref{eq:qmax-law}. (ii) Infinitely many $a_n \in \Z \setminus \{0\}$ implies $|a_n| \ge 1$ along a subsequence, forcing $\tau(a) \ge 1 \implies \qmax \le \frac{1}{2}$. (iii) Immediate from \eqref{eq:qmax-law} and $R_{F_a} > \rho(q) \iff q < \qTier(a)$.
+\end{proof}
+
+\begin{proposition}[Eigenfunction kernel collapse at $\lambda = \alpha(q)$ and polynomial boundary trichotomy at $q = \frac{1}{2}$; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{NUMERICAL}]\label{prop:eigenfunction-kernel}
+Fix $q \in (0, 1)$ and recall $(\Dcal_q g)(y) := \frac{y}{(1-q)(y+\rho)}(g'(y) - g'(-\rho))$. For every $\lambda \in \C$, the ordinary generating function $B_{y e^{\lambda y}}(z) := \sum_{m=0}^\infty \beta_m(q; y e^{\lambda y}) z^m$ equals
+\[
+  B_{y e^{\lambda y}}(z) = (1 - \rho\lambda)\left(1 - \frac{\lambda z}{1-q}\right)^{\frac{q}{z} - 2} \qquad \left(|z| < \frac{1-q}{|\lambda|}\right).
+\]
+At $\lambda = \alpha(q)$, $g_q(y) := y e^{\alpha(q) y}$ is an exact eigenfunction $\Dcal_q g_q = q^{-1} g_q$ with $g_q'(-\rho) = 0$, causing total kernel collapse $\beta_m(q; g_q) \equiv 0$ for all $m \ge 0$ \ep{NULL}. Consequently, at $q = \frac{1}{2}$, $a_n = n^d$ obeys a sharp boundary trichotomy: $d = 0$ converges at $O(1/M)$; $d = 1$ collapses identically to $0 \neq y e^y$; and $d \ge 2$ diverges polynomially as $|\beta_m(\frac{1}{2}; \widetilde{F}_{n^d})\Psi^{(m)}_{1,1/2}(y)| = \Theta(m^{d-2})$ for all $y \neq 0$.
+\end{proposition}
+
+\begin{proof}
+Differentiating Paper~10's exponential generating function $B_{e^{\lambda y}-1}(z) = \lambda(1 - \frac{\lambda z}{1-q})^{q/z - 1}$ with respect to $\lambda$ yields $B_{ye^{\lambda y}}(z)$. For $g_q(y) = ye^{\alpha y}$, $g_q'(y) = \alpha(y+\rho)e^{\alpha y}$ gives $g_q'(-\rho) = 0$ and $\Dcal_q g_q = q^{-1} g_q$, so $\beta_m(q; g_q) = (\Dcal_q^m g_q)'(-\rho) \equiv 0$. Higher $\lambda$-derivatives raise the singularity order at $z = \frac{1}{2}$ to $(1 - 2z)^{-(d-1)}$, giving $\Theta(m^{d-2})$ by singularity analysis \cite{flajoletsedgewick2009}.
+\end{proof}
+
+\begin{theorem}[Iterated Borel--EGF ladder and Regime-1 Kneser jump; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{NUMERICAL}]\label{thm:borel-ladder-reg1}
+The two endpoint degeneracies of Theorem~\ref{thm:psi-phase-transition} resolve completely as follows:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Iterated Borel--EGF ladder $F_a^{(k)}$.)} For $k \ge 1$, $F_a^{(k)}(y) := \sum_{n=0}^\infty a_n \frac{y^n}{(n!)^k}$ has critical rank $\qmax^{(k)}(a) = (1 + \tau_k(a))^{-1}$ where $\tau_k(a) := \limsup(|a_n|/(n!)^{k-1})^{1/n}$. For Gevrey class-$p$ growth $|a_n| = \Theta^*(c^n(n!)^p)$, $\qmax^{(p+1)} = (1+c)^{-1}$ (separating $n!$ at $\qmax^{(2)} = \frac{1}{2}$, $n^n$ at $\qmax^{(2)} = \frac{1}{1+e}$, and $(2n)!$ via $F^{(3)}_{(2n)!}(y) = e^{2y}I_0(2y)$ at $\qmax^{(3)} = \frac{1}{5}$), whereas Barnes $G(n+2)$ and $2^{2^n}$ stay at $\qmax^{(k)} = 0$ for all finite $k \ge 1$.
+  \item \emph{(Regime-1 separation of $\Pcls$, $\QP$, and $\SUBEXP$.)} Inside $\qmax = \frac{1}{2}$: $a_n$ is eventually polynomial of degree $d$ iff $(D-1)^{d+1} F_a \equiv 0$ (equivalently OGF pole order $d+1$ at $x=1$); elasticities $\Ecal_1 := \frac{d\ln a}{d\ln n}$ and $\Ecal_2 := \frac{d\ln\ln a}{d\ln n}$ separate $\Pcls$ ($\Ecal_1 = d, \Ecal_2 = 0$), $\QP$ ($\Ecal_1 = \infty, \Ecal_2 = 0$), and $\SUBEXP$ ($\Ecal_2 = \varepsilon \in (0, 1)$); and Kneser's super-logarithm executes a sharp Tier-1 jump:
+  \[
+    \Delta_{\mathrm{tet}}(n^{\log_2 n}; n) \to 0^+ \quad (r_{\mathrm{macro}} = 0), \qquad \Delta_{\mathrm{tet}}(2^{n^\varepsilon}; n) \to 1^- \quad (r_{\mathrm{macro}} = 1).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) applies Theorem~\ref{thm:psi-phase-transition} to $a_n/(n!)^{k-1}$ together with Kummer's identity ${}_1F_1(\frac{1}{2}; 1; 4y) = e^{2y}I_0(2y)$. Part~(ii) uses $(D-1)^r F_a(y) = \sum (\Delta^r a)_n \frac{y^n}{n!}$ and Paper~10's Kneser $\slog_e$ difference asymptotics \cite{louderback-paper10}.
+\end{proof}
+
+\subsection{Iterated calculus on the negative-\texorpdfstring{$s$}{s} growth ruler}
+
+Recall from Paper~10 \cite{louderback-paper10} the multiple gammas $\Gamma_k(x) = e^{L_k(x)}$ ($L_1(x) = \ln\Gamma(x+1)$, $L_2(x) = \ln G(x+2)$, $q_{\Gamma_k}(-1) = e^{-H_k}$), the hyperfactorial $H(x) = \Gamma(x+1)^{x+1}/G(x+2)$ ($q_H(-1) = e^{-1/2}$), and the Stirling offset functional $\Delta(-\sigma, q) := -\frac{1}{\sigma}\int_0^{\alpha(q)}\frac{1-(1+u)^{-1/\sigma}}{u}\,du < 0$ whose level set $\Delta(s, q_\Gamma(s)) = -1$ defines the Gamma rank curve $q_\Gamma(s)$.
+
+\begin{theorem}[Polygamma stratification of $L_k$ and exact hyperfactorial collapse; \ep{PROVED} + \ep{NUMERICAL}]\label{thm:polygamma-hyperfact}
+Higher derivatives of the multiple-gamma logarithms $L_k$ and hyperfactorial $H$ satisfy:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item For every $k \ge 1$, $m \ge k + 1$, and $x > -k$,
+  \[
+    (-1)^{m-k-1} D^m L_k(x) = (m-1)!\sum_{n=0}^\infty \frac{\binom{n+k-1}{k-1}}{(x+k+n)^m} = \int_0^\infty \frac{t^{m-1} e^{-(x+k)t}}{(1-e^{-t})^k}\,dt > 0,
+  \]
+  fixing the exact complete-monotonicity order $k + 1$ of $L_k$ \cite{widder1941}. At $m = k + 1$,
+  \[
+    D^{k+1} L_k(x) = k\sum_{r=0}^{k-1} \frac{e_r(x+1,\dots,x+k-1)}{(r+1)!}\psi_{r+1}(x+k) > 0,
+  \]
+  yielding in particular $D^3 \ln G(x) = 2\psi_1(x) + (x-1)\psi_2(x)$.
+  \item \emph{(Exact hyperfactorial collapse.)} For all $x > -1$,
+  \begin{equation}\label{eq:hyperfact-collapse}
+    D^3 \ln H(x) \equiv \psi_1(x + 1) = D^2 \ln\Gamma(x + 1).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Induct on $k$ via Pascal's identity on $\Delta S_k(x) = D^{k+1}L_{k-1}(x+1)$ and vanishing as $x \to +\infty$; expanding $\binom{n+k-1}{k-1} = \frac{1}{(k-1)!}\prod_{j=1}^{k-1}((x+k+n)-(x+k-j))$ yields the finite polygamma sum. (ii) Differentiating $\Delta\ln H(x) = (x+1)\ln(x+1)$ thrice gives $\Delta(D^3\ln H(x)) = -(x+1)^{-2} = \Delta\psi_1(x+1)$, and both sides vanish as $x \to +\infty$, proving \eqref{eq:hyperfact-collapse} (verified to $3.16 \times 10^{-55}$).
+\end{proof}
+
+\begin{theorem}[The $s = -\frac{1}{3}$ concavity wall, all-order Laguerre--Bessel complete monotonicity, and geometry of $q_\Gamma(s)$; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{NUMERICAL}]\label{thm:delta-concavity-cm}
+On $s = -\sigma < 0$ ($\sigma > 0$) and $q \in (0, 1)$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Sharp $q$-concavity wall at $s = -\frac{1}{3}$.)} With $\beta := 1/\sigma$, $\partial_q^2\Delta(-\sigma, q) = \frac{N_\beta(q)}{\sigma q^2(1-q)^2}$ where $N_\beta(q) = -1 + 2q + (1-\beta)q^\beta + (\beta-2)q^{\beta+1}$. Thus $q \mapsto \Delta(s, q)$ is globally strictly concave on $(0, 1)$ \textbf{if and only if $s \le -\frac{1}{3}$}, and has a unique inflection point $q_{\mathrm{infl}}(s) \in (0, 1)$ for every $s \in (-\frac{1}{3}, 0)$ (e.g.\ $q_{\mathrm{infl}}(-\frac{1}{4}) = 0.657298\ldots$).
+  \item \emph{(All-order $s$-derivative complete monotonicity.)} For every $m \ge 1$,
+  \begin{equation}\label{eq:laguerre-bessel}
+    \begin{aligned}
+      \partial_s^m \Delta(-\sigma, q) &= -\frac{m!}{\sigma^{m+1}}\int_0^{\alpha_q} \frac{1 - (1+u)^{-1/\sigma} L_m\bigl(\frac{\ln(1+u)}{\sigma}\bigr)}{u}\,du \\
+      &= -\int_0^{\alpha_q}\frac{du}{u}\int_0^\infty t^m e^{-\sigma t}\Bigl(1 - J_0\bigl(2\sqrt{t\ln(1+u)}\bigr)\Bigr)\,dt < 0
+    \end{aligned}
+  \end{equation}
+  (coinciding identically with the Bernoulli-CGF Bell-polynomial integral $\int_0^\infty (1 + \alpha_q e^{s\theta})^{1/s} B_m(L_1,\dots,L_m)\,d\theta$). Thus $\sigma \mapsto \partial_\sigma \Delta(-\sigma, q)$ is strictly completely monotone on $(0, \infty)$.
+  \item \emph{(Dilogarithm slope, sigmoidal inflection, and \ep{NULL} global log-concavity of $q_\Gamma(s)$.)} Along $(-\infty, 0)$, $q'_\Gamma(s) > 0$ globally with exact dilogarithm slope at $s = -1$:
+  \begin{equation}\label{eq:dilog-slope}
+    q'_\Gamma(-1) = \frac{\frac{1}{2} - \Li_2(1 - e)}{e} = 0.6539074115\ldots
+  \end{equation}
+  Moreover $q_\Gamma(s)$ is sigmoidal (convex as $s \to -\infty$, concave as $s \to 0^-$, inflection $s_{\mathrm{infl}} = -0.632107\ldots$), and even $\ln q_\Gamma(s)$ fails global concavity \ep{NULL}: $(\ln q_\Gamma)''(s) \to -2$ as $s \to 0^-$ yet $(\ln q_\Gamma)''(s) \sim +\frac{\pi^2}{3(1-e^{-\Lambda_*})|s|^3} > 0$ as $s \to -\infty$ ($\Lambda_* = 2 + \W_0(-e^{-2})$), switching sign at $s_{\mathrm{log\text{-}infl}} = -1.878713\ldots$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Writing $h_\beta(q) := q^{-\beta}N_\beta(q)$ gives $h'_\beta(q) = q^{-\beta-1}M_\beta(q)$ with $M_\beta(1) = 0$, $M'_\beta(1) = \beta(\beta-3)$, and $M''_\beta(q) = \beta(\beta+1)(\beta-2)q^{\beta-1}$ (single sign on $(0, 1)$), forcing $N_\beta < 0$ globally iff $\beta \le 3 \iff s \le -\frac{1}{3}$ and a unique zero when $\beta > 3$. (ii) Differentiating $\int_0^\infty e^{-\sigma t} J_0(2\sqrt{\tau t})\,dt = \sigma^{-1}e^{-\tau/\sigma}$ $m$ times in $\sigma$ and using Kummer's identity ${}_1F_1(m+1;1;-x) = e^{-x}L_m(x)$ proves \eqref{eq:laguerre-bessel}; since $|J_0(v)| < 1$ for all $v > 0$, every $s$-derivative is strictly negative. (iii) At $s = -1$ ($q = e^{-1}$), $\partial_q\Delta = e$ and $\partial_s\Delta = -\int_0^{e-1}\frac{u+\ln(1+u)}{u(1+u)}\,du = \Li_2(1-e) - \frac{1}{2}$, proving \eqref{eq:dilog-slope}; twice-differentiating Paper~10's asymptotics of $q_\Gamma(s)$ \cite{louderback-paper10} gives the curvature flips.
+\end{proof}
+
+\begin{theorem}[Three-level integration law on the growth ruler $\Rcal(f)$; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{thm:three-level-int}
+Additive $I^m$ shifts polynomial degree $d \mapsto d+m$ (M\"obius-shifting $q_{\mathrm{base}}^{(0)} = 1 - \frac{1}{d}$) while leaving $e^x$, $\Gamma_k$, and tetration $e\uparrow\uparrow x$ invariant in $\Rcal$ (with exact Kneser deficit $\slog_e(I^m[e\uparrow\uparrow\cdot](x)) = x - \frac{m f_2}{V_e(f_1)}(1+o(1)) \to x^-$). Multiplicative integration $\Ical_{\mathrm{mult}}^k := \exp \circ I^k \circ \ln$ obeys the exact zero-remainder identity
+\[
+  I^k[\ln t](x) = \frac{1}{(k-1)!}\int_0^x (x-t)^{k-1}\ln t\,dt \equiv \frac{x^k}{k!}(\ln x - H_k) \qquad (\forall k \ge 1, x > 0),
+\]
+stepping $f(x) = x$ exactly up the $s = -1$ Barnes--Harmonic ladder $q_{\Gamma_k}(-1) = e^{-H_k}$ ($e^{-1} \to e^{-3/2} \to \dots$). Kneser shifts $\exp^{\circ m}$ advance Tier~1 ($r_{\mathrm{macro}} \mapsto r_{\mathrm{macro}} + m$).
+\end{theorem}
+
+\begin{proof}
+Integration by parts on $e^{g(t)}$ when $g''/(g')^2 \to 0$ yields the additive invariance and tetration deficit; substituting $t = xu$ and differentiating the Beta integral $\int_0^1 (1-u)^{k-1}u^\varepsilon\,du$ at $\varepsilon = 0$ evaluates $\int_0^1 (1-u)^{k-1}\ln u\,du = -H_k/k$.
+\end{proof}
+
+\subsection{Unified quantitative complexity atlas: canonical benchmarks and eight enumerative circuit classes}
+
+Combining Theorems~\ref{thm:psi-phase-transition}--\ref{thm:three-level-int} with Paper~10's 3-tier ruler $\Rcal(a) = (r_{\mathrm{macro}}, s_{\mathrm{scale}}, q_{\mathrm{micro}})$ \cite{louderback-paper10} yields a unified atlas locating both canonical complexity benchmarks (including the $\det_n$ vs.\ $\perm_n$ phase jump) and eight fundamental enumerative Boolean/circuit classes.
+
+\begin{theorem}[$\det_n$ vs.\ $\perm_n$ 5D Stolarsky gap and 8-class enumerative circuit atlas; \ep{PROVED} + \ep{CITED} + \ep{NUMERICAL} + \ep{OPEN}]\label{thm:eight-class-atlas}
+Combining $\qmax$, Borel lifts, and $\Rcal$ produces the following sharp stratification:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{($\det_n$ vs.\ $\perm_n$ Stolarsky gap; \ep{CITED} \cite{berkowitz1984,mahajanvinay1997,ryser1963}.)} Both $\det_n$ and $\perm_n$ start at identical monomial count $n!$ ($\qmax = 0, \qmax^{(2)} = \frac{1}{2}, q_\Gamma(-1) = e^{-1}$). Berkowitz / Mahajan--Vinay ABP size $O(n^3)$ lifts $\det_n$ across two phase boundaries to $\qmax(a^{\mathrm{ABP}}(\det)) = \frac{1}{2}$ ($r_{\mathrm{macro}} = 0$), whereas Ryser's $O(n^2 2^n)$ bound gives $\qmax(a^{\mathrm{ABP}}(\perm)) \ge \frac{1}{3}$. The exponential permanent hypothesis ($a_n^{\mathrm{ABP}}(\perm_n) = \Omega(c^n)$, $c > 1$) is equivalent to the strict Stolarsky gap
+  \[
+    \tfrac{1}{3} \le \qmax\bigl(a^{\mathrm{ABP}}(\perm)\bigr) < \tfrac{1}{2} = \qmax\bigl(a^{\mathrm{ABP}}(\det)\bigr) \qquad \ep{OPEN}.
+  \]
+  \item \emph{(Strict ordering of single-exponential circuit classes inside $(0, \frac{1}{2})$.)} Counting ordered read-once $\{\wedge,\vee\}$ formulas via little Schr\"oder numbers ($2s_n$, $\tau = 3 + 2\sqrt{2}$), Catalan binary trees ($C_n$, Bessel EGF $e^{2y}(I_0(2y)-I_1(2y))$, $\tau = 4$), unlabeled series--parallel circuits \cite{riordanshannon1942,otter1948,moon1987} ($c_{\mathrm{SP}} = \rho_{\mathrm{SP}}^{-1} = 3.560839\ldots$), and symmetric/affine $\Ftwo$ Boolean functions ($\tau = 2$) yields the strict ordering
+  \begin{equation}\label{eq:five-class-order}
+    0 < \underbrace{\frac{2-\sqrt{2}}{4}}_{\mathrm{ReadOnce}\;(0.1464)} < \underbrace{\frac{1}{5}}_{\mathrm{Catalan}} < \underbrace{\frac{1}{1+c_{\mathrm{SP}}}}_{\mathrm{SP}\;(0.2193)} < \underbrace{\frac{1}{3}}_{\mathrm{Symm/Aff}} < \underbrace{\frac{1}{2}}_{\mathrm{ETH}},
+  \end{equation}
+  while labeled monotone read-once functions ($e^{R(y)} = 1 + 2R(y) - y$) lift at Borel-2 to $\qmax^{(2)} = 1 - \frac{1}{2\ln 2} \approx 0.2787$.
+  \item \emph{(Super-Gevrey quadratic-exponential classes and Robinson graphic-Borel lift.)} Both Linear Threshold Functions ($L(n) = 2^{n^2 - O(n\log n)}$ \cite{zuev1989,ojha2000}) and Labeled DAGs ($a_n \sim \frac{n!\,2^{\binom{n}{2}}}{Mp^n}$, $p = 1.488079\ldots$ \cite{robinson1973}) transcend all finite Borel-$k$ lifts ($\qmax^{(k)} = 0\;\forall k$, $\Rcal = (1, (2,0), 0)$). However, the graphic-Borel EGF $F_{\mathrm{DAG}}^{\mathrm{graph}}(y) := \sum \frac{a_n}{2^{\binom{n}{2}}(n!)^2} y^n$ lifts Labeled DAGs into the integer forbidden gap $(\frac{1}{2}, 1)$ at
+  \[
+    \qmax^{\mathrm{graph}}(\mathrm{DAG}) = \frac{p}{1 + p} = 0.5980834280\ldots \in \left(\tfrac{1}{2}, 1\right).
+  \]
+  \item \emph{(Strip-3 Dedekind vs.\ $2^{2^n}$ double-log shift.)} Monotone Boolean functions $M(n) \sim 2^{\binom{n}{\lfloor n/2\rfloor}}$ \cite{kleitmanmarkowsky1975,korshunov1981} and all $B(n) = 2^{2^n}$ Boolean functions share Strip-3 tier $\Rcal = (2, (1,0), 0)$, separated by $\log_2\log_2 B(n) - \log_2\log_2 M(n) = \frac{1}{2}\log_2(\frac{\pi n}{2}) + O(1/n)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct application of Theorems~\ref{thm:psi-phase-transition} and~\ref{thm:borel-ladder-reg1} to the cited generating functions and asymptotics (all constants and subcritical/supercritical $\Psi^{(m)}_{1,q}$ convergence tests verified to $39$--$55$ digits in \texttt{verify\_\allowbreak iterated\_\allowbreak growth\_\allowbreak complexity\_\allowbreak 5d.py} and \texttt{verify\_\allowbreak iterated\_\allowbreak combinatorics\_\allowbreak boolean\_\allowbreak 5d.py}).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Unified 5D growth-calculus complexity atlas spanning canonical benchmarks (top) and eight enumerative circuit/Boolean classes (bottom) \ep{PROVED} + \ep{CITED} + \ep{NUMERICAL}.}\label{tab:eight-class-atlas}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Class & Asymptotic Scale & $\qmax$ & Lift / $\qTier$ & 3-Tier $\Rcal$ & $(\Ecal_1,\Ecal_2)$ \\
+\midrule
+$\Parity,\Maj,\det$ ABP & $\Theta(n),\Theta(n^2),O(n^3)$ & $\frac{1}{2}$ & $\qTier=1$ & $(0,(d,0),-)$ & $(d,0)$ \\
+$\QP$ / $\SUBEXP$ & $n^{\log_2 n}$ / $2^{\sqrt{n}}$ & $\frac{1}{2}$ & $\qTier=1$ & $(0,\infty)/(1,\frac{1}{2})$ & $(\infty,0/\frac{1}{2})$ \\
+3-SAT \cite{hertli2014} / $F_n$ & $1.307^n$ / $\phi^n$ & $0.434/0.382$ & $\qTier=1$ & $(1,(1,0),0)$ & $(\infty,1)$ \\
+Ryser / Shannon \cite{shannon1949} & $n^2 2^n$ / $2^n/n$ & $\frac{1}{3}$ & $\qTier=1$ & $(1,(1,0),0)$ & $(\infty,1)$ \\
+$n!$ / $n^n$ / $(2n)!$ & Gevrey $p=1,1,2$ & $0$ & $\frac{1}{2},\frac{1}{1+e};\frac{1}{5}$ & $(1,(1,1),e^{-1}/1)$ & $(\infty,1^+)$ \\
+\midrule
+Symm.\ / Affine $\Ftwo$ & $2^{n+1}$ / $2^n$ & $\frac{1}{3}$ & $\qTier=1$ & $(1,(1,0),0)$ & $(\infty,1)$ \\
+Series--Parallel & $c_{\mathrm{SP}}^n n^{-3/2}$ & $0.2193$ & $\qTier=1$ & $(1,(1,0),0)$ & $(\infty,1)$ \\
+Catalan trees & $4^n/(\sqrt{\pi}n^{3/2})$ & $\frac{1}{5}$ & $\qTier=1$ & $(1,(1,0),0)$ & $(\infty,1)$ \\
+Read-Once & $(3+2\sqrt{2})^n n^{-3/2}$ & $0.1464$ & Lab.\ $0.279$ & $(1,(1,0),0)$ & $(\infty,1)$ \\
+LTFs & $2^{n^2-O(n\log n)}$ & $0$ & $\qmax^{(k)}=0$ & $(1,(2,0),0)$ & $(\infty,2)$ \\
+Labeled DAGs & $n!\,2^{\binom{n}{2}}/(Mp^n)$ & $0$ & gr.\ $0.5981$ & $(1,(2,0),0)$ & $(\infty,2)$ \\
+Dedekind / $2^{2^n}$ & $2^{\binom{n}{\lfloor n/2\rfloor}}$ / $2^{2^n}$ & $0$ & $\qmax^{(k)}=0$ & $(2,(1,0),0)$ & $(\infty,\infty)$ \\
+\bottomrule
+\end{tabular}
+\end{table}

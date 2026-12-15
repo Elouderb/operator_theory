@@ -1,0 +1,32 @@
+\contentsline {section}{\tocsection {}{1}{Introduction}}{4}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{Completion of the ten-paper program on the 5D master space}}{4}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Standing collapsed-5D conventions and roadmap of main results}}{5}{subsection.1.2}%
+\contentsline {subsection}{\tocsubsection {}{1.3}{Epistemic rigor and formal verification}}{7}{subsection.1.3}%
+\contentsline {section}{\tocsection {}{2}{The 5D measured-growth function: $\Gamma $, Barnes $G$, and tetration}}{8}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{Growth collapse on $s > 0$, Box--Cox ruler at $s = 0$, and the $s < 0$ Stirling--Gamma ruler}}{8}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{Kneser super-logarithm shifts and the unified 3-tier measured-growth ruler}}{13}{subsection.2.2}%
+\contentsline {subsection}{\tocsubsection {}{2.3}{Elliptic pole-growth ruler, hierarchy inversion, and modular scaling limits}}{15}{subsection.2.3}%
+\contentsline {subsection}{\tocsubsection {}{2.4}{Three-slice calibration of Paper\nonbreakingspace 2's deformed factorial hierarchy}}{17}{subsection.2.4}%
+\contentsline {section}{\tocsection {}{3}{Iterative calculus on the 5D master space}}{18}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{The higher potential tower $\Psi ^{(m)}_{s,q}$ and iterated Strip-1/Strip-2 antiderivatives}}{18}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{Iterated $V^{\mathrm {ell}}$-derivatives and Bell/Fa\`a-di-Bruno calculus}}{23}{subsection.3.2}%
+\contentsline {subsection}{\tocsubsection {}{3.3}{Elliptic Koenigs calculus and saddle-node / Whitney cusp blowup}}{24}{subsection.3.3}%
+\contentsline {subsection}{\tocsubsection {}{3.4}{All-order Bernoulli-cumulant $s$-derivatives and uniqueness of Stolarsky duality}}{26}{subsection.3.4}%
+\contentsline {section}{\tocsection {}{4}{Universal polynomial encodings across number systems and elliptic curves}}{27}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Complete scalar polynomial rigidity across $(s, r)$}}{28}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{Four universal polynomial encodings on $\mathcal {M}_5(\tau )$}}{29}{subsection.4.2}%
+\contentsline {subsection}{\tocsubsection {}{4.3}{Elliptic division collapse, Abel pseudo-elliptic exception, and Rosenlicht recovery}}{32}{subsection.4.3}%
+\contentsline {section}{\tocsection {}{5}{General Taylor series, exponential-type entirety rigidity, and analytic closure}}{34}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{Formal inverse limit $\mathbb {J}_\infty = \mathbb {R}[[x]]$ and analytic 5D rank-profile bijections}}{34}{subsection.5.1}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{Flagship Two-Tier Convergence Law and All-or-Nothing Entirety Rigidity}}{36}{subsection.5.2}%
+\contentsline {subsection}{\tocsubsection {}{5.3}{Infinite $s = -1$ limits: Laplace--Borel mixtures, Weierstrass folds, and shift operators}}{38}{subsection.5.3}%
+\contentsline {subsection}{\tocsubsection {}{5.4}{Analytic closure, Lambert-$W$ pinch radius, and branch-point annihilation jump}}{40}{subsection.5.4}%
+\contentsline {section}{\tocsection {}{6}{Quintic inverses, elliptic modular $T_5$-Hecke solutions, and $S_5 / A_5$ Galois geometry}}{42}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{Bring--Jerrard deformed generator, Tschirnhaus reduction, and 5D rank level sets}}{42}{subsection.6.1}%
+\contentsline {subsection}{\tocsubsection {}{6.2}{Flagship: global 5D elliptic modular / $T_5$-Hecke quintic solver via $2$-torsion walls}}{43}{subsection.6.2}%
+\contentsline {subsection}{\tocsubsection {}{6.3}{Universal $S_n$ monodromy ladder and the 4-pillar group-theoretic dictionary}}{45}{subsection.6.3}%
+\contentsline {subsection}{\tocsubsection {}{6.4}{Transcendence placement, iterated antiderivative tower $I^m[\operatorname {BR}]$, and numeric values}}{46}{subsection.6.4}%
+\contentsline {section}{\tocsection {}{7}{Machine-checked Lean 4 ledger and open problems}}{48}{section.7}%
+\contentsline {subsection}{\tocsubsection {}{7.1}{Machine-checked Lean\nonbreakingspace 4 certificates}}{48}{subsection.7.1}%
+\contentsline {subsection}{\tocsubsection {}{7.2}{Open problems}}{50}{subsection.7.2}%
+\contentsline {section}{\tocsection {}{}{References}}{51}{section*.3}%

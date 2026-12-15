@@ -1,4 +1,4 @@
-# Paper: A Lambert-W deformation of adjacent hyperoperations
+# Paper 1: A Lambert-$W$ deformation of the hyperoperation ladder: characterization by degeneracy preservation and strips from rank $0$ to pentation
 
 ## Building (TeXworks)
 
@@ -22,7 +22,7 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 | Path | Content |
 |---|---|
 | `main.tex` | preamble, macros, theorem environments, section inputs |
-| `sections/*.tex` | one file per section (abstract, intro, prelim, characterization, nogo, selection, bifurcation, comparison, formal, open) |
+| `sections/*.tex` | one file per section (abstract, intro, prelim, characterization, strip01, strip34, strip45, comparison, formal, open, appendix-readingc) |
 | `refs.bib` | bibliography (keys fixed in `NOTATION.md`) |
 | `figures/make_figures.py` | regenerates `figures/*.pdf` (`../.venv/bin/python figures/make_figures.py`) |
 | `NOTATION.md` | style guide, macro list, label registry, citation keys — the contract every section follows |

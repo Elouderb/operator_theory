@@ -1,0 +1,424 @@
+\section{The \texorpdfstring{$(s,q)$}{(s,q)} generator surface, ambient moduli, and the Lie tradeoff}\label{sec:surface}
+% Source: ROUND5_FINDINGS.md Secs. 12, 13, 15, 18, Referee pass, Round 6;
+% Lean: GeneratorSurface.lean, RankProjective.lean, AmbientFamily.lean,
+%       CrossInterpolation.lean, StatThread.lean.
+
+In this section, $s \in \R$ denotes the form/field duality exponent (not the elliptic pencil
+parameter of Section~\ref{sec:elliptic}), and $q \in [0,1]$ is the rank weight.
+
+\subsection{The \texorpdfstring{$(s,q)$}{(s,q)} generator surface}
+
+Construction A interpolates the invariant $1$-forms $dx$ ($+$) and $dx/x$ ($\times$) linearly:
+$\Phiq'(x) = (1-q) + q x^{-1}$. Alternatively, one may interpolate the invariant vector fields
+$\partial_x$ ($+$) and $x\partial_x$ ($\times$) linearly:
+$1/\Phi'(x) = (1-q) + q x$, i.e., $\Phi'(x) = [(1-q) + q x]^{-1}$. Both sit inside a
+two-parameter family of power-mean generators.
+
+% Source: ROUND5_FINDINGS.md Sec. 15; Lean: GeneratorSurface.lean.
+\begin{definition}[The $(s,q)$ generator surface]\label{def:surface}
+For $s \in \R$ and $q \in (0,1)$, define the generator derivative $\Phisq' : \Rpos \to \Rpos$ by
+\begin{equation}\label{eq:surface-def}
+  \Phisq'(x) :=
+  \begin{cases}
+    \bigl[(1-q) + q x^{-s}\bigr]^{1/s}, & s \neq 0, \\
+    x^{-q}, & s = 0,
+  \end{cases}
+\end{equation}
+and let $\Phisq$ be an antiderivative of $\Phisq'$ on $\Rpos$ (unique up to an additive gauge
+constant). Equivalently, $1/\Phisq'(x) = M_{-s}(1,x; 1-q, q)$ is the weighted power mean of
+order $-s$ of $1$ and $x$ with weights $(1-q, q)$.
+\end{definition}
+
+Three distinguished slices organize the surface:
+\begin{itemize}
+\item $s = 1$: $\Phi'_{1,q}(x) = (1-q) + q/x$, which is Construction A (linear interpolation
+  of invariant $1$-forms).
+\item $s = 0$: $\Phi'_{0,q}(x) = x^{-q}$, giving the self-dual Box--Cox / Tsallis power
+  generators $\Phi_{0,q}(x) = (x^{1-q} - 1)/(1-q)$ \cite{boxcox1964,tsallis1988}.
+\item $s = -1$: $\Phi'_{-1,q}(x) = [(1-q) + q x]^{-1}$, which is the affine/$\sltwo$ slice
+  (linear interpolation of invariant vector fields), integrating to
+  $\Phi_{-1,q}(x) = q^{-1}\ln((1-q) + q x)$.
+\end{itemize}
+At the endpoints $q=0$ and $q=1$, every slice recovers $\Phi'_{s,0}(x) = 1$ ($+$) and
+$\Phi'_{s,1}(x) = x^{-1}$ ($\times$).
+
+\subsection{The degeneracy--Lie tradeoff and the \texorpdfstring{$2\circ 2 = 4$}{2 o 2 = 4} gauge}
+
+A transported operation $a \oplus_\Phi b = \Phi^{-1}(\Phi(a)+\Phi(b))$ has translation
+infinitesimal generator $V_\Phi = (1/\Phi'(x))\partial_x$. By Lie's classification of
+finite-dimensional Lie algebras of vector fields on the real line, the largest
+finite-dimensional Lie algebra containing $\partial_x$ ($+$) and $x\partial_x$ ($\times$) is
+$\sltwo = \operatorname{span}\{\partial_x, x\partial_x, x^2\partial_x\}$ (with subalgebra
+$\affone = \operatorname{span}\{\partial_x, x\partial_x\}$). We verify this closure and prove
+that Lie-compatibility with $+$ and $\times$ is incompatible with whole-locus degeneracy
+preservation.\footnote{Certified in Lean~4 (\lean{GeneratorSurface.lean},
+\lean{RankProjective.lean}); see Table~\ref{tab:lean}.}
+
+% Source: ROUND5_FINDINGS.md Secs. 12, 15; Lean: GeneratorSurface.lean, RankProjective.lean.
+\begin{theorem}[Degeneracy--Lie tradeoff]\label{thm:tradeoff}
+\mbox{}
+\begin{enumerate}[label=(\roman*)]
+\item On $\R$, the bracket $[f\partial_x, g\partial_x] = (f g' - f' g)\partial_x$ closes
+  on quadratic vector fields:
+  \begin{multline*}
+    \bigl[(a_0 + a_1 x + a_2 x^2)\partial_x,\ (b_0 + b_1 x + b_2 x^2)\partial_x\bigr] \\
+    = \bigl((a_0 b_1 - a_1 b_0) + 2(a_0 b_2 - a_2 b_0)x + (a_1 b_2 - a_2 b_1)x^2\bigr)\partial_x,
+  \end{multline*}
+  and restricts to $\affone$ when $a_2 = b_2 = 0$.
+\item Suppose a generator $\Phi$ on $\Rpos$ simultaneously belongs to the degeneracy pencil
+  $\Phi'(x) = a + b/x$ (as forced by real-analytic preservation of $\lociA$ and $\lociB$
+  \cite{louderback2026a}) and has translation field in $\sltwo$, i.e.,
+  $1/\Phi'(x) = \alpha + \beta x + \gamma x^2$ for all $x > 0$. Then $a = 0$ or $b = 0$: the
+  induced law is either $\times$ or $+$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) is a direct polynomial identity. For (ii), multiplying
+$(a + b/x)(\alpha + \beta x + \gamma x^2) = 1$ by $x > 0$ yields the polynomial identity
+\[
+  a\gamma x^3 + (a\beta + b\gamma)x^2 + (a\alpha + b\beta - 1)x + b\alpha = 0
+\]
+for all $x > 0$. Hence all four coefficients vanish:
+\[
+  a\gamma = 0, \qquad a\beta + b\gamma = 0, \qquad a\alpha + b\beta = 1, \qquad b\alpha = 0.
+\]
+If $a \neq 0$ and $b \neq 0$, then $a\gamma = 0 \implies \gamma = 0$, $b\alpha = 0 \implies
+\alpha = 0$, and $a\beta + b\gamma = 0 \implies \beta = 0$, contradicting
+$a\alpha + b\beta = 1$. Therefore $a = 0$ or $b = 0$.
+\end{proof}
+
+By contrast, requiring the single identity $2 \circ 2 = 4$ imposes no constraint whatsoever on
+the slice $s$: it is purely an additive gauge normalization of $\Phi$.
+
+% Source: ROUND5_FINDINGS.md Secs. 12, 15; Lean: GeneratorSurface.lean, RankProjective.lean.
+\begin{proposition}[Single-point degeneracy is pure gauge]\label{prop:aff-gauge}
+\mbox{}
+\begin{enumerate}[label=(\roman*)]
+\item For every function $\Phi : \Rpos \to \R$, there is a unique additive constant $C \in \R$
+  such that $\widetilde{\Phi} := \Phi + C$ satisfies $\widetilde{\Phi}(4) = 2\widetilde{\Phi}(2)$,
+  namely $C = \Phi(4) - 2\Phi(2)$. Hence if $\Phi$ is injective, $2 \oplus_{\widetilde{\Phi}} 2 = 4$.
+\item On the $\affone$ ($s = -1$) slice, define for $t \in (0,1)$ and identity parameter
+  $e > 0$ the affine group law
+  \[
+    a \circ_{t,e} b := \frac{\bigl((1-t)+ta\bigr)\bigl((1-t)+tb\bigr)
+                             / \bigl((1-t)+te\bigr) - (1-t)}{t}.
+  \]
+  Choosing $e(t) := 4t/(1+3t)$ enforces $2 \circ_{t,e(t)} 2 = 4$ for every $t > 0$, yet misses
+  the remainder of $\lociA$: at $(3, \tfrac{3}{2}) \in \lociA$, one has
+  $3 \circ_{t,e(t)} \tfrac{3}{2} \neq \tfrac{9}{2}$ for every $t \in (0,1)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The equation $\Phi(4) + C = 2(\Phi(2) + C)$ is linear in $C$ with unique solution
+$C = \Phi(4) - 2\Phi(2)$.
+
+(ii) Setting $e = 4t/(1+3t)$ gives
+$(1-t) + te = \frac{(1-t)(1+3t) + 4t^2}{1+3t} = \frac{(1+t)^2}{1+3t}$.
+At $a = b = 2$, $(1-t) + 2t = 1+t$, so
+\[
+  2 \circ_{t,e(t)} 2 = \frac{(1+t)^2 \cdot \frac{1+3t}{(1+t)^2} - (1-t)}{t}
+                     = \frac{4t}{t} = 4.
+\]
+At $a = 3$ and $b = 3/2$, we have $(1-t)+3t = 1+2t$ and $(1-t)+\tfrac{3}{2}t = 1+\tfrac{t}{2}$.
+If $3 \circ_{t,e(t)} \tfrac{3}{2} = \tfrac{9}{2}$, clearing denominators gives
+\[
+  (1+2t)\bigl(1+\tfrac{t}{2}\bigr)(1+3t) = \bigl(1 + \tfrac{7}{2}t\bigr)(1+t)^2.
+\]
+Expanding both sides gives $(1 + \tfrac{11}{2}t + \tfrac{17}{2}t^2 + 3t^3)
+= (1 + \tfrac{11}{2}t + 8t^2 + \tfrac{7}{2}t^3)$, hence $\tfrac{1}{2}t^2(1-t) = 0$, impossible
+for $t \in (0,1)$.
+\end{proof}
+
+We also record the algebraic obstruction that caps any $\sltwo$ system at rank~2, together with
+the homographic law and expansivity lemmas behind the projective no-go.
+
+% Source: ROUND5_FINDINGS.md Secs. 3, 12; Lean: RankProjective.lean.
+\begin{proposition}[$\sltwo$ laws, rank-2 ceiling, and expansivity]\label{prop:sl2-ceiling}
+\mbox{}
+\begin{enumerate}[label=(\roman*)]
+\item \emph{(Homographic group laws)} For $b, c \in \R$, the law
+  $F_{b,c}(t,u) := (t + u + btu)/(1 - ctu)$ is associative wherever all denominators are
+  nonzero.
+\item \emph{(Rank-2 ceiling)} The squaring map $x \mapsto x^2$ is not a M\"obius
+  transformation on $\Rpos$: there are no $a,b,c,d \in \R$ with $ad - bc \neq 0$ such that
+  $x^2(cx+d) = ax+b$ for all $x > 0$. Consequently, no Lie-preserving system whose slot maps
+  lie in $\mathrm{PGL}_2(\R)$ can extend to a rank-3 law satisfying $H(a,2) = a^2$.
+\item \emph{(Expansivity separation)} If an operation $\oplus$ on $\Rpos$ is weakly expansive
+  ($a \le a \oplus b$ for all $a,b > 0$), then it cannot equal $ab/e$ for any $e > 0$. Moreover,
+  weak expansivity passes to pointwise limits of operations on $\Rpos$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Direct algebraic expansion gives
+\[
+  F_{b,c}(F_{b,c}(t,u),v)
+  = \frac{t + u + v + b(tu + uv + vt) + (b^2 + c)tuv}{1 - c(tu + uv + vt) - bctuv}
+  = F_{b,c}(t, F_{b,c}(u,v)).
+\]
+(ii) If $cx^3 + dx^2 - ax - b = 0$ for all $x > 0$, evaluating at $x=1,2,3,4$ (or comparing
+polynomial coefficients) forces $c = d = a = b = 0$, contradicting $ad - bc \neq 0$.
+
+(iii) If $a \oplus b = ab/e$, evaluating at $a = e$, $b = e/2$ gives $e \le e/2$, a
+contradiction since $e > 0$. Preservation under pointwise limits is immediate from closure of
+$[a,\infty)$ in $\R$.
+\end{proof}
+
+On the self-dual Box--Cox slice $s = 0$, the vector fields $x^q \partial_x$ are monomial, and
+finite-dimensional Lie closure occurs along explicit reflection triples.
+
+% Source: ROUND5_FINDINGS.md Sec. 15; Lean: GeneratorSurface.lean.
+\begin{proposition}[Box--Cox $\sltwo$ triples]\label{prop:boxcox-triple}
+For any $a \in \R$, the three monomial vector fields $x^a \partial_x$, $x \partial_x$, and
+$x^{2-a}\partial_x$ on $\Rpos$ close under the Lie bracket as a copy of $\sltwo$ (for
+$a \neq 1$). In particular, the triple $\{0,1,2\}$ on the $s=0$ slice corresponds to addition,
+multiplication, and parallel sum $(a^{-1}+b^{-1})^{-1}$.
+\end{proposition}
+
+\begin{proof}
+Using $[x^u \partial_x, x^v \partial_x] = (v-u)x^{u+v-1}\partial_x$, the three pairwise
+bracket exponents are $a + (2-a) - 1 = 1$, $a + 1 - 1 = a$, and $(2-a) + 1 - 1 = 2 - a$,
+closing on $\operatorname{span}\{x^a\partial_x, x\partial_x, x^{2-a}\partial_x\}$. At $a=0$,
+$\Phi'_{0,0}=1$ gives $+$, $\Phi'_{0,1}=x^{-1}$ gives $\times$, and $\Phi'_{0,2}=x^{-2}$
+integrates to $-1/x$, whose transported addition is $(a^{-1}+b^{-1})^{-1}$.
+\end{proof}
+
+Section~\ref{sec:lie} upgrades Propositions~\ref{prop:aff-gauge}--\ref{prop:boxcox-triple}
+to a complete Lie-algebraic classification: the fixed-carrier Projective No-Go Theorem
+explaining how the $s = -1$ affine path escapes via carrier enlargement
+(Theorem~\ref{thm:projective-nogo}), the exact pairwise Lie algebras of Construction A
+(Theorem~\ref{thm:lie-construction-a}), and the global pairwise classification across the
+entire $(s,q)$ surface (Theorem~\ref{thm:lie-surface-global}).
+
+\begin{remark}[Role of the off-carrier zero $x = -q/(1-q)$]\label{rem:omega-zero}
+For Construction A ($s=1$, $q \in (0,1)$), the differential $\omega_q = ((1-q) + q/x)\,dx$
+vanishes at $x = -q/(1-q) < 0$, off the carrier $\Rpos$, which is equivalently a pole of the
+translation field $V_q = \frac{x}{(1-q)x+q}\partial_x$. Following the adversarial check in the
+project notes, we keep the scope of this point exact. What the off-carrier zero \emph{genuinely}
+governs is: (a) bijectivity on $\Rpos$, since the zero crosses onto $\Rpos$ iff
+$q \notin [0,1]$ (Proposition~\ref{prop:hilbert-pick}(iii)); (b) together with the $x=0$ end,
+the self-adjointness boundary of the rank-$q$ momentum operator
+(Remark~\ref{rem:hilbert-deficiency}); and (c) the finite branch point of inverses up to rank~4.
+By contrast, on $\mathbb{P}^1$ a differential $\omega_q$ in this pencil has a zero off
+$\{0,\infty\}$ simply iff $q \notin \{0,1\}$, so citing it for Lie non-finiteness or
+non-distributivity adds no mechanism beyond $q \notin \{0,1\}$ itself; moreover, on cuspidal
+pencils an $\omega$-zero persists without blocking algebraicity, and in $p$-adic extensions
+beyond $\Q_p$ the naive pole criterion fails.
+\end{remark}
+
+\subsection{The ambient incomplete-beta / Schwarz--Christoffel family}
+
+Zooming out one parameter further embeds the entire $(s,q)$ surface as a distinguished boundary
+edge of a three-parameter classical differential family.\footnote{Certified in Lean~4 in
+\lean{Hyperops.Groups.AmbientFamily}; see Table~\ref{tab:lean}.}
+
+% Source: ROUND5_FINDINGS.md Round 6 (Larger structure); Lean: AmbientFamily.lean.
+\begin{theorem}[Incomplete-beta embedding and the $\beta = 0$ cusp edge]\label{thm:ambient-beta}
+For $s \neq 0$, $\beta \in \R$, and $q \in (0,1)$, set
+\[
+  A(s,q,x) := (1-q) + q x^{-s}, \qquad
+  W_{s,q}(x) := \frac{q}{q + (1-q)x^s} \qquad (x > 0),
+\]
+(here $W_{s,q}$ is a rational coordinate, distinct from Lambert $\W$), and consider the extended
+generator derivative $\Phi'_{s,\beta,q}(x) := A(s,q,x)^{1/s - \beta}$.
+\begin{enumerate}[label=(\roman*)]
+\item For all $x > 0$, $W_{s,q}(x)\,A(s,q,x) = q x^{-s}$ and
+  $(1 - W_{s,q}(x))\,A(s,q,x) = 1 - q$.
+\item Setting $\alpha := -1/s$, we have the algebraic identity
+  \[
+    W_{s,q}(x)^{\alpha}\bigl(1 - W_{s,q}(x)\bigr)^{\beta}\,x^{-1}
+    = q^{\alpha}(1-q)^{\beta}\,A(s,q,x)^{1/s - \beta},
+  \]
+  and consequently the differential identity
+  \begin{equation}\label{eq:beta-diff}
+    \Phi'_{s,\beta,q}(x)\,dx
+    = -\frac{q^{1/s}(1-q)^{-\beta}}{s}\,W^{\alpha - 1}(1-W)^{\beta - 1}\,dW,
+  \end{equation}
+  so $\Phi_{s,\beta,q}$ is an incomplete beta function (a Schwarz--Christoffel map onto a
+  Euclidean triangle of angles $(\alpha, \beta, 1-\alpha-\beta)\pi$).
+\item At $q = 0$, $\Phi'_{s,\beta,0}(x) = 1$ (giving $+$) for every $s \neq 0$ and $\beta \in \R$.
+  At $q = 1$, $\Phi'_{s,\beta,1}(x) = x^{s\beta - 1}$, which equals the $\times$ generator
+  $x^{-1}$ for all $x > 0$ if and only if $\beta = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $A(s,q,x)\,x^s = (1-q)x^s + q$, dividing by $q + (1-q)x^s > 0$ yields
+$W_{s,q}(x)\,A(s,q,x) = q x^{-s}$. Subtracting this from $A(s,q,x) = (1-q) + q x^{-s}$ gives
+$(1 - W_{s,q}(x))\,A(s,q,x) = 1 - q$.
+
+(ii) By (i), $W_{s,q} = q x^{-s}/A$ and $1 - W_{s,q} = (1-q)/A$ (all quantities positive).
+Raising to $\alpha = -1/s$ and $\beta$ and multiplying by $x^{-1}$ gives
+\[
+  W_{s,q}^{\alpha}(1 - W_{s,q})^{\beta} x^{-1}
+  = \frac{q^{-1/s} x^{(-s)(-1/s)}}{A^{-1/s}} \cdot \frac{(1-q)^{\beta}}{A^{\beta}} \cdot x^{-1}
+  = q^{-1/s}(1-q)^{\beta} A^{1/s - \beta}.
+\]
+Differentiating $W = q/(q + (1-q)x^s)$ yields
+\[
+  \frac{dW}{dx} = -\frac{q(1-q) s x^{s-1}}{(q+(1-q)x^s)^2} = -\frac{s}{x}\,W(1-W),
+\]
+so $dx/x = -dW/(s W(1-W))$. Substituting this into the algebraic identity produces
+\eqref{eq:beta-diff}.
+
+(iii) At $q = 0$, $A(s,0,x) = 1$, so $A(s,0,x)^{1/s - \beta} = 1$. At $q = 1$,
+$A(s,1,x)^{1/s - \beta} = (x^{-s})^{1/s - \beta} = x^{s\beta - 1}$. If $x^{s\beta - 1} = x^{-1}$
+for all $x > 0$, evaluating at $x = 2$ and taking logarithms gives $(s\beta - 1)\ln 2 = -\ln 2$,
+hence $s\beta = 0$, and therefore $\beta = 0$ since $s \neq 0$. The converse is immediate.
+\end{proof}
+
+Thus the two endpoint normalizations ($+$ at $q=0$ and $\times$ at $q=1$) cut out precisely
+the cusp edge $\beta = 0$ (the $(s,q)$ surface) inside the incomplete-beta Schwarz--Christoffel
+moduli space.
+
+\subsection{Cross-interpolation, Kubo--Ando duality, and the \texorpdfstring{$3$}{3}-jet obstruction}
+
+Writing $G_{1,q}(x) := (1-q) + q/x$, $G_{0,q}(x) := x^{-q}$, and
+$G_{-1,q}(x) := 1/((1-q)+qx)$ for the three distinguished slices, one may ask whether
+cross-interpolating them via arithmetic ($A$), geometric ($G$), or harmonic ($H$) means stays
+inside the $(s,q)$ surface. It does not in general, though exact duality identities hold at
+equal weights and along the Kubo--Ando dual pairing $(s,q) \leftrightarrow (-s,1-q)$.\footnote{Certified
+in Lean~4 in \lean{Hyperops.Groups.CrossInterpolation}; see Table~\ref{tab:lean}.}
+
+% Source: ROUND5_FINDINGS.md Round 6 (Cross-interpolation); Lean: CrossInterpolation.lean.
+\begin{proposition}[Cross-interpolation identities and $3$-jet obstruction]\label{prop:cross-interp}
+\mbox{}
+\begin{enumerate}[label=(\roman*)]
+\item \emph{(Kubo--Ando dual pairing)} For all $q \in [0,1]$ and $x > 0$,
+  \[
+    G_{1,q}(x)\,G_{-1,1-q}(x)\,x = 1, \qquad
+    \sqrt{G_{1,q}(x)\,G_{-1,1-q}(x)} = G_{0,1/2}(x).
+  \]
+\item \emph{(Weighted A--H invariance and AHM limit)} For all $a,b > 0$ and $\lambda \in [0,1]$,
+  \[
+    \bigl((1-\lambda)a + \lambda b\bigr)\,\frac{1}{\lambda/a + (1-\lambda)/b} = ab.
+  \]
+  In particular, if the arithmetic--harmonic mean iterates $(a_n,h_n)$ (which preserve
+  $a_n h_n = P$) both converge to $L$, then $L^2 = P$.
+\item \emph{(Equal-weight slice words at $q = \tfrac{1}{2}$)} Writing $A(u,v) = (u+v)/2$,
+  $G(u,v) = \sqrt{uv}$, and $H(u,v) = 2uv/(u+v)$:
+  \begin{itemize}
+  \item For $a,b > 0$, $M_{1/2}(a^2,b^2) = A(A(a^2,b^2), G(a^2,b^2))$,
+    $M_{-1/2}(a^2,b^2) = H(H(a^2,b^2), G(a^2,b^2))$, and inversion $y \mapsto P/y$ exchanges
+    $A$ and $H$ while fixing $G$.
+  \item At $q = \tfrac{1}{2}$ with $x^{-1} = w^4$ ($w > 0$), the depth-$3$ word satisfies
+    \[
+      A\Bigl(G\bigl(G_1, A(G_0, G_{-1})\bigr),\ A\bigl(G_0, A(G_1, G_0)\bigr)\Bigr)
+      = \left(\frac{1+w}{2}\right)^{\!4} = M_{1/4}(1,w^4),
+    \]
+    and $H(A(G_1,G_0), A(G_0,G_{-1})) = G_0$.
+  \end{itemize}
+\item \emph{($3$-jet affine lemma)} Let $f(u) = 1 + c u + f_2 u^2 + f_3 u^3$ and
+  $g(u) = 1 + c u + g_2 u^2 + g_3 u^3$ be two germs sharing the same $1$-jet, and let
+  $m(u) = 1 + c u + \tfrac{f_2+g_2}{2}u^2 + \tfrac{f_3+g_3}{2}u^3$ be their arithmetic mean.
+  Then
+  \begin{align*}
+    m^2 - fg &= \frac{u^4}{4}\bigl((f_2-g_2) + (f_3-g_3)u\bigr)^2, \\
+    m(f+g) - 2fg &= \frac{u^4}{2}\bigl((f_2-g_2) + (f_3-g_3)u\bigr)^2.
+  \end{align*}
+  Hence the arithmetic, geometric, and harmonic means of two germs with a common $1$-jet agree
+  through order $u^3$, so their $3$-jets lie on the affine chord between $f$ and $g$, preventing
+  closure of the nonlinear $3$-jet curve of the $(s,q)$ surface under cross-interpolation.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Direct multiplication:
+$((1-q) + q/x)\cdot (q + (1-q)x)^{-1} \cdot x = \frac{(1-q)x + q}{q + (1-q)x} = 1$.
+
+(ii) Since $\lambda/a + (1-\lambda)/b = ((1-\lambda)a + \lambda b)/(ab)$, the reciprocal
+multiplied by $(1-\lambda)a + \lambda b$ equals $ab$. Taking $n \to \infty$ in $a_n h_n = P$
+by continuity of multiplication yields $L^2 = P$.
+
+(iii) Setting $A = (a^2+b^2)/2$ and $G = ab$, we have $((a+b)/2)^2 = (A+G)/2$, and similarly
+\[
+  \frac{1}{((a^{-1}+b^{-1})/2)^2}
+  = \frac{4 a^2 b^2}{(a+b)^2}
+  = \frac{2 \cdot \frac{2a^2 b^2}{a^2+b^2} \cdot ab}{\frac{2a^2 b^2}{a^2+b^2} + ab}.
+\]
+Inversion $y \mapsto P/y$ sends $(a+b)/2$ to $2P/(a+b) = 2(P/a)(P/b)/(P/a + P/b)$.
+For the depth-$3$ word at $q=\tfrac{1}{2}$ with $G_1 = (1+w^4)/2$, $G_0 = w^2$,
+$G_{-1} = 2w^4/(1+w^4)$, we compute
+\[
+  A(G_0, G_{-1}) = \frac{w^2(1+w^2)^2}{2(1+w^4)}, \qquad
+  G(G_1, A(G_0,G_{-1})) = \frac{w(1+w^2)}{2},
+\]
+and $A(G_0, A(G_1,G_0)) = (1 + 6w^2 + w^4)/8$, whose arithmetic mean is
+$\tfrac{1}{16}(1 + 4w + 6w^2 + 4w^3 + w^4) = ((1+w)/2)^4$.
+Similarly, with $v = w^2$, $G_1 = (1+w^2)/2$, $G_0 = w$, $G_{-1} = 2w^2/(1+w^2)$, we have
+$a := A(G_1,G_0) = (1+w)^2/4$ and $b := A(G_0,G_{-1}) = w(1+w)^2/(2(1+w^2))$, giving
+$2ab/(a+b) = w = G_0$.
+
+(iv) Write $f = m + \Delta$ and $g = m - \Delta$ where
+$\Delta = \tfrac{u^2}{2}((f_2-g_2) + (f_3-g_3)u)$. Then $m^2 - fg = \Delta^2$ and
+$m(f+g) - 2fg = 2m^2 - 2(m^2 - \Delta^2) = 2\Delta^2$, giving both identities immediately.
+\end{proof}
+
+\subsection{The Stieltjes/Thorin mixture representation on \texorpdfstring{$|s| \le 1$}{|s| <= 1}}
+
+On the strip $|s| \le 1$, the generator derivative $\Phisq'(x)$ admits a probabilistic
+interpretation as a random mixture of $\sltwo$ ($s=-1$) generators. As recorded by the
+project's referee pass, this integral representation is a known consequence of the
+Kubo--Ando / Hansen theory of operator-monotone weighted power means \cite{kuboando1980} and,
+for $-1 < s < 0$, of James's Lamperti / Markov--Krein representation \cite{james2010}; what
+the present framework adds is the dictionary reading the mixing variable $B$ as a random rank
+parameter. We first prove the elementary algebraic cores certified in Lean~4.\footnote{Certified
+in Lean~4 in \lean{Hyperops.StatThread}; see Table~\ref{tab:lean}.}
+
+% Source: ROUND5_FINDINGS.md Sec. 18; Lean: StatThread.lean.
+\begin{proposition}[Algebraic cores of the probability dictionary]\label{prop:mixture-cores}
+\mbox{}
+\begin{enumerate}[label=(\roman*)]
+\item \emph{(Mixing variance)} Any random variable $B$ with moments $m_1 = q$ and
+  $m_2 = q(1 + s + q(1-s))/2$ has variance $\operatorname{Var}(B) = (1+s)q(1-q)/2$.
+\item \emph{(Exact binomial mixture at $s = 1/2$)} For $y = x^{-1/2} > 0$,
+  $\Phi'_{1/2,q}(x) = ((1-q)+q x^{-1/2})^2 = (1-q)^2 + 2q(1-q)x^{-1/2} + q^2 x^{-1}$.
+\item \emph{(Shifted Gamma cumulant function)} For $q \in (0,1)$ and $\theta < 1$,
+  $\Phiq(1-\theta) = (1-q) - K_q(\theta)$, where $K_q(\theta) = (1-q)\theta - q\ln(1-\theta)$
+  is the cumulant generating function of $(1-q) + \mathrm{Gamma}(q,1)$.
+\item \emph{(Poisson Galton--Watson total progeny)} If $T(u) > 0$ satisfies the total-progeny
+  functional equation $\ln T = \ln u + \lambda(T-1)$ and $q(1-\lambda) = 1$, then
+  $\Phiq(T(u)) = q\ln u + \Phiq(1)$, so $T(u_1 u_2)$ is the identity-$1$ rank-$q$ sum of
+  $T(u_1)$ and $T(u_2)$:
+  $\Phiq(T(u_1 u_2)) = \Phiq(T(u_1)) + \Phiq(T(u_2)) - (1-q)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $q(1+s+q(1-s))/2 - q^2 = \tfrac{1}{2}q(1+s + q - qs - 2q) = \tfrac{1}{2}(1+s)q(1-q)$.
+(ii) Expand $((1-q)+qy)^2$ and substitute $y^2 = 1/x$.
+(iii) $(1-q)(1-\theta) + q\ln(1-\theta) = (1-q) - ((1-q)\theta - q\ln(1-\theta))$.
+(iv) Multiply $\ln T - \ln u - \lambda(T-1) = 0$ by $q$ and use $q\lambda = q - 1$:
+$(1-q)T + q\ln T = q\ln u + (1-q) = q\ln u + \Phiq(1)$. Applying this to $u_1$, $u_2$, and
+$u_1 u_2$ and using $\ln(u_1 u_2) = \ln u_1 + \ln u_2$ gives the homomorphism identity.
+\end{proof}
+
+% Source: ROUND5_FINDINGS.md Sec. 18 & Referee pass (Kubo-Ando 1980, James 2010).
+\begin{theorem}[Stieltjes/Thorin random-rank mixture representation, {\cite{kuboando1980,james2010}}]\label{thm:mixture-rep}
+For $q \in (0,1)$, there exists a probability measure $\nu_{s,q}$ on $[0,1]$ such that
+\begin{equation}\label{eq:mixture-rep}
+  \Phisq'(x) = \E_{B \sim \nu_{s,q}}\!\left[\frac{1}{(1-B) + Bx}\right] \qquad (x > 0)
+\end{equation}
+if and only if $|s| \le 1$. When $|s| \le 1$, $\nu_{s,q}$ has mean $q$ and variance
+$(1+s)q(1-q)/2$, with distinguished slices:
+\begin{itemize}
+\item $s = 1$ (Construction A): $B \sim \mathrm{Bernoulli}(q)$ (atoms at $0$ and $1$);
+\item $s = 0$ (Box--Cox): $B \sim \mathrm{Beta}(q, 1-q)$;
+\item $s = -1$ ($\sltwo$): $B = q$ deterministically;
+\item $-1 < s < 0$: $B$ is a Poisson--Dirichlet linear-functional law with discount $-s$
+  \cite{james2010}.
+\end{itemize}
+\end{theorem}
+
+% TODO: import full proof from external notebook (stats_thread.md & larger_structure.md:
+% Stieltjes inversion verifying |s| <= 1 necessity/sufficiency and extension to the wedge
+% |s| <= 1, 0 <= 1 - s*beta <= 1 in the ambient beta family of Theorem~\ref{thm:ambient-beta}).
+\begin{remark}
+In the extended beta-differential family of Theorem~\ref{thm:ambient-beta}, the Stieltjes
+representation extends to the wedge $|s| \le 1$, $0 \le 1 - s\beta \le 1$; the complete
+Stieltjes-inversion derivation resides in the external working notebook and is marked for
+import. Notice that the band $|s| \le 1$ is simultaneously the operator-monotone region for
+weighted power means \cite{kuboando1980}.
+\end{remark}

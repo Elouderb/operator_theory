@@ -1,0 +1,201 @@
+% !TEX program = pdflatex
+% !TEX encoding = ASCII
+%
+% Paper 13: Higher-Order 5D and 7D Jet Self-Encodings, Operator Collapse
+% Dynamics, and Heterogeneous Coordinate Systems on the 5D Master Space
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; do not redefine in section files) ----------
+% -- inherited from Papers 1-12 (house style) --
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Rnn}{\mathbb{R}_{\ge 0}}
+\newcommand{\Abb}{\mathbb{A}}
+\newcommand{\Bbbset}{\mathbb{B}}
+\newcommand{\Dbb}{\mathbb{D}}
+\newcommand{\Fbb}{\mathbb{F}}
+\newcommand{\Ftwo}{\mathbb{F}_2}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Hbb}{\mathbb{H}}
+\newcommand{\Jbb}{\mathbb{J}}
+\newcommand{\Obb}{\mathbb{O}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Sbb}{\mathbb{S}}
+\newcommand{\Tbb}{\mathbb{T}}
+\newcommand{\Phiq}{\Phi_q}
+\newcommand{\Aq}{A_q}
+\newcommand{\Mq}{M_q}
+\newcommand{\Tq}{T_q}
+\newcommand{\W}{W}
+\newcommand{\Om}{\Omega}
+\newcommand{\lociA}{\mathcal{L}_1}
+\newcommand{\lociB}{\mathcal{L}_2}
+\newcommand{\loci}{\mathcal{L}}
+\newcommand{\Phis}{\Phi_s}
+\newcommand{\Phisq}{\Phi_{s,q}}
+\newcommand{\As}{A_s}
+\newcommand{\Ms}{M_s}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lean}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\code}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\ep}[1]{\textup{[#1]}}
+
+% -- calligraphic letters --
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Jcal}{\mathcal{J}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Ncal}{\mathcal{N}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Qcal}{\mathcal{Q}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Ucal}{\mathcal{U}}
+\newcommand{\Vcal}{\mathcal{V}}
+\newcommand{\Wcal}{\mathcal{W}}
+\newcommand{\Mfive}{\mathcal{M}_5}
+\newcommand{\Mfiveamb}{\mathcal{M}_5^{\mathrm{amb}}}
+\newcommand{\Msixmod}{\mathcal{M}_6^{\mathrm{mod}}}
+
+% -- operators and functions --
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\Alg}{\operatorname{Alg}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\CR}{\operatorname{CR}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\Bern}{\mathrm{Bern}}
+\newcommand{\lse}{\mathrm{lse}}
+\newcommand{\Thr}{\mathrm{Thr}}
+\newcommand{\Maj}{\mathrm{Majority}}
+\newcommand{\OR}{\mathrm{OR}}
+\newcommand{\AND}{\mathrm{AND}}
+\newcommand{\XOR}{\mathrm{XOR}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\bi}{\mathbf{i}}
+\newcommand{\bj}{\mathbf{j}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bh}{\mathbf{h}}
+
+% -- Paper 13 specific macros --
+\newcommand{\Dosc}[1]{\mathbb{D}_{(#1)}}
+\newcommand{\DoscC}[1]{\mathbb{D}_{(#1)}^{\mathbb{C}}}
+\newcommand{\JbbC}{\mathbb{J}_n^{\mathbb{C}}}
+\newcommand{\Hfour}{\mathcal{H}_4}
+\newcommand{\Sigtr}{\Sigma_7^{\mathrm{tr}}}
+\newcommand{\Sigfive}{\Sigma_5^{(-1)}}
+\newcommand{\Rtw}{R_{\mathrm{TW}}}
+\newcommand{\cReeb}{c_{\mathrm{Reeb}}}
+\newcommand{\Dtr}{D_{\mathrm{tr}}}
+\newcommand{\hcrit}{h_{\mathrm{crit}}}
+\newcommand{\reff}{r_{\mathrm{eff}}}
+\newcommand{\qeff}{q_{\mathrm{eff}}}
+\newcommand{\ueff}{u_{\mathrm{eff}}}
+\newcommand{\yfold}{y_{\mathrm{fold}}}
+\newcommand{\ufold}{u_{\mathrm{fold}}}
+\newcommand{\rfold}{r_{\mathrm{fold}}}
+\newcommand{\rpole}{r_{\mathrm{pole}}}
+\newcommand{\rmax}{r_{\max}}
+\newcommand{\rmin}{r_{\min}}
+\newcommand{\Ccusp}{C_{\mathrm{cusp}}}
+\newcommand{\Rpinch}{\mathcal{R}_{\mathrm{pinch}}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\begin{document}
+
+\title[Higher-order 5D/7D jets, operator collapse, and heterogeneous domains]{Higher-Order 5D and 7D Jet Self-Encodings, Operator Collapse Dynamics, and Heterogeneous Coordinate Systems on the 5D Master Space}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+% MSC 2020:
+% Primary 39B22 (functional equations for real functions);
+% Secondary 58A20 (jets in global analysis), 32V05 (CR structures, CR operators),
+% 53D10 (contact manifolds), 37J39 (Hamiltonian/Reeb dynamics),
+% 26A33 (fractional derivatives and integrals), 33E05 (elliptic functions and integrals),
+% 11J81 (transcendence proofs), 06E30 (Boolean functions),
+% 13B25 (polynomials over commutative rings), 68V20 (formalization of mathematics).
+\subjclass[2020]{Primary 39B22; Secondary 58A20, 32V05, 53D10, 37J39, 26A33, 33E05, 11J81, 06E30, 13B25, 68V20}
+\keywords{5D elliptic master space, 6D modular bundle, higher-order jet bundles, osculating Weil algebras, Faa di Bruno obstruction, Brouwer dimension rigidity, rank-absorption self-encoding, Lie--Trotter renormalization, Martinet contact walls, Mittag--Leffler fractional derivatives, 7D CR manifolds, Tanaka--Webster torsion, weighted algebraic projection, closed Reeb orbits, 3D Legendrians, operator collapse dynamics, Lambert-W fold overhang, 2-to-1 hyperoperation pairing, strip-transfer groupoid, elliptic 2-torsion collapse, heterogeneous coordinate algebras, hyperdual threshold circuits, complex pinch radar, Lean 4 formalization}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/intro}
+
+\part*{Part I. Higher-Order Jet Bundles and Self-Encoding Maps (5D Real and 7D CR)}
+\addcontentsline{toc}{part}{Part I. Higher-Order Jet Bundles and Self-Encoding Maps (5D Real and 7D CR)}
+\input{sections/jet_5d}
+\input{sections/jet_7d_cr}
+
+\part*{Part II. Operator Collapse Dynamics, Heterogeneous Coordinates, and Formal Verification}
+\addcontentsline{toc}{part}{Part II. Operator Collapse Dynamics, Heterogeneous Coordinates, and Formal Verification}
+\input{sections/operator_collapse}
+\input{sections/heterogeneous_domains}
+\input{sections/formal_open}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

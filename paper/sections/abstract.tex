@@ -1,14 +1,29 @@
-% Sources: checkpoint sec.0, sec.22.1, sec.91-93; review_2026-08-25.md sec.2-sec.5;
-% theorems/characterization.md sec.0; theorems/no_go.md sec.0, sec.8; lean/STATUS.md.
-A generator $\Phi$ on $\Rpos$ interpolates $+$ to $\times$ and $\times$ to $\wedge$ through 
-$A_\Phi(a,b) = \Phi^{-1}(\Phi(a)+\Phi(b))$ and $M_\Phi(a,b) = \Phi^{-1}(b\,\Phi(a))$, and the 
-identity $2+2 = 2\cdot2 = 2^{2} = 4$ propagates to every rank as soon as $\Phi$ satisfies two 
-conditional Cauchy equations, carried by the degeneracy loci $a+b = ab$ and $a^{b} = ab$. We prove 
-that a generator real-analytic on $\Rpos$ satisfying both lies in $\operatorname{span}\{x,\ln 
-x\}$, so the two loci select the pencil $\Phiq(x) = (1-q)x + q\ln x$, whose operations have Lambert-$\W$ closed forms. This is sharp: one locus alone admits $C^\infty$ 
-counterexamples and, under analyticity on the half-plane the locus occupies, a solution space in 
-bijection with $\ell^\infty$; full analyticity on $\Rpos$ is open. The second-locus equation we 
-solve completely. A Bohr--Mollerup-type theorem selects the scalar-action axiom under which no 
-such family is the orbit of a rank flow with a Lipschitz field; without it an explicit periodic 
-wobble is. Everything lives on $\Rpos$. The characterization and no-go theorems are 
-machine-checked in Lean~4.
+% Sources: checkpoint sec.0, sec.22.1; theorems/characterization.md;
+% ROUND5_FINDINGS.md sec.2 & Round 6; theorems/third_strip.md; theorems/third_strip_order.md;
+% theorems/higher_strip_locus.md; theorems/tetration_derivatives.md Part C;
+% theorems/pentation_concavity.md; lean/STATUS.md.
+A generator $\Phi$ on $\Rpos$ interpolates $+$ to $\times$ and $\times$ to $\wedge$ through
+$A_\Phi(a,b) = \Phi^{-1}(\Phi(a)+\Phi(b))$ and $M_\Phi(a,b) = \Phi^{-1}(b\,\Phi(a))$, and the
+identity $2+2 = 2\cdot2 = 2^{2} = 4$ propagates to every rank as soon as $\Phi$ satisfies two
+conditional Cauchy equations carried by the degeneracy loci $a+b = ab$ and $a^{b} = ab$. We prove
+that a generator real-analytic on $\Rpos$ satisfying both lies in $\operatorname{span}\{x,\ln x\}$,
+so the two loci select the linear pencil $\Phiq(x) = (1-q)x + q\ln x$, whose operations have
+Lambert-$\W$ closed forms and rational rank inverses. This characterization is sharp: one locus
+alone admits $C^\infty$ counterexamples and, under analyticity on the half-plane the locus
+occupies, a solution space in bijection with $\ell^\infty$; full real-analyticity on $\Rpos$ for
+the first locus alone remains open, while the second-locus equation is solved completely.
+
+We then extend the ladder from rank~$0$ through pentation. Below addition, no transport law
+iterates affinely to $+$, and among translation-iterated transport laws the invariant
+$2\,[0]\,2 = 4$ uniquely forces log-sum-exp in base $\sqrt{2}$, yielding Strip~$0\to 1$ as the
+$\exp(\cdot/h^*)$-conjugate of Strip~$1\to 2$. Above exponentiation, Koenigs linearization on the
+attracting regime $\eq < a < \aplus$ builds the regular third strip $\Tq$ (deforming exponentiation
+toward Szekeres tetration at rate $O(1-q)$ as $q\to 1^-$), which is selected by Koenigs-coordinate
+convexity, strictly concave for $1 < a < \aplus$, impossible to select by any finite-order
+convexity axiom in natural coordinates, and governed by an exact sign law relative to $a^h$.
+Iterating the height map $g_a = \Tq(a,\cdot)$ builds the fourth strip $T^{(4)}_q$ (deformed
+pentation) on all of $\R$ with bounded range $(p_0,p_1)$; in contrast to tetration, $T^{(4)}_q$ is
+never concave, and we prove it is a strictly increasing sigmoid with a unique inflection point.
+Rank-flow no-go theorems and Bohr--Mollerup wobble/factorial selection theory appear in a companion
+paper; the core algebraic, characterization, and order-theoretic results are machine-checked in
+Lean~4.

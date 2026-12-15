@@ -1,0 +1,105 @@
+\section{Formal verification ledger and open problems}\label{sec:formal-open}
+
+\subsection{Machine-checked Lean~4 certificates}
+
+Thirty-six core theorems of this paper---22 declarations in \lean{Hyperops.\allowbreak Groups.\allowbreak NonCommDegeneracy}, 4 KL-divergence declarations in \lean{Hyperops.\allowbreak Groups.\allowbreak StolarskyPsi}, and 10 key 5D-collapse declarations in \lean{Hyperops.\allowbreak Groups.\allowbreak Collapse5D}---are machine-checked in Lean~4 \cite{lean4} against Mathlib \cite{mathlib2020}, completely \lean{sorry}-free and depending exclusively on Lean's standard axioms (\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}), as verified via \lean{\#print axioms}. Tables~\ref{tab:lean-all} and~\ref{tab:lean-collapse5d} give the exact declaration-by-declaration correspondence and scope boundaries.
+
+\begin{table}[t]
+\centering
+\caption{Machine-checked Lean~4 declarations (\lean{sorry}-free, standard axioms only).}
+\label{tab:lean-all}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{4.25cm}p{1.85cm}p{5.5cm}@{}}
+\toprule
+Lean~4 declaration & Paper reference & Certified statement and exact scope \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Module \lean{Hyperops.Groups.NonCommDegeneracy} (22 public theorems)}} \\
+\lean{quat\_witness\_noncomm} & Thm.~\ref{thm:noncomm-locus}(iii) & $q_A q_B \neq q_B q_A$ for $q_A = \bi$, $q_B = -\frac{1}{2}\bi + \frac{\sqrt{3}}{2}\bj$ in $\Hbb$. \\
+\lean{quat\_witness\_off\_hyperbola} & Thm.~\ref{thm:noncomm-locus}(iii) & $q_A + q_B \neq q_A q_B$ (disjoint from $a+b=ab$). \\
+\lean{quat\_witness\_unit\_pure} & Thm.~\ref{thm:noncomm-locus}(iii) & $q_A, q_B, q_A+q_B$ are all unit pure imaginary quaternions. \\
+\lean{quat\_witness\_degeneracy} & Thm.~\ref{thm:noncomm-locus}(iii) & $\Phi_{\mathrm{Quat}}(q,q_A) + \Phi_{\mathrm{Quat}}(q,q_B) = \Phi_{\mathrm{Quat}}(q, q_A+q_B)$ for all $q \in \R$. \\
+\lean{quat\_cot\_witness} & Thm.~\ref{thm:noncomm-locus}(iii) & $\theta_1\cot\theta_1 + \theta_2\cot\theta_2 = w\cot w = 0$ at $\theta_1 = \theta_2 = w = \pi/2$. \\
+\lean{lt\_sinh\_of\_pos} & Thm.~\ref{thm:op-collapse}(iii) & $x < \sinh x$ for all $x > 0$. \\
+\lean{rcoth\_strictMono} & Thm.~\ref{thm:op-collapse}(iii) & $r \mapsto r\coth r$ is strictly increasing on $(0,\infty)$. \\
+\lean{coth\_strictAnti} & Thm.~\ref{thm:op-collapse}(iii) & $r \mapsto \coth r$ is strictly decreasing on $(0,\infty)$. \\
+\lean{spd2\_coth\_obstruction} & Thm.~\ref{thm:op-collapse}(iii) & $R\coth R < r_1\coth r_1 + r_2\coth r_2$ for $0 < R < r_1+r_2$. \\
+\lean{am\_gm\_eq\_one\_of\_prod\_\allowbreak eq\_one\_sum\_le} & Thm.~\ref{thm:op-collapse}(ii) & $\mu_i > 0$, $\prod\mu_i = 1$, $\sum\mu_i \le n \implies \forall i,\,\mu_i = 1$. \\
+\lean{spd\_eq\_one\_of\_det\_eq\_one\_trace\_le} & Thm.~\ref{thm:op-collapse}(ii) & $M \in \SPD_n(\R)$, $\det M = 1$, $\Tr M \le n \implies M = I$. \\
+\lean{op\_degeneracy\_det\_inv\_sum\_eq\_one} & Thm.~\ref{thm:op-collapse}(ii) & $\det(A+B) = \det A\det B \implies \det(A^{-1}+B^{-1}) = 1$. \\
+\lean{op\_degeneracy\_comm\_of\_gt} & Thm.~\ref{thm:op-collapse}(ii) & Given $\det(A^{-1}+B^{-1}) = 1$ and weak GT bound $\Tr(A^{-1}+B^{-1}) \le n$, proves $A^{-1}+B^{-1} = I$, $A+B = AB$, and $AB = BA$. \\
+\lean{posDef\_prod\_eigenvalue\_pos} & Thm.~\ref{thm:weyl-global-diffeo}(ii) & Every real eigenvalue of $PK$ ($P, K > 0$) is strictly positive. \\
+\lean{weyl\_jacobian\_factorization} & Thm.~\ref{thm:weyl-global-diffeo}(ii) & $L_Q((L_Q^{-1}-I)+M_A) = (I-L_Q) + L_Q M_A$ for $L_Q > 0$. \\
+\lean{inv\_sub\_one\_posSemidef} & Thm.~\ref{thm:weyl-global-diffeo}(ii) & $0 < L_Q \le I \implies L_Q^{-1}-I \ge 0$ via exact congruence identity. \\
+\lean{weyl\_rank\_spectrum\_pos} & Thm.~\ref{thm:weyl-global-diffeo}(ii) & Every real eigenvalue of $(I-L_Q) + L_Q M_A$ is $> 0$ for $0 < L_Q \le I$, $M_A > 0$. \\
+\lean{weyl\_rank\_no\_fold\_points} & Thm.~\ref{thm:weyl-global-diffeo}(ii) & Trivial kernel (zero fold points) of $(I-L_Q) + L_Q M_A$ on $0 < L_Q \le I$. \\
+\lean{pencil\_unital} & Thm.~\ref{thm:univ-pencil}(i) & Shared two-sided unit persists across $\star_q = (1-q)\star_0 + q\star_1$. \\
+\lean{pencil\_stationary\_iff} & Thm.~\ref{thm:univ-pencil}(ii) & For $q \neq 0$, $x\star_q y = x\star_0 y \iff x\star_1 y = x\star_0 y$. \\
+\lean{pencil\_assoc\_quadratic} & Thm.~\ref{thm:univ-pencil}(iii) & $[x,y,z]_q = (1-q)^2[x,y,z]_0 + q^2[x,y,z]_1 + q(1-q)\Mcal(x,y,z)$. \\
+\lean{octPencil\_half\_zero\_divisor} & Thm.~\ref{thm:div-transition}(ii) & $(\bi, r\bj) \neq 0$, $(-\frac{r}{2}\bi,\bj) \neq 0$, and $(\bi,r\bj)\star_{1/2}(-\frac{r}{2}\bi,\bj) = 0$ for all $r \in \R$. \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Module \lean{Hyperops.Groups.StolarskyPsi} (4 KL-divergence theorems)}} \\
+\lean{klBern\_nonneg} & Thm.~\ref{thm:kl-tangent}(i) & Gibbs' inequality $\DKL(\Bern(p)\|\Bern(q)) \ge 0$ on $(0,1)^2$. \\
+\lean{hasDerivAt\_log\_powerMeanDeriv\_s} & Thm.~\ref{thm:kl-tangent}(i) & $\partial_s\ln F_{s,q}(w) = s^{-2}\DKL(\Bern(p_{s,q}(w))\|\Bern(q))$ ($s \neq 0$). \\
+\lean{hasDerivAt\_powerMeanDeriv\_s} & Thm.~\ref{thm:kl-tangent}(i) & $\partial_s F_{s,q}(w) = F_{s,q}(w)\,s^{-2}\DKL(\Bern(p_{s,q}(w))\|\Bern(q))$ ($s \neq 0$). \\
+\lean{powerMeanDeriv\_s\_deriv\_nonneg} & Thm.~\ref{thm:kl-tangent}(i) & Nonnegativity $\partial_s F_{s,q}(w) \ge 0$ on $(0,1) \times \Rpos \times \R$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Machine-checked Lean~4 declarations in \lean{Hyperops.Groups.Collapse5D} (\lean{sorry}-free, standard axioms only).}
+\label{tab:lean-collapse5d}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{4.25cm}p{1.85cm}p{5.5cm}@{}}
+\toprule
+Lean~4 declaration & Paper reference & Certified statement and exact scope \\
+\midrule
+\lean{collapseMap\_bijective} & Thm.~\ref{thm:collapse-bijection}(i) & Exact strip bijection $(n,q) \mapsto n+q : \Z \times [0,1) \xrightarrow{\sim} \R$. \\
+\lean{fixedPhase\_embedding} & Thm.~\ref{thm:collapse-bijection}(ii) & Fixed-phase coset $r_n = n + q_0$ uniquely recovers $\lfloor r_n \rfloor = n$, $\{r_n\} = q_0$. \\
+\lean{r3\_left\_identity\_obstruction} & Thm.~\ref{thm:r3-obstruction}(i) & $L_s^{(3)}(1,n) = -(n-1) \neq 0 = R_s^{(3)}(1,n)$ for all $s \in \R$, $n \ge 2$. \\
+\lean{r3\_no\_regular\_clock\_C1} & Thm.~\ref{thm:r3-obstruction}(i) & No regular clock $(\lambda,\mu)$ ($\lambda \neq 0$) gives global $C^1$ gluing at $r = 3$. \\
+\lean{second\_deriv\_comp\_at\_inflection} & Thm.~\ref{thm:whitney-dichotomy}(i) & $(g \circ X)''(\omega_1) = g''(X(\omega_1))(X'(\omega_1))^2$ whenever $X''(\omega_1) = 0$. \\
+\lean{xi\_glued\_no\_inflection\_convex} & Thm.~\ref{thm:whitney-dichotomy}(i) & $g''(X(\omega_1)) > 0$, $X'(\omega_1) \neq 0$, $X''(\omega_1) = 0 \implies (g \circ X)''(\omega_1) > 0$. \\
+\lean{cuspCond\_unique\_root} & Thm.~\ref{thm:whitney-dichotomy}(ii) & For $c < 0$, unique root $q_{\mathrm{cusp}} = (1-c)^{-1} \in (0,1)$ with $(1-q)+qc > 0 \iff q < q_{\mathrm{cusp}}$. \\
+\lean{decoupled6D\_ne\_collapsed5D} & Thm.~\ref{thm:decoupled-6d-sep}(ii) & $H_{1,q,0}^{\mathrm{int}}(2,2) \neq H_1(q;2,2) = 4$ for every $q \in (0,1)$. \\
+\lean{clockCubic\_strictMonoOn} & Thm.~\ref{thm:smooth-clock}(ii) & Cubic smoothstep clock $3q^2 - 2q^3$ is strictly increasing on $[0,1]$. \\
+\lean{clockQuintic\_strictMonoOn} & Thm.~\ref{thm:smooth-clock}(ii) & Quintic smoothstep clock $10q^3 - 15q^4 + 6q^5$ is strictly increasing on $[0,1]$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Scope boundaries of formalization]
+The Lean~4 certificates in \lean{NonComm\allowbreak Degeneracy.lean} formalize the exact algebraic, matrix-cone, and real-analytic cores: \lean{op\_\allowbreak degeneracy\_\allowbreak comm\_\allowbreak of\_\allowbreak gt} takes the weak Golden--Thompson trace bound $\Tr(A^{-1}+B^{-1}) \le n$ as an explicit hypothesis and certifies the complete AM--GM/commutation deduction over $\R$; similarly, \lean{weyl\_\allowbreak rank\_\allowbreak spectrum\_\allowbreak pos} certifies the finite-dimensional real-symmetric positive-spectrum factorization $L_Q((L_Q^{-1}-I)+M_A)$, while Hadamard's global diffeomorphism step (Theorem~\ref{thm:weyl-global-diffeo}(iii)) is proved analytically in the text. In \lean{Collapse5D.lean}, alongside the ten indexed theorems in Table~\ref{tab:lean-collapse5d}, supporting lemmas certify the exact closed-form geometric sums \lean{R3\_\allowbreak closed\_\allowbreak general} and \lean{R3\_\allowbreak closed\_\allowbreak zero}, the $\Xi$-glued conjugacy \lean{xi\_\allowbreak glued\_\allowbreak conjugacy} and concave annihilation \lean{xi\_\allowbreak glued\_\allowbreak no\_\allowbreak inflection\_\allowbreak concave}, native inflection survival \lean{native\_\allowbreak elliptic\_\allowbreak inflection}, $C^1$ corner elimination \lean{hasDerivWithinAt\_\allowbreak reparam\_\allowbreak zero}, and the cubic-clock second-derivative sign flip \lean{cubic\_\allowbreak clock\_\allowbreak second\_\allowbreak deriv\_\allowbreak sign\_\allowbreak flip}. The elliptic Weierstrass series, Koenigs linearization, complex-analytic branch continuations, and computer-assisted symbolic ranks/Schur complements (Theorems~\ref{thm:cohom-rigid}(ii) and~\ref{thm:div-transition}(i)) are carried out in the text and verified independently in deterministic Python scripts.
+\end{remark}
+
+\subsection{Open problems}
+
+We close the eight-paper series with the principal open problems revealed by the 5D elliptic master space, its 6D decoupled lift, and its non-commutative, hypercomplex, and operator lifts.
+
+\begin{openproblem}[Global base-monotonicity and modular transcendence of $T_{\mathrm{cusp}}$]\label{openp:master-ell}
+In Theorem~\ref{thm:ell-tetration}, does global real-height base-monotonicity $\partial_a T_{s,r-3;\,\tau}^{\mathrm{ell}}(a,y) > 0$ hold across the entire subcritical regime $C < C_{\mathrm{cusp}}$ and separately on each smooth sheet $x_1(a), x_3(a)$ of the bistable regime $C > C_{\mathrm{cusp}}$? Furthermore, for the unique rhombic cusp modulus $T_{\mathrm{cusp}} = 0.3547298925\ldots$ solving $\eta_1 + \omega_1 e_1 = 0$ (Theorem~\ref{thm:rhombic-cusp}), is $j(\frac{1}{2}+iT_{\mathrm{cusp}})$ transcendental, and what modular structure governs the locus $E_2(\tau) + \frac{12\omega_1^2}{\pi^2}e_1(\tau) = 0$ in $\mathbb{H}$?
+\end{openproblem}
+
+\begin{openproblem}[Ergodic theory of compact-phase elliptic $\beta$-maps, $b$-contact walls, and smoothing the $r = 2$ seam]\label{openp:beta-seam}
+For $s < 0$ and non-integer $\beta = \frac{\omega_1}{L}\widetilde{\Phi}(a) > 1$ (Theorem~\ref{thm:compact-s1}(iii)), for which $(s,r,\tau,a)$ does the piecewise-smooth circle map $\bar{f}_{s,r-3;\,a}$ admit a unique absolutely continuous invariant probability measure, and how does its topological entropy vary across the $2$-torsion walls $q_2, q_3$ at $s = -1$? On $\Hcal_4 \subset \Mcal_5(\tau)$, does the piecewise 5D contact structure $(\Mcal_5(\tau), \alpha_5^{(k)})$ admit a canonical $b$-contact or folded-contact desingularization across the horizontal Martinet walls $\{r \in \Z\}$ (Theorem~\ref{thm:contact-5d}(iii)), and is there a canonical complex-analytic smoothing across the $r = 2$ symplectic seam (Theorem~\ref{thm:symplectic-seam}(iii)) preserving modular covariance?
+\end{openproblem}
+
+\begin{openproblem}[Global biquaternionic monodromy, $\lociB^{\Hbb}$, and global injectivity of $\Phi_q^L$]\label{openp:hypercomplex}
+For non-commuting $a,b \in \Hbb_-$ in Theorem~\ref{thm:biq-jordan}, is the full monodromy group of $A_q^{\C\otimes\Hbb}(a,b)$ around $\{q_k^\pm\} \cup \{q_{\mathrm{Jord}}^\pm\}$ isomorphic to the wreath product $(\mathrm{FSym}(\Z) \rtimes \Z) \wr C_2$? Determine the full non-commuting Strip-2 degeneracy locus $\lociB^{\Hbb}$ for quaternionic exponents, the global injectivity domain of $\Phi_q^L$ for non-real $q \in \Hbb, \Obb$ beyond $\{R_1^2+R_2^2 > 0\}$, and the $j = 1728$ elliptic $\Z_4$-involution $\alpha \mapsto -\alpha$ paired with the $s = -4$ Gaussian-split formal group law.
+\end{openproblem}
+
+\begin{openproblem}[Classification of the $8\text{D}$ division algebras $(\R^8, \star_q)$, sedenions, and Magic Square contractions]\label{openp:div-alg}
+Are the $8\text{D}$ non-alternative real division algebras $(\R^8, \star_q)$ ($q \in (\frac{1}{2},\infty) \setminus \{1\}$) of Theorem~\ref{thm:div-transition} pairwise non-isomorphic, and does $\Aut(\star_q)$ collapse from $14\text{D}$ $G_2$ at $q = 1$ directly to $3\text{D}$ $\mathrm{SO}(3)$ for all $q \neq 1$? Determine the analogous derivation-algebra jump at $\gamma = 0$ for the $16\text{D}$ Cayley--Dickson sedenion family $\mathcal{S}_\gamma$ and for the $\gamma$-deformed Freudenthal--Tits Magic Square $\Mcal(\mathbb{A}_1, \Ocal_\gamma)$, as well as the quasi-Hopf module category of $\C_{F_{1/2}}[\Z_2^3]$ in Theorem~\ref{thm:am-cocycle}.
+\end{openproblem}
+
+\begin{openproblem}[Unbounded $L^2(\R)$ Weyl flow, boundary injectivity at $0 \in \sigma(Q)$, and the $n_*(s)$ staircase]\label{openp:weyl-open}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item On $L^2(\R)$ with $[X,P] = i\hbar$, does $A_q(e^X,e^P)$ admit a self-adjoint realization and a continuous unitary intertwiner connecting Faddeev's quantum dilogarithm ($q = 0$) to the metaplectic rotation ($q = 1$)?
+  \item In Theorem~\ref{thm:weyl-global-diffeo}, when $0 \in \sigma(Q)$ (e.g., $Q$ an orthogonal projection, where $D\Phi_Q^{\mathrm{Weyl}}(A)$ still has strictly positive real spectrum everywhere), is $\Phi_Q^{\mathrm{Weyl}}$ globally injective onto its open image in $\Herm_n$?
+  \item In Theorem~\ref{thm:op-mono-band}, determine the exact minimal failure dimension staircase $n_*(s) := \min\{n : \Phisq \text{ fails } n\text{-monotonicity}\}$ as $s \downarrow 1^+$ (where $n_*(2) = 3$ and $n_*(s) \to \infty$), and characterize the pairs $(A,B) \in \SPD_n^2$ for which $q \mapsto \Tr\Aq(A,B)$ is monotone on $[0,1]$.
+\end{enumerate}
+\end{openproblem}

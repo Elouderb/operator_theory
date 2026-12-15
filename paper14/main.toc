@@ -1,0 +1,39 @@
+\contentsline {section}{\tocsection {}{1}{Introduction}}{4}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{Completing the transcendence and arithmetic frontier of the 5D master-space program}}{4}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Two-part narrative and roadmap}}{5}{subsection.1.2}%
+\contentsline {subsection}{\tocsubsection {}{1.3}{Standing 5D master-space conventions and epistemic provenance tags}}{6}{subsection.1.3}%
+\contentsline {part}{\tocpart {Part}{}{Part I. Transcendence Forcing, Unified $\pi ^\pi $ Geometry, and Model-Theoretic Independence}}{7}{section*.2}%
+\contentsline {part}{Part I. Transcendence Forcing, Unified $\pi ^\pi $ Geometry, and Model-Theoretic Independence}{7}{section*.2}%
+\contentsline {section}{\tocsection {}{2}{General Transcendental Operations and the Global 2-vs-3-vs-4 Collapsed-Line Law}}{7}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{One-rank avoidance versus two-rank Baker/HL structural anatomy}}{7}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{Flagship Global 2-vs-3-vs-4 Collapsed-Line Sharpness Theorem}}{9}{subsection.2.2}%
+\contentsline {subsection}{\tocsubsection {}{2.3}{Three-tier $s$-axis conservation, dual leakage, and $\mathbb {C}/\mathbb {H}$ conjugate cancellation}}{11}{subsection.2.3}%
+\contentsline {subsection}{\tocsubsection {}{2.4}{Universal $(a, b)$-free fold-partner theorem, exact $(e, e)$ landmark, and 5-pair census}}{13}{subsection.2.4}%
+\contentsline {section}{\tocsection {}{3}{Unified $\pi ^\pi $ Collapse, 5D/7D Jets, Iterated Picard--Vessiot Towers, and Group-Theoretic Axioms}}{14}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{Exact $(\pi , \pi )$ fold-overhang landmarks and five new unconditional disjunctions}}{14}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{Iterated Picard--Vessiot towers, 5D jet defects, and 7D Tanaka--Webster curvature}}{17}{subsection.3.2}%
+\contentsline {subsection}{\tocsubsection {}{3.3}{Minimal group-theoretic and motivic axiom hierarchy around $\pi ^\pi $}}{18}{subsection.3.3}%
+\contentsline {section}{\tocsection {}{4}{Model-Theoretic Independence of Disjunction Selection Over $\mathcal {T}_{\mathrm {class}}^{\mathrm {tot}}+ \textup {S4E}$}}{19}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Formal theory $\mathcal {T}_{\mathrm {class}}$, Master UFD Criterion, and Total Free Extension}}{20}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{Explicit flipping models for all four disjunction benchmarks (14 models)}}{22}{subsection.4.2}%
+\contentsline {subsection}{\tocsubsection {}{4.3}{Automorphism blindness and the Three-Tier Independence-Breaking Dichotomy}}{23}{subsection.4.3}%
+\contentsline {part}{\tocpart {Part}{}{Part II. Zero-Tetration Encodings, Polynomial Breakdown, Archimedean Measures, Modular/$p$-Adic Theory, and Formal Verification}}{24}{section*.3}%
+\contentsline {part}{Part II. Zero-Tetration Encodings, Polynomial Breakdown, Archimedean Measures, Modular/$p$-Adic Theory, and Formal Verification}{24}{section*.3}%
+\contentsline {section}{\tocsection {}{5}{$0 \uparrow \uparrow x$ Euler-Trig Encodings and Pure-Rational Polynomial Breakdown of $\pi ^\pi $}}{24}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{Zero tetration $0 \uparrow \uparrow x$, $a \to 0^+$ step collapse, and Carlson--Bernstein uniqueness}}{24}{subsection.5.1}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{5D encodings of $0 \uparrow \uparrow x$ and the 57-digit $\ln \pi $-free $\Psi ^{(m)}_{1,q}$ series for $\pi ^\pi $}}{25}{subsection.5.2}%
+\contentsline {subsection}{\tocsubsection {}{5.3}{Pure-rational M\"obius breakdown $G(w) \in \mathbb {Z}_{(2)}[[w]]$ and complete E1--E4 decomposition}}{26}{subsection.5.3}%
+\contentsline {subsection}{\tocsubsection {}{5.4}{Wilson--Fermat cancellation, prime birth, and non-holonomic barrier}}{28}{subsection.5.4}%
+\contentsline {section}{\tocsection {}{6}{Archimedean Interpolation Determinants and Explicit Effective Transcendence Measures}}{29}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{Zero-black-box Laurent--Schneider measure for $\{\pi ^\pi , \pi ^{i\pi }\}$ and $\Psi ^{(m)}_{1,q}$ determinant laws}}{29}{subsection.6.1}%
+\contentsline {subsection}{\tocsubsection {}{6.2}{Exact Archimedean Parameter-Balance Deficit Theorem for $(\pi , \pi ^\pi )$}}{31}{subsection.6.2}%
+\contentsline {subsection}{\tocsubsection {}{6.3}{Universal polynomial-to-root bridge and explicit measures for all four 5D disjunctions}}{32}{subsection.6.3}%
+\contentsline {subsection}{\tocsubsection {}{6.4}{125-dps PSLQ and simultaneous LLL Diophantine census}}{34}{subsection.6.4}%
+\contentsline {section}{\tocsection {}{7}{Nesterenko's Modular Lift at $\tau _{\pi ^\pi }= \frac {i\ln \pi }{2}$ and Universal Heegner-9 $p$-Adic Self-Power Transcendence}}{34}{section.7}%
+\contentsline {subsection}{\tocsubsection {}{7.1}{Unconditional Nesterenko modular rank-3 theorem at $q(\tau _{\pi ^\pi }) = \pi ^{-\pi }$}}{35}{subsection.7.1}%
+\contentsline {subsection}{\tocsubsection {}{7.2}{Universal Heegner-9 $p$-adic self-power transcendence and $p$-adic 5D towers}}{36}{subsection.7.2}%
+\contentsline {section}{\tocsection {}{8}{Machine-Checked Lean\nonbreakingspace 4 Ledger and Open Frontier Problems}}{39}{section.8}%
+\contentsline {subsection}{\tocsubsection {}{8.1}{Machine-checked Lean\nonbreakingspace 4 formalization ledger}}{39}{subsection.8.1}%
+\contentsline {subsection}{\tocsubsection {}{8.2}{Computational verification script ledger}}{39}{subsection.8.2}%
+\contentsline {subsection}{\tocsubsection {}{8.3}{Consolidated open frontier problems}}{39}{subsection.8.3}%
+\contentsline {section}{\tocsection {}{}{References}}{40}{section*.4}%

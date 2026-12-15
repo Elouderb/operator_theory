@@ -1,0 +1,186 @@
+% ============================================================================
+% Section 4 (Part II): Height-2 Periods and Universal Archimedean Barriers
+% Sources: theorems/height2_zero_estimate_engine_5d.md (33/33 PASS)
+%          theorems/target_spec_archimedean_epi_lnpi.md (36/36 PASS)
+% ============================================================================
+
+\section{Height-2 Exponential Periods and Universal Archimedean Zero-Estimate Barriers}
+\label{sec:height2-arch}
+
+Having mapped the model-theoretic Schanuel walls in Part~I, we turn in Part~II to quantitative analytic engines. Paper~14~\cite{louderback-paper14} established that $1$-variable Laurent--Waldschmidt auxiliary functions on $\pi^\pi$ hit an exact Archimedean parameter-balance ceiling $\Thmax = \frac{2}{3} < 1$ (System~I). Here we stress-test \emph{eight} further Archimedean zero-estimate architectures --- Systems~II--V targeting height-$2$ non-holonomic $\pi^\pi$ ($33/33$ checks) and Architectures~A--C targeting the easier height-$0/1$ holonomic $\Sch_2$ constants $e+\pi, e\pi, \ln\pi$ ($36/36$ checks) --- culminating in the $4$-Parameter Universal Barrier Law and the Supergolden Ratio Ceiling.
+
+\begin{remark}[Epistemic hygiene on $\ln\pi$; \ep{OPEN}]
+Hermite--Lindemann~\cite{lindemann1882} asserts $\alpha \in \Qbar^\times \Rightarrow e^\alpha \notin \Qbar$; setting $\alpha = \ln\pi$ yields $e^{\ln\pi} = \pi \notin \Qbar$, which is \emph{consistent}, not contradictory. Even irrationality $\ln\pi \notin \Q$ ($\iff \pi^q \neq e^p$) is \ep{OPEN}; unconditionally, Gelfond--Schneider gives only the disjunction ``at least one of $\{\ln\pi, \pi^\pi\}$ is transcendental''.
+\end{remark}
+
+\subsection{Height-2 Exponential Periods and Seven Certified Integrals for \texorpdfstring{$\ln\pi$}{ln pi} and \texorpdfstring{$\pi^\pi$}{pi\^{}pi}}
+\label{subsec:ht2-integrals}
+
+Classical Kontsevich--Zagier periods $\PKZ$ \cite{kontsevichzagier2001} contain $\pi$ and $\ln\alpha$ ($\alpha \in \Qbar_{>0}$), while Fres\'an--Jossen exponential periods $\Pexp$ \cite{fresanjossen2024} enlarge $\PKZ$ to include $e$, $\gamma$, and $\Gamma(p/q)$. Under Grothendieck's Period Conjecture, $\ln\pi$ escapes $\PKZ$ because the motivic cyclotomic action $2\pi i \mapsto \chi_{\mathrm{cyc}}(g)(2\pi i)$ would force $\ln\pi \mapsto \ln\pi + \ln\chi_{\mathrm{cyc}}(g)$, which is non-regular on $\Gm$; likewise $\pi^\pi = e^{\pi\ln\pi}$ sits strictly at \emph{height~$2$} ($\Pcal^{\mathrm{exp},(2)}$).
+
+\begin{theorem}[Seven height-$2$ integral representations and non-$E$/non-$G$/non-$D$-finite/non-PV exclusion; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NUMERICAL}]
+\label{thm:ht2-integrals}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Seven certified integral representations; $134$--$137$-dps residuals $\le 1.78 \times 10^{-134}$.)}
+  \begin{align}
+    \ln\pi &= \int_0^\infty \!\left(\frac{2}{1+e^{t/2}} - e^{-t}\right)\frac{dt}{t}
+            = \int_0^1 \!\left(\frac{2}{1+u} - u\right)\frac{du}{-\ln u}
+            = \int_0^\infty \frac{e^{-u} - e^{-\pi u}}{u}\,du, \label{eq:malmsten-lnpi} \\
+    \pi^\pi &= \frac{\int_0^\infty t^{\pi-1} e^{-t/\pi}\,dt}{\int_0^\infty t^{\pi-1} e^{-t}\,dt}
+             = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^\infty e^{-\frac{1}{2}(u-\pi)^2} \pi^{u - \frac{\ln\pi}{2}}\,du
+             = \frac{1}{\pi}\iint_{\R^2} e^{-(x^2+y^2)+\pi(x+iy)}\pi^{x-iy}\,dx\,dy, \label{eq:mellin-gauss-pipi} \\
+    \pi^{-\pi} &= \frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty} \Gamma(s)(\pi\ln\pi)^{-s}\,ds \quad (c > 0), \qquad
+    \pi^\pi = \frac{1}{2\pi i}\oint_{|z|=r} \frac{G(z)}{z - w_\pi}\,dz \quad (w_\pi < r < 1), \label{eq:cahen-cauchy-pipi}
+  \end{align}
+  where $G(w) := (\frac{1+w}{1-w})^{\frac{1+w}{1-w}} \in \Z_{(2)}[[w]]$ and $w_\pi := \frac{\pi-1}{\pi+1} \approx 0.517094$.
+  \item \emph{(Rigorous exclusion from $E$, $G$, $D$-finite, and finite-dimensional PV classes.)} Both $h(x) = x^x$ and $G(w)$ lie strictly outside Siegel's $E$-class ($R_G = 1 < \infty$), André's $G$-class (Prime-Birth Mertens growth $\ln D_d(G) \asymp d\ln d$ violates $O(d)$ \cite{andre1989,louderback-paper14}), the holonomic/$D$-finite class, and any finite-dimensional Picard--Vessiot extension of $\C(w)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Specializing Malmsten--Binet's formula for $\ln\Gamma(z)$ at $z=\frac{1}{2}$ (with $u = e^{-t/2}$), Frullani's identity, Gamma substitution $t = x u$, Gaussian square completion, Cahen--Mellin, and Cauchy's integral formula establish \eqref{eq:malmsten-lnpi}--\eqref{eq:cahen-cauchy-pipi}.
+(2) Counterclockwise analytic continuation of $G(w)$ $k$ times around $w = -1$ produces $\Mcal_{-1}^k(G(w)) = G(w)\exp(2\pi i k \frac{1+w}{1-w})$. Along $w = 1 - i\varepsilon$ ($\varepsilon \to 0^+$), $|\exp(2\pi i k\frac{1+w}{1-w})| = e^{-4\pi k/\varepsilon}$ displays strictly distinct exponential growth rates for all $k \in \Z$, so the monodromy representation is infinite-dimensional, refuting $D$-finiteness. Similarly, any finite-dimensional PV extension $E/\C(w)$ containing $G$ contains $L(w) = \ln\frac{1+w}{1-w}$; the unipotent shift $\sigma_c(L) = L + c$ ($\forall c \in \C$) forces $\exp(c\frac{1+w}{1-w}) \in E$ for all $c \in \C$, contradicting finite transcendence degree via Ax~\cite{ax1971}.
+\end{proof}
+
+\subsection{Systems II--V: Height-2 Autonomous ODE, Ramanujan--Log, Heisenberg PDE, and Mahler Obstructions}
+\label{subsec:systems-2-5}
+
+\begin{theorem}[System~II: closed degree-$3$ $\Z$-ODE, complete $D$-invariant prime classification, and $19/19$ perfect Hermite--Pad\'e; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:sys2-primes}
+Under $D := x\frac{d}{dx}$ on $(x,\ell,y) = (x,\ln x, x^x)$ and minimal $\delta_w := 2(1-w)D = (1-w)^2(1+w)\frac{d}{dw}$ on $(w, L, G) = (w, \ln\frac{1+w}{1-w}, G(w))$:
+\begin{equation}\label{eq:sys2-ode}
+  D(x) = x,\quad D(\ell) = 1,\quad D(y) = x(\ell+1)y;
+  \qquad
+  \delta_w(w) = (1-w)^2(1+w),\quad \delta_w(L) = 2(1-w),\quad \delta_w(G) = 2(1+w)(1+L)G.
+\end{equation}
+The complete set of nonzero proper $D$-invariant prime ideals of $\C[x,\ell,y]$ is
+\[
+  \Spec^D_{\neq 0}(\C[x,\ell,y]) = \bigl\{\,(x),\; (y),\; (x, y-c) : c \in \C\,\bigr\}
+\]
+(Lean~4: \lean{derivSelfPower\_invariant\_x}, \lean{derivSelfPower\_invariant\_y}, \lean{derivSelfPower\_invariant\_x\_y\_sub\_c}). Consequently, zero nonzero proper $\delta_w$-invariant prime ideals pass through any $w_0 \in (-1,1)$, yielding Nesterenko--Binyamini's sharp $O(D^3)$ multiplicity bound $\ord_{w=w_0} P(w, L(w), G(w)) \le C_{\mathrm{II}} D^3$ \cite{nesterenko1989,binyamini2016}. Furthermore, across all $19$ tested multi-degree boxes (through $(2,2,2)$) and total degrees $D \le 5$ ($N_{\mathrm{par}} = 56$), exact $\Q$ Gaussian elimination certifies $M_{\max} = N_{\mathrm{par}} - 1$ ($\Delta = 0$, $19/19$ perfect).
+\end{theorem}
+
+\begin{proof}
+Let $\mathfrak{p} \subset \C[x,\ell,y]$ be a nonzero proper $D$-invariant prime. If $x \in \mathfrak{p}$, then mod $(x)$ we have $\bar{D} = \partial_\ell$ on $\C[\ell,y]$, forcing $\mathfrak{p} = (x)$ or $(x, y-c)$. If $x \notin \mathfrak{p}$ and $y \in \mathfrak{p}$, then mod $(y)$ we have $\bar{D} = x\partial_x + \partial_\ell$ on $\C[x,\ell]$; picking $f = \sum_{k=0}^M c_k(\ell) x^k \in \bar{\mathfrak{p}} \setminus \{0\}$ of minimal $x$-degree with $c_0 \neq 0$, applying $\bar{D}^{\deg c_0 + 1}$ kills $c_0$ while preserving $\deg_\ell c_k$ ($k \ge 1$), forcing $\bar{\mathfrak{p}} = (0)$ and $\mathfrak{p} = (y)$ (and showing $x$ is the unique irreducible of $\C[x,\ell]$ dividing its $\bar{D}$-derivative). If $x, y \notin \mathfrak{p}$, then $\mathfrak{p} \cap \C[x,\ell] = (0)$, and the unique monic generator $F(y) = y^M + \dots + r_0(x,\ell)$ of $\mathfrak{p}\C(x,\ell)[y]$ satisfies $D(F) = M x(\ell+1)F$, forcing $\bar{D}(r_0)/r_0 = M x(\ell+1)$; UFD factorization gives $r_0 = c x^k$ and $\bar{D}(r_0)/r_0 = k \in \Z \neq M x(\ell+1)$, contradiction.
+\end{proof}
+
+\begin{theorem}[System~II Archimedean LP ceiling; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:sys2-lp}
+Every monomial obeys $\odd(k!)\cdot [w^k](w^{j_1} L^{j_2} G^{j_3}) \in \Z$, while Prime-Birth Mertens growth forces $\ln\den(g_k) \asymp k\ln k$ ($84.5\%$ of $\ln\odd(k!)$ at $k=70$), giving Siegel height $H \asymp \frac{M_0^2 \ln M_0}{N_{\mathrm{par}} - M_0} + D$. Balancing Schwarz decay at $w_\pi$ against Philippon's bound $D^{\dtr}(H+D)$ \cite{philippon1986} yields:
+\[
+  \Thmax^{\mathrm{ODE\text{-}II,iso}}(\dtr)
+  = \sup_{1 \le \mu \le 3} \frac{\mu}{\dtr + \max(2\mu-3, 1)}
+  = \begin{cases} \tfrac{2}{3} < 1, & \dtr = 2 \;\;(\text{Lean~4: \lean{thetaMax\_systemII\_pi\_pi}}), \\ 1^- \;(\ln D\text{-killed}), & \dtr = 1, \end{cases}
+\]
+attained uniquely at $\mu^* = 2$. Anisotropically ($\sum \alpha_i = 1$), $\Thmax^{\mathrm{aniso}} = 1$ as $\alpha_3, \mu \to 1^-$, yet $E_{\mathrm{Sch}}/E_{\mathrm{Dir}} = O(1/\ln N) \to 0$ and $\delta_w^t$-differentiation collapses back to $\frac{2}{3}$. By Hermite--Lindemann, $w = 0$ is the unique algebraic point in $(-1,1)$ where $L(w) \in \Qbar$.
+\end{theorem}
+
+\begin{theorem}[System~III: $5$-variable Ramanujan--Log ODE; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:sys3-ramlog}
+Adjoining $L_q := \ln q$ to Ramanujan's ODE under $\widetilde{D} := 12 q\frac{d}{dq}$ yields the closed degree-$2$ $\Z$-ODE $\widetilde{D}(q) = 12q$, $\widetilde{D}(L_q) = 12$, $\widetilde{D}(E_2) = E_2^2 - E_4$, $\widetilde{D}(E_4) = 4(E_2 E_4 - E_6)$, $\widetilde{D}(E_6) = 6(E_2 E_6 - E_4^2)$. Every $\widetilde{D}$-invariant prime ideal \emph{not containing the cusp discriminant} $\Delta = \frac{E_4^3 - E_6^2}{1728}$ is extended from $\C[q, E_2, E_4, E_6]$ (on $\Delta = 0$, $L_q + \frac{12}{E_2 - \sqrt{E_4}}$ is a $\widetilde{D}$-constant). At $q = \pi^{-\pi}$, two locks keep $\Thmax < 1$: \textup{(i)} the branch point at $q = 0$ decouples powers of $\ln q$, capping $M_0 \le c D^4$; \textup{(ii)} assuming $\pi^\pi \in \Qbar$ leaves $L_q = -\ln(\pi^\pi) \notin \Qbar$, so $\dtr = 4$ ($m - \dtr = 1$), giving $\Thmax = \frac{4}{5}$ at $q=0$ (Lean~4: \lean{thetaMax\_ramanujan\_log\_q0}) and $\frac{3}{5}$ at a fictional interior oracle.
+\end{theorem}
+
+\begin{theorem}[System~IV: bilinear Heisenberg Pfaffian PDE; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:sys4-heisenberg}
+Realizing $\pi^\pi = e^{z_1 z_2}|_{(\pi, \ln\pi)}$ via $(z_1, z_2, e^{iz_1}, e^{z_2}, e^{z_1 z_2})$ on $(n_1\pi, n_2\ln\pi)$ with $2$D Waldschmidt degree $\omega(X_1 \times X_2; T) = \min(N_1, N_2)T$ \cite{waldschmidt2000} hits exact ceilings across all five sub-architectures: $\Thmax^{\mathrm{IV(a)}} = \frac{2}{3}$ ($\partial_2^t$ only, collapsing to $N_1 = O(1)$), $\Thmax^{\mathrm{IV(b)}} = 0$ ($1$D order-$2$ Gaussian Schwarz collapse), $\Thmax^{\mathrm{IV(c)}} = \frac{1}{2}$ ($1$D Gaussian with derivatives, shutting off the Gaussian term), $\Thmax^{\mathrm{IV(d)}} = \frac{7}{15}$ (full $2$D Heisenberg PDE at the KKT corner $(\frac{5}{14}, \frac{5}{14}, \frac{3}{14}, \frac{1}{14}; \frac{1}{7}, \frac{1}{7}, \frac{5}{14}, \frac{1}{2})$), and $\Thmax^{\mathrm{IV(e)}} = \frac{2}{3}$ (zero-$\ln\pi$ $2$D Heisenberg).
+\end{theorem}
+
+\begin{theorem}[System~V: Mahler and $q$-difference algebraic independence of $G(w)$; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:sys5-mahler}
+For every integer $d \ge 2$, the Mahler translates $\{G(w^{d^j})\}_{j \ge 0}$ are algebraically independent over $\C(w)$; for every $q \in \C^\times$ with $|q| \neq 1$, the $q$-dilates $\{G(q^j w)\}_{j \ge 0}$ are algebraically independent over $\C(w)$. Thus Nishioka--Adamczewski--Bell Mahler engines \cite{nishioka1996,adamczewskibell2013} are unconditionally barred ($\Thmax = 0$), and $5$D $\Psi_{1,q}^{(m)}$ lifts remain capped at $\le \frac{2}{3}$.
+\end{theorem}
+
+\begin{proof}
+In a minimal nontrivial relation $\sum_{k=0}^N c_k(w, G(w), \dots, G(w^{d^{m-1}})) G(w^{d^m})^k = 0$ ($m, N \ge 1, c_N \not\equiv 0$), approach the primitive $d^m$-th root of unity $\zeta_m = e^{2\pi i/d^m}$ radially via $w = r\zeta_m$ ($u = 1 - r \to 0^+$). Then $G(w^{d^m}) \sim (\frac{2}{d^m u})^{2/(d^m u)}$ diverges super-exponentially, whereas for $0 \le j < m$, $\zeta_m^{d^j} \neq 1$, so $G(w^{d^j})$ belongs to the Hardy field $\C\{\!\{u, u\ln u\}\!\}$ and $c_N$ decays at worst polynomially in $u$, yielding $1 = O(u^{-K}/G(w^{d^m})) \to 0$, contradiction. The $q$-dilate proof approaches $w = r q^{-m}$ identically.
+\end{proof}
+
+\subsection{Architectures A--C on Holonomic \texorpdfstring{$\{e+\pi, e\pi, \ln\pi\}$}{\{e+pi, e*pi, ln pi\}} and the Supergolden Ceiling}
+\label{subsec:arch-A-C}
+
+Even dropping from non-holonomic height-$2$ $\pi^\pi$ to the holonomic height-$0/1$ targets $e+\pi, e\pi, \ln\pi$ fails to cross $\Theta > 1$ across all three stronger architectures.
+
+\begin{theorem}[Architecture~A: mixed $(E, G)$ Cramer blowup, AM-GM duality, and Borel--Laplace trap; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:archA-mixed}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Exact Pad\'e blowup.)} Type-I Hermite--Pad\'e on $(1, e^{2z}, 6\arcsin z)$, $(1, e^z, 4\arctan z)$, and $(1, e^z, -\ln(1-z))$ is $100\%$ perfect through $n=12$ ($M=38$), yet Cramer's rule forces $\|P_{1,n}\|_\infty / \|P_{2,n}\|_\infty \asymp (2n+1)!(|\alpha|R_G)^{-(2n+1)} \asymp e^{2n\ln n}$ and destroys smooth Hankel cancellation ($98.91\%$ non-smooth primes $p > 24$ in $Q_{12}$ for $e+\pi$, $10.9\times$ pure-$E$), giving $\ln|R_n| \asymp +c n^2 \ln n \to +\infty$ ($\Thmax = 0$).
+  \item \emph{(Mixed $(E, G)$ LP ridge and AM-GM zero-order duality.)} For $P(z, e^{2z}, 6\arcsin z)$ against Mahler's measure for $e$ \cite{mahler1932}, the anisotropic ceiling is $\Thmax^{E+G,\mathrm{aniso}} = 1$ (Lean~4: \lean{mixed\_EG\_aniso\_ridge\_bound}), unconditionally $\ln N$-killed on the entire optimal ridge. Even testing $\ln\pi = \alpha \in \Q$ via $h(z) = e^{\alpha z} - 6\arcsin(z/2)$ ($h(1)=0$, $\dtr = 0$ at $t=0$), AM-GM between Siegel height $H \gtrsim \frac{M_0^2 \ln D}{N_{\mathrm{par}} - M_0}$ and worst-case $z=1$ vanishing cost $t\ln t \gtrsim (N_{\mathrm{par}} - M_0)\ln D$ enforces (Lean~4: \lean{amgm\_zero\_height\_duality}):
+  \begin{equation}\label{eq:amgm-duality}
+    H + t\ln t \;\gtrsim\; 2 M_0 \ln D \;\gg\; M_0 \ln(R_h/1) = E_{\mathrm{Sch}} \qquad (\forall\, M_0 \in [1, N_{\mathrm{par}})).
+  \end{equation}
+  \item \emph{(Borel--Laplace duality obstruction.)} Mapping $G$-functions to $E$-functions via $\Bcal[\arctan] = \Si$ gives $\int_0^\infty e^{-t}\Si(t)\,dt = \frac{\pi}{4}$, yet $\int_0^\infty e^{-t} t^k e^{\alpha t}\,dt = \frac{k!}{(1-\alpha)^{k+1}} \in \Q$ erases $e$, whereas evaluating at $t=1$ or integrating on $[0,1]$ destroys $\pi$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Architecture~B: saddle-point scale separation and Exact Supergolden Ratio Ceiling; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:supergolden}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Coupled $(e,\pi)$ integrals.)} Any linear coupling of Legendre/Dalzell $(e,\pi)$ integrals suffers $|A_n|\cdot|I_n^{(\pi)}| \asymp e^{+n\ln n - c n} \to +\infty$; rescaling $e^x \mapsto e^{\lambda n x}$ equalizes geometric decay to $\rho(\lambda)^n$ but evaluates to $A_n(\lambda) e^{\lambda n} + B_n(\lambda)$ (crushed by Mahler's $O(n^2)$ lower bound); and $\Aut_{\mathrm{bir}}(e^x) \cap \Aut_{\mathrm{bir}}(\frac{1}{1+x^2}) = \{\mathrm{id}\}$, barring Rhin--Viola cancellation.
+  \item \emph{(Malmsten--Binet Wallis-ratio law.)} For every $k \ge 0$, the polynomial moments $J_k := \int_0^1 u^k(\frac{2}{1+u}-u)\frac{du}{-\ln u}$ obey $J_k = (-1)^k \ln\pi + \ln r_k$ with $r_{2m} = (m+1)\frac{((2m)!)^2}{16^m (m!)^4}$ and $r_{2m+1} = \frac{2(2m+3)}{(2m+1)^2}\frac{16^m (m!)^4}{((2m)!)^2}$. Unconstrained Legendre deformations achieve a naive $\Theta_{\mathrm{naive}} = 2\ln 2 = 1.3863 > 1$ but are contaminated by all $\pi(2n+2)$ prime logs $\ln p$; exact prime-cancelled Pad\'e ($n \le 16$) removes every $\ln p$ but explodes $\ln H_n \asymp 0.53 n^2$.
+  \item \emph{(Exact Supergolden Ratio Ceiling.)} Relaxing prime-cancelled Malmsten--Binet to Siegel's Lemma with Legendre-optimal potential decay yields the exact global supremum over all $(\theta, a) \in (0,1) \times (0,\infty)$ (Lean~4: \lean{supergolden\_kkt\_log\_eq} and \lean{supergolden\_malmsten\_ceiling\_lt\_one}):
+  \begin{equation}\label{eq:supergolden}
+    \Thmax^{\mathrm{Malmsten\text{-}Siegel}}(\ln\pi)
+    = \sup_{\theta \in (0,1),\; a > 0} \frac{2(a+\theta)\ln(a+\theta) - 2a\ln a - 2\theta\ln\theta}{\frac{\theta^2}{1-\theta} + 1 + a}
+    = 2\ln\psi = 0.764490171680\ldots < 1,
+  \end{equation}
+  where $\psi = 1.465571231876\ldots$ is the unique real root of the supergolden cubic $\psi^3 - \psi^2 - 1 = 0$, uniquely attained at $\theta^* = \frac{1}{2}$ and $a^* = \frac{\psi^2}{2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For \eqref{eq:supergolden}, put $c(\theta) := 1 + \frac{\theta^2}{1-\theta}$. Setting $\partial_a F = 0$ yields $c(\theta)\ln(1+\theta/a) = \theta\ln(1+a/\theta)$ with stationary value $2\ln(1+\theta/a)$. Putting $u := \theta/a > 0$, the KKT condition reads $\frac{\ln(1+1/u)}{\ln(1+u)} = \frac{c(\theta)}{\theta} = \frac{1}{\theta(1-\theta)} - 1 \ge 3$ (equality uniquely at $\theta^* = \frac{1}{2}$). Monotonicity maximizes $u$ at $\frac{\ln(1+1/u^*)}{\ln(1+u^*)} = 3 \iff u^*(1+u^*)^2 = 1$; setting $\psi := 1 + u^*$ gives $\psi^3 - \psi^2 - 1 = 0$ and $\Thmax = 2\ln\psi < 1$.
+\end{proof}
+
+\begin{theorem}[Architecture~C: $4$-Parameter Universal Barrier Law and genus-$g$ Siegel ceiling; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:4param-barrier}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{($4$-Parameter Universal Barrier Law.)} Let $\Phi : \Dbb^r \to \C^m$ ($m \ge r$) be an $r$-variable differential system with Taylor denominator exponent $\delta \in \{0,1\}$, evaluated at a point of remaining transcendence degree $\dtr < m$. Vanishing to order $M = D^\mu$ ($\mu \le m/r$) gives Siegel height $H \asymp D^{\max((r+\delta)\mu - m, 1)}$, yielding (Lean~4: \lean{thetaMaxNonSing}, \lean{thetaMaxSing}):
+  \begin{equation}\label{eq:4param-law}
+    \Thmax(m, \dtr, \delta; r) = \begin{cases}
+      \dfrac{m}{r(\dtr + 1)}, & \delta = 0 \;(\Z[[q_1,\dots,q_r]]), \\[8pt]
+      \dfrac{m+1}{(r+1)(\dtr + 1)}, & \delta = 1 \;(\text{exp./fact.\ denoms}).
+    \end{cases}
+  \end{equation}
+  \item \emph{(Modular extensions on $(e, \pi)$.)} Coupling non-CM $\tau_1 = \frac{i}{2\pi}$ ($q_1 = e^{-1}$) to CM $\tau_2 = i$ ($q_2 = e^{-2\pi}$) gives:
+  \begin{itemize}
+    \item \emph{C(i) $2$-point product Ramanujan} ($m=8, r=2, \dtr=6, \delta=0$): $\Thmax^{\mathrm{iso}} = \Thmax^{\mathrm{aniso}} = \frac{4}{7} < 1$ (Lean~4: \lean{thetaMax\_2pt\_ramanujan});
+    \item \emph{C(ii) Hecke tower} ($\Phi_N(j(q), j(q^N)) = 0$ conserves $m=4$, $r=1$): $\Thmax = \frac{4}{5}$ on $e+\pi$ ($\dtr=4$), $1^-$ on $e$ ($\dtr=3$);
+    \item \emph{C(iii) Genus-$g$ Siegel quasi-modular forms} \cite{igusa1962,bertrandzudilin2003} ($m = \frac{g(5g+3)}{2}$, $r = \frac{g(g+1)}{2}$, $\dtr = 6$ at $\diag(\frac{i}{2\pi}, i, \dots, i)$): for \emph{every} genus $g \ge 1$ (Lean~4: \lean{siegel\_theta\_formula}, \lean{siegel\_theta\_lt\_five\_sevenths}),
+    \begin{equation}\label{eq:siegel-ceiling}
+      \Thmax^{\mathrm{Siegel}}(g) = \frac{5g+3}{7(g+1)} \;<\; \frac{5}{7} \;<\; 1
+      \qquad \bigl(g=2:\; \tfrac{13}{21},\;\; g=3:\; \tfrac{9}{14}\bigr).
+    \end{equation}
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Master comparison across all nine Archimedean zero-estimate engines (Section~\ref{sec:height2-arch}).}
+\label{tab:9-engines}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccl@{}}
+\toprule
+Engine / Architecture & Target & $(m, r, \delta; \dtr)$ & Exact $\Thmax$ & Primary Obstruction \\
+\midrule
+Nesterenko~\cite{nesterenko1996} & $(\pi, e^\pi, \Gamma(\frac{1}{4}))$ & $(4,1,0; 2)$ & $\mathbf{4/3 > 1}$ & Breakthrough (CM $E_6=0$) \\
+Arch.\ A (Mixed $E+G$) & $e+\pi, e\pi, \ln\pi$ & $(3,1,1; 1/0)$ & $0$ / $1^-$ ($\ln N$) & Cramer blowup; AM-GM $2M_0\ln D$ \\
+Arch.\ B(a) (Coupled RV) & $e+\pi, e\pi$ & Integral & $0$ & $e^{n\ln n - cn}$ split; $\Aut_{\mathrm{bir}}=\{\mathrm{id}\}$ \\
+Arch.\ B(b) (Malmsten) & $\ln\pi$ & Integral ($\dtr=0$) & $2\ln\psi = 0.7645$ & Prime logs $\ln p$; supergolden KKT \\
+Arch.\ C(i) ($2$-pt Ram.) & $e+\pi, e\pi$ & $(8,2,0; 6)$ & $4/7 = 0.5714$ & $2$D Schwarz divides by $r=2$ \\
+Arch.\ C(ii) (Hecke $\Phi_N$) & $e+\pi, e$ & $(4,1,0; 4/3)$ & $4/5$ / $1^-$ & $\Phi_N$ conserves $m=4$ \\
+Arch.\ C(iii) (Siegel $\Hbb_g$) & $e+\pi, e\pi$ & $(\frac{g(5g+3)}{2}, \frac{g(g+1)}{2}, 0; 6)$ & $\frac{5g+3}{7(g+1)} < \frac{5}{7}$ & $r(g) \sim g^2/2$ caps $m/r < 5$ \\
+Systems I--II ($\pi^\pi$) & $\pi^\pi$ (ht.~$2$) & $(3,1,1; 1/2)$ & $2/3$ / $1^-$ & Prime-Birth $k\ln k$; $m-\dtr=1$ \\
+Systems III--V ($\pi^\pi$) & $\pi^\pi$ (ht.~$2$) & III:$(5,1,0;4)$, IV--V & $4/5$; $\frac{7}{15}$; $0$ & $q=0$ decouple; $2$D Gauss; Mahler \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Refined $r$-variable $4$-Axiom Target-Spec; \ep{PROVED (unconditional)} + \ep{OPEN}]
+\label{thm:refined-spec}
+By \eqref{eq:4param-law} and Theorems~\ref{thm:archA-mixed}--\ref{thm:4param-barrier} (Lean~4: \lean{targetSpec\_nonsing\_iff}, \lean{targetSpec\_sing\_iff}), any future Archimedean zero-estimate engine crossing $\Theta > 1$ on $e+\pi, e\pi, \ln\pi$, or $\pi^\pi$ must simultaneously satisfy:
+\textup{(A1)} super-codimension $m \ge r(\dtr+1)+1$ ($\delta=0$) or $m \ge (r+1)(\dtr+1)$ ($\delta=1$);
+\textup{(A2)} denominator suppression $\delta=0$ plus scale homogeneity (no $E+G$ mixing or unbounded $\{\ln p\}$);
+\textup{(A3)} linear-order analytic growth and height inside a closed target valuation ring; and
+\textup{(A4)} a sharp $O(D^{m/r})$ multiplicity bound via completely classified invariant prime ideals.
+\end{theorem}

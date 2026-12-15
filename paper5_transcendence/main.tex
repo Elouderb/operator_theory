@@ -1,0 +1,99 @@
+% !TEX program = pdflatex
+% !TEX encoding = UTF-8
+%
+% Paper 5: Functional and Numeric Transcendence of Iterated Lambert Functions,
+% Construction A, and the \pi-Tower
+% Build: pdflatex -output-directory=build main.tex; bibtex build/main;
+%        pdflatex -output-directory=build main.tex; pdflatex -output-directory=build main.tex
+%
+\documentclass[11pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---------- macros (see NOTATION.md) ----------
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Elem}{\mathcal{E}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\mfrak}{\mathfrak{m}}
+\newcommand{\Cchain}{\mathfrak{C}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Ltilde}{\widetilde{\mathcal{L}}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\ecl}{\operatorname{ecl}}
+\newcommand{\sroot}{\operatorname{sroot}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Pow}{\mathcal{P}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Area}{Area}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\begin{document}
+
+\title[Iterated Lambert Functions and \texorpdfstring{$\pi$}{pi}-Tower Transcendence]{Functional and Numeric Transcendence of Iterated Lambert Functions, Construction~A, and the $\pi$-Tower}
+
+\author{Ethan Louderback}
+\date{\today}
+
+\subjclass[2020]{Primary 12H05, 11J81; Secondary 11J85, 11J86, 33B30, 34M15, 68V20.}
+\keywords{Iterated Lambert $W$ function, Construction~A, hyperoperations, differential algebra, Ax--Schanuel theorem, Rosenlicht's theorem, Liouville's theorem, $\pi^\pi$, Hermite--Lindemann theorem, Baker's theorem, Strong Six Exponentials, Nesterenko's theorem, Schanuel's conjecture, Lean~4 formalization.}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/intro}
+
+\part{Functional and Differential Transcendence of Iterated Lambert Functions and Construction~A}
+
+\input{sections/setup}
+\input{sections/order}
+\input{sections/nonmembership}
+\input{sections/implications}
+\input{sections/functional_ax}
+
+\part{Numeric Transcendence of the \texorpdfstring{$\pi$}{pi}-Tower and Construction~A at \texorpdfstring{$\pi$}{pi}}
+
+\input{sections/two_point}
+\input{sections/strong_exp_nesterenko}
+\input{sections/schanuel_pi_tower}
+\input{sections/barriers_lean}
+\input{sections/open}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

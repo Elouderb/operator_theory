@@ -1,0 +1,406 @@
+\section{The elliptic \texorpdfstring{$(s, u, q)$}{(s, u, q)} power-mean surface and 4D \texorpdfstring{$(s, u, q, r)$}{(s, u, q, r)} geometry}\label{sec:elliptic-suq}
+
+We now merge Paper~4's two ambient geometries --- the rational $(s, q)$ power-mean surface and the elliptic pencil \cite{louderback-paper4} --- into the \emph{elliptic $(s, u, q)$ power-mean generator surface}, and lift it to the four-dimensional elliptic rank space $(s, u, q, r)$. Throughout this section, $\Lambda = 2\omega_1\Z + 2\omega_3\Z$ is a smooth lattice invariant under complex conjugation ($\omega_1 > 0$, $\tau = \omega_3/\omega_1 \in \Hup$, $\omega_2 = \omega_1 + \omega_3$, $\Delta = g_2^3 - 27g_3^2 \neq 0$, $j = 1728 g_2^3/\Delta$), $E_\tau = \C/\Lambda$ has real identity branch $I = (0, 2\omega_1)$, $I_{\mathrm{half}} = (0, \omega_1)$, positivity locus $I_0 := \{u \in I : \wp(u;\tau) > 0\}$, $e_k = \wp(\omega_k)$ with $e_1 = \emin = \min_{I}\wp$, and $c_q := q/(1-q) = \alq(q)^{-1}$.
+
+\subsection{The elliptic \texorpdfstring{$(s, u, q)$}{(s, u, q)} surface: unification of the three kinds and rigidity}
+
+For $s \in \R$ and $q \in [0, 1]$, let $F_{s,q}(w) := ((1-q) + qw^s)^{1/s}$ ($s \neq 0$) and $F_{0,q}(w) := w^q$ for $w > 0$. On $I_0$, define the \emph{elliptic $(s, u, q)$ generator derivative}, invariant $1$-form, and translation vector field by
+\begin{equation}\label{eq:ell-suq-def}
+\begin{aligned}
+  \Phi'_{s,q;\tau}(u) := F_{s,q}\bigl(\wp(u;\tau)\bigr)
+  &= \begin{cases} \bigl((1-q) + q\,\wp(u;\tau)^s\bigr)^{1/s}, & s \neq 0, \\ \wp(u;\tau)^q, & s = 0, \end{cases} \\
+  \omega_{s,q;\tau} := \Phi'_{s,q;\tau}(u)\,du,
+  &\qquad V_{s,q;\tau}^{\mathrm{ell}} := \frac{1}{\Phi'_{s,q;\tau}(u)}\,\partial_u.
+\end{aligned}
+\end{equation}
+For every $s \in \R$, $q = 0$ recovers the 1st-kind differential $du$ ($V_0^{\mathrm{ell}} = \partial_u$) and $q = 1$ recovers the 2nd-kind differential $\wp(u)\,du$ ($V_1^{\mathrm{ell}} = \wp(u)^{-1}\partial_u$). Notice the exact relation to Paper~4's rational surface: $\Phi'_{s,q;\tau}(u) = \Phi'^{\mathrm{rat}}_{s,q}(1/\wp(u;\tau))$. At $s = 1$, $\Phi_{1,q;\tau}(u) = (1-q)u - q\zeta(u;\tau) + C$ recovers Paper~4's elliptic pencil in the universal vector extension $\Enat$ \cite[Section~3]{louderback-paper4}. At $s = -1$, partial fractions yield
+\begin{equation}\label{eq:ell-s-neg1-pf}
+  \Phi'_{-1,q;\tau}(u) = \frac{\wp(u)}{(1-q)\wp(u) + q} = \frac{1}{1-q}\left(1 - \frac{c_q}{\wp(u) + c_q}\right).
+\end{equation}
+
+\begin{theorem}[$s = -1$ Rosenlicht/Picard closed form, torus phases, $2$-torsion walls, and $A$-period]\label{thm:ell-s-neg1}
+Let $\Lambda$ be a smooth real lattice with $e_1 > 0$, let $q \in (0, 1)$, normalize $\Phi_{-1,q;\tau}(0) = 0$, and let $p = p(q,\tau) \in \C/\Lambda$ solve $\wp(p;\tau) = -c_q$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Generic 3rd-kind closed form, $-c_q \notin \{e_2, e_3\}$.)} Whenever $\wp'(p) \neq 0$, $\omega_{-1,q;\tau}$ is a meromorphic $1$-form of the 3rd kind on $E_\tau$ with simple poles at $\pm p$ and residues $\mp \frac{c_q}{(1-q)\wp'(p)}$, realizing a line-pullback logarithm of Rosenlicht's generalized Jacobian $J_{\tau,[p]+[-p]} := \operatorname{Pic}(E_\tau, [p]+[-p])$ (a $\Gm$-extension of $E_\tau$ \cite{serre1988}). On $I = (0, 2\omega_1)$,
+    \begin{equation}\label{eq:ell-s-neg1-closed}
+      \Phi_{-1,q;\tau}(u) = \left(\frac{1}{1-q} - \frac{2c_q\zeta(p)}{(1-q)\wp'(p)}\right)u - \frac{c_q}{(1-q)\wp'(p)}\ln\frac{\sigma(p - u)}{\sigma(p + u)}.
+    \end{equation}
+  \item \textup{($2$-torsion wall degeneration, $-c_q = e_k$ for real $e_k < 0$, $k \in \{2, 3\}$.)} At the wall weights $q_k := \frac{-e_k}{1 - e_k} \in (0, 1)$, the poles $\pm p$ collide at $\omega_k$ into a zero-residue double pole; $J_{\tau,[p]+[-p]}$ degenerates to the translated 2nd-kind universal vector extension $\Enat_{\omega_k}$ ($\Ga$-extension), and \eqref{eq:ell-s-neg1-closed} degenerates smoothly to
+    \begin{equation}\label{eq:ell-s-neg1-wall}
+      \Phi_{-1,q_k;\tau}(u) = (1-e_k)\left(1 - \frac{e_k^2}{(e_k-e_i)(e_k-e_j)}\right)u - \frac{e_k(1-e_k)}{(e_k-e_i)(e_k-e_j)}\bigl(\zeta(u+\omega_k) - \eta_k\bigr),
+    \end{equation}
+    where $\{i, j, k\} = \{1, 2, 3\}$.
+  \item \textup{(Real torus phase diagram.)} On a rectangular lattice ($\tau = iT$, $e_1 > e_2 > e_3$, $e_1 > 0 > e_3$, $\sgn(e_2) = \sgn(1-T)$): Phase~A ($q \in (q_3, 1)$, $p \in (0, \omega_3)$) has compact torus kernel $\mathrm{SO}(2)$; wall $q = q_3$ ($p = \omega_3$) is parabolic $\Ga$; Phase~B ($q \in (\max(0, q_2), q_3)$, $p \in \omega_3 + (0,\omega_1)$) has split torus kernel $\Gm(\R) = \R^\times$; when $T > 1$ ($e_2 < 0$), wall $q = q_2$ ($p = \omega_2$) is parabolic $\Ga$ and Phase~C ($q \in (0, q_2)$, $p \in \omega_1 + (0,\omega_3)$) returns to compact $\mathrm{SO}(2)$. On a rhombic lattice with $e_1 > 0$ ($g_3 > 0$), $p \in i\Rpos$ for all $q \in (0,1)$, yielding a single compact $\mathrm{SO}(2)$ phase with zero walls.
+  \item \textup{(Exact $A$-period.)} With $p$ chosen continuously along $[0,\omega_3] \cup [\omega_3,\omega_2] \cup [\omega_2,\omega_1)$ (or $i\Rpos$ if rhombic), the full real $A$-period $\Pi_A(-1,q;\tau) := \int_0^{2\omega_1}\Phi'_{-1,q;\tau}(u)\,du$ is given uniformly across all generic phases by
+    \begin{equation}\label{eq:ell-s-neg1-period}
+      \Pi_A(-1, q;\tau) = \frac{2\omega_1}{1-q} - \frac{c_q}{(1-q)\wp'(p)}\bigl(4\omega_1\zeta(p) - 4\eta_1 p + 2\pi i\bigr),
+    \end{equation}
+    with smooth wall limit $\Pi_A(-1, q_k;\tau) = 2(1-e_k)[(1 - \frac{e_k^2}{(e_k-e_i)(e_k-e_j)})\omega_1 - \frac{e_k}{(e_k-e_i)(e_k-e_j)}\eta_1]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The classical Weierstrass third-kind identity $\frac{\wp'(p)}{\wp(u)-\wp(p)} = \zeta(u-p) - \zeta(u+p) + 2\zeta(p)$ holds by Liouville's theorem (both sides are elliptic with matching simple poles $\pm p$ of residues $\pm 1$, and vanish at $u = 0$). Since $\frac{d}{du}\ln\frac{\sigma(p-u)}{\sigma(p+u)} = \zeta(u-p) - \zeta(u+p)$ vanishes at $u = 0$, integrating \eqref{eq:ell-s-neg1-pf} at $\wp(p) = -c_q$ yields \eqref{eq:ell-s-neg1-closed}.
+
+(ii) By the half-period shift $\wp(u + \omega_k) - e_k = \frac{(e_k-e_i)(e_k-e_j)}{\wp(u)-e_k}$, substituting $\frac{1}{\wp(u)-e_k}$ into \eqref{eq:ell-s-neg1-pf} at $c_{q_k} = -e_k$ and integrating $-\wp(u+\omega_k) = \zeta'(u+\omega_k)$ with $\Phi(0) = 0$ yields \eqref{eq:ell-s-neg1-wall}.
+
+(iii) On a rectangular lattice, $\wp$ maps the four quarter-rectangle edges $[0,\omega_1]$, $[\omega_1,\omega_2]$, $[\omega_2,\omega_3]$, $[\omega_3,0]$ bijectively onto $[\infty, e_1]$, $[e_1, e_2]$, $[e_2, e_3]$, $[e_3, -\infty]$, tracking $p$ through Phases~A, B, C and identifying $\bar p \equiv -p$ in Phases~A, C (non-split divisor, kernel $\mathrm{SO}(2)$) vs.\ $\bar p \equiv p$ in Phase~B (split divisor on the non-identity oval, kernel $\Gm(\R)$). On a rhombic lattice with $g_3 > 0$, $2i\omega_3' = 2\omega_3 - 2\omega_1 \in \Lambda$ and $i\omega_3' \equiv \omega_1 \pmod{\Lambda}$, so $\wp(it)$ increases strictly from $-\infty$ to $e_1 > 0$ on $(0, \omega_3')$, placing $p$ on the imaginary axis for all $q \in (0, 1)$.
+
+(iv) Using $\sigma(z \pm 2\omega_1) = -e^{\pm 2\eta_1(z\pm\omega_1)}\sigma(z)$ gives $\frac{\sigma(p-(u+2\omega_1))}{\sigma(p+(u+2\omega_1))} = e^{-4\eta_1 p}\frac{\sigma(p-u)}{\sigma(p+u)}$, so $\int_0^{2\omega_1}\frac{du}{\wp(u)-\wp(p)} = \frac{1}{\wp'(p)}(4\omega_1\zeta(p) - 4\eta_1 p + 2\pi i n)$ for a constant integer $n$ along paths of $p$ avoiding $[0,2\omega_1]$. Taking $p = i\varepsilon \to 0^+$ ($\varepsilon > 0$): direct integration gives $\int_0^{2\omega_1}\frac{du}{\wp(u)+\varepsilon^{-2}} = 2\omega_1\varepsilon^2 - \pi\varepsilon^3 + O(\varepsilon^4)$, while $\zeta(i\varepsilon) = -i\varepsilon^{-1} + O(\varepsilon^3)$ and $\wp'(i\varepsilon) = -2i\varepsilon^{-3} + O(\varepsilon)$ give $(4\omega_1(-i\varepsilon^{-1}) + 2\pi i n)/(-2i\varepsilon^{-3}) = 2\omega_1\varepsilon^2 - \pi n\varepsilon^3 + O(\varepsilon^4)$, forcing $n = +1$. Substituting into \eqref{eq:ell-s-neg1-pf} proves \eqref{eq:ell-s-neg1-period}; evaluating \eqref{eq:ell-s-neg1-wall} at $u = 2\omega_1$ gives the wall limit.
+\end{proof}
+
+\begin{theorem}[Elliptic Box--Cox reductions at $q = -1$ and $q = \pm\frac12$]\label{thm:ell-boxcox}
+Let $E_\tau$ be a smooth real elliptic curve with invariants $(g_2, g_3)$ and $j = j(E_\tau)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{($q = -1$.)} If $g_3 \neq 0$ and $\wp(p_0) = 0$, $\int\wp(u)^{-1}\,du = \wp'(p_0)^{-1}[\ln\frac{\sigma(p_0-u)}{\sigma(p_0+u)} + 2\zeta(p_0)u] + C$ (3rd kind on $E_\tau$). If $g_3 = 0$ ($j = 1728$, $e_k = 0$), $\int\wp(u)^{-1}\,du = \frac{4}{g_2}\zeta(u+\omega_k) + C$ (2nd kind).
+  \item \textup{($q = \pm\frac12$, bielliptic genus-$2$ cover and companion curve $E'_\tau$; computer-assisted symbolic verification.)} Setting $z = \sqrt{\wp(u)}$, $\omega_{0,\pm 1/2;\tau} = \wp(u)^{\pm 1/2}\,du$ lift to the smooth bielliptic genus-$2$ curve $C_{0,1/2}\colon y^2 = 4z^6 - g_2 z^2 - g_3$ ($\Jac(C_{0,1/2}) \sim E_\tau \times E'_\tau$) and descend under $(z,y) \mapsto (-z,-y)$ to the elliptic curve $E'_\tau\colon Y^2 = x(4x^3 - g_2 x - g_3)$. Under the birational Weierstrass map $X := -\frac{g_3}{4\wp(u)} - \frac{g_2}{12}$, we have $\frac{du}{\sqrt{\wp(u)}} = -\sgn(g_3)\frac{dX}{\sqrt{4X^3 - g_2(E'_\tau)X - g_3(E'_\tau)}}$, with exact invariants
+    \begin{equation}\label{eq:companion-Eprime}
+    \begin{aligned}
+      g_2(E'_\tau) &= \frac{g_2^2}{12}, & g_3(E'_\tau) &= \frac{g_2^3 - 54g_3^2}{216}, \\
+      \Delta(E'_\tau) &= \frac{g_3^2\,\Delta(E_\tau)}{16}, & j(E'_\tau) &= \frac{j(E_\tau)^2}{4\bigl(j(E_\tau) - 1728\bigr)}.
+    \end{aligned}
+    \end{equation}
+    Thus for $g_3 \neq 0$, $\Phi_{0,-1/2;\tau}$ is a 1st-kind elliptic integral on $E'_\tau$ while $\Phi_{0,1/2;\tau}$ is a 3rd-kind integral on $E'_\tau$ (simple poles at $X = -g_2/12$).
+  \item \textup{(Elementary CM degenerations.)} At $j = 1728$ ($g_3 = 0$), $\Delta(E'_\tau) = 0$ and both $q = \pm\frac12$ become elementary on $(0, \omega_1)$: for $\tau = i$ ($g_2 = 4e_1^2 > 0$), $\Phi_{0,1/2;i}(u) = -\frac12\arcosh(\wp(u;i)/e_1) + C$ and $\Phi_{0,-1/2;i}(u) = \frac{1}{2e_1}\arcsin(e_1/\wp(u;i)) + C$; for $\tau = \frac{1+i}{2}$ ($g_2 < 0$), $\Phi_{0,1/2}(u) = -\frac12\arsinh(2\wp(u)/\sqrt{|g_2|}) + C$. At $j = 0$ ($g_2 = 0$, $g_3 \neq 0$), $q = -\frac12$ stays 1st-kind elliptic ($j(E'_\tau) = 0$), whereas $q = +\frac12$ descends by $t = \wp^{3/2}$ to genus~$0$: $\Phi_{0,1/2;\mathrm{Eis}}(u) = -\frac13\arcosh(2\wp(u)^{3/2}/\sqrt{g_3}) + C$ ($g_3 > 0$) or $-\frac13\arsinh(2\wp(u)^{3/2}/\sqrt{|g_3|}) + C$ ($g_3 < 0$, $\wp > 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) follows from Theorem~\ref{thm:ell-s-neg1}(i)--(ii) as $c_q \to 0$. For (ii), putting $x = \wp(u) = z^2$ ($dx = 2z\,dz$, $\wp'(u) = -y$ on $(0,\omega_1)$ with $y = \sqrt{4x^3 - g_2 x - g_3}$) gives $\wp^{-1/2}\,du = -2\,dz/y$ and $\wp^{1/2}\,du = -2z^2\,dz/y$, both invariant under $(z,y) \mapsto (-z,-y)$ with quotient $Y^2 = x(4x^3 - g_2 x - g_3)$ ($Y = zy$). Setting $t = 1/x = -4X/g_3 - g_2/(3g_3)$ transforms $-g_3 t^3 - g_2 t^2 + 4$ identically into $(16/g_3^2)(4X^3 - g_2(E'_\tau)X - g_3(E'_\tau))$ (checked symbolically in \texttt{SymPy}), yielding \eqref{eq:companion-Eprime}, while $\sqrt{\wp}\,du = \frac{-g_3}{4(X+g_2/12)}\frac{du}{\sqrt{\wp}}$ has simple poles at $X = -g_2/12$. For (iii), at $g_3 = 0$ we integrate $\frac{dx}{\sqrt{4x^2-g_2}}$ and $\frac{dx}{x\sqrt{4x^2-g_2}}$ directly; at $g_2 = 0$, $t = x^{3/2}$ gives $-\frac{\sqrt{x}\,dx}{\sqrt{4x^3-g_3}} = -\frac23\frac{dt}{\sqrt{4t^2-g_3}}$, yielding the elementary $\arcosh/\arsinh$ primitives.
+\end{proof}
+
+\begin{theorem}[Meromorphicity and algebraic-group rigidity on $E_\tau$]\label{thm:ell-mero-rigid}
+Let $E_\tau$ be a smooth elliptic curve ($\Delta \neq 0$) and let $(s, q) \in \R \times (0, 1)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item $\omega_{s,q;\tau} = \Phi'_{s,q;\tau}(u)\,du$ is a single-valued meromorphic $1$-form on $E_\tau$ if and only if $s \in \{1, -1\}$ (exclusively $\Enat$ at $s = 1$ and $J_{\tau,[p]+[-p]}$ / $\Enat_{\omega_k}$ at $s = -1$).
+  \item Even allowing finite unramified covers $\widetilde{E}_\tau \to E_\tau$, $\omega_{s,q;\tau}$ is locally unramified on $E_\tau$ if and only if either $s \in \{1, -1\}$, or $g_3 = 0$ ($j = 1728$) and $(s, q)$ is one of the isolated elementary points $(0, \frac12)$ or (for $g_2 < 0$) $(\pm 2, \frac{4}{4+|g_2|})$. In particular, no $s \notin \{-1, 1\}$ with $q \in (0, 1)$ defines a non-trivial algebraic group extension of $E_\tau$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At $s = 0$, $\wp(u)^q \sim u^{-2q}$ near $u = 0$ forces $2q \in \Z$, hence $q = \frac12$. If $g_3 \neq 0$, $\sqrt{\wp}$ branches at the simple zeros $\wp^{-1}(0)$; if $g_3 = 0$, $\sqrt{\wp}$ is locally unramified yet anti-periodic on $E_\tau$ (if single-valued, its divisor $[\omega_k]-[0]$ would yield a degree-$1$ map $E_\tau \to \mathbb{P}^1$, impossible). For $s \notin \Z$, $\wp^s \sim u^{-2s}$ forces $2s \in \Z$, so $s = k + \frac12$; $\wp^s$ branches at $\wp^{-1}(0)$ if $g_3 \neq 0$, and if $g_3 = 0$ then $\sqrt{\wp}$ changes sign around a period so $(1-q) + q\wp^s$ is not single-valued (and for $|2k+1| \ge 3$ its simple zeros give branching as well). For $s \in \Z$ with $|s| \ge 2$, set $h(u) := (1-q) + q\wp(u)^s$, whose zeros satisfy $\wp(u) = \lambda_j$ with $\lambda_j^s = -(1-q)/q < 0$ ($|s|$ distinct values). If any $\lambda_j \notin \{e_1, e_2, e_3\}$, $h$ has a simple zero where $h^{1/s}$ branches of order $|s| \ge 2$. This rules out all $|s| \ge 4$. At $|s| = 3$, $\{\lambda_j\} = \{e_1, e_2, e_3\}$ occurs iff $g_2 = 0, g_3 < 0$ and $(1-q)/q = (|g_3|/4)^{\pm 1}$, giving $h(u) \propto \wp'^2$ (or $\wp'^2/\wp^3$) with double zeros at $\omega_k$, still branched since $3 \nmid 2$. At $|s| = 2$, $\{\lambda_1,\lambda_2\} \subset \{e_1,e_2,e_3\}$ occurs iff $g_3 = 0, g_2 < 0$ ($\tau = \frac{1+i}{2}$) and $(1-q)/q = (|g_2|/4)^{\pm 1}$, i.e.\ $q = \frac{4}{4+|g_2|}$, where $\wp^2 + |g_2|/4 = \wp'^2/(4\wp)$ yields $\Phi'_{2,q} = \frac{d}{du}(-\sqrt{q\wp})$ and $\Phi'_{-2,q}\,du = -\frac{4}{\sqrt{1-q}}\frac{t^2\,dt}{4t^4+|g_2|}$ ($t = \sqrt{\wp}$), both anti-periodic on $E_\tau$ and pulled back from $\mathbb{P}^1$ on a $2$-isogenous cover.
+\end{proof}
+
+\subsection{Positivity, bijection phase diagram, degenerations, and Complete Bernstein mixtures}
+
+\begin{theorem}[Exact positivity chamber of $\wp$ on real lattices]\label{thm:ell-positivity}
+Let $\Lambda$ be a smooth real lattice with real minimum $e_1 = \wp(\omega_1)$ on $I = (0, 2\omega_1)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Rectangular, $\Delta > 0$, $\tau = iT$, $T > 0$.)} $e_1 > 0$ always (and $e_3 < 0$, $\sgn(e_2) = -\sgn(g_3) = \sgn(1-T)$), so $\wp(u) \ge e_1 > 0$ on all of $I$.
+  \item \textup{(Rhombic, $\Delta < 0$, $\tau = \frac12 + iT$, $T > 0$.)} Setting $\Lambda_T := \Z + (\frac12 + iT)\Z$, the lattice involution $i\Lambda_T = (2T)\Lambda_{1/(4T)}$ yields
+    \[
+      g_2\!\left(\tfrac12 + iT\right) = (2T)^{-4}g_2\!\left(\tfrac12 + \tfrac{i}{4T}\right), \qquad
+      g_3\!\left(\tfrac12 + iT\right) = -(2T)^{-6}g_3\!\left(\tfrac12 + \tfrac{i}{4T}\right).
+    \]
+    Moreover $\sgn(e_1) = \sgn(g_3)$: $e_1 > 0 \iff T > \frac12$; $e_1 = 0 \iff T = \frac12$ (rotated square); $e_1 < 0 \iff 0 < T < \frac12$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $e_1 > e_2 > e_3$ and $e_1 + e_2 + e_3 = 0$, $3e_1 > 0 > 3e_3$. Under $\tau \mapsto -1/\tau$, $g_3(i/T) = -T^6 g_3(iT)$, so $g_3(i) = 0$; since $g_3(iT) > 0$ as $T \to \infty$ and $j = 1728$ is unique on $i\Rpos$, $\sgn(g_3) = \sgn(T-1) = -\sgn(e_2)$.
+
+(ii) In $i\Lambda_T = i\Z + (-T + \frac{i}{2})\Z$, the vectors $v_1 := i - 2(-T + \frac{i}{2}) = 2T$ and $v_2 := i - (-T + \frac{i}{2}) = 2T(\frac12 + \frac{i}{4T})$ are related to the basis by $\bigl(\begin{smallmatrix} 1 & -2 \\ 1 & -1 \end{smallmatrix}\bigr) \in \SL_2(\Z)$, proving $i\Lambda_T = (2T)\Lambda_{1/(4T)}$. Homogeneity of weights $4$ and $6$ gives $g_2(\Lambda_T) = i^4 g_2(i\Lambda_T) = (2T)^{-4}g_2(\Lambda_{1/(4T)})$ and $g_3(\Lambda_T) = -g_3(i\Lambda_T) = -(2T)^{-6}g_3(\Lambda_{1/(4T)})$. Since $e_3 = \overline{e_2}$, $g_3 = 4e_1|e_2|^2$ gives $\sgn(e_1) = \sgn(g_3)$, vanishing uniquely at $T = \frac12$ and positive for $T > \frac12$.
+\end{proof}
+
+Assuming $e_1 > 0$, normalize $\Phi_{s,q;\tau}(\omega_1) = 0$ and define the half-period $L_{s,q;\tau} := \int_0^{\omega_1}\Phi'_{s,q;\tau}(u)\,du \in (0, \infty]$ and $A$-period $\Pi_A(s,q;\tau) := 2L_{s,q;\tau}$.
+
+\begin{theorem}[Bijection phase diagram and ramified cover genus]\label{thm:ell-bijection-phase}
+Let $e_1 > 0$ and $(s, q) \in \R \times (0, 1)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Non-compact $\R$-group phase.)} $L_{s,q;\tau} = +\infty$ (so $\Phi_{s,q;\tau}\colon I \xrightarrow{\sim} \R$ is a global diffeomorphism) if and only if $s > 0$, or $s = 0$ and $q \ge \frac12$. Explicitly, as $u \to 0^+$: for $s > 0$, $\Phi_{s,q;\tau}(u) = -q^{1/s}u^{-1} + O(\ln u, u^{2s-1}, 1)$; for $s = 0, q > \frac12$, $\Phi_{0,q;\tau}(u) = -\frac{u^{1-2q}}{2q-1} + C + O(u^{5-2q})$; at the critical line $(s, q) = (0, \frac12)$, $\Phi_{0,1/2;\tau}(u) = \ln u + C + O(u^4)$.
+  \item \textup{(Compact $\Sone$-group phase.)} $L_{s,q;\tau} < \infty$ (bounded range $(-L_{s,q;\tau}, L_{s,q;\tau})$) if and only if $s < 0$, or $s = 0$ and $q < \frac12$. In this phase, $\Phi_{s,q;\tau}$ descends modulo periods to a global circle isomorphism $\overline{\Phi}_{s,q;\tau}\colon E_\tau(\R)^\circ = \R/2\omega_1\Z \xrightarrow{\sim} \R/\Pi_A(s,q;\tau)\Z \cong \Sone$ ($C^1$ for $s < 0$, $C^\infty$ for $s \in \Z_{<0}$, $C^{1-2q}$-H\"older at $s = 0, q < \frac12$).
+  \item \textup{(Riemann--Hurwitz genus for integer $s$.)} For $s \in \Z \setminus \{0\}$ and generic $q \in (0,1)$, $\omega_{s,q;\tau}$ becomes single-valued meromorphic on a cyclic $|s|$-fold Galois cover $C_{s,q;\tau} \to E_\tau$ branched at $2|s|$ simple points, of genus $g(C_{s,q;\tau}) = 1 + |s|(|s|-1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)--(ii) Follow directly from $\wp(u) = u^{-2} + \frac{g_2}{20}u^2 + O(u^4)$ as $u \to 0^+$: $\Phi'_{s,q;\tau}(u) \sim q^{1/s}u^{-2}$ ($s > 0$), $u^{-2q}$ ($s = 0$), and $(1-q)^{1/s}(1 - \frac{q}{|s|(1-q)}u^{2|s|} + \cdots)$ ($s < 0$). Integrability at $0^+$ holds iff $s < 0$ or ($s = 0, q < \frac12$), in which case $2\omega_1$-periodicity and positivity of $\Phi'_{s,q;\tau}$ yield the circle isomorphism. (iii) For generic $q$, the $|s|$ roots of $\lambda^s = -(1-q)/q$ avoid $\{e_1,e_2,e_3\}$, giving $2|s|$ branch points of ramification index $|s|$; Riemann--Hurwitz gives $2g - 2 = |s|(2\cdot 1 - 2) + 2|s|(|s|-1)$, so $g = 1 + |s|(|s|-1)$.
+\end{proof}
+
+\begin{theorem}[Cuspidal and split-nodal degenerations]\label{thm:ell-cuspidal}\label{thm:ell-nodal}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Cuspidal limit $\min|\Lambda\setminus\{0\}| \to \infty$, $\wp(u) \to u^{-2}$.)} $\Phi'_{s,q;\tau}(u)\,du \to ((1-q) + q u^{-2s})^{1/s}\,du$ ($u^{-2q}\,du$ at $s = 0$), landing on the hyperbola $\tilde{s}\beta = -1$ ($(\tilde{s}, \beta) = (2s, -\frac{1}{2s})$) of Paper~4's incomplete-beta moduli space \cite[Theorem~4.6]{louderback-paper4}: $s = 0$ gives rational Box--Cox at doubled rank $2q$ (explaining the $q = \frac12$ transition), and $s = -1$ gives the $\mathrm{SO}(2)$ $\sltwo$-branch $\frac{1}{\sqrt{q(1-q)}}\arctan(\sqrt{c_q}\,u)$. The half-exponent variant $\Psi'_{s,q;\tau}(u) := ((1-q)+q\wp(u)^{s/2})^{1/s}$ converges identically to Paper~4's $\beta = 0$ rational surface.
+  \item \textup{(Hyperbolic nodal limit $\omega_1 \to +\infty$ at fixed $\omega_3 = i\omega_3'$.)} With $b := \pi^2/(4\omega_3'^2)$ and $y := \pi u/(2\omega_3')$, $\wp(u;\tau) \to b(\operatorname{csch}^2 y + \frac13)$ ($e_1, e_2 \to \frac{b}{3}$, $e_3 \to -\frac{2b}{3}$). At the hyperbolic $2$-torsion wall $c_q = \frac{2b}{3}$ ($q = q_3^{\mathrm{hyp}}$), in the nodal coordinate $z := e^{-2y} = e^{-\pi u/\omega_3'} \in (0,1)$,
+    \[
+      \Phi_{-1,q_3^{\mathrm{hyp}};\mathrm{hyp}}(u) = \frac{2\omega_3'}{\pi(1 - q_3^{\mathrm{hyp}})}\left[-\frac16\ln z + \frac23 - \frac43\,\frac{z}{1 + z}\right],
+    \]
+    recovering Paper~4's nodal law \cite[eq.~(3.9)]{louderback-paper4} identically (and hence Construction~A upon rescaling $z \mapsto \varepsilon z$, $\varepsilon \to 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) follows immediately from $\wp(u;\Lambda) \to u^{-2}$ and matching $((1-q)+qu^{-2s})^{1/s} = ((1-q)+qu^{-\tilde{s}})^{1/\tilde{s}-\beta}$. For (ii), substituting $t = \tanh y$ at $c_q = 2b/3$ gives $\int_0^y \frac{2b/3}{b\operatorname{csch}^2\xi + b}\,d\xi = \frac23\int_0^{\tanh y}(\frac{1}{1-t^2} - 1)\,dt = \frac23(y - \tanh y)$, so $y - \frac23(y - \tanh y) = \frac13 y + \frac23\tanh y = -\frac16\ln z + \frac23 - \frac43\frac{z}{1+z}$.
+\end{proof}
+
+\begin{theorem}[Complete Bernstein positive Picard-mixture representation on $|s| \le 1$]\label{thm:ell-cbf}
+Let $q \in (0, 1)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item $F_{s,q}(w) = ((1-q) + qw^s)^{1/s}$ is a Complete Bernstein Function \cite{schilling2012} (holomorphic on $\C \setminus (-\infty, 0]$ preserving $\Hup$) if and only if $|s| \le 1$; for $|s| > 1$, $F_{s,q}$ has a branch point strictly inside $\Hup$ at $w_* = ((1-q)/q)^{1/s}e^{i\pi/s}$ ($s > 1$) or $(q/(1-q))^{-1/s}e^{-i\pi/s}$ ($s < -1$).
+  \item For every $s \in [-1, 1]$ and $w > 0$,
+    \begin{equation}\label{eq:ell-cbf-rep}
+      F_{s,q}(w) = a_{s,q} + b_{s,q}w + \int_0^\infty \frac{w}{w + \lambda}\,\rho_{s,q}(\lambda)\,d\lambda,
+    \end{equation}
+    where: at $s = 1$, $a_{1,q} = 1-q, b_{1,q} = q, \rho_{1,q} \equiv 0$; for $s \in (0,1)$, $a_{s,q} = (1-q)^{1/s}$, $b_{s,q} = q^{1/s}$, $\rho_{s,q}(\lambda) = \frac{1}{\pi\lambda}R_{s,q}(\lambda)^{1/s}\sin(\theta_{s,q}(\lambda)/s)$ with $R_{s,q}(\lambda)e^{i\theta_{s,q}(\lambda)} = (1-q) + q\lambda^s e^{i\pi s}$; at $s = 0$, $a=b=0$, $\rho_{0,q}(\lambda) = \frac{\sin(\pi q)}{\pi}\lambda^{q-1}$; for $s = -r \in (-1,0)$, $a=b=0$, $\rho_{-r,q}(\lambda) = \frac{1}{\pi}\widetilde{R}_{r,q}(\lambda)^{-1/r}\sin(\phi_{r,q}(\lambda)/r)$ with $\widetilde{R}_{r,q}(\lambda)e^{i\phi_{r,q}(\lambda)} = q + (1-q)\lambda^r e^{i\pi r}$; at $s = -1$, $a=b=0$, $\rho_{-1,q}(\lambda)\,d\lambda = (1-q)^{-1}\delta_{c_q}(d\lambda)$.
+  \item Substituting $w = \wp(u;\tau)$ ($e_1 > 0$) and integrating from $\omega_1$ to $u$ yields a positive mixture of 1st-, 2nd-, and 3rd-kind Picard abelian integrals:
+    \[
+      \Phi_{s,q;\tau}(u) - \Phi_{s,q;\tau}(\omega_1) = a_{s,q}(u - \omega_1) - b_{s,q}\bigl(\zeta(u;\tau) - \eta_1\bigr) + \int_0^\infty \Psi_{\tau,\lambda}(u)\,\rho_{s,q}(\lambda)\,d\lambda,
+    \]
+    where $\Psi_{\tau,\lambda}(u) := \int_{\omega_1}^u \frac{\wp(t)}{\wp(t)+\lambda}\,dt$ is the 3rd-kind Picard integral of $J_{\tau,p(\lambda)}$ ($\wp(p(\lambda)) = -\lambda$), matching Paper~4's Stieltjes measure $\nu_{s,q}$ \cite{kuboando1980,james2010,louderback-paper4} via $B = \lambda/(1+\lambda)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $w = \rho e^{i\theta} \in \Hup$ ($\theta \in (0,\pi)$): at $s = 0$, $\arg(w^q) = q\theta \in (0,\pi)$; for $s \in (0,1)$, $\arg((1-q)+qw^s) \in (0, s\theta)$, so $\arg F_{s,q}(w) \in (0,\theta)$; for $s = -r \in (-1,0)$, $F_{-r,q}(w) = w((1-q)w^r + q)^{-1/r}$ has argument $\theta - \phi/r \in (0,\theta)$. Conversely, for $|s| > 1$, the displayed $w_* \in \Hup$ satisfies $(1-q) + qw_*^s = 0$ (or $(1-q)w_*^{|s|} + q = 0$), obstructing the CBF property.
+
+(ii) By the Stieltjes representation for Complete Bernstein Functions \cite[Theorem~6.2]{schilling2012}, $a_{s,q} = \lim_{w\to 0^+} F_{s,q}(w)$, $b_{s,q} = \lim_{w\to\infty} F_{s,q}(w)/w$, and Stieltjes--Perron inversion $\rho_{s,q}(\lambda) = \frac{1}{\pi\lambda}\lim_{\varepsilon\to 0^+}\operatorname{Im} F_{s,q}(-\lambda + i\varepsilon)$ produces the exact formulas.
+
+(iii) Follows by substituting $w = \wp(u) > 0$ and applying Tonelli's theorem to the strictly positive integrands.
+\end{proof}
+
+\subsection{Global pairwise Lie classification, the 6 CM \texorpdfstring{$\sltwo(\R)$}{sl2(R)} islands, and modular/CM laws}
+
+On Paper~4's rational $(s, q)$ surface \cite[Theorem~5.6]{louderback-paper4}, three finite-dimensional $\affone$ families survive inside $\R \times [0,1]$. On any smooth elliptic curve, \emph{all} of them break to infinite dimension --- yet outside $[0,1]^2$ on the extended $s = 0$ slice, six unexpected CM $\sltwo(\R)$ islands appear.
+
+\begin{lemma}[Master Elliptic Schwarzian Identity]\label{lem:master-schwarzian}
+For two vector fields $V_1 = F_1(\wp(u))^{-1}\partial_u$ and $V_2 = F_2(\wp(u))^{-1}\partial_u$ on a nonempty open interval $J_0 \subseteq I_0$, set $H(w) := F_1(w)/F_2(w)$, $A(w) := H'(w)/F_1(w)$, and $f(w) := 4w^3 - g_2 w - g_3$. Then $\dim\operatorname{Lie}(V_1, V_2) < \infty$ if and only if there exist $\mathcal{A}, \mathcal{B} \in \R$ such that for all $w \in (0,\infty)$,
+\begin{equation}\label{eq:master-schwarzian}
+  A(w)^2 f(w) - \frac{2H(w)}{F_1(w)}\left[A'(w)f(w) + \frac12 A(w)f'(w)\right] = 2\mathcal{A} + 2\mathcal{B}\,H(w)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the rectified chart $v = \Phi_1(u)$ ($V_1 = \partial_v$, $V_2 = h(v)\partial_v$, $h(v) = H(\wp(u))$), Paper~4's Schwarzian criterion \cite[Theorem~5.3]{louderback-paper4} states that $\dim\operatorname{Lie}(V_1, V_2) < \infty$ iff $h''' + 2\mathcal{B}h' = 0$, equivalently $(h')^2 - 2hh'' = 2\mathcal{A} + 2\mathcal{B}h^2$ for some $\mathcal{A}, \mathcal{B} \in \R$. By the chain rule, $h'(v) = A(w)\wp'(u)$, so $(h')^2 = A(w)^2 f(w)$ and $h''(v) = F_1(w)^{-1}(A'(w)\wp'^2 + A(w)\wp'') = F_1(w)^{-1}(A'(w)f(w) + \frac12 A(w)f'(w))$; substituting and continuing analytically from $\wp(J_0)$ to $\Rpos$ yields \eqref{eq:master-schwarzian}.
+\end{proof}
+
+\begin{theorem}[Global pairwise Lie classification and the 6 CM $\sltwo(\R)$ islands]\label{thm:ell-lie-global}
+Let $E_\tau$ be any smooth real elliptic curve ($\Delta \neq 0$).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Complete Lie-infiniteness on $\R \times [0, 1]$.)} For every distinct pair $V \neq V'$ in $\{V_{s,q;\tau}^{\mathrm{ell}} : s \in \R,\ q \in [0, 1]\}$, $\dim\operatorname{Lie}(V, V') = \infty$. In particular, on the $s = -1$ slice, every distinct pair generates $\mathfrak{g}_{-1;\tau} := \operatorname{Lie}(\partial_u, \wp(u)^{-1}\partial_u)$, which has infinite dimension (pole orders $m + k$ at $\wp^{-1}(0)$ under $(\operatorname{ad}\partial_u)^k$).
+  \item \textup{(Extended $s = 0$ slice, $q, q' \in \R$, $q \neq q'$; computer-assisted symbolic verification.)} $\dim\operatorname{Lie}(\wp^{-q}\partial_u, \wp^{-q'}\partial_u) < \infty$ if and only if $j(E_\tau) \in \{0, 1728\}$ and $\{q, q'\}$ is one of the following six $\sltwo(\R)$ pairs (every one having $\min(q, q') < 0$, outside $[0,1]^2$):
+    \begin{itemize}[leftmargin=1.5em,topsep=2pt]
+      \item Generic $j \notin \{0, 1728\}$ ($g_2 g_3 \neq 0$): \emph{zero} finite-dimensional pairs.
+      \item Lemniscatic / rotated square ($j = 1728$, $g_3 = 0$, $g_2 \neq 0$): \emph{exactly three} $\sltwo(\R)$ pairs, $\{-\frac12, \frac12\}$, $\{-\frac32, \frac12\}$, $\{-\frac12, \frac32\}$.
+      \item Eisenstein ($j = 0$, $g_2 = 0$, $g_3 \neq 0$): \emph{exactly three} $\sltwo(\R)$ pairs, $\{-1, \frac12\}$, $\{-\frac52, \frac12\}$, $\{-1, 2\}$.
+    \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose $\dim\operatorname{Lie}(V_1, V_2) < \infty$ for distinct $V_1, V_2$, so $h(v)$ satisfies $h''' + 2\mathcal{B}h' = 0$ (hence extends to an entire function of $v \in \C$) and \eqref{eq:master-schwarzian} holds on $\Rpos$.
+
+\emph{Step 1 (Extended $s = s' = 0$, $q \neq q' \in \R$).} Substituting $F_1 = w^q$, $F_2 = w^{q'}$, $H = w^{q-q'}$, $\delta := q' - q \neq 0$, $S := q + q'$ into \eqref{eq:master-schwarzian} gives the exact Laurent identity (verified symbolically in \texttt{SymPy}):
+\begin{equation}\label{eq:ell-laurent-schwarzian}
+  \delta\,w^{-2q'-2}\bigl[4(1-S)w^3 + (1+S)g_2 w + (2+S)g_3\bigr] = 2\mathcal{A} + 2\mathcal{B}\,w^{2(q-q')}.
+\end{equation}
+The right-hand side has at most two distinct powers $\{0, 2(q-q')\}$, while the left-hand side has powers $\{1-2q', -1-2q', -2-2q'\}$. If $g_2 g_3 \neq 0$, at most one of $1-S$, $1+S$, $2+S$ can vanish, leaving two nonzero terms whose exponent gap never matches $|2(q-q')|$: $S = 1$ gives gap~$1$ vs.\ $2(q-q') \in \{4, 6\}$; $S = -1$ gives gap~$3$ vs.\ $2(q-q') \in \{-4, 2\}$; $S = -2$ gives gap~$2$ vs.\ $2(q-q') \in \{-6, -2\}$. Thus zero solutions exist for $j \notin \{0,1728\}$. If $g_3 = 0, g_2 \neq 0$, matching $\{1-2q', -1-2q'\}$ (or killing one of $1\pm S$) yields precisely $\{-\frac12, \frac12\}$, $\{-\frac32, \frac12\}$, $\{-\frac12, \frac32\}$. If $g_2 = 0, g_3 \neq 0$, matching $\{1-2q', -2-2q'\}$ (or killing $1-S$ or $2+S$) yields precisely $\{-1, \frac12\}$, $\{-\frac52, \frac12\}$, $\{-1, 2\}$. Direct bracket verification confirms all six close to $\sltwo(\R)$: e.g.\ for $\{-\frac12, \frac12\}$ at $g_3 = 0$, $X = \wp^{1/2}\partial_u$, $Y = \wp^{-1/2}\partial_u$, $Z = -\frac{\wp'}{\wp}\partial_u$ obey $[X,Y]=Z$, $[X,Z]=-g_2 Y$, $[Y,Z]=-4X$; for $\{-1, \frac12\}$ at $g_2 = 0$, $X = \wp\partial_u$, $Y = \wp^{-1/2}\partial_u$, $Z = -\frac{3\wp'}{2\sqrt{\wp}}\partial_u$ obey $[X,Y]=Z$, $[X,Z]=-\frac94 g_3 Y$, $[Y,Z]=-9X$ (the other four follow identically). Every pair has $\min(q,q') < 0$, so none lies in $[0,1]^2$.
+
+\emph{Step 2 ($V_0^{\mathrm{ell}} = \partial_u$ vs.\ any $V_{s',q'}^{\mathrm{ell}}$, $q' \in (0,1]$).} Here $v = u$, so $h(u) = F_{s',q'}(\wp(u))^{-1}$ must be entire on $\C$. At $q' = 1$, $1/\wp$ has poles at $\wp^{-1}(0)$ (also proving $\dim\mathfrak{g}_{-1;\tau} = \infty$ since $V_{-1,q}^{\mathrm{ell}} = (1-q)V_0^{\mathrm{ell}} + qV_1^{\mathrm{ell}}$). At $s' = 0, q' \in (0,1)$, $\wp^{-q'}$ branches at $u = 0$ ($q' \neq \frac12$) or has poles/branching at $\wp^{-1}(0)$ ($q' = \frac12$). For $s' < 0$, $h(u) \to \infty$ at $\wp^{-1}(0)$; for $s' > 0$, surjectivity of $\wp$ yields $u_1$ with $\wp(u_1)^{s'} = -(1-q')/q'$, where $h(u) \to \infty$.
+
+\emph{Step 3 ($V_1^{\mathrm{ell}} = \wp^{-1}\partial_u$ vs.\ interior $V_{s',q'}^{\mathrm{ell}}$, $q' \in (0,1)$).} Here $v = -\zeta(u) = -u^{-1} + \frac{g_2}{60}u^3 + \frac{g_3}{140}u^5 + O(u^7) \to -\infty$ as $u \to 0^+$, $w = \wp(u) = v^2 + O(v^{-2})$, and $h(v) = w/F_{s',q'}(w)$. For $s' > 0$, $h(v) = (q')^{-1/s'}(1 - \frac{1-q'}{s'q'}v^{-2s'} + \cdots)$ has power-law approach to a finite limit, impossible for $h''' + 2\mathcal{B}h' = 0$. For $s' = 0$, $h(v) \sim |v|^{2(1-q')}$ with $2(1-q') \in (0,2)$ forces $q' = \frac12$ and $h(v) = a_0 + a_1 v$; differentiating $\sqrt{\wp} = a_0 - a_1\zeta$ yields $\wp'^2 = 4a_1^2\wp^3$, forcing $g_2 = g_3 = 0$, contradiction. For $s' = -r' < 0$, $h(v) \sim (1-q')^{1/r'}v^2(1 + \frac{q'}{r'(1-q')}v^{-2r'} + \cdots)$ forces $\mathcal{B} = 0$, $h = a_0 + a_1 v + a_2 v^2$, and $r' \in \{\frac12, 1\}$; expanding $\wp - \zeta^2 = \frac{g_2}{12}u^2 + \frac{g_3}{20}u^4 + O(u^6)$ and $\sqrt{\wp} - \zeta = \frac{g_2}{24}u^3 + \frac{g_3}{40}u^5 + O(u^7)$ again forces $g_2 = g_3 = 0$, contradiction.
+
+\emph{Step 4 (Two interior fields $(s,q) \neq (s',q')$, $q, q' \in (0,1)$).}
+\begin{itemize}[leftmargin=1.5em,topsep=2pt]
+  \item $s > 0, s' > 0$: as $u \to 0^+$, $v \sim -q^{1/s}u^{-1} \to -\infty$ and $h(v) = L_- + C|v|^{-2\min(s,s')}(1+o(1))$ ($C \neq 0$), contradicting $h''' + 2\mathcal{B}h' = 0$.
+  \item $s > 0, s' = 0$: $h(v) \sim C|v|^{2(1-q')}$ forces $q' = \frac12$ and $h(v) = a_0 + a_1 v$; differentiating $F_{s,q}(\wp)/\sqrt{\wp} = a_0 + a_1\Phi_{s,q}$ and squaring gives $4a_1^2 w^3((1-q)+qw^s)^2 = (qw^s-(1-q))^2(4w^3 - g_2 w - g_3)$ on $\Rpos$, which fails at $w = ((1-q)/q)^{1/s} > 0$.
+  \item $s > 0, s' = -r' < 0$: $h(v) \sim C v^2$ forces $\mathcal{B} = 0$ and $(H'/F_{s,q})^2(4w^3 - g_2 w - g_3) = 4a_2 H + 2\mathcal{A}$; as $w \to 0^+$, RHS $= O(w^{-1})$ while LHS $\sim \text{const}\cdot g_3 w^{-4}$ (or $g_2 w^{-3}$), contradicting $(g_2, g_3) \neq (0,0)$.
+  \item $s = 0, s' = -r' < 0$: in \eqref{eq:master-schwarzian} as $w \to 0^+$, RHS has lowest exponent $\ge 2q - 2 > -2$, while LHS has dominant term $-g_3 C_0^2(q-1)(q+3)w^{-4}$ (if $g_3 \neq 0$) or $-g_2 C_0^2(q-1)(q+2)w^{-3}$ (if $g_3 = 0, g_2 \neq 0$), both nonzero.
+  \item $s = -r < 0, s' = -r' < 0$: normalizing $\Phi_{s,q}(0) = 0$, $v = c_1 u + O(u^{2r+1})$ gives $h(v) = L_+(1 + \tilde{d}_\alpha v^{2\alpha} + o(v^{2\alpha}))$ with $\alpha = \min(r, r')$ and $\tilde{d}_\alpha \neq 0$. Analyticity of $h$ solving $h''' + 2\mathcal{B}h' = 0$ forces $2\alpha \in \{1, 2\}$, so $\alpha \in \{\frac12, 1\}$. In \eqref{eq:master-schwarzian} as $w \to 0^+$, RHS $= O(1)$, while LHS diverges as $2g_3(q')^{1/r'}(\alpha-2)C_A w^{\alpha-4}$ ($g_3 \neq 0$) or $2g_2(q')^{1/r'}(\alpha-\frac32)C_A w^{\alpha-3}$ ($g_3 = 0$), both nonzero for $\alpha \in \{\frac12, 1\}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[$\SL_2(\Z)$ modular M\"obius covariance and CM symmetries]\label{thm:ell-modular}\label{thm:ell-cm}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{($\SL_2(\Z)$ M\"obius cocycle.)} For $\Lambda_\tau = \Z + \tau\Z$ and $\gamma = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr)$ in $\SL_2(\Z)$,
+    \begin{align*}
+      \omega_{s,q;\gamma\cdot\tau}\!\left(\frac{u}{c\tau+d}\right) &= \frac{\bigl((1-q) + q(c\tau+d)^{2s}\bigr)^{1/s}}{c\tau+d}\,\omega_{s,\gamma\cdot_s q;\tau}(u), \\
+      \gamma\cdot_s q &:= \frac{q(c\tau+d)^{2s}}{(1-q) + q(c\tau+d)^{2s}},
+    \end{align*}
+    so $c_{\gamma\cdot_s q} = (c\tau+d)^{2s}c_q$ (at $s = 0$, $q$ is invariant with weight $2q-1$, strictly scale-invariant at $(0, \frac12)$).
+  \item \textup{(Lemniscatic $\tau = i$, $\Aut(E_i) = \Z_4$.)} For even $s \in 2\Z \setminus \{0\}$, $\Phi'_{s,q;i}(iu) = \Phi'_{s,q;i}(u)$. For odd $s \in 2\Z + 1$, $\Phi'_{s,q;i}(iu) = (1-2q)^{1/s}\Phi'_{s,\iota(q);i}(u)$ with M\"obius involution $\iota(q) := \frac{-q}{1-2q}$ ($c_{\iota(q)} = -c_q$).
+  \item \textup{(Eisenstein $\tau = \omega := e^{2\pi i/3}$, $\Aut(E_\omega) = \Z_6$.)} For $s \in 3\Z \setminus \{0\}$, $\Phi'_{s,q;\omega}(\pm\omega u) = \Phi'_{s,q;\omega}(u)$. For $s \in \Z \setminus 3\Z$, $\Phi'_{s,q;\omega}(\omega u) = ((1-q)+q\omega^s)^{1/s}\Phi'_{s,\sigma_s(q);\omega}(u)$ with order-$3$ twist $\sigma_s(q) := \frac{q\omega^s}{(1-q)+q\omega^s}$. Moreover, the $\Z_3$-orbit product lands on the $s = 3$ slice:
+    \[
+      \prod_{k=0}^2 \Phi'_{1,q;\omega}(\omega^k u) = \bigl((1-q)^3 + q^3\bigr)\bigl[\Phi'_{3,\tilde{q};\omega}(u)\bigr]^3, \qquad \tilde{q} := \frac{q^3}{(1-q)^3 + q^3}.
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\Lambda_{\gamma\cdot\tau} = (c\tau+d)^{-1}\Lambda_\tau$ and $\wp(u/\lambda; \Lambda/\lambda) = \lambda^2\wp(u;\Lambda)$, setting $\lambda = c\tau+d$ gives $(1-q) + q\lambda^{2s}\wp^s = ((1-q)+q\lambda^{2s})((1-q') + q'\wp^s)$ with $q' = \gamma\cdot_s q$, proving (i). Applying (i) to $\lambda = -i$ ($\Lambda_i = i\Lambda_i$, $\wp(iu) = -\wp(u)$) and $\lambda = \omega^2$ ($\Lambda_\omega = \omega\Lambda_\omega$, $\wp(\omega u) = \omega\wp(u)$) proves (ii) and the first half of (iii). The $\Z_3$-orbit identity follows from $\prod_{k=0}^2((1-q)+q\omega^k w) = (1-q)^3 + q^3 w^3$.
+\end{proof}
+
+\subsection{4D \texorpdfstring{$(s, u, q, r)$}{(s, u, q, r)} geometry: Period-Rank Rigidity, 3-Period Explosion, and Double-Scaling Crossover}
+
+We now lift the elliptic $(s, u, q)$ surface to the four-dimensional rank space $(s, u, q, r)$ on $e_1 > 0$. Define the canonical Weierstrass gauge
+\begin{equation}\label{eq:ell-can-gauge}
+  \Phi_{s,q;\tau}^{\mathrm{can}}(u) := (1-q)\omega_1 - q\eta_1 + \int_{\omega_1}^u \Phi'_{s,q;\tau}(t)\,dt,
+\end{equation}
+which equals $(1-q)u - q\zeta(u)$ at $s = 1$, $u$ at $q = 0$, and $-\zeta(u)$ at $q = 1$ for every $s \in \R$. Thus native Strip~$1$ runs from $+$ ($q=0$) to Weierstrass-$\zeta$ addition $A_\zeta(a,b) := \zeta^{-1}(\zeta(a)+\zeta(b))$ ($q=1$), while native Strip~$2$ runs from $\times$ ($q=0$) to $M_\zeta(a,b) := \zeta^{-1}(b\zeta(a))$ ($q=1$).
+
+\begin{theorem}[Non-split obstruction to native $r = 2$ gluing]\label{thm:nonsplit-gluing}
+Let $J \subseteq \Rpos$ be a nonempty open interval and $\Phi_0, \Phi_1\colon J \to \R$ be $C^1$ strictly monotone generators with $M_{\Phi_0}(J, J) \subseteq J$. Then $A_{\Phi_1}(a, b) = M_{\Phi_0}(a, b)$ for all $a, b \in J$ if and only if $\Phi_0(u) = c_0 u$ and $\Phi_1(u) = c_1\ln u$ for constants $c_0, c_1 \in \R^\times$. Consequently, on every smooth elliptic curve $E_\tau$, native Strip~$1$ ($q=1$: $A_\zeta$) and native Strip~$2$ ($q=0$: $\times$) cannot glue continuously at $r = 2$, reflecting the non-splitting of $0 \to \Ga \to \Enat \to E_\tau \to 0$.
+\end{theorem}
+
+\begin{proof}
+Symmetry of $A_{\Phi_1}$ forces $b\Phi_0(a) = a\Phi_0(b)$, hence $\Phi_0(u) = c_0 u$ and $M_{\Phi_0}(a,b) = ab$. Then $\Phi_1(ab) = \Phi_1(a)+\Phi_1(b)$; differentiating in $b$ yields $a\Phi_1'(ab) = \Phi_1'(b)$, so $x\Phi_1'(x) = c_1$ is constant, giving $\Phi_1(u) = c_1\ln u + c_2$ with $c_2 = 0$. Since $-\zeta(u) = -u^{-1} + O(u^3) \neq c_1\ln u$, native gluing fails on every smooth $E_\tau$.
+\end{proof}
+
+\begin{theorem}[The $\Xi$-glued coupled ladder and decoupled 4D geometry]\label{thm:two-geometries}
+On $I = (0, 2\omega_1)$ ($e_1 > 0$), $X_\tau(u) := e^{-\zeta(u;\tau)}$ is a real-analytic diffeomorphism $I \xrightarrow{\sim} \Rpos$ satisfying $X_\tau(A_\zeta(a,b)) = X_\tau(a)X_\tau(b)$. Setting $\Xi_{s,q;\tau}(u) := \Phi_{s,q}^{\mathrm{can}}(e^{-\zeta(u;\tau)})$ defines the \emph{$\Xi$-glued coupled elliptic ladder}
+\begin{equation}\label{eq:Xi-glued-ladder}
+  H_{s,r;\tau}^{\mathrm{ell}}(a,b) := \begin{cases}
+    A_{s,r-1;\tau}^{\mathrm{ell}}(a,b) = (\Phi_{s,r-1;\tau}^{\mathrm{can}})^{-1}(\Phi_{s,r-1;\tau}^{\mathrm{can}}(a) + \Phi_{s,r-1;\tau}^{\mathrm{can}}(b)), & r \in [1, 2], \\
+    M_{s,r-2;\tau}^{\Xi}(a,b) = \Xi_{s,r-2;\tau}^{-1}\bigl(e^{-\zeta(b;\tau)}\Xi_{s,r-2;\tau}(a)\bigr), & r \in [2, 3],
+  \end{cases}
+\end{equation}
+which interpolates continuously from $a + b$ ($r = 1$) through exact gluing $H_{s,2^-;\tau}^{\mathrm{ell}} = A_\zeta = H_{s,2^+;\tau}^{\mathrm{ell}}$ ($r = 2$) to $\zeta^{-1}(e^{-\zeta(b;\tau)}\zeta(a;\tau))$ ($r = 3$), with right identity $b = u_\zeta$ ($\zeta(u_\zeta) = 0$) throughout Strip~$2$. Independently, in the $\R$-phase, $(s, q)$ fixes the elliptic carrier while $r$ moves freely via $H_{s,q,r;\tau}^{\mathrm{int}}(a,b) := (\Phi_{s,q;\tau}^{\mathrm{can}})^{-1}(H_{s,r}^{\mathrm{rat}}(\Phi_{s,q;\tau}^{\mathrm{can}}(a), \Phi_{s,q;\tau}^{\mathrm{can}}(b)))$ on $I_+ := (\Phi_{s,q;\tau}^{\mathrm{can}})^{-1}(\Rpos)$.
+\end{theorem}
+
+\begin{proof}
+At $r = 2^+$, $\Xi_{s,0;\tau}(u) = e^{-\zeta(u)}$, so $\Xi_{s,0;\tau}^{-1}(e^{-\zeta(b)}e^{-\zeta(a)}) = \zeta^{-1}(\zeta(a)+\zeta(b)) = A_\zeta(a,b) = H_{s,2^-;\tau}^{\mathrm{ell}}(a,b)$. At $r = 3$, $\Xi_{s,1;\tau}(u) = -\zeta(u)$ gives $\zeta^{-1}(e^{-\zeta(b)}\zeta(a))$, and $e^{-\zeta(u_\zeta)} = 1$ gives $M_{s,q;\tau}^{\Xi}(a, u_\zeta) = a$. The decoupled geometry follows from bijectivity of $\Phi_{s,q;\tau}^{\mathrm{can}}\colon I_+ \xrightarrow{\sim} \Rpos$.
+\end{proof}
+
+\begin{remark*}[Embedding into Paper~8's 5D elliptic master space]
+Collapsing $(r, q) \to r$ via $r = \lfloor r \rfloor + q$ embeds the entire coupled $(s, u, q, r)$ geometry cleanly into Paper~8's five-dimensional elliptic master space $\mathcal{M}_5(\tau) = (s, u, r, a, b)$ \cite{louderback-paper8}, where the $\Xi$-glued branch~\eqref{eq:Xi-glued-ladder} achieves $C^0$ gluing at $r = 2$ at the cost of the Strip-$3$ Whitney cusp (\cite[Section~2.3]{louderback-paper8}). Only varying the decoupled continuous Bennett transport rank $\nu$ independently of $q$ in $H_{s,q,\nu;\tau}^{\mathrm{int}}$ genuinely requires the six-dimensional decoupled lift $(s, u, q, \nu, a, b)$ treated in \cite[Section~2.6]{louderback-paper8}.
+\end{remark*}
+
+We now deform the Legendre circle $\mathcal{S}_\Lambda$ of Theorem~\ref{thm:legendre-circle} across $s \in \R$.
+
+\begin{theorem}[Period-Rank Rigidity across $s$]\label{thm:period-rank}
+For generic $q \in \C \setminus \{0,1\}$, let $d_{\mathrm{per}}(s) := \operatorname{rank}_{\Z}\Gamma_{s,q}$ be the rank of the additive period lattice of $\omega_{s,q;\tau}$ on its minimal smooth branched cover $C_{s,q;\tau} \to E_\tau$. Then:
+\[
+  d_{\mathrm{per}}(1) = 2, \qquad d_{\mathrm{per}}(-1) = 3, \qquad d_{\mathrm{per}}(2) = 4, \qquad d_{\mathrm{per}}(s) \ge 4 \ (\forall s \in \Z,\ |s| \ge 2),
+\]
+and $d_{\mathrm{per}}(\frac12) = 5$ for $j \notin \{0, 1728\}$ (dropping to $3$ at $j \in \{0, 1728\}$). Thus $s = +1$ is the \emph{unique} parameter among all $s \in \Z \setminus \{0\}$ (and $s = \frac12$) with $d_{\mathrm{per}}(s) = 2 = \dim_{\R}\C$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:ell-mero-rigid} and Theorem~\ref{thm:ell-bijection-phase}(iii), $C_{s,q}$ has genus $1$ iff $s \in \{1, -1\}$: at $s = 1$, $\omega_{1,q}$ is of the 2nd kind (zero residues), giving $H_1(E_\tau;\Z) \cong \Z^2$ ($d_{\mathrm{per}} = 2$); at $s = -1$, $\omega_{-1,q}$ is of the 3rd kind with two simple poles $\pm p$ of opposite nonzero residues, giving $H_1(E_\tau \setminus \{\pm p\}; \Z) \cong \Z^3$ ($d_{\mathrm{per}} = 3$). For $s \in \Z$ with $|s| \ge 2$, $C_{s,q} \to E_\tau$ is a cyclic $|s|$-fold cover of genus $g = 1 + |s|(|s|-1) \ge 3$ branched at $2|s|$ points; at $s = 2$, $\omega_{2,q}$ has zero residues at $u = 0$ ($\sqrt{(1-q)+q\wp^2} = \pm\sqrt{q}u^{-2}(1+O(u^4))$) and lies in the anti-invariant Prym homology $H_1^-(C_{2,q};\Z)$ of rank $2(g-1) = 4$; for $|s| \ge 3$, the Chevalley--Weil decomposition of $H_1(C_{s,q};\C)$ gives multiplicity $2|s| - 2 \ge 4$ for the primitive deck character, forcing $d_{\mathrm{per}}(s) \ge 4$. At $s = \frac12$, $\omega_{1/2,q} = ((1-q)^2 + 2q(1-q)\sqrt{\wp} + q^2\wp)\,du$ combines $2$ periods on $E_\tau$, $2$ periods on $E'_\tau$ ($0$ when $j \in \{0, 1728\}$ by Theorem~\ref{thm:ell-boxcox}(iii)), and the residue $4\pi i q(1-q)$ at $u = 0$, totaling $5$ generically and $3$ at $j \in \{0, 1728\}$.
+\end{proof}
+
+At $s = -1$, parametrize $q(p) := -\wp(p)/(1-\wp(p))$ by the moving pole $p \in E_\tau$. The three period generators of $\Gamma_{-1,q}$ are
+\begin{equation}\label{eq:3period-basis}
+\begin{aligned}
+  \Pi_A^{\mathrm{raw}}(p) &= \frac{1}{1-q}\left[2\omega_1 + \frac{c_q}{\wp'(p)}\bigl(4\eta_1 p - 4\omega_1\zeta(p)\bigr)\right], \\
+  \Pi_B^{\mathrm{raw}}(p) &= \frac{1}{1-q}\left[2\omega_3 + \frac{c_q}{\wp'(p)}\bigl(4\eta_3 p - 4\omega_3\zeta(p)\bigr)\right], \\
+  \Pi_{\mathrm{res}}(p) &= -\frac{2\pi i\,c_q}{(1-q)\wp'(p)}.
+\end{aligned}
+\end{equation}
+For fixed $a, b \in I$ and a fixed zero $u_0 \in \wp^{-1}(0)$ (where $\Phi'_{-1,q;\tau}(u_0) = 0$), the $s = -1$ branch-point equation on sheet $(m, n, k) \in \Z^3$ is
+\begin{equation}\label{eq:s-neg1-branch}
+  \Phi_{-1,q;\tau}(a) + \Phi_{-1,q;\tau}(b) - \Phi_{-1,q;\tau}(\pm u_0) = m\,\Pi_A^{\mathrm{raw}}(p) + n\,\Pi_B^{\mathrm{raw}}(p) + k\,\Pi_{\mathrm{res}}(p).
+\end{equation}
+Define $W(p) := \frac{\wp'(p)}{\wp(p)} + 2(\zeta(p) - G_2^*(\Lambda)p)$, $\beta(p) := \frac{2\pi}{\Area(\Lambda)}p$, and $Z(p) := W(p) - \overline{\beta(p)}$.
+
+\begin{theorem}[3-Period Branch-Point Explosion at $s = -1$]\label{thm:3period-explosion}
+Let $E_\tau = \C/\Lambda$ be any smooth elliptic curve ($\Delta \neq 0$) and fix $a, b \in I$, $u_0 \in \wp^{-1}(0)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item $Z(p)$ is strictly $\Lambda$-periodic on $\C \setminus (\Lambda \cup \wp^{-1}(0))$.
+  \item \textup{(2D Density Explosion on $\Chat_q$.)} The set of exact solutions $\{q_{m,n,k} = q(p_{m,n,k})\}$ (as $(m,n,k)$ ranges over $\Z^3$) of \eqref{eq:s-neg1-branch} is \emph{dense in the entire Riemann sphere $\Chat_q$} (accumulating at $q = 0$, $q = 1$, every $2$-torsion wall $q_k$, and every generic $q_* \in \C_q$), even though the principal germ $q \mapsto A_{-1,q;\tau}^{\mathrm{ell}}(a,b)$ stays real-analytic on $[0, 1]$.
+  \item \textup{(Fixed-$k$ Collapse to a 1D Deformed Legendre Curve.)} Restricting to any fixed residue index $k \in \Z$ (e.g.\ $k = 0$) and letting $|m| + |n| \to \infty$, the branch points collapse onto the 1D curve
+    \begin{equation}\label{eq:deformed-legendre-curve}
+    \begin{aligned}
+      \mathcal{C}_\Lambda^{(-1,0)} &:= \left\{q(p) = \frac{-\wp(p)}{1-\wp(p)} : \bigl|W(p)\bigr| = \bigl|\beta(p)\bigr|\right\} \\
+      &= \left\{q(p) : \left|\frac{\wp'(p)}{2p\,\wp(p)} + \frac{\zeta(p)}{p} - G_2^*(\Lambda)\right| = \frac{\pi}{\Area(\Lambda)}\right\},
+    \end{aligned}
+    \end{equation}
+    which passes identically through \emph{every} $2$-torsion wall $q_k = \frac{-e_k}{1-e_k}$ with $e_k \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Under $p \mapsto p + \omega$ ($\omega \in \Lambda$), $\wp, \wp'$ are invariant while $\zeta(p+\omega) - G_2^*(\Lambda)(p+\omega) - \frac{\pi}{\Area(\Lambda)}(\bar p + \bar\omega)$ shifts by $\eta(\omega) - G_2^*(\Lambda)\omega - \frac{\pi}{\Area(\Lambda)}\bar\omega = 0$ by Lemma~\ref{lem:quasiperiod-decomp}.
+
+(ii) Fix any $p_* \in \C \setminus (\Lambda \cup \{\pm a, \pm b, \pm u_0, \omega_1, \omega_2, \omega_3\} \pmod{\Lambda})$ with $\wp(p_*) \neq 1$. Write $\omega := 2m\omega_1 + 2n\omega_3 = |\omega|e^{i\theta} \in \Lambda \setminus \{0\}$ and $t := 2\pi k/|\omega| \in \R$. Multiplying the right-hand side of \eqref{eq:s-neg1-branch} by $(1-q)/\omega$ defines
+\[
+  F_{m,n,k}(p) := 1 - \frac{\wp(p)}{\wp'(p)}\left(2\rho(\omega)p - 2\zeta(p) - \frac{2\pi i k}{\omega}\right),
+\]
+so that $e^{i\theta}\frac{\wp'(p)}{\wp(p)}F_{m,n,k}(p) = e^{i\theta}W(p) - e^{-i\theta}\beta(p) + it$. Its real part is $\operatorname{Re}(e^{i\theta}Z(p))$, independent of $t$. Choose $\theta_* \in [0, 2\pi)$ with $\operatorname{Re}(e^{i\theta_*}Z(p_*)) = 0$ and put $t_* := -\operatorname{Im}(e^{i\theta_*}W(p_*) - e^{-i\theta_*}\beta(p_*)) \in \R$. Pick $\omega_j = 2m_j\omega_1 + 2n_j\omega_3 \in \Lambda$ with $|\omega_j| \to \infty$ and $\arg\omega_j \to \theta_*$, and set $k_j := \operatorname{round}(t_*|\omega_j|/(2\pi))$. Then $\rho(\omega_j) \to \rho_* := G_2^* + \frac{\pi}{\Area}e^{-2i\theta_*}$ and $\frac{2\pi i k_j}{\omega_j} \to \lambda_* := i t_* e^{-i\theta_*}$, so $F_{m_j,n_j,k_j}(p)$ converges uniformly on a small closed disc $\overline{D(p_*, r)}$ avoiding $\Lambda \cup \{\pm a, \pm b, \pm u_0, \omega_1, \omega_2, \omega_3\}$ to
+\[
+  F_*(p) := 1 - \frac{\wp(p)}{\wp'(p)}\bigl(2\rho_* p - 2\zeta(p) - \lambda_*\bigr),
+\]
+which satisfies $F_*(p_*) = 0$ and is non-constant (near $p = 0$, $F_*(p) = -\frac{\lambda_*}{2}p + \rho_* p^2 + \frac{g_2}{15}p^4 + \frac{g_3}{7}p^6 + \cdots$, never vanishing identically since $(g_2, g_3) \neq (0,0)$). Meanwhile, the left-hand side of \eqref{eq:s-neg1-branch} multiplied by $(1-q)/\omega_j$ is $O(|\omega_j|^{-1})$ uniformly on $\overline{D(p_*, r)}$. By Rouch\'e's theorem, for large $j$ there exists a root $p_j \in D(p_*, r)$ of \eqref{eq:s-neg1-branch}, giving $q(p_j) \to q(p_*)$. Since the omitted set is finite and $p \mapsto q(p)$ surjects onto $\Chat_q$, $\{q_{m,n,k}\}$ is dense in $\Chat_q$.
+
+(iii) At fixed $k$, $t = 2\pi k/|\omega| \to 0$, so $e^{i\theta}W(p) = e^{-i\theta}\beta(p) \iff |W(p)| = |\beta(p)|$, giving \eqref{eq:deformed-legendre-curve}. At any half-period $\omega_k$ with $e_k \neq 0$, $\wp'(\omega_k) = 0$ and Lemma~\ref{lem:quasiperiod-decomp} gives $\eta_k - G_2^*(\Lambda)\omega_k = \frac{\pi}{\Area(\Lambda)}\overline{\omega_k}$, so $|W(\omega_k)| = \frac{2\pi}{\Area(\Lambda)}|\overline{\omega_k}| = |\beta(\omega_k)|$.
+\end{proof}
+
+\begin{theorem}[$s = \frac12$ Lemniscatic explosion and $s = 0$ elliptic Box--Cox branch locus]\label{thm:s-half-2-explosion}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{($s = \frac12$ at $\tau = i$.)} By Theorem~\ref{thm:ell-boxcox}(iii),
+    \[
+      \frac{\Phi_{1/2,q;i}(u)}{q^2} = \alq^2 u - \zeta(u;i) - \alq\arcosh\!\left(\frac{\wp(u;i)}{e_1}\right) + C
+    \]
+    has 3-period basis $P_1(\alq) = 2\omega_1(\alq^2 - \frac{\pi}{4\omega_1^2})$, $P_2(\alq) = 2i\omega_1(\alq^2 + \frac{\pi}{4\omega_1^2})$, $P_3(\alq) = 4\pi i\alq$. At $k = 0$, branch points accumulate on $|\alq| = \sqrt{\pi}/(2\omega_1)$; across all $(m,n,k) \in \Z^3$, they are dense in all of $\Chat_q$.
+  \item \textup{($s = 0$ elliptic Box--Cox.)} For $e_1 > 0$ and $a, b \in I$, the principal germ $q \mapsto A_{0,q;\tau}^{\mathrm{ell}}(a,b)$ is holomorphic at $q = \frac12$ and real-analytic on $[\frac12, \infty)$. Finite branch points arise solely from fixed pole hits ($\operatorname{Re} q < \frac12$, $\Phi_{0,q}(a)+\Phi_{0,q}(b) = \Phi_{0,q}(0)$) and fixed zero hits ($\wp^{-1}(0)$, $\operatorname{Re} q > -1$ for $g_3 \neq 0$, or $> -\frac12$ for $g_3 = 0$). Around any pole-hit zero $q_\star$ of multiplicity $m$, the inverse obeys $y(q) \mapsto y(q)\exp(\frac{2\pi i m}{1-2q})(1 + O(y^4))$, generating infinite cyclic monodromy and making $q = \frac12$ an essential singularity on non-principal sheets.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For any $\alq_* \in \C \setminus \{0\}$, $P_1(\alq_*), P_2(\alq_*), P_3(\alq_*) \in \C \cong \R^2$ admit $(x_*, y_*, z_*) \in \R^3 \setminus \{0\}$ with $Q(\alq_*) := x_* P_1(\alq_*) + y_* P_2(\alq_*) + z_* P_3(\alq_*) = 0$. The quadratic polynomial $Q(\alq) = 2\omega_1(x_*+iy_*)\alq^2 + 4\pi i z_*\alq - \frac{\pi}{2\omega_1}(x_* - iy_*)$ cannot vanish identically since $(x_*, y_*, z_*) \neq 0$. Taking $(m_j, n_j, k_j)/K_j \to (x_*, y_*, z_*)$ ($K_j \to \infty$) and applying Rouch\'e's theorem on a small disc around $\alq_*$ gives exact branch points $\alq_j \to \alq_*$.
+
+(ii) Holomorphy at $q = \frac12$ follows from the analytic implicit function theorem since $\wp(u)^q = e^{q\ln\wp(u)}$ is entire in $q$ and $\Phi_{0,1/2;\tau}(I) = \R$. Integrating $\wp(u)^q = u^{-2q}(1 + \frac{qg_2}{20}u^4 + O(u^6))$ from $0$ to $y$ yields $\frac{y^{1-2q}}{1-2q}(1 + O(y^4)) = F_0(q)$, whose inversion around a multiplicity-$m$ zero $q_\star$ multiplies $y$ by $\exp(\frac{2\pi i m}{1-2q})(1 + O(y^4))$.
+\end{proof}
+
+\begin{theorem}[Compact $\Sone$-phase ladder quantization]\label{thm:compact-ladder}
+In the compact $\Sone$-phase ($s < 0$, or $s = 0, q < \frac12$, with $\tilde{\Phi}_{s,q;\tau}(u) := \int_0^u \Phi'_{s,q;\tau}(t)\,dt$ and circumference $2L = \Pi_A(s,q;\tau) < \infty$):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item Strip~$1$ defines a compact circle group $(E_\tau(\R)^\circ, A_{s,q;\tau}^{\mathrm{ell}}) \cong (\Sone, +)$ with neutral element $O = 0$, preserving inversion $a \mapsto 2\omega_1 - a$ and $2$-torsion $\omega_1 \oplus \omega_1 = O$.
+  \item The lifted Strip-$2$ map $M_{s,q;\tau}^{\mathrm{ell}}(a,b) := \tilde{\Phi}^{-1}(b\,\tilde{\Phi}(a))$ descends to a single-valued self-map of $E_\tau(\R)^\circ$ if and only if $b = n \in \Z$. For $n \in \Z$, it is conjugate via $\overline{\Phi}$ to $z \mapsto z^n$ on $\Sone$, with topological entropy $\ln|n|$ ($|n| \ge 2$), unique measure of maximal entropy $\omega_{s,q;\tau}/\Pi_A$, and $|n-1|$ fixed points ($n \neq 1$). For $b \in \R \setminus \Z$, traversing $a \mapsto a + 2\omega_1$ yields the quantized monodromy jump $\Delta\tilde{\Phi} = 2L\cdot b \pmod{2L}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under $a \mapsto a + 2\omega_1$, $b\,\tilde{\Phi}(a + 2\omega_1) = b\,\tilde{\Phi}(a) + 2Lb$, which is invariant modulo $2L\Z$ iff $2Lb \in 2L\Z \iff b \in \Z$. Conjugacy to $\theta \mapsto n\theta \pmod{2\pi}$ via $\theta = \frac{\pi}{L}\tilde{\Phi}(u)$ transports degree, topological entropy $\ln|n|$, fixed-point count $|n-1|$, and Haar measure $\frac{d\theta}{2\pi} = \frac{1}{2L}\Phi'(u)\,du$.
+\end{proof}
+
+\begin{theorem}[Critical blow-up of $2L(s, q; \tau)$ and Master Double-Scaling Crossover Law]\label{thm:double-scaling}
+For $e_1 > 0$, define $C_0(\tau) := 2\ln\omega_1 + 2\int_0^{\omega_1}(\sqrt{\wp(u;\tau)} - u^{-1})\,du$ (with exact CM values $C_0(i) = \ln(2/e_1)$ and $C_0(\mathrm{Eis}) = \frac13\ln(16/g_3)$).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Horizontal pole along $s = 0$, $q \uparrow \frac12^-$.)} $2L(0, q; \tau) = \frac{2}{1-2q} + C_0(\tau) + O(1 - 2q)$ with universal leading residue~$2$.
+  \item \textup{(Vertical trichotomy as $s \uparrow 0^-$.)} For $0 < q < \frac12$, $2L(s,q;\tau) \uparrow 2L(0,q;\tau) < \infty$; at $q = \frac12$, $2L(s, \frac12; \tau) = \sqrt{\frac{2\pi}{|s|}} + C_0(\tau) + O(\sqrt{|s|})$; for $\frac12 < q < 1$,
+    \[
+      2L(s, q; \tau) = \sqrt{\frac{8\pi}{|s|}}\bigl(4q(1-q)\bigr)^{-\frac{1}{2|s|}}\bigl(1 + O(|s|)\bigr),
+    \]
+    with $\tau$ entering only at exponentially small order $O(c_q^{-2/|s|})$.
+  \item \textup{(Master Double-Scaling Gaussian Crossover Law.)} As $s \uparrow 0^-$ and $q \to \frac12$ with fixed $\xi := \frac{2q-1}{\sqrt{2|s|}} \in \R$,
+    \begin{equation}\label{eq:double-scaling}
+      2L(s, q; \tau) \sim \sqrt{\frac{8\pi}{|s|}}\,e^{\xi^2}\,\Phi_{\mathrm{norm}}\bigl(\sqrt{2}\,\xi\bigr),
+      \qquad \Phi_{\mathrm{norm}}(z) := \frac12\bigl(1 + \erf(z/\sqrt{2})\bigr),
+    \end{equation}
+    unifying all three regimes ($\xi = 0 \to \sqrt{2\pi/|s|}$, $\xi \to +\infty \to \sqrt{8\pi/|s|}e^{\xi^2}$, $\xi \to -\infty \to 2/(1-2q)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Splitting $2L(0,q;\tau) = 2\int_0^{\omega_1} u^{-2q}\,du + 2\int_0^{\omega_1}(\wp(u)^q - u^{-2q})\,du = \frac{2\omega_1^{1-2q}}{1-2q} + 2\int_0^{\omega_1}(\wp(u)^q - u^{-2q})\,du$ and expanding $\omega_1^{1-2q} = 1 + (1-2q)\ln\omega_1 + O((1-2q)^2)$ yields the pole with constant $C_0(\tau)$; Theorem~\ref{thm:ell-boxcox}(iii) evaluates $C_0(i) = \ln(2/e_1)$ and $C_0(\mathrm{Eis}) = \frac13\ln(16/g_3)$ directly from the $u \to 0^+$ expansions of $-\frac12\arcosh(\wp/e_1)$ and $-\frac13\arcosh(2\wp^{3/2}/\sqrt{g_3})$.
+
+(ii)--(iii) Put $r := -s \downarrow 0^+$. For $q < \frac12$, monotone convergence gives $2L(-r,q;\tau) \uparrow 2L(0,q;\tau)$. For the cuspidal integral $I_{\mathrm{cusp}}(r,q) := 2\int_0^{\omega_1}((1-q)+qu^{2r})^{-1/r}\,du$, substituting $x := c_q u^{2r}$ gives
+\[
+  I_{\mathrm{cusp}}(r, q) = \frac{(q(1-q))^{-\frac{1}{2r}}}{r}\int_0^{c_q\omega_1^{2r}} \frac{1}{x}\exp\!\left(\frac{\varphi(x)}{r}\right)dx, \qquad \varphi(x) := \frac12\ln x - \ln(1+x),
+\]
+whose phase $\varphi$ has its unique global maximum at $x = 1$ with $\varphi(1) = -\ln 2$, $\varphi''(1) = -\frac14$. At $q = \frac12$ ($c_q = 1$), splitting at $x = 1$ yields $\frac{2^{1/r}}{2r}B(\frac{1}{2r}, \frac{1}{2r}) + 2\ln\omega_1 + O(r) = \sqrt{2\pi/r} + 2\ln\omega_1 + O(\sqrt{r})$ by Stirling's formula, while dominated convergence sends the elliptic remainder to $2\int_0^{\omega_1}(\sqrt{\wp}-u^{-1})\,du$, giving $\sqrt{2\pi/r} + C_0(\tau) + O(\sqrt{r})$. For $q > \frac12$ ($c_q > 1$), the saddle $x = 1$ lies at $u_* = c_q^{-1/(2r)} \to 0$, capturing the full Beta integral $B(\frac{1}{2r}, \frac{1}{2r}) = \sqrt{2\pi r}\,2^{1-1/r}(1+O(r))$ with elliptic correction $O(u_*^4) = O(c_q^{-2/r})$. Finally, putting $2q - 1 = \xi\sqrt{2r}$ gives $(4q(1-q))^{-1/(2r)} \to e^{\xi^2}$ and upper Gaussian cutoff $t = (x-1)/(2\sqrt{r}) \to \sqrt{2}\xi$, yielding \eqref{eq:double-scaling}.
+\end{proof}
+
+\begin{theorem}[Zero-Exception Elliptic Two-Complex-Variable No-Go Theorem]\label{thm:ell-2var-nogo}
+Let $e_1 > 0$, and let $\mathbf{A}_{a,b}^{\mathrm{ell}}(s, r)$ and $\mathbf{M}_{a,b}^{\Xi}(s, r)$ be the complete two-variable Weierstrass continuations in $\C_s \times \C_r$ of the $\Xi$-glued elliptic ladder \eqref{eq:Xi-glued-ladder}.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Uniform obstruction.)} No path in $\C_s \times \C_r$ (or $\C_s \times \Hup_\tau \times \C_r$) analytically continues $(a,b) \mapsto A_{s,r-1;\tau}^{\mathrm{ell}}(a,b)$ to $(a,b) \mapsto M_{s,r-2;\tau}^{\Xi}(a,b)$ (by symmetry of $A^{\mathrm{ell}}$ and right-identity constancy $M^{\Xi}(a, u_\zeta) \equiv a$).
+  \item \textup{(Pointwise zero-exception disjointness.)} For \emph{every} fixed pair $(a, b) \in I^2$ (including $a = b$), $\mathbf{A}_{a,b}^{\mathrm{ell}}$ and $\mathbf{M}_{a,b}^{\Xi}$ belong to distinct irreducible components in $\C_s \times \C_r \times \C_y$: $\mathcal{K}_{\mathrm{ell},\Xi} = \emptyset$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) is identical to Theorem~\ref{thm:2var-nogo}(i). For (ii), fix $(a,b) \in I^2$ and assume a path $\gamma$ in $\C_s \times \C_r$ continues the principal germ of $\mathbf{A}_{a,b}^{\mathrm{ell}}$ at $(-1, r_1)$ to the principal germ of $\mathbf{M}_{a,b}^{\Xi}$ at $(-1, r_2)$. Perturbing $\gamma$ off the codimension-$2$ singular locus and invoking the $s = -1$ monodromy collapse exactly as in Theorem~\ref{thm:2var-nogo}(ii), every sheet of $((1-q)+q\wp(t)^s)^{1/s}\,dt$ collapses at $s = -1$ to the single-valued 3rd-kind $1$-form $\omega_{-1,q;\tau}$. Thus near $r = r_2$, $y(r) := M_{-1,r-2;\tau}^{\Xi}(a,b)$ must solve
+\begin{multline}\label{eq:ell-nogo-id}
+  \Phi_{-1,r-1;\tau}^{\mathrm{can}}\bigl(y(r)\bigr) - \Phi_{-1,r-1;\tau}^{\mathrm{can}}(a) - \Phi_{-1,r-1;\tau}^{\mathrm{can}}(b) \\
+  = m\,\Pi_A^{\mathrm{raw}}(r-1) + n\,\Pi_B^{\mathrm{raw}}(r-1) + k\,\Pi_{\mathrm{res}}(r-1)
+\end{multline}
+for some fixed $(m, n, k) \in \Z^3$.
+\begin{itemize}[leftmargin=1.5em,topsep=2pt]
+  \item \emph{Case 1 ($b \neq u_\zeta$, so $X_b = e^{-\zeta(b)} \neq 1$).} Since $e^{-\zeta(y(r))} = M_{-1,q_2}^{\mathrm{can}}(X_a, X_b)$ ($q_2 = r - 2$) vanishes along an infinite sequence of simple zeros $r_j \to \infty$ (where $(X_b-1)q_2^2 + O(q_2\ln q_2) = 2\pi i j$), at every sufficiently large $r_j$ we have $-\zeta(y(r)) = \ln(c_j(r-r_j)) + o(1) \to -\infty$, giving $y(r) = -(\ln(r-r_j))^{-1}(1 + o(1)) \to 0 \pmod{\Lambda}$ with an infinite-order logarithmic branch point at $r_j$. Yet at $(r_j, 0)$, the right-hand side of \eqref{eq:ell-nogo-id} is holomorphic and $\Phi'_{-1,r_j-1}(0) = (2 - r_j)^{-1} \neq 0$, so the analytic implicit function theorem forces $y(r)$ to be holomorphic at $r_j$, a contradiction.
+  \item \emph{Case 2 ($b = u_\zeta$, so $X_b = 1$ and $y(r) \equiv a$).} Equation \eqref{eq:ell-nogo-id} reduces to $-\Phi_{-1,q_1;\tau}^{\mathrm{can}}(u_\zeta) = m\Pi_A^{\mathrm{raw}}(q_1) + n\Pi_B^{\mathrm{raw}}(q_1) + k\Pi_{\mathrm{res}}(q_1)$. Letting $\varepsilon := 1 - q_1 \to 0$ (so $p = i\varepsilon^{1/2}(1 + \frac12\varepsilon + O(\varepsilon^2))$), direct expansion in \eqref{eq:3period-basis} gives $\Pi_{\mathrm{res}}(1-\varepsilon) = \pi\varepsilon^{-1/2} + O(\varepsilon^{1/2})$ while $\Pi_A^{\mathrm{raw}}(1-\varepsilon) = -2\eta_1 + O(\varepsilon)$, $\Pi_B^{\mathrm{raw}}(1-\varepsilon) = -2\eta_3 + O(\varepsilon)$, and the left-hand side tends to $\zeta(u_\zeta) = 0$. The $\varepsilon^{-1/2}$ divergence forces $k = 0$; evaluating the remaining identity at $q_1 = 0$ then gives $-u_\zeta = 2m\omega_1 + 2n\omega_3 \in \Lambda$, contradicting $u_\zeta \in I = (0, 2\omega_1)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Numerical verification of Section~\ref{sec:elliptic-suq}]
+Across $30$--$45$ digit \texttt{mpmath} checks: \eqref{eq:ell-s-neg1-closed}--\eqref{eq:ell-s-neg1-period} match numerical quadrature across Phases~A, B, C, both $2$-torsion walls, and rhombic curves to $\le 2.3\times 10^{-38}$; the CBF mixture \eqref{eq:ell-cbf-rep} matches to $10^{-29}$--$10^{-22}$; the $\SL_2(\Z)$ cocycle and CM laws match to $10^{-38}$--$10^{-45}$; the $s = -1$ 3-period explosion converges constructively to arbitrary targets on $\tau = i, 2i, \frac{1+i\sqrt{3}}{2}$ to residuals $\le 1.0\times 10^{-28}$ while fixed $k = 0$ converges at rate $O(1/R)$ onto $|W(p)| = |\beta(p)|$; and the double-scaling crossover law \eqref{eq:double-scaling} at $|s| = 0.002$ matches $2L$ to $0.3\%$--$3.3\%$ across three orders of magnitude ($14.46 \to 6310.65$).
+\end{remark}

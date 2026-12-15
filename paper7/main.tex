@@ -1,0 +1,140 @@
+% !TEX program = pdflatex
+% !TEX encoding = UTF-8
+%
+% Paper 7 -- Below Rank Zero and Multi-Parameter Hyperoperation Geometry:
+%            (s, q, r), the Elliptic (s, u, q) Surface, and Integration
+% Build (PowerShell, max 4 threads):
+%   $env:OMP_NUM_THREADS='4'
+%   pdflatex -interaction=nonstopmode main.tex
+%   bibtex main
+%   pdflatex -interaction=nonstopmode main.tex
+%   pdflatex -interaction=nonstopmode main.tex
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; do not redefine in section files) ----------
+% -- inherited from Papers 1--5 (house style) --
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Rnn}{\mathbb{R}_{\ge 0}}
+\newcommand{\Chat}{\widehat{\mathbb{C}}}
+\newcommand{\Hup}{\mathbb{H}}
+\newcommand{\Sone}{\mathbb{S}^{1}}
+\newcommand{\Phiq}{\Phi_q}
+\newcommand{\Phis}{\Phi_s}
+\newcommand{\Phisq}{\Phi_{s,q}}
+\newcommand{\Aq}{A_q}
+\newcommand{\Mq}{M_q}
+\newcommand{\alq}{\alpha}
+\newcommand{\W}{W}
+\newcommand{\Om}{\Omega}
+\newcommand{\eq}{e_q}
+\newcommand{\lociA}{\mathcal{L}_1}
+\newcommand{\lociB}{\mathcal{L}_2}
+\newcommand{\loci}{\mathcal{L}}
+\newcommand{\lociAell}{\mathcal{L}_1^{\mathrm{ell}}}
+\newcommand{\lociBell}{\mathcal{L}_2^{\mathrm{ell}}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Enat}{E^{\natural}}
+\newcommand{\emin}{e_{\min}}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+\newcommand{\affone}{\mathfrak{aff}(1)}
+\newcommand{\Pic}{\operatorname{Pic}^0}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dq}{\delta_q}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+% -- Paper 7 operators and notation --
+\DeclareMathOperator{\lse}{lse}
+\DeclareMathOperator{\zer}{zer}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\Ein}{Ein}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\atan}{atan2}
+\DeclareMathOperator{\erf}{erf}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\Elem}{\mathcal{E}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\begin{document}
+
+\title[Below Rank Zero and Multi-Parameter Hyperoperation Geometry]{Below Rank Zero and Multi-Parameter Hyperoperation Geometry:\\ \texorpdfstring{$(s, q, r)$}{(s, q, r)}, the Elliptic \texorpdfstring{$(s, u, q)$}{(s, u, q)} Surface, and Integration}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+% MSC 2020:
+% 39B22 functional equations for real functions;
+% 33E05 elliptic functions and integrals;
+% 26E60 means;
+% 33E20 other special functions (Lambert W);
+% 30F10 compact Riemann surfaces and uniformization;
+% 37F10 dynamics of complex maps;
+% 17B66 Lie algebras of vector fields;
+% 12H05 differential algebra (Liouville integration);
+% 68V20 formalization of mathematics in theorem provers.
+\subjclass[2020]{Primary 39B22, 33E05; Secondary 26E60, 33E20, 30F10, 37F10, 17B66, 12H05, 68V20}
+\keywords{hyperoperations, negative rank, log-sum-exp, Lambert $W$ function, complex rank,
+Legendre circle, Weierstrass elliptic functions, generalized Jacobian, Complete Bernstein functions,
+Lie algebras of vector fields, Stolarsky mean, elliptic dilogarithm, Liouville's theorem, Lean~4}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/intro}
+\input{sections/rank_minus_one}
+\input{sections/sqr_complex}
+\input{sections/elliptic_suq}
+\input{sections/integration}
+\input{sections/formal_open}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

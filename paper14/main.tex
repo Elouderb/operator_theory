@@ -1,0 +1,200 @@
+% !TEX program = pdflatex
+% !TEX encoding = ASCII
+%
+% Paper 14: Transcendence Forcing, Model-Theoretic Disjunction Independence,
+% Archimedean Zero-Estimate Barriers, and Modular/p-Adic pi^pi Theory on the
+% 5D Master Space
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; do not redefine in section files) ----------
+% -- inherited from Papers 1-12 (house style) --
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Rnn}{\mathbb{R}_{\ge 0}}
+\newcommand{\Dbb}{\mathbb{D}}
+\newcommand{\Fbb}{\mathbb{F}}
+\newcommand{\Hbb}{\mathbb{H}}
+\newcommand{\Jbb}{\mathbb{J}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Sbb}{\mathbb{S}}
+\newcommand{\Tbb}{\mathbb{T}}
+\newcommand{\Phiq}{\Phi_q}
+\newcommand{\Aq}{A_q}
+\newcommand{\Mq}{M_q}
+\newcommand{\W}{W}
+\newcommand{\Om}{\Omega}
+\newcommand{\lociA}{\mathcal{L}_1}
+\newcommand{\lociB}{\mathcal{L}_2}
+\newcommand{\loci}{\mathcal{L}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Phis}{\Phi_s}
+\newcommand{\Phisq}{\Phi_{s,q}}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\ep}[1]{\textup{[#1]}}
+
+% -- calligraphic & 5D/6D master space macros --
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Qcal}{\mathcal{Q}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Vcal}{\mathcal{V}}
+\newcommand{\Mfive}{\mathcal{M}_5}
+\newcommand{\Msixmod}{\mathcal{M}_6^{\mathrm{mod}}}
+
+% -- algebraic, analytic, modular, and p-adic operators --
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\ldim}{\operatorname{ldim}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\odd}{\operatorname{odd}}
+
+% -- Paper 14 specific macros --
+\newcommand{\Ltilde}{\widetilde{\mathcal{L}}}
+\newcommand{\Tclass}{\mathcal{T}_{\mathrm{class}}}
+\newcommand{\Tclasstot}{\mathcal{T}_{\mathrm{class}}^{\mathrm{tot}}}
+\newcommand{\SfourE}{\textup{S4E}}
+\newcommand{\Sch}{\mathrm{Sch}}
+\newcommand{\AxTor}{\mathsf{Ax}_{\mathrm{Tor},1}}
+\newcommand{\AxSch}{\mathsf{Ax}_{\mathrm{Sch},3}}
+\newcommand{\PKZ}{\mathcal{P}_{\mathrm{KZ}}}
+\newcommand{\Pexp}{\mathcal{P}^{\mathrm{exp}}}
+\newcommand{\RTW}{R_{\mathrm{TW}}}
+\newcommand{\qmax}{q_{\max}}
+\newcommand{\qbal}{q_{\mathrm{bal}}}
+\newcommand{\tcusp}{\tau_{\mathrm{cusp}}}
+\newcommand{\Tcusp}{T_{\mathrm{cusp}}}
+\newcommand{\taupipi}{\tau_{\pi^\pi}}
+\newcommand{\tauinv}{\tau_{\mathrm{inv}}}
+\newcommand{\qinv}{q_{\mathrm{inv}}}
+\newcommand{\Lmsd}{L_p^{\mathrm{MSD}}}
+\newcommand{\bi}{\mathbf{i}}
+\newcommand{\bj}{\mathbf{j}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bz}{\mathbf{z}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\begin{document}
+
+\title[Transcendence forcing and modular/\texorpdfstring{$p$}{p}-adic \texorpdfstring{$\pi^\pi$}{pi\textasciicircum pi} theory]{Transcendence Forcing, Model-Theoretic Disjunction Independence, Archimedean Zero-Estimate Barriers, and Modular/\texorpdfstring{$p$}{p}-Adic \texorpdfstring{$\pi^\pi$}{pi\textasciicircum pi} Theory on the 5D Master Space}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+% MSC 2020:
+% Primary 11J81 (transcendence proofs), 39B22 (functional equations for real functions);
+% Secondary 11J86 (linear forms in logarithms; Baker's method),
+% 11J85 (algebraic independence), 11J82 (measures of irrationality and transcendence),
+% 03C60 (model-theoretic algebra), 12H05 (differential algebra),
+% 11F11 (holomorphic modular forms), 11S80 (p-adic analytic functions),
+% 11G05 (elliptic curves over global fields), 32V05 (CR structures),
+% 68V20 (formalization of mathematics in connection with theorem provers).
+\subjclass[2020]{Primary 11J81, 39B22; Secondary 11J86, 11J85, 11J82, 03C60, 12H05, 11F11, 11S80, 11G05, 32V05, 68V20}
+\keywords{5D elliptic master space, 6D modular bundle, transcendence forcing, global collapsed-line algebraicity bound, dual-channel leakage, $\pi^\pi$ transcendence disjunctions, iterated Picard--Vessiot towers, Tanaka--Webster CR curvature, partial exponential fields, Strong Six Exponentials, Strong Four Exponentials, Schanuel predimension, zero tetration, pure-rational Mobius breakdown, Wilson--Fermat cancellation, Laurent--Schneider interpolation determinants, effective transcendence measures, Baker--Wustholz bounds, Nesterenko modular rank-3 theorem, Heegner CM elliptic curves, Mazur--Swinnerton-Dyer $p$-adic $L$-values, Lean 4 formalization}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/intro}
+
+\part*{Part I. Transcendence Forcing, Unified \texorpdfstring{$\pi^\pi$}{pi\textasciicircum pi} Geometry, and Model-Theoretic Independence}
+\addcontentsline{toc}{part}{Part I. Transcendence Forcing, Unified \texorpdfstring{$\pi^\pi$}{pi\textasciicircum pi} Geometry, and Model-Theoretic Independence}
+\input{sections/transcendental_forcing}
+\input{sections/pi_pi_collapse_jets_groups}
+\input{sections/model_independence}
+
+\part*{Part II. Zero-Tetration Encodings, Polynomial Breakdown, Archimedean Measures, Modular/\texorpdfstring{$p$}{p}-Adic Theory, and Formal Verification}
+\addcontentsline{toc}{part}{Part II. Zero-Tetration Encodings, Polynomial Breakdown, Archimedean Measures, Modular/\texorpdfstring{$p$}{p}-Adic Theory, and Formal Verification}
+\input{sections/zero_tetration_poly_breakdown}
+\input{sections/archimedean_measures}
+\input{sections/modular_nesterenko_padic}
+\input{sections/formal_open}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

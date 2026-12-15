@@ -1,0 +1,33 @@
+\contentsline {section}{\tocsection {}{1}{Introduction}}{4}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{Position in the twelve-paper program}}{4}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Theorem roadmap}}{5}{subsection.1.2}%
+\contentsline {subsection}{\tocsubsection {}{1.3}{Epistemic provenance and computational verification}}{7}{subsection.1.3}%
+\contentsline {section}{\tocsection {}{2}{Modulo-$m$ arithmetic and periodic $\bmod $-sawtooths on $\mathcal {M}_5(\tau )$}}{8}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{CRT decomposition, lifted prime-power classification, and Strip-2 orbit periods}}{8}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{Distinguished small moduli ($m = 2, 3, 4, 5, 6, 8$) and the master modulus $m = 12$}}{10}{subsection.2.2}%
+\contentsline {subsection}{\tocsubsection {}{2.3}{Continuous $\bmod \,1$ and $\bmod \,m$ rank sawtooths and mod-$m$ companion graphs}}{12}{subsection.2.3}%
+\contentsline {section}{\tocsection {}{3}{Prime numbers, Riemann explicit-formula fold duality, and primorial growth}}{15}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{Euler--Hadamard fold duality and Riemann's explicit formula}}{15}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{The exact $s = -1$ Primality Triad, Kummer sieve, and supersingular filtration}}{17}{subsection.3.2}%
+\contentsline {subsection}{\tocsubsection {}{3.3}{Primorial Borel-$k$ gap-skipping, Mertens prime fold, and $r_\zeta , r_{\operatorname {li}}$}}{18}{subsection.3.3}%
+\contentsline {section}{\tocsection {}{4}{Complex-Euler $e^{i\pi }=-1$, rational-Taylor $\pi ^\pi $, and the four-pillar synthesis}}{20}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Complex-Euler $e^{i\pi }=-1$ evaluations and new unconditional $\pi ^\pi $ disjunctions}}{20}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{Rational-Taylor $\pi ^\pi $ rank profiles, functional independence, and Pad\'e barriers}}{23}{subsection.4.2}%
+\contentsline {subsection}{\tocsubsection {}{4.3}{The four-pillar Archimedean and $p$-adic synthesis}}{25}{subsection.4.3}%
+\contentsline {section}{\tocsection {}{5}{The complex unit $n$-sphere hierarchy $S^3 \subset S^5 \subset S^7 \subset S^9 \subset \mathbb {C}^5$}}{29}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{Nested sphere hierarchy, dual Hopf fibrations, and 7D CR/contact transversality}}{29}{subsection.5.1}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{The silver-ratio transverse unknot $\mathcal {L}_1^{\mathbb {C}} \cap S^3$ and Construction A pinch ladder}}{31}{subsection.5.2}%
+\contentsline {subsection}{\tocsubsection {}{5.3}{All-radius transversality of $\Sigma _5^{(-1)}(R)$ and complex elliptic $S^9$}}{33}{subsection.5.3}%
+\contentsline {section}{\tocsection {}{6}{Intrinsic 7D Tanaka--Webster geometry, closed Reeb orbits, 3D Legendrians, and Fubini--Study projection}}{35}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{Tanaka--Webster connection, curvature, torsion, and Sasakian classification}}{35}{subsection.6.1}%
+\contentsline {subsection}{\tocsubsection {}{6.2}{Reeb dynamics, Noether conservation, and hyperbolic non-Hopf closed orbits}}{37}{subsection.6.2}%
+\contentsline {subsection}{\tocsubsection {}{6.3}{Explicit 3D Legendrians in 7D $\Sigma _7$ and the Fubini--Study curvature bridge}}{38}{subsection.6.3}%
+\contentsline {section}{\tocsection {}{7}{Dual, hyperdual, and complex-dual numbers on 5D and universal $\mathbb {A}_\kappa $ contraction}}{40}{section.7}%
+\contentsline {subsection}{\tocsubsection {}{7.1}{Tangent-bundle realization $\mathcal {M}_5(\mathbb {D}) \cong T\mathcal {M}_5$, five-channel AD, and Martinet seam discontinuity}}{40}{subsection.7.1}%
+\contentsline {subsection}{\tocsubsection {}{7.2}{Dual degeneracy $T\mathcal {L}_1$, frozen-real $(2,2)$ drift, and Galilean dual sphere $TS^4$}}{41}{subsection.7.2}%
+\contentsline {subsection}{\tocsubsection {}{7.3}{Modular-dual lifts, nilpotent Whitney cusp criteria, and hyperdual extraction}}{42}{subsection.7.3}%
+\contentsline {subsection}{\tocsubsection {}{7.4}{Complex-duals $T\Sigma _7^{\mathrm {tr}}$ and the Universal $\kappa $-Reeb Contraction Theorem}}{43}{subsection.7.4}%
+\contentsline {section}{\tocsection {}{8}{Verification ledger and open problems}}{44}{section.8}%
+\contentsline {subsection}{\tocsubsection {}{8.1}{Computational verification ledger}}{44}{subsection.8.1}%
+\contentsline {subsection}{\tocsubsection {}{8.2}{Consolidated open problems}}{44}{subsection.8.2}%
+\contentsline {section}{\tocsection {}{}{References}}{46}{section*.2}%

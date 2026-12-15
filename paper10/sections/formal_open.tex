@@ -1,0 +1,115 @@
+\section{Machine-checked Lean 4 ledger and open problems}\label{sec:formal-open}
+
+\subsection{Machine-checked Lean~4 certificates}
+
+Across Sections~\ref{sec:measured-growth}--\ref{sec:quintic-galois}, $133$ public theorems are machine-checked in Lean~4 \cite{lean4} with Mathlib \cite{mathlib2020}: $41$ in \lean{Hyperops.\allowbreak Groups.\allowbreak Quintic5D}, $66$ in \lean{Hyperops.\allowbreak Groups.\allowbreak TaylorPoly5D}, and $26$ Part~6 growth-ruler declarations in \lean{Hyperops.\allowbreak Groups.\allowbreak Collapse5D}. Every proof is \lean{sorry}-free and depends exclusively on Lean's three standard axioms (\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}). Tables~\ref{tab:lean-quintic}, \ref{tab:lean-taylor}, and~\ref{tab:lean-growth} index the flagship declarations from each module.
+
+\begin{table}[t]
+\centering
+\caption{Selected Lean~4 certificates in \lean{Hyperops.Groups.Quintic5D} ($41$ public theorems total, \lean{sorry}-free, standard axioms only).}
+\label{tab:lean-quintic}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{4.3cm}p{1.8cm}p{5.5cm}@{}}
+\toprule
+Lean~4 declaration & Paper reference & Certified statement and exact scope \\
+\midrule
+\lean{strictMono\_phi5}, \lean{phi5\_injective} & Thm.~\ref{thm:bring-generator}(i) & Strict monotonicity and injectivity of $\Phi_q^{(5)}(x) = (1-q)x + qx^5$ for $q \in (0, 1)$. \\
+\lean{bringPoly\_rescale\_eq\_phi5} & Thm.~\ref{thm:bring-generator}(i) & Exact algebraic rescaling linking $\Phi_q^{(5)}$ and $y^5 + y$. \\
+\lean{phi5\_eq\_iff\_bringPoly} & Thm.~\ref{thm:bring-generator}(i) & Equivalence $\Phi_q^{(5)}(x) = t \iff y^5 + y = q^{1/4}(1-q)^{-5/4}t$. \\
+\lean{phi5\_of\_bringPoly\_eq}, \lean{phi5\_half\_eq\_iff} & Thm.~\ref{thm:bring-generator}(i) & Inverse formula and midpoint $q = \frac{1}{2}$ specialization. \\
+\lean{F1\_eq\_add\_iff\_rankLevelSet} & Thm.~\ref{thm:tschirnhaus-rank}(ii) & Exact equivalence $\Phi_q(t) = \Phi_q(a) + \Phi_q(b) \iff q = r_t(a,b) - 1$. \\
+\lean{F1\_rankLevelSet}, \lean{rankLevelSet\_add}, \lean{rankLevelSet\_mul} & Thm.~\ref{thm:tschirnhaus-rank}(ii) & Rank-level-set solution and endpoints $r_{a+b} = 1$, $r_{ab} = 2$. \\
+\lean{wallParam\_sq\_sub\_sixteen} & Thm.~\ref{thm:hermite-t5-quintic}(ii) & Discriminant identity $A(t)^2 - 16 = (3125t^4 - 256)/16$. \\
+\lean{quintic\_discriminant\_eq\_\allowbreak zero\_iff\_abs} & Thm.~\ref{thm:bring-generator}(iii) & Branch threshold $3125t^4 - 256 = 0 \iff |t| = 4/5^{5/4}$. \\
+\lean{torsionWall\_quadratic\_iff}, \lean{torsionWall\_modular\_eq\_iff} & Thm.~\ref{thm:hermite-t5-quintic}(ii) & $s = k - k^{-1}$ quadratic equivalence over any field $K$. \\
+\lean{cBR\_pos}, \lean{cBR\_zero}, \lean{polyBR\_derivative} & Thm.~\ref{thm:br-antideriv-tower}(i) & All-order recurrence positivity, $c_{m,0} = 1/(m+1)!$, and $P_{m+1}' = P_m(1+5X^4)$. \\
+\lean{hasDerivAt\_polyBR\_aeval} & Thm.~\ref{thm:br-antideriv-tower}(i) & Real-analytic derivative $\frac{d}{dz}P_{m+1}(\BR(z)) = P_m(\BR(z))$ along $y^5+y=z$. \\
+\lean{polyBR\_one\_aeval}, \lean{polyBR\_two\_aeval} & Thm.~\ref{thm:br-antideriv-tower}(ii) & Explicit degree-$\le 4$ reductions for $I^1[\BR]$ and $I^2[\BR]$. \\
+\lean{card\_GL2\_field}, \lean{card\_SL2\_field} & Thm.~\ref{thm:four-pillar-quintic}(i) & Exact cardinalities $|\GL_2(F)| = (|F|^2-1)(|F|^2-|F|)$ and $|\SL_2(F)| = |F|(|F|^2-1)$. \\
+\lean{card\_GL2\_ZMod5}, \lean{card\_SL2\_ZMod5}, \lean{card\_PGL2\_PSL2\_eq\_S5\_A5} & Thm.~\ref{thm:four-pillar-quintic}(i) & $|\GL_2(\Fbb_5)|/4 = |S_5| = 120$ and $|\SL_2(\Fbb_5)|/2 = |A_5| = 60$. \\
+\lean{poly\_X\_pow\_add\_X\_indecomposable} & Thm.~\ref{thm:sn-monodromy}(i) & Universal indecomposability of $X^n + X$ over any field $K$ of $\operatorname{char} 0$ ($n \ge 2$). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Selected Lean~4 certificates in \lean{Hyperops.Groups.TaylorPoly5D} ($66$ public theorems total, \lean{sorry}-free, standard axioms only).}
+\label{tab:lean-taylor}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{4.3cm}p{1.8cm}p{5.5cm}@{}}
+\toprule
+Lean~4 declaration & Paper reference & Certified statement and exact scope \\
+\midrule
+\lean{K\_le\_exp\_neg\_two}, \lean{K\_eq\_exp\_neg\_two\_iff} & Thm.~\ref{thm:rank-profile-bijection}(ii) & $K(a,b) = abe^{-(a+b)} \le e^{-2}$ for $a, b > 0$ (equality iff $a = b = 1$). \\
+\lean{rankDenom\_eq\_zero\_iff}, $\Phi$\lean{\_rankProfile\_eq} & Thm.~\ref{thm:rank-profile-bijection}(i) & Pole equation $ye^{-y} = K(a,b)$ and exact Strip-1 inversion $\Phi_{r-1}(y) = \Phi_{r-1}(a)+\Phi_{r-1}(b)$. \\
+\lean{K\_universal\_base\_lt}, \lean{rankProfile\_universal\_base}, $\Phi$\lean{\_universal\_rank\_half} & Thm.~\ref{thm:rank-profile-bijection}(iii) & Universal base $(\frac{1}{2}, c_0)$: $K < c_0 e^{-c_0}$, $r_f(0) = 1 + (1+2\ln 2)^{-1} \in (1, 2)$, $\Phi_{q_0}(\frac{1}{2}) = 0$. \\
+\lean{aCoeff\_recurrence}, \lean{aCoeff\_top}, \lean{aCoeff\_le\_inv\_factorial} & Thms.~\ref{thm:psi-poly-tower}, \ref{thm:two-tier-psi} & Reciprocal Stirling-2 recurrence, $a_{m,m+1} = 1/(m+1)!$, and $a_{m,k} \le 1/(k-1)!$. \\
+\lean{psiPoly\_natDegree}, \lean{psiPoly\_derivative}, \lean{integral\_psiTower\_eq} & Thm.~\ref{thm:psi-poly-tower}(i) & $\deg\Psi^{(m)}_{1,q} = m+1$ ($q \neq 1$), ODE, and exact integral tower $\int_0^y \Psi^{(m)}\Phi'_{1,q} = \Psi^{(m+1)}$. \\
+\lean{abs\_psiTower\_le}, \lean{summable\_mul\_psiTower}, \lean{abs\_tsum\_mul\_psiTower\_le} & Thm.~\ref{thm:two-tier-psi}(iii)--(iv) & $|\Psi^{(m)}_{1,q}(y)| \le q^m|y|e^{\alpha|y|}$ and global Tier-2 summability/exponential-type bound on $\R$. \\
+\lean{tendsto\_B\_dq\_exp}, \lean{B\_dq\_le\_exp} & Thm.~\ref{thm:laplace-borel}(i)--(ii) & Exact limit $B_{d,\lambda/d}(x) \to e^{\lambda(x-1)}$ and domination $0 \le B_{d,\lambda/d}(x) \le e^{\lambda(x-1)}$. \\
+\lean{completeMonotone\_B\_dq\_reflected}, \lean{completeMonotone\_B\_dq\_exp\_neg} & Thm.~\ref{thm:laplace-borel}(ii) & All-order complete monotonicity sign preservation for $B_{d,q}(1-t)$ and $B_{d,q}(e^{-t})$. \\
+\lean{commute\_nilpRankMatrix\_\allowbreak nilpInputMatrix}, \lean{nilpRankMatrix\_pow\_self} & Thm.~\ref{thm:matrix-rank-encoding}(iv) & Exact commutation $[Q_P, A_P(x)] = 0$ and nilpotency $Q_P^d = 0$ in $M_d(\R)$. \\
+\lean{M\_neg1\_zero\_\allowbreak nilpRankMatrix\_eval} & Thm.~\ref{thm:matrix-rank-encoding}(iv) & Universal degree-$\le d$ encoding $[M_{-1,Q_P}^{\mathrm{zero}}(A_P(x), d)]_{0,d-1} = P(x)$ for all $d \ge 2$. \\
+\lean{foldA\_neg1\_zero\_\allowbreak root\_factorization}, \lean{prod\_affine\_eq\_zero\_iff} & Thm.~\ref{thm:hypercomplex-root-folds}(i) & Finite $A_{-1,q}^{\mathrm{zero}}$-fold root factorization and zero-weight root characterization. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Selected Part~6 Lean~4 certificates in \lean{Hyperops.Groups.Collapse5D} ($26$ Part~6 theorems total, \lean{sorry}-free, standard axioms only).}
+\label{tab:lean-growth}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{4.3cm}p{1.8cm}p{5.5cm}@{}}
+\toprule
+Lean~4 declaration & Paper reference & Certified statement and exact scope \\
+\midrule
+\lean{hasDerivAt\_Phi\_neg1\_BC}, \lean{Phi\_neg1\_BC\_M\_neg1\_BC} & Thm.~\ref{thm:sneg-stirling}(ii) & Exact $s = -1$ Box--Cox derivative and Strip-2 identity. \\
+\lean{stirlingOffset\_neg1}, \lean{stirlingOffset\_neg2}, \lean{stirlingOffset\_negHalf} & Thm.~\ref{thm:sneg-stirling}(i) & FTC evaluations of $C(-1,q)$, $C(-2,q)$, and $C(-\frac{1}{2},q)$ on $(0, 1)$. \\
+\lean{qGamma\_neg1\_spec}, \lean{qGamma\_neg2\_spec}, \lean{qGamma\_negHalf\_spec} & Thm.~\ref{thm:sneg-stirling}(iii) & Unique interior ranks $q_\Gamma(-1) = e^{-1}$, $q_\Gamma(-2) = (2e-1)^{-2}$, $q_\Gamma(-\frac{1}{2}) = \W_0(\sqrt{e})$. \\
+\lean{harmonic\_strictMono}, \lean{qGammaHarmonic\_strictAnti} & Thm.~\ref{thm:harmonic-ladder}(ii) & Strict monotonicity of $H_k$ and strict antitonicity of $q_{\Gamma_k}(-1) = e^{-H_k}$. \\
+\lean{stirlingOffset\_qGammaHarmonic}, \lean{qGammaHarmonic\_chain} & Thm.~\ref{thm:harmonic-ladder}(ii) & $C(-1, q_{\Gamma_k}(-1)) = -H_k$ and $0 < q_{\Gamma_{k+1}} < q_{\Gamma_k} \le e^{-1}$. \\
+\lean{barnes\_lt\_hyperfactorial} & Thm.~\ref{thm:harmonic-ladder}(ii) & Exact Barnes~$G$ vs.\ hyperfactorial separation $e^{-3/2} < e^{-1/2} < 1$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Scope boundaries of formalization]
+The $133$ public Lean~4 theorems certify the exact real-analytic, combinatorial, finite-group, polynomial, matrix-algebraic, and integral-calculus cores (supporting lemmas not listed individually in Tables~\ref{tab:lean-quintic}--\ref{tab:lean-growth} include derivative rules \lean{hasDerivAt\_\allowbreak phi5}, \lean{hasDerivAt\_\allowbreak bringPoly}, and \lean{hasDerivAt\_\allowbreak psiTower}, low-order polynomials \lean{psiTower\_\allowbreak one}, \lean{psiTower\_\allowbreak two}, \lean{polyBR\_\allowbreak one}, and \lean{polyBR\_\allowbreak two}, associativity and fold laws \lean{A\_neg1\_\allowbreak zero\_\allowbreak assoc} and \lean{one\_add\_\allowbreak mul\_\allowbreak foldA\_\allowbreak neg1\_zero}, and harmonic values \lean{harmonic\_\allowbreak one}--\lean{harmonic\_\allowbreak three}). Note that two declarations in \lean{TaylorPoly5D.lean} use the Unicode prefix $\Phi$ in their Lean identifier names ($\Phi$\lean{\_rank\allowbreak Profile\_eq} and $\Phi$\lean{\_universal\_\allowbreak rank\_half}). Complex-analytic contour/singularity proofs, Weierstrass elliptic $\wp/\zeta/\sigma$ identities, Koenigs power-series evaluations, and computer-assisted symbolic/exhaustive verifications are proved in the text and checked independently in deterministic Python scripts (41/41 checks for Section~\ref{sec:measured-growth}, 171/171 for Section~\ref{sec:iterative-calculus}, 100\% pass for Sections~\ref{sec:polynomial-encoding}--\ref{sec:taylor-encoding}, and 43/43 checks for Section~\ref{sec:quintic-galois}).
+\end{remark}
+
+\subsection{Open problems}
+
+We conclude this paper---and the ten-paper continuous-hyperoperation series---with five sharp open problems spanning analytic number theory, differential algebra, complex dynamics, arithmetic geometry, and computational complexity.
+
+\begin{openproblem}[Exact Bohr--Mollerup order-shift phase diagram and elliptic Gamma calibration]\label{openp:bohr-mollerup-s}
+Theorem~\ref{thm:deformed-factorial-3slice} proves that $p^{\min}_1(k, q) = k+1$ for $q \in [0, 1)$ whereas $p^{\min}_{-1}(k, q) = k$ for all $q \in (0, 1]$. Does the Bohr--Mollerup order shift vanish across the entire negative half-plane $s < 0$ (where $\Delta^1\Phi_{s,q}(x) \sim q^{1/s}/x \to 0$) while jumping to $k+1$ across $s \ge 0$? Furthermore, does $\Ffrak_{-2,q}^{\mathrm{BC}}(n)$ admit a Barnes double-gamma closed form, and how does the Ruijsenaars--Felder--Varchenko elliptic Gamma function $\Gamma_{\mathrm{ell}}(z; \tau, \sigma)$ calibrate against the bielliptic factorial blowup $\Ffrak_{0,1/2;\,\tau}^{\mathrm{ell}}(n)$ of Theorem~\ref{thm:ell-pole-ruler}?
+\end{openproblem}
+
+\begin{openproblem}[Differential transcendence of $\Psi^{(m),\mathrm{ell}}$, Borel resummation of $\Psi^{(m)}_{1,q}$-series, and elliptic complete monotonicity]\label{openp:psi-borel-ell}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Prove via Picard--Vessiot/Kolchin theory that the elliptic primitives $S_1(u) = \int\ln\sigma(u)\,du$ and $Z_2(u) = \int\zeta(u)^2\,du$ of Theorem~\ref{thm:ell-psi-tower}(ii) lie outside $\Ecal(u, \wp, \zeta, \sigma)$, and determine the transcendence-degree growth of the tower
+  \[
+    \C\bigl(u,\, \wp,\, \zeta,\, \sigma,\, \Psi^{(2),\mathrm{ell}},\, \dots,\, \Psi^{(m),\mathrm{ell}}\bigr).
+  \]
+  \item In Theorem~\ref{thm:two-tier-psi}(iv)(b), for a non-entire germ $f(y)$ with $R_f > \rho(q)$, is the factorially divergent series $\sum_{m=0}^\infty \beta_m(q)\Psi^{(m)}_{1,q}(y)$ Borel-summable back to $f(y)$ on $|y| < R_f$ via $J_q^M[\Dcal_q^M f]$? Extend the Two-Tier Convergence Law to the elliptic potential tower $\Psi^{(m),\mathrm{ell}}_{1,q;\,\tau}$.
+  \item In Theorem~\ref{thm:ell-julia-bell}(iii), is $T'_{s,q;\,\tau}(a, y; x_0)$ completely monotone on $[0, \infty)$ across the entire lower bistable branch $x_0 \in (e_C, x_1(a))$, and is $T^{\mathrm{ell}}$ hypertranscendental over $\C(y, \wp, \zeta, \sigma)$?
+\end{enumerate}
+\end{openproblem}
+
+\begin{openproblem}[Moduli of pseudo-elliptic pairs and branch-point annihilation loci]\label{openp:pseudo-elliptic-annih}
+Classify the complete moduli curve $\mathcal{P}_N \subset Y_1(N)$ of all smooth elliptic curves and ranks $q \in (0, 1)$ where $\omega_{-1,q;\,\tau}$ is Abel pseudo-elliptic of torsion order $N \ge 3$ (extending the $N = 3$ witness $E_* : y^2 = 4x^3 - 4x - \frac{4}{3}$ of Theorem~\ref{thm:ell-transcendence-pseudo}(ii)(d)). On the rational $s = 1$ slice, characterize the real codimension-$1$ locus of polynomial pairs $(P, Q, q)$ exhibiting Lambert-$\W$ branch-point annihilation $H_A(z_c) = -e^{-1}, H'_A(z_c) = 0$ and discontinuous convergence-radius jumps (Theorem~\ref{thm:rat-radius-closure}(iii)).
+\end{openproblem}
+
+\begin{openproblem}[Higher-degree Siegel-theta inverses and $p$-adic Bring radical $\BR_p$]\label{openp:sextic-padic-br}
+Can Paper~9's bielliptic genus-$2$ cover $C_{0,1/2} : y^2 = 4z^6 - g_2 z^2 - g_3$ \cite{louderback-paper9} parametrize a distinguished one-parameter family of sextic inverses $(\Phi_q^{(6)})^{-1}(t)$ inside $\Mcal_6^{\mathrm{mod}}$? In the $p$-adic setting, because the Fuss--Catalan coefficients $C_k^{(5)} = \frac{1}{4k+1}\binom{5k}{k} \in \Z_{>0}$ of \eqref{eq:br-4f3} are integers, $\BR_p(z)$ converges on the entire open unit disk $|z|_p < 1$ for every prime $p$; determine its boundary behavior on $|z|_p = 1$, its Krasner analytic continuation on $\C_p \setminus \{z_k\}$, and its relation to $p$-adic $T_5$-Hecke modular functions.
+\end{openproblem}
+
+\begin{openproblem}[5D Boolean and circuit complexity on $\Mcal_5(\tau)$]\label{openp:circuit-complexity}
+Sections~\ref{sec:polynomial-encoding}--\ref{sec:quintic-galois} establish algebraic, jet-ring, nilpotent-matrix, and elliptic encodings of polynomials and Taylor germs across $\Mcal_5(\tau)$, while Theorem~\ref{thm:four-pillar-quintic} places $S_5 \triangleright A_5 \cong \PSL_2(\Fbb_5)$---the exact group underlying Barrington's theorem in $\mathrm{NC}^1$ circuit complexity---natively inside the $s = -1$ finite-field and $T_5$-Hecke geometry. Lifting continuous rank $r \in \R$ and the $s = -1$ commutative/non-commutative encodings into Boolean algebras, threshold gates, and arithmetic circuits opens a natural next program: characterizing continuous-rank circuit depth, exact rank-mixture width over the Hausdorff PSD cone, and Barrington-type width-$5$ branching-program realizations inside the 5D master space $\Mcal_5(\tau)$.
+\end{openproblem}

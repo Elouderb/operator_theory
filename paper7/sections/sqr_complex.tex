@@ -1,0 +1,371 @@
+\section{Complex-rank geometry of \texorpdfstring{$(s, q, r)$}{(s, q, r)} and the Legendre Circle Theorem}\label{sec:sqr-complex}
+
+Paper~3 \cite[Section~6]{louderback-paper3} showed that continuing Construction~A ($s = 1$) into complex rank $q \in \C$ produces an infinite chain of simple branch points $q_k \sim (a+b)/(2\pi i k)$ accumulating at $q = 0$, while the principal germ remains holomorphic at $q = 0$ and the complete analytic function has trivial monodromy if and only if $(a,b) \in \lociA$. Paper~4 \cite[Sections~3--4]{louderback-paper4} embedded Construction~A into both the rational $(s, q)$ power-mean surface and the smooth elliptic pencil. Here we lift Paper~3's complex-rank analysis into the full three-dimensional space $(s, u, r)$: we classify the branch-point geometry across all $s \in \R$, prove the Legendre Circle Theorem and global Monodromy Dichotomy on the elliptic pencil, and prove that adding complex $s \in \C_s$ still cannot bypass Paper~2's rank-$2$ obstruction between Strip~$1$ and Strip~$2$.
+
+\subsection{Canonical gauges and the critical-point exponent law}
+
+On Paper~4's rational $(s, q)$ generator surface \cite[Definition~4.1]{louderback-paper4}, the generator derivative is
+\begin{equation}\label{eq:rat-surface-deriv}
+  \Phisq'(u) := \begin{cases}
+    \bigl[(1-q) + q u^{-s}\bigr]^{1/s}, & s \neq 0, \\
+    u^{-q}, & s = 0,
+  \end{cases}
+  \qquad (u \in \Rpos),
+\end{equation}
+with $\Phi'_{s,0}(u) = 1$ and $\Phi'_{s,1}(u) = u^{-1}$ for every $s \in \C$. Because the transported operations $A_{s,q}(a,b) = \Phisq^{-1}(\Phisq(a)+\Phisq(b))$ ($r = 1+q$) and $M_{s,q}(a,b) = \Phisq^{-1}(b\,\Phisq(a))$ ($r = 2+q$) depend on the additive gauge constant $\Phisq(1)$, we distinguish four standard gauges:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{Canonical $+ \to \times$ gauge:} $\Phisq^{\mathrm{can}}(u) := (1-q) + \int_1^u \Phisq'(t)\,dt$, matching Construction~A at $s = 1$ and satisfying $\Phi_{s,0}^{\mathrm{can}}(u) = u$, $\Phi_{s,1}^{\mathrm{can}}(u) = \ln u$ for all $s \in \R$.
+  \item \emph{Box--Cox / identity-$1$ gauge:} $\Phisq^{\mathrm{BC}}(u) := \int_1^u \Phisq'(t)\,dt$, keeping neutral element $1$ and connecting $a+b-1$ to $ab$.
+  \item \emph{Degeneracy ($2\circ 2 = 4$) gauge:} $\Phisq^{\mathrm{deg}}(u) := \Phisq^{\mathrm{can}}(u) - (\Phisq^{\mathrm{can}}(4) - 2\Phisq^{\mathrm{can}}(2))$, enforcing $A_{s,q}^{\mathrm{deg}}(2,2) = M_{s,q}^{\mathrm{deg}}(2,2) = 4$ across all $(s,q)$ \cite[Proposition~4.3]{louderback-paper4}.
+  \item \emph{Boundary-zero gauge ($s \le 0$, $q \in [0,1)$):} $\Phisq^{(0)}(u) := \int_0^u \Phisq'(t)\,dt$.
+\end{enumerate}
+On the seven elementary rational slices $s \in \{2, 1, \frac12, 0, -\frac12, -1, -2\}$, $\Phisq^{\mathrm{can}}(u)$ integrates explicitly:
+\begin{equation}\label{eq:rat-seven-slices}
+\begin{aligned}
+  \Phi_{2,q}^{\mathrm{can}}(u) &= (1-q) + \sqrt{(1-q)u^2 + q} - 1 - \sqrt{q}\ln\!\left(\frac{\sqrt{q}+\sqrt{(1-q)u^2+q}}{u(\sqrt{q}+1)}\right), \\
+  \Phi_{1,q}^{\mathrm{can}}(u) &= (1-q)u + q\ln u, \\
+  \Phi_{1/2,q}^{\mathrm{can}}(u) &= (1-q) + (1-q)^2(u-1) + 4q(1-q)(\sqrt{u}-1) + q^2\ln u, \\
+  \Phi_{0,q}^{\mathrm{can}}(u) &= (1-q) + \frac{u^{1-q}-1}{1-q}, \\
+  \Phi_{-1/2,q}^{\mathrm{can}}(u) &= (1-q) + \frac{2}{q^2}\left[\ln\bigl((1-q)+q\sqrt{u}\bigr) + \frac{1-q}{(1-q)+q\sqrt{u}} - (1-q)\right], \\
+  \Phi_{-1,q}^{\mathrm{can}}(u) &= (1-q) + \frac{1}{q}\ln\bigl((1-q) + qu\bigr), \\
+  \Phi_{-2,q}^{\mathrm{can}}(u) &= (1-q) + \frac{1}{\sqrt{q}}\left[\arsinh\!\left(\sqrt{\frac{q}{1-q}}\,u\right) - \arsinh\!\left(\sqrt{\frac{q}{1-q}}\right)\right].
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Critical-point exponent law and $s$-phase diagram]\label{thm:critical-exp}
+Let $s \in \R \setminus \{0\}$, $q \in \C \setminus \{0,1\}$, and $c := q/(1-q)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item The finite singular/critical points of $u \mapsto \Phisq'(u) = u^{-1}[(1-q)u^s + q]^{1/s}$ in $\C \setminus \{0\}$ lie on $u_\star^s = -c$, i.e.\ $u_\star^{(k)}(s,q) = c^{1/s} e^{i\pi(2k+1)/s}$ ($k \in \Z$).
+  \item Set $\gamma(s) := 1 + \frac{1}{s} = \frac{s+1}{s}$ and $\delta(s) := \frac{1}{\gamma(s)} = \frac{s}{s+1}$. Near any $u_\star$ with $u_\star^s = -c$:
+    for $s \neq -1$, $\Phisq(u) - \Phisq(u_\star) = C_{s,q}(u - u_\star)^{\gamma(s)}(1 + O(u - u_\star))$ with $C_{s,q} \neq 0$; for $s = -1$, $\Phi_{-1,q}(u) = q^{-1}\ln(u - u_\star) + O(1)$, so $\Phi_{-1,q}(u_\star) = \infty$ and $\Phi_{-1,q}^{-1}$ is entire.
+  \item Consequently, the local singularity of $\Phisq^{-1}$ at $\Phisq(u_\star)$ partitions $s \in \R \setminus \{0\}$ into four regimes:
+    \begin{itemize}[leftmargin=1.5em,topsep=2pt]
+      \item $s > 0$ ($\gamma > 1$, $\delta \in (0,1)$): $\Phisq(u_\star)$ is finite and $\Phisq^{-1}$ has a genuine branch point of exponent $\delta(s) = s/(s+1)$ (square-root fold at $s = 1$, cube-root at $s = \frac12$, exponent $\frac23$ at $s = 2$, transcendental for $s \notin \Q$).
+      \item $-1 < s < 0$ ($\gamma < 0$): $\Phisq(u_\star) = \infty$, while $\Phisq(0)$ is finite with weak branch $u^{1+|s|}$.
+      \item $s = -1$ ($\gamma = 0$): $\Phi_{-1,q}$ is holomorphic at $u = 0$ with a single logarithmic pole at $u_\star = -1/c$, and $\Phi_{-1,q}^{-1}$ is entire and $(2\pi i/q)$-periodic.
+      \item $s < -1$ ($0 < \gamma < 1$, $\delta > 1$): $\Phisq(u_\star)$ is finite and $\Phisq^{-1}$ is unbranched at $\Phisq(u_\star)$ if and only if $\delta(s) = N \in \Z_{\ge 2}$, i.e.\ $s = -N/(N-1) \in \{-2, -\frac32, -\frac43, \dots\}$.
+    \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $f(u) := (1-q)u^s + q$. At $u_\star^s = -c$, $f(u_\star) = 0$ and $f'(u_\star) = (1-q)s u_\star^{s-1} \neq 0$, so $\Phisq'(u) = C_1(u - u_\star)^{1/s}(1 + O(u - u_\star))$ with $C_1 = u_\star^{-1}((1-q)s u_\star^{s-1})^{1/s} \neq 0$. Termwise integration yields $\frac{C_1}{\gamma(s)}(u - u_\star)^{\gamma(s)}(1 + O(u - u_\star))$ when $s \neq -1$, and $C_1\ln(u - u_\star) + O(1)$ when $s = -1$. Inverting the Puiseux series for $\gamma(s) > 0$ gives $u - u_\star = \widetilde{C}(\Phi - \Phi(u_\star))^{\delta(s)}(1 + \cdots)$, which is holomorphic iff $\delta(s) \in \Z_{\ge 1}$: impossible for $s > 0$ (where $\delta \in (0,1)$), and equivalent to $s = -N/(N-1)$ for $s < -1$. For $-1 < s < 0$, $\gamma(s) < 0$ forces $|\Phisq(u)| \to \infty$ as $u \to u_\star$, while near $u = 0$, $\Phisq'(u) = (1-q)^{1/s}(1 + \frac{q}{s(1-q)}u^{-s} + \cdots)$ integrates to $\Phisq(0) + (1-q)^{1/s}u + c_2 u^{1-s} + \cdots$.
+\end{proof}
+
+\subsection{Universal \texorpdfstring{$s > 0$}{s > 0} branch wall, \texorpdfstring{$s = 0$}{s = 0} essential sheets, and \texorpdfstring{$s = -1, -2$}{s = -1, -2} dissolution}
+
+\begin{theorem}[Universal $s > 0$ branch-point accumulation at $q = 0$]\label{thm:universal-wall}
+Fix $s > 0$ and $a, b > 0$ in the canonical gauge $\Phisq^{\mathrm{can}}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item In $v := u^s$, $\Phisq'(u)\,du = [(1-q)v + q]^{1/s}\,\frac{dv}{sv}$ has a simple pole at $v = 0$ of exact residue $q^{1/s}/s$ for every $q \neq 0$, so looping $k$ times around $v = 0$ shifts $\Phisq^{\mathrm{can}}$ by $\frac{2\pi i k}{s}\,q^{1/s}$.
+  \item The critical-value equation $\Phisq^{\mathrm{can}}(a) + \Phisq^{\mathrm{can}}(b) = \Phisq^{\mathrm{can}}(u_\star) + \frac{2\pi i k}{s}q^{1/s}$ admits an infinite sequence of branch points $q_k \to 0$ obeying the universal law
+    \begin{equation}\label{eq:universal-qk}
+      q_k \sim \left(\frac{s(a+b)}{2\pi i k}\right)^{\!s} \qquad (|k| \to \infty),
+    \end{equation}
+    so $|q_k| \sim (s(a+b)/(2\pi|k|))^s$ along rays $\arg q_k \to \mp \pi s/2$. On Strip~$2$, the branch points $q_k^M$ of $M_{s,q}^{\mathrm{can}}(a,b)$ obey \eqref{eq:universal-qk} with $a+b$ replaced by $ab$.
+  \item At $s = 1$, \eqref{eq:universal-qk} recovers Paper~3's Lambert-$\W$ accumulation rate $q_k \sim (a+b)/(2\pi i k)$ \cite[Theorem~6.2]{louderback-paper3}. For every $s > 0$, the principal germ $q \mapsto A_{s,q}^{\mathrm{can}}(a,b)$ is holomorphic near $q = 0$ (value $a+b$) and $q = 1$ (value $ab$), so $q = 0$ is a regular point of the principal germ and a non-isolated singular point of the complete analytic function.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Substituting $v = u^s$ ($du/u = dv/(sv)$) gives $\Phisq'(u)\,du = [(1-q)v+q]^{1/s}\,dv/(sv)$, whose residue at $v = 0$ is $q^{1/s}/s$.
+
+(ii) Put $w := q^{1/s}$ (so $q = w^s$) and $c := q/(1-q)$. As $w \to 0$, $\Phisq'(t) \to 1$ uniformly on compact subsets of $\Rpos$, so $\Phisq^{\mathrm{can}}(a) + \Phisq^{\mathrm{can}}(b) = (a+b) + o(1)$. Splitting $\int_1^{u_\star} = \int_1^{c^{1/s}} + \int_{c^{1/s}}^{u_\star}$: the second integral equals $w\int_1^{e^{i\pi/s}}(1 + \tau^{-s})^{1/s}\,d\tau = C_s w$; on $[c^{1/s}, 1]$, $0 \le c t^{-s} \le 1$, so expanding $(1 + c t^{-s})^{1/s}$ gives $\int_{c^{1/s}}^1 \Phisq'(t)\,dt = (1-q)^{1/s}(1 + O(c^{1/s}) + O(c))$ (plus $O(c\ln c)$ at $s = 1$), whence $\Phisq^{\mathrm{can}}(u_\star) = (1-q) - (1-q)^{1/s} + O(w) + O(q\ln q) = o(1)$. Thus the branch equation on sheet $k$ takes the form
+\[
+  \frac{2\pi i k}{s}\,w = (a+b) + E_s(w), \qquad E_s(w) = o(1) \text{ as } w \to 0,
+\]
+with $E_s$ holomorphic in a sectorial neighborhood of $0$. Setting $w_k^{(0)} := s(a+b)/(2\pi i k)$, Rouch\'e's theorem on $|w - w_k^{(0)}| = \varepsilon|w_k^{(0)}|$ produces a unique root $w_k = w_k^{(0)}(1 + o(1))$ for large $|k|$, giving $q_k = w_k^s \sim (s(a+b)/(2\pi i k))^s$. On Strip~$2$, $b\Phisq^{\mathrm{can}}(a) = ab + o(1)$ replaces $a+b$ by $ab$.
+
+(iii) Near $q \in \{0, 1\}$ and $u \in \{a, b, a+b, ab\} \subset \Rpos$, $(1-q) + q u^{-s}$ is bounded away from $0$, so $\Phisq^{\mathrm{can}}(u)$ is jointly holomorphic in $(q, u)$ with $\partial_u\Phisq^{\mathrm{can}} \neq 0$; the analytic implicit function theorem gives holomorphy of the principal germ at $q = 0$ and $q = 1$.
+\end{proof}
+
+At $s = 0$ (Box--Cox / Tsallis \cite{boxcox1964,tsallis1988}), writing $z := 1 - q$, the operations are explicitly
+\[
+  A_{0,1-z}^{\mathrm{BC}}(a,b) = (a^z + b^z - 1)^{1/z}, \qquad A_{0,1-z}^{\mathrm{can}}(a,b) = (a^z + b^z - 1 + z^2)^{1/z},
+\]
+and $M_{0,1-z}^{\mathrm{BC}}(a,b) = (b a^z - b + 1)^{1/z}$, $M_{0,1-z}^{\mathrm{can}}(a,b) = (b a^z + (b-1)(z^2 - 1))^{1/z}$.
+
+\begin{theorem}[Complex-rank geometry of the $s = 0$ Box--Cox slice]\label{thm:s0-complex}
+Let $a, b > 0$ and $z = 1 - q$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Holomorphy of the principal germ at $q = 1$.)} Both $A_{0,q}^{\mathrm{BC}}$ and $A_{0,q}^{\mathrm{can}}$ extend holomorphically across $q = 1$ ($z = 0$) with value $ab$ and expansions
+    \[
+      A_{0,1-z}^{\mathrm{BC}}(a,b) = ab\bigl(1 - z\ln a\ln b + O(z^2)\bigr), \qquad
+      A_{0,1-z}^{\mathrm{can}}(a,b) = ab\bigl(1 + z(1 - \ln a\ln b) + O(z^2)\bigr).
+    \]
+    Likewise $M_{0,q}^{\mathrm{BC}}$ and $M_{0,q}^{\mathrm{can}}$ are holomorphic at $q = 1$ with value $a^b$.
+  \item \textup{(Discrete almost-periodic branch locus.)} For $A_{0,q}^{\mathrm{BC}}$ with $a,b \neq 1$, the finite singularities are the zeros of $f(z) := a^z + b^z - 1$, all confined to a vertical strip $x_{\min} \le \operatorname{Re} z \le x_{\max}$, accumulating only at $\infty$, with Langer asymptotic count $N(T) \sim \frac{L}{\pi}T$ in $|\operatorname{Im} z| \le T$, $L := \max(0,\ln a,\ln b) - \min(0,\ln a,\ln b)$ \cite{langer1931}. For $A_{0,q}^{\mathrm{can}}$, the branch points are the zeros of $a^z + b^z - 1 + z^2$ (never constant in $q$ for any $a,b > 0$). For $M_{0,q}^{\mathrm{BC}}$ ($a,b \neq 1$), they form the vertical lattice $q_k^{M,\mathrm{BC}} = 1 - (\ln|\frac{b-1}{b}| + i(\arg\frac{b-1}{b} + 2\pi k))/\ln a$ ($k \in \Z$).
+  \item \textup{(Infinite-order logarithmic monodromy and essential non-principal sheets at $q = 1$.)} Around any zero $z_0 \neq 0$ of $a^z + b^z - 1$ (or $a^z + b^z - 1 + z^2$) of multiplicity $m \ge 1$, counterclockwise continuation transforms the germ by
+    \[
+      y(z) \longmapsto y(z)\,\exp\!\left(\frac{2\pi i m}{z}\right),
+    \]
+    generating an infinite cyclic monodromy group $\Z$. Consequently, every non-principal sheet carries a factor $\exp(2\pi i k/(1-q))$ ($k \in \Z\setminus\{0\}$), making $q = 1$ an \emph{essential singularity} on every non-principal sheet while remaining regular on the principal sheet.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $f(z) = a^z + b^z - 1 = 1 + z(\ln a + \ln b) + \frac{z^2}{2}((\ln a)^2 + (\ln b)^2) + O(z^3)$, we have
+\[
+  \frac{\ln f(z)}{z} = \ln(ab) + \frac{z}{2}\bigl((\ln a)^2 + (\ln b)^2 - (\ln a + \ln b)^2\bigr) + O(z^2) = \ln(ab) - z\ln a\ln b + O(z^2),
+\]
+and exponentiating gives $A_{0,1-z}^{\mathrm{BC}}$; adding $z^2$ to $f(z)$ shifts $\frac{\ln(f(z)+z^2)}{z}$ by $+z$, giving $A_{0,1-z}^{\mathrm{can}}$. Strip~$2$ follows identically from $g(0)=1$, $g'(0)=b\ln a$.
+
+(ii) Writing $z = x + iy$, $a^z + b^z = 1$ implies $|a^x - b^x| \le 1 \le a^x + b^x$, trapping $x = \operatorname{Re} z$ in a compact interval $[x_{\min}, x_{\max}]$. Since $f$ is entire, zeros accumulate only at $\infty$, with zero count $\frac{L}{\pi}T + O(1)$ by Langer's theorem \cite{langer1931}. For $A_{0,q}^{\mathrm{can}}$, constancy $a^z + b^z - 1 + z^2 \equiv C^z$ contradicts linear independence of $\{z^2, 1, a^z, b^z, C^z\}$ over $\C$. For $M_{0,q}^{\mathrm{BC}}$, $ba^z = b-1$ solves directly to the vertical lattice.
+
+(iii) Near a zero $z_0 \neq 0$ of multiplicity $m$, $f(z) = (z-z_0)^m h(z)$ ($h(z_0) \neq 0$); looping around $z_0$ adds $2\pi i m$ to $\ln f(z)$ and multiplies $\exp(z^{-1}\ln f(z))$ by $e^{2\pi i m/z}$, which is non-constant for every nonzero power $k$, generating $\Z$ and producing the essential singularity $y_{\mathrm{prin}}(z)e^{2\pi i k m/z}$ at $z = 0$ ($q = 1$).
+\end{proof}
+
+\begin{theorem}[Complete branch-wall dissolution at $s = -1$ and $s = -2$]\label{thm:s-neg1-neg2}
+Fix $a, b > 0$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{($s = -1$, $\sltwo$/affine slice.)} In the canonical gauge,
+    \begin{align*}
+      A_{-1,q}^{\mathrm{can}}(a,b) &= \frac{\bigl((1-q)+qa\bigr)\bigl((1-q)+qb\bigr)e^{q(1-q)} - (1-q)}{q}, \\
+      M_{-1,q}^{\mathrm{can}}(a,b) &= \frac{e^{(b-1)q(1-q)}\bigl((1-q)+qa\bigr)^b - (1-q)}{q}.
+    \end{align*}
+    Here $q \mapsto A_{-1,q}^{\mathrm{can}}(a,b)$ is \emph{entire} on $\C_q$ (zero branch points, zero poles), while $q \mapsto M_{-1,q}^{\mathrm{can}}(a,b)$ is entire if $b \in \Z_{\ge 0}$ or $a = 1$, and otherwise has exactly one finite branch point at $q_{\mathrm{br}} = (1-a)^{-1}$ with monodromy multiplier $e^{2\pi i b}$. In any rational moving-identity gauge $D(q) = (1-q) + qe(q)$, $A_{-1,q}^{(e)}(a,b) = \frac{(1-q)(a+b-e(q)) + qab}{(1-q)+qe(q)}$ is rational with zero branch points (linear in $q$ for $e \equiv 1$; double pole only at $q = -1$ for $e(q) = \frac{4q}{1+3q}$).
+  \item \textup{($s = -2$ algebraic slice.)} In the boundary-zero gauge $\Phi_{-2,q}^{(0)}(u) = q^{-1/2}\arsinh(\sqrt{c}\,u)$,
+    \[
+      A_{-2,q}^{(0)}(a,b) = a\sqrt{1 + \frac{q}{1-q}b^2} + b\sqrt{1 + \frac{q}{1-q}a^2}
+    \]
+    is algebraic in $q$ with exactly three finite branch points $\{1, (1-a^2)^{-1}, (1-b^2)^{-1}\}$; in the canonical gauge, $\Phi_{-2,q}^{-1}$ is entire ($\delta(-2) = 2$), so $A_{-2,q}^{\mathrm{can}}$ is holomorphic at $q = 0, 1$ on the principal sheet.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct inversion of $\Phi_{-1,q}$ yields $(1-q) + qy = D(q)^{-1}((1-q)+qa)((1-q)+qb)$ on Strip~$1$ and $(1-q) + qy = D(q)^{1-b}((1-q)+qa)^b$ on Strip~$2$, with $D(q) = e^{-q(1-q)}$ in canonical gauge. At $q = 0$ the numerators vanish to first order with derivatives $a+b$ and $ab$, so $q = 0$ is removable; only $((1-q)+qa)^b$ can branch (at $q = (1-a)^{-1}$). For $s = -2$, $\sinh(\arsinh X + \arsinh Y) = X\sqrt{1+Y^2} + Y\sqrt{1+X^2}$ produces $A_{-2,q}^{(0)}$ directly, branching solely at $\{1, (1-a^2)^{-1}, (1-b^2)^{-1}\}$.
+\end{proof}
+
+\subsection{The Legendre Circle Theorem and Elliptic Monodromy Dichotomy}
+
+Let $\Lambda = 2\omega_1\Z + 2\omega_3\Z \subset \C$ be a lattice invariant under complex conjugation, with $\omega_1 > 0$, $\operatorname{Im}(\omega_3/\omega_1) > 0$, fundamental parallelogram area $\Area(\Lambda) := 4\operatorname{Im}(\overline{\omega_1}\omega_3) > 0$, real identity branch $I := (0, 2\omega_1)$, $\emin := e_1 = \wp(\omega_1)$, and quasi-period homomorphism $\eta\colon \Lambda \to \C$ ($\zeta(u + \omega) = \zeta(u) + \eta(\omega)$) satisfying Legendre's relation $\eta_1\omega_3 - \eta_3\omega_1 = \frac{\pi i}{2}$ \cite{whittaker1927}. Consider Paper~4's elliptic pencil \cite[Section~3]{louderback-paper4} in our unified $q$-notation:
+\[
+  \Phi_{1,q;\tau}(u) := (1-q)u - q\zeta(u), \qquad \Phi'_{1,q;\tau}(u) = q\bigl(\alq(q) + \wp(u)\bigr), \qquad \alq(q) := \frac{1-q}{q}.
+\]
+For fixed $a, b \in I$ with $a + b \in I$ (Strip~$1$) or $a \in I$, $t \in \R$ with $ta \in I$ (Strip~$2$), the elliptic analytic curves $\mathcal{V}_{a,b}^{\mathrm{ell}}, \mathcal{V}_{a,t}^{M,\mathrm{ell}} \subset \C_q \times (\C_y \setminus \Lambda)$ are cut out by
+\begin{align*}
+  F^{\mathrm{ell}}(q, y) &:= (1-q)(y - a - b) - q\bigl(\zeta(y) - \zeta(a) - \zeta(b)\bigr) = 0, \\
+  G^{\mathrm{ell}}(q, y) &:= (1-q)(y - ta) - q\bigl(\zeta(y) - t\zeta(a)\bigr) = 0.
+\end{align*}
+Let $\mathbf{A}_{a,b}^{\mathrm{ell}}$ and $\mathbf{M}_{a,t}^{\mathrm{ell}}$ denote the complete Weierstrass analytic continuations in $q \in \Chat$ of the principal germs $A_{1,q;\tau}^{\mathrm{ell}}(a,b)$ and $M_{1,q;\tau}^{\mathrm{ell}}(a,t)$ defined on the real bijection interval $\alq > -\emin$.
+
+\begin{theorem}[Elliptic critical-locus equation and derivative cancellation]\label{thm:ell-crit}
+Let $a, b \in \C \setminus \Lambda$ with $a + b \notin \Lambda$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item At $q = 0$, $F^{\mathrm{ell}}(0, a+b) = 0$ with $\partial_y F^{\mathrm{ell}}(0, a+b) = 1 \neq 0$, so the principal germ $q \mapsto A_{1,q;\tau}^{\mathrm{ell}}(a,b)$ extends holomorphically near $q = 0$ with value $a+b$ and derivative $\partial_q A_{1,q;\tau}^{\mathrm{ell}}(a,b)|_{q=0} = \zeta(a+b) - \zeta(a) - \zeta(b)$.
+  \item A point $(q_\bullet, y_\bullet) \in \mathcal{V}_{a,b}^{\mathrm{ell}}$ satisfies $\partial_y F^{\mathrm{ell}}(q_\bullet, y_\bullet) = 0$ if and only if $q_\bullet \neq 0$, $\alq(q_\bullet) = -\wp(y_\bullet)$ (equivalently $q_\bullet = (1 - \wp(y_\bullet))^{-1} \in \Chat \setminus \{0\}$), and $y_\bullet \in \C \setminus \Lambda$ is a zero of
+    \begin{equation}\label{eq:Hab}
+      H_{a,b}(y) := \wp(y)\bigl(y - (a+b)\bigr) + \zeta(y) - \zeta(a) - \zeta(b) = 0.
+    \end{equation}
+  \item $H_{a,b}$ obeys the exact derivative cancellation identity $H'_{a,b}(y) = \wp'(y)(y - (a+b))$.
+  \item Parts \textup{(i)--(iii)} hold verbatim on Strip~$2$ under $(a+b, \zeta(a)+\zeta(b)) \mapsto (ta, t\zeta(a))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) follows from the analytic implicit function theorem at $(0, a+b)$. For (ii), $\partial_y F^{\mathrm{ell}} = (1-q) + q\wp(y) = 0$ forces $q \neq 0$ and $\alq = -\wp(y)$; dividing $F^{\mathrm{ell}} = 0$ by $q$ yields $-H_{a,b}(y) = 0$. For (iii), $\zeta' = -\wp$ gives $H'_{a,b}(y) = \wp'(y)(y-a-b) + \wp(y) - \wp(y) = \wp'(y)(y-a-b)$. Part~(iv) is identical.
+\end{proof}
+
+\begin{lemma}[Exact quasi-period decomposition]\label{lem:quasiperiod-decomp}
+Define the non-holomorphic weight-$2$ Eisenstein invariant
+\begin{equation}\label{eq:G2star}
+  G_2^*(\Lambda) := \frac{\eta_1\overline{\omega_3} - \eta_3\overline{\omega_1}}{\omega_1\overline{\omega_3} - \omega_3\overline{\omega_1}}
+  = \frac{\eta_1}{\omega_1} - \frac{\pi}{4\omega_1^2\operatorname{Im}(\omega_3/\omega_1)}.
+\end{equation}
+Then for every $\omega \in \Lambda$, $\eta(\omega) = G_2^*(\Lambda)\,\omega + \frac{\pi}{\Area(\Lambda)}\,\overline{\omega}$; hence for every $\omega \in \Lambda \setminus \{0\}$,
+\[
+  \rho(\omega) := \frac{\eta(\omega)}{\omega} = G_2^*(\Lambda) + \frac{\pi}{\Area(\Lambda)}\,\frac{\overline{\omega}}{\omega}.
+\]
+\end{lemma}
+
+\begin{proof}
+Both sides of $\eta(\omega) = A\omega + B\overline{\omega}$ are $\R$-linear in $\omega$, so it suffices to solve $\eta_j = A\omega_j + B\overline{\omega_j}$ for $j \in \{1, 3\}$. The determinant is $\omega_1\overline{\omega_3} - \omega_3\overline{\omega_1} = -2i\operatorname{Im}(\overline{\omega_1}\omega_3) = -\frac{i}{2}\Area(\Lambda)$. By Cramer's rule and Legendre's relation $\omega_1\eta_3 - \omega_3\eta_1 = -\frac{\pi i}{2}$, we obtain $A = G_2^*(\Lambda)$ and $B = \frac{-\pi i/2}{-(i/2)\Area(\Lambda)} = \frac{\pi}{\Area(\Lambda)}$.
+\end{proof}
+
+\begin{theorem}[Legendre Circle Theorem]\label{thm:legendre-circle}
+Let $\Lambda = 2\omega_1\Z + 2\omega_3\Z$ be any lattice as above, and fix $a, b \in \C \setminus \Lambda$ with $a + b \notin \Lambda$. Define the \emph{Legendre circle} in $\C_\alq$ and its image in $\Chat_q$:
+\begin{equation}\label{eq:legendre-circle}
+  \mathcal{C}_\Lambda := \left\{\alq \in \C : \bigl|\alq - G_2^*(\Lambda)\bigr| = \frac{\pi}{\Area(\Lambda)}\right\},
+  \qquad
+  \mathcal{S}_\Lambda := \left\{\frac{1}{1 + \alq} : \alq \in \mathcal{C}_\Lambda\right\} \subset \Chat_q.
+\end{equation}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item For every $\alq_0 \in \mathcal{C}_\Lambda$ with $-\alq_0 \notin \{e_1, e_2, e_3\}$ and every $\varepsilon > 0$, there exist infinitely many lattice vectors $\omega \in \Lambda$ and critical points $y_{\omega,\pm} = \omega + u_{\omega,\pm}$ solving $H_{a,b}(y_{\omega,\pm}) = 0$ whose branch values $\alq_{\omega,\pm} = -\wp(u_{\omega,\pm})$ satisfy $|\alq_{\omega,\pm} - \alq_0| < \varepsilon$ (and $\alq_{\omega,\pm} = \rho(\omega) + O(|\omega|^{-1})$).
+  \item Conversely, every accumulation point in $\Chat_\alq$ of $\{\alq_\bullet = -\wp(y_\bullet) : H_{a,b}(y_\bullet) = 0\}$ lies on $\mathcal{C}_\Lambda$. Hence the exact accumulation set of the 2D lattice of elliptic branch points is $\mathcal{C}_\Lambda$ (equivalently $\mathcal{S}_\Lambda \subset \Chat_q$).
+  \item The canonical CM eigenline $\alq = G_2^*(\Lambda)$ \cite[Remark~3.8]{louderback-paper4} is the exact geometric center of $\mathcal{C}_\Lambda$, and $q = 0$ ($\alq = \infty$) lies strictly outside $\mathcal{S}_\Lambda$: unlike Construction~A, $q = 0$ is \emph{not} an accumulation point of elliptic branch points.
+  \item On the real bijection interval $\alq \in (-\emin, +\infty)$, any point of $\mathcal{C}_\Lambda \cap (-\emin, +\infty)$ is accumulated strictly by branch points on non-principal sheets ($\omega \neq 0$, $u_{\omega,\pm} \notin I$), while the principal germ $A_{1,q;\tau}^{\mathrm{ell}}(a,b)$ stays real-analytic throughout $(-\emin, +\infty)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) By Lemma~\ref{lem:quasiperiod-decomp}, $\{\rho(\omega) : \omega \in \Lambda \setminus \{0\}\} = \{G_2^*(\Lambda) + \frac{\pi}{\Area(\Lambda)} e^{-2i\arg\omega}\}$ is dense in $\mathcal{C}_\Lambda$ because lattice slopes are dense in $\R\mathbb{P}^1$. Given $\alq_0 \in \mathcal{C}_\Lambda$ with $-\alq_0 \notin \{e_1, e_2, e_3\}$, $\wp(u) = -\alq_0$ has two distinct simple roots $\pm u_0 \bmod \Lambda$ ($\wp'(\pm u_0) \neq 0$). Choose a small disc $D(u_0, r)$ disjoint from $\Lambda$ containing no other root of $\wp(u) + \alq_0 = 0$. Writing $y = \omega + u$ with $\omega \in \Lambda \setminus \{0\}$,
+\[
+  \frac{H_{a,b}(\omega + u)}{\omega} = \bigl(\wp(u) + \rho(\omega)\bigr) + \frac{1}{\omega}\Bigl[\wp(u)(u - a - b) + \zeta(u) - \zeta(a) - \zeta(b)\Bigr].
+\]
+Along any sequence $|\omega_j| \to \infty$ with $\rho(\omega_j) \to \alq_0$, the right-hand side converges uniformly on $\overline{D(u_0, r)}$ to $\wp(u) + \alq_0$. By Rouch\'e's theorem, for large $j$ there is a unique zero $u_{\omega_j,+} \in D(u_0, r)$ with $u_{\omega_j,+} \to u_0$, whence $\alq_{\omega_j,+} = -\wp(u_{\omega_j,+}) = \rho(\omega_j) + O(|\omega_j|^{-1}) \to \alq_0$ (and symmetrically for $-u_0$).
+
+(ii) Let $y_j = \omega_j + u_j$ be an infinite sequence of distinct zeros of $H_{a,b}$ with $u_j$ in a compact fundamental domain $\overline{\mathcal{F}}$ of $\C/\Lambda$. Since $H_{a,b}$ is meromorphic with poles only on $\Lambda$ and near $\omega \in \Lambda$ satisfies $H_{a,b}(\omega + \delta) = (\omega - (a+b))\delta^{-2} + 2\delta^{-1} + O(1)$ with $\omega - (a+b) \neq 0$ (as $a+b \notin \Lambda$), no bounded sequence of zeros can cluster on $\Lambda$, so $|\omega_j| \to \infty$. Passing to a subsequence, $\rho(\omega_j) \to \alq_0 \in \mathcal{C}_\Lambda$. If $u_j \to 0 \bmod \Lambda$ (i.e.\ $\delta_j \to 0$), multiplying $H_{a,b}(\omega_j + \delta_j) = 0$ by $\delta_j^2/\omega_j$ gives $1 + \frac{2\delta_j}{\omega_j} + \rho(\omega_j)\delta_j^2 + O(|\omega_j|^{-1} + \delta_j^4) = 0$, impossible as $\delta_j \to 0$ since $\rho(\omega_j)$ is bounded. Hence $u_j$ stays bounded away from $\Lambda$, forcing $\wp(u_j) = -\rho(\omega_j) + O(|\omega_j|^{-1}) \to -\alq_0$ and $\alq_j = -\wp(u_j) \to \alq_0 \in \mathcal{C}_\Lambda$.
+
+(iii) and (iv) follow directly from Lemma~\ref{lem:quasiperiod-decomp}, compactness of $\mathcal{C}_\Lambda$, and Paper~4's bijection threshold \cite[Proposition~3.1]{louderback-paper4} (since $\wp(u) = -\alq < \emin$ has no solutions on $I$).
+\end{proof}
+
+\begin{theorem}[Local trichotomy and global Elliptic Monodromy Dichotomy]\label{thm:ell-monodromy}
+Let $a, b \in I = (0, 2\omega_1)$ with $a + b \in I$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Local singularity trichotomy at $(q_\bullet, y_\bullet) \in \mathcal{V}_{a,b}^{\mathrm{ell}}$.)}
+    \begin{itemize}[leftmargin=1.5em,topsep=2pt]
+      \item \emph{Generic fold} ($y_\bullet \neq a+b$, $\wp'(y_\bullet) \neq 0$): simple square-root fold $y_\pm(q) = y_\bullet \pm c\sqrt{q - q_\bullet} + O(q - q_\bullet)$ ($c \neq 0$), carrying an order-$2$ transposition monodromy.
+      \item \emph{Elliptic degeneracy node} ($y_\bullet = a+b$): occurs if and only if $(a,b) \in \lociAell$ ($\zeta(a+b) = \zeta(a)+\zeta(b)$), with $q^* = (1-\wp(a+b))^{-1}$. Here $\wp'(a+b) \neq 0$ automatically, and $\mathcal{V}_{a,b}^{\mathrm{ell}}$ splits locally at $(q^*, a+b)$ into two transverse single-valued holomorphic branches ($y_+ \equiv a+b$ and $y_-(q) = (a+b) + \frac{2}{(q^*)^2\wp'(a+b)}(q-q^*) + O((q-q^*)^2)$), both with trivial local monodromy.
+      \item \emph{Smooth-curve half-period $A_2$ cusp} ($y_\bullet \equiv \omega_j \pmod{\Lambda}$, $j \in \{1,2,3\}$, $y_\bullet \neq a+b$): since $\wp'(y_\bullet) = 0$ and $\wp''(y_\bullet) \neq 0$ ($\Delta \neq 0$), $(\delta y)^3 \sim C\,\delta q$ ($C \neq 0$), carrying order-$3$ cyclic monodromy.
+    \end{itemize}
+  \item \textup{(Global Elliptic Monodromy Dichotomy.)}
+    \[
+      \mathbf{A}_{a,b}^{\mathrm{ell}} \text{ has trivial monodromy} \iff (a, b) \in \lociAell,
+    \]
+    and verbatim on Strip~$2$ ($a \in I$, $t \in \R$, $ta \in I$): $\mathbf{M}_{a,t}^{\mathrm{ell}}$ has trivial monodromy $\iff (a, t) \in \lociBell$.
+  \item \textup{(Elliptic $2+2 = 2\cdot 2 = 2^2$ point.)} At every $a_0 \in (0,\omega_1)$ with $\wp''(a_0) = 0$ (existing iff $g_3 < 0$, $j \le 0$ \cite[Corollary~3.4]{louderback-paper4}), $\mathbf{A}_{a_0,a_0}^{\mathrm{ell}} \equiv \mathbf{M}_{a_0,2}^{\mathrm{ell}} \equiv 2a_0$ is entire with trivial monodromy, and the node $q^* = (1-\wp(2a_0))^{-1}$ lies past the bijection threshold $\alq = -\emin$ (with $q^* = 1$ at $j = 0$, $a_0 = \frac23\omega_1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Expanding $F^{\mathrm{ell}}(q, y) = 0$ at a critical point $(q_\bullet, y_\bullet)$ with $\delta q = q - q_\bullet$, $\delta y = y - y_\bullet$ gives
+\[
+  -\frac{y_\bullet - (a+b)}{q_\bullet}\,\delta q - \frac{1}{q_\bullet}\,\delta q\,\delta y + \frac{q_\bullet\wp'(y_\bullet)}{2}(\delta y)^2 + \frac{q_\bullet\wp''(y_\bullet)}{6}(\delta y)^3 + \cdots = 0,
+\]
+yielding the three cases directly. On $\lociAell$, setting $c := 2\omega_1 - (a+b) \in I$, collinearity gives $\wp'(c) = \wp'(a) = \wp'(b)$ \cite[Theorem~3.6]{louderback-paper4}; if $a+b = \omega_1$, then $a, b \in (0,\omega_1)$ forces $\wp'(a) < 0$ whereas $c = \omega_1$ gives $\wp'(c) = 0$, a contradiction. Thus $\wp'(a+b) \neq 0$ always on $\lociAell$.
+
+(ii) ($\Leftarrow$) On $\lociAell$, $y \equiv a+b$ solves $F^{\mathrm{ell}}(q, a+b) = 0$ for all $q \in \C$, so $\mathbf{A}_{a,b}^{\mathrm{ell}}$ is constant and entire with trivial monodromy.
+
+($\Rightarrow$) Assume $(a,b) \notin \lociAell$, so $H_{a,b}(a+b) = \zeta(a+b) - \zeta(a) - \zeta(b) \neq 0$. Continue the real principal germ $y(\alq) \in I$ along $\R\mathbb{P}^1 \subset \Chat_q$ in the direction $\alq\colon +\infty \to -\infty$ ($q$ moving from $0^+$ through $\infty$ to $0^-$). On $(-\emin, +\infty)$, $\Phi_{1,q;\tau}$ is a diffeomorphism, so $y(\alq)$ continues smoothly to $\alq = -\emin$.
+\begin{itemize}[leftmargin=1.5em,topsep=2pt]
+  \item If $y(-\emin) = \omega_1$, then since $(a,b) \notin \lociAell$ we have $y(-\emin) \neq a+b$ (if $a+b = \omega_1$, then $H_{a,b}(\omega_1) = \zeta(\omega_1)-\zeta(a)-\zeta(b) \neq 0$, contradiction). Thus $(-\emin, \omega_1)$ is a half-period $A_2$ cusp with order-$3$ local monodromy.
+  \item If $y(-\emin) < \omega_1$, for $\alq < -\emin$ the function $\alq u - \zeta(u)$ has a unique local maximum on $(0,\omega_1)$ at $u_-(\alq)$ solving $\wp(u_-(\alq)) = -\alq$, with $u_-(\alq) \downarrow 0^+$ as $\alq \to -\infty$. Either $y(\alq)$ meets $u_-(\alq)$ at some first $\alq_0 < -\emin$ (a generic square-root fold since $\wp'(u_-(\alq_0)) < 0$ and $u_-(\alq_0) \neq a+b$, giving order-$2$ monodromy), or $y(\alq)$ stays in $(0, u_-(\alq))$ all the way to $\alq \to -\infty$ ($q \to 0^-$), forcing $\lim_{q\to 0^-} y(q) = 0$.
+  \item Symmetrically, if $y(-\emin) > \omega_1$, either $y(\alq)$ hits the local minimum $u_+(\alq) = 2\omega_1 - u_-(\alq)$ at an order-$2$ fold, or $\lim_{q\to 0^-} y(q) = 2\omega_1$.
+\end{itemize}
+In the fold-free case, multiplying $F^{\mathrm{ell}}(q,y) = 0$ by $y$ near $(0, 0)$ yields $-(a+b)y - q + O(q^2, qy, y^2) = 0$, defining a distinct holomorphic germ $y_{\mathrm{pole}}(q) = -\frac{q}{a+b} + O(q^2)$ at $q = 0$ with $y_{\mathrm{pole}}(0) = 0 \neq a+b$ (and symmetrically $y_{\mathrm{pole},2}(0) = 2\omega_1 \neq a+b$). Hence continuing around the closed loop $\R\mathbb{P}^1 \subset \Chat_q$ (detouring slightly around $q = 0$ inside the principal holomorphy disc) returns to $q = 0$ on a different sheet, proving non-trivial global monodromy. The Strip~$2$ proof is identical.
+
+(iii) At $\wp''(a_0) = 0$, $2a_0 \neq \omega_1$ gives $\wp(2a_0) > \emin$, so $\alq^* = -\wp(2a_0) < -\emin$; at $j = 0$, $\wp(2a_0) = 0$ gives $q^* = 1$.
+\end{proof}
+
+\begin{theorem}[Split-nodal collapse of the Legendre circle]\label{thm:nodal-circle-collapse}
+For the real rectangular lattice family $\Lambda(\omega_1) = 2\omega_1\Z + i\pi\Z$ ($\omega_3 = i\pi/2$, $\omega_1 \to +\infty$, where $\wp(u) \to \operatorname{csch}^2(u) + \frac13$ and $\zeta(u) \to \coth(u) - \frac13 u$):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item The Legendre circle $\mathcal{C}_{\Lambda(\omega_1)}$ has real diameter $[\rho_3(\omega_1), \rho_1(\omega_1)]$ with
+    \begin{align*}
+      \rho_1(\omega_1) - \rho_3(\omega_1) &= \frac{2\pi}{\Area(\Lambda(\omega_1))} = \frac{1}{\omega_1} \longrightarrow 0, \\
+      \rho_3(\omega_1) &\longrightarrow -\frac13, \qquad G_2^*(\Lambda(\omega_1)) \longrightarrow -\frac13,
+    \end{align*}
+    so $\mathcal{C}_{\Lambda(\omega_1)}$ shrinks to the single point $\{-\frac13\}$.
+  \item In the limiting nodal generator $\Phi_{1,q}(u) \to q((\alq + \frac13)u - \coth u)$, $\alq = -\frac13$ is precisely where the coefficient of $u = \frac12\ln x$ vanishes (corresponding to $q = 0$ in Construction~A \cite[Proposition~3.9]{louderback-paper4}), while the surviving imaginary period $i\pi\Z$ descends to the $2\pi i\Z$ logarithmic periods generating Construction~A's 1D branch chain $q_k \to 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Here $\Area(\Lambda(\omega_1)) = 4\omega_1(\pi/2) = 2\pi\omega_1$, so by Lemma~\ref{lem:quasiperiod-decomp}, $\mathcal{C}_{\Lambda(\omega_1)}$ has radius $(2\omega_1)^{-1}$, diameter $\omega_1^{-1}$, and real endpoints $\rho_3 = \eta_3/\omega_3$ and $\rho_1 = \eta_1/\omega_1 = \rho_3 + \omega_1^{-1}$. As $\omega_1 \to \infty$, $\zeta(i\pi/2) \to \coth(i\pi/2) - i\pi/6 = -i\pi/6$, so $\rho_3 \to (-i\pi/6)/(i\pi/2) = -\frac13$ and $G_2^* \to -\frac13$, proving (i). Part~(ii) follows immediately upon substituting $u = \frac12\ln x$.
+\end{proof}
+
+\subsection{Two-complex-variable No-Go in \texorpdfstring{$\C_s \times \C_r$}{C\_s x C\_r} and the Bennett refinement}
+
+Can varying the duality exponent $s$ --- even into $\C_s$, detouring around the corner $r = 2$ in $\C_s \times \C_r$ --- resolve Paper~2's rank-$2$ obstruction \cite[Theorems~3.3--3.4]{louderback-paper2}? We prove an unconditional negative answer, both on real paths and across all of $\C_s \times \C_r$.
+
+\begin{theorem}[Fixed-$s$ tangents and universal Stationarity No-Go]\label{thm:fixed-s-nogo}
+In the canonical $+ \to \times$ gauge $\Phisq^{\mathrm{can}}$ on $\Rpos$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item The one-sided rank tangents $L_s(a,b) := \partial_r A_{s,r-1}^{\mathrm{can}}(a,b)|_{r=2^-}$ and $R_s(a,b) := \partial_r M_{s,r-2}^{\mathrm{can}}(a,b)|_{r=2^+}$ are given exactly by
+    \begin{align*}
+      L_s(a,b) &= \begin{cases}
+        \dfrac{ab}{s^2}\bigl[(a^s - 1)(b^s - 1) - s^2\bigr], & s \neq 0, \\[6pt]
+        ab(\ln a\ln b - 1), & s = 0,
+      \end{cases} \\
+      R_s(a,b) &= \begin{cases}
+        \dfrac{a^{1-s}b(1 - b^{-s}) + s(s-2)(b-1)}{s(1-s)}, & s \neq 0, 1, \\[6pt]
+        (b-1)\ln a - \ln b, & s = 1, \\[4pt]
+        ab\ln b - 2(b-1), & s = 0.
+      \end{cases}
+    \end{align*}
+  \item Because $A_{s,1}^{\mathrm{can}}(a,b) = M_{s,0}^{\mathrm{can}}(a,b) = ab$ is independent of $s$ along $\{r = 2\}$, every $C^1$ path $r \mapsto (s(r), r)$ with $s(2) = s_0$ has the exact same one-sided derivatives $L_{s_0}(a,b)$ and $R_{s_0}(a,b)$ at $r = 2$.
+  \item \textup{(Universal Stationarity No-Go.)} For every fixed $s \in \R$, any regular clock $(\lambda, \mu)$, and any additive gauge with $\Phi_{s,0} = \mathrm{id}$, $\Phi_{s,1} = \ln$, Paper~2's Stationarity Theorem \cite[Theorem~3.3]{louderback-paper2} applies verbatim: $\lambda L_s \equiv \mu R_s$ on $\Rpos^2$ forces $\lambda L_s \equiv \mu R_s \equiv 0$. Since $L_s, R_s \not\equiv 0$, no slice $s \in \R$ and no $C^1$ path $s = s(r)$ makes $r \mapsto H_{s(r),r}$ differentiable on $\Rpos^2$ at $r = 2$ with nonzero tangent.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating $\Phisq'(t) = [(1-q)+qt^{-s}]^{1/s}$ in $q$ gives $\partial_q\Phisq'(t)|_{q=1^-} = (t^{-1} - t^{s-1})/s$ and $\partial_q\Phisq'(t)|_{q=0^+} = (t^{-s} - 1)/s$ (with $s \to 0$ limits $-\frac{\ln t}{t}$ and $-\ln t$). Integrating from $1$ to $x$ and adding $\partial_q(1-q) = -1$ gives the endpoint perturbations
+\[
+  u_s(x) = -1 + \frac{\ln x}{s} - \frac{x^s - 1}{s^2} \ (s \neq 0), \qquad
+  v_s(x) = -1 - \frac{x - 1}{s} + \frac{x^{1-s} - 1}{s(1-s)} \ (s \neq 0, 1).
+\]
+Substituting into $L_s(a,b) = ab[u_s(a)+u_s(b)-u_s(ab)]$ and $R_s(a,b) = b v_s(a) - v_s(ab)$ (where $\ln x \in \ker L$ and $x \in \ker R$ drop out) yields (i). Part~(ii) follows by the chain rule since $\partial_s|_{r=2} \equiv 0$. For (iii), at every $(a,b) \in \Rpos^2$, $A_{s,q}^{\mathrm{can}}(a,b) \to ab > 0$ as $q \to 1^-$ and $M_{s,q}^{\mathrm{can}}(a,b) \to ab > 0$ as $q \to 0^+$, so hypotheses (G1), (G2), (G3$'$), and (T) of \cite[Section~3]{louderback-paper2} hold for all $s \in \R$ (even $s < 0$), and \cite[Theorem~3.3]{louderback-paper2} applies directly.
+\end{proof}
+
+\begin{theorem}[Two-Complex-Variable No-Go Theorem in $\C_s \times \C_r$]\label{thm:2var-nogo}
+Let $\mathbf{A}_{a,b}(s, r)$ and $\mathbf{M}_{a,b}(s, r)$ be the complete two-variable Weierstrass analytic continuations in $(s, r) \in \C_s \times \C_r$ of $(s, r) \mapsto A_{s,r-1}(a,b)$ (near $\R \times (1,2)$) and $(s, r) \mapsto M_{s,r-2}(a,b)$ (near $\R \times (2,3)$), in the canonical, degeneracy, or Box--Cox gauge.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Uniform Symmetry \& Right-Identity Obstructions in $\C^m \times \C_r$.)} No path in $\C_s \times \C_r$ (nor in $\C^m \times \C_r$ for any commutative Strip-$1$ deformation $A_{\mathbf{s}, r}$) can analytically continue the binary operation $(a,b) \mapsto A_{\mathbf{s},r}(a,b)$ to $(a,b) \mapsto M_{\mathbf{s},r}(a,b)$: for $a \neq b$, $A_{\mathbf{s},r}(a,b) - A_{\mathbf{s},r}(b,a) \equiv 0$ persists along every continuation path by the multidimensional identity theorem whereas $M_{\mathbf{s},r}$ is asymmetric; likewise $M_{\mathbf{s},r}(a,1) \equiv a$ is constant whereas $A_{\mathbf{s},r}(a,1)$ is non-constant (off Box--Cox).
+  \item \textup{(Pointwise Fixed-$(a,b)$ Disjointness via $s = -1$ Collapse.)} Fix a single pair $(a,b) \in \Rpos^2$ (even on the diagonal $a = b$). Then the two-variable analytic graphs $\mathcal{S}_1(a,b)$ of $\mathbf{A}_{a,b}$ and $\mathcal{S}_2(a,b)$ of $\mathbf{M}_{a,b}$ in $\C_s \times \C_r \times \C_y$ are \emph{distinct irreducible components} --- no path in $\C_s \times \C_r$ continues any germ of $\mathbf{A}_{a,b}$ to any germ of $\mathbf{M}_{a,b}$ --- except precisely on the trivial constant locus $\mathcal{K}_{\mathrm{gauge}}$ where both functions are constant in $(s, r)$:
+    \[
+      \mathcal{K}_{\mathrm{can}} = \emptyset, \qquad
+      \mathcal{K}_{\mathrm{deg}} = \{(2, 2)\}\ (\text{value } 4), \qquad
+      \mathcal{K}_{\mathrm{BC}} = \Rpos \times \{1\}\ (\text{value } a).
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Immediate from the identity theorem in $\C^{m+1}$, since $A_{\mathbf{s},r}(a,b) = A_{\mathbf{s},r}(b,a)$ on a real open set whereas $M_{\mathbf{s},r}(a,b) \neq M_{\mathbf{s},r}(b,a)$ near $r = 3$, and $M_{\mathbf{s},r}(a,1) \equiv a$ cannot continue to a non-constant function.
+
+(ii) Suppose for contradiction that for some fixed $(a,b) \in \Rpos^2$, a continuous path $\gamma\colon [0,1] \to \C_s \times \C_r$ continues the principal germ of $\mathbf{A}_{a,b}$ at $(-1, r_1)$ ($r_1 \in (1,2)$ generic) to the principal germ of $\mathbf{M}_{a,b}$ at $(-1, r_2)$ ($r_2 \in (2,3)$ generic), yielding a holomorphic continuation $\widetilde{A}(s, r)$ on an open tubular neighborhood $\Omega \subset \C^2$ of $\gamma$. Inside $\Omega$, the set
+\begin{multline*}
+  \Sigma := \bigl\{(s, r) \in \Omega : s = 0 \text{ or } r \in \{1, 2\} \text{ or } \widetilde{A}(s, r) = 0 \\
+  \text{ or } \exists u \in \{a, b, \widetilde{A}(s,r)\}\text{ with } (2-r) + (r-1)u^{-s} = 0\bigr\}
+\end{multline*}
+is a proper closed complex-analytic subset of real codimension~$2$ (none of these equations holds identically on $\Omega$ since $\widetilde{A} = M_{s,r-2}(a,b)$ is non-constant positive near $(-1, r_2)$), hence does not disconnect $\Omega$. Perturb $\gamma$ inside $\Omega \setminus \Sigma$ keeping its generic endpoints $(-1, r_1)$ and $(-1, r_2)$ fixed.
+
+Along this perturbed path, the integrand $P(s, q, t) = [(1-q) + q t^{-s}]^{1/s}$ satisfies $\exp(s\ln P) = (1-q) + q\exp(-s\ln t)$. At the endpoint $s = -1$, integer multiples of $2\pi i$ drop out of $\exp(-(-1)\ln t) = t$ and $\exp((-1)\ln P) = P^{-1}$ on \emph{every} sheet, so every sheet of $P(s, q, t)$ collapses to the single-valued rational $1$-form $dt/((1-q) + qt)$! Since $dt/((1-q)+qt)$ has only one finite pole (at $t = -(1-q)/q$, residue $1/q$) and is holomorphic at $t = 0$, every continuation of $\Phisq(u) = c(s,q) + \int_1^u P(s,q,t)\,dt$ to $s = -1$ takes the exact form
+\[
+  \widetilde{\Phi}_{-1,q}(u) = c(-1,q) + \frac{1}{q}\ln\bigl((1-q) + qu\bigr) + \frac{2\pi i k}{q} \qquad (k \in \Z).
+\]
+By the identity theorem along the perturbed path, $\widetilde{\Phi}_{-1,r-1}(\widetilde{A}(-1,r)) = \widetilde{\Phi}_{-1,r-1}(a) + \widetilde{\Phi}_{-1,r-1}(b)$ holds near $r = r_2$. Multiplying by $q = r - 1$ and exponentiating eliminates all $2\pi i k$ periods identically, forcing the $1$-variable identity of germs $A_{-1,r-1}(a,b) = M_{-1,r-2}(a,b)$ near $r_2$ and hence meromorphically on $\C_r$. We now check each gauge via Theorem~\ref{thm:s-neg1-neg2}(i):
+\begin{itemize}[leftmargin=1.5em,topsep=2pt]
+  \item \emph{Canonical gauge:} $A_{-1,r-1}^{\mathrm{can}}$ carries Gaussian factor $e^{-(r-1)(r-2)} = e^{-r^2 + 3r - 2}$, while $M_{-1,r-2}^{\mathrm{can}}$ carries $e^{-(b-1)(r-2)(r-3)} = e^{-(b-1)r^2 + 5(b-1)r - 6(b-1)}$ (both with non-identically-vanishing prefactors). Matching $r \to \infty$ asymptotics forces $b - 1 = 1 \implies b = 2$, and matching the linear exponent gives $3 = 5(2-1) = 5$, a contradiction for all $(a,b) \in \Rpos^2$. Hence $\mathcal{K}_{\mathrm{can}} = \emptyset$.
+  \item \emph{Degeneracy gauge ($D(q) = (1+q)^2/(1+3q)$):} $A_{-1,r-1}^{\mathrm{deg}}$ is rational with poles only at $r = 0$, whereas $M_{-1,r-2}^{\mathrm{deg}}$ branches at $r = 2 + (1-a)^{-1}$ or $r = 1$ unless $b \in \Z$. If $b = 1$, $M \equiv a$ contradicts non-constancy of $A(a,1)$. If $b \in \Z_{\ge 2}$, $D(r-2)^{1-b} = (3r-5)^{b-1}/(r-1)^{2(b-1)}$ has a pole at $r = 1$ unless $((3-r)+(r-2)a)^b$ vanishes at $r = 1$ to order $\ge 2(b-1)$, forcing $a = 2$ and $b \ge 2(b-1) \implies b = 2$. Thus $\mathcal{K}_{\mathrm{deg}} = \{(2,2)\}$.
+  \item \emph{Box--Cox gauge ($D \equiv 1$):} $A_{-1,r-1}^{\mathrm{BC}} = (2-r)(a+b-1) + (r-1)ab$ is linear in $r$, whereas $M_{-1,r-2}^{\mathrm{BC}} = (((3-r)+(r-2)a)^b - (3-r))/(r-2)$ is linear in $r$ only when $a = 1$ (forcing $b = 1$) or $b \in \{1, 2\}$; $b = 1$ gives $A = M \equiv a$, while $b = 2$ gives $M = 2a - 1 + (r-2)(a-1)^2 \neq 2a + (r-2)(a-1) = A$ at $r = 2$ when $a \neq 1$. Thus $\mathcal{K}_{\mathrm{BC}} = \Rpos \times \{1\}$. \qedhere
+\end{itemize}
+\end{proof}
+
+Why, by contrast, does the continuous Bennett ladder pass smoothly through every integer rung? Let $f(x) := (\sqrt{2})^x$ with repelling fixed point $4$ ($\lambda_4 := f'(4) = 2\ln 2 > 1$) and entire Poincar\'e linearization $P(\lambda_4 w) = f(P(w))$, $P(0) = 4$, $P'(0) = 1$, whose inverse on $P(\R) = (2,\infty)$ is $\Psi_4\colon (2,\infty) \xrightarrow{\sim} \R$. For $a, b > 2$, define $f^{\circ \nu}(x) := P(\lambda_4^\nu \Psi_4(x))$ and $H_\nu^{\mathrm{Ben}}(a,b) := f^{\circ(\nu-1)}(f^{\circ(1-\nu)}(a) + f^{\circ(1-\nu)}(b))$.
+
+\begin{theorem}[Complex-rank refinement of the continuous Bennett ladder]\label{thm:bennett-refine}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item $P'(w) \neq 0$ for every $w \in \C$, so for each $x > 2$, $\nu \mapsto f^{\circ\nu}(x)$ is entire on $\C_\nu$.
+  \item For every fixed $a, b > 2$, $\nu \mapsto H_\nu^{\mathrm{Ben}}(a,b)$ is real-analytic on all of $\R_\nu$ (passing smoothly through $\nu = 0, 1, 2, 3$ with $H_3^{\mathrm{Ben}}(a,b) = a^{\log_{\sqrt{2}} b}$), because it remains in the commutative Strip-$1$ slot at every rank and never switches to asymmetric scalar action.
+  \item \textup{(Refinement off $\R_\nu$.)} Although real-analytic on $\R_\nu$, $\nu \mapsto H_\nu^{\mathrm{Ben}}(a,b)$ is \emph{not entire} on $\C_\nu$: the entire function $S(\nu) := f^{\circ(1-\nu)}(a) + f^{\circ(1-\nu)}(b)$ has infinite order and takes at least one of the singularities $\{0, 2\}$ of $\Psi_4$ infinitely often in $\C_\nu \setminus \R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Differentiating $P(\lambda_4 w) = \exp(\frac{\ln 2}{2}P(w))$ yields
+\[
+  \lambda_4 P'(\lambda_4 w) = \frac{\ln 2}{2}\,P'(w)\exp\!\left(\frac{\ln 2}{2}P(w)\right).
+\]
+Since $\exp \neq 0$, $P'(w_0) = 0$ implies $P'(\lambda_4^{-n}w_0) = 0$ for all $n \ge 1$; letting $n \to \infty$ gives $P'(0) = 0$, contradicting $P'(0) = 1$.
+
+(ii) Since $P(\R) = (2,\infty)$, for all $\nu \in \R$ and $a,b > 2$ we have $S(\nu) > 4 > 2$, lying inside the real-analytic domain $(2,\infty)$ of $\Psi_4$.
+
+(iii) Since $P(\lambda_4 w) = e^{(\frac12\ln 2)P(w)}$, $P$ omits $0$ and has infinite growth order, so $S(\nu)$ is non-constant entire ($S(1) = a+b \neq ab = S(2)$) of infinite order. By Picard's little theorem, $S(\nu)$ omits at most one finite value, hence hits $\{0, 2\}$ infinitely often in $\C_\nu \setminus \R$.
+\end{proof}
+
+\begin{proposition}[Positive geometric payoffs of $(s, u, r)$]\label{prop:sur-payoffs}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Strip-$1$ global regularization via $\{s = -1\}$.)} On the real rectangle $[-1,1] \times [0,1]$, $\Phisq'(u) > 0$ on $\Rpos$, forming a singularity-free sheet connecting Construction~A's branch wall ($s=1$) to the entire plane $\{s = -1\} \times \C_q$; any two points $(1, q_1), (1, q_2)$ on Construction~A's principal domain can be joined by executing all complex $q$-motion on the branch-free fibre $\{s = -1\}$.
+  \item \textup{(Pointwise $C^1$-closing slice $s_\star(a,b)$.)} At $(a,b) = (2,3)$, $L_{-1}(2,3) - R_{-1}(2,3) = -13 < 0 < 6 - (2\ln 2 - \ln 3) = L_1(2,3) - R_1(2,3)$, so by continuity there exists $s_\star(2,3) \in (-1,1)$ at which $r \mapsto H_{s_\star, r}^{\mathrm{can}}(2,3)$ is $C^1$ at $r = 2$.
+  \item \textup{(Bennett--Goodstein homotopy.)} For $a, b > 2$ and $\lambda \in [0,1]$, the homotopy $H_{\lambda,r}(a,b) := (1-\lambda)H_r^{\mathrm{Ben}}(a,b) + \lambda H_r^{\mathrm{Good}}(a,b)$ has exact $r = 2$ corner jump $\partial_r H_{\lambda,r}|_{2^-} - \partial_r H_{\lambda,r}|_{2^+} = \lambda(L_1(a,b) - R_1(a,b))$, vanishing identically iff $\lambda = 0$, isolating the $r = 2$ corner as the exact measure of commutativity-breaking at rank~$3$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(i) follows from Theorem~\ref{thm:s-neg1-neg2}(i) and positivity of $[(1-q)+qu^{-s}]^{1/s}$ on $[-1,1]\times(0,1)\times\Rpos$; (ii) follows from the intermediate value theorem applied to Theorem~\ref{thm:fixed-s-nogo}(i); and (iii) follows from Theorem~\ref{thm:bennett-refine}(ii), since $\partial_r H_r^{\mathrm{Ben}}|_{2^-} = \partial_r H_r^{\mathrm{Ben}}|_{2^+}$ cancels in the jump.
+\end{proof}
+
+\begin{remark}[Numerical verification of Section~\ref{sec:sqr-complex}]
+In $30$-digit \texttt{mpmath} checks: Theorem~\ref{thm:universal-wall} matches $q_k / (s(a+b)/(2\pi i k))^s \to 1$ at $(2,3)$ for $s \in \{1, 2, \frac12\}$ (residuals $\le 10^{-30}$); at $s = 0$, $2^z + 3^z = 1$ has zero $z_0 \approx 0.638320 + 6.498512i$ with loop monodromy ratio matching $e^{2\pi i/z}$ to $7.1\times 10^{-31}$; on the rhombic lattice $\Lambda = 2\Z + (1+0.5i)\Z$ ($\Area = 1$), $\mathcal{C}_\Lambda$ has center $G_2^* \approx -0.294899$ and radius $\pi$, with elliptic $2\,[r]\,2 = 4$ node $q^* \approx 0.168897$ carrying trivial loop monodromy ($7.9\times 10^{-31}$); the Bennett $S(\nu)$ at $(3,5)$ vanishes at $\nu_0 \approx -0.679366 + 8.541644i$ ($|S(\nu_0)| = 2.65\times 10^{-28}$); and the pointwise closing slice at $(2,3)$ is $s_\star(2,3) \approx 0.488614$.
+\end{remark}

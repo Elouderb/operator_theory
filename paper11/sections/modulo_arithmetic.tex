@@ -1,0 +1,263 @@
+\section{Modulo-\texorpdfstring{$m$}{m} arithmetic and periodic \texorpdfstring{$\bmod$}{mod}-sawtooths on \texorpdfstring{$\Mfive(\tau)$}{M5(tau)}}\label{sec:mod-arith}
+
+Sections~\ref{sec:mod-arith}--\ref{sec:pi-synthesis} constitute \textbf{Part~I} of this paper: the discrete modular, prime-theoretic, and Archimedean/$p$-adic transcendence structures supported natively on the collapsed 5D master space $\Mfive(\tau)$. We begin by extending Paper~9's prime-field reduction $(\Fp \setminus \{-q^{-1}\}, A_{-1,q}) \cong \Fp^\times$ \cite{louderback-paper9} and the continuous transported remainder circle $X/\langle n \rangle \cong \R/L(n)\Z$ \cite{louderback-paper8} to arbitrary composite moduli $m \ge 2$, the master elliptic-modular modulus $m = 12$, and the continuous $\bmod\,1$ and $\bmod\,m$ rank sawtooths.
+
+\subsection{CRT decomposition, lifted prime-power classification, and Strip-2 orbit periods}
+
+On the zero-centered $s = -1$ rational slice (where $u = x - 1$ shifts the multiplicative identity $x = 1$ to $0$, yielding the polynomial formal group law $F_{-1,q}(X, Y) = X + Y + qXY$), the Strip-1 binary law and Strip-2 integer iteration are integer polynomials with zero division by $q$:
+\begin{equation}\label{eq:mod-laws}
+  u \oplus_q v := u + v + quv \pmod m, \qquad
+  M_{-1,q}^{\mathrm{zero}}(u, n) := \sum_{k=1}^{n}\binom{n}{k}q^{k-1}u^k \pmod m
+\end{equation}
+for $u, v, q \in \Z/m\Z$ and $n \in \Z_{\ge 0}$ (with $M_{-1,q}^{\mathrm{zero}}(u, 0) := 0$). Equivalently, $M_{-1,q}^{\mathrm{zero}}(u, n)$ is the $n$-fold $\oplus_q$-iterate of $u$ from $0$ and satisfies the universal polynomial identity in $\Z[q, u]$
+\begin{equation}\label{eq:mod-hom}
+  1 + q\,M_{-1,q}^{\mathrm{zero}}(u, n) = (1 + qu)^n \qquad (\forall\, n \in \Z_{\ge 0}).
+\end{equation}
+Thus $(\Z/m\Z, \oplus_q)$ is the Jacobson circle monoid of $(\Z/m\Z, +, q\cdot)$: commutative, associative, with identity $0$ and exact group of invertible elements
+\begin{equation}\label{eq:mod-units}
+\begin{aligned}
+  (\Z/m\Z, \oplus_q)^\times &= \bigl\{u \in \Z/m\Z : \gcd(1 + qu, m) = 1\bigr\}, \\
+  u^{\ominus_q 1} &\equiv -u(1 + qu)^{-1} \pmod m.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[CRT decomposition and prime-power classification of $(\Z/m\Z, \oplus_q)$; \texttt{[PROVED]} + \texttt{[PROVED (computer-assisted)]}]\label{thm:mod-crt}
+Let $m = \prod_{i=1}^{s} p_i^{e_i} \ge 2$ be the prime-power factorization of $m$, and let $q \in \Z/m\Z$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Exact CRT decomposition.} The canonical residue map $u \bmod m \mapsto (u \bmod p_i^{e_i})_{i=1}^s$ is a monoid isomorphism
+  \begin{equation}\label{eq:mod-crt}
+    (\Z/m\Z, \oplus_q) \;\xrightarrow{\;\sim\;}\; \prod_{p^e \parallel m} (\Z/p^e\Z, \oplus_{q \bmod p^e}),
+  \end{equation}
+  restricting to a group isomorphism on units, with unit-group cardinality
+  \begin{equation}\label{eq:mod-unit-card}
+    \bigl|(\Z/m\Z, \oplus_q)^\times\bigr| = \prod_{\substack{p^e \parallel m \\ p \mid q}} p^e \cdot \prod_{\substack{p^e \parallel m \\ p \nmid q}} \varphi(p^e) = m \prod_{\substack{p \mid m \\ p \nmid q}} \left(1 - \frac{1}{p}\right).
+  \end{equation}
+  In particular, $(\Z/m\Z, \oplus_q)$ is a group iff $\rad(m) \mid q$, and possesses a unique absorbing element $u_* \equiv -q^{-1} \pmod m$ iff $\gcd(q, m) = 1$.
+
+  \item \emph{Prime-power classification ($m = p^e$, $e \ge 1$).}
+  \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{Regime A ($p \nmid q$):} The affine map $\psi_q : u \mapsto 1 + qu \pmod{p^e}$ is a monoid isomorphism $(\Z/p^e\Z, \oplus_q) \xrightarrow{\sim} (\Z/p^e\Z, \times)$. Its unit group is $(\Z/p^e\Z)^\times$ of order $\varphi(p^e)$ (cyclic for odd $p$ or $p^e \in \{2, 4\}$; non-cyclic $C_2 \times C_{2^{e-2}}$ for $p = 2, e \ge 3$), while the $p^{e-1}$ non-units collapse under iteration into the unique absorber $u_* \equiv -q^{-1} \pmod{p^e}$.
+    \item \emph{Regime B ($p \mid q$):} Every $u \in \Z/p^e\Z$ is invertible, so $(\Z/p^e\Z, \oplus_q)$ is a finite abelian group of order $p^e$. Choosing an integer lift $\tilde{q} \equiv q \pmod{p^e}$ with $r := v_p(\tilde{q}) \in \{1, \dots, e\}$ (taking $\tilde{q} = p^e$ if $q \equiv 0$), lifting the target modulus by $r$ yields a group isomorphism onto the principal-unit subgroup $U_r^{(e+r)} := (1 + p^r\Z)/(1 + p^{e+r}\Z) \subset (\Z/p^{e+r}\Z)^\times$:
+    \begin{equation}\label{eq:mod-lift-iso}
+      \widetilde{\psi}_{\tilde{q}} : (\Z/p^e\Z, \oplus_q) \xrightarrow{\;\sim\;} U_r^{(e+r)}, \qquad u \bmod p^e \longmapsto 1 + \tilde{q}u \pmod{p^{e+r}}.
+    \end{equation}
+    Consequently, the exact isomorphism class is
+    \begin{equation}\label{eq:mod-pe-class}
+      (\Z/p^e\Z, \oplus_q) \cong
+      \begin{cases}
+        C_{p^e}, & \text{if } p \text{ is odd and } p \mid q, \\
+        C_{2^e}, & \text{if } p = 2 \text{ and } 4 \mid q \text{ (or } e = 1,\; 2 \mid q\text{)}, \\
+        C_2 \times C_{2^{e-1}}, & \text{if } p = 2,\; v_2(q) = 1 \text{ ($q \equiv 2 \pmod 4$)},\; e \ge 2.
+      \end{cases}
+    \end{equation}
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Because $u \oplus_q v = u + v + quv$ is an integer polynomial, reduction modulo each prime-power factor $p^e \parallel m$ commutes with $\oplus_q$, and CRT gives \eqref{eq:mod-crt}. Invertibility $u + v + quv \equiv 0 \pmod m$ is equivalent to $(1+qu)(1+qv) \equiv 1 \pmod m$, yielding \eqref{eq:mod-units} and \eqref{eq:mod-unit-card}.
+
+(ii) When $p \nmid q$, $\psi_q(u) = 1 + qu \pmod{p^e}$ is bijective and satisfies $\psi_q(u \oplus_q v) = (1+qu)(1+qv) = \psi_q(u)\psi_q(v)$. When $p \mid q$, write $\tilde{q} = p^r w$ with $1 \le r \le e$ and $p \nmid w$. Shifting $u \mapsto u + kp^e$ shifts $\tilde{q}u$ by $kwp^{e+r} \equiv 0 \pmod{p^{e+r}}$, so $\widetilde{\psi}_{\tilde{q}}$ is well-defined and respects $\oplus_q$ modulo $p^{e+r}$. Moreover, $1 + \tilde{q}u \equiv 1 + \tilde{q}v \pmod{p^{e+r}} \iff p^e \mid (u - v)$ (as $p \nmid w$), giving injectivity; since $|U_r^{(e+r)}| = p^e$, \eqref{eq:mod-lift-iso} is an isomorphism. For odd $p$ ($r \ge 1$), $U_r^{(e+r)} \subseteq U_1^{(e+r)} \cong C_{p^{e+r-1}}$ (\texttt{[CITED]}, \cite{irelandrosen1990}) is cyclic, hence $U_r^{(e+r)} \cong C_{p^e}$. For $p = 2, r \ge 2$, $U_r^{(e+r)} \subseteq U_2^{(e+r)} = \langle 5 \rangle \cong C_{2^{e+r-2}}$ is cyclic, hence $C_{2^e}$. For $p = 2, r = 1, e \ge 2$, we have $e + r = e + 1 \ge 3$ and $U_1^{(e+1)} = (\Z/2^{e+1}\Z)^\times \cong \langle -1 \rangle \times \langle 5 \rangle \cong C_2 \times C_{2^{e-1}}$---strictly non-cyclic (Klein four-group $V_4$ at $e = 2$, $C_2 \times C_4$ at $e = 3$). Exhaustive checks across $p^e \in \{2, 4, 8, 16, 3, 9, 27, 5, 25, 7\}$ and composite $m \in \{6, 10, 12, 15, 24, 60\}$ confirm every isomorphism in \code{verify\_modulo\_arithmetic\_5d.py}.
+\end{proof}
+
+\begin{remark}[Isomorphism-class count]\label{rem:niso}
+By Theorem~\ref{thm:mod-crt}, the exact number of pairwise non-isomorphic monoids $(\Z/m\Z, \oplus_q)$ as $q$ varies over $\Z/m\Z$ is $N_{\mathrm{iso}}(m) = 3 \cdot 2^{\omega_{\mathrm{odd}}(m)}$ if $4 \mid m$ and $2^{\omega(m)}$ if $4 \nmid m$, where $\omega(m)$ (resp.\ $\omega_{\mathrm{odd}}(m)$) counts distinct (resp.\ distinct odd) prime divisors of $m$. Thus $N_{\mathrm{iso}}(m) = 2, 2, 3, 2, 4, 3, 6$ for $m = 2, 3, 4, 5, 6, 8, 12$.
+\end{remark}
+
+For fixed $m \ge 2$ and $q, u \in \Z/m\Z$, the Strip-2 orbit $x_n := M_{-1,q}^{\mathrm{zero}}(u, n) \bmod m$ ($n \ge 0$) is eventually periodic with exact preperiod $\tau_m(q, u) \ge 0$ and minimal period $\pi_m(q, u) \ge 1$.
+
+\begin{theorem}[Exact Strip-2 preperiod, period, universal exponent $\Lambda_m(q)$, and squarefree fixed-point identity; \texttt{[PROVED]} + \texttt{[PROVED (computer-assisted)]}]\label{thm:mod-periods}
+Let $m \ge 2$ and $q, u \in \Z/m\Z$, and let $\lambda$ denote Carmichael's function.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Prime powers ($m = p^e$, $e \ge 1$).}
+  \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item If $p \mid q$, then $\tau_{p^e}(q, u) = 0$ for all $u$, $\pi_{p^e}(q, 0) = 1$, and for $u \not\equiv 0 \pmod{p^e}$,
+    \begin{equation}\label{eq:mod-per-group}
+      \pi_{p^e}(q, u) =
+      \begin{cases}
+        2^{\max(1,\, e + 1 - v_2(2 + qu))} \mid 2^{e-1}, & p = 2,\; v_2(q) = 1,\; v_2(u) = 0,\; e \ge 2, \\
+        p^{\max(0,\, e - v_p(u))} \mid p^e, & \text{otherwise}.
+      \end{cases}
+    \end{equation}
+    \item If $p \nmid q$ and $p \nmid (1 + qu)$, then $\tau_{p^e}(q, u) = 0$ and $\pi_{p^e}(q, u) = \ord_{(\Z/p^e\Z)^\times}(1 + qu) \mid \lambda(p^e)$.
+    \item If $p \nmid q$ and $p \mid (1 + qu)$, the orbit is absorbed into $u_* \equiv -q^{-1} \pmod{p^e}$ with $\tau_{p^e}(q, u) = \lceil e/t \rceil$ and $\pi_{p^e}(q, u) = 1$, where $t := \min(e, v_p(1 + qu))$.
+  \end{itemize}
+  \item \emph{Global CRT assembly and universal exponent.} For composite $m = \prod_{p^e \parallel m} p^e$,
+  \begin{equation}\label{eq:mod-crt-per}
+    \tau_m(q, u) = \max_{p^e \parallel m} \tau_{p^e}(q, u), \qquad \pi_m(q, u) = \lcm_{p^e \parallel m} \pi_{p^e}(q, u).
+  \end{equation}
+  Hence $n \mapsto M_{-1,q}^{\mathrm{zero}}(u, n) \bmod m$ is purely periodic ($\tau_m = 0$) iff $\gcd(1 + qu, m) = 1$, and its universal exponent $\Lambda_m(q) := \lcm_{u \in \Z/m\Z} \pi_m(q, u)$ is
+  \begin{multline}\label{eq:mod-univ-exp}
+    \Lambda_m(q) = \lcm\!\Bigl(\;\lcm_{\substack{p^e \parallel m \\ p \nmid q}} \lambda(p^e),\;\;
+    \lcm_{\substack{p^e \parallel m \\ p \mid q,\; p > 2 \text{ or } 4 \mid q}} p^e, \\
+    \bigl[2^{e-1} \text{ if } 2^e \parallel m,\; e \ge 2,\; v_2(q) = 1\bigr]\Bigr),
+  \end{multline}
+  reducing to $\Lambda_m(q) = \lambda(m)$ whenever $\gcd(q, m) = 1$.
+  \item \emph{Squarefree Euler--Carmichael fixed-point identity.} Whenever $m$ is squarefree and $\gcd(q, m) = 1$, every $u \in \Z/m\Z$ (including non-units) satisfies $\tau_m(q, u) \le 1$ and
+  \begin{equation}\label{eq:mod-sqfree}
+    M_{-1,q}^{\mathrm{zero}}\bigl(u, \lambda(m) + 1\bigr) \equiv u \pmod m.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $p \mid q$, Theorem~\ref{thm:mod-crt}(ii) transports $x_n \bmod p^e$ via $\widetilde{\psi}_{\tilde{q}}$ to $(1 + \tilde{q}u)^n \pmod{p^{e+r}}$ with $r = v_p(\tilde{q}) \ge 1$. Let $t = v_p(u) \in \{0, \dots, e-1\}$. If $p$ is odd or ($p = 2$ and $r + t \ge 2$), the Lifting-The-Exponent (LTE) lemma (\texttt{[CITED]}) gives $v_p((1 + \tilde{q}u)^{p^k} - 1) = r + t + k$, reaching $e + r$ at $k = e - t$ and giving exact order $p^{e-t}$. If $p = 2, r = 1, t = 0, e \ge 2$, then $1 + \tilde{q}u \equiv 3 \pmod 4$; setting $s_2 := v_2(2 + \tilde{q}u) \ge 2$, we have $v_2((1 + \tilde{q}u)^2 - 1) = 1 + s_2 \ge 3$, so LTE on $(1 + \tilde{q}u)^2$ gives order $2^{\max(1, e + 1 - s_2)}$, proving \eqref{eq:mod-per-group}. For $p \nmid q$, $\psi_q$ maps $x_n$ to $a^n \pmod{p^e}$ ($a = 1 + qu$): units are purely periodic of order $\ord(a) \mid \lambda(p^e)$, while non-units satisfy $v_p(a^n) = nt$, hitting $e$ at $n = \lceil e/t \rceil$.
+
+(ii)--(iii) By CRT \eqref{eq:mod-crt}, periodicity holds modulo $m$ iff it holds modulo every $p^e \parallel m$, giving \eqref{eq:mod-crt-per}--\eqref{eq:mod-univ-exp}. When $m$ is squarefree, every $e = 1 \implies \tau_m(q, u) \le 1$, so $x_{1+\lambda(m)} \equiv x_1 = u \pmod m$ for all $u \in \Z/m\Z$. Exhaustive verification across all $4{,}929$ pairs $(q, u)$ for $m \in \{2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 24, 60\}$ succeeds with zero discrepancies in \code{verify\_modulo\_arithmetic\_5d.py}.
+\end{proof}
+
+\subsection{Distinguished small moduli (\texorpdfstring{$m = 2, 3, 4, 5, 6, 8$}{m = 2, 3, 4, 5, 6, 8}) and the master modulus \texorpdfstring{$m = 12$}{m = 12}}
+
+\begin{theorem}[Structural atlas of $m \in \{2, 3, 4, 5, 6, 8\}$ on $\Mfive(\tau)$; \texttt{[PROVED]} + \texttt{[PROVED (computer-assisted)]}]\label{thm:small-moduli}
+Across the discrete $s = -1$ monoid $(\Z/m\Z, \oplus_q)$ and the elliptic/$p$-adic layers of $\Mfive(\tau)$ (cf.\ \cite{louderback-paper9,louderback-paper10}):
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{$m = 2$ (Boolean algebra and dyadic collapse):} $(\Z/2\Z, \oplus_0)$ is Boolean $\mathrm{XOR}$ ($C_2$), while $(\Z/2\Z, \oplus_1)$ is Boolean $\mathrm{OR}$ ($0 \oplus_1 0 = 0$, $0 \oplus_1 1 = 1 \oplus_1 1 = 1$, isomorphic to $(\Z/2\Z, \times)$ with absorber $1$; $M_{-1,1}^{\mathrm{zero}}(u, n) \equiv u \pmod 2$ for $n \ge 1$). Elliptically, $2 \mid 1728$ collapses both CM curves $E_1, E_0$ to $j = 0 \in \Fbb_2$, while $\Gamma(2)$ fixes the three $2$-torsion walls $q_k(\tau)$ and $D_2(W_2) = 4\Z_2$.
+  \item \emph{$m = 3$ (Eisenstein/tetrahedral modulus):} Two classes, $C_3$ ($q \equiv 0$) and $(\Fbb_3, \times) \cong C_2 \sqcup \{u_*\}$ ($q \equiv \pm 1$; $M_{-1,q}^{\mathrm{zero}}(u, 3) \equiv u \pmod 3$). Governs Eisenstein CM $E_0 : Y^2 = X^3 - 1$ ($j = 0$), $\PSL_2(\Fbb_3) \cong A_4$ (order $12$), $\PGL_2(\Fbb_3) \cong S_4$ (order $24$), and rational $s = -3$ Kummer splitting ($p \equiv 1 \pmod 3$).
+  \item \emph{$m = 4$ (first $2$-adic split, Klein $V_4$, and Gaussian CM):} Splits into three non-isomorphic monoids: $C_4$ ($q \equiv 0$), $(\Z/4\Z, \times)$ ($q \equiv 1, 3$, unit group $C_2$, max preperiod $\tau = 2$), and at $q \equiv 2$ the \textbf{Klein four-group} $V_4 \cong C_2 \times C_2$:
+  \begin{equation}\label{eq:mod4-v4}
+    u \oplus_2 u = 2u(u + 1) \equiv 0 \pmod 4 \implies M_{-1,2}^{\mathrm{zero}}(u, n) \equiv (n \bmod 2)\,u \pmod 4.
+  \end{equation}
+  Elliptically governs Lemniscatic CM $E_1 : Y^2 = X^3 - X$ ($j = 1728$), splitting ordinary $p \equiv 1 \pmod 4$ from supersingular $p \equiv 3 \pmod 4$.
+  \item \emph{$m = 5$ (first good-reduction prime and icosahedral/quintic modulus):} Classes $C_5$ and $(\Fbb_5, \times)$ ($M_{-1,q}^{\mathrm{zero}}(u, 5) \equiv u \pmod 5$). Smallest prime coprime to $1728$; hosts $\PSL_2(\Fbb_5) \cong A_5$ (order $60$), the $\Q(\sqrt{5})$ period-$2$ companion cycle, and the first Swinnerton-Dyer cusp polynomial $P_5 \equiv 2E_6\Delta \pmod 5$.
+  \item \emph{$m = 6 = 2 \times 3$ (hexagonal CRT product):} Four exact monoid classes: $C_6$ ($q \equiv 0$), $(\Z/2, \times) \times C_3$ ($q \equiv 3$, units $C_3$), $C_2 \times (\Z/3, \times)$ ($q \equiv 2, 4$, units $C_2^2$), and $(\Z/6\Z, \times)$ ($q \equiv 1, 5$, units $C_2$, $M_{-1,q}^{\mathrm{zero}}(u, 3) \equiv u \pmod 6$ for all $u$). Mirrors $|\Aut(E_0)| = 6$, the six CM $\sltwo(\R)$ islands, and $\SL_2(\Z)/\Gamma(2) \cong S_3$.
+  \item \emph{$m = 8 = 2^3$ (full $2$-adic trichotomy and octic $C_8$):} Exhibits all three $2$-adic regimes: $(\Z/8\Z, \times)$ with units $C_2^2$ ($v_2(q) = 0$); non-cyclic $(\Z/16\Z)^\times \cong C_2 \times C_4$ ($q \in \{2, 6\}$); and cyclic $C_8$ ($q \in \{0, 4\}$), with explicit quadratic isomorphism at $q = 4$:
+  \begin{equation}\label{eq:mod8-quad}
+    \varphi_8 : (\Z/8\Z, +) \xrightarrow{\;\sim\;} (\Z/8\Z, \oplus_4), \qquad \varphi_8(n) = M_{-1,4}^{\mathrm{zero}}(1, n) \equiv n + 2n(n - 1) \pmod 8.
+  \end{equation}
+  Governs the four-class mod-$8$ formal-group splitting of $C_8 : Y^2 = 1 - t^8$ (height $1$ with Morita unit root at $p \equiv 1 \pmod 8$, height $2$ at $p \equiv 5, 7 \pmod 8$, failure at $p \equiv 3 \pmod 8$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every monoid assertion follows immediately from Theorems~\ref{thm:mod-crt}--\ref{thm:mod-periods}; for \eqref{eq:mod8-quad}, $8 \mid 4^{k-1}$ for all $k \ge 3$ truncates $M_{-1,4}^{\mathrm{zero}}(1, n)$ to $n + 4\binom{n}{2} \equiv n + 2n(n-1) \pmod 8$, and $1$ generates $(\Z/8\Z, \oplus_4) \cong C_8$. All finite-ring invariants are verified exhaustively in \code{verify\_modulo\_arithmetic\_5d.py}, and the elliptic identifications synthesize \cite{louderback-paper9}.
+\end{proof}
+
+Six pillars of $\Mfive(\tau)$ converge at the \textbf{master modulus $m = 12 = 4 \times 3$}: simultaneous CRT encoding of Gaussian ($E_1, \bmod 4$) and Eisenstein ($E_0, \bmod 3$) CM discriminants, the modular constants $\Delta = (E_4^3 - E_6^2)/1728$ ($1728 = 12^3$) and $D E_2 = (E_2^2 - E_4)/12$, the abelianization $\SL_2(\Z)^{\mathrm{ab}} \cong \Z/12\Z$, a complete six-class separation of $(\Z/12\Z, \oplus_q)$, the four-regime good-prime partition $p \bmod 12 \in \{1, 5, 7, 11\}$, and Serre--Swinnerton-Dyer Hasse divisibility $E_4^{\delta_4} E_6^{\delta_6} \mid A_p$ \cite{serre1973,swinnertondyer1973}.
+
+\begin{theorem}[Master modulus $m = 12$: six-class monoid table and four-regime $p \bmod 12$ elliptic atlas; \texttt{[PROVED]} + \texttt{[PROVED (computer-assisted)]}]\label{thm:mod12-master}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Six-class monoid and unit-group separation.} As $q$ ranges over $\Z/12\Z$, $(\Z/12\Z, \oplus_q) \cong (\Z/4\Z, \oplus_{q\bmod 4}) \times (\Z/3\Z, \oplus_{q\bmod 3})$ splits into exactly \textbf{six pairwise non-isomorphic commutative monoids} whose unit groups $(\Z/12\Z, \oplus_q)^\times$ are \textbf{all six pairwise non-isomorphic} ($C_{12}$, $C_2 \times C_6$, $C_4 \times C_2$, $C_2^3$, $C_6$, $C_2^2$), as listed in Table~\ref{tab:mod12-monoids}.
+  \item \emph{Four-regime $p \bmod 12$ elliptic-modular unification.} For every prime $p \ge 5$, write $p - 1 = 12k + 4\delta_4 + 6\delta_6$ with $\delta_4, \delta_6 \in \{0, 1\}$. Then $p \bmod 12 \in \{1, 5, 7, 11\}$ uniquely and simultaneously determines: (a) ordinary versus supersingular reduction of both $E_1$ ($s = -2$) and $E_0$ ($s = -3$); (b) Hasse-invariant divisibility $E_4^{\delta_4} E_6^{\delta_6} \mid A_p$; (c) full-$\Zp$ formal-group integrality of $\widehat{F}_{-2,q;E_1}, \widehat{F}_{-3,q;E_0}, F_{-4,q}, F_{-3,q}$; and (d) exact bielliptic genus-$2$ cancellation $\#C_0(\Fp) = p + 1$, which holds \textbf{if and only if} $p \not\equiv 1 \pmod{12}$ (exact density $3/4$ of all primes), as summarized in Table~\ref{tab:mod12-primes}.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Exact six-class classification of $(\Z/12\Z, \oplus_q)$ for all $q \in \Z/12\Z$ (Theorem~\ref{thm:mod12-master}(i)).}
+\label{tab:mod12-monoids}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llllcccc@{}}
+\toprule
+$q \bmod 12$ & $(q\bmod 4,\, q\bmod 3)$ & CRT monoid type & Unit group & $|U_q|$ & Abs. & $\Lambda_{12}(q)$ & $\max \tau$ \\
+\midrule
+$0$ & $(0, 0)$ & $C_4 \times C_3$ (group) & $C_{12}$ & $12$ & $0$ & $12$ & $0$ \\
+$6$ & $(2, 0)$ & $V_4 \times C_3$ (group) & $C_2 \times C_6$ & $12$ & $0$ & $6$ & $0$ \\
+$4, 8$ & $(0, \pm 1)$ & $C_4 \times (\Fbb_3, \times)$ & $C_4 \times C_2$ & $8$ & $0$ & $4$ & $1$ \\
+$2, 10$ & $(2, \pm 1)$ & $V_4 \times (\Fbb_3, \times)$ & $C_2^3$ & $8$ & $0$ & $2$ & $1$ \\
+$3, 9$ & $(\pm 1, 0)$ & $(\Z/4, \times) \times C_3$ & $C_6$ & $6$ & $0$ & $6$ & $2$ \\
+$1, 5, 7, 11$ & $(\pm 1, \pm 1)$ & $(\Z/12\Z, \times)$ & $C_2 \times C_2$ & $4$ & $1$ & $2$ & $2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Four-regime $p \bmod 12$ elliptic-modular atlas verified across all $48$ good primes $5 \le p \le 229$ (Theorem~\ref{thm:mod12-master}(ii)).}
+\label{tab:mod12-primes}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lccccp{3.4cm}@{}}
+\toprule
+$p \bmod 12$ & Count & $(E_1, E_0)$ & $(\delta_4, \delta_6)$ & $\#C_0(\Fp)$ & Highlights \\
+\midrule
+$1$ & $10$ & $(\mathrm{ORD}, \mathrm{ORD})$ & $(0, 0)$ & $p+1-2a_p(E_0)$ & Both $\widehat{F}_{-2;E_1}, \widehat{F}_{-3;E_0}$ integral; $p=13$ period-3 cycle \\
+$5$ & $12$ & $(\mathrm{ORD}, \mathrm{SS})$ & $(1, 0)$ & $p + 1$ & $\widehat{F}_{-2;E_1}$ integral; $P_5 \equiv 2E_6\Delta \pmod 5$ \\
+$7$ & $14$ & $(\mathrm{SS}, \mathrm{ORD})$ & $(0, 1)$ & $p + 1$ & $\widehat{F}_{-3;E_0}$ integral; $P_7 \equiv 6\Delta(E_4^3 - 2E_6^2)$ root $j=3456$ \\
+$11$ & $12$ & $(\mathrm{SS}, \mathrm{SS})$ & $(1, 1)$ & $p + 1$ & $p=11$ period-2 cycle $\{7,8\}$; $p=71$ SS $C_{3456}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Part~(i) applies Theorems~\ref{thm:mod-crt}--\ref{thm:mod-periods} to $12 = 4 \times 3$, noting $V_4 \times C_3 \cong C_2 \times C_6$ and $V_4 \times C_2 \cong C_2^3$. Part~(ii) combines Deuring's CM criterion (\texttt{[CITED]}, \cite{silverman2009}) with Paper~9's formal-group and bielliptic theorems \cite{louderback-paper9}: at $p \equiv 1 \pmod{12}$, $E_0$ is ordinary ($a_p(E_0) \neq 0$) and $(\frac{-1}{p}) = +1$, forcing $\#C_0(\Fp) = p + 1 - 2a_p(E_0) \neq p + 1$, whereas at $p \equiv 7 \pmod{12}$, $(\frac{-1}{p}) = -1$ cancels $a_p(E_0) + a_p(E'_0) = 0$ identically. All $48$ good primes $5 \le p \le 229$ and the symbolic mod-$7$ factorization $P_7 \equiv 6\Delta(E_4^3 - 2E_6^2) \pmod 7$ (unique root $j = 3456 \equiv 5 \pmod 7$) are verified in \code{verify\_modulo\_arithmetic\_5d.py}.
+\end{proof}
+
+\subsection{Continuous \texorpdfstring{$\bmod\,1$}{mod 1} and \texorpdfstring{$\bmod\,m$}{mod m} rank sawtooths and mod-\texorpdfstring{$m$}{m} companion graphs}
+
+On $\Mfive(\tau)$, the strip-weight projection is the $\bmod\,1$ sawtooth $q(r) := \{r\} = \frac{1}{2} + B_1(\{r\}) = \frac{1}{2} - \frac{1}{\pi}\sum_{k=1}^{\infty} \frac{\sin(2\pi kr)}{k}$ ($r \notin \Z$). For any integer $m \ge 1$, define the $m$-strip periodic rank clock $r_m(r) := r \bmod m := r - m\lfloor r/m \rfloor \in [0, m)$, the discrete-rung staircase defect $D_m(r) := (r \bmod m) - (r \bmod 1) = \lfloor r \rfloor \bmod m$, and the $m$-strip periodic hyperoperation $H_s^{(m)}(r; a, b) := H_s(r \bmod m; a, b)$.
+
+\begin{theorem}[Harmonic sieve, homothety $L^2$-energy, and Bernoulli $B_1, B_2$ desingularization; \texttt{[PROVED]} + \texttt{[NUMERICAL]}]\label{thm:sawtooth-sieve}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Discrete-continuous splitting and $m$-sheeted covering.} For every $m \ge 1$ and $r \in \R$, $r \bmod m = (\lfloor r \rfloor \bmod m) + \{r\}$, identifying $\R/m\Z$ with $(\Z/m\Z) \times [0, 1)$ as an $m$-sheeted covering $\R/m\Z \to \R/\Z$ with deck group $\Z/m\Z$.
+  \item \emph{Raabe--Bernoulli harmonic sieve.} For every $m \ge 1$ and $r \notin \Z$,
+  \begin{equation}\label{eq:harmonic-sieve}
+    D_m(r) = \frac{m - 1}{2} + m B_1\!\left(\left\{\frac{r}{m}\right\}\right) - B_1\bigl(\{r\}\bigr) = \frac{m - 1}{2} - \frac{m}{\pi}\sum_{\substack{k=1 \\ m \nmid k}}^{\infty} \frac{\sin(2\pi kr/m)}{k}.
+  \end{equation}
+  Equivalently, its complex Fourier coefficients $c_k(D_m)$ ($k \neq 0$) vanish identically whenever $m \mid k$ and equal $c_k(D_m) = \frac{im}{2\pi k}$ whenever $m \nmid k$.
+  \item \emph{Exact Fourier expansion and $L^2$-energy of the 5D homothety-sawtooth.} For $s \neq 0$, the logarithmic homothety-sawtooth $\psi_s(r) := \ln(\widetilde{\omega}_1(r)/\omega_1) = \frac{1}{2s}\ln\bigl(\frac{1-\{r\}}{\{r\}}\bigr)$ \cite{louderback-paper8} satisfies
+  \begin{equation}\label{eq:homothety-energy}
+  \begin{aligned}
+    \psi_s(r) &= \frac{1}{s\pi}\sum_{k=1}^{\infty}\frac{\Cin(2\pi k)}{k}\sin(2\pi kr), \\
+    \int_0^1 \psi_s(r)^2\,dr &= \frac{\pi^2}{12s^2} \iff \sum_{k=1}^{\infty}\left(\frac{\Cin(2\pi k)}{k}\right)^{\!2} = \frac{\pi^4}{6},
+  \end{aligned}
+  \end{equation}
+  where $\Cin(x) := \int_0^x \frac{1 - \cos u}{u}\,du = \gamma + \ln x - \Ci(x)$.
+  \item \emph{Bernoulli $B_1, B_2$ corner desingularization.} For $m \in \{1, 2, 3, 4\}$ (with $b = n \in \Z_{\ge 2}$ if $m = 4$) and $s \in \R$, let $\Delta_0^{(m)} := H_s(m; a, b) - H_s(0; a, b)$ and let $\Delta_0'^{(m)} := R_s^{(0)} - L_s^{(m)}$, $\Delta_j'^{(m)} := R_s^{(j)} - L_s^{(j)}$ ($1 \le j \le m - 1$) be the integer-rung slope jumps \cite{louderback-paper8}. With $B_2(x) = x^2 - x + \frac{1}{6}$, the corrected $m$-periodic function
+  \begin{equation}\label{eq:bernoulli-desing}
+    \widetilde{H}_s^{(m)}(r; a, b) := H_s^{(m)}(r; a, b) - \Delta_0^{(m)} B_1\!\left(\left\{\frac{r}{m}\right\}\right) + \frac{m}{2}\sum_{j=0}^{m-1} \Delta_j'^{(m)} B_2\!\left(\left\{\frac{r - j}{m}\right\}\right)
+  \end{equation}
+  is globally $C^1$-smooth on $\R/m\Z$, so the Fourier coefficients $c_k^{(m)}$ of $H_s^{(m)}$ satisfy
+  \begin{equation}\label{eq:bernoulli-fourier}
+    c_k^{(m)} = -\frac{\Delta_0^{(m)}}{2\pi ik} - \frac{m}{4\pi^2 k^2}\sum_{j=0}^{m-1} e^{-2\pi ikj/m}\Delta_j'^{(m)} + O(k^{-3}) \qquad (|k| \to \infty).
+  \end{equation}
+  At $s = 1, (a, b) = (2, 2)$, $H_1(r; 2, 2) \equiv 4$ forces $\Delta_0^{(m)} = \Delta_j'^{(m)} = 0$ identically.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Writing $\lfloor r \rfloor = m\lfloor r/m \rfloor + (\lfloor r \rfloor \bmod m)$ and adding $\{r\}$ yields $r \bmod m = (\lfloor r \rfloor \bmod m) + \{r\}$.
+
+(ii) Subtracting $r \bmod 1 = \frac{1}{2} + B_1(\{r\})$ from $r \bmod m = \frac{m}{2} + mB_1(\{r/m\})$ gives the Bernoulli identity. Directly, $c_k(D_m) = \frac{1}{m}\sum_{j=0}^{m-1} j \int_j^{j+1} e^{-2\pi ikr/m}\,dr$ vanishes if $m \mid k$; for $m \nmid k$, let $\zeta = e^{-2\pi ik/m} \neq 1$, so each integral is $\frac{m(1-\zeta)}{2\pi ik}\zeta^j$ and $\sum_{j=0}^{m-1} j\zeta^j = \frac{m}{\zeta - 1}$, canceling $(1 - \zeta)$ to give $c_k(D_m) = \frac{im}{2\pi k}$.
+
+(iii) Since $g(t) := \ln\frac{1-t}{t}$ satisfies $g(1 - t) = -g(t)$, its cosine coefficients vanish, and integrating by parts gives
+\[
+  b_k(g) = -4\int_0^1 (\ln t)\sin(2\pi kt)\,dt = \frac{2}{\pi k}\int_0^1 \frac{1 - \cos(2\pi kt)}{t}\,dt = \frac{2\Cin(2\pi k)}{\pi k}.
+\]
+Using $\int_0^1 \ln^2 t\,dt = 2$ and $\int_0^1 \ln t\ln(1-t)\,dt = \sum_{n=1}^{\infty}\frac{1}{n(n+1)^2} = 2 - \frac{\pi^2}{6}$ yields $\int_0^1 g(t)^2\,dt = \frac{\pi^2}{3}$. Dividing by $(2s)^2$ gives $\int_0^1 \psi_s(r)^2\,dr = \frac{\pi^2}{12s^2}$, and Parseval's identity yields $\sum_{k=1}^{\infty}(\Cin(2\pi k)/k)^2 = \frac{\pi^4}{6}$.
+
+(iv) Across $x \in \Z$, $B_1(\{x\})$ jumps by $-1$ with constant slope off $\Z$, while $B_2(\{x\})$ is continuous with slope $2B_1(\{x\})$ jumping by $-2$. Thus the $B_1$ and $B_2$ terms in \eqref{eq:bernoulli-desing} cancel the wrap jump and every integer-rung slope jump simultaneously; two integrations by parts on each strip $[j, j+1]$ give \eqref{eq:bernoulli-fourier}. All formulas are verified to $10^{-42}$--$10^{-14}$ (and $C^1$ decay ratios $3.958 \approx 4$, $7.815 \approx 8$ on $H_1^{(3)}(r; 2, 3)$) in \code{verify\_modulo\_arithmetic\_5d.py}.
+\end{proof}
+
+Finally, we reduce Paper~9's $2$-torsion wall cross-ratio $\lambda = \CR(1, q_3; q_1, q_2)$ and bielliptic companion map $\phi(j) = \frac{j^2}{4(j - 1728)}$ (logistic conjugate $x' = 4x(1 - x)$, $x = 1728/j$) \cite{louderback-paper9} modulo $m$.
+
+\begin{theorem}[Mod-$m$ $2$-torsion cross-ratio, even-$m$ \texttt{[NULL]} obstruction, and companion functional graphs; \texttt{[PROVED]} + \texttt{[PROVED (computer-assisted)]} + \texttt{[NULL]}]\label{thm:mod-companion-graphs}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Mod-$p$ $2$-torsion cross-ratio preservation ($p \ge 5$).} For $E : Y^2 = (X - e_1)(X - e_2)(X - e_3)$ over $\Fp$ ($e_1 + e_2 + e_3 = 0$, $e_k$ pairwise distinct), setting $q_k := [-e_k : 1 - e_k] \in \Pbb^1(\Fp)$ preserves
+  \begin{equation}\label{eq:modp-cr}
+    \CR(1, q_3; q_1, q_2) \equiv \frac{e_2 - e_3}{e_1 - e_3} \equiv \lambda \pmod p, \qquad
+    j(E) \equiv 256\,\frac{(\lambda^2 - \lambda + 1)^3}{\lambda^2(\lambda - 1)^2} \pmod p
+  \end{equation}
+  even across the pole wall $q_1 = \infty$ ($e_1 \equiv 1 \pmod p$).
+  \item \emph{Even-$m$ \texttt{[NULL]} splitting obstruction.} For every even modulus $m$ (in particular $m = 12$), no $\lambda \in \Z/m\Z$ has both $\lambda$ and $\lambda - 1$ invertible, and no triple $(e_1, e_2, e_3) \in (\Z/m\Z)^3$ has invertible discriminant $\prod_{i<j}(e_i - e_j)^2$.
+  \item \emph{Companion functional graphs on $\Pbb^1(\Fp)$ ($p \in \{5, 7, 11, 13\}$) and mod-$12$ collapse.} For every $p \ge 5$, $\phi(j) = \frac{j^2}{4(j - 1728)}$ has fixed points $\{0, \infty, 2304 \bmod p\}$ and dyadic tail $3456 \to 1728 \to \infty$:
+  \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item $p = 5$ ($\SSloc = \{0\}$): fixed $0, 4$ ($2 \to 4$), $\infty$ ($1 \to 3 \to \infty$); no higher cycles.
+    \item $p = 7$ ($\SSloc = \{6\}$): fixed $0, 1$ ($3 \to 1$), $\infty$ with dyadic tree $\{2, 4\} \to 5\text{ (ORD, } j=3456\text{)} \to 6\text{ (SS, } j=1728\text{)} \to \infty$.
+    \item $p = 11$ ($\SSloc = \{0, 1\}$): fixed $0, 5, \infty$ ($2 \to 1 \to \infty$), plus the $\Q(\sqrt{5})$ period-$2$ cycle $7 \leftrightarrow 8$ (both ORD, pre-images $3 \to 8, 9 \to 7$).
+    \item $p = 13$ ($\SSloc = \{5\}$): fixed $0, 3, \infty$ ($11 \to 12 \to \infty$), plus a \textbf{$\Q(\zeta_7)^+$ period-$3$ $\SSloc \to \mathrm{ORD} \to \mathrm{ORD}$ cycle} ($13 \equiv -1 \pmod 7$):
+    \begin{equation}\label{eq:f13-cycle}
+      5\text{ (SS)} \longrightarrow 7\text{ (ORD)} \longrightarrow 6\text{ (ORD)} \longrightarrow 5\text{ (SS)}
+    \end{equation}
+    (pre-images $1 \to 5, 10 \to 7, 4 \to 6$), corresponding under $x = 1728/j \pmod{13}$ to the three $\Fbb_{13}$-roots $\{10, 11, 2\}$ of the Chebyshev $7$-torsion cubic $64x^3 - 112x^2 + 56x - 7 \equiv 0 \pmod{13}$.
+    \item \emph{Mod-$12$ logistic collapse:} The cleared-denominator logistic map $f(x) = 4x(1 - x) \bmod 12$ collapses every residue to $0$ in at most $2$ steps: $f(x) \equiv 4 \pmod{12}$ if $x \equiv 2 \pmod 3$ ($4 \mapsto 0 \circlearrowleft$), and $f(x) \equiv 0 \pmod{12}$ if $x \equiv 0, 1 \pmod 3$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The M\"obius transformation $c_q = \frac{q}{1-q} \in \PGL_2(\Fp)$ maps $(1, q_3, q_1, q_2) \mapsto (\infty, -e_3, -e_1, -e_2)$ and preserves cross-ratios. (ii) By the pigeonhole principle on $\Fbb_2$, at least two of $e_1, e_2, e_3$ share parity, forcing $4 \mid \prod_{i<j}(e_i - e_j)^2$, and one of $\lambda, \lambda - 1$ is even. (iii) The roots $x_k = \sin^2(2^k\pi/7)$ satisfy $f^{\circ 3}(x) = x$ with minimal polynomial $64x^3 - 112x^2 + 56x - 7$; over $\Fbb_{13}$, $x = -j^{-1}$ maps $\{5, 7, 6\} \mapsto \{10, 11, 2\}$ and $64x^3 - 112x^2 + 56x - 7 \equiv 12(x - 10)(x - 11)(x - 2) \pmod{13}$. Modulo $12$, $x(1-x)$ is always even so $4 \mid 4x(1-x)$, while $4x(1-x) \equiv x(1-x) \pmod 3$ equals $1 \pmod 3$ iff $x \equiv 2 \pmod 3$, giving $f(x) \equiv 4 \pmod{12}$ ($x \equiv 2 \pmod 3$) and $0 \pmod{12}$ otherwise, with $f(4) = -48 \equiv 0 \pmod{12}$. All graphs are exhaustively checked in \code{verify\_modulo\_arithmetic\_5d.py}.
+\end{proof}

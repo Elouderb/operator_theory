@@ -1,0 +1,141 @@
+\section{Barrier Hierarchy, High-Precision Diagnostics, and Lean~4 Certificates}\label{sec:barriers-lean}
+
+\subsection{The structural barrier hierarchy for \texorpdfstring{$\pi^\pi \notin \Qbar$}{pi\^{}pi not algebraic}}
+
+Why does the individual transcendence of $\pi^\pi$ remain open despite the extensive unconditional results of Part~II? Every proved theorem in transcendental number theory encounters a precise structural wall centered on the logarithm $\ln\pi \notin \Lcal$. Table~\ref{tab:barriers} summarizes the exact reach and exact obstruction of each classical tool and conjecture across the $\pi$-tower and Construction~A.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\caption{Exact barrier hierarchy on the $\pi$-tower and Construction~A. Rows above the midrule are unconditionally proved theorems; rows below are open conjectures.}
+\label{tab:barriers}
+\begin{tabular}{@{}p{2.3cm}p{4.8cm}p{5.0cm}@{}}
+\toprule
+\textbf{Tool / Conjecture} & \textbf{Reach on $\pi$-Tower \& Construction~A} & \textbf{Barrier Blocking $\pi^\pi \notin \Qbar$} \\
+\midrule
+\textbf{Hermite--Lindemann} (1882) \cite{hermite1873,lindemann1882} &
+$\pi, 2\pi, \pi^2 \notin \Qbar$; $A_{0,q}, M_{0,q}(\pi,\pi)$ for $q \in [0,1)\cap\Q$; $A_{-1,q}^{\mathrm{BC}}(\pi,\pi)$; $\{A_{-1,q}^{\mathrm{can}}, A_{-1,1-q}^{\mathrm{can}}\}$; \textbf{Cor.~\ref{cor:pi-HL}:} $\ge 1$ of $\{\pi_{k+1}, M_{q_1}(\pi,\pi_k), M_{q_2}(\pi,\pi_k)\}$ for rational $q_1 \ne q_2$. &
+Requires algebraic exponent $\beta$ in $e^\beta$; in $\pi^\pi = e^{\pi\ln\pi}$, neither $\pi$ nor $\pi\ln\pi$ is algebraic. \\
+\addlinespace[3pt]
+\textbf{Gelfond--Schneider} (1934) \cite{gelfond1934,schneider1934} &
+$e^\pi = (-1)^{-i} \notin \Qbar$; \textbf{Lem.~\ref{lem:GS-logpi}:} at least one of $\{\ln\pi, \pi^\pi\}$ is transcendental. &
+Requires an algebraic base $\alpha \in \Qbar \setminus \{0,1\}$ in $\alpha^\beta$; in $\pi^\pi$, the base $\pi$ is transcendental. \\
+\addlinespace[3pt]
+\textbf{Baker} (1966) \cite{baker1966,baker1975} &
+Upgrades Universal Two-Point Bound (\textbf{Thm.~\ref{thm:two-point}}) to all algebraic $q_i \in [0,1]\cap\Qbar$; \textbf{Prop.~\ref{prop:Mq-1-pi}:} $M_q(1,\pi) = \alpha_q^{-1}W_1(\alpha_q e^{\alpha_q\pi})$ individually transcendental. &
+Linear forms in logarithms require algebraic arguments $\alpha_i \in \Qbar^\times$; $\ln\pi \notin \Lcal$. \\
+\addlinespace[3pt]
+\textbf{Roy Strong Six} (1992) \cite{roy1992,waldschmidt2000} &
+\textbf{Thm.~\ref{thm:roy-four}:} $\ge 1$ transcendental in each of $\{\pi^\pi, \pi^{\pi^\pi}, X\}$ for $X \in \{\pi^{\ln a}, M_q(a,\ln\pi), a^\pi, M_q(a,\pi)\}$, and in $\{a^\pi, b^\pi\}$. &
+Requires a $3 \times 2$ matrix in $\Ltilde$; under $\pi^\pi, \pi^{\pi^\pi} \in \Qbar$, the $\pi$-block $\{1,\pi\}\times\{1,\ln\pi\}$ is only $2 \times 2$, and $\pi^2, (\ln\pi)^2 \notin \Ltilde$ (\textbf{Thm.~\ref{thm:roy-four}(vi)}). \\
+\addlinespace[3pt]
+\textbf{Nesterenko} (1996) \cite{nesterenko1996} &
+$\trdeg(\pi, e^\pi, \Gamma(\frac{1}{4})) = \trdeg(\pi, e^{\pi\sqrt{3}}, \Gamma(\frac{1}{3})) = 3$; \textbf{Thm.~\ref{thm:nesterenko-bridge}:} full $\trdeg 3$ for CM elliptic $\Phi_{1,q;\,\tau}(\omega_1)$, $R_\Lambda$, $\Pi_A(-1,\frac{1}{2};i)$, $q^*(e^{-\pi})$, $q_*(c)$. &
+Driven by differential algebra of Eisenstein series $(E_2, E_4, E_6)$ in $q = e^{2\pi i\tau}$; $\ln\pi$ lies outside the modular ring. \\
+\midrule
+\textbf{Strong Four Exp.} (conj.) \cite{waldschmidt1988,roy1992} &
+\textbf{Thm.~\ref{thm:strong-four}:} $\ge 1$ of $\{\pi^\pi, \pi^{\pi^\pi}\}$ transcendental; $\ge 1$ of $\{\pi^\pi, M_q(a,\ln\pi)\}$ transcendental; every $a^\pi$ and $M_q(a,\pi)$ individually transcendental. &
+Closes the $2 \times 2$ block $\{1,\pi\} \times \{1,\ln\pi\}$, giving a $2$-term disjunction $\{\pi^\pi, \pi^{\pi^\pi}\}$, but cannot rule out $\pi^\pi \in \Qbar$ alone if $\pi^{\pi^\pi} \notin \Qbar$. \\
+\addlinespace[3pt]
+\textbf{Schanuel} (conj.) \cite{lang1966} &
+\textbf{Thms.~\ref{thm:schanuel-tower}--\ref{thm:schanuel-sroot}:} $\pi^\pi \notin \Qbar$, full algebraic independence of $\pi$-towers, $A_{q_j}(\pi,\pi)$, $M_{p_i}(\pi,\pi)$, $T_q(\pi,n)$, inverse ranks, and $\sroot_n(\pi)$. &
+Resolves the entire $\pi$-ladder, Construction~A at $\pi$, and all super-roots of $\pi$ (mirroring the unconditional functional Ax--Schanuel theorems of Section~\ref{sec:functional-ax}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{High-precision constants and 95-digit PSLQ diagnostics}
+
+To complement the theoretical results and stress-test the conjectural algebraic independence statements of Section~\ref{sec:schanuel}, we computed the principal constants of Part~II to $70$--$95$ decimal digits in arbitrary-precision arithmetic (\texttt{mpmath}) and cross-checked all analytic identities of Lemma~\ref{lem:strict-conv}, Proposition~\ref{prop:sharpness}, Theorem~\ref{thm:sq-contrast}, and Theorem~\ref{thm:nesterenko-bridge}:
+\begin{itemize}[leftmargin=1.5em]
+  \item The second-derivative formula~\eqref{eq:g-derivs} matches symbolic differentiation identically and agrees with numerical differentiation at $70$ decimal digits to $\le 4.5 \times 10^{-71}$ across both concave and convex regimes.
+  \item The sharpness witness $(a^*, b^*)$ of Proposition~\ref{prop:sharpness} satisfies $|M_{1/2}(a^*,b^*) - 2| \le 3.6 \times 10^{-71}$ and $|M_{1/3}(a^*,b^*) - 3| \le 3.6 \times 10^{-71}$.
+  \item All CM elliptic identities~\eqref{eq:cm-lemniscatic}--\eqref{eq:cm-eisenstein}, the $2$-torsion period $\Pi_A(-1, \tfrac{1}{2}; i)$, and the ranks $q^*(e^{-\pi})$ and $q_*(\frac{1}{24})$ agree with independent high-precision quadrature and complete elliptic integrals to $\le 1.8 \times 10^{-71}$.
+\end{itemize}
+
+Table~\ref{tab:constants} lists truncated $40$-digit decimal expansions of the key constants alongside their exact epistemic status.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\caption{Selected $\pi$-tower, Construction~A, and CM elliptic constants ($25$-digit truncations from $70$--$95$ dps computations) and their transcendence status.}
+\label{tab:constants}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Constant} & \textbf{Decimal expansion (25 digits)} & \textbf{Transcendence status} \\
+\midrule
+$\pi^\pi$ & \texttt{36.46215960720791177099082\dots} & Open (Thm.~\ref{thm:schanuel-tower} under Schanuel) \\
+$\log_{10}(\pi^{\pi^\pi})$ & \texttt{18.12715800687660300045773\dots} & Open ($\pi^{\pi^\pi} \approx 1.34016 \times 10^{18}$) \\
+$A_{1/2}(\pi,\pi)$ & \texttt{6.674370227050537003730845\dots} & Open (Thm.~\ref{thm:two-point}: $\le 2$ alg.\ $q$) \\
+$M_{1/2}(\pi,\pi)$ & \texttt{11.06233344629954332423448\dots} & Open (Cor.~\ref{cor:pi-HL} disjunction) \\
+$M_{1/3}(\pi,\pi)$ & \texttt{10.49241556637984554159937\dots} & Open (Cor.~\ref{cor:pi-HL} disjunction) \\
+$T_{1/2}(\pi, 3)$ & \texttt{43.64073811511536503214901\dots} & Open (Thm.~\ref{thm:schanuel-Tq} under Schanuel) \\
+$M_{1/2}(1,\pi) = W_1(e^\pi)$ & \texttt{2.306054568374113879995922\dots} & \textbf{Unconditional} (Prop.~\ref{prop:Mq-1-pi}) \\
+$\sroot_2(\pi) = \frac{\ln\pi}{W_1(\ln\pi)}$ & \texttt{1.854105967921026432748370\dots} & Open (Thm.~\ref{thm:schanuel-sroot} under Schanuel) \\
+$\sroot_3(\pi)$ & \texttt{1.650179750768848359744683\dots} & Open (Thm.~\ref{thm:schanuel-sroot} under Schanuel) \\
+$q^*(e^{-\pi}) = (1+\pi e^\pi)^{-1}$ & \texttt{0.013568773264186540513889\dots} & \textbf{Unconditional} (Thm.~\ref{thm:nesterenko-bridge}) \\
+$q_*(\frac{1}{24})$ & \texttt{0.214778515521776973264623\dots} & \textbf{Unconditional} (Thm.~\ref{thm:nesterenko-bridge}) \\
+$\Phi_{1,1/2;\,i}(\omega_1)$ ($g_2=4$) & \texttt{0.355979329889131900756229\dots} & \textbf{Unconditional} (Thm.~\ref{thm:nesterenko-bridge}) \\
+$\Pi_A(-1,\frac{1}{2}; i)$ ($g_2=4$) & \texttt{3.820197789027712017904762\dots} & \textbf{Unconditional} (Thm.~\ref{thm:nesterenko-bridge}) \\
+$\Phi_{1,1/2;\,e^{\pi i/3}}(\omega_1)$ ($g_3=4$) & \texttt{0.233745561860801996403249\dots} & \textbf{Unconditional} (Thm.~\ref{thm:nesterenko-bridge}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{95-digit PSLQ diagnostics (numerical, non-proof).}
+At working precision $95$ decimal digits, tolerance $10^{-75}$, and maximum integer coefficient $|c_i| \le 10^7$ (giving $> 25$ orders of magnitude margin above the degree-$6$ Dirichlet threshold $\approx 10^{-49}$), PSLQ detects:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item no minimal polynomial of degree $\le 6$ for any of $\pi^\pi$, $M_{1/2}(\pi,\pi)$, $A_{1/2}(\pi,\pi)$, $\sroot_2(\pi)$, or $W_1(e^\pi)$;
+  \item no nontrivial $\Z$-linear relation among $\{1, \pi, \ln\pi, \pi^\pi, \allowbreak M_{1/2}(\pi,\pi), \allowbreak A_{1/2}(\pi,\pi), \allowbreak \sroot_2(\pi)\}$;
+  \item no nontrivial multiplicative relation among $\{\pi, \pi^\pi, \allowbreak M_{1/2}(\pi,\pi), \allowbreak A_{1/2}(\pi,\pi), \allowbreak \sroot_2(\pi), e\}$.
+\end{enumerate}
+
+\subsection{Machine-checked Lean~4 certificates}
+
+The core algebraic, analytic, and matroid-theoretic arguments of Part~II have been formally verified in Lean~4 \cite{lean4} atop Mathlib \cite{mathlib2020} across five modules in the companion formalization repository (\texttt{Hyperops/Groups/}). Every module compiles cleanly with \textbf{zero \lean{sorry}s} and \textbf{zero custom \lean{axiom}s}: all deep external theorems and conjectures of transcendental number theory---namely \lean{HermiteLindemann}, \lean{BakerTwoLogs}, \lean{StrongSix} (Roy 1992), \lean{StrongFour}, and \lean{SchanuelConjecture}---are encoded strictly as explicit \lean{Prop} hypotheses passed to the theorems that invoke them, ensuring complete epistemic transparency inside the kernel. Table~\ref{tab:lean-ledger} catalogs the verified declarations.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.20}
+\caption{Ledger of machine-checked Lean~4 certificates (all \lean{sorry}-free, zero custom axioms; classical TNT theorems entered solely as explicit \lean{Prop} hypotheses).}
+\label{tab:lean-ledger}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{4.6cm} @{}}
+\toprule
+\textbf{Module} & \textbf{Verified Lean~4 Declarations} & \textbf{Mathematical Content \& Ref.} \\
+\midrule
+\lean{Transcendence.lean} &
+\lean{lambertW\_transcendental}, \lean{e\_transcendental}, \lean{A\_algebraic\_iff}, \lean{rank\_one\_transcendental}, \lean{M\_nat\_algebraic}, \lean{T\_two\_three}, \lean{qstar\_transcendental}, \lean{M\_algebraic}, \lean{fixedPoint\_algebraic} &
+Construction~A transcendence at algebraic data from explicit \lean{HermiteLindemann} and \lean{BakerTwoLogs} hypotheses (cf.\ \cite{louderback-paper1,louderback-paper3}). \\
+\addlinespace[3pt]
+\lean{GSRoute.lean} &
+\lean{no\_three\_in\_Vt}, \lean{M\_three\_bases}, \lean{M\_two\_bases\_pi}, \lean{pi\_tower\_three}, \lean{consecutive\_heights}, \lean{qminus\_unique} &
+Roy's \lean{StrongSix} core for Construction~A and the $3$-term disjunction $\{\pi^\pi, \pi^{\pi^\pi}, M_q(a, \ln\pi)\}$ (Theorem~\ref{thm:roy-four}(ii)). \\
+\addlinespace[3pt]
+\lean{PiTower.lean} &
+\lean{SchanuelConjecture}, \lean{linIndep\_three}, \lean{transcendental\_pi\_rpow\_pi} &
+Base Schanuel proof of $\pi^\pi \notin \Qbar$ using Mathlib's \lean{AlgebraicIndependent.matroid} and \lean{irrational\_pi}. \\
+\addlinespace[3pt]
+\lean{SchanuelRoute.lean} &
+\lean{hermiteLindemann\_of\_schanuel}, \lean{schanuel\_bound}, \lean{qminus\_transcendental}, \lean{a\_plus\_transcendental}, \lean{multiplier\_transcendental}, \lean{T\_three\_transcendental} &
+Matroid counting form \lean{schanuel\_bound} and Schanuel transcendence of $q_-(a), a_+(q)$, Koenigs multipliers, and $T_q(a,3)$. \\
+\addlinespace[3pt]
+\lean{PiTowerTwoPoint.lean} (Part 1) &
+\lean{M\_ne\_of\_q\_ne}, \lean{M\_strictMono\_q}, \lean{two\_ranks\_M\_HL}, \lean{pi\_rpow\_pi\_two\_ranks\_HL}, \lean{pi\_tower\_two\_ranks\_HL} &
+Strict rank separation and unconditional Hermite--Lindemann two-rank disjunctions for $\pi^\pi$ and every $\pi_{k+1}$ (Corollary~\ref{cor:pi-HL}(i)--(ii)). \\
+\addlinespace[3pt]
+\lean{PiTowerTwoPoint.lean} (Part 2) &
+\lean{hasDerivAt\_lambertW}, \lean{hasDerivAt\_gFunc}, \lean{hasDerivAt\_gFunc'}, \lean{vandermonde\_g\_ne\_zero}, \lean{universal\_three\_rational\_M\_HL}, \lean{universal\_three\_rational\_A\_HL} &
+Exact derivatives $W_1'$, $g'$, $g''$, Vandermonde nonvanishing $\Delta_g \ne 0$, and the full Universal Two-Point Bound for $M_q$ and $A_q$ (Lemma~\ref{lem:strict-conv}, Theorem~\ref{thm:two-point}(ii)). \\
+\addlinespace[3pt]
+\lean{PiTowerTwoPoint.lean} (Parts 3--4) &
+\lean{schanuel\_piTower\_indep}, \lean{transcendental\_piTower}, \lean{StrongFour}, \lean{strongFour\_pi\_tower}, \lean{pi\_tower\_three\_pow} &
+Arbitrary-height Schanuel $\pi$-tower independence for all $n \ge 1$ (Theorem~\ref{thm:schanuel-tower}), Strong Four $\{\pi^\pi, \pi^{\pi^\pi}\}$ (Theorem~\ref{thm:strong-four}(i)), and Roy $\{\pi^\pi, \pi^{\pi^\pi}, \pi^{\ln a}\}$ (Theorem~\ref{thm:roy-four}(i)). \\
+\bottomrule
+\end{tabular}
+\end{table}

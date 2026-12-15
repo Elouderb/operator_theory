@@ -1,0 +1,29 @@
+\contentsline {section}{\tocsection {}{1}{Introduction}}{3}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{Higher-order calculus in the hyperoperation series}}{3}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Overview of main results}}{4}{subsection.1.2}%
+\contentsline {subsection}{\tocsubsection {}{}{Epistemic discipline}}{7}{section*.2}%
+\contentsline {section}{\tocsection {}{2}{Iterated and Generalized Sophomore's Dream}}{7}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{General-$n$ iterated-Stirling series and rooted-tree representation}}{8}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{Fractional Riemann--Liouville and Beta-weighted integrals for all $n \ge 2$}}{11}{subsection.2.2}%
+\contentsline {subsection}{\tocsubsection {}{2.3}{Exact $n \to \infty $ parity-limit theorem and the period-doubling gap}}{14}{subsection.2.3}%
+\contentsline {subsection}{\tocsubsection {}{2.4}{The $(s,q)$-deformed sophomore's dream and $\Psi $-potential integration}}{17}{subsection.2.4}%
+\contentsline {section}{\tocsection {}{3}{Iterated Derivatives and Antiderivatives of Kneser $e\uparrow \uparrow x$}}{21}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{Axiomatic Kneser setting, Julia product formula, and Julia vector field}}{21}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{Pure-pole Laurent singularity and higher derivatives}}{23}{subsection.3.2}%
+\contentsline {subsection}{\tocsubsection {}{3.3}{Regular tetration $a\uparrow \uparrow x$ ($1 < a < e^{1/e}$) vs.\ Kneser base $e$}}{24}{subsection.3.3}%
+\contentsline {subsection}{\tocsubsection {}{3.4}{Iterated antiderivatives of $e\uparrow \uparrow x$ and exact $C^{m-1}\setminus C^m$ branches}}{25}{subsection.3.4}%
+\contentsline {subsection}{\tocsubsection {}{3.5}{Real-Liouvillian Hardy-field transcendence}}{26}{subsection.3.5}%
+\contentsline {subsection}{\tocsubsection {}{3.6}{High-precision benchmarks \textbf {[NUMERICAL]}}}{27}{subsection.3.6}%
+\contentsline {section}{\tocsection {}{4}{Iterated Calculus of $x\uparrow \uparrow 2$, $x\uparrow \uparrow 3$, and $x\uparrow \uparrow \infty $}}{28}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Iterated derivatives of $x^x$, $x^{x^x}$, and general finite towers}}{28}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{Iterated antiderivatives of $x^x$ and $x^{x^x}$ and non-membership in $\mathcal {E}(W_{\mathbb {Z}_{\ge 1}})$}}{30}{subsection.4.2}%
+\contentsline {subsection}{\tocsubsection {}{4.3}{Iterated derivatives, jet stabilization, and endpoint blowup of $x\uparrow \uparrow \infty $}}{32}{subsection.4.3}%
+\contentsline {subsection}{\tocsubsection {}{4.4}{Iterated antiderivatives and complete transcendence of $I^m[x\uparrow \uparrow \infty ]$}}{34}{subsection.4.4}%
+\contentsline {section}{\tocsection {}{5}{Calculus and Antiderivatives of Pentation $x\uparrow \uparrow \uparrow 2 = x\uparrow \uparrow x$ and Strip $4\to 5$}}{37}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{Quantitative Koenigs contraction, classical domain, and $C^2\setminus C^3$ regularity of $T_1(x,x)$}}{37}{subsection.5.1}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{Construction\nonbreakingspace A regularization across $x = 1$ and the left-endpoint H\"older cusp}}{41}{subsection.5.2}%
+\contentsline {subsection}{\tocsubsection {}{5.3}{Diagonal derivative identity and transcendence obstructions}}{43}{subsection.5.3}%
+\contentsline {subsection}{\tocsubsection {}{5.4}{Exact rank-$5$ pentation height integral $\DOTSI \intop \ilimits@ _0^y T^{(4)}_q(a,\tau )\,d\tau $}}{44}{subsection.5.4}%
+\contentsline {subsection}{\tocsubsection {}{5.5}{High-precision numerical evaluations \textbf {[NUMERICAL]}}}{46}{subsection.5.5}%
+\contentsline {section}{\tocsection {}{6}{Consolidated Open Problems}}{47}{section.6}%
+\contentsline {section}{\tocsection {}{}{References}}{48}{section*.14}%

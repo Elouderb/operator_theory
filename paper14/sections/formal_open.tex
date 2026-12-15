@@ -1,0 +1,76 @@
+\section{Machine-Checked Lean~4 Ledger and Open Frontier Problems}\label{sec:formal-open}
+
+\subsection{Machine-checked Lean~4 formalization ledger}
+
+The core algebraic eliminations, Rolle collinearity and unique-inflection engines, 3-rank sharpness witnesses, Schanuel predimension logic, Strong-Six / Strong-Four matrix-rank criteria, Dirichlet log-eliminations, universal $(A, B)$-free fold-partner identities, exact $(e, e)$ fold landmark, and $q$-free dual-channel leakage identities of Paper~14 are formally machine-checked in Lean~4 / Mathlib with zero \code{sorry}s and strictly under the three standard Lean axioms \code{[propext, Classical.choice, Quot.sound]}. Table~\ref{tab:lean-ledger} indexes the exact verbatim declaration names across the three Lean~4 modules in \code{Hyperops/Groups/}.
+
+\begin{table}[t]
+\centering
+\caption{Machine-checked Lean~4 formalization ledger for Paper~14 (zero \code{sorry}s; verified under \code{[propext, Classical.choice, Quot.sound]}).}
+\label{tab:lean-ledger}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}p{2.45cm}c@{\;\;}p{8.85cm}@{}}
+\toprule
+Lean~4 module & Sec. & Verbatim machine-checked declarations \\
+\midrule
+\code{Transcendence}\allowbreak\code{Models5D.lean} (Part~1) & \S\ref{sec:trans-forcing} & \lean{two\_rank\_elim\_sum}, \lean{two\_rank\_elim\_prod}, \lean{fLog}, \lean{fLog'}, \lean{fLog''}, \lean{hasDerivAt\_fLog}, \lean{hasDerivAt\_fLog\_deriv}, \lean{fLog''\_eq\_of\_S0\_zero}, \lean{fLog''\_neg\_of\_pos}, \lean{fLog''\_pos\_of\_neg\_K}, \lean{fLog''\_eq\_zero\_iff}, \lean{fLog''\_neg\_of\_case5\_lt}, \lean{fLog''\_pos\_of\_case5\_gt}, \lean{exists\_second\_deriv\_}\allowbreak\lean{eq\_zero\_of\_three\_roots}, \lean{exists\_two\_second\_deriv\_}\allowbreak\lean{eq\_zero\_of\_four\_roots}, \lean{not\_three\_collinear\_}\allowbreak\lean{of\_deriv2\_ne\_zero}, \lean{not\_four\_collinear\_}\allowbreak\lean{of\_deriv2\_unique\_root}, \lean{fLog\_not\_three\_}\allowbreak\lean{collinear\_of\_pos}, \lean{fLog\_not\_three\_}\allowbreak\lean{collinear\_of\_neg\_K}, \lean{fLog\_not\_four\_}\allowbreak\lean{collinear\_case5}, \lean{three\_rank\_}\allowbreak\lean{parametric\_witness}, \lean{three\_rank\_witness\_1\_3\_9} \\
+\addlinespace[2pt]
+\code{Transcendence}\allowbreak\code{Models5D.lean} (Part~2) & \S\ref{sec:model-indep}, \S\ref{sec:arch-measures} & \lean{schanuelPredim}, \lean{sch3\_rules\_out\_deficit}, \lean{matrix2x3\_rank\_}\allowbreak\lean{one\_iff\_ratio}, \lean{matrix2x2\_rank\_}\allowbreak\lean{one\_iff\_ratio}, \lean{dirichlet\_log2\_elim}, \lean{dirichlet\_log3\_elim}, \lean{dirichlet\_pi\_log2\_elim}, \lean{dirichlet\_pi\_log3\_elim} \\
+\addlinespace[2pt]
+\code{OperatorCollapse}\allowbreak\code{5D.lean} (Parts~1--2) & \S\ref{sec:trans-forcing}, \S\ref{sec:pi-pi-jets-groups} & \lean{D\_strip}, \lean{R\_strip}, \lean{h\_fold}, \lean{R\_strip\_at\_fold}, \lean{h\_fold\_e\_e}, \lean{R\_strip\_e\_e}, \lean{log\_elim\_of\_R\_strip\_general}, \lean{conjugate\_pair\_}\allowbreak\lean{strip\_AB\_free}, \lean{conjugate\_pair\_AB\_free}, \lean{conjugate\_pair\_}\allowbreak\lean{strip2\_AB\_free} \\
+\addlinespace[2pt]
+\code{ModuloPrimes}\allowbreak\code{5D.lean} (Part~4) & \S\ref{sec:trans-forcing} & \lean{dualChannel\_mobius\_}\allowbreak\lean{inversion}, \lean{dualChannel\_ratio\_u\_free}, \lean{dualChannel\_qFree\_leakage}, \lean{dualChannel\_sNegOne\_}\allowbreak\lean{qFree\_leakage} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Computational verification script ledger}
+
+Every symbolic (\code{SymPy}), exact-rational (\code{Fraction}), modular, mod-$p^6$, and high-precision \code{mpmath} ($45$--$125$ dps) assertion in Sections~\ref{sec:trans-forcing}--\ref{sec:mod-padic} is backed by one of eight deterministic Python verification scripts executed under a strict 4-CPU-thread cap with exit code~$0$ (Table~\ref{tab:verif-scripts}).
+
+\begin{table}[t]
+\centering
+\caption{Complete eight-script computational verification ledger for Paper~14 (all scripts exit~$0$ at $\le 4$ CPU threads).}
+\label{tab:verif-scripts}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}p{3.95cm}c@{\;\;}c@{\;\;}c@{\;\;}p{3.55cm}@{}}
+\toprule
+Verification script & Sec. & Pass / time & Prec. & Key verified scope \\
+\midrule
+\code{verify\_transcendental\_}\allowbreak\code{operations\_forcing\_5d.py} & \S\ref{sec:trans-forcing} & All (0.94\,s) & Exact+75\,d & 1/2/3-rank, dual wall, $(e,e)$, 5-pair census \\
+\code{verify\_pi\_pi\_unified\_}\allowbreak\code{group\_jets\_5d7d.py} & \S\ref{sec:pi-pi-jets-groups} & All (3.61\,s) & Exact+100\,d & $(\pi,\pi)$ folds, PV ODEs, $\delta_{1..3}$, 7D $\RTW$ \\
+\code{verify\_disjunction\_}\allowbreak\code{independence\_models\_5d.py} & \S\ref{sec:model-indep} & 14/14 (67.54\,s) & Exact & 14 models, 5 symmetries, $\delta_{\min}, k_{\min}$ \\
+\code{verify\_zero\_tetration\_}\allowbreak\code{euler\_trig\_5d.py} & \S\ref{sec:zero-tet-poly} & 22/22 (19.69\,s) & Exact+65\,d & $a\to 0^+$, $\qmax$, Weierstrass, 57-d $\Psi$ \\
+\code{verify\_pi\_pi\_polynomial\_}\allowbreak\code{breakdown\_5d.py} & \S\ref{sec:zero-tet-poly} & 63/63 (49.99\,s) & Exact+85\,d & $G(w)$, E1--E4, Wilson--Fermat, $D_{40}$ \\
+\code{verify\_pi\_pi\_archimedean\_}\allowbreak\code{interpolant\_5d.py} & \S\ref{sec:arch-measures} & 11/11 (9.49\,s) & Exact+100\,d & $5\times 10^{10}$ bound, Barnes-$G$, LP $\frac{2}{3}$, $\kappa_{\min}$ \\
+\code{verify\_pi\_pi\_effective\_}\allowbreak\code{measures\_5d.py} & \S\ref{sec:arch-measures} & All (4.43\,s) & Exact+125\,d & HP/W/GS/BW bounds, 17 PSLQ, LLL \\
+\code{verify\_pi\_pi\_modular\_}\allowbreak\code{nesterenko\_padic\_5d.py} & \S\ref{sec:mod-padic} & 79/79 (0.71\,s) & Exact+90\,d & $\taupipi$, Heegner-9, $p_{\mathrm{all9}} = 15073$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Consolidated open frontier problems}
+
+Paper~14 maps both sides of the transcendence frontier on $\Mfive(\tau)$ and $\Msixmod$. We conclude with four sharply delimited open problems targeting the exact barriers uncovered in Sections~\ref{sec:trans-forcing}--\ref{sec:mod-padic}.
+
+\begin{openproblem}[3-Point Schanuel ($\Sch_3$), $\AxSch(\pi)$, and individual transcendence of $\pi^\pi$; \ep{OPEN}]\label{openp:sch3-pipi}
+Theorem~\ref{thm:three-tier-dichotomy} proves that $\Tclasstot + \SfourE$ cannot decide which element of $\{\pi^\pi, \pi^{i\pi}\}$, $\{\pi^\pi, L_4^{L_4}, L_3^{L_3}\}$, $\{r_{\pi^\pi}(2, \frac{1}{2}), \allowbreak r_{\pi^\pi}(3, \frac{1}{3})\}$, or $\{\pi^\pi, \allowbreak M_{1,1/2}(\pi, \pi), \allowbreak M_{1,1/3}(\pi, \pi)\}$ is transcendental, whereas $\Sch_3$ kills all $14$ flipping models simultaneously, and Theorem~\ref{thm:group-motivic-hierarchy}(iii) reduces $\pi^\pi \notin \Qbar$ to the single-point 3-torus axiom $\AxSch(\pi): \trdeg_\Q \Q(i\pi, \ln\pi, \pi\ln\pi, -1, \pi, \pi^\pi) \ge 3$. Establish $\AxSch(\pi)$ (or even $\pi^\pi \notin \Q$, which via Gelfond--Schneider immediately closes $\{f_\bullet(-i\ln\pi), f_\bullet(-i\pi^\pi\ln\pi)\}$ unconditionally), and determine whether an arithmetic specialization theorem for iterated height-$2$ exponential motives bridges Ax's functional theorem \cite{ax1971} on $(\Ga, \Ga, \Gm)$ to $\AxSch(\pi)$.
+\end{openproblem}
+
+\begin{openproblem}[Breaking the Archimedean $\Theta = \frac{2}{3}$ deficit and the Nesterenko 1-slot barrier; \ep{OPEN}]\label{openp:arch-nesterenko}
+Theorem~\ref{thm:arch-deficit} proves that 1-variable auxiliary functions on $\Gamma(z) = (e^{iz}, e^{i\pi z})$ fall short of $\Theta > 1$ by an exact factor of~$2$ ($\Theta_{\max}^{\mathrm{C(iii),Mahler}} = \frac{2}{3} < 1$, with rational-$\pi$ gap $357.01$ vs.\ $\mu(\pi) \le 7.1032$), while Theorem~\ref{thm:nesterenko-pipi} leaves one free algebraic slot in $\trdeg_\Q \Q(\pi^\pi, E_2(\pi^{-\pi}), E_4(\pi^{-\pi}), E_6(\pi^{-\pi})) \ge 3$. Can a higher-dimensional zero-estimate engine coupling the Ramanujan differential ideal $(E_2, E_4, E_6)$ with the $\ln\pi$-free $\Psi^{(m)}_{1,q}(-i\ln\pi)$ series \eqref{eq:psi-pipi-series} push the Archimedean parameter-balance ratio past $\Theta = 1$?
+\end{openproblem}
+
+\begin{openproblem}[Interior $p$-adic Strip-2 transcendence and $9$-Heegner algebraic independence; \ep{OPEN}]\label{openp:padic-heegner}
+In Theorem~\ref{thm:padic-5d-towers}(iii), eliminate the at-most-one exceptional algebraic rank across $(1 + p\Zp) \cap \Qbar$ to prove $M_{1,q}^{(p)}(\Lmsd(E_D, 1), \Lmsd(E_D, 1)) \notin \Qbar$ individually for every $q \in (1 + p\Zp) \cap \Qbar \setminus \{1\}$ (tied to the open inhomogeneous $n = 2$ $p$-adic Baker problem). At the simultaneous $9$-Heegner split prime $p_{\mathrm{all9}} = 15073$ (Theorem~\ref{thm:heegner9-padic}(iv)), upgrade the unconditional $\Qbar$-linear independence of $\{\log_{15073} \Lmsd(E_D, 1)\}_D$ to algebraic independence of the nine $p$-adic self-powers $\{(\Lmsd(E_D, 1))^{\Lmsd(E_D, 1)}\}_D$.
+\end{openproblem}
+
+\begin{openproblem}[Elliptic collapsed-line algebraicity bounds and unconditional both-transcendental 2-rank witnesses; \ep{OPEN}]\label{openp:elliptic-collapsed}
+Replacing Baker's theorem \cite{baker1966} by Masser--W\"ustholz linear forms in elliptic logarithms/quasi-periods on the elliptic master space $\Mfive(\tau)$---where
+\[
+  R_{a,b}^{\mathrm{ell}}(u) = 1 + \frac{a + b - u}{(a + b - u) - (\zeta(u) - \zeta(a) - \zeta(b))}
+\]
+---determine the exact universal collapsed-line algebraicity bound $N(\tau)$ analogous to Theorem~\ref{thm:global-234}'s sharp $2$-vs-$3$-vs-$4$ law. On the rational slice, construct an explicit 2-rank witness for Theorem~\ref{thm:one-two-rank}(iii) in which \emph{both} $a$ and $b$ are unconditionally proved transcendental (without assuming Schanuel's Conjecture).
+\end{openproblem}
