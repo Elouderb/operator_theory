@@ -1,0 +1,114 @@
+\section{Hypergeometric Period Atlas for \texorpdfstring{$\zeta(2)$}{zeta(2)}, \texorpdfstring{$\zeta(3)$}{zeta(3)}, \texorpdfstring{$\zeta(5)$}{zeta(5)}, \texorpdfstring{$G$}{G}, and \texorpdfstring{$\gamma$}{gamma}, 5D S-Wave Measures, and Carlitz \texorpdfstring{$\zeta_C(1..7)$}{zeta\_C(1..7)}}
+\label{sec:hypergeom}
+
+The second part of this volume turns from polylogarithm arguments $|z| = 1/q < 1$ to the boundary $z = \pm 1$, where the five classical period constants $\zeta(2) = \pi^2/6$, $\zeta(3)$, $\zeta(5)$, Catalan's $G = \sum_{k=0}^\infty (-1)^k (2k+1)^{-2}$, and Euler--Mascheroni's $\gamma$ sit at the edge of convergence. Here every unconditional irrationality proof (Ap\'ery~\cite{apery1979}, Beukers~\cite{beukers1979}, Rhin--Viola~\cite{rhin-viola1996,rhin-viola2001}, Ball--Rivoal~\cite{ball-rivoal2001}, Zudilin~\cite{zudilin2001}, Rivoal--Zudilin~\cite{rivoal-zudilin2003}) is powered by a finite \emph{hypergeometric permutation group} acting on Euler--Beukers multiple integrals and saving prime divisors via the $\Phi$-function denominator cancellation. In this section we synthesize our complete $120$-digit hypergeometric atlas for these five constants, prove the exact Sondow--Siegel ceiling on $\gamma$ and Nikishin's $O(n)$ height restoration vs.\ Nesterenko's $\dim \ge 3$ wall, place $(\gamma,\gamma)$ and $(G,G)$ inside Paper~13's 4th Pole-Free S-Wave Phase with zero-black-box $\kappa = 1$ independent-denominator measures on $\{\theta, e^\theta\}$, and chart the exact Chang--Yu $(q,p)$-divisibility atlas for Carlitz $\zetaC(1..7)$ alongside Thakur's $\gamma_C$.
+
+\subsection{The Rhin--Viola, Ball--Rivoal, Zudilin, and Sondow--Siegel period atlas}
+
+\begin{theorem}[Hypergeometric period atlas for $\zeta(2), \zeta(3), \zeta(5), G, \gamma$ and exact Sondow--Siegel $\gamma$ ceiling; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}~\cite{rhin-viola1996,rhin-viola2001,ball-rivoal2001,zudilin2001,rivoal-zudilin2003,sondow2005,aptekarev2009,rivoal2012}, Checks \code{1.1a--1.5c}]
+\label{thm:rv-atlas}
+Evaluating the canonical Euler--Beukers and Ball--Rivoal--Zudilin hypergeometric families to $120$ decimal digits certifies the following exact arithmetic exponents $\Theta$ and sharp obstructions across all five targets:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{($\zeta(2)$ via $K_5$ / $S_5$, order $120$):} The Rhin--Viola~\cite{rhin-viola1996} $S_5$ group action on $I_2(h,i,j,k,l) = \iint_{[0,1]^2} \frac{x^h(1-x)^i y^k(1-y)^j}{(1-xy)^{i+j-l+1}}\,dx\,dy$ attains $\Theta = 1.611171\ldots > 1$ (effective measure $\mu(\zeta(2)) \le 5.446527$, Check~\code{1.1a}, residual $1.05 \times 10^{-121}$).
+\item \emph{($\zeta(3)$ via $W(D_5)$, order $1920$):} The $16$-weight Rhin--Viola~\cite{rhin-viola2001} $W(D_5)$ action on the Beukers triple integral $\iiint_{[0,1]^3} \cdots$ gives exact invariance across all $16$ weights (\code{cmp\_err = 0.0}, residual $1.69 \times 10^{-121}$, Check~\code{1.2a}), cutting the irrationality measure to $\mu(\zeta(3)) \le 5.5139$.
+\item \emph{(Odd zeta values --- Ball--Rivoal vs.\ Zudilin):} In the Ball--Rivoal~\cite{ball-rivoal2001} very-well-poised ${}_{a+2}F_{a+1}$ sweep, $a = 9$ hits the celebrated near-miss $\Theta(a=9) = 0.995756\ldots < 1$, whereas $a = 11$ crosses cleanly to $\Theta(a=11) = 1.140540\ldots > 1$; Zudilin's~\cite{zudilin2001} optimized asymmetric weight-shift achieves $\Theta = 1.005882\ldots > 1$ on the quartet $\{\zeta(5), \zeta(7), \zeta(9), \zeta(11)\}$ (Check~\code{1.4b}).
+\item \emph{(Catalan $G$ family --- Rivoal--Zudilin $a = 15$):} While bare alternating well-poised pure-$G$ forms vanish identically at odd weights ($A_1 = A_3 = 0$, $B_{\mathrm{den}} = D_{2n-1}^2$, residual $3.87 \times 10^{-121}$) and fall short of $1$, Rivoal--Zudilin's~\cite{rivoal-zudilin2003} $a = 15$ $7$-tuple crossing attains $\Theta = 1.036663\ldots > 1$ (proving at least one of seven odd-index Catalan $L$-values $L(2k, \chi_{-4})$ is irrational; Check~\code{1.3c}). See Section~\ref{sec:catalan-zeta5} for the full pure-$G$ and pure-$\zeta(5)$ group hunt and recalibration!
+\item \emph{(Euler--Mascheroni $\gamma$ --- Aptekarev--Rivoal $\Theta = 0$ vs.\ Sondow--Siegel ceiling $\ln\psi_\gamma = 0.433085\ldots$):} In the Aptekarev--Rivoal~\cite{aptekarev2009,rivoal2012} rational approximations $B_n/A_n \to \gamma$ (certified at $n = 60$: $|B_{60}/A_{60} - \gamma| = 1.86 \times 10^{-13}$), the $n!$ numerator growth forces $\Theta = 0$ (matching the Gevrey-$1$ Stokes-Multiplier Wall of Theorem~\ref{thm:stokes-wall}). For Sondow's~\cite{sondow2005} double-integral kernel $\iint_{[0,1]^2} \frac{P_n(x,y)}{-\ln(xy)}\,dx\,dy$, solving the exact Karush--Kuhn--Tucker saddle problem (\code{KKT err = 0.0}, Check~\code{1.5c}) yields the sharp \emph{Sondow--Siegel ceiling}
+\begin{equation}
+\label{eq:sondow-siegel-gamma}
+\Thmax^{\mathrm{Sondow}}(\gamma) \;=\; \ln\psi_\gamma \;=\; 0.43308527\ldots \;<\; 1,
+\end{equation}
+sealing all symmetric $2$D Sondow--Beukers integrals against $\gamma \notin \Q$!
+\end{enumerate}
+\end{theorem}
+
+\subsection{Nikishin \texorpdfstring{$O(n)$}{O(n)} height restoration vs.\ Nesterenko's \texorpdfstring{$\dim \ge 3$}{dim >= 3} wall}
+
+\begin{theorem}[Exact Pad\'e height blowup on $(1, \Li_2, \Li_3)$, complete Nikishin $O(n)$ restoration, and Charnes--Cooper LP wall; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}, Checks \code{2.1--2.4}]
+\label{thm:nikishin-collapse}
+Consider simultaneous Pad\'e approximation to polylogarithms at $z = \infty$ (i.e., $w = 1/z = 0$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Missing-$\Li_1$ $O(n^2)$ height collapse):} Exact rational arithmetic (\code{Fraction}) for Type-I ($n = 2..8$) and Type-II ($n = 2..6$) Pad\'e approximants to the incomplete system $(1, \Li_2, \Li_3)$ (omitting $\Li_1$) is $100\%$ perfect yet suffers quadratic logarithmic height growth $\ln H_p = \Theta(n^2)$, collapsing $\Theta = 0$ (Check~\code{2.1}).
+\item \emph{(Complete Nikishin $O(n)$ height restoration):} Restoring $\Li_1$ to form the complete Nikishin system~\cite{nikishin1980} $(1, \Li_1, \Li_2, \Li_3)$ with the boundary vanishing condition $P_1(1) = 0$ immediately collapses the height growth back to strictly linear $\frac{1}{n}\ln H_p \in [6.49, 7.34]$ (Check~\code{2.2}).
+\item \emph{(Nesterenko $\dim \ge 3$ LP wall):} Solving all $6/6$ Charnes--Cooper linear programs (\code{max err = 1.11e-16}, Checks~\code{2.3--2.4}) for Nesterenko's linear-independence criterion~\cite{nesterenko1985} on the Nikishin tuple $(1, \zeta(2), \zeta(3), \zeta(5))$ confirms that the simultaneous $\Theta_{\mathrm{Nest}}$ exponent remains strictly below the threshold needed to isolate $\zeta(5)$ individually (see Theorem~\ref{thm:vasilyev-nesterenko} in Section~\ref{sec:catalan-zeta5}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Diagonal 3-tier phase diagram of \texorpdfstring{$\Mfive$}{M5} and zero-black-box \texorpdfstring{$\kappa = 1$}{kappa = 1} measures}
+
+On the Construction-A ($s = +1$) diagonal $(a, a) \subset \Mfive$ ($a > 0$), Paper~13's Strip-1 and Strip-2 collapse maps are
+\begin{equation}
+\label{eq:diag-collapse}
+\begin{aligned}
+R_{a,a}^{(1)}(y) &\;=\; 1 + \frac{2a - y}{(2a - y) + \ln(y/a^2)}, \qquad K_2(a,a) \;=\; a^a e^{-a^2}, \\
+R_{a,a}^{(2)}(y) &\;=\; 2 + \frac{a^2 - y}{(a^2 - y) + \ln(y/a^a)}.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Exact 3-tier diagonal phase partition of $\Mfive$, placement of $(\gamma,\gamma)$ and $(G,G)$ in the 4th Pole-Free S-Wave Phase, and $\theta$-free conjugate-pair disjunctions; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}~\cite{hermite1873,lindemann1882}, Checks \code{3.1a--3.1c}]
+\label{thm:5d-gamma-g-swave}
+The positive diagonal $a \in \Rpos$ of $\Mfive$ partitions strictly along $a = 1$ and $a = 2$ as follows:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Exact phase boundaries at $a = 1$ and $a = 2$):} Because $K_2(a,a) - e^{-1} = e^{-1}(e^{a\ln a - a^2 + 1} - 1)$ changes sign uniquely at $a = 1$ (since $f(a) = a\ln a - a^2 + 1$ has $f(1) = 0$ and $f'(a) = \ln a + 1 - 2a < 0$ on $\Rpos \setminus \{1\}$) while the Strip-2 fold inequality $a^2 < a^a \iff (a-2)\ln a > 0$ holds precisely on $(0,1) \cup (2,\infty)$, $\Rpos$ divides into three exact diagonal phases:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Sub-Unit Phase ($0 < a < 1$):} Strip-1 Regime~II (zero folds) $\times$ \emph{Strip-2 4th Pole-Free S-Wave Phase} ($K_2 > e^{-1}$, zero poles AND two real Strip-2 folds $y_2^\pm$)---containing \emph{both} $(\gamma,\gamma)$ ($K_2 = 0.521847$, $y_2^- = 0.118238$, $y_2^+ = 1.609229$) and $(G,G)$ ($K_2 = 0.398761$, $y_2^- = 0.558639$, $y_2^+ = 1.342922$)!
+\item \emph{Intermediate Phase ($1 < a < 2$):} Strip-1 Regime~II $\times$ Strip-2 Two-Pole Phase ($K_2 < e^{-1}$, zero folds)---containing $(\zeta(3), \zeta(3))$, $(1+\gamma, 1+\gamma)$, and $(e^\gamma, e^\gamma)$.
+\item \emph{Super-2 Phase ($a > 2$):} Strip-1 Regime~I Fold-Overhang $\times$ Strip-2 Two-Pole Fold-Overhang (two real folds and forbidden rank gaps on both strips)---containing $(e^G, e^G)$ and $(e^{\zeta(3)}, e^{\zeta(3)})$.
+\end{itemize}
+\item \emph{(Unconditional $\theta$-free S-wave and fold conjugate-pair disjunctions):} Evaluating $R_{\theta,\theta}^{(2)}$ at $y_1 = e^\theta > y_2^+$ for $\theta \in \{\gamma, G\}$ produces a unique Strip-2 conjugate partner $y^*(\theta) \in (\theta^\theta, y_2^+)$ obeying the $\theta$-free exponential identity
+\begin{equation}
+\label{eq:theta-free-conj}
+\frac{y_1}{y^*} \;=\; \exp\!\Bigl(\frac{\reff - 3}{\reff - 2}\,(y_1 - y^*)\Bigr)
+\end{equation}
+(certified to $4.51 \times 10^{-131}$ in Check~\code{3.1b}: $y^*(\gamma) = 1.466717675\ldots$, $\reff = 4.623839\ldots$; $y^*(G) = 1.042814436\ldots$, $\reff = 3.854892\ldots$; and for Strip-1 at $e^{\zeta(3)}$: $y^* = 14.258357\ldots$, $\reff = 2.034447\ldots$, err $6.45 \times 10^{-129}$). By Hermite--Lindemann~\cite{hermite1873,lindemann1882}, in every triple $\{e^\gamma, y^*(\gamma), \reff\}$, $\{e^G, y^*(G), \reff\}$, $\{(e^{\zeta(3)})^{e^{\zeta(3)}}, y^*, \reff\}$, and every direct pair $\{\gamma, e^\gamma\}$, $\{G, e^G\}$, $\{\zeta(3), e^{\zeta(3)}\}$, at least one coordinate is unconditionally transcendental!
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Zero-black-box $\kappa = 1$ independent-denominator simultaneous rational measures on $\{\theta, e^\theta\}$ and 150-dps PSLQ null census; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}~\cite{waldschmidt1993,waldschmidt2000} + \ep{NUMERICAL}, Checks \code{3.2a--3.3}]
+\label{thm:kappa1-measures}
+Let $P_n(x) := \sum_{k=0}^n \binom{n}{k}\frac{(2n-k)!}{n!} x^k \in \Z[x]$, $A_n(x) := P_n(-x)$, and $B_n(x) := P_n(x)$, so that $(-1)^n\frac{1}{n!}\int_0^x t^n(x-t)^n e^t\,dt = A_n(x) e^x - B_n(x)$. Then the following hold:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Exact $2 \times 2$ Hermite determinant):} For every $n \ge 1$,
+\begin{equation}
+\label{eq:hermite-2x2-det}
+A_n(x)\, B_{n+1}(x) - A_{n+1}(x)\, B_n(x) \;=\; 2(-1)^n\, x^{2n+1}
+\end{equation}
+(certified symbolically for $n = 1..6$ and to $10^{-110}$ in Check~\code{3.2a}).
+\item \emph{(Zero-black-box $\kappa = 1$ independent-denominator measures):} Because the second denominator $q_2$ enters only linearly in $L_m := q_2 q_1^m(A_m(p_1/q_1)\frac{p_2}{q_2} - B_m(p_1/q_1)) \in \Z \setminus \{0\}$, for \emph{every} integer $Q \ge 2$ and \emph{all} rationals $p_1/q_1, p_2/q_2 \in \Q$ with \emph{independent} denominators $1 \le q_1, q_2 \le Q$:
+\begin{align}
+\max\!\Bigl(\Bigl|\gamma - \frac{p_1}{q_1}\Bigr|,\; \Bigl|e^\gamma - \frac{p_2}{q_2}\Bigr|\Bigr) &\;>\; \exp(-7\, Q\ln Q) \quad (Q \ge 10:\; 1.5;\; \text{asymp.\ } 0.461), \label{eq:meas-gamma}\\
+\max\!\Bigl(\Bigl|G - \frac{p_1}{q_1}\Bigr|,\; \Bigl|e^G - \frac{p_2}{q_2}\Bigr|\Bigr) &\;>\; \exp(-10\, Q\ln Q) \quad (Q \ge 10:\; 2.7;\; \text{asymp.\ } 1.153), \label{eq:meas-G}\\
+\max\!\Bigl(\Bigl|\zeta(3) - \frac{p_1}{q_1}\Bigr|,\; \Bigl|e^{\zeta(3)} - \frac{p_2}{q_2}\Bigr|\Bigr) &\;>\; \exp(-13\, Q\ln Q) \quad (Q \ge 10:\; 3.8;\; \text{asymp.\ } 1.981), \label{eq:meas-z3}
+\end{align}
+and identically for the 5D triples $\{\theta, e^\theta, \reff(e^\theta; \theta, \theta)\}$ (Check~\code{3.2b}). Moreover, by Waldschmidt~\cite{waldschmidt1993,waldschmidt2000} and Paper~14's zero-multiplicity-loss lemma~\cite{louderback-paper14}, for all nonzero $P_1, P_2 \in \Z[X]$ of degree $\le D$ and height $\le H$ ($\widetilde{h} = \ln H + \frac{1}{2}\ln(D+1)$),
+\[
+\max\bigl(|P_1(\theta)|,\; |P_2(e^\theta)|\bigr) \;>\; \exp\!\bigl(-C_{\mathrm{W},\theta}\, D^6 \widetilde{h}(\widetilde{h}+\ln D)\ln(eD\widetilde{h})\bigr)
+\qquad (\theta \in \{\gamma, G, \zeta(3)\}).
+\]
+\item \emph{(150-dps PSLQ null census):} All $12/12$ targeted $150$-digit PSLQ searches (\code{tol = 1e-135}, \code{maxcoeff = 10\^{}12}) across $\{1,\zeta(2),\zeta(3)\}$, $\{1,\zeta(3),\zeta(5)\}$, $\{1,G,\pi,\pi^2\}$, $\{1,\gamma,e^\gamma\}$, $\{1,\gamma,G,\zeta(3),\zeta(5)\}$, $\{1,G,\pi\ln 2,\zeta(3)\}$, and the 9-constant classical basis $\{1,\gamma,e^\gamma,G,\zeta(3),\zeta(5),\pi,e,\ln\pi\}$ return \ep{NULL} (Check~\code{3.3}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Carlitz \texorpdfstring{$\zetaC(1..7)$}{zeta\_C(1..7)} exact engine, Chang--Yu atlas, and Thakur's \texorpdfstring{$\gamma_C$}{gamma\_C}}
+
+\begin{theorem}[Two-line Carlitz power-sum generating function, Chang--Yu $(q,p)$ atlas, and Thakur $\gamma_C$; \ep{PROVED (unconditional)} + \ep{CITED}~\cite{chang-yu2007,yu1991,abp2004,papanikolas2008,thakur2004,cpty2009} + \ep{OPEN}, Checks \code{4.1--4.3}]
+\label{thm:carlitz-zeta-changyu}
+Over $A = \Fq[T]$ with Carlitz factorials $D_d, L_d$ and fundamental period $\pitilde$, the following hold:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Exact two-line generating function for degree-$d$ power sums):} Setting $P_d(u) := \prod_{a \in A_+,\, \deg a = d}(1 - u/a) = 1 - \sum_{j=0}^d \frac{(-1)^{d-j}}{D_j L_{d-j}^{q^j}} u^{q^j}$, characteristic-$p$ differentiation annihilates every $j \ge 1$ term, yielding for all $d \ge 0$ the closed generating function
+\begin{equation}
+\label{eq:carlitz-sd-gf}
+\sum_{s=1}^{\infty} S_d(s)\, u^{s-1} \;=\; -\frac{P_d'(u)}{P_d(u)} \;=\; \frac{(-1)^d / L_d}{\displaystyle 1 - \sum_{j=0}^{d} \frac{(-1)^{d-j}}{D_j L_{d-j}^{q^j}}\, u^{q^j}}
+\end{equation}
+(computing $\zetaC(1..7)$ to $O(T^{-60})$ in milliseconds and cross-checked against brute-force monic summation in Check~\code{4.1}).
+\item \emph{(Chang--Yu $(q,p)$-divisibility atlas):} By Chang--Yu~\cite{chang-yu2007}, the transcendence degree $\trdeg_{\kbar}\kbar(\pitilde, \zetaC(s_1), \dots, \zetaC(s_m))$ equals $1$ plus the number of distinct $p$-free parts of those $s_j$ not divisible by $q-1$. Certified mod $T^{-60}$ in Checks~\code{4.2--4.3}:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item $q = 2$: $\trdeg = 1$ (since $q-1 = 1$ collapses all $\zetaC(s)$ to $k\cdot\pitilde^s$);
+\item $q = 3$: $\trdeg(\pitilde, \zetaC(1..7)) = 4$ with basis $\{\pitilde, \zetaC(1), \zetaC(5), \zetaC(7)\}$;
+\item $q = 5$: $\trdeg(\pitilde, \zetaC(1..7)) = 6$ with Frobenius collapse $\zetaC(5) = \zetaC(1)^5$;
+\item \emph{$q = 7$: $\trdeg_{\kbar}\kbar(\pitilde, \zetaC(1..5)) = 6$} (zero relations among $\pitilde, \zetaC(1), \dots, \zetaC(5)$, while $\zetaC(6) = -\pitilde^6/(T^7-T)$ and $\zetaC(7) = \zetaC(1)^7$);
+\item \emph{$q = 11$: $\trdeg_{\kbar}\kbar(\pitilde, \zetaC(1..7)) = 8$} (zero relations across all $s = 1..7$!).
+\end{itemize}
+\item \emph{(Thakur's geometric vs.\ arithmetic $\gamma_C$):} Thakur's geometric Euler--Mascheroni constant satisfies $\gamma_C^{\mathrm{geom}} = \sum_{a \in A_+} a^{-1} = \zetaC(1) = \logC(1)$ (verified mod $T^{-60}$ for $q = 3, 5, 7$), hence $\gamma_C^{\mathrm{geom}} \notin \kbar$ for all $q \ge 2$ and is algebraically independent of $\pitilde$ for all $q \ge 3$ (and of $\zetaC(3), \zetaC(5)$ at $q = 7$!). By contrast, Thakur's arithmetic $\gamma_C^{\mathrm{arith}}$ and Goss's derivative $\zetaC'(0)$ do not yet realize as periods of a single Frobenius $t$-motive and remain genuinely \ep{OPEN} (even though arithmetic gamma values $\Gamma_{\mathrm{arith}}(r)$ for $r \in \Q \setminus \Z$ are unconditionally transcendental by~\cite{abp2004,cpty2009}).
+\end{enumerate}
+\end{theorem}

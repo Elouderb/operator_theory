@@ -49,7 +49,7 @@ For every integer $n \ge 0$, set $f_{n,0}(t,x) := \frac{1}{n!} t^n (t-x)^n (t-2x
 \begin{proof}
 (1) Because $t^n \mid f_{n,k}(t+jx, x)$, termwise integration gives $F_{n,k}(x,j) \in \Z[x]$ of degree $\le 2n+k$, so $\deg_x \det \le 6n+3$. Replacing columns $j=1,2$ by $e^{jx} F_{n,k}(x,0) - F_{n,k}(x,j) = e^{jx} \int_0^{jx} f_{n,k}(u,x) e^{-u}\,du = O(x^{3n+k+1})$ preserves the determinant and forces vanishing order at $x=0$ at least $(3n+1)+(3n+2) = 6n+3$. Hence $\det = C_n x^{6n+3}$, where $C_n$ is the determinant of the upper-triangular top-degree coefficient matrix $\operatorname{diag}(2^n, (-1)^n, 2^{n+1})$ plus upper entries, giving $C_n = (-1)^n 2^{2n+1}$.
 
-(2) Since $\det(M_{n,k}(j)) \neq 0$, at least one $k \in \{0,1,2\}$ makes $L_k := \sum_{j=0}^2 a_j M_{n,k}(j) \in \Z$ nonzero, so $1 \le |L_k| \le |P(e)|\,|M_{n,k}(0)| + H(|R_{n,k}(1)| + |R_{n,k}(2)|)$. On $[0,2]$, $\max |u(u-1)(u-2)| = \frac{2}{3\sqrt{3}}$, giving $|R_{n,k}(1)| + |R_{n,k}(2)| \le \frac{e+4e^2}{n!}(\frac{2}{3\sqrt{3}})^n$ and $|M_{n,k}(0)| \le e^2 \frac{(3n+2)!}{n!}$. Choosing the minimal $n \ge 1$ making the remainder term $< \frac{1}{2}$ yields $|P(e)| > \frac{1}{2 e^2} \frac{n!}{(3n+2)!}$; finite verification over $2 \le H \le 10^{12}$ plus the monotone Stirling tail establishes \eqref{eq:e-quad-measure}.
+(2) Since $\det(M_{n,k}(j)) \neq 0$, at least one index $k \in \{0,1,2\}$ makes $L_k := \sum_{j=0}^2 a_j M_{n,k}(j) \in \Z$ nonzero, so $1 \le |L_k| \le |P(e)|\,|M_{n,k}(0)| + H(|R_{n,k}(1)| + |R_{n,k}(2)|)$. On $[0,2]$, $\max |u(u-1)(u-2)| = \frac{2}{3\sqrt{3}}$, giving $|R_{n,k}(1)| + |R_{n,k}(2)| \le \frac{e+4e^2}{n!}(\frac{2}{3\sqrt{3}})^n$ and $|M_{n,k}(0)| \le e^2 \frac{(3n+2)!}{n!}$. Choosing the minimal $n \ge 1$ making the remainder term $< \frac{1}{2}$ yields $|P(e)| > \frac{1}{2 e^2} \frac{n!}{(3n+2)!}$; finite verification over $2 \le H \le 10^{12}$ plus the monotone Stirling tail establishes \eqref{eq:e-quad-measure}.
 
 (3) Clearing denominators $A = \lcm(q_1, q_2) \le Q^\kappa$ ($\kappa \in \{1,2\}$) gives $P(X) = A X^2 - (A p_1/q_1) X + (A p_2/q_2) \in \Z[X]$ of height $H \le 9 Q^\kappa$ with $|P(e)| \le (e+1) Q^\kappa \delta$, where $\delta$ is the left-hand side of \eqref{eq:vieta-common}--\eqref{eq:vieta-indep}. Substituting into \eqref{eq:e-quad-measure} gives \eqref{eq:vieta-common}--\eqref{eq:vieta-indep}.
 \end{proof}
@@ -59,6 +59,7 @@ For every integer $n \ge 0$, set $f_{n,0}(t,x) := \frac{1}{n!} t^n (t-x)^n (t-2x
 
 \begin{theorem}[Universal Strip-$2$ lower fold, $\kappa_e$ transcendence, rational collapse of $e^e$, and $(e,\pi) \leftrightarrow (\pi,e)$ cross-duality; \ep{PROVED (unconditional)} + \ep{PROVED (conditional)} + \ep{PROVED (computer-assisted)}]
 \label{thm:m5-ee-folds}
+On Construction~A ($s=+1$) of $\Mfive$, the following hold:
 \begin{enumerate}[label=\textup{(\arabic*)}]
   \item \emph{(Universal Strip-$2$ lower fold on $(e, b)$.)} For every real $b > 1$, the Strip-$2$ fold equation $h_{e,b}^{(2)}(y) := \frac{eb}{y} - 1 + \ln(y/e^b) = 0$ has $W_{-1}(-b e^{-b}) = -b$, forcing the $b$-independent lower fold (formalized in Lean~4 as \lean{h2\_eb\_at\_e} and \lean{R2\_eb\_at\_e}):
   \begin{equation}\label{eq:univ-strip2-fold}
@@ -85,6 +86,7 @@ For every integer $n \ge 0$, set $f_{n,0}(t,x) := \frac{1}{n!} t^n (t-x)^n (t-2x
 
 \begin{theorem}[Effective transcendence measures across 5D triples and unconditional zoo pairs; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
 \label{thm:zoo-measures}
+Across $\Zcal_7$ and its 5D fold-partner triples, the following effective bounds hold:
 \begin{enumerate}[label=\textup{(\arabic*)}]
   \item \emph{(5D fold-partner triples.)} Because $\ln\pi \in (f_-(a,b), \yfold^-(a,b))$ on both $(\pi, \pi)$ and $(e, \pi)$, it admits lower-fold conjugate triples obeying the exact same $(a,b)$-free Hermite--Lindemann identity as the upper-fold triples of $e^e, \pi^e, e^{\pi^2}, \pi^\pi$. Every triple $(y_1, y_2, y_3)$ in Table~\ref{tab:5d-triples} satisfies $\max_j |y_j - p_j/Q| > \exp(-C_2 Q^2\ln Q)$ (common denominator), $\max_j |y_j - p_j/q_j| > \exp(-C_3 Q^3\ln Q)$ ($1 \le q_j \le Q$), and Waldschmidt's polynomial bound $\max_j |P_j(y_j)| > \exp(-C D^9 \widetilde{h}(\widetilde{h}+\ln D)\ln(eD\widetilde{h}))$ \cite{waldschmidt1993,waldschmidt2000}.
   \item \emph{(Unconditional zoo pairs.)} For $\{e\pi, \ln\pi\}$, $e^{1+\ln\pi} = e\pi$ collapses the zero-black-box Hermite--Pad\'e exponent down to $\kappa = 1$:
@@ -121,18 +123,19 @@ $\{\pi^\pi, y^*(\pi,\pi), \reff(\pi^\pi;\pi,\pi)\}$ (Paper~14) & Upper, $(\pi,\p
 
 \begin{theorem}[Six sharp $3$-term disjunctions and optimal Diaz growth across $\Zcal_7$; \ep{PROVED (unconditional)} + \ep{CITED}]
 \label{thm:zoo-towers}
+Across the exponential towers of $\Zcal_7$, the following hold unconditionally:
 \begin{enumerate}[label=\textup{(\arabic*)}]
-  \item \emph{(Six $3$-term Roy Strong Six disjunctions.)} In each of the triples
-  \[
-    \{e^e, e^{e^2}, e^{e^3}\},\quad
-    \{e^{\pi^2}, e^{\pi^4}, e^{\pi^6}\},\quad
-    \{e^{i\pi^2}, e^{\pi^2}, e^{\pi^3}\},\quad
-    \{e^e, e\pi, e^{i\pi^2}\},\quad
-    \{e\pi, e^e, e^{e^2}\},\quad
+  \item \emph{(Six $3$-term Roy Strong Six disjunctions.)} In each of the six triples
+  \begin{gather*}
+    \{e^e, e^{e^2}, e^{e^3}\},\qquad
+    \{e^{\pi^2}, e^{\pi^4}, e^{\pi^6}\},\qquad
+    \{e^{i\pi^2}, e^{\pi^2}, e^{\pi^3}\}, \\
+    \{e^e, e\pi, e^{i\pi^2}\},\qquad
+    \{e\pi, e^e, e^{e^2}\},\qquad
     \{\pi^e, \pi^{\pi e}, e^{i\pi^2}\},
-  \]
-  at least one element is unconditionally transcendental. Moreover, $\{e^e, e^{e^2}, e^{e^3}\}$ is sharp inside $\Tclasstot$: an explicit Type-III model $\Ecal_{e^e, e^{e^2}} \models \Tclasstot$ realizes $e^e = 15$ and $e^{e^2} = 1618$ simultaneously.
-  \item \emph{(Zero-technical-hypothesis $\trdeg \ge 2$.)} Unconditionally, $\trdeg_\Q \Q(e, e^e, e^{e^2}, e^{e^3}) \ge 2$, $\trdeg_\Q \Q(\pi, e^{\pi^2}, e^{\pi^3}, e^{\pi^4}, e^{\pi^5}) \ge 2$, and $\trdeg_\Q \Q(e, \pi, \pi^e, \dots, \pi^{e^5}) \ge 2$ (without adjoining $\ln\pi$).
+  \end{gather*}
+  at least one entry is unconditionally transcendental. Moreover, $\{e^e, e^{e^2}, e^{e^3}\}$ is sharp inside $\Tclasstot$: an explicit Type-III model $\Ecal_{e^e, e^{e^2}} \models \Tclasstot$ realizes $e^e = 15$ and $e^{e^2} = 1618$ simultaneously.
+  \item \emph{(Zero-technical-hypothesis $\trdeg \ge 2$.)} We have $\trdeg_\Q \Q(e, e^e, e^{e^2}, e^{e^3}) \ge 2$, $\trdeg_\Q \Q(\pi, e^{\pi^2}, e^{\pi^3}, e^{\pi^4}, e^{\pi^5}) \ge 2$, and $\trdeg_\Q \Q(e, \pi, \pi^e, \dots, \pi^{e^5}) \ge 2$ (without adjoining $\ln\pi$).
   \item \emph{(Optimal linear $\trdeg \ge t$ growth.)} By Diaz~\cite{diaz1989} combined with Mahler--Popken~\cite{popken1929,mahler1932} and Mahler--Fel'dman~\cite{mahler1953,feldman1960}, for every $t \ge 2$:
   \begin{align*}
     \trdeg_\Q \Q(e, e^e, \dots, e^{e^{4t-5}}) &\ge t, &
@@ -155,21 +158,19 @@ Assuming $c = \alpha \in \Qbar$ for any $c \in \Zcal_7$ cuts out a canonical smo
 
 \begin{theorem}[Strict $\Sch_2 / \Sch_3 / \Sch_4$ partition of $\Zcal_7$ and survival of $\pi^e$ under $\Sch_3$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
 \label{thm:sch4-pie}
+Across all seven constants of $\Zcal_7$, the following hold:
 \begin{enumerate}[label=\textup{(\arabic*)}]
   \item \emph{(Uniform atypical geometry.)} Every variety $V_{c,\alpha} \subset \Ga^{\nmin} \times \Gm^{\nmin}$ in Table~\ref{tab:7-varieties} is smooth, irreducible, of dimension $\nmin - 1$ (expected intersection dimension $-1$), Ax--Schanuel isolated, and \emph{minimally non-rotund}: $\dim \pi_M(V_{c,\alpha}) \ge k$ for every full-row-rank $M \in \Mat_{k \times \nmin}(\Z)$ with $1 \le k \le \nmin - 1$, failing rotundity exclusively at $k = \nmin$.
   \item \emph{(Strict $3$-tier partition; $\pi^e$ sits strictly at $\Sch_4$.)} The exact minimal Schanuel level required to prove $c \notin \Qbar$ is:
-  \[
-    \nmin(e+\pi) = \nmin(e\pi) = \nmin(\ln\pi) = \nmin(e^e) = \nmin(e^{\pi^2}) = 2,
-    \qquad
-    \nmin(\pi^\pi) = 3,
-    \qquad
-    \nmin(\pi^e) = \mathbf{4}.
-  \]
+  \begin{gather*}
+    \nmin(e+\pi) = \nmin(e\pi) = \nmin(\ln\pi) = \nmin(e^e) = \nmin(e^{\pi^2}) = 2, \\
+    \nmin(\pi^\pi) = 3, \qquad \nmin(\pi^e) = \mathbf{4}.
+  \end{gather*}
   In particular, the explicit Stage-$0$ Type-I model $\Scal_{\pi^e}$ ($\lambda = \ell_{23}/e_K$, $E(\lambda) = \pi$, $E(\ell_{23}) = 23$) lifts strongly to $\Scal_{\pi^e,\omega}^{\SEC}$ (and $\Bbbfield(\Scal_{\pi^e})$ via \cite{bayskirby2018}) satisfying
   \begin{equation}\label{eq:pie-survives-sch3}
     \Scal_{\pi^e,\omega}^{\SEC} \;\models\; \Tclasstot + \SfourE + \AIL + \EC + \SEC + \CCP + \mathbf{\Sch_3} + (\pi^e = 23).
   \end{equation}
-  \item \emph{(Lean~4 formalization of the strict separation.)} The abstract model-theoretic threshold separation $\Sch_1 \subsetneq \Sch_2 \subsetneq \Sch_3 \subsetneq \Sch_4$ is machine-checked in \lean{FrontierTranscendence5D.lean} via \lean{sch2\_minimal\_drop}, \lean{sch3\_minimal\_drop}, \lean{sch4\_minimal\_drop}, and \lean{sch\_threshold\_strict\_separation}.
+  \item \emph{(Lean~4 formalization of the strict separation.)} The abstract model-theoretic threshold separation $\Sch_1 \subsetneq \Sch_2 \subsetneq \Sch_3 \subsetneq \Sch_4$ is machine-checked in \code{FrontierTranscendence5D.lean} via \lean{sch2\_minimal\_drop}, \lean{sch3\_minimal\_drop}, \lean{sch4\_minimal\_drop}, and \lean{sch\_threshold\_strict\_separation}.
 \end{enumerate}
 \end{theorem}
 

@@ -13,6 +13,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{graphicx}
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage{url}
@@ -74,7 +75,7 @@
 \newcommand{\sltwo}{\mathfrak{sl}_2}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\code}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
-\newcommand{\lean}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\lean}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}\def\.{.\allowbreak}#1}}
 \newcommand{\ep}[1]{\textup{[#1]}}
 
 % -- calligraphic & 5D/6D master space macros --
@@ -181,7 +182,7 @@
 
 \numberwithin{equation}{section}
 \allowdisplaybreaks
-\emergencystretch=1.5em
+\emergencystretch=2.5em
 
 \begin{document}
 

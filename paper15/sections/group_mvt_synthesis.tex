@@ -1,0 +1,159 @@
+% ============================================================================
+% Section 8 (Part II): Group-Theoretic Anatomy, MVT Synthesis, and Scorecard
+% Source: theorems/group_theory_mvt_synthesis_5d.md (18/18 checks PASS)
+%         cross-recalibrated with catalan_g_zeta5_group_hunt_5d.md (Paper 16)
+% ============================================================================
+
+\section{Group-Theoretic Anatomy, Minimum-Viable Theorems, and the Master Closure Synthesis}
+\label{sec:group-mvt}
+
+We now synthesize all barriers of Sections~\ref{sec:schanuel-3pt}--\ref{sec:adelic-bost} together with the positive $E$-function, modular/Shimura, and hypergeometric group audits of companion Paper~16~\cite{louderback-paper16} across all ten canonical open classical constants
+\[
+  \Zcal_{10}^{\mathrm{open}} := \bigl\{\, e^{\pi^2},\; e+\pi,\; e\pi,\; \ln\pi,\; e^e,\; \pi^\pi,\; \pi^e,\; \zeta(5),\; G,\; \gamma \,\bigr\},
+\]
+anchored against $e^\pi$ \cite{gelfond1934,nesterenko1996} and $\zeta(3)$ \cite{apery1979,rhinviola2001} ($18/18$ verified checks, $130$-dps certifications).
+
+\subsection{The Four-Group Anatomy and Analytic--Algebraic Duality}
+\label{subsec:4group-duality}
+
+Every constant $c \in \Zcal_{10}^{\mathrm{open}} \cup \{e^\pi, \zeta(3)\}$ carries the four-group signature
+\[
+  \bigl(G_{\mathrm{amb}},\; (G_{\mathrm{diff}}, \Scal_\infty),\; \Grv,\; \Mfive\text{-Phase}\bigr)
+\]
+displayed in Table~\ref{tab:4group-atlas}: the ambient exponential or motivic group, the finite-point differential Galois group paired with its irregular Stokes group $\Scal_\infty$, the Rhin--Viola birational permutation group $\Grv$, and the 5D Master Space $\Mfive$ collapse phase.
+
+\begin{table}[ht]
+\centering
+\caption{Four-Group Anatomy across all $12$ constants ($10$ open $+$ $2$ proved anchors; Section~\ref{sec:group-mvt}).}
+\label{tab:4group-atlas}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Constant & Ambient $G_{\mathrm{amb}}$ & $(G_{\mathrm{diff}}, \Scal_\infty)$ & $\Grv$ & 5D $\Mfive$ Phase \\
+\midrule
+$e^\pi$ (proved) & $\Ga\times\Gm$, CM $E_i$ (ht.~$1$) & $\SL_2(\Z)$ CM $\tau=i$, $\Scal_\infty=1$ & $S$-duality & Super-$2$ + CM peak \\
+$\zeta(3)$ ($\notin\Q$) & $\mathbf{MT}(\Z)$ wt.~$3$ (ht.~$0$) & Fuchsian, $\Scal_\infty=1$ & $W(D_5)$ ($1920$) & Interm.\ $2$-pole ($K_2=0.294$) \\
+\midrule
+$e^{\pi^2}$ & $\Ga^2\times\Gm^2$ (S4E/AIL) & $\Gm$ at $\pi^2$; non-CM & $\{\mathrm{id}\}$ & Upper fold on $(\pi,\pi)$ \\
+$e+\pi,\; e\pi$ & $\Ga^2\times\Gm^2$ (ht.~$0/1$) & $\dim 12$ $E$-sys + $\Scal_\infty(\pi)$ & $\{\mathrm{id}\}$ & Strip-$1$ anchors of $(e,\pi)$ \\
+$\ln\pi$ & $\Ga^2\times\Gm^2$, $\notin\mathbf{MM}$ & $\Scal_\infty(\pi)$, non-alg.\ $\ln\chi_{\mathrm{cyc}}$ & $\{\mathrm{id}\}$ & Lower fold on $(\pi,\pi),(e,\pi)$ \\
+$e^e$ & $\Ga^2\times\Gm^2$, non-fin.\ PV & $D_3$ deg-$2$ $\Z$-ODE; $\Scal_1(E)$ & $\{\mathrm{id}\}$ & Unique $2$-strip FP $(e,e)$ \\
+$\pi^\pi$ & $\Ga^3\times\Gm^3$ ($\Sch_3$, ht.~$2$) & $D_{\mathrm{self}}$; $\infty$-monodromy & $\{\mathrm{id}\}$ & Birat.\ $\Dcal_3$; $y^*$ at $\Sch_4$ \\
+$\pi^e$ & $\Ga^4\times\Gm^4$ ($\mathbf{\Sch_4}$, ht.~$2$) & E2a deg-$4$ $\Z$-ODE; $\lambda=\ln\pi$ & $\{\mathrm{id}\}$ & Cross-dual $e^\pi$; $y^*$ at $\Sch_5$ \\
+$\zeta(5)$ & $\mathbf{MT}(\Z)$ wt.~$5$ (ht.~$0$) & Fuchsian $U_6$, $\Scal_\infty=1$ & Wt.-$5$ restr. & Interm.\ $2$-pole ($K_2=0.354$) \\
+Catalan $G$ & $\mathbf{MT}(\Z[i])$ wt.~$2$ (ht.~$0$) & Fuchsian $\Ti_2$, $\Scal_\infty=1$ & Restored $S_5$ & $4$th Pole-Free S-Wave \\
+Euler $\gamma$ & $\mathbf{EM}$ (ht.~$1$, $\Pexp$) & $\Ein(z)-\ln z\to\gamma$, $\Scal_\infty(\gamma)$ & $\{\mathrm{id}\}$ & $4$th Pole-Free S-Wave \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{theorem}[Analytic--algebraic duality of Loopholes A and B; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:loophole-duality}
+The closures of Loopholes~A and~B obey an exact analytic--algebraic duality:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Loophole~A closure $\iff \End(E_\tau) = \Z$.)} As established in companion Paper~16~\cite{louderback-paper16}, on any $1$-dimensional modular or Shimura curve $\Gamma\backslash\Hbb$ ($m = \dim\SL_2 + 1 = 4$), CM endomorphisms ($\End(E_\tau) \supsetneq \Z$) drop $\dtr : 3 \to 2$ and push $\Theta$ to $\frac{4}{3} > 1$, whereas non-CM points ($\End(E_\tau) = \Z$) are locked by the Cusp-vs.-Coefficient Conservation Law and Jensen $t \sim M_0\ln M_0$ collapse ($\Thmax < 1$).
+  \item \emph{(Loophole~B closure $\iff \Scal_\infty(c) \not\subset G_{\mathrm{diff}}^{\mathrm{fin}}$ $+$ coprime $G$-point splitting.)} In Paper~16~\cite{louderback-paper16}, Siegel--Shidlovskii--Beukers \cite{shidlovskii1989,beukers2006} gives $\Theta = \infty$ across the entire finite-point orbit of the $\dim 12$ $E$-system $G_{\mathrm{diff}} \cong (\Ga^7 \rtimes \Gm^2) \times \SL_2(\C)$, yet $\pi$ and $\gamma$ reside in the irregular Stokes group $\Scal_\infty$ (Gevrey-$1$ $R = 0$, $\Theta = 0$). Dually, pure $G$-function Rodrigues achieves $\Theta > 1$ at single small rational points $1/q$ ($q \ge 9$, Paper~16), while Machin/St\o rmer identities force $s \ge 2$ coprime denominators, triggering Coprime Type-II AM-GM impossibility ($\sum m_j > s(s-1) \ge 2$) and the $84{,}414\times$ Machin gap.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Universal Critical Scaling Law, MVT Catalog, and Master Closure Meta-Theorem}
+\label{subsec:mvt-closure}
+
+Consider the prime-cancelled Siegel relaxation of Malmsten--Binet ($\ln\pi$, $s=1$) and Sondow--Siegel ($\gamma$, $s=2$; Paper~16~\cite{louderback-paper16}) under a hypothetical multiplicative LCM reduction $\lambda \in (0,1]$ ($w := \lambda s > 0$):
+\begin{equation}\label{eq:Fw-unified}
+  F_w(\theta, a) := \frac{2(a+\theta)\ln(a+\theta) - 2a\ln a - 2\theta\ln\theta}{\frac{\theta^2}{1-\theta} + w(1+a)}
+  \qquad (\theta \in (0,1),\; a > 0).
+\end{equation}
+
+\begin{theorem}[Universal Supergolden--Sondow KKT Law and Exact Half-Scaling Theorem; \ep{PROVED (unconditional)} + \ep{NUMERICAL}]
+\label{thm:crit-scaling}
+For every $w > 0$, $F_w$ achieves a unique global maximum on $(0,1)\times(0,\infty)$ at $\theta^*(w) = \frac{\sqrt{w}}{1+\sqrt{w}}$ and $a^*(w) = \frac{\theta^*(w)}{\psi(w)-1}$, where $\psi(w) > 1$ is the unique root of $(\psi(w)-1)\psi(w)^{2/\sqrt{w}} = 1$, with $\Thmax(w) = \frac{2}{w}\ln\psi(w)$ ($w=1$ gives $2\ln\psi = 0.764490\ldots$ for $\ln\pi$; $w=2$ gives $\ln\psi_\gamma = 0.433085\ldots$ for $\gamma$). Moreover, $w \mapsto \Thmax(w)$ is strictly decreasing and crosses $\Thmax(w_{\mathrm{crit}}) = 1$ at the unique positive root $w_{\mathrm{crit}}$ of
+\begin{equation}\label{eq:wcrit-eq}
+  \bigl(e^{w_{\mathrm{crit}}/2} - 1\bigr)\,e^{\sqrt{w_{\mathrm{crit}}}} = 1,
+  \qquad
+  w_{\mathrm{crit}} = 0.71454489254362411657\ldots,
+\end{equation}
+establishing the exact universal half-scaling identity
+\begin{equation}\label{eq:half-scaling}
+\begin{aligned}
+  \lambda_{\mathrm{crit}}^{\mathrm{LCM}}(\ln\pi) &= w_{\mathrm{crit}} = 0.714545\ldots && (\text{needs } 28.5455\%\text{ cancel}), \\
+  \lambda_{\mathrm{crit}}^{\mathrm{LCM}}(\gamma) &= \frac{w_{\mathrm{crit}}}{2} = 0.357272\ldots && (\text{needs } 64.2728\%\text{ cancel}).
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Setting $\partial_a F_w = 0$ gives $(1 + \frac{\theta^2}{w(1-\theta)})\ln(1+\theta/a) = \theta\ln(1+a/\theta)$ with value $\frac{2}{w}\ln(1+\theta/a)$. Putting $u = \theta/a$, the KKT ratio $\frac{\ln(1+1/u)}{\ln(1+u)} = \frac{1}{\theta} + \frac{\theta}{w(1-\theta)}$ is uniquely minimized at $\theta^*(w) = \frac{\sqrt{w}}{1+\sqrt{w}}$ with value $1 + \frac{2}{\sqrt{w}}$, yielding $(\psi-1)\psi^{2/\sqrt{w}} = 1$ for $\psi = 1 + u^*$. Setting $\frac{2}{w}\ln\psi = 1 \iff \psi = e^{w/2}$ produces \eqref{eq:wcrit-eq} and \eqref{eq:half-scaling}.
+\end{proof}
+
+\begin{theorem}[Complete Minimum-Viable Theorem catalog \textup{(MVT-1)--(MVT-5)}; \ep{PROVED (unconditional)} + \ep{PROVED (conditional)} + \ep{OPEN}]
+\label{thm:mvt-catalog}
+Across $\Zcal_{10}^{\mathrm{open}}$, the minimal missing algebraic ($\MVT_{\mathrm{alg}}$) and Archimedean ($\MVT_{\mathrm{an}}$) axioms partition into five sharp families:
+\begin{itemize}
+  \item \textbf{MVT-1 ($e^{\pi^2}$):} $\SfourE$/$\AIL$ (unique exponential constant killed by a height-$1$ linear-independence conjecture); analytically, closing the $1$-entry sparse-matrix deficit below Roy Strong Six.
+  \item \textbf{MVT-2 ($e+\pi, e\pi$):} $\AxIso(V_{c,\alpha}) \subset \Ga^2\times\Gm^2$ or One-Stokes Beukers $\mathsf{Beukers}_{+1}^{\mathrm{Stokes}}(\pi)$; analytically, breaking the $O(1/\ln N)$ mixed-$(E,G)$ ridge or $84{,}414\times$ Machin gap.
+  \item \textbf{MVT-3 ($\ln\pi$):} $\AxIso(V_{\ln\pi,\alpha})$ or Log-Tate motivic cover $\mathsf{MT}_{\log}$; analytically, $> 28.5455\%$ LCM cancellation on Malmsten--Binet (Theorem~\ref{thm:crit-scaling}).
+  \item \textbf{MVT-4 ($\zeta(5), G, \gamma$):} Grothendieck Period Conjecture on $\mathbf{MT}(\Z)$ wt.~$5$, $\mathbf{MT}(\Z[i])$ wt.~$2$, or Fres\'an--Jossen $\mathbf{EM}$-EPC / $\mathsf{Beukers}_{+1}^{\mathrm{Stokes}}(\gamma)$; analytically, breaking the recalibrated pure-period ceilings (see Remark~\ref{rem:paper16-recal} and Table~\ref{tab:scorecard}) or $> 64.2728\%$ LCM cancellation on Sondow--Siegel $\gamma$.
+  \item \textbf{MVT-5 ($e^e, \pi^\pi, \pi^e$):} The $3$-rung height-$2$ ladder $\AxIso(V_{c,\alpha}) \subset \Ga^{\nmin}\times\Gm^{\nmin}$ ($\nmin = 2, 3, 4$); analytically, shrinking $L_{\den}(D) = o((\ln\ln D)^2)$ on E1b ($e^e$), breaking $m-\dtr = 1 \to 2$ ($\pi^\pi$), or overcoming $\dtr = 3$ and $\delta=1$ ($\pi^e$).
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}[Master Closure Meta-Theorem \textup{(C1)--(C5)}; \ep{PROVED (unconditional)} + \ep{NULL}]
+\label{thm:master-closure}
+No transcendence or irrationality proof for any of the nine non-$\SfourE$ open constants $\{e+\pi, e\pi, \ln\pi, e^e, \pi^\pi, \pi^e, \gamma, G, \zeta(5)\}$ can operate within the conjunction of the five sealed classical frameworks:
+\textup{(C1)} finite-point Siegel $E$-function evaluation \cite{shidlovskii1989,beukers2006};
+\textup{(C2)} single-point/coprime $G$-function Rodrigues and bare hypergeometric clearing;
+\textup{(C3)} $r$-variable modular, Shimura, or Siegel ODEs without a CM relation (governed by \eqref{eq:4param-law});
+\textup{(C4)} height-$2$ closed polynomial ODEs with factorial/Prime-Birth denominators (governed by \eqref{eq:3branch-law}--\eqref{eq:crit-line-law}); and
+\textup{(C5)} first-order exponential-field theory $\Tclasstot + \SfourE + \AIL + \EC + \SEC + \CCP$ + differential Ax--Schanuel (whose exact survivor sequence along $\Tclasstot \to +\SfourE/\AIL \to +\Sch_2 \to +\Sch_3 \to +\Sch_4$ is $(7, 6, 2, 1, 0)$).
+\end{theorem}
+
+\subsection{Recalibrated Dual-Axis Distance-to-Proof Scorecard and Pareto Inversion}
+\label{subsec:pareto-scorecard}
+
+\begin{remark}[Cross-volume recalibration with Paper~16~\cite{louderback-paper16}; \ep{PROVED (unconditional)}]
+\label{rem:paper16-recal}
+To guarantee strict mathematical consistency between Papers~15 and~16, Table~\ref{tab:scorecard} incorporates the exact hypergeometric group recalibrations proved in companion Paper~16~\cite{louderback-paper16} (Section~6):
+\begin{itemize}
+  \item \emph{True pure-$\zeta(5)$ ceiling:} Naive shifted Ap\'ery'' ($\Theta = 0.705099$) diverges because $u = 1, \dots, n$ are simple zeros where $R_n'' \neq 0$; the true converging Ap\'ery'' ($t \ge 0$) requires clearing $2 d_{2n}^5 \sim e^{10n}$, dropping bare $\Theta$ to $\mathbf{0.352549}$ (Kummer-cancelled $0.380765$, Branch-1B optimal $(M_0=13, a=10)$ $\mathbf{0.387653}$, requiring $61.23\%$ further cancellation --- while Zudilin's $4$-tuple $\{\zeta(5),\zeta(7),\zeta(9),\zeta(11)\}$ remains proved at $1.0059 > 1$ \cite{zudilin2001}).
+  \item \emph{Pure and mixed Catalan $G$:} Paper~16 restores the full order-$120$ $S_5$ group on pure $G$ via the Zero-$\pi$ Reflection Locus, boosting no-$2$ pure $G$ to $\mathbf{0.789705}$ (up to $0.837677$ at $v_3=20$), while the full-denominator optimum (including the $2$-adic weight) is $\mathbf{0.399094}$ at $(4,5,7,5,8)$. On mixed Beukers $(1, G, \pi)$, anisotropic $(2,1,2,1,2)$ gives $\Theta_{\mathrm{no2}} = 1.122665 > 1$ purely as a **$p=2$ illusion**, whereas the true full-denominator ratio is $\mathbf{0.663064} < 1$ (while Rivoal--Zudilin's $7$-tuple remains proved at $1.0367 > 1$ \cite{rivoalzudilin2003}).
+\end{itemize}
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Dual-Axis Distance-to-Proof Scorecard across $\Zcal_{10}^{\mathrm{open}}$ (recalibrated with Paper~16~\cite{louderback-paper16}; Section~\ref{sec:group-mvt}).}
+\label{tab:scorecard}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lclllc@{}}
+\toprule
+Constant & Alg.\ Rk & Minimal $\MVT_{\mathrm{alg}}$ & Target ODE $\Thmax$ & Pure Integral / HG $\Theta$ (Recal.) & Pareto \\
+\midrule
+$e^{\pi^2}$ & \#1 & $\SfourE$ / $\AIL$ & $\frac{2}{3}$ ($2\times 2$ interp.) & None & \textbf{Yes} \\
+Catalan $G$ & \#2 & GPC on $\mathbf{MT}(\Z[i])$ & --- (period) & $0.3991$ full ($0.7897$ no-$2$); $7$-tup.\ $1.037$ & \textbf{Yes} \\
+$\zeta(5)$ & \#3 & GPC on $\mathbf{MT}(\Z)$ & --- (period) & $0.3877$ opt.\ ($0.3525$ bare); $4$-tup.\ $1.006$ & \textbf{Yes} \\
+$e+\pi$ & \#4T & $\AxIso$ / $\mathsf{Beukers}_{+1}^{\mathrm{Stokes}}$ & $\mathbf{1^-}$ ($\frac{1}{\ln N}$-kill) & $0$ ($84{,}414\times$ Machin gap) & \textbf{Yes} \\
+$e\pi$ & \#4T & $\AxIso$ / $\mathsf{Beukers}_{+1}^{\mathrm{Stokes}}$ & $\mathbf{1^-}$ ($\frac{1}{\ln N}$-kill) & $0$ ($84{,}414\times$ Machin gap) & \textbf{Yes} \\
+$\gamma$ & \#6 & $\mathbf{EM}$-EPC / Stokes & --- (Stokes $0$) & $0.4331$ ($\ln\psi_\gamma$; $64.27\%$ LCM) & No \\
+$\ln\pi$ & \#7 & $\AxIso$ / $\mathsf{MT}_{\log}$ & $1^-$ ($\frac{1}{\ln D}$, $\ln\pi\in\Q$) & $\mathbf{0.7645}$ ($2\ln\psi$; $28.55\%$ LCM) & \textbf{Yes} \\
+$e^e$ & \#8 & $\AxIso \subset \Ga^2\times\Gm^2$ & $\mathbf{1^-}$ ($\frac{\ln\ln D}{\sqrt{\ln D}}$-kill) & None & \textbf{Yes} \\
+$\pi^\pi$ & \#9 & $\AxIso$ ($\Sch_3$) & $\frac{4}{5}$ (Ram-Log; II $\frac{2}{3}$) & None & No \\
+$\pi^e$ & \#10 & $\AxIso$ ($\mathbf{\Sch_4}$) & $\frac{5}{8}$ (E2a; E2b $\frac{1}{2}$) & None & No \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{theorem}[Dual-Axis Pareto Inversion Verdict; \ep{PROVED (unconditional)} + \ep{OPEN}]
+\label{thm:pareto-inversion}
+Measuring strictly target-specific engines (excluding the universal $q = c^{-1}$ Ramanujan $1^-$ trap, which cannot distinguish algebraic from transcendental $c$), Algebraic-Group rank and Archimedean-ODE rank exhibit genuine negative rank correlation (Spearman $\rho = -0.2195 < 0$ on the pre-recalibration ordering, remaining negatively correlated after Paper~16's recalibration):
+\begin{itemize}
+  \item \emph{Closest algebraically:} $e^{\pi^2}$ (unique height-$1$ $\SfourE$/$\AIL$ target);
+  \item \emph{Closest on the ODE critical line:} $e^e$ ($\Thmax = 1^-$ with razor-thin $\frac{\ln\ln D}{\sqrt{\ln D}}$ kill, despite algebraic rank~\#8);
+  \item \emph{Closest pure-integral / multi-tuple periods:} $\ln\pi$ ($0.7645$, $28.55\%$ LCM gap, $\Grv = \{\mathrm{id}\}$), Catalan $G$ ($0.3991$ full / $0.7897$ no-$2$, $7$-tuple $1.0367 > 1$), and $\zeta(5)$ ($0.3877$ pure, $4$-tuple $1.0059 > 1$);
+  \item \emph{Provably farthest:} $\pi^e$ algebraically ($\Sch_4$, $\Thmax = \frac{5}{8}$) and $\gamma$ on the Stokes/Sondow--Siegel integral axis ($64.27\%$ LCM gap).
+\end{itemize}
+\end{theorem}

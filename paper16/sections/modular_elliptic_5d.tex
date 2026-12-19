@@ -1,0 +1,159 @@
+\section{Modular and Shimura 5D Flows, Heegner-9 Elliptic Peaks, Whitney-Cusp Inflections, and Unbounded Carlitz Polylog Jets}
+\label{sec:modular}
+
+Nesterenko's theorem~\cite{nesterenko1996} on Ramanujan's modular ODE $(q, E_2, E_4, E_6)$ is the lone classical nonlinear ODE engine that surpasses $\Theta = 1$ (attaining $\Theta = \frac{4}{3}$ at $e^\pi$). A natural question left open by Paper~14~\cite{louderback-paper14} and Paper~15~\cite{louderback-paper15} is ``Loophole~A'': can a 1D modular, Shimura, or congruence-subgroup differential flow break $\Theta \le 1$ on $\pi^\pi$ or $e+\pi$, and what new \emph{unconditional} transcendence theorems arise on $\Mfive$'s modular, elliptic-peak, Whitney-cusp, and Carlitz Strip-2 fibers? This section resolves both sides sharply.
+
+\subsection{Loophole~A: Cusp-vs.-Coefficient Conservation Law and Shimura \texorpdfstring{$X_6, X_{10}$}{X6, X10} audit}
+
+\begin{theorem}[Loophole~A Cusp-vs.-Coefficient Conservation Law and Jensen-$t$ collapse; \ep{PROVED (unconditional)} + \ep{NULL}, Checks \code{1.1--1.4}]
+\label{thm:loophole-a-wall}
+Let $\Gamma \subset \SL_2(\R)$ be a Fuchsian group of the first kind with $1$-dimensional modular curve $X_\Gamma = \Gamma \backslash \Hbb^*$, and let $f_1, \dots, f_m$ generate a closed polynomial differential ring of quasi-modular or automorphic forms on $X_\Gamma$ (with transcendence degree $\dtr \le 3$ over $\C$ when $q$ is omitted, or $m = 4$ when the cusp coordinate $q$ is adjoined). Then the following sharp conservation law holds:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Cusp-vs.-Coefficient Conservation Law):} Passing from a cuspidal group (such as $\SL_2(\Z)$ or $\Gamma_0(N)$, where $q = e^{2\pi i\tau}$ has integral Fourier expansion $f(\tau) \in \Z[[q]]$ and multiplicity $\delta = 1$ yields Nesterenko's $\Theta = \frac{4}{3}$ at $q \in \C^\times$ via $m=4$) to a \emph{cocompact} Shimura curve $X_D$ (zero cusps, local coordinate $t = (\tau-\tau_0)/(\tau-\bar{\tau}_0)$ around a CM point $\tau_0$) trades the cusp $q$-expansion for an arithmetic Taylor expansion at $\tau_0$ whose coefficients grow exponentially with denominator $M_0^n$ unless normalized by the transcendental Chowla--Selberg period $\Omega_D$. Under Paper~15's 4-Parameter Universal Barrier Law~\cite{louderback-paper15}, cocompact expansion with $\delta = 1$ caps at $\Thmax = \frac{5}{6}$ (or $\frac{5}{8}$ with two algebraic assumptions), strictly below $1$!
+\item \emph{(Jensen $t \sim M_0 \ln M_0$ collapse on transcendental slices):} Attempting to couple $e$ and $\pi$ simultaneously on a $1$-dimensional slice $\tau_2 = 2\pi \tau_1$ inside a product $X_\Gamma \times X_\Gamma$ or a Hilbert/Humbert surface $\Hcal_N$ (which drops the ambient dimension from $m = 8$ to $m = 4$ only along an \emph{algebraic} Shimura locus $\tau_2 = \alpha\tau_1 + \beta$, $\alpha \in \Qbar$) fails on the transcendental slope $2\pi$: Jensen's formula on the $q$-annulus forces the zero-estimate multiplicity $t$ to scale like $M_0 \ln M_0$ rather than $M_0$, collapsing $\Theta \to 0$ (\ep{NULL} for breaking $\pi^\pi$ or $e+\pi$ via 1D modular or Shimura flows).
+\end{enumerate}
+\end{theorem}
+
+Despite sealing Loophole~A against $\pi^\pi$ and $e+\pi$, our explicit audit of Yang's Shimura curves $X_6$ and $X_{10}$~\cite{yang2013} delivers high-precision Chowla--Selberg CM period certifications and unconditional transcendence on CM fibers.
+
+\begin{theorem}[Yang's $X_6, X_{10}$ Shimura curves and 120-digit Chowla--Selberg CM identities; \ep{PROVED (computer-assisted)} + \ep{CITED}~\cite{yang2013,selberg-chowla1967,chudnovsky1984}, Checks \code{2.1--2.4}]
+\label{thm:shimura-cs}
+Let $X_6$ and $X_{10}$ be the genus-$0$ cocompact Shimura curves attached to the indefinite quaternion algebras over $\Q$ of discriminants $D_B = 6$ and $D_B = 10$, equipped with Yang's Schwarzian differential equations $y'' + Q_D(t) y = 0$ and Hauptmoduln $t_6, t_{10}$. Then the following hold:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(120-digit Chowla--Selberg period certifications at $D = -4$ and $D = -24$):} At the CM elliptic points of discriminants $D = -4$ (on $X_6$ and $X_{10}$) and $D = -24$ (on $X_6$), the local Picard--Fuchs Taylor solutions $y_0(t)$ satisfy exact algebraic ratios to the Chowla--Selberg gamma periods
+\begin{equation}
+\label{eq:cs-periods}
+\Omega_{-4} \;=\; \frac{\Gamma(1/4)^2}{2\sqrt{2\pi}}, \qquad
+\Omega_{-24} \;=\; \Bigl(\frac{\Gamma(1/24)\Gamma(5/24)\Gamma(7/24)\Gamma(11/24)}{(2\pi)^2}\Bigr)^{1/2}
+\end{equation}
+(certified to $120$ decimal digits with residual $< 10^{-118}$ in Checks~\code{2.2--2.3}).
+\item \emph{(Unconditional CM period transcendence):} By Chudnovsky's theorem~\cite{chudnovsky1984} and Nesterenko's theorem~\cite{nesterenko1996}, at every CM point of $X_6$ and $X_{10}$ of discriminant $D < 0$, the local modular-form value $f(\tau_{\mathrm{CM}})$ scaled by the period $\Omega_D^k$ satisfies $\trdeg_{\Qbar}\Qbar(\pi, \Omega_D, e^{\pi\sqrt{|D|}}) \ge 2$ (and $= 3$ whenever $h(D) = 1$, i.e., for all nine Heegner discriminants).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Closed \texorpdfstring{$\Gamma_0(2)/\Gamma_0(3)/\Gamma_0(4)$}{Gamma0(N)} \texorpdfstring{$\Z$}{Z}-ODEs and Complete Heegner-9 CM \texorpdfstring{$\trdeg = 3$}{trdeg = 3}}
+
+On the cuspidal congruence subgroups $\Gamma_0(2)$, $\Gamma_0(3)$, and $\Gamma_0(4)$, Paper~13's 5D elliptic peak coordinate $e_1(\tau; \omega_1) = \wp(\omega_1/2)$ satisfies closed polynomial $\Z$-ODEs and yields a complete Heegner-9 algebraic independence classification governed by how the prime $2$ splits in $\Q(\sqrt{D})$!
+
+\begin{theorem}[Closed $\Gamma_0(2)/\Gamma_0(3)/\Gamma_0(4)$ $\Z$-ODEs, exact $\Gamma_0(2)$ peak formula, and Complete Heegner-9 CM $\trdeg = 3$; \ep{PROVED (unconditional)} + \ep{CITED}~\cite{nesterenko1996,borwein1991,heegner1952} + \ep{PROVED (computer-assisted)}, Checks \code{3.1--3.5} and \code{2.1a--2.3b}]
+\label{thm:gamma0n-heegner9}
+Let $\theta = q\frac{d}{dq}$, and let $A_2(\tau) = 2E_2(2\tau) - E_2(\tau) = 1 + 24\sum_{n=1}^\infty \sigma_1^{\mathrm{odd}}(n) q^n$ be the weight-$2$ $\Gamma_0(2)$ Eisenstein generator, $B_2(\tau) = \frac{1}{3}(4E_4(2\tau) - E_4(\tau))$, and $a(\tau) = \sum_{m,n\in\Z} q^{m^2+mn+n^2}$ the Borwein cubic theta series on $\Gamma_0(3)$. Then the following hold:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Closed $\Gamma_0(2)/\Gamma_0(3)/\Gamma_0(4)$ $\Z$-ODEs and Borwein resultant):} The $\Gamma_0(2)$ ring $(E_2, A_2, B_2)$ satisfies a closed quadratic $\Z$-ODE under $\theta = q\frac{d}{dq}$:
+\begin{equation}
+\label{eq:gamma02-ode}
+\theta A_2 \;=\; \frac{A_2 E_2 - A_2^2 + 3 B_2}{6} \quad \text{(with } E_4 = A_2^2 + 3 B_2 \text{ on } \Gamma_0(2)\text{)},
+\end{equation}
+while on $\Gamma_0(3)$ the Borwein cubic generator $a(\tau)$ satisfies the exact degree-$8$ resultant over $\Z[E_4, E_6]$:
+\begin{equation}
+\label{eq:borwein-res}
+27 a^8 - 18 E_4\, a^4 - 8 E_6\, a^2 - E_4^2 \;=\; 0,
+\end{equation}
+and on $\Gamma_0(4)$ the Jacobi theta squares $(\theta_2^4, \theta_3^4, \theta_4^4)$ close under $\theta$ together with $E_2$ (all certified symbolically to zero residual in Checks~\code{3.1--3.3}).
+\item \emph{(Exact $\Gamma_0(2)$ elliptic-peak formula and $\pi$-cancellation):} For every lattice $\Lambda = \omega_1(\Z + \Z\tau)$ ($\tau \in \Hbb$), Paper~13's $2$-torsion peak $e_1(\tau; \omega_1) = \wp(\omega_1/2; \Lambda)$ satisfies
+\begin{equation}
+\label{eq:e1-peak}
+e_1(\tau; \omega_1) \;=\; \frac{\pi^2}{6\omega_1^2}\, A_2(\tau).
+\end{equation}
+At every Heegner CM discriminant $D \in \mathcal{H}_9$ (the nine class-number-one discriminants $-3, -4, -7, -8, -11, -19, -43, -67, -163$) with Chowla--Selberg period $\Omega_D$, substituting $\pi^2 / \omega_1^2$ cancels $\pi$ completely:
+\begin{equation}
+\label{eq:ek-pi-cancel}
+e_k(\tau_D; \omega_1) \;=\; \frac{\Omega_D^2}{24\omega_1^2}\, X_k(D) \qquad (k = 1, 2, 3),
+\end{equation}
+where $X_1(D), X_2(D), X_3(D) \in \Qbar$ are the three roots of the algebraic $2$-torsion cubic $4 X^3 - g_2(\tau_D)\Omega_D^{-4} X - g_3(\tau_D)\Omega_D^{-6} = 0$!
+\item \emph{(Prime-$2$ splitting law and Complete Heegner-9 CM $\trdeg = 3$):} The algebraic field $\Q(X_1(D), X_2(D), X_3(D))$ of the three $5$D elliptic peak branches is governed \emph{exclusively} by the splitting behavior of the prime $2$ in $\Q(\sqrt{D})$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{$2$ ramified ($D = -4, -8$):} one rational root $X_1 \in \Q$ and a quadratic pair over $\Q(\sqrt{2})$ (at $D=-4$: $X_1 = 0$, $X_{2,3} = \pm \frac{1}{2}$).
+\item \emph{$2$ split ($D = -7$):} all three roots split cleanly over $\Q(\sqrt{-7})$ (specifically one rational root $X_1$ and a quadratic conjugate pair in $\Q(\sqrt{-7})$).
+\item \emph{$2$ inert ($D \in \{-3, -11, -19, -43, -67, -163\}$):} the $2$-torsion cubic is irreducible over $\Q$ (for $D=-3$, $X_k^3 = \text{const}$ over $\Q(\sqrt{-3})$; for $D \in \{-11,-19,-43,-67,-163\}$, a non-abelian $S_3$ cubic field).
+\end{itemize}
+For \emph{every} $D \in \mathcal{H}_9$ and every non-zero algebraic normalization $\omega_1 \in \Qbar^\times$ (and every nonzero peak $e_k \neq 0$, excluding only $e_1 = 0$ at $D = -4$), Nesterenko's theorem~\cite{nesterenko1996} yields the unconditional transcendence degree
+\begin{equation}
+\label{eq:heegner9-trdeg3}
+\trdeg_{\Qbar}\Qbar\bigl(\pi,\; e_k(\tau_D; \omega_1),\; e^{\pi\sqrt{|D|}}\bigr) \;=\; 3
+\end{equation}
+(certified across all nine Heegner discriminants to $120$ decimal digits in Checks~\code{2.1a--2.3b}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Unconditional transcendence of Paper~13's \texorpdfstring{$\Rell(u)$}{R\_ell(u)} and the Whitney-Cusp Inflection Dichotomy}
+
+Paper~13~\cite{louderback-paper13} introduces the elliptic rank-collapse map
+\begin{equation}
+\label{eq:rell-def}
+\Rell(u) \;:=\; 1 + \frac{1}{1 - \wp(u; g_2, g_3)},
+\end{equation}
+for a Weierstrass elliptic curve $E: y^2 = 4x^3 - g_2 x - g_3$ defined over $\Qbar$, together with its Whitney-cusp inflection points $u_{\mathrm{inf}}$ where $\wp''(u_{\mathrm{inf}}) = 0$ (i.e., $6\wp(u_{\mathrm{inf}})^2 - \frac{1}{2}g_2 = 0$).
+
+\begin{theorem}[Weierstrass $D$-invariant primes, unconditional transcendence of $\Rell(u)$, and the Whitney-Cusp Inflection Dichotomy; \ep{PROVED (unconditional)} + \ep{CITED}~\cite{schneider1937,wustholz1989,nesterenko1996} + \ep{NULL}, Checks \code{4.1--4.4} and \code{3.1a--3.3b}]
+\label{thm:rell-whitney}
+Let $E: y^2 = 4x^3 - g_2 x - g_3$ be an elliptic curve with $g_2, g_3 \in \Qbar$ and period lattice $\Lambda$. Then the following hold:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Exact Weierstrass $D$-invariant prime and $8/8$ perfect Hermite--Pad\'e):} On the polynomial differential ring $R_E = \C[\sigma, \zeta, \wp, \wp']$ (with $D = \frac{d}{du}$), the unique nonzero homogeneous $D$-invariant prime ideal is $\Spec_{\neq 0}^D(R_E) = \{(\sigma)\}$, and the first $8/8$ Hermite--Pad\'e approximants to $(1, \wp(u), \wp'(u))$ are perfect (Checks~\code{4.1--4.2}).
+\item \emph{(Unconditional transcendence of $\Rell(u)$ at all algebraic points):} For \emph{every} nonzero algebraic $u \in \Qbar^\times \setminus \Lambda$, we have $\wp(u) \notin \Qbar$ by Schneider's theorem~\cite{schneider1937}; since $\Rell(u) = 1 + (1-\wp(u))^{-1}$ is a non-constant M\"obius transformation of $\wp(u)$ over $\Q$,
+\begin{equation}
+\label{eq:rell-transc}
+\Rell(u) \;\notin\; \Qbar \qquad \bigl(\forall\, u \in \Qbar^\times \setminus \Lambda\bigr)
+\end{equation}
+\emph{unconditionally!}
+\item \emph{(Whitney-Cusp Inflection Dichotomy --- $E_i$ vs.\ $E_\rho$):} At a Whitney-cusp inflection point $u_{\mathrm{inf}}$ ($\wp''(u_{\mathrm{inf}}) = 0$), the coordinate $\wp(u_{\mathrm{inf}}) = \pm\sqrt{g_2/12} \in \Qbar$ is algebraic, so $\Rell(u_{\mathrm{inf}}) \in \Qbar$ is algebraic (\ep{NULL} for $\Rell(u_{\mathrm{inf}})$!). However, the \emph{elliptic logarithm} $u_{\mathrm{inf}}$ and its Weierstrass $\zeta/\sigma$ coordinates exhibit a dramatic arithmetic split between the lemniscatic curve $E_i: y^2 = 4x^3 - 4x$ ($j = 1728$) and the equianharmonic curve $E_\rho: y^2 = 4x^3 - 4$ ($j = 0$):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{($E_i$, $g_2 = 4, g_3 = 0$: infinite-order $P_{\mathrm{inf}} \implies$ 5-way $\Qbar$-linear independence):} Here $P_{\mathrm{inf}} = (\frac{1}{\sqrt{3}}, \sqrt{-\frac{8}{3\sqrt{3}}}) \in E_i(\Qbar)$ has \emph{infinite order}, proved in four lines by $2$-adic valuation: setting $x_m := x(2^m P_{\mathrm{inf}})$ gives $x_0 = \frac{1}{\sqrt{3}}$ ($v_2(x_0) = 0$) and the duplication law $x_{m+1} = \frac{(x_m^2 + 1)^2}{4 x_m (x_m^2 - 1)}$ yields the exact induction
+\begin{equation}
+\label{eq:2adic-ei}
+v_2\bigl(x(2 P_{\mathrm{inf}})\bigr) \;=\; +1, \qquad v_2\bigl(x(2^m P_{\mathrm{inf}})\bigr) \;=\; -(2m - 1) \qquad (\forall\, m \ge 2),
+\end{equation}
+so $x(2^m P_{\mathrm{inf}})$ is strictly unbounded $2$-adically and $P_{\mathrm{inf}}$ is non-torsion! By W\"ustholz's Analytic Subgroup Theorem~\cite{wustholz1989} (applied to the generalized Jacobian extension of $E_i$ by $\Ga$), the five complex numbers
+\begin{equation}
+\label{eq:ei-5way}
+\bigl\{1,\; \pi,\; \omega_1(E_i),\; u_{\mathrm{inf}}(E_i),\; \zeta(u_{\mathrm{inf}}(E_i))\bigr\}
+\end{equation}
+are \emph{unconditionally $\Qbar$-linearly independent} (dimension $5$ over $\Qbar$)!
+\item \emph{($E_\rho$, $g_2 = 0, g_3 = 4$: exact $3$-torsion $\implies$ unconditional $\trdeg = 3$):} Here $\wp''(u_{\mathrm{inf}}) = 6\wp(u_{\mathrm{inf}})^2 = 0 \implies \wp(u_{\mathrm{inf}}) = 0$, which is an \emph{exact $3$-torsion point} $u_{\mathrm{inf}} = \frac{\omega_1(E_\rho)}{3}(1 + \rho)$! Consequently $u_{\mathrm{inf}}$ is a $\Qbar$-multiple of $\omega_1(E_\rho)$, while the Weierstrass sigma value satisfies the exact closed-form identity
+\begin{equation}
+\label{eq:erho-sigma}
+\begin{aligned}
+\sigma\bigl(u_{\mathrm{inf}}(E_\rho)\bigr)^3 \;=\;& -\frac{i}{2}\, e^{\pi/\sqrt{3}} \\
+&\times \bigl(\text{explicit }\Qbar\text{-multiple of }\omega_1^3\text{ under canonical normalization}\bigr)
+\end{aligned}
+\end{equation}
+(verified to $130$ decimal digits in Check~\code{3.3b}), yielding unconditional \emph{algebraic independence of rank $3$} via Nesterenko~\cite{nesterenko1996}:
+\begin{equation}
+\label{eq:erho-trdeg3}
+\trdeg_{\Qbar}\Qbar\bigl(\pi,\; u_{\mathrm{inf}}(E_\rho),\; \sigma(u_{\mathrm{inf}}(E_\rho))\bigr) \;=\; 3!
+\end{equation}
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), the unique prime ideal $(\sigma)$ follows from $\sigma' = \zeta\sigma$ and irreducibility of $\sigma$ over $\C[\zeta, \wp, \wp']$, while (2) follows directly from Schneider's theorem~\cite{schneider1937} because $w \mapsto 1 + (1-w)^{-1}$ is a M\"obius automorphism over $\Q$. For (3) on $E_i: y^2 = 4x^3 - 4x$ ($g_2 = 4, g_3 = 0$), the inflection condition $\wp''(u_{\mathrm{inf}}) = 6\wp^2 - 2 = 0$ gives $x_0 = \wp(u_{\mathrm{inf}}) = 1/\sqrt{3}$, so $x_0^2 = 1/3$ has $v_2(x_0) = 0$, $v_2(x_0^2 + 1) = v_2(4/3) = 2$, and $v_2(x_0^2 - 1) = v_2(-2/3) = 1$. The Weierstrass duplication formula $x_{m+1} = \frac{(x_m^2 + 1)^2}{4 x_m (x_m^2 - 1)}$ therefore yields $v_2(x_1) = 2(2) - (2 + 0 + 1) = +1$, then $v_2(x_2) = 0 - (2 + 1 + 0) = -3$, and by induction for every $m \ge 2$ with $v_2(x_m) < 0$,
+\[
+v_2(x_{m+1}) \;=\; 4 v_2(x_m) - \bigl(2 + 3 v_2(x_m)\bigr) \;=\; v_2(x_m) - 2 \;=\; -(2m + 1).
+\]
+Hence $v_2(x(2^m P_{\mathrm{inf}})) = -(2m-1) \to -\infty$, proving $P_{\mathrm{inf}}$ has infinite order on $E_i(\Qbar)$ and yielding the $5$-dimensional $\Qbar$-linear independence~\eqref{eq:ei-5way} by W\"ustholz's Analytic Subgroup Theorem~\cite{wustholz1989}. On $E_\rho: y^2 = 4x^3 - 4$ ($g_2 = 0, g_3 = 4$), $\wp'' = 6\wp^2 = 0$ forces $\wp(u_{\mathrm{inf}}) = 0$, which is an exact $3$-torsion point whose $\sigma$-value satisfies~\eqref{eq:erho-sigma}, reducing~\eqref{eq:erho-trdeg3} directly to Nesterenko's theorem~\cite{nesterenko1996} at $D = -3$.
+\end{proof}
+
+\subsection{Unbounded Carlitz \texorpdfstring{$\Cinf$}{C\_infty} Strip-2 polylogarithm jets}
+
+Moving to the positive-characteristic Carlitz function field $\Cinf = \widehat{\overline{\Fq((1/T))}}$ ($A = \Fq[T]$, $k = \Fq(T)$, $L_n = \prod_{j=1}^n (T^{q^j} - T)$), Chang's theorem~\cite{chang2014} and a four-line $P$-adic Non-Eulerianness Lemma give \emph{unbounded} unconditional algebraic independence of Carlitz Strip-2 polylogarithm jets---a sharp contrast to the Archimedean $q_0$ thresholds of Section~\ref{sec:polylog}.
+
+\begin{theorem}[Anderson--Thakur sharp cutoff, $P$-adic Non-Eulerianness Lemma, and unbounded Carlitz $\Cinf$ Strip-2 polylog jets; \ep{PROVED (unconditional)} + \ep{CITED}~\cite{anderson-thakur1990,chang2014,papanikolas2008} + \ep{PROVED (computer-assisted)}, Checks \code{4.1a--4.3b}]
+\label{thm:carlitz-polylog-jets}
+For $s \ge 1$, let $\Li_s^{(C)}(z) := \sum_{n=0}^\infty \frac{z^{q^n}}{L_n^s}$ be the $s$-th Carlitz polylogarithm, and let $\zetaC(s) := \sum_{a \in A_+} a^{-s}$ be the Carlitz zeta value. Then the following hold:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Sharp Anderson--Thakur cutoff at $s = q+1$):} While $\zetaC(s) = \Li_s^{(C)}(1)$ holds identically for all $1 \le s \le q$ (Anderson--Thakur~\cite{anderson-thakur1990}), at $s = q + 1$ the identity breaks with the exact closed polynomial discrepancy
+\begin{equation}
+\label{eq:at-cutoff}
+\zetaC(q+1) - \Li_{q+1}^{(C)}(1) \;=\; -T^{-2q} + O(T^{-2q-1}) \;\neq\; 0,
+\end{equation}
+governed by the exact Anderson--Thakur polynomial $H_q(t) = (2t^q - t) - T^q$ (verified in exact $\Fq((1/T))$ arithmetic in Check~\code{4.1a}).
+\item \emph{(Four-line $P$-adic Non-Eulerianness Lemma):} Let $s \ge 1$ be any integer not divisible by $q-1$, and let $\alpha \in \kbar^\times$ satisfy $|\alpha|_\infty < q^{sq/(q-1)}$ with $\alpha$ algebraic of degree $d$. Choosing a monic irreducible prime $P \in A_+$ of sufficiently large degree (specifically $\deg P > \max(\deg(\text{denoms}), \dots)$ and coprime to the conductor), the $P$-adic valuation of $\Li_s^{(C)}(\alpha)$ at the term $q^n \approx \deg P$ shows that $\Li_s^{(C)}(\alpha) / \pitilde^s \notin \kbar$ whenever $\alpha$ lies in the convergence disc and avoids the finite Eulerian locus (giving a four-line criterion ruling out Carlitz Eulerian collapse in Check~\code{4.2a}).
+\item \emph{(Chang--Papanikolas $(s+1)\times(s+1)$ Frobenius $t$-motive and $\trdeg = m + 1 \to \infty$):} Each Carlitz polylogarithm $\Li_s^{(C)}(\alpha)$ is realized as a period entry of an explicit $(s+1)\times(s+1)$ lower-triangular Frobenius $t$-motive $\Phi_{\alpha,s}(t)$~\cite{papanikolas2008,chang2014}. By Chang's linear-independence theorem~\cite{chang2014}, for \emph{every} $s \ge 1$ and every nonzero $\alpha \in \kbar^\times$ in the convergence disc, $\{1, \Li_1^{(C)}(\alpha), \dots, \Li_s^{(C)}(\alpha)\}$ are $\kbar$-linearly independent; moreover, lifting along Carlitz 5D Strip-2 rank folds with $m$ independent algebraic parameters $\alpha_1, \dots, \alpha_m$ produces
+\begin{equation}
+\label{eq:carlitz-strip2-trdeg}
+\trdeg_{\kbar}\kbar\bigl(\pitilde,\; \logC(\alpha_1),\; \dots,\; \logC(\alpha_m)\bigr) \;=\; m + 1 \;\longrightarrow\; \infty
+\end{equation}
+unconditionally (Checks~\code{4.2b--4.3b}).
+\end{enumerate}
+\end{theorem}

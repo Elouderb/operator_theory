@@ -19,3 +19,5 @@ import Hyperops.Groups.BoxplusSpectral
 import Hyperops.Groups.EllipticChar
 import Hyperops.Groups.EllipticStrip2
 import Hyperops.Groups.FrontierTranscendence5D
+import Hyperops.Groups.Paper15AdelicBarriers5D
+import Hyperops.Groups.Paper16Unconditional5D

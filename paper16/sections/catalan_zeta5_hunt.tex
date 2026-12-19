@@ -1,0 +1,104 @@
+\section{Catalan \texorpdfstring{$G$}{G} and \texorpdfstring{$\zeta(5)$}{zeta(5)} Hypergeometric Group Hunt: \texorpdfstring{$S_5$}{S5} Restoration, \texorpdfstring{$p=2$}{p=2} Illusions, and Three Proved Obstructions}
+\label{sec:catalan-zeta5}
+
+On companion Paper~15's Pareto Inversion Scorecard~\cite[\S 8]{louderback-paper15}, Catalan's constant $G$ and $\zeta(5)$ sit closest among all unsolved classical constants to the unconditional irrationality boundary $\Theta = 1$. To test whether a hidden hypergeometric permutation group can lift either constant past $\Theta = 1$, we executed a dedicated group hunt across quarter-integer $K_5$ integrals, Whipple ${}_6F_5(-1) \leftrightarrow {}_3F_2(1)$ transforms, non-alternating quarter-integer ${}_7F_6(1)$ $W(D_5)$ stabilizers, very-well-poised Bailey $W(E_7)$ integrals, creative telescoping, and Vasilyev's $5$-fold integral. This investigation produced two decisive positive discoveries on $G$, exposed a subtle $p=2$ denominator illusion on mixed $(1, G, \pi)$ forms, recalibrated the naive shifted Ap\'ery'' $\zeta(5)$ score from a divergent $0.7051$ down to the true $0.3525$--$0.3877$, and proved three exact structural obstructions explaining why both constants currently resist $\Theta > 1$.
+
+\subsection{Catalan \texorpdfstring{$G$}{G}: Zero-\texorpdfstring{$\pi$}{pi} Reflection Locus, \texorpdfstring{$p=2$}{p=2} illusion, and full \texorpdfstring{$S_5$}{S5} restoration}
+
+\begin{theorem}[Catalan $G$ Zero-$\pi$ Reflection Locus, mixed-$p=2$ illusion, and full $120$-element $S_5$ restoration; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}, Checks \code{1.1--2.4}]
+\label{thm:catalan-s5-restoration}
+Consider the quarter-integer / half-integer Euler--Beukers integral family for Catalan's constant $G = \sum_{k=0}^\infty (-1)^k/(2k+1)^2$:
+\begin{equation}
+\label{eq:catalan-j}
+\begin{aligned}
+J^{(G)}(h, i, j, k, l) &\;:=\; \iint_{[0,1]^2} \frac{x^h(1-x)^i y^k(1-y)^j}{(1 + xy)^{i+j-l+1}}\, \frac{dx\,dy}{\sqrt{xy}} \\
+&\qquad \text{(together with integer-index Beukers variants)}.
+\end{aligned}
+\end{equation}
+Then the following exact symmetry, prime-$2$ arithmetic, and creative-telescoping laws hold:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Zero-$\pi$ Reflection Locus):} Along the symmetric reflection hyperplane $(h, i, j, k, l) = (h, i, h, i, 2h+i)$, the $\pi$-component of the linear form in $\{1, G, \pi\}$ vanishes identically (\code{err = 0.0} to $120$ digits, Check~\code{1.1}), isolating pure $\Q$-linear forms in $\{1, G\}$!
+\item \emph{(Mixed $(1, G, \pi)$ anisotropic $(2,1,2,1,2)$ Beukers $p=2$ illusion):} Evaluating the anisotropic integer Beukers integral at weight vector $(2,1,2,1,2)$ without prime-$2$ denominator accounting produces an apparent crossing $\Thno = 1.1227 > 1$. However, exact $2$-adic valuation accounting proves that the prime $p = 2$ contributes an uncancelled factor $2^{2n}$ (adding $2\ln 2 = 1.3863$ to the logarithmic height per step), collapsing the true full exponent from $1.1227$ strictly below $1$ to
+\begin{equation}
+\label{eq:catalan-p2-collapse}
+\begin{aligned}
+\Thno^{\mathrm{mixed}}(2,1,2,1,2) &\;=\; 1.1227 \;>\; 1 \\
+&\xrightarrow{\;\text{exact } p=2\text{ cost}\;}\quad \Thfull^{\mathrm{mixed}}(2,1,2,1,2) \;=\; 0.6631 \;<\; 1
+\end{aligned}
+\end{equation}
+(Check~\code{1.2}), exposing a sharp $p=2$ illusion (\ep{NULL} for irrationality of $G$ via $(2,1,2,1,2)$).
+\item \emph{(Full $120$-element $S_5$ group restoration via Whipple ${}_6F_5(-1) \leftrightarrow {}_3F_2(1)$):} Lifting the pure-$G$ alternating well-poised ${}_6F_5(-1)$ series through Whipple's quadratic transformation~\cite{whipple1927} to a balanced ${}_3F_2(1)$ with \emph{quarter-integer} $K_5$ weights restores the \emph{complete $120$-element Rhin--Viola group $S_5$} on pure-$G$ linear forms (Check~\code{1.3}, zero residual across all $S_5$ orbit representatives)! Across the quarter-integer $K_5$ orbit, the optimal exponents are:
+\begin{equation}
+\label{eq:catalan-s5-scores}
+\begin{aligned}
+\Thfull^{S_5,\mathrm{pure}\,G}(4,5,7,5,8) &\;=\; 0.3991, \\
+\Thno^{S_5,\mathrm{pure}\,G}(3,4,5,9,6) &\;=\; 0.7897 \quad (\text{rising to } 0.8377 \text{ at } v_3 = 20),
+\end{aligned}
+\end{equation}
+establishing the exact prime-$2$ penalty gap ($0.7897 \to 0.3991$, nearly a $2\times$ loss caused solely by the prime $2$ in odd-index quarter-integer Pochhammer symbols!).
+\item \emph{(Non-alternating quarter-integer ${}_7F_6(1)$ $W(D_5)$ stabilizer and zero-$2$-adic VWP):} Lifting to the $3$D Beukers / ${}_7F_6(1)$ level on quarter-integer weights breaks the full $1920$-element $W(D_5)$ group down to its index-$\frac{8}{3}$ / order-$720$ stabilizer subgroup ($720/1920$, Check~\code{2.1}); switching to an all-half-integer very-well-poised (VWP) kernel eliminates the $2$-adic denominator blowup completely (zero $2$-adic excess, Check~\code{2.2}), while Zeilberger creative telescoping produces an exact order-$2$ Ap\'ery-type recurrence whose characteristic polynomial is $\lambda^2 + 11\lambda - 1 = 0$ (matching the golden/$\zeta(2)$ Ap\'ery discriminant $\sqrt{125}$ in Check~\code{2.3}!).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Three proved obstructions on pure \texorpdfstring{$\zeta(5)$}{zeta(5)} and the exact recalibration}
+
+In Paper~15~\cite[\S 8]{louderback-paper15} we noted an essential cross-volume recalibration discovered during the group hunt: a naive shifted second derivative $\frac{1}{2!}R_{\mathrm{Ap}}''(t)$ of Ap\'ery's $\zeta(3)$ rational function appears at first glance to score $\Theta = 0.7051$ on pure $\zeta(5)$, but its $t < 0$ tail diverges! Enforcing strict $t \ge 0$ convergence and auditing the $B_5$, $r=3$ triple-zero, and Bailey $W(E_7)$ orbits reveals three exact obstructions.
+
+\begin{theorem}[Three proved obstructions on pure $\zeta(5)$ and exact recalibration $0.3525 \to 0.3877$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}, Checks \code{3.1--3.4}]
+\label{thm:zeta5-obstructions}
+Pure $\Q$-linear forms in $\{1, \zeta(5)\}$ generated from rational-function series $\sum_{t \ge 0} R(t)$ face three exact structural obstructions:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Obstruction~1 --- $W(D_5)$ breaks on $B_5$ and naive shifted Ap\'ery'' diverges):} Applying the Rhin--Viola $W(D_5)$ group to the $5$-fold Beukers--Ap\'ery rational function $B_5$ fails to preserve the pure-$\zeta(5)$ parity locus. Moreover, the naive shifted second derivative $\frac{1}{2!} R_{\mathrm{Ap}}''(t)$ (which superficially suggests $\Theta = 0.705099$) diverges on the negative integer tail $t < 0$; enforcing true convergence on $t \ge 0$ incurs the exact denominator cost $2 d_{2n}^5$ and collapses the bare pure-$\zeta(5)$ score by exactly a factor of $2$:
+\begin{equation}
+\label{eq:zeta5-recal}
+\begin{aligned}
+\Theta_{\mathrm{naive}}^{\text{(divergent)}} = 0.705099
+&\;\xrightarrow{\;t \ge 0,\; 2 d_{2n}^5\;}\; \Theta_{\mathrm{bare}}^{\mathrm{true}}(\zeta(5)) = \mathbf{0.352549} \\
+&\;\xrightarrow{\;\text{Kummer}\;}\; 0.380765
+\;\xrightarrow{\;\text{Branch-1B }(13,10)\;}\; \mathbf{0.387653}
+\end{aligned}
+\end{equation}
+(Checks~\code{3.1--3.2}; this exact recalibrated value $0.3525 \to 0.3877$ is synchronized verbatim into Paper~15's Pareto Inversion Scorecard~\cite[\S 8]{louderback-paper15}).
+\item \emph{(Obstruction~2 --- Triple-zero $r = 3$ cap at $0.078977$):} Attempting to kill $\zeta(3)$ from a weight-$5$ linear form by imposing a triple zero ($r = 3$) at each integer pole adds $3$ degrees of denominator weight while suppressing only one $\zeta(3)$ coefficient, capping the resulting pure-$\zeta(5)$ exponent at $\Theta_{r=3} = 0.078977 \ll 1$ (Check~\code{3.3}).
+\item \emph{(Obstruction~3 --- Bailey $W(E_7)$ even-weight $-R'(t)$ parity lock):} Bailey's~\cite{bailey1935} very-well-poised ${}_9F_8(1)$ transformation group is the enormous Weyl group $W(E_7)$ of order $2{,}903{,}040$ (acting on the $7$-parameter ${}_9F_8(1)$ rational kernel $R_{\mathrm{VWP}}(t)$). However, exact parity analysis of the symmetry $R_{\mathrm{VWP}}(-1 - t) = (-1)^{w} R_{\mathrm{VWP}}(t)$ proves a rigid \emph{parity lock}: the derivative series $-\sum R_{\mathrm{VWP}}'(t)$ cancels $\zeta(2)$ and $\zeta(4)$ ONLY at \emph{even} weight, where it isolates $\zeta(3)$ (or a $\zeta(3) + \zeta(5)$ combination) rather than pure $\zeta(5)$, sealing the entire $2{,}903{,}040$-element $W(E_7)$ orbit against pure $\zeta(5)$ (\ep{NULL}, Check~\code{3.4})!
+\end{enumerate}
+\end{theorem}
+
+\subsection{Vasilyev's 5-fold integral vs.\ Nesterenko's \texorpdfstring{$\dim \ge 3$}{dim >= 3} barrier}
+
+\begin{theorem}[Vasilyev $5$-fold integral crossing vs.\ Nesterenko $\ThNest$ wall; \ep{PROVED (computer-assisted)} + \ep{CITED}~\cite{vasilyev1996,nesterenko1985,zudilin2002-catalan}, Checks \code{4.1--4.2}]
+\label{thm:vasilyev-nesterenko}
+Let $J_5(n) := \int_{[0,1]^5} \frac{\prod_{i=1}^5 x_i^n(1-x_i)^n}{(1 - x_1 x_2 x_3 x_4 x_5)^{n+1}}\,dx_1\cdots dx_5$ (and its asymmetric Vasilyev--Zudilin weight deformations~\cite{vasilyev1996,zudilin2002-catalan}) be the $5$-fold Beukers--Vasilyev integral producing simultaneous $\Q$-linear forms $L_n = A_n \zeta(5) + B_n \zeta(3) + C_n \in \Q + \Q\zeta(3) + \Q\zeta(5)$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Simultaneous $\Theta > 1$ crossing):} The linear form $L_n$ crosses $1$ cleanly, with bare exponent $\Theta_{\mathrm{Vas},5}^{\mathrm{bare}} = 1.2767\ldots > 1$ rising to $\Theta_{\mathrm{Vas},5}^{\mathrm{opt}} = 1.5139\ldots > 1$ under asymmetric weight optimization---proving unconditionally that $\{1, \zeta(3), \zeta(5)\}$ cannot all be rational (already known from $\zeta(3) \notin \Q$), and confirming $\dim_\Q\spann(1, \zeta(3), \zeta(5)) \ge 2$.
+\item \emph{(Nesterenko $\dim \ge 3$ obstruction $\ThNest \le 0.2226$):} Deducing $\dim_\Q\spann(1,\allowbreak \zeta(3),\allowbreak \zeta(5)) = 3$ (hence $\zeta(5) \notin \Q(\zeta(3))$) via Nesterenko's criterion~\cite{nesterenko1985} requires $\ThNest := (\alpha - \beta)/(\alpha + \beta) > 1/2$ (equivalently $\Theta_{\mathrm{Nest},3} > 1$ in the normalized $3$-dimensional scaling). Direct evaluation of the Vasilyev $5$-fold orbit gives
+\begin{equation}
+\label{eq:vasilyev-nest}
+\Theta_{\mathrm{Nest},3}^{\mathrm{bare}} \;=\; 0.1250 \;\longrightarrow\; \Theta_{\mathrm{Nest},3}^{\mathrm{opt}} \;=\; 0.2226 \;\ll\; 1,
+\end{equation}
+showing that isolating $\zeta(5)$ from $\zeta(3)$ via Vasilyev $5$-fold integrals falls short by more than a factor of $4.5\times$ (Check~\code{4.2}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Recalibrated Catalan $G$ and $\zeta(5)$ group-hunt scorecard (\S\ref{sec:catalan-zeta5}), synchronized verbatim with companion Paper~15~\cite[\S 8]{louderback-paper15}.}
+\label{tab:catalan-zeta5-scorecard}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Target & Engine / Symmetry Group & Order & $\Thno$ (no $p=2$) & $\Thfull$ (true) & Status / Obstruction \\
+\midrule
+Pure $G$ & Quarter-int.\ $K_5$ Whipple $S_5$ & $120$ & $0.7897$ ($0.8377$ at $v_3=20$) & $\mathbf{0.3991}$ & Full $S_5$ restored; $p=2$ halves $\Theta$ \\
+Mixed $(1,G,\pi)$ & Anisotropic $(2,1,2,1,2)$ Beukers & --- & $1.1227$ (illusion!) & $\mathbf{0.6631}$ & Exposed $p=2$ $2^{2n}$ collapse \\
+Pure $G$ & Quarter-int.\ ${}_7F_6(1)$ $W(D_5)$ & $720/1920$ & --- & $< 0.66$ & Index-$\frac{8}{3}$ stabilizer break \\
+Pure $\zeta(5)$ & Bare $t \ge 0$ $R_{\mathrm{Ap}}''$ ($2 d_{2n}^5$) & --- & --- & $\mathbf{0.352549}$ & Naive $0.7051$ diverges on $t<0$ \\
+Pure $\zeta(5)$ & Kummer / Branch-1B $(13,10)$ & --- & --- & $\mathbf{0.3808 \to 0.3877}$ & Best certified pure-$\zeta(5)$ score \\
+Pure $\zeta(5)$ & Triple-zero $r=3$ kill of $\zeta(3)$ & --- & --- & $0.078977$ & Severe denominator cap \\
+Pure $\zeta(5)$ & Bailey ${}_9F_8(1)$ $W(E_7)$ & $2{,}903{,}040$ & --- & \ep{NULL} & Even-weight $-R'(t)$ parity lock \\
+$(1,\zeta(3),\zeta(5))$ & Vasilyev $5$-fold ($\Theta$ / $\Theta_{\mathrm{Nest},3}$) & --- & --- & $1.5139$ / $\mathbf{0.2226}$ & Clears $\dim \ge 2$; $4.5\times$ short of $\dim=3$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
