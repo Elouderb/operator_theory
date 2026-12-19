@@ -1,0 +1,359 @@
+\section{Iterated Calculus of \texorpdfstring{$x\uparrow\uparrow 2$}{height-2}, \texorpdfstring{$x\uparrow\uparrow 3$}{height-3}, and \texorpdfstring{$x\uparrow\uparrow\infty$}{infinite power towers}}\label{sec:towers}
+
+We now fix the height $n \in \{2, 3, \dots, \infty\}$ and differentiate or integrate in the base variable $x$. Throughout Subsections~\ref{sec:finite-towers-deriv}--\ref{sec:finite-towers-int}, we keep $t_0(x) = 1$, $t_1(x) = x$, $t_n(x) = x\uparrow\uparrow n = x^{t_{n-1}(x)}$ on $\Rpos$, and abbreviate $\ell_x := \ln x$ and $u := 1/x$.
+
+\subsection{Iterated derivatives of \texorpdfstring{$x^x$}{height-2}, \texorpdfstring{$x^{x^x}$}{height-3}, and general finite towers}\label{sec:finite-towers-deriv}
+
+\begin{proposition}[Bell-polynomial closed form for $(x^x)^{(m)}$]\label{prop:xx-deriv}
+Let $g(x) := x\ln x$ on $\Rpos$, so $x^x = e^{g(x)}$, $g'(x) = \ell_x + 1$, and $g^{(j)}(x) = (-1)^j(j-2)!\,u^{j-1}$ for all $j \ge 2$. Then for every integer $m \ge 1$,
+\begin{equation}\label{eq:xx-bell}
+  \frac{d^m}{dx^m}(x^x)
+  = x^x\,B_m\!\Bigl(\ell_x + 1,\; u,\; -u^2,\; 2!\,u^3,\; \dots,\; (-1)^m(m-2)!\,u^{m-1}\Bigr).
+\end{equation}
+Explicitly for $m = 1, 2, 3, 4$:
+\begin{align*}
+  (x^x)' &= x^x(\ell_x + 1),\\
+  (x^x)'' &= x^x\bigl[(\ell_x + 1)^2 + u\bigr],\\
+  (x^x)''' &= x^x\bigl[(\ell_x + 1)^3 + 3(\ell_x + 1)u - u^2\bigr],\\
+  (x^x)^{(4)} &= x^x\bigl[(\ell_x + 1)^4 + 6(\ell_x + 1)^2 u - (4\ell_x + 1)u^2 + 2u^3\bigr].
+\end{align*}
+Evaluating at $x = 1$ ($\ell_x = 0$, $u = 1$) gives $a_m := \frac{d^m}{dx^m}(x^x)\big|_{x=1} = B_m(1, 1, -1, 2, -6, 24, \dots)$ (the Lehmer--Comtet sequence \cite{comtet1974}):
+\[
+  a_0, \dots, a_{12} \;=\; 1,\; 1,\; 2,\; 3,\; 8,\; 10,\; 54,\; -42,\; 944,\; -5112,\; 47160,\; -419760,\; 4297512.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $g'(x) = \ln x + 1$, $g''(x) = x^{-1}$, and $g^{(j)}(x) = (x^{-1})^{(j-2)} = (-1)^j(j-2)!\,x^{-(j-1)}$ for $j \ge 2$, Fa\`a di Bruno's exponential formula $(e^g)^{(m)} = e^g B_m(g',\dots,g^{(m)})$ yields \eqref{eq:xx-bell} directly. Expanding $B_1,\dots,B_4$ and evaluating at $\ell_x = 0$, $u = 1$ yields the displayed expressions and values.
+\end{proof}
+
+For general heights $n \ge 2$, differentiating $\ln t_n = t_{n-1}\ell_x$ yields $t_n' = t_n P_{n,1}$ with
+\begin{equation}\label{eq:Pnm-rec}
+\begin{aligned}
+  P_{1,1} &:= u, \qquad P_{n,1} = t_{n-1}\bigl(\ell_x P_{n-1,1} + u\bigr) \quad (n \ge 2),\\
+  P_{n,m+1} &= P_{n,m}' + P_{n,1} P_{n,m} \quad (m \ge 1).
+\end{aligned}
+\end{equation}
+Define the differential subring $R_n := \Z[\ell_x, u, t_2, \dots, t_{n-1}] \subset C^\omega(\Rpos)$ ($R_2 = \Z[\ell_x, u]$); by Paper~5 \cite[Section~6, functional power-tower independence]{louderback-paper5}, the generators $\ell_x, u, t_2, \dots, t_{n-1}$ are algebraically independent over $\C$, so polynomial degrees in $\ell_x$, $u$, and each $t_k$ are unambiguously defined.
+
+\begin{theorem}[Sharpened polynomial structure and falling-factorial identity for $t_n^{(m)}$]\label{thm:tower-deriv-structure}
+Let $n \ge 3$ and $m \ge 1$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item $R_n$ is closed under $d/dx$, and there is a unique polynomial $P_{n,m} \in R_n$ with $t_n^{(m)} = t_n P_{n,m}$. Moreover, $t_{n-1} \mid P_{n,m}$, $\deg_{\ell_x} P_{n,m} = m(n-1)$ with leading $\ell_x$-coefficient $(t_2\cdots t_{n-1})^m$, and $\deg_{t_k} P_{n,m} \le m$ for all $2 \le k \le n-1$, with equality $\deg_{t_{n-1}} P_{n,m} = m$.
+  \item \emph{(Exact $u$-degree and height-$3$ falling-factorial leading term)} For every $n \ge 3$ and $m \ge 1$, $\deg_u P_{n,m} = m$ (with $\deg_{t_{n-1}}([u^m] P_{n,m}) = m$). At height $n = 3$ ($x^{x^x}$), the leading $u$-coefficient is independent of $\ell_x$ and equals the falling factorial:
+    \begin{equation}\label{eq:falling-fact}
+      \deg_u P_{3,m} = m, \qquad [u^m] P_{3,m} = (t_2)_m := t_2(t_2 - 1)\cdots(t_2 - m + 1) \qquad (m \ge 1).
+    \end{equation}
+    By contrast, at $n = 2$ one has $\deg_u P_{2,1} = 0$ and $\deg_u P_{2,m} = m - 1$ with $[u^{m-1}] P_{2,m} = (-1)^m(m-2)!$ for all $m \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $\ell_x' = u$, $u' = -u^2$, and $t_k' = t_k P_{k,1}$ ($2 \le k \le n-1$), induction on $n$ shows $P_{n,1} \in R_n$ and $R_n' \subseteq R_n$, so \eqref{eq:Pnm-rec} keeps $P_{n,m} \in R_n$. Uniqueness follows from algebraic independence of the generators of $R_n$. Because $t_{n-1} \mid P_{n,1}$ and $(t_{n-1}Q)' = t_{n-1}(P_{n-1,1}Q + Q')$, induction on $m$ gives $t_{n-1} \mid P_{n,m}$.
+
+Induction on $k \ge 2$ in \eqref{eq:Pnm-rec} shows $\deg_{\ell_x} P_{k,1} = k - 1$ with leading $\ell_x$-term $(t_2\cdots t_{k-1})\ell_x^{k-1}$ and $\deg_{t_j} P_{k,1} = 1$ for $2 \le j \le k-1$. For any $G \in R_n$, the chain rule
+\begin{equation}\label{eq:Rn-deriv}
+  G' = (\partial_{\ell_x} G) u - (\partial_u G) u^2 + \sum_{k=2}^{n-1} (\partial_{t_k} G)\,t_k P_{k,1}
+\end{equation}
+raises $\deg_{\ell_x}$ by at most $\max_{k \le n-1} \deg_{\ell_x} P_{k,1} = n - 2 < n - 1$, never raises $\deg_{t_{n-1}}$ (as $P_{k,1}$ is independent of $t_{n-1}$ for $k \le n-1$), and raises $\deg_{t_j}$ ($j \le n-2$) by at most $1$. Therefore, in $P_{n,m+1} = P_{n,m}' + P_{n,1} P_{n,m}$, the leading $\ell_x$-term comes exclusively from $P_{n,1} P_{n,m}$, proving by induction on $m$ that $\deg_{\ell_x} P_{n,m} = m(n-1)$ with leading coefficient $(t_2\cdots t_{n-1})^m$, and that $\deg_{t_j} P_{n,m} \le m$ with $\deg_{t_{n-1}} P_{n,m} = m$.
+
+(ii) We first check $\deg_u P_{2,1} = 0$ (since $P_{2,1} = \ell_x + 1$) and $\deg_u P_{k,1} = 1$ for every $k \ge 3$: indeed $P_{k,1} = t_{k-1}(\ell_x P_{k-1,1} + u)$ has $u$-coefficient $t_{k-1}(1 + \ell_x [u^1] P_{k-1,1})$, whose $\ell_x$-constant term is $t_{k-1} \neq 0$. Hence \eqref{eq:Rn-deriv} raises $\deg_u$ by at most $1$ while never raising $\deg_{t_{n-1}}$. Inducting on $m$ in $P_{n,m+1} = P_{n,m}' + P_{n,1} P_{n,m}$: $\deg_u(P_{n,m}') \le m + 1$ with $\deg_{t_{n-1}}(P_{n,m}') \le m$, whereas $P_{n,1} P_{n,m}$ has $u^{m+1}$-coefficient containing $([u^1]P_{n,1})^{m+1}$ of $t_{n-1}$-degree $m + 1$, which cannot cancel against $P_{n,m}'$. Thus $\deg_u P_{n,m} = m$ and $\deg_{t_{n-1}}([u^m] P_{n,m}) = m$.
+
+At $n = 3$, $t_2' = t_2(\ell_x + 1)$ has $\deg_u = 0$. At $m = 1$, $P_{3,1} = t_2 u + t_2(\ell_x^2 + \ell_x)$ satisfies $[u^1]P_{3,1} = t_2 = (t_2)_1$. Assuming $P_{3,m} = (t_2)_m u^m + R$ with $\deg_u R \le m - 1$, we have $\deg_u(R') \le m$ and $\deg_u(((t_2)_m)' u^m) = m$, so the sole $u^{m+1}$-term in $P_{3,m}'$ is $-m(t_2)_m u^{m+1}$, while the sole $u^{m+1}$-term in $P_{3,1} P_{3,m}$ is $t_2 (t_2)_m u^{m+1}$. Adding gives $[u^{m+1}] P_{3,m+1} = (t_2 - m)(t_2)_m = (t_2)_{m+1}$, proving \eqref{eq:falling-fact}. Finally, at $n = 2$, the set-partition expansion of Proposition~\ref{prop:xx-deriv} achieves maximal $u$-degree $m - 1$ ($m \ge 2$) solely from the single-block partition $\{1,\dots,m\}$, giving $[u^{m-1}]P_{2,m} = (-1)^m(m-2)!$.
+\end{proof}
+
+Writing $\pi := \ell_x^2 + \ell_x + u$, the first three derivatives of $t_3(x) = x^{x^x}$ are
+\begin{align*}
+  t_3' &= t_3 t_2\,\pi, \qquad
+  t_3'' = t_3 t_2\bigl[t_2\pi^2 + (\ell_x^3 + 2\ell_x^2 + \ell_x + 3\ell_x u + 2u - u^2)\bigr],\\
+  t_3''' &= t_3 t_2\Bigl[t_2^2\pi^3 + 3t_2\bigl(\ell_x^5 + 3\ell_x^4 + 3\ell_x^3 + 4\ell_x^3 u + 7\ell_x^2 u + \ell_x^2\\
+         &\qquad\qquad\qquad\quad - \ell_x^2 u^2 + 3\ell_x u + 2\ell_x u^2 + 2u^2 - u^3\bigr)\\
+         &\qquad\quad + \bigl(\ell_x^4 + 3\ell_x^3 + 3\ell_x^2 + 6\ell_x^2 u + \ell_x + 9\ell_x u - 4\ell_x u^2 + 3u + 2u^3\bigr)\Bigr].
+\end{align*}
+At $x = 1$ ($\ell_x = 0$, $u = 1$, $t_2 = t_3 = 1$, where $(t_2)_m|_{x=1} = (1)_m = 0$ for all $m \ge 2$), $b_m := t_3^{(m)}(1)$ gives the positive integer sequence
+\[
+  b_0, \dots, b_{10} \;=\; 1,\; 1,\; 2,\; 9,\; 32,\; 180,\; 954,\; 6524,\; 45016,\; 360144,\; 3023640.
+\]
+
+\subsection{Iterated antiderivatives of \texorpdfstring{$x^x$}{height-2} and \texorpdfstring{$x^{x^x}$}{height-3} and non-membership in \texorpdfstring{$\Elem(W_{\Z_{\ge 1}})$}{E(W)}}\label{sec:finite-towers-int}
+
+\begin{lemma}[Partial-fraction and Leibniz evaluation of $L_b(r,p;m)$]\label{lem:partial-frac-moment}
+For every integer $m \ge 1$, real $r > -1$, integer $p \ge 0$, and $b > 0$,
+\begin{equation}\label{eq:Lb-int-m}
+\begin{split}
+  L_b(r,p;m) &:= \frac{1}{(m-1)!}\int_0^b (b-x)^{m-1} x^r (\ln x)^p\,dx\\
+  &= \frac{(-1)^p\,p!\,b^{r+m}}{(m-1)!}\sum_{j=1}^m (-1)^{j-1}\binom{m-1}{j-1}
+     \sum_{s=0}^p \frac{(-\ln b)^s}{s!\,(r+j)^{p-s+1}}.
+\end{split}
+\end{equation}
+At $b = 1$, only $s = 0$ survives, recovering \eqref{eq:L1-int} (indexed by $j = 1,\dots,m$).
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:beta-log-moment}(i), $L_b(r,p;m) = \partial_a^p\bigl(b^{a+m}\Gamma(a+1)/\Gamma(a+1+m)\bigr)\big|_{a=r}$. Decomposing $\Gamma(a+1)/\Gamma(a+1+m) = \frac{1}{(m-1)!}\sum_{j=1}^m (-1)^{j-1}\binom{m-1}{j-1}(a+j)^{-1}$ and applying Leibniz's rule to $b^{a+m}(a+j)^{-1}$ gives
+\[
+  \left.\frac{\partial^p}{\partial a^p}\!\left(\frac{b^{a+m}}{a+j}\right)\right|_{a=r}
+  = b^{r+m}\sum_{q=0}^p \binom{p}{q}(\ln b)^{p-q}\frac{(-1)^q q!}{(r+j)^{q+1}}
+  = (-1)^p p!\,b^{r+m}\sum_{s=0}^p \frac{(-\ln b)^s}{s!\,(r+j)^{p-s+1}}
+\]
+(with $s := p - q$). Summing over $j = 1,\dots,m$ yields \eqref{eq:Lb-int-m}.
+\end{proof}
+
+\begin{theorem}[{Exact rational partial-fraction series for $I^m[x^x]$ and $I^m[x^{x^x}]$}]\label{thm:tower-iter-int}
+For every integer $m \ge 1$ and every $b > 0$, the following series converge unconditionally and absolutely:
+\begin{align}
+  I^m[x^x](1) &= \frac{1}{(m-1)!}\sum_{n=0}^\infty (-1)^n \sum_{j=1}^m (-1)^{j-1}\binom{m-1}{j-1}\frac{1}{(n+j)^{n+1}}, \label{eq:Im-xx-1}\\
+  I^m[x^x](b) &= \frac{b^m}{(m-1)!}\sum_{n=0}^\infty (-b)^n \sum_{j=1}^m (-1)^{j-1}\binom{m-1}{j-1}\sum_{s=0}^n \frac{(-\ln b)^s}{s!\,(n+j)^{n-s+1}}, \label{eq:Im-xx-b}\\
+  I^m[x^{x^x}](1) &= \frac{1}{(m-1)!}\sum_{k=0}^\infty\sum_{M=k}^\infty (-1)^{k+M}\frac{S_2(M,k)(k+M)!}{M!} \nonumber\\
+  &\qquad \times \sum_{j=1}^m (-1)^{j-1}\binom{m-1}{j-1}\frac{1}{(M+j+1)^{k+M+1}}, \label{eq:Im-xxx-1}\\
+  I^m[x^{x^x}](b) &= \frac{b^{m+1}}{(m-1)!}\sum_{k=0}^\infty\sum_{M=k}^\infty (-1)^{k+M}\frac{S_2(M,k)(k+M)!}{M!}\,b^M \nonumber\\
+  &\qquad \times \sum_{j=1}^m (-1)^{j-1}\binom{m-1}{j-1}\sum_{s=0}^{k+M}\frac{(-\ln b)^s}{s!\,(M+j+1)^{k+M-s+1}}. \label{eq:Im-xxx-b}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Substitute Lemma~\ref{lem:partial-frac-moment} into Theorem~\ref{thm:fractional-general-n} at $r = 0$, $\alpha = m$: at $n = 2$, $x^x = \sum_{k_2\ge 0} \frac{1}{k_2!} x^{k_2}\ell^{k_2}$ cancels $k_2!$ with $p! = k_2!$ in \eqref{eq:Lb-int-m}, yielding \eqref{eq:Im-xx-1}--\eqref{eq:Im-xx-b}; at $n = 3$, $x^{x^x} = x\sum_{k\ge 0}\sum_{M\ge k} \frac{S_2(M,k)}{M!}x^M \ell^{k+M}$ has $(r,p) = (M+1, k+M)$, yielding \eqref{eq:Im-xxx-1}--\eqref{eq:Im-xxx-b}. Unconditional absolute convergence is inherited directly from Theorem~\ref{thm:fractional-general-n}.
+\end{proof}
+
+\begin{theorem}[{Transcendence of all iterated antiderivatives $I^m[x\uparrow\uparrow n]$}]\label{thm:tower-iter-nonint}
+For every integer $n \ge 2$, every integer $m \ge 1$, and every subset $S \subseteq \Z_{\ge 1}$, no meromorphic germ $y \in \M$ satisfying $y^{(m)} = x\uparrow\uparrow n$ lies in $\Elem(W_S)$. In particular, $I^m[x^x], I^m[x^{x^x}], \dots, I^m[x\uparrow\uparrow n] \notin \Elem(W_{\Z_{\ge 1}})$ for all $m \ge 1$.
+\end{theorem}
+
+\begin{proof}
+If $y \in \Elem(W_{\Z_{\ge 1}})$ satisfied $y^{(m)} = x\uparrow\uparrow n$, then because $\Elem(W_{\Z_{\ge 1}})$ is a differential field \cite[Section~2]{louderback-paper5}, $z := y^{(m-1)} \in \Elem(W_{\Z_{\ge 1}})$ would satisfy $z' = x\uparrow\uparrow n$, contradicting Paper~5's Liouville descent theorem \cite[Section~5, Theorem~1.3(ii)]{louderback-paper5}.
+\end{proof}
+
+Table~\ref{tab:tower-iter-int} records $46$--$48$ digit \textbf{[NUMERICAL]} verifications of Theorem~\ref{thm:tower-iter-int} ($45$-dps \texttt{mpmath}, $N_{\max} = 55$ for $x^x$ and $M_{\max} = 80$ for $x^{x^x}$) against direct tanh--sinh quadrature.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{[NUMERICAL]} Thirty-two-digit values of $I^m[x^x](b)$ and $I^m[x^{x^x}](b)$ verified to $46$--$48$ digits between Theorem~\ref{thm:tower-iter-int} and direct tanh--sinh quadrature.}
+\label{tab:tower-iter-int}
+\begin{tabular}{llc}
+\toprule
+Integral & $32$-digit verified value & $|\text{series} - \text{quad}|$ \\
+\midrule
+$I^1[x^x](1)$ & $0.78343051071213440705926438652698$ & $8.76 \times 10^{-47}$ \\
+$I^2[x^x](1)$ & $0.38039606629061763163839175301954$ & $0.0$ \\
+$I^3[x^x](1)$ & $0.12773961703440459727637539332526$ & $0.0$ \\
+$I^4[x^x](1)$ & $0.032406357686920414001466642263051$ & $0.0$ \\
+$I^2[x^x](\tfrac{1}{2})$ & $0.097438482340632373059495849197629$ & $1.10 \times 10^{-47}$ \\
+$I^2[x^x](2)$ & $1.9533369684654199177280026813295$ & $3.50 \times 10^{-46}$ \\
+$I^1[x^{x^x}](1)$ & $0.57312156704361958275883028508386$ & $4.38 \times 10^{-46}$ \\
+$I^2[x^{x^x}](1)$ & $0.20980324231147186920725593605592$ & $1.10 \times 10^{-46}$ \\
+$I^3[x^{x^x}](1)$ & $0.055802883929914778856821744775836$ & $4.38 \times 10^{-47}$ \\
+$I^4[x^{x^x}](1)$ & $0.011640925490625795639648243696749$ & $1.37 \times 10^{-48}$ \\
+$I^2[x^{x^x}](\tfrac{1}{2})$ & $0.030755297252145185019683494777078$ & $5.47 \times 10^{-48}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Iterated derivatives, jet stabilization, and endpoint blowup of \texorpdfstring{$x\uparrow\uparrow\infty$}{the infinite power tower}}
+
+On Euler's convergence interval $[e^{-e}, e^{1/e}]$ \cite{euler1778,corless2024}, the infinite power tower converges to
+\[
+  h(x) := x\uparrow\uparrow\infty = \frac{\W_0(-\ln x)}{-\ln x} = e^{-\W_0(-\ln x)},
+  \qquad W(x) := \W_0(-\ln x) \in [-1,1],
+\]
+which is real-analytic on $(0, e^{1/e})$, strictly increasing from $h(e^{-e}) = e^{-1}$ through $h(1) = 1$ to $h(e^{1/e}) = e$, and satisfies $h(x) = x^{h(x)}$. Denote by $\theta := x\frac{d}{dx}$ the Euler derivation and by $s(m,k)$ the signed Stirling numbers of the first kind, satisfying $x^m \frac{d^m}{dx^m} = \theta(\theta-1)\cdots(\theta-m+1) = \sum_{k=1}^m s(m,k)\theta^k$.
+
+\begin{theorem}[Exact polynomial structure of $\theta^m h$ and $h^{(m)}$]\label{thm:inf-tower-deriv}
+On $(0, e^{1/e})$, put $W := \W_0(-\ln x)$ and $h := e^{-W}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \emph{(First derivatives)}
+    \begin{equation}\label{eq:inf-first}
+      W'(x) = \frac{-h}{x(1+W)}, \qquad h'(x) = \frac{h^2}{x(1+W)}, \qquad
+      \theta W = \frac{-h}{1+W}, \qquad \theta h = \frac{h^2}{1+W}.
+    \end{equation}
+  \item \emph{(Euler derivatives $\theta^m h$)} For every integer $m \ge 1$,
+    \begin{equation}\label{eq:inf-euler-m}
+      \theta^m h(x) = \frac{h^{m+1}}{(1+W)^{2m-1}}\,\widetilde{Q}_m(W),
+    \end{equation}
+    where $\widetilde{Q}_m \in \Z_{\ge 0}[W]$ ($\deg \widetilde{Q}_m = m - 1$) satisfies $\widetilde{Q}_1(W) = 1$ and
+    \begin{equation}\label{eq:Qm-rec}
+      \widetilde{Q}_{m+1}(W) = \bigl((m+1)(1+W) + (2m-1)\bigr)\widetilde{Q}_m(W) - (1+W)\widetilde{Q}_m'(W).
+    \end{equation}
+    Moreover, $\widetilde{Q}_m(0) = (m+1)^{m-1}$ (Cayley's tree count) and $\widetilde{Q}_m(-1) = (2m-3)!!$ (with $(-1)!! := 1$).
+  \item \emph{(Ordinary derivatives $h^{(m)}$)} For every integer $m \ge 1$,
+    \begin{equation}\label{eq:inf-ord-m}
+    \begin{aligned}
+      h^{(m)}(x) &= \frac{h^2}{x^m(1+W)^{2m-1}}\,R_m(W,h),\\
+      R_m(W,h) &= \sum_{k=1}^m s(m,k)\,h^{k-1}(1+W)^{2(m-k)}\,\widetilde{Q}_k(W) \in \Z[W,h],
+    \end{aligned}
+    \end{equation}
+    with $\deg_h R_m = m - 1$, $\deg_W R_m = 2m - 2$, $R_1(W,h) = 1$, and
+    \begin{align*}
+      R_{m+1}(W,h) &= \Bigl[\bigl(2(1+W)+(2m-1)\bigr)h - m(1+W)^2\Bigr]R_m\\
+      &\quad + h(1+W)\bigl(h\,\partial_h R_m - \partial_W R_m\bigr).
+    \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Differentiating $W e^W = -\ln x$ gives $W' e^W(1+W) = -1/x$, so $W' = -h/(x(1+W))$ and $h' = -h W' = h^2/(x(1+W))$, yielding \eqref{eq:inf-first}.
+
+(ii) Base $m = 1$ is $\theta h = h^2/(1+W)$ ($\widetilde{Q}_1 = 1$). Applying $\theta$ to \eqref{eq:inf-euler-m} via \eqref{eq:inf-first} yields
+\[
+  \theta^{m+1} h = \frac{h^{m+2}}{(1+W)^{2m+1}}\Bigl[(m+1)(1+W)\widetilde{Q}_m + (2m-1)\widetilde{Q}_m - (1+W)\widetilde{Q}_m'\Bigr],
+\]
+proving \eqref{eq:inf-euler-m}--\eqref{eq:Qm-rec}. Setting $W = -1$ in \eqref{eq:Qm-rec} gives $\widetilde{Q}_{m+1}(-1) = (2m-1)\widetilde{Q}_m(-1)$, hence $\widetilde{Q}_m(-1) = (2m-3)!!$. By Lagrange--B\"urmann inversion, $\W_0(z) = \sum_{n=1}^\infty \frac{(-n)^{n-1}}{n!}z^n$ ($|z| < e^{-1}$), so setting $z = -\ln x$ gives
+\[
+  h(x) = \frac{\W_0(-\ln x)}{-\ln x} = \sum_{m=0}^\infty \frac{(m+1)^{m-1}}{m!}\,(\ln x)^m \qquad (|\ln x| < e^{-1}).
+\]
+Since $\theta = \frac{d}{d(\ln x)}$, evaluating $\theta^m h$ at $x = 1$ ($W = 0$, $h = 1$) gives $\widetilde{Q}_m(0) = (m+1)^{m-1}$.
+
+(iii) Substituting \eqref{eq:inf-euler-m} into $h^{(m)}(x) = x^{-m}\sum_{k=1}^m s(m,k)\theta^k h$ yields \eqref{eq:inf-ord-m}; differentiating \eqref{eq:inf-ord-m} directly via \eqref{eq:inf-first} produces the recursion for $R_{m+1}$.
+\end{proof}
+
+Explicitly, the first four Euler polynomials are $\widetilde{Q}_1(W) = 1$, $\widetilde{Q}_2(W) = 2W + 3$, $\widetilde{Q}_3(W) = 6W^2 + 19W + 16$, and $\widetilde{Q}_4(W) = 24W^3 + 118W^2 + 204W + 125$.
+
+\begin{theorem}[Cayley--Stirling values at $x = 1$ and finite-tower jet stabilization]\label{thm:jet-stab}
+\mbox{}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item For every integer $m \ge 1$,
+    \begin{equation}\label{eq:hm-at-1}
+      h^{(m)}(1) = R_m(0,1) = \sum_{k=1}^m s(m,k)\,(k+1)^{k-1},
+    \end{equation}
+    giving the sequence $h^{(m)}(1)$ for $m = 0,\dots,10$:
+    \[
+      1,\; 1,\; 2,\; 9,\; 56,\; 480,\; 5094,\; 65534,\; 984808,\; 16992144,\; 330667680.
+    \]
+  \item For every integer $n \ge 0$, $t_n(x) - h(x) = O\bigl((x-1)^{n+1}\bigr)$ as $x \to 1$. Consequently,
+    \begin{equation}\label{eq:jet-stab}
+      t_n^{(m)}(1) = h^{(m)}(1) \qquad \text{for every } 0 \le m \le n
+    \end{equation}
+    (in particular for all $n \ge m$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Evaluate \eqref{eq:inf-ord-m} at $W = 0$, $h = 1$ using $\widetilde{Q}_k(0) = (k+1)^{k-1}$.
+(ii) Induct on $n \ge 0$. At $n = 0$, $t_0(x) - h(x) = 1 - h(x) = O(x-1)$. Using $t_{n+1}(x) = e^{t_n(x)\ln x}$, $h(x) = e^{h(x)\ln x}$, and $\ln x = O(x-1)$,
+\[
+  t_{n+1}(x) - h(x) = h(x)\Bigl(e^{(t_n(x) - h(x))\ln x} - 1\Bigr)
+  = O\bigl(|t_n(x) - h(x)|\cdot|x - 1|\bigr) = O\bigl((x-1)^{n+2}\bigr),
+\]
+which forces $t_n^{(m)}(1) = h^{(m)}(1)$ for all $0 \le m \le n$.
+\end{proof}
+
+Notice how Theorem~\ref{thm:jet-stab}(ii) explains the exact numerical agreements observed earlier: $a_m = (x^x)^{(m)}(1)$ matches $h^{(m)}(1)$ for $m \le 2$ ($1,1,2$) and diverges at $m = 3$ ($3$ vs.\ $9$), while $b_m = (x^{x^x})^{(m)}(1)$ matches $h^{(m)}(1)$ for $m \le 3$ ($1,1,2,9$) and diverges at $m = 4$ ($32$ vs.\ $56$).
+
+\begin{theorem}[Sharp endpoint blowup as $x \uparrow e^{1/e}$]\label{thm:inf-blowup}
+Put $x_* := e^{1/e}$ and $\delta := x_* - x > 0$. As $x \uparrow x_*$, $h(x)$ admits a convergent Puiseux expansion in $\delta^{1/2}$,
+\[
+  h(x_* - \delta) = e - \sqrt{2e^{3-1/e}}\,\delta^{1/2} + B\,\delta + O(\delta^{3/2}) \qquad (B \in \R),
+\]
+and for every integer $m \ge 1$, $h^{(m)}(x) > 0$ near $x_*^-$ with exact leading blowup
+\begin{equation}\label{eq:inf-blowup}
+  h^{(m)}(x) = \frac{(2m-3)!!}{2^m}\sqrt{2e^{3-1/e}}\,(e^{1/e} - x)^{-(2m-1)/2}
+  \Bigl(1 + O\bigl((e^{1/e} - x)^{\gamma_m}\bigr)\Bigr),
+\end{equation}
+where $\gamma_1 = \frac{1}{2}$ and $\gamma_m = 1$ for all $m \ge 2$.
+\end{theorem}
+
+\begin{proof}
+Write $W = -1 + \eta$ ($\eta \to 0^+$). Matching $W e^W = -\frac{1}{e} + \frac{\eta^2}{2e} + \frac{\eta^3}{3e} + O(\eta^4)$ with $-\ln(x_* - \delta) = -\frac{1}{e} + \frac{\delta}{x_*} + O(\delta^2)$ gives $\eta^2 = 2e^{1-1/e}\delta(1 + O(\eta))$, so holomorphic implicit-function inversion in $\sqrt{\delta}$ yields a convergent series $\eta = \sqrt{2e^{1-1/e}}\,\delta^{1/2} + c_2\delta + c_3\delta^{3/2} + \cdots$ for small $\delta^{1/2} > 0$. Substituting into $h = e^{1-\eta} = e - e\eta + \frac{e}{2}\eta^2 + \cdots$ gives $h(x_* - \delta) = e - A\delta^{1/2} + B\delta + C\delta^{3/2} + \cdots$ with $A = e\sqrt{2e^{1-1/e}} = \sqrt{2e^{3-1/e}}$. Differentiating $m$ times in $x = x_* - \delta$ annihilates $B\delta$ whenever $m \ge 2$ (upgrading the relative remainder from $O(\delta^{1/2})$ to $O(\delta)$) and yields \eqref{eq:inf-blowup}.
+\end{proof}
+
+\subsection{Iterated antiderivatives and complete transcendence of \texorpdfstring{$I^m[x\uparrow\uparrow\infty]$}{iterated integrals of the infinite power tower}}
+
+\begin{theorem}[{Exact $W$-substitution for $I_{x_0}^m[x\uparrow\uparrow\infty]$}]\label{thm:inf-W-sub}
+For any $x_0, x \in [e^{-e}, e^{1/e}]$, set $w_0 := \W_0(-\ln x_0)$ and $w := \W_0(-\ln x)$ in $[-1,1]$. Then for every integer $m \ge 1$,
+\begin{equation}\label{eq:inf-W-sub}
+  I_{x_0}^m[x\uparrow\uparrow\infty](x)
+  = \frac{1}{(m-1)!}\int_w^{w_0} \bigl(e^{-we^w} - e^{-ue^u}\bigr)^{m-1}(1+u)e^{-ue^u}\,du.
+\end{equation}
+In particular, on the three canonical intervals $[e^{-e},1]$, $[1,e^{1/e}]$, and $[e^{-e},e^{1/e}]$,
+\[
+  I_- := \int_{e^{-e}}^1 h(x)\,dx = \int_0^1 (1+u)e^{-ue^u}\,du, \qquad
+  I_+ := \int_1^{e^{1/e}} h(x)\,dx = \int_{-1}^0 (1+u)e^{-ue^u}\,du,
+\]
+and $I_{\mathrm{full}} := \int_{e^{-e}}^{e^{1/e}} h(x)\,dx = \int_{-1}^1 (1+u)e^{-ue^u}\,du$.
+\end{theorem}
+
+\begin{proof}
+Under $t = e^{-ue^u}$ ($u = \W_0(-\ln t)$ strictly decreasing from $w_0$ to $w$), $dt = -(1+u)e^u e^{-ue^u}\,du$ and $h(t) = e^{-u}$, so $h(t)\,dt = -(1+u)e^{-ue^u}\,du$; substituting into Cauchy's formula gives \eqref{eq:inf-W-sub}.
+\end{proof}
+
+Although $h = e^{-\W_0(-\ln x)} \in \Elem(W_1)$ and every derivative $h^{(m)}$ lies in $\Elem(W_1)$ by Theorem~\ref{thm:inf-tower-deriv}(iii), integrating $h$ even once leaves $\Elem(W_{\Z_{\ge 1}})$ completely.
+
+\begin{theorem}[{Complete transcendence of $I^m[x\uparrow\uparrow\infty]$}]\label{thm:inf-nonint}
+\mbox{}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item $\int (1+w)e^{-we^w}\,dw \notin \Elem$, and hence $\int (1+w)e^{-we^w}\,dw \notin \Elem(W_{\Z_{\ge 1}})$.
+  \item For every integer $m \ge 1$ and every subset $S \subseteq \Z_{\ge 1}$, no $m$-fold antiderivative germ $I^m[x\uparrow\uparrow\infty]$ lies in $\Elem(W_S)$---even though $h^{(m)} \in \Elem(W_1)$ for every $m \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Work in the differential field $\M$ of meromorphic germs in $w$ (derivation $\dot{} = d/dw$, constant field $\C$). Set $s := e^w$, $E := e^{-we^w} = e^{-ws}$, $F := \C(w,s)$, and $K := F(E)$. Along $w \to +\infty$ in $\R$, for any $(a_0,a_1,a_2) \in \Z^3 \setminus \{0\}$ the monomial $w^{a_0}s^{a_1}E^{a_2}$ has logarithm $-a_2 w e^w + a_1 w + a_0\ln w$, whose lexicographically maximal term dominates all others; hence $w, s, E$ are algebraically independent over $\C$. In particular, $s$ is transcendental over $\C(w)$ with $\dot{s}/s = 1$, and $E$ is transcendental over $F$ with $\dot{E}/E = -(1+w)s \in F^\times$.
+
+Suppose $\int (1+w)E\,dw \in \Elem$. Forming the compositum of $K$ with a witnessing elementary extension inside $\M$ (which preserves the constant field $\C$ \cite[p.~968]{rosenlicht1972}), Liouville's theorem \cite[p.~968]{rosenlicht1972} gives $v \in K$, $c_i \in \C$, and $u_i \in K^\times$ with
+\begin{equation}\label{eq:inf-liouv}
+  (1+w)E = \dot{v} + \sum_{i=1}^r c_i\,\frac{\dot{u}_i}{u_i}.
+\end{equation}
+Factoring each $u_i$ in the UFD $F[E]$, we may assume every $u_i$ is either in $F^\times$ or a monic irreducible of $F[E]$ (pairwise distinct). By Rosenlicht's Lemma \cite[pp.~966--967]{rosenlicht1972} over $F \subset F(E)$, any monic irreducible $p \in F[E]$ with $p \neq E$ satisfies $p \nmid \dot{p}$, so $v_p(y) = -r < 0 \implies v_p(\dot{y}) = -(r+1)$. In \eqref{eq:inf-liouv}, every $\dot{u}_i/u_i$ has $v_p \ge -1$ and $v_p((1+w)E) \ge 0$, forcing $v_p(v) \ge 0$ for every $p \neq E$; hence $v \in F[E, E^{-1}]$. Then no monic irreducible $p \neq E$ can appear with $c_i \neq 0$ (its simple pole at $p$ cannot cancel), so $\sum c_i \dot{u}_i/u_i \in F$. Writing $v = \sum_j b_j E^j$ ($b_j \in F$), comparing the $E^1$-coefficient of \eqref{eq:inf-liouv} gives $a := b_1 \in F = \C(w)(s)$ satisfying
+\begin{equation}\label{eq:inf-risch}
+  \dot{a} - (1+w)s\,a = 1 + w.
+\end{equation}
+We rule out \eqref{eq:inf-risch} in $\C(w)(s)$ using Rosenlicht's Lemma over $\C(w) \subset \C(w)(s)$ ($\dot{s}/s = 1$):
+\begin{itemize}[leftmargin=1.8em]
+  \item If $a \notin \C(w)[s, s^{-1}]$, pick a monic irreducible $p \in \C(w)[s]$, $p \neq s$, with $v_p(a) = -r \le -1$. Since $p \nmid \dot{p}$, $v_p(\dot{a}) = -(r+1) < -r \le v_p(-(1+w)s a)$, giving $v_p(\dot{a} - (1+w)sa) = -(r+1) \le -2 \neq 0 = v_p(1+w)$, contradiction.
+  \item If $a \in \C(w)[s, s^{-1}]$, clearly $a \neq 0$; write $a = \sum_{j=\mu}^d a_j s^j$ with $a_\mu \neq 0 \neq a_d$ ($\mu \le d$). Then $\dot{a} = \sum_{j=\mu}^d (\dot{a}_j + j a_j)s^j$ has $s$-degree $\le d$ and $s$-order $\ge \mu$, while $-(1+w)s a$ has $s$-degree $d+1$ (leading coefficient $-(1+w)a_d \neq 0$) and $s$-order $\mu + 1$. Comparing $[s^{d+1}]$ in \eqref{eq:inf-risch} forces $d + 1 = 0$, i.e.\ $d = -1$, so $\mu \le -1 < 0$. Comparing $[s^\mu]$ then yields $\dot{a}_\mu + \mu a_\mu = 0$, i.e.\ $(a_\mu s^\mu)\dot{} = 0$, so $a_\mu s^\mu \in \C^\times$, contradicting transcendence of $s$ over $\C(w)$ since $\mu \neq 0$.
+\end{itemize}
+Thus $\int (1+w)e^{-we^w}\,dw \notin \Elem$. Since $(1+w)e^{-we^w} \in \Elem$, Paper~5's Liouville descent theorem \cite[Section~5, Theorem~1.3(i)]{louderback-paper5} yields $\int (1+w)e^{-we^w}\,dw \notin \Elem(W_{\Z_{\ge 1}})$.
+
+(ii) Suppose $y \in \Elem(W_{\Z_{\ge 1}})$ satisfies $y^{(m)} = h$ on a nonempty open subset of $(e^{-e}, e^{1/e})$. Since $\Elem(W_{\Z_{\ge 1}})$ is a differential field, $J := y^{(m-1)} \in \Elem(W_{\Z_{\ge 1}})$ satisfies $J' = h$. Because $\Elem(W_{\Z_{\ge 1}})$ is closed under precomposition with nonconstant elementary germs \cite[Section~2]{louderback-paper5}, precomposing $J$ with $\phi(w) := e^{-we^w} \in \Elem$ (mapping $(-1,1)$ bijectively onto $(e^{-e},e^{1/e})$ with $\W_0(-\ln\phi(w)) = w$ and $h(\phi(w)) = e^{-w}$) produces $G(w) := -J(e^{-we^w}) \in \Elem(W_{\Z_{\ge 1}})$ satisfying
+\[
+  \dot{G}(w) = -J'(\phi(w))\dot{\phi}(w) = -e^{-w}\bigl(-(1+w)e^w e^{-we^w}\bigr) = (1+w)e^{-we^w},
+\]
+contradicting (i).
+\end{proof}
+
+\begin{theorem}[Rapidly convergent series for $I_-$, $I_+$, and $I_{\mathrm{full}}$]\label{thm:inf-series}
+With $c_m := \sum_{n=0}^m (-1)^n\binom{m}{n} n^{m-n}$ ($0^0 := 1$, so $e^{-we^w} = \sum_{m=0}^\infty c_m w^m/m!$), the following series converge absolutely:
+\begin{align}
+  I_- &= \sum_{m=0}^\infty \frac{2m+3}{(m+2)!}\,c_m, \qquad
+  I_+ = \sum_{m=0}^\infty \frac{(-1)^m}{(m+2)!}\,c_m, \qquad
+  I_{\mathrm{full}} = \sum_{m=0}^\infty \frac{2m+3+(-1)^m}{(m+2)!}\,c_m, \label{eq:inf-cm-series}\\
+  I_+ &= \frac{1}{2} + \sum_{n=1}^\infty \left[\frac{e^{-n}}{n\cdot n!}
+        + \frac{1}{n^{n+2}}\!\left(e^{-n}\sum_{j=0}^n \frac{n^j}{j!} - 1\right)\right], \label{eq:Iplus-nseries}\\
+  I_{\mathrm{full}} &= 2 + \sum_{n=1}^\infty \left[\frac{e^{-n}+(-1)^n e^n}{n\cdot n!}
+        + \frac{1}{n^{n+2}}\sum_{j=0}^n \frac{n^j}{j!}\bigl(e^{-n} - (-1)^j e^n\bigr)\right]. \label{eq:Ifull-nseries}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Integrating $e^{-we^w} = \sum_{m=0}^\infty c_m w^m/m!$ termwise against $1+w$ on $[0,1]$ and $[-1,0]$ via $\frac{1}{m!}\int_{-1}^0 (1+w)w^m\,dw = \frac{(-1)^m}{(m+2)!}$ yields \eqref{eq:inf-cm-series}. For \eqref{eq:Iplus-nseries}, expanding $e^{-we^w} = \sum_{n=0}^\infty \frac{(-1)^n}{n!}w^n e^{nw}$ (uniformly on $[-1,0]$ since $|we^w| \le e^{-1}$) gives $I_+ = \sum_{n=0}^\infty \frac{(-1)^n}{n!} K_n$ with $K_n := \int_{-1}^0 (1+w)w^n e^{nw}\,dw$. Here $K_0 = \frac{1}{2}$, and for $n \ge 1$ integrating $\frac{d}{dw}(w^{n+1}e^{nw})$ on $[-1,0]$ gives $K_n = \frac{(-1)^n e^{-n}}{n} - \frac{1}{n}\int_{-1}^0 w^n e^{nw}\,dw$, with $\int_{-1}^0 w^n e^{nw}\,dw = \frac{(-1)^n n!}{n^{n+1}}(1 - e^{-n}\sum_{j=0}^n n^j/j!)$, yielding \eqref{eq:Iplus-nseries}. Adding \eqref{eq:Iconv-nseries} and \eqref{eq:Iplus-nseries} cancels $\pm n^{-(n+2)}$ and gives \eqref{eq:Ifull-nseries}.
+\end{proof}
+
+\noindent\textbf{Numerical verification [NUMERICAL].}
+Table~\ref{tab:inf-tower-int} records $32$-digit values of all $12$ iterated integrals $I_{x_0}^m[h]$ ($m = 1,2,3,4$) on $[e^{-e},1]$, $[1,e^{1/e}]$, and $[e^{-e},e^{1/e}]$, verified to $46$--$48$ digits across $w$-quadrature \eqref{eq:inf-W-sub}, $x$-quadrature (with $x = e^{1/e} - s^2$ removing the square-root endpoint singularity), and the series of Theorem~\ref{thm:inf-series} (errors $\le 1.48 \times 10^{-46}$). Theorem~\ref{thm:inf-blowup}'s blowup at $\delta = 10^{-12}$ matches $h^{(m)}(x)$ to relative error $3.23 \times 10^{-6}$ ($m = 1$, $O(\delta^{1/2})$) and $7.89 \times 10^{-12}, 2.63 \times 10^{-12}, 1.58 \times 10^{-12}$ ($m = 2,3,4$, confirming the upgraded $O(\delta)$ remainder).
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{[NUMERICAL]} Thirty-two-digit iterated antiderivatives of $h(x) = x\uparrow\uparrow\infty$ on $[e^{-e}, e^{1/e}]$, cross-checked between $w$-quadrature \eqref{eq:inf-W-sub} and $x$-quadrature.}
+\label{tab:inf-tower-int}
+\begin{tabular}{llc}
+\toprule
+Integral & $32$-digit verified value & $|w\text{-quad} - x\text{-quad}|$ \\
+\midrule
+$I_- = I_{e^{-e}}^1[h](1)$ & $0.62544581058878807147051100876178$ & $0.0$ \\
+$I_+ = I_1^1[h](e^{1/e})$ & $0.61868549006264913689675055482260$ & $0.0$ \\
+$I_{\mathrm{full}} = I_{e^{-e}}^1[h](e^{1/e})$ & $1.2441313006514372083672615635844$ & $0.0$ \\
+$I_{e^{-e}}^2[h](1)$ & $0.24934531053258603640796780895960$ & $0.0$ \\
+$I_{e^{-e}}^3[h](1)$ & $0.071219456691984942237251317892028$ & $0.0$ \\
+$I_{e^{-e}}^4[h](1)$ & $0.015737436905331477535237385068143$ & $0.0$ \\
+$I_1^2[h](e^{1/e})$ & $0.11967144386586090630385657926094$ & $1.09 \times 10^{-47}$ \\
+$I_1^3[h](e^{1/e})$ & $0.016751668022154559103050217908474$ & $2.74 \times 10^{-48}$ \\
+$I_1^4[h](e^{1/e})$ & $0.0018055344269264494774784608184402$ & $0.0$ \\
+$I_{e^{-e}}^2[h](e^{1/e})$ & $0.64713240517048267241718999309678$ & $0.0$ \\
+$I_{e^{-e}}^3[h](e^{1/e})$ & $0.26068151637255056515882938378981$ & $4.38 \times 10^{-47}$ \\
+$I_{e^{-e}}^4[h](e^{1/e})$ & $0.083028715817457475669648574007589$ & $0.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}

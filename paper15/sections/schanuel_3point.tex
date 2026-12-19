@@ -1,0 +1,286 @@
+% ============================================================================
+% Section 2 (Part I): The 3-Point Schanuel Frontier on z_pi in M_5
+% Source: theorems/schanuel_3point_frontier_5d.md (33/33 checks PASS)
+% ============================================================================
+
+\section{The 3-Point Schanuel Frontier on \texorpdfstring{$\bz_\pi$}{z\_pi} Inside \texorpdfstring{$\Mfive$}{M5}}
+\label{sec:schanuel-3pt}
+
+Inside the six-dimensional commutative algebraic group $G_3 := \Ga^3 \times \Gm^3$ with exponential graph $\Gamma_{\exp} := \{(\bz; e^{\bz}) : \bz \in \C^3\}$, consider the $\pi^\pi$-generating triple and its exponential point:
+\begin{equation}\label{eq:zpi-def}
+\begin{aligned}
+  \bz_\pi &:= (z_1, z_2, z_3) = (i\pi,\; \ln\pi,\; \pi\ln\pi) \in \C^3, \\
+  P_\pi &:= (i\pi, \ln\pi, \pi\ln\pi;\; -1, \pi, \pi^\pi) \in G_3(\C).
+\end{aligned}
+\end{equation}
+Since $\pi \notin \Q$ \cite{lindemann1882}, $i\pi \in i\R^\times$, and $\ln\pi, \pi\ln\pi \in \R^\times$, the three coordinates of $\bz_\pi$ are unconditionally $\Q$-linearly independent. For any finite-dimensional $\Q$-subspace $U \subseteq V_\pi := \spann_\Q\{z_1, z_2, z_3\}$, the Kirby--Zilber predimension is $\delta(U) := \trdeg_\Q \Q(U, e^U) - \dim_\Q(U)$ \cite{zilber2005,kirby2009}.
+
+\subsection{Complete Predimension Lattice on \texorpdfstring{$\bz_\pi$}{z\_pi}}
+\label{subsec:zpi-lattice}
+
+\begin{theorem}[Complete predimension lattice on $\bz_\pi$ and uniqueness of the $\delta=-1$ collapse; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:zpi-lattice}
+Define $t_{12} := \trdeg_\Q \Q(\pi, \ln\pi) \in \{1,2\}$, $t_3 := \trdeg_\Q \Q(\pi\ln\pi, \pi^\pi) \in \{1,2\}$, and $t_{123} := \trdeg_\Q \Q(\pi, \ln\pi, \pi^\pi) \in \{1,2,3\}$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Unconditional binary exclusion.)} Among the $2^3 = 8$ binary algebraicity assignments $(a_{\ln\pi}, a_{\pi\ln\pi}, a_{\pi^\pi}) \in \{0,1\}^3$ ($1$ denoting membership in $\Qbar$, $0$ denoting transcendence), at most one coordinate can be algebraic; the only classically consistent binary states are $(0,0,0)$, $(0,0,1)$, $(0,1,0)$, and $(1,0,0)$.
+  \item \emph{(Exact 11-profile classification.)} Across all $7$ non-empty subsets of $\{z_1, z_2, z_3\}$, the generated fields over $\Qbar$ collapse to four fields:
+  \begin{align*}
+    F(\{z_1\}) &= \Qbar(\pi), \qquad F(\{z_2\}) = F(\{z_1, z_2\}) = \Qbar(\pi, \ln\pi), \\
+    F(\{z_3\}) &= \Qbar(\pi\ln\pi, \pi^\pi), \\
+    F(\{z_1, z_3\}) &= F(\{z_2, z_3\}) = F(\{z_1, z_2, z_3\}) = \Qbar(\pi, \ln\pi, \pi^\pi).
+  \end{align*}
+  Exhaustively, there are exactly $11$ logically consistent predimension profiles (Table~\ref{tab:11-profiles}), of which exactly $4$ satisfy $\Sch_2$ ($t_{12} = 2$).
+  \item \emph{(All-subspace minimality under $\Sch_2$.)} Assume $t_{12} = 2$. Then every proper non-empty subset $S \subsetneq \{z_1, z_2, z_3\}$ satisfies $\delta(S) \ge 0$, and $\delta(S) < 0$ occurs if and only if $t_{123} = 2$, in which case $\delta = -1$ occurs uniquely on the full triple $\{z_1, z_2, z_3\}$ (for $\pi^\pi \in \Qbar$, the $7$-subset vector is $\delta = (0, 1, 0, 0, 0, 0, -1)$). Moreover, if $\pi^\pi \in \Qbar$ and $t_{12} = 2$, then \emph{every} proper $\Q$-vector subspace $U \subsetneq V_\pi$ satisfies $\delta(U) \ge 0$ while $\delta(V_\pi) = -1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Three classical theorems eliminate all states with two or more $1$s: $\ln\pi, \pi\ln\pi \in \Qbar$ forces $\pi = (\pi\ln\pi)/\ln\pi \in \Qbar$ \cite{lindemann1882}; $\ln\pi, \pi^\pi \in \Qbar$ forces $(-1)^{-i\ln\pi} = \pi^\pi \in \Qbar$ with $-i\ln\pi \in (i\R^\times \cap \Qbar) \subset \Qbar \setminus \Q$ \cite{gelfond1934,schneider1934}; and $\pi\ln\pi, \pi^\pi \in \Qbar$ contradicts Hermite--Lindemann on $e^{\pi\ln\pi} = \pi^\pi$ \cite{lindemann1882}.
+
+(2) The field equalities follow from $i \in \Qbar$, $\ln\pi = (\pi\ln\pi)/\pi$, and $\pi = (\pi\ln\pi)/\ln\pi$. Hermite--Lindemann gives $t_3 \ge 1$. Checking the consistency rules ($a_{\ln\pi}=1$ or $a_{\pi\ln\pi}=1 \Rightarrow t_{12}=1$; $a_{\pi^\pi}=1 \Rightarrow t_{123}=t_{12}$ and $t_3=1$; $a_{\pi\ln\pi}=0$ and $t_3=1 \Rightarrow t_{123}=t_{12}$) leaves exactly the $11$ profiles in Table~\ref{tab:11-profiles}.
+
+(3) When $t_{12} = 2$, the $7$-subset $\delta$-vector is $(0, 1, t_3 - 1, 0, t_{123} - 2, t_{123} - 2, t_{123} - 3)$, proving the subset assertion immediately. For an arbitrary proper subspace $U \subsetneq V_\pi$ under $\pi^\pi = \alpha \in \Qbar^\times$ and $t_{12} = 2$: if $\dim_\Q U = 1$, Lindemann--Weierstrass gives $\delta(U) \ge 0$. If $\dim_\Q U = 2$, pick a $\Q$-basis $u_j = a_j i\pi + b_j \ln\pi + c_j \pi\ln\pi$ ($j=1,2$), so $e^{u_j} = (-1)^{a_j} \pi^{b_j} \alpha^{c_j}$. If $b_1 = b_2 = 0$, then $U = \spann_\Q\{z_1, z_3\}$ generates $\Qbar(\pi, \ln\pi)$ of transcendence degree $2$, so $\delta(U) = 0$. If $(b_1, b_2) \neq (0,0)$, then $\pi \in \Qbar(e^{u_1}, e^{u_2}) \subset \Qbar(U, e^U)$. Eliminating the $b$-coordinate yields a nonzero vector $v = a' i\pi + c' \pi\ln\pi \in U$; whether $c' \neq 0$ (giving $\ln\pi = (v - a' i\pi)/(c'\pi)$) or $c' = 0$ (giving $i\pi \in U$ and $\ln\pi = (u_* - a_* i\pi)/(b_* + c_* \pi)$ for a complementary basis vector $u_*$, since $\pi \notin \Q$), we obtain $\Qbar(\pi, \ln\pi) \subseteq \Qbar(U, e^U)$, forcing $\delta(U) \ge t_{12} - 2 = 0$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{All $11$ classically consistent predimension profiles on $\bz_\pi = (i\pi, \ln\pi, \pi\ln\pi)$ (Theorem~\ref{thm:zpi-lattice}). Profiles $1$--$4$ satisfy $\Sch_2$ ($t_{12}=2$).}
+\label{tab:11-profiles}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}cccccccccccl@{}}
+\toprule
+\# & $(a_{\ln\pi}, a_{\pi\ln\pi}, a_{\pi^\pi})$ & $(t_{12}, t_3, t_{123})$ & $\delta_1$ & $\delta_2$ & $\delta_3$ & $\delta_{12}$ & $\delta_{13}$ & $\delta_{23}$ & $\delta_{123}$ & $\Sch_2$ & Minimal $\delta<0$ set(s) \\
+\midrule
+1 & $(0,0,0)$ & $(2,2,3)$ & $0$ & $+1$ & $+1$ & $0$ & $+1$ & $+1$ & $0$ & Yes & None ($\Sch_3$ holds) \\
+2 & $(0,0,0)$ & $(2,2,2)$ & $0$ & $+1$ & $+1$ & $0$ & $0$ & $0$ & $-1$ & Yes & $\{z_1,z_2,z_3\}$ only \\
+3 & $(0,0,0)$ & $(2,1,2)$ & $0$ & $+1$ & $0$ & $0$ & $0$ & $0$ & $-1$ & Yes & $\{z_1,z_2,z_3\}$ only \\
+4 & $(0,0,1)$ & $(2,1,2)$ & $0$ & $+1$ & $0$ & $0$ & $0$ & $0$ & $-1$ & Yes & $\{z_1,z_2,z_3\}$ only \\
+\midrule
+5 & $(0,0,0)$ & $(1,2,2)$ & $0$ & $0$ & $+1$ & $-1$ & $0$ & $0$ & $-1$ & No & $\{z_1,z_2\}$ \\
+6 & $(0,0,0)$ & $(1,1,1)$ & $0$ & $0$ & $0$ & $-1$ & $-1$ & $-1$ & $-2$ & No & all $3$ pairs \\
+7 & $(0,0,1)$ & $(1,1,1)$ & $0$ & $0$ & $0$ & $-1$ & $-1$ & $-1$ & $-2$ & No & all $3$ pairs \\
+8 & $(0,1,0)$ & $(1,1,2)$ & $0$ & $0$ & $0$ & $-1$ & $0$ & $0$ & $-1$ & No & $\{z_1,z_2\}$ \\
+9 & $(0,1,0)$ & $(1,1,1)$ & $0$ & $0$ & $0$ & $-1$ & $-1$ & $-1$ & $-2$ & No & all $3$ pairs \\
+10 & $(1,0,0)$ & $(1,2,2)$ & $0$ & $0$ & $+1$ & $-1$ & $0$ & $0$ & $-1$ & No & $\{z_1,z_2\}$ \\
+11 & $(1,0,0)$ & $(1,1,1)$ & $0$ & $0$ & $0$ & $-1$ & $-1$ & $-1$ & $-2$ & No & all $3$ pairs \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Subvariety Slicing Tower, Minimal Non-Rotundity, and Ax--Schanuel Isolation}
+\label{subsec:valpha-rotundity}
+
+Fix $\alpha \in \Qbar^\times$ and consider the nested four-variety slicing tower in $\Ga^3 \times \Gm^3$ on the open locus $z_1 \neq 0$:
+\begin{align}
+  V_\alpha &:= \{w_1 = -1,\; w_2 = -i z_1,\; i z_3 = z_1 z_2,\; w_3 = \alpha\} \cong \Gm \times \Ga, \notag \\
+  V_{\mathrm{alg}} &:= \{w_1 = -1,\; w_2 = -i z_1,\; i z_3 = z_1 z_2\} \cong \Gm \times \Ga \times \Gm, \label{eq:slicing-tower} \\
+  W_\alpha &:= \{w_2 = -i z_1,\; i z_3 = z_1 z_2,\; w_3 = \alpha\} \cong \Gm \times \Ga \times \Gm, \notag \\
+  W_{\mathrm{free}} &:= \{w_2 = -i z_1,\; i z_3 = z_1 z_2\} \cong \Gm \times \Ga \times \Gm^2. \notag
+\end{align}
+Thus $P_\pi \in V_\alpha(\C) \cap \Gamma_{\exp} \iff \pi^\pi = \alpha$. For every full-row-rank $M \in \Mat_{k \times 3}(\Z)$ ($k \in \{1,2,3\}$), let $\pi_M : \Ga^3 \times \Gm^3 \to \Ga^k \times \Gm^k$ be $\pi_M(\bz; \bw) = (M\bz; \bw^M)$. Recall \cite{zilber2005,kirby2009} that an irreducible $V \subset \Ga^n \times \Gm^n$ is \emph{additively} (resp.\ \emph{multiplicatively}) \emph{free} if no nonzero $\bm \in \Z^n$ makes $\bm\cdot\bz$ (resp.\ $\bw^{\bm}$) constant on $V$, and \emph{rotund} if $\dim \pi_M(V) \ge k$ for every full-row-rank $M \in \Mat_{k \times n}(\Z)$.
+
+\begin{theorem}[Minimal non-rotundity and Ax--Schanuel isolation of $V_\alpha$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]
+\label{thm:valpha-rotundity}
+For the slicing tower \eqref{eq:slicing-tower}, the following hold:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Atypicality and freeness.)} $V_\alpha$ is smooth, irreducible, and rational via $(t,s) \mapsto (it, s, ts;\; -1, t, \alpha)$ with $\dim V_\alpha = 2$ and expected intersection dimension $\dim V_\alpha + \dim \Gamma_{\exp} - 6 = -1$. All four varieties in \eqref{eq:slicing-tower} are additively free; their multiplicative obstruction lattices have ranks $2, 1, 1, 0$, respectively (Table~\ref{tab:slicing-tower}), so $W_{\mathrm{free}}$ is both free and rotund.
+  \item \emph{(Minimal non-rotundity --- geometric dual of Theorem~\ref{thm:zpi-lattice}.)} For every full-row-rank $M \in \Mat_{k \times 3}(\Z)$:
+  \begin{itemize}
+    \item $k = 1$, $M = (m_1, m_2, m_3) \neq 0$: $\dim \pi_M(V_\alpha) = 1$ if $m_2 = 0$, and $2$ if $m_2 \neq 0$ (always $\ge 1$).
+    \item $k = 2$, $\rank(M) = 2$: $\dim \pi_M(V_\alpha) = 2 = k$ for \emph{every} rank-$2$ integer matrix $M$.
+    \item $k = 3$, $\det(M) \neq 0$: $\dim \pi_M(V_\alpha) = 2 < 3 = k$.
+  \end{itemize}
+  Hence $V_\alpha$ fails rotundity exclusively at $k = 3$ with defect $1$, whereas $V_{\mathrm{alg}}, W_\alpha, W_{\mathrm{free}}$ are completely rotund.
+  \item \emph{(Differential Ax--Schanuel isolation; \ep{NULL}.)} Every complex-analytic component of $V_\alpha(\C) \cap \Gamma_{\exp}$, $V_{\mathrm{alg}}(\C) \cap \Gamma_{\exp}$, and $W_\alpha(\C) \cap \Gamma_{\exp}$ is $0$-dimensional (isolated). Conversely, $W_{\mathrm{free}}(\C) \cap \Gamma_{\exp}$ carries the $1$-dimensional analytic curve $s \mapsto (i e^s, s, s e^s;\; \exp(i e^s), e^s, \exp(s e^s))$ with nonzero Wronskian $-i e^{2s}$ and functional transcendence degree $4$ by Ax~\cite{ax1971}. Consequently, differential Ax--Schanuel already rules out positive-dimensional intersections at the $3$-fold level and leaves isolated atypical intersections such as $P_\pi \in V_\alpha(\C) \cap \Gamma_{\exp}$ completely unobstructed.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Additive freeness follows from $\nabla_{t,s}(i m_1 t + m_2 s + m_3 t s) = (i m_1 + m_3 s,\; m_2 + m_3 t) \equiv (0,0) \iff \bm = 0$. The logarithmic-multiplicative gradients are $(m_2/t, 0)$ on $V_\alpha$, $(m_2/t, 0, m_3/u)$ on $V_{\mathrm{alg}}$, $(m_2/t, 0, m_1/v)$ on $W_\alpha$, and $(m_2/t, 0, m_1/v, m_3/u)$ on $W_{\mathrm{free}}$.
+
+(2) On $V_\alpha$, the $2k \times 2$ logarithmic-additive Jacobian $J_M(t,s)$ has rows $(i m_{r1} + m_{r3} s,\; m_{r2} + m_{r3} t)$ above $(m_{r2}/t,\; 0)$. For $k=1$, $\det J_M = -m_2(m_2 + m_3 t)/t$, giving rank $2$ if $m_2 \neq 0$ and rank $1$ if $m_2 = 0$. For $k=2$ with rows $\mathbf{a}, \mathbf{b}$: if $a_2 \neq 0$, the minors of rows $(1,3)$ and $(2,3)$ are $-a_2(a_2 + a_3 t)/t$ and $-a_2(b_2 + b_3 t)/t$, not both zero; if $a_2 = b_2 = 0$, the top minor is $i t(a_1 b_3 - a_3 b_1) \neq 0$ since $\rank(M) = 2$. For $k=3$, $\pi_M$ is an isogeny, so $\dim \pi_M(V_\alpha) = 2 < 3$. Rotundity of $V_{\mathrm{alg}}, W_\alpha, W_{\mathrm{free}}$ follows by monotonicity for $k=1,2$ and dimension $\ge 3$ for $k=3$.
+
+(3) On any analytic curve in $V_{\mathrm{alg}} \cap \Gamma_{\exp}$, $w_1 \equiv -1 \Rightarrow z_1' = 0 \Rightarrow z_1, w_2, z_2, z_3, w_3$ are all constant. On $W_\alpha \cap \Gamma_{\exp}$, $w_3 \equiv \alpha \Rightarrow z_3 = c$ is constant ($c \neq 0$), so $w_2 = -i z_1 = c/z_2 \in \C(z_2)$; a nonconstant $z_2(\tau)$ would force $\trdeg_\C \C(z_2, e^{z_2}) = 1 < 2$, contradicting Ax~\cite[Theorem~3]{ax1971}. On $W_{\mathrm{free}}$, the Wronskian of $(i e^s, 1, (1+s)e^s)$ is $-i e^{2s} \neq 0$, so Ax~\cite{ax1971} yields $\trdeg_\C = 4$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Geometric comparison of the four-variety slicing tower in $\Ga^3 \times \Gm^3$ (Theorem~\ref{thm:valpha-rotundity}).}
+\label{tab:slicing-tower}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Variety & $\dim$ & Exp.\ $\dim(\cap\Gamma_{\exp})$ & Add.\ free & Mult.\ free & Rotund ($k=1,2,3$) & $\dim(V\cap\Gamma_{\exp})$ \\
+\midrule
+$V_\alpha$ & $2$ & $-1$ (atypical) & Yes & No (rk $2$: $m_2=0$) & $k=1,2$: Yes; $k=3$: No & $0$ (isolated) \\
+$V_{\mathrm{alg}}$ & $3$ & $0$ & Yes & No (rk $1$: $w_1=-1$) & Yes (all $k$) & $0$ (discrete $\Z^2$) \\
+$W_\alpha$ & $3$ & $0$ & Yes & No (rk $1$: $w_3=\alpha$) & Yes (all $k$) & $0$ (Lambert-$W$) \\
+$W_{\mathrm{free}}$ & $4$ & $+1$ & Yes & Yes & Yes (all $k$) & $1$ (Ax $\trdeg=4$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Zilber-Axiom Separation: \texorpdfstring{$\EC+\SEC+\CCP$}{EC+SEC+CCP} vs.\ \texorpdfstring{$\SP$}{SP}}
+\label{subsec:zilber-sep}
+
+In Paper~14~\cite{louderback-paper14}, we constructed $14$ Stage-$0$ partial exponential flipping models satisfying $\Tclass$ (and $\SfourE$ for all $12$ Type-I models) while setting $\pi^\pi$ (or its disjunction partners) equal to rational numbers, and extended them freely to total surjective exponential fields $\Mcal_{\mathrm{flip}}^{\mathrm{tot}}$. Recall Zilber's four axioms for the pseudo-exponential field $\Bbbfield$ \cite{zilber2005}: \textup{(1)} $\ELA$ with standard kernel $\ker(E) = 2\pi_F i\Z$; \textup{(2)} the Schanuel Property $\SP$ ($\emptyset \triangleleft F$, i.e., $\delta(\bz) \ge 0$ for all finite $\bz$); \textup{(3)} Strong Exponential-Algebraic Closedness $\SEC$ (every irreducible free, rotund $V \subset \Ga^n \times \Gm^n$ over a finite tuple $\bar{a} \subset F$ meets $\Gamma_E$ in a point generic over $\bar{a}$, implying $\EC$); and \textup{(4)} the Countable Closure Property $\CCP$ ($\ecl^F(A)$ is countable for every finite $A \subset F$).
+
+An embedding $\Kcal_0 = (K_0, D_0, E_0) \hookrightarrow \Mcal = (M, D_M, E_M)$ is \emph{strong} (written $\Kcal_0 \triangleleft \Mcal$) if $\delta(\bx / \Kcal_0) := \trdeg_{K_0} K_0(\bx, E_M(\bx)) - \ldim_\Q(\bx \bmod D_0) \ge 0$ for every finite tuple $\bx \subset D_M$.
+
+\begin{lemma}[Universal strong-extension preservation; \ep{PROVED (unconditional)}]
+\label{lem:strong-preserv}
+Let $\Kcal_0$ be any of the $14$ Stage-$0$ flipping models of Paper~14~\cite{louderback-paper14}, and let $\Kcal_0 \triangleleft \Mcal$ be any strong extension with $\ker(E_M) = 2\pi_K i\Z$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Every $\Q$-linearly independent tuple $x_1, \dots, x_m \in \Lcal_M$ modulo $D_0$ is algebraically independent over $K_0$.
+  \item $\Mcal$ satisfies all six axioms of $\Tclass$ globally; moreover, for all $12$ Type-I models, $\Mcal$ satisfies both $\SfourE$ and full Algebraic Independence of Logarithms of Algebraic Numbers ($\AIL$) globally.
+  \item For every finite tuple $\bx \subset D_M$, $\delta(\bx) \ge \delta_{\min}(\Kcal_0)$ ($\ge -1$ for single-flip models; $\ge -2$ for pair-flip models).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $E_M(x_j) \in \Qbar^\times \subset K_0$, the inequality $\delta(x_1,\dots,x_m / \Kcal_0) \ge 0$ reduces to $\trdeg_{K_0} K_0(x_1,\dots,x_m) \ge m$, forcing algebraic independence over $K_0$. (2) Lindemann--Weierstrass follows identically from $\delta(\alpha_1,\dots,\alpha_m/\Kcal_0) \ge 0$ for $\alpha_j \in \Qbar \cap D_M$ independent mod $\Q$, while (1) ensures that extending a $\Q$-basis of $\Lcal_{K_0}$ to $\Lcal_M$ adjoins only fresh transcendentals algebraically independent over $K_0$, preserving the exact UFD type of $\Ltilde_M$ (Paper~14~\cite{louderback-paper14}) and hence $\Tclass$, $\SfourE$, and $\AIL$. (3) Follows from additivity of predimension $\delta(\bx) = \delta(\bx \cap D_0) + \delta(\bx / \Kcal_0) \ge \delta(\bx \cap D_0) \ge \delta_{\min}(\Kcal_0)$.
+\end{proof}
+
+\begin{theorem}[Zilber-axiom separation for all $14$ flipping models; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:zilber-sep}
+Let $\Kcal_0$ be any of the $14$ Stage-$0$ flipping models (e.g.\ $\Acal_1$ with $\pi^\pi = 37$).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Countable $\SEC+\CCP$ model; \ep{PROVED (unconditional)}.)} By iterating Kirby's generic-solution amalgamation for free rotund varieties over a countable $\omega$-chain $\Kcal_0 \triangleleft \Kcal_1 \triangleleft \cdots$, the union $\Mcal_{\mathrm{flip},\omega}^{\SEC} = \bigcup_{n<\omega} \Kcal_n$ is a countable total surjective exponential field satisfying $\ELA$, standard kernel, $\EC$, $\SEC$, $\CCP$, and $\Tclasstot$ (plus $\SfourE$ and $\AIL$ for all $12$ Type-I models) while realizing the flipped value ($\pi^\pi = 37$).
+  \item \emph{(Continuum $\SEC+\CCP$ model; \ep{CITED}~\cite{bayskirby2018}.)} Applying Bays--Kirby's strong-amalgamation construction over the finitely generated base $\Kcal_0$ produces a continuum-cardinality quasiminimal field $\Bbbfield(\Kcal_0)$ with underlying field isomorphic to $\C$, satisfying $\ELA$, standard kernel, $\EC$, $\SEC$, $\CCP$, $\Tclasstot$ (plus $\SfourE$ and $\AIL$ for Type-I models), and $\pi^\pi = 37$.
+  \item \emph{(Exact Zilber separation verdict; \ep{NULL}.)} Across Zilber's four axioms (Table~\ref{tab:zilber-sep}), $\ELA$, standard kernel, $\EC$, $\SEC$, and $\CCP$ leave all $14$ flipping models alive; the Schanuel Property $\SP$ (specifically $\Sch_3$) is the \emph{unique} Zilber axiom that kills them.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At each step of the $\omega$-chain, given a countable $\Kcal_n$ with $\Kcal_0 \triangleleft \Kcal_n$ and an irreducible free rotund $V \subset \Ga^d \times \Gm^d$ defined over a finite tuple $\bar{a} \subset K_n$, adjoining a generic point $(\bz; \bw) \in V$ over $K_n$ with $E(\bz) = \bw$ is a strong extension $\Kcal_n \triangleleft \Kcal_{n+1}$ precisely because rotundity ($\dim \pi_M(V) \ge \rank(M)$) guarantees $\delta(\bm\cdot\bz / K_n) \ge 0$ for every $\Q$-subspace, while additive and multiplicative freeness preserve $\ker(E) = 2\pi_K i\Z$ \cite{zilber2005,kirby2009}. Interleaving surjectivity and algebraic-closure steps produces a countable $\Mcal_{\mathrm{flip},\omega}^{\SEC}$ satisfying $\ELA$, standard kernel, $\EC$, $\SEC$, and trivially $\CCP$ (every subset of a countable field is countable). By Lemma~\ref{lem:strong-preserv}, $\Kcal_0 \triangleleft \Mcal_{\mathrm{flip},\omega}^{\SEC}$ preserves $\Tclasstot$ (and $\SfourE + \AIL$ for Type-I models). Part~(2) applies \cite{bayskirby2018} to $\Kcal_0$ with Lemma~\ref{lem:strong-preserv}. Part~(3) follows since $\delta(\bz_\pi) = -1$ violates $\SP$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Zilber-axiom separation on the $\pi^\pi = 37$ flipping seed $\Acal_1$ (Theorem~\ref{thm:zilber-sep}).}
+\label{tab:zilber-sep}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Cardinality & $\ELA + \text{Ker} + \Tclasstot + \SfourE + \AIL$ & $\EC + \SEC + \CCP$ & $\SP$ ($\Sch_3$) \\
+\midrule
+$\Acal_1^{\mathrm{tot}}$ (Paper~14) & $\aleph_0$ or $2^{\aleph_0}$ & Holds & Fails & Fails ($\delta=-1$) \\
+$\Acal_{1,\omega}^{\SEC}$ (Thm.~\ref{thm:zilber-sep}(1)) & $\aleph_0$ & Holds & \textbf{Holds} & Fails ($\delta=-1$) \\
+$\Bbbfield(\Acal_1)$ (\cite{bayskirby2018} + Lem.~\ref{lem:strong-preserv}) & $2^{\aleph_0}$ ($K\cong\C$) & Holds & \textbf{Holds} & Fails ($\delta=-1$) \\
+Zilber's $\Bbbfield$ \cite{zilber2005} & $2^{\aleph_0}$ & Holds & Holds & \textbf{Holds} ($\pi^\pi \notin \Qbar$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Five-Step Strict Sub-Axiom Hierarchy Below \texorpdfstring{$\Sch_3$}{Sch\_3} and \texorpdfstring{$\AIL$}{AIL} Insufficiency}
+\label{subsec:subaxiom-hierarchy}
+
+To isolate the exact logical strength of $\pi^\pi \notin \Qbar$ below $\Sch_3$, define the intermediate axioms:
+\begin{itemize}
+  \item $\Sch_3^{\mathrm{quad}}$: $\delta(z_1, z_2, \gamma z_1 z_2) \ge 0$ for all $\gamma \in \Qbar^\times$ and $\Q$-independent $(z_1, z_2, \gamma z_1 z_2)$;
+  \item $\Sch_3^{(i\pi)}$: $\delta(i\pi, z_2, \gamma i\pi z_2) \ge 0$ for every $\gamma \in \Qbar^\times$ and $\Q$-independent triple $(i\pi, z_2, \gamma i\pi z_2)$;
+  \item $\AxSch(\pi)$: $\delta(i\pi, \ln\pi, \pi\ln\pi) \ge 0$ (Paper~14~\cite{louderback-paper14});
+  \item $\AxIso(V_\alpha) \equiv \AxTor(\pi) \equiv (\pi^\pi \notin \Qbar)$: $P_\pi \notin V_\alpha \cap \Gamma_E$ for all $\alpha \in \Qbar^\times$;
+  \item $\Sch_3^{\mathrm{bilin}, 1}$: strict $\gamma = 1$ bilinear Schanuel, $\delta(z_1, z_2, z_1 z_2) \ge 0$;
+  \item $\AIL$: every $\Q$-linearly independent finite subset of $\Lcal_K$ is algebraically independent over $\Qbar$ (implying Roy's entire Structural Rank Conjecture \cite{roy1992}).
+\end{itemize}
+
+\begin{theorem}[Strict $5$-step hierarchy below $\Sch_3$ and $\AIL$/$\Sch_3^{\mathrm{bilin},1}$ barriers; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:subaxiom-hierarchy}
+Over the base theory $\Tcal_{\mathrm{base}} := \Tclasstot + \SfourE + \Sch_2 + \EC + \SEC + \CCP$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Strict $5$-step separation chain.)} Every implication in
+  \begin{multline}\label{eq:5step-chain}
+    \Sch_3 \;\supsetneq_{\Hcal_1}\;
+    \Sch_3^{\mathrm{quad}} \;\supsetneq_{\Hcal_2}\;
+    \Sch_3^{(i\pi)} \;\supsetneq_{\Acal_2}\;
+    \AxSch(\pi) \\
+    \supsetneq_{\Ccal_1}\;
+    \bigl(\AxIso(V_\alpha) \equiv \AxTor(\pi) \equiv \pi^\pi \notin \Qbar\bigr)
+  \end{multline}
+  is strictly irreversible, separated by explicit strong $\SEC+\CCP$ models:
+  \begin{itemize}
+    \item $\Hcal_1$: adjoins $W_{\mathrm{cub}} = \spann_\Q\{a, b, a^3+b\}$ with $E(a)=5, E(b)=7, E(a^3+b)=11$ and free $\pi^\pi = t_1$ ($\delta(W_{\mathrm{cub}}) = -1$, yet $W_{\mathrm{cub}}$ contains no $\gamma z_1 z_2$ triple);
+    \item $\Hcal_2$: adjoins $W_{\mathrm{quad}} = \spann_\Q\{a, b, ab\}$ with $E(a)=b, E(b)=a, E(ab)=5$ and free $\pi^\pi = t_1$ ($\delta(W_{\mathrm{quad}}) = -1$, yet $i\pi \notin W_{\mathrm{quad}}$ and $\AIL$ holds);
+    \item $\Acal_2$: sets $\lambda = -i\ell_2/\pi$ ($\pi^{i\pi} = 2$, free $\pi^\pi = t_1$), so $\delta(\bz_\pi) = 0$ while $\delta(i\pi, \lambda, i\pi\lambda) = -1$;
+    \item $\Ccal_1$: sets $E(\pi\lambda) = \frac{5}{2} - \pi\lambda \notin \Qbar$, so $\pi^\pi \notin \Qbar$ while $\delta(\bz_\pi) = -1$.
+  \end{itemize}
+  \item \emph{(Insufficiency of $\AIL$/Roy-SRC and incomparability of $\Sch_3^{\mathrm{bilin},1}$; \ep{NULL}.)} In the $\pi^\pi = 37$ model $\Acal_{1,\omega}^{\SEC}$, \emph{both} full $\AIL$ (hence Roy's Structural Rank Conjecture for matrices of every size over $\Ltilde$) \emph{and} $\Sch_3^{\mathrm{bilin},1}$ hold globally. Consequently, $\AIL$ does not imply $\pi^\pi \notin \Qbar$, and $\Sch_3^{\mathrm{bilin},1}$ is logically incomparable with $\pi^\pi \notin \Qbar$ (via $\Acal_{1,\omega}^{\SEC}$ and $\Hcal_{2,\omega}^{\SEC}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because each Stage-$0$ seed embeds strongly ($\Kcal_0 \triangleleft \Kcal_\omega^{\SEC}$), any $3$-dimensional subspace $W$ with $\delta(W) < 0$ satisfies $\delta(W \cap D_0) \le \delta(W) < 0$, forcing $W$ to equal the unique minimal $\delta = -1$ $3$-subspace of $D_0$ (and certifying global $\Sch_2$ since every $1$- and $2$-dimensional subspace of $D_0$ has $\delta \ge 0$). In $\Hcal_1$, $W_{\mathrm{cub}} = \spann_\Q\{a, b, a^3+b\}$ contains no degree-$2$ monomials and every product $\gamma z_1 z_2$ either has homogeneous degree $2$ or degree $\ge 4$, so $\Sch_3^{\mathrm{quad}}$ holds globally. In $\Hcal_2$, $\Lcal_{\Hcal_2} = \spann_\Q\{i\pi, \ell_2, \ell_3, ab\}$ has algebraically independent $\Q$-basis (giving $\AIL$), and $\pi$ is algebraically independent of $a, b$, so $i\pi \notin W_{\mathrm{quad}}$ and $\Sch_3^{(i\pi)}$ holds. In $\Acal_1$, $\Lcal_{\Acal_1} = \spann_\Q\{i\pi, \ell_2, \ell_3, \ell_{37}\}$ is algebraically independent over $\Qbar$, yielding $\AIL$ (and hence equality of rank and structural rank for every matrix over $\Ltilde$) by Lemma~\ref{lem:strong-preserv}(1). Finally, in $V_\pi = \spann_\Q\{i\pi, \ell_{37}/\pi, \ell_{37}\}$, writing $z_j = a_j i\pi + b_j(\ell_{37}/\pi) + c_j \ell_{37}$ ($a_j, b_j, c_j \in \Q$) and imposing $z_1 z_2 \in V_\pi$ forces $-a_1 a_2 = 0$ ($\pi^2$-term) and $b_1 b_2 = c_1 c_2 = b_1 c_2 + b_2 c_1 = 0$ ($\ell_{37}^2$-terms); without loss of generality $a_2 = b_1 = c_1 = 0$, leaving $z_1 z_2 = a_1 b_2 i\ell_{37} + a_1 c_2 i\pi\ell_{37} \in V_\pi \iff a_1 c_2 = 0$ and $a_1 b_2 i \in \Q \iff a_1 b_2 = 0$, forcing $z_1 = 0$ or $z_2 = 0$. Thus $\Sch_3^{\mathrm{bilin},1}$ holds globally in $\Acal_{1,\omega}^{\SEC}$.
+\end{proof}
+
+\subsection{Unconditional Higher-Tower Disjunctions and Linear \texorpdfstring{$\trdeg \ge t$}{trdeg >= t} Growth}
+\label{subsec:pipi-higher-tower}
+
+For $\Q$-linearly independent sets $X = \{x_1, \dots, x_m\}$ and $Y = \{y_1, \dots, y_n\}$, define $K_{\mathrm{II}}(X,Y) := \Q(X, \{e^{x_i y_j}\})$ and $K_{\mathrm{III}}(X,Y) := \Q(X, Y, \{e^{x_i y_j}\})$ with exponents $\theta_{\mathrm{II}}(m,n) = \frac{mn+m}{m+n}$ and $\theta_{\mathrm{III}}(m,n) = 1 + \frac{mn}{m+n}$ \cite{waldschmidt1974,philippon1986,diaz1989}. On Hankel families $X_m = \{1, \pi, \dots, \pi^{m-1}\}$ and $Y_n = (\ln\pi) X_n$, Mahler--Fel'dman~\cite{mahler1953,feldman1960} certifies $|P(\pi)| > H^{-c(m)} \gg \exp(-H^\varepsilon)$ unconditionally, fulfilling the Philippon--Diaz linear-independence technical hypothesis while Hankel collapse compresses all $mn$ exponentials into $m+n-1$ tower powers.
+
+\begin{theorem}[Higher-tower disjunctions and linear $\trdeg$ growth on $\{\pi^{\pi^k}\}$; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:pipi-higher-tower}
+On the higher $\pi$-power tower, the following hold unconditionally:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Three-term higher-tower disjunctions.)} For every $k \ge 1$, at least one of $\{\pi^{\pi^k},\; e^{i\pi^2},\; \pi^{\pi^{k+1}}\}$ is unconditionally transcendental (in particular $\{\pi^\pi, e^{i\pi^2}, \pi^{\pi^2}\}$). Moreover, at least one of $\{e^{i\pi^2}, e^{i\pi^3}\}$ and at least one of $\{\pi^\pi, \pi^{\pi^2}, \pi^{\pi^3}, \pi^{\pi^4}\}$ are unconditionally transcendental.
+  \item \emph{(Zero-technical-hypothesis $\trdeg \ge 2$.)} By Brownawell--Waldschmidt~\cite{brownawell1974,waldschmidt1973,waldschmidt1974}, unconditionally:
+  \begin{align*}
+    \trdeg_\Q \Q(\pi, \ln\pi, \pi^\pi, e^{i\pi^2}, \pi^{\pi^2}) &\ge 2, &
+    \trdeg_\Q \Q(\pi, \ln\pi, \pi^\pi, \pi^{\pi^2}, \pi^{\pi^3}) &\ge 2, \\
+    \trdeg_\Q \Q(\pi, \pi^\pi, \pi^{\pi^2}, \pi^{\pi^3}, \pi^{\pi^4}, \pi^{\pi^5}) &\ge 2, &
+    \trdeg_\Q \Q(\pi, e^{i\pi^2}, e^{i\pi^3}, e^{i\pi^4}, e^{i\pi^5}, e^{i\pi^6}) &\ge 2.
+  \end{align*}
+  In particular, at least one of $\{\pi^\pi, \dots, \pi^{\pi^5}\}$ is algebraically independent of $\pi$. Conditionally, if $\pi^\pi \in \Qbar$, then $\trdeg_\Q \Q(\pi, \ln\pi, \pi^{i\ln\pi}) \ge 2$ and $\trdeg_\Q \Q(\pi, \ln\pi, \pi^{i\pi\ln\pi}) \ge 2$ \cite[Corollary~1]{brownawell1974}.
+  \item \emph{(Infinite linear $\trdeg \ge t$ growth.)} By Diaz~\cite[Theorem~2]{diaz1989} and Mahler--Fel'dman~\cite{mahler1953,feldman1960}, for every integer $t \ge 1$,
+  \begin{equation}\label{eq:pipi-diaz}
+    \trdeg_\Q \Q\bigl(\pi, \pi^\pi, \pi^{\pi^2}, \dots, \pi^{\pi^{4t-3}}\bigr) \;\ge\; t
+  \end{equation}
+  (at $t=3$: $\pi, \pi^\pi, \dots, \pi^{\pi^9}$, or $\pi^\pi, \dots, \pi^{\pi^7}$ when adjoining $\ln\pi$).
+  \item \emph{(Sparse-matrix deficit; \ep{NULL}.)} Assuming $\pi^\pi \in \Qbar$ places three of the four entries of the rank-$1$ matrix $\binom{1}{\pi}(i, \pi\ln\pi)$ inside $\Ltilde$, leaving an exact $1$-entry deficit at $\pi^2\ln\pi$; by Theorem~\ref{thm:subaxiom-hierarchy}(2), no matrix-rank theorem over $\Ltilde$ can close this single-entry deficit.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) If $\pi^{\pi^k}, e^{i\pi^2}, \pi^{\pi^{k+1}} \in \Qbar^\times$, the rank-$1$ matrix $M_k = \binom{1}{\pi}(i, i\pi, \pi^k\ln\pi) \in \Mat_{2\times 3}(\Ltilde)$ has $\Qbar$-independent rows \cite{lindemann1882} and $\Qbar$-independent columns (since $i\pi \in i\R^\times$ and $\pi^k\ln\pi \in \R^\times$ are $\Q$-independent, invoking Baker~\cite{baker1966}), contradicting Roy's Strong Six Exponentials~\cite[Corollary~2]{roy1992}. Replacing the third column by $(i\pi^2, i\pi^3)^{\mathsf{T}}$ yields $\{e^{i\pi^2}, e^{i\pi^3}\}$ via Lindemann alone, and Classical Six Exponentials~\cite{lang1966,ramachandra1968} on $\{1,\pi\} \times \{\pi^j \ln\pi\}_{j=1}^3$ yields the $4$-tuple.
+(2) Immediate from $\theta_{\mathrm{III}}(2,3) = \frac{11}{5} > 2$ and $\theta_{\mathrm{II}}(4,3) = \frac{16}{7} > 2$; for the conditional bounds, take $\gamma = i\pi$, $\alpha = -i\ln\pi \notin \Q$, and $\beta \in \{-i\ln\pi/\pi, -i\ln\pi\}$.
+(3) Take $(m,n) = (2t, 2t-1)$ in Case~II ($\theta_{\mathrm{II}} = \frac{4t^2}{4t-1} > t$, Hankel top exponent $m+n-2 = 4t-3$) and $(4,5)$ in Case~III ($\theta_{\mathrm{III}} = \frac{29}{9} > 3$).
+\end{proof}
+
+\begin{remark}[220-dps PSLQ null census and unconditional $\Sch_3$ island census; \ep{NUMERICAL} + \ep{CITED}]
+At $220$ decimal digits, $8/8$ PSLQ searches (tolerances $10^{-75}$ and $10^{-160}$, max coefficient $10^7$) over $\{1, \pi, \ln\pi, \pi^\pi, \cos(\pi^2), \sin(\pi^2), \pi^{\pi^2}, \pi^{\pi^\pi}\}$ return null. Auditing all five published unconditional $\Sch_3$ mechanisms --- Lindemann--Weierstrass ($\Qbar^3$), Diaz's existential $3$-of-$4$ algebraic-power theorem ($d=5$), Nesterenko's CM triple $(i\pi, \pi, \ln\Gamma(\frac{1}{4}))$ (which uses a free third logarithm rather than $z_3 \in \Qbar(z_1, z_2)$), Chudnovsky's rank-$2$ elliptic periods, and functional Ax--Schanuel --- confirms that \emph{not a single} unconditional pinned transcendental-coordinate $\Sch_3$ island with $z_3 \in \Qbar(z_1, z_2)$ is presently known.
+\end{remark}
+
+\subsection{Birational Transport into \texorpdfstring{$\Mfive$}{M5} and the \texorpdfstring{$\Sch_3 \to \Sch_4$}{Sch\_3 -> Sch\_4} Lift}
+\label{subsec:m5-birational}
+
+On the Construction-A diagonal locus $\Dcal_3 := \{s=1,\; a=b\} \subset \Mfive$ (coordinates $(u, r, a)$), the $\pi^\pi$ point is $Q_\pi := (1,\; \pi^\pi,\; \reff(\pi^\pi; \pi, \pi),\; \pi,\; \pi)$ with $\reff(\pi^\pi; \pi, \pi) = 1 + \frac{2\pi - \pi^\pi}{(2\pi - \pi^\pi) + (\pi - 2)\ln\pi} = 2.045262\ldots$, paired with its Strip-$2$ conjugate partner $y^*(\pi, \pi) = 13.476451\ldots \in (\pi^2, \pi^\pi)$ (Paper~14~\cite{louderback-paper14}).
+
+\begin{theorem}[Birational transport $\Psi : V_{\mathrm{alg}} \dashrightarrow \Dcal_3 \subset \Mfive$ and $\Sch_3 \to \Sch_4$ lift; \ep{PROVED (unconditional)} + \ep{PROVED (conditional)}]
+\label{thm:m5-birational}
+Inside the diagonal locus $\Dcal_3 \subset \Mfive$, the following hold:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Birational equivalence.)} The rational map $\Psi : V_{\mathrm{alg}} \dashrightarrow \Dcal_3$, $(t, s, u) \mapsto \bigl(1, u, 1 + \frac{2t-u}{(2t-u)+(t-2)s}, t, t\bigr)$, is a birational isomorphism with rational inverse $s = \frac{(r-2)(u-2t)}{(r-1)(t-2)}$ and nonzero Jacobian determinant $\det J_\Psi = \frac{(t-2)(2t-u)}{((t-2)s + (2t-u))^2}$. At $P_\pi \leftrightarrow Q_\pi$,
+  \begin{equation}\label{eq:m5-field-id}
+  \begin{aligned}
+    \Q(\pi, \ln\pi, \pi^\pi) &= \Q\bigl(\pi, \reff(\pi^\pi;\pi,\pi), \pi^\pi\bigr) = \Q(Q_\pi), \\
+    \delta_3(\bz_\pi) &= \dim\bigl(\overline{\{Q_\pi\}}^{\Q\text{-Zar}} \subset \Dcal_3\bigr) - 3.
+  \end{aligned}
+  \end{equation}
+  Under $\Psi$, $V_\alpha$ maps birationally onto the hyperplane $\Hcal_\alpha := \{u = \alpha\} \subset \Dcal_3$, so $\AxSch(\pi)$ is equivalent to a codimension-$1$ non-collapse barrier forcing $Q_\pi$ to be $\Q$-Zariski-dense in $\Dcal_3$.
+  \item \emph{($\ln\pi$-cancellation lemma and $\Sch_3 \to \Sch_4$ step-up.)} Let $w_{\mathrm{conj}} := \ln(\pi^\pi / y^*(\pi, \pi)) = \frac{\reff - 2}{\reff - 1}(\pi^\pi - y^*)$ and $\bz_{\mathrm{conj}} := (i\pi, \ln\pi, \pi\ln\pi, w_{\mathrm{conj}})$. Any $\Q$-linear dependence on $\bz_{\mathrm{conj}}$ puts $y^* = \pi^{q_1}(\pi^\pi)^{q_2}$ ($q_1, q_2 \in \Q$), canceling $\ln\pi$ identically from $R_{\pi,\pi}^{(1)}(y^*) = R_{\pi,\pi}^{(1)}(\pi^\pi)$ to yield
+  \begin{equation}\label{eq:lnpi-cancel}
+    (\pi - 2)\bigl(2\pi - \pi^{q_1}(\pi^\pi)^{q_2}\bigr) - (2\pi - \pi^\pi)(q_2 \pi + q_1 - 2) = 0,
+  \end{equation}
+  which cannot vanish identically unless $(q_1, q_2) = (0,1)$ (excluded by $y^* < \pi^\pi$). Hence $\Sch_3$ forces $\bz_{\mathrm{conj}}$ to be $\Q$-linearly independent, and $\Sch_4$ yields $\trdeg_\Q \Q(\pi, \pi^\pi, \reff(\pi^\pi;\pi,\pi), y^*(\pi,\pi)) = 4$ (in particular $y^*(\pi,\pi) \notin \Qbar$), stepping up cleanly from $\Sch_3$ to $\Sch_4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Direct rational inversion is regular at $P_\pi \leftrightarrow Q_\pi$ since $\pi \neq 2$ and $\reff > 2 > 1$, proving \eqref{eq:m5-field-id}.
+(2) If $a(i\pi) + b\ln\pi + c(\pi\ln\pi) + d w_{\mathrm{conj}} = 0$ over $\Q$ with $d \neq 0$, taking imaginary parts gives $a = 0$, so $y^* = \pi^{q_1}(\pi^\pi)^{q_2}$. Equating $\frac{2\pi - y^*}{\ln(y^*/\pi^2)} = \frac{2\pi - \pi^\pi}{(\pi-2)\ln\pi}$ cancels $\ln\pi \neq 0$ and clears denominators to \eqref{eq:lnpi-cancel}. The term $-(\pi-2)\pi^{q_1}(\pi^\pi)^{q_2}$ matches $+(q_2\pi + q_1 - 2)\pi^\pi$ identically only when $(q_1, q_2) = (0,1)$ (impossible since $y^*(\pi,\pi) < \pi^\pi$), and $(q_1, q_2) = (2,0)$ gives $-\pi(\pi-2)^2 \neq 0$. Every other $(q_1, q_2) \in \Q^2$ yields an algebraic relation for $\pi^\pi$ over $\Q(\pi)$, violating $\Sch_3$. Thus $\Sch_3$ forces $\Q$-independence of $\bz_{\mathrm{conj}}$, and $\Sch_4$ forces transcendence degree $4$.
+\end{proof}

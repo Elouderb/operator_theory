@@ -1,0 +1,139 @@
+\section{\texorpdfstring{$0 \uparrow\uparrow x$}{0\textasciicircum\textasciicircum x} Euler-Trig Encodings and Pure-Rational Polynomial Breakdown of \texorpdfstring{$\pi^\pi$}{pi\textasciicircum pi}}\label{sec:zero-tet-poly}
+
+We now construct two complementary analytic-algebraic representations of $\pi^\pi$ inside the 5D encoding architecture of Papers~10 and~12 \cite{louderback-paper10,louderback-paper12}: first, via the entire Euler and trigonometric continuations of zero tetration $0 \uparrow\uparrow x$, which evaluate at $y = -i\ln\pi$ directly to $\frac{1+\pi^\pi}{2}$ and yield a globally convergent Construction-A $\Psi^{(m)}_{1,q}$ series with $\ln\pi$-free coefficients; second, via the pure-rational M\"obius series $G(w) = (\frac{1+w}{1-w})^{\frac{1+w}{1-w}} \in \Z_{(2)}[[w]]$, which converges monotonically to $\pi^\pi$ with zero logarithms and reveals an exact prime-valuation law alongside a non-holonomic Diophantine barrier. All symbolic and high-precision checks are certified in \code{verify\_zero\_tetration\_}\allowbreak\code{euler\_trig\_5d.py} ($22/22$ PASS, $65$ dps) and \code{verify\_pi\_pi\_polynomial\_}\allowbreak\code{breakdown\_5d.py} ($63/63$ PASS, $60$--$85$ dps).
+
+\subsection{Zero tetration \texorpdfstring{$0 \uparrow\uparrow x$}{0\textasciicircum\textasciicircum x}, \texorpdfstring{$a \to 0^+$}{a -> 0+} step collapse, and Carlson--Bernstein uniqueness}
+
+Under $0^0 := 1$, $0 \uparrow\uparrow n = \frac{1 + (-1)^n}{2}$ ($n \in \Z_{\ge 0}$), interpolated on $\C$ by
+\[
+  f_{\mathrm{Euler}}(z) := \frac{1 + e^{i\pi z}}{2} = e^{i\pi z/2}\cos\!\left(\frac{\pi z}{2}\right), \qquad
+  f_{\mathrm{trig}}(z) := \cos^2\!\left(\frac{\pi z}{2}\right) = \frac{1 + \cos(\pi z)}{2}.
+\]
+
+\begin{theorem}[$a \to 0^+$ super-attracting 2-cycle, step-wave collapse \ep{NULL}, and Carlson--Bernstein uniqueness; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]\label{thm:zero-tet-limit}
+Let $T_a(y) := a^y = e^{-L y}$ with $L := -\ln a > 0$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Super-attracting 2-cycle asymptotics:} For $0 < a < e^{-e}$, $T_a$ has a unique attracting 2-cycle $0 < \alpha(a) < y_*(a) < \beta(a) < 1$ ($a^{\alpha} = \beta$, $a^\beta = \alpha$) with multiplier $\Lambda(a) = L^2 \alpha\beta$ obeying as $a \to 0^+$:
+  \begin{align*}
+    \alpha(a) &= a + a^2 L^2 + a^3\bigl(\tfrac{3}{2}L^4 - \tfrac{1}{2}L^3\bigr) + O(a^4 L^6) \to 0^+, \\
+    \beta(a) &= 1 - a L + a^2\bigl(\tfrac{1}{2}L^2 - L^3\bigr) + O(a^3 L^5) \to 1^-, \\
+    \Lambda(a) &= a L^2 + a^2(L^4 - L^3) + O(a^3 L^6) \to 0^+.
+  \end{align*}
+  \item \textbf{Step-wave collapse and functional-equation obstruction \ep{NULL}:} Any family $F_a : [-1, \infty) \to [0, \infty)$ solving $F_a(x + 1) = a^{F_a(x)}$ with $F_a(-1) = 0, F_a(0) = 1$ and $\liminf_{a \to 0^+} F_a(x) > 0$ on $(-1, 0)$ converges pointwise on $[0, \infty)$ to the discontinuous square wave $F_0^{\mathrm{step}}(x) := \frac{1 + (-1)^{\lceil x \rceil}}{2}$---never to $f_{\mathrm{trig}}$ or $f_{\mathrm{Euler}}$! Moreover, no continuous function $f : [0, \infty) \to [0, \infty)$ with $f(0) = 1, f(1) = 0$ solves $f(x + 1) = 0^{f(x)}$ everywhere (both $f_{\mathrm{trig}}$ and $f_{\mathrm{Euler}}$ fail $f(x + 1) = 0^{f(x)}$ at every $x \in \R \setminus \Z$).
+  \item \textbf{Carlson--Bernstein uniqueness ($\tau_{\min} = \pi$):} By Carlson's theorem \cite{carlson1914}, no entire function of exponential type $\tau < \pi$ interpolates $0 \uparrow\uparrow n$ on $\Z_{\ge 0}$. Within the Bernstein class $B_\pi$ of entire functions of type $\le \pi$ bounded on $\R$, the complete interpolation space is the affine line $\Ical_\pi = \{\cos^2(\frac{\pi z}{2}) + C\sin(\pi z) : C \in \C\}$: $f_{\mathrm{trig}}$ ($C = 0$) is the unique even (equivalently nonnegative real, or minimum-$L^2$-energy $\frac{3}{8} + \frac{|C|^2}{2}$) interpolant, while $f_{\mathrm{Euler}}$ ($C = \frac{i}{2}$) is the unique upper-half-plane-bounded Hardy interpolant.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $(T_a^2)''$ changes sign once on $[0, \infty)$ at $x_{\mathrm{inf}} = (\ln L)/L$, giving unique roots $\alpha < y_* < \beta$ of $T_a^2(x) - x = 0$ for $L > e$. Bounding $a < \alpha < 2a$ for $2 a L^2 < \ln 2$ and bootstrapping $\beta = e^{-L\alpha}$, $\alpha = a e^{L(1-\beta)}$ yields the 3-term expansions.
+(ii) For $x \in (0, 1)$, $F_a(x) = e^{-L F_a(x-1)} \to 0$, hence $F_a(x + 1) \to 1$, and induction yields $F_0^{\mathrm{step}}$. Since $0^{\R_{\ge 0}} = \{0, 1\}$, continuity is barred by the Intermediate Value Theorem.
+(iii) If $f$ has type $\tau < \pi$, Carlson's theorem \cite{carlson1914} on $f(z + 2) - f(z)$ forces $2$-periodicity, and Fourier coefficient bounds kill all $k \neq 0$ modes. For $f \in B_\pi$, Phragm\'en--Lindel\"of + Maximum Modulus + Liouville force $(f - f_{\mathrm{trig}})/\sin(\pi z) \equiv C \in \C$.
+\end{proof}
+
+\subsection{5D encodings of \texorpdfstring{$0 \uparrow\uparrow x$}{0\textasciicircum\textasciicircum x} and the 57-digit \texorpdfstring{$\ln\pi$}{ln(pi)}-free \texorpdfstring{$\Psi^{(m)}_{1,q}$}{Psi\textasciicircum (m)\_\{1,q\}} series for \texorpdfstring{$\pi^\pi$}{pi\textasciicircum pi}}
+
+\begin{theorem}[$\qmax = \frac{1}{1+\pi}$, Genus-0 double Weierstrass fold, $f_+/f_-$ polarity split, and global $\Psi^{(m)}_{1,q}$ series for $\pi^\pi$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{NUMERICAL}]\label{thm:zero-tet-psi}\label{thm:zero-tet-weierstrass}\label{thm:zero-tet-rank}\label{thm:zero-tet-pipi-bridge}
+Set $\tilde{f}_{\mathrm{Euler}}(y) := \frac{e^{i\pi y} - 1}{2}$, $\tilde{f}_{\mathrm{trig}}(y) := \frac{\cos(\pi y) - 1}{2}$, and $\qmax := \frac{1}{1+\pi} = 0.2414530070052239\ldots$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Critical rank $\qmax = \frac{1}{1+\pi}$ and Wick-rotated trichotomy:} The $\Psi^{(m)}_{1,q}$ coefficient generating functions are $B_{\tilde{f}_{\mathrm{Euler}}}(z) = \frac{i\pi}{2}(1 - \frac{i\pi z}{1-q})^{\frac{q}{z} - 1}$ and $B_{\tilde{f}_{\mathrm{trig}}}(z) = \frac{i\pi}{4}[(1 - \frac{i\pi z}{1-q})^{\frac{q}{z}-1} - (1 + \frac{i\pi z}{1-q})^{\frac{q}{z}-1}]$. For every rational $q \in \Q \cap (0, 1)$, $e^{-i\pi q/(1-q)}$ is a root of unity, so every $\beta_m(q) \in \Qbar[\pi]$ contains \emph{zero $\ln\pi$ and zero $e^\pi$}. Both $\Psi^{(m)}_{1,q}$ series converge globally on $\C$ iff $q < \qmax$ (diverging exponentially for $q > \qmax$ \ep{NULL}). At exact $q = \qmax$, both oscillate $O(1)$ with Darboux amplitude $\frac{1}{2}\sqrt{\pi\sinh\pi} \approx 3.01170$; under Wick rotation $y \mapsto -iy$, $\tilde{f}_{\mathrm{Euler}}(-iy)$ converges at rate $O(1/M)$ while $\tilde{f}_{\mathrm{trig}}(-iy)$ diverges linearly.
+  \item \textbf{Genus-0 infinite $s = -1$ Weierstrass double-fold:} With $u_k(x; q) := -\frac{x^2}{q(2k+1)^2}$ and $w_k := u_k \oplus_q u_k$, uniformly on compacts of $\C$,
+  \[
+    f_{\mathrm{trig}}(x) = 1 + q\bigoplus_{k=0}^\infty{}_{\!(-1,q)} w_k(x; q), \qquad
+    f_{\mathrm{Euler}}(x) = e^{i\pi x/2}\left(1 + q\bigoplus_{k=0}^\infty{}_{\!(-1,q)} u_k(x; q)\right),
+  \]
+  converting along $x = -i t$ (notably $t = \ln\pi$) into strictly positive real summands (certified to $3.16 \times 10^{-66}$).
+  \item \textbf{5D Strip-1 rank profiles and $f_+/f_-$ polarity split:} Unshifted $r_{\mathrm{trig}}$ forms a periodic comb of rung-$1$ logarithmic cusps at $2k + 1$ flanked by real $f_-$-poles, whereas unshifted $r_{\mathrm{Euler}}$ is pole-free on $\R \setminus (2\Z + 1)$. Shifted $g_{\mathrm{trig}}(x) := 1 + \cos^2(\frac{\pi x}{2}) \in [1, 2]$ is globally $C^\omega(\R)$ at both $(\frac{1}{2}, 2)$ and $(3, \frac{1}{6})$ with an exact polarity split between its Taylor radius (set by $f_+$) and its Fourier analyticity strip (set by $f_-$):
+  \[
+    R_{r_{g_{\mathrm{trig}}}} = \frac{1}{\pi}\arcosh(2 f_+ - 3) \;>\; \delta_{\mathrm{strip}} = \frac{1}{\pi}\arcosh(3 - 2 f_-)
+  \]
+  (at $(\frac{1}{2}, 2)$: $R_r = 0.7092138004\ldots$, deg-$80$ rel.\ err.\ $1.82 \times 10^{-17}$, vs.\ $\delta_{\mathrm{strip}} = 0.5401736369\ldots$).
+  \item \textbf{Imaginary-axis bridge and $57$-digit $\ln\pi$-free $\Psi^{(m)}_{1,q}$ series for $\pi^\pi$:} Evaluating at $y = -i\ln\pi$ yields $f_{\mathrm{Euler}}(-i\ln\pi) = \frac{1 + \pi^\pi}{2}$ and $f_{\mathrm{trig}}(-i\ln\pi) = \frac{1 + \cosh(\pi\ln\pi)}{2}$, with universal degree-$2$ equivalence $f_{\mathrm{Euler}}(y) \in \Qbar \iff f_{\mathrm{trig}}(y) \in \Qbar \iff e^{i\pi y} \in \Qbar$, unconditional couplings $\{f_\bullet(-i\ln\pi), f_\bullet(\ln\pi)\}$ (GS) and $\{f_\bullet(-i\ln\pi), f_\bullet(-i\pi^{\pi-1}\ln\pi), f_\bullet(\pi)\}$ (Roy+Baker), and for every $q \in [0, \frac{1}{1+\pi})$ the globally convergent pure-geometric series
+  \begin{equation}\label{eq:psi-pipi-series}
+  \begin{aligned}
+    \pi^\pi &= 1 + 2\sum_{m=0}^\infty \beta_m^{\mathrm{Euler}}(q)\,\Psi^{(m)}_{1,q}(-i\ln\pi), \\
+    \cosh(\pi\ln\pi) &= 1 + 2\sum_{m=0}^\infty \beta_m^{\mathrm{trig}}(q)\,\Psi^{(m)}_{1,q}(-i\ln\pi),
+  \end{aligned}
+  \end{equation}
+  reaching error $4.77 \times 10^{-57}$ ($57$ digits) at $q = 0.15, M = 220$ and $1.25 \times 10^{-24}$ at $q = \frac{1}{5}, M = 230$ (where $\beta_m(\frac{1}{5}) \in \Q(i, \sqrt{2})[\pi]$ contains zero $\ln\pi$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) follows from Paper~10's Two-Tier $\Psi^{(m)}_{1,q}$ Convergence Law \cite{louderback-paper10} at exponential type $\tau = \pi$ and Darboux transfer $[w^m](1-w)^{\rho\lambda - 1} \sim m^{-\rho\lambda}/\Gamma(1 - \rho\lambda)$ using $|\Gamma(1 - i)| = \sqrt{\pi/\sinh\pi}$. (ii) follows from Euler's cosine product $\cos(\frac{\pi x}{2}) = \prod_{k \ge 0}(1 + q u_k)$. (iii) On $|z| < |z_{\mathrm{zero}}| = \sqrt{1 + (\arcosh(3)/\pi)^2} \approx 1.1467$, $g_{\mathrm{trig}}(z) \notin (-\infty, 0]$, so the sole poles of $D_{a,b}(g_{\mathrm{trig}}(z))$ are $z_{f_+} = 2k \pm i R_r$ and $z_{f_-} = (2k+1) \pm i\delta_{\mathrm{strip}}$; $f_+ + f_- > 3$ yields $\delta_{\mathrm{strip}} < R_r < 1 < |z_{f_-}|$. (iv) $W = e^{i\pi y}$ satisfies $W^2 + (2 - 4 f_{\mathrm{trig}}(y))W + 1 = 0$; specializing (i) to $y = -i\ln\pi$ (where $|e^{-i\alpha\ln\pi}| = 1$ causes zero exponential inflation) yields \eqref{eq:psi-pipi-series}.
+\end{proof}
+
+\subsection{Pure-rational M\"obius breakdown \texorpdfstring{$G(w) \in \Z_{(2)}[[w]]$}{G(w) in Z\_(2)[[w]]} and complete E1--E4 decomposition}
+
+Expanding $F(u) := (1 + u)^{1 + u} = \sum_{n \ge 0} a_n u^n$ around $x = 1$ yields pure-rational coefficients ($n a_n = a_{n-1} + \sum_{k=2}^n \frac{(-1)^k}{k-1} a_{n-k}$, $F^{(n)}(0) \in \Z$), but its logarithmic branch point at $u = -1$ gives exact radius $R_F = 1$, so $F_d(\pi - 1)$ diverges exponentially ($|F_{30}(\pi - 1) - \pi^\pi| = 7.51 \times 10^6$, \ep{NULL}). The Cayley--M\"obius involution $w = \frac{x - 1}{x + 1} \iff x = \frac{1 + w}{1 - w}$ maps $(0, \infty)$ onto $(-1, 1)$, sending $x = \pi$ strictly inside the unit disk to $w_\pi := \frac{\pi - 1}{\pi + 1} = 0.5170939859895523\ldots \in (0, 1)$.
+
+\begin{theorem}[Pure-rational M\"obius breakdown $G(w) \to \pi^\pi$ and $x_0 = 3$ bridge; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NUMERICAL}]\label{thm:base1-obstruction}\label{thm:mobius-G}\label{thm:x0-3-bridge}
+Define
+\begin{equation}\label{eq:mobius-G}
+  G(w) := \left(\frac{1 + w}{1 - w}\right)^{\frac{1 + w}{1 - w}} = \sum_{n=0}^\infty g_n w^n.
+\end{equation}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Exact recurrence, strict positivity, and $2$-adic integrality:} Writing $L(w) = \ln G(w)$, $L'(w) = \frac{2}{(1 - w)^2}(1 + \ln\frac{1+w}{1-w}) = 2\sum_{k \ge 0} s_k w^k$ where $s_k - 2 s_{k-1} + s_{k-2} = \frac{2}{k}$ ($k$ odd) or $0$ ($k$ even), and $n g_n = 2\sum_{k=0}^{n-1} s_k g_{n-1-k}$ ($g_0 = 1, g_1 = 2, g_2 = 6, g_3 = 14, g_4 = \frac{94}{3}, g_5 = 66, g_6 = \frac{2002}{15}, \dots$). Every $g_n$ is strictly positive with strictly odd denominator: $G(w) \in \Z_{(2)}[[w]]$.
+  \item \textbf{Saddle-point growth and $64$-digit zero-log convergence:} $G$ has exact radius $R_G = 1$, saddle-point growth $\ln g_n = 2\sqrt{n W(4 e^2 n)} - 2\sqrt{n/W(4 e^2 n)} - O(\ln n)$ ($g_{320}/g_{\mathrm{saddle}} = 0.9977$), and $G_d(w_\pi) = \sum_{n=0}^d g_n w_\pi^n \uparrow \pi^\pi$ monotonically with zero logarithms, reaching $63.87$ digits ($\pi^\pi - G_{340}(w_\pi) = 4.87 \times 10^{-63}$).
+  \item \textbf{$x_0 = 3$ factorization and doubly-rational compositions:} Setting $v_\pi := \frac{\pi - 3}{3} \approx 0.04720$ gives $\pi^\pi = 27 \cdot 27^{v_\pi} \cdot H_3(v_\pi)$ where $H_3(v) = F(v)^3 \in \Q[[v]]$ isolates all $\ln 3$ in $27^{v_\pi}$ and hits $70.50$ digits ($1.16 \times 10^{-69}$) at $d = 50$. Substituting Machin or $6\arcsin(\frac{1}{2})$ truncations yields pure-rational sequences $G_d(w_N^{\mathrm{Machin}}), G_d(w_N^{\arcsin}) \in \Q \to \pi^\pi$ ($6\arcsin$ uses $32.5\%$ fewer bits than Machin at $d = 40$ by avoiding prime $239$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $L(w) = 2 u(w)$ with $u(w) = \frac{1+w}{1-w}\artanh(w) \in w\Z_{(2)}[[w]]$. In $G(w) = \sum_{k \ge 0} \frac{2^k}{k!} u(w)^k$, Legendre's formula gives $v_2(2^k/k!) = s_2(k) \ge 1$ for all $k \ge 1$, so $G(w) \in \Z_{(2)}[[w]]$. (ii)--(iii) follow from Hayman saddle-point analysis near $w = 1^-$ and direct substitution $x = 3(1 + v)$.
+\end{proof}
+
+Passing $G_d(w)$ through all four universal 5D polynomial encodings E1--E4 of Papers~10 and~12 \cite{louderback-paper10,louderback-paper12} gives a complete structural breakdown (summarized in Table~\ref{tab:four-enc-G}):
+
+\begin{theorem}[Complete E1--E4 breakdown of $G_d(w) \to \pi^\pi$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL} + \ep{NUMERICAL}]\label{thm:E1-E2-G}\label{thm:E3-E4-G}
+\mbox{}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{E1 (Nilpotent $Q_{G_d}$ and Hausdorff Hankel PSD cone):} The commuting nilpotent rank matrix $Q_{G_d} \in M_d(\Q)$ with $b_{d-m}^{(d)} = g_{m+1}/\binom{d}{m+1}$ satisfies $[M_{-1, Q_{G_d}}^{\mathrm{zero}}(A_{G_d}(w), d)]_{1,d} \equiv G_d(w)$ (verified symbolically $d = 2..6$, at $w_\pi$ to $2.9 \times 10^{-69}$ at $d = 40$, and via the exact $\varepsilon$-homotopy $Q_{G_3}(\varepsilon)$). By Krein--Nudelman \cite{kreinnudelman1977}, centered at $c = 1$, $G_d(w)$ lies strictly \emph{inside} the $[0, 1]$-Hausdorff PSD cone ($\mu \ge 0$) for all $d = 2..8$ (and $H_{3,d}$ for $d = 2..6$), whereas $F_d(u)$ exits sharply at $d = 5$ ($\det H_+ = -\frac{1}{2880} < 0$, \ep{NULL}); centered at $c = 0$, $G_d$ exits $[0, 1]$ yet remains inside the $[0, \infty)$-Stieltjes cone, with unimodular Pascal invariance $\det H_0^{(1)} = \det H_0^{(0)}$.
+  \item \textbf{E2 ($\C/\Hbb$ root-folds and Jentzsch--Szeg\H{o} ring):} Every $G_d(w)$ ($d = 4, 8, 16, 32, 64$) has zero real roots ($d/2$ conjugate pairs), yielding exact $A_{-1,1/2}^{\mathrm{zero}}$-folds, Companion--Vieta Fredholm determinants, and a quaternionic $(S^2)^{d/2}$ gauge torus in $\Hbb$ ($G_4(w_\pi)$ residual $1.16 \times 10^{-64}$). By Jentzsch--Szeg\H{o} \cite{jentzsch1914,szego1922}, the root ring expands monotonically toward $|w| = 1$ ($\max||r|-1|: 0.598 \to 0.365$) while preserving a positive-real root-free corridor around $w_\pi$.
+  \item \textbf{E3 (5D rank profile):} At $(2, \frac{1}{2})$ ($ab = 1$), $r_G^{(1)}(w) \in \Z_{(2)}[[w]]$ has strictly odd denominators ($2 - \frac{4}{3}w - \frac{8}{3}w^2 - \frac{44}{9}w^3 - \cdots$), but hits an interior Lambert-$\W$ pole at $w_+ = 0.32817 < w_\pi$ \ep{NULL}. At the pole-free Strip-$1$ base $(40, \frac{1}{80})$ ($f_- \approx 2.10\times 10^{-18} < 1 \le G(w) \le \pi^\pi < f_+ \approx 44.501$), $r_{G_d}^{(1)}(w_\pi) \to r_{\pi^\pi}^{(1)}(40, \frac{1}{80}) = 1.4528632544\ldots \in (1, 2)$ ($3.47 \times 10^{-64}$ at $d = 340$), smoothly bridged to exact affine $r^{(-1,\mathrm{BC})}$ across $(s, \gamma) \in [-1, 1] \times [0, 1]$.
+  \item \textbf{E4 (Stirling-1 tower, Borel Lax flow, and Tier-1/Tier-2 split):} Every finite $G_d(w) - 1 = \sum_{m=0}^{d-1} \beta_m^{(d)}(q)\Psi^{(m)}_{1,q}(w)$ obeys the Borel transport ODE $\frac{d}{dq}\boldsymbol{\beta}^{(d)} = -\widetilde{L}_d(q)^\top \boldsymbol{\beta}^{(d)}$. As $d \to \infty$, Tier~1 converges for $q < \frac{1}{2}$ to exact closed forms $\beta_0^{(\infty)}(\frac{1}{4}) = \frac{9(1 - \ln 2)}{8\sqrt{2}}$ (err.\ $5.19 \times 10^{-53}$ at $d = 160$) and $\beta_0^{(\infty)}(\frac{1}{3}) = \frac{8(1 - \ln 3)}{9\cdot 3^{1/3}}$, whereas Tier~2 explodes factorially ($|\beta_{22}^{(\infty)}(\frac{1}{4})\Psi^{(22)}_{1,1/4}(w_\pi)| = 7.85 \times 10^{19}$, \ep{NULL}) because $R_G = 1 < \infty$ hits E4's All-or-Nothing Entirety Wall.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Unified E1--E4 decomposition of the pure-rational M\"obius tower $G_d(w) \to \pi^\pi$.}
+\label{tab:four-enc-G}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}p{2.7cm}@{\;\;}p{3.1cm}@{\;\;}p{5.9cm}@{}}
+\toprule
+Encoding & $d \to \infty$ at $w_\pi \to \pi^\pi$ & Exact structural signature / wall \\
+\midrule
+E1 ($s = -1$ nilpotent $Q_{G_d}$) & Converges ($63.87$ digits, $d = 340$) & Inside $[0, 1]$-Hausdorff at $c = 1$; Stieltjes at $c = 0$; $F_d$ exits at $d = 5$ \\
+E2 ($s = -1$ $\C/\Hbb$ root-folds) & Converges ($63.87$ digits, $d = 340$) & $0$ real roots, $(S^2)^{d/2}$ $\Hbb$-torus, Jentzsch--Szeg\H{o} ring $\to |w| = 1$ \\
+E3 ($s \in [-1, 1]$ rank profile) & Converges at $(40, \frac{1}{80})$ ($3.47\times 10^{-64}$) & $(2, \frac{1}{2})$ hits pole $w_+ = 0.3282 < w_\pi$ \ep{NULL}; $(40, \frac{1}{80})$ pole-free \\
+E4 ($s = +1$ $\Psi^{(m)}_{1,q}$ tower) & Tier-2 diverges factorially \ep{NULL} & Tier-1 $\beta_0^{(\infty)}(\frac{1}{4}) = \frac{9(1-\ln 2)}{8\sqrt{2}}$; Tier-2 hits $R_G = 1 < \infty$ wall \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Wilson--Fermat cancellation, prime birth, and non-holonomic barrier}
+
+Put $D_d(G) := \lcm_{0 \le n \le d}\den(g_n)$ and $\odd(d!) := d!/2^{v_2(d!)}$.
+
+\begin{theorem}[Non-holonomicity, Wilson--Fermat cancellation, universal prime birth, and Diophantine barrier; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]\label{thm:prime-birth-barrier}
+\mbox{}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Non-holonomicity \ep{NULL}:} Neither $G(w)$ nor $r_G^{(1)}(w)|_{(2, 1/2)}$ is $D$-finite over $\C(w)$, barring classical $E$-function and $G$-function machinery.
+  \item \textbf{Universal divisibility, Wilson--Fermat cancellation, and prime birth:} For every $d \ge 0$, $D_d(G) \mid \odd(d!)$ (so $2 \nmid D_d(G)$). Moreover, for \emph{every odd prime $p \ge 3$}:
+  \begin{equation}\label{eq:wilson-fermat-birth}
+    p \nmid \den(g_p) \qquad \text{and} \qquad v_p\bigl(\den(g_{p+1})\bigr) = 1 \quad \text{with} \quad p\, g_{p+1} \equiv 4 \pmod{p}!
+  \end{equation}
+  Hence for every $d \ge 4$, the set of primes dividing $D_d(G)$ is precisely $\{p \text{ odd prime} : 3 \le p \le d - 1\}$ (verified on all $12$ odd primes $p \le 41$, with $\log_{10} D_{40}(G) = 32.052$).
+  \item \textbf{Super-linear denominators and Liouville--Roth barrier \ep{NULL}:} By Dieudonn\'e--Dwork \cite{robert2000}, $G(w)$ has $p$-adic convergence radius $r_p(G) = p^{-1/(p-1)} < 1$ for every odd prime $p \ge 3$, driving super-linear growth $\log D_d(G) \asymp d\ln d$. For any rational approximation $w_N = p_N/q_N \to w_\pi$, balancing $|w_\pi - w_N| \lesssim w_\pi^d$ forces $\ln H(G_d(w_N)) \gtrsim c d^2 + \ln D_d(G)$, collapsing the effective Diophantine exponent
+  \[
+    \mu_{d,N} := \frac{-\ln|\pi^\pi - G_d(w_N)|}{\ln H(G_d(w_N))} = O(1/d) \to 0 \ll 1
+  \]
+  far below the Liouville and Roth \cite{roth1955} thresholds.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Put $u = \frac{1+w}{1-w}$ and $\Lambda = \ln u$. By Ax \cite{ax1971}, $G$ is transcendental over $\C(w, \Lambda)$, and induction gives $G^{(n)} = G[(u')^n \Lambda^n + Q_{n-1}(\Lambda)]$ with $(u')^n \neq 0$, ruling out any linear ODE over $\C(w)$ (and pole order $n + 1$ at $D = 0$ rules out $D$-finiteness of $r_G^{(1)}$).
+(ii) Leibniz's rule on $G' = G L'$ with $L^{(k+1)}(0) = 2 k! s_k \in \Z$ gives $n! g_n \in \Z$; combining with $g_n \in \Z_{(2)}$ gives $D_d(G) \mid \odd(d!)$. Fix an odd prime $p \ge 3$ and expand $G(w) = \sum_{k \ge 0} L(w)^k/k!$, where $[w^m]L \in \Z_{(p)}$ for $1 \le m < p$, $[w^p]L \equiv \frac{2}{p}$, and $[w^{p+1}]L \equiv \frac{4}{p} \pmod{\Z_{(p)}}$. At $[w^p]G$, only $k = 1$ ($\frac{2}{p}$) and $k = p$ ($\frac{2^p}{p!}$) have $p$ in the denominator; Fermat ($2^p \equiv 2$) and Wilson ($(p-1)! \equiv -1 \pmod p$) yield $[w^p]G \equiv \frac{2}{p} + \frac{2}{-p} = 0 \pmod{\Z_{(p)}}$, proving $p \nmid \den(g_p)$. At $[w^{p+1}]G$, only $k = 1$ ($\frac{4}{p}$), $k = 2$ ($\frac{1}{2}\cdot 2 \cdot 2 \cdot \frac{2}{p} = \frac{4}{p}$), and $k = p + 1$ ($\frac{2^{p+1}}{(p+1)!} \equiv -\frac{4}{p}$) contribute modulo $\Z_{(p)}$, summing to $\frac{4}{p} + \frac{4}{p} - \frac{4}{p} = \frac{4}{p} \not\equiv 0 \pmod{\Z_{(p)}}$, proving \eqref{eq:wilson-fermat-birth}. (iii) follows immediately from Dieudonn\'e--Dwork (since $[w^{p+1}](L(w^p) - p L(w)) \equiv -4 \not\equiv 0 \pmod p$) and the height comparison $\ln H \ge d\ln q_N + \ln\den(g_d) - O(d)$.
+\end{proof}

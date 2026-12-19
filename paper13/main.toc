@@ -1,0 +1,29 @@
+\contentsline {section}{\tocsection {}{1}{Introduction}}{4}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{Higher-order geometry, operator collapse, and heterogeneous domains on $\mathcal {M}_5(\tau )$}}{4}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Standing 5D conventions, epistemic provenance, and Lean\nonbreakingspace 4 certificates}}{5}{subsection.1.2}%
+\contentsline {part}{\tocpart {Part}{}{Part I. Higher-Order Jet Bundles and Self-Encoding Maps (5D Real and 7D CR)}}{6}{section*.2}%
+\contentsline {part}{Part I. Higher-Order Jet Bundles and Self-Encoding Maps (5D Real and 7D CR)}{6}{section*.2}%
+\contentsline {section}{\tocsection {}{2}{Higher-order 5D $n$-jet bundles and self-encoding maps}}{6}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{Full $n$-jet bundle $J^n\mathcal {H}_4$, $n$-osculating collapse, and Fa\`a di Bruno obstruction}}{7}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{Brouwer dimension rigidity versus three canonical self-encoding maps}}{9}{subsection.2.2}%
+\contentsline {subsection}{\tocsubsection {}{2.3}{Composition cocycle, non-abelian commutator, contact pullback, and fractional $D^\nu $}}{12}{subsection.2.3}%
+\contentsline {section}{\tocsection {}{3}{Complex 7D CR $n$-jet prolongations and self-folding maps}}{16}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{Coupled Leibniz sphere and holomorphic Fa\`a di Bruno towers, Webster-torsion acceleration, and 14D collapse}}{16}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{Weighted algebraic projection versus globally smooth orthogonal retraction}}{18}{subsection.3.2}%
+\contentsline {subsection}{\tocsubsection {}{3.3}{Cartan contact pullback, Webster-torsion CR-obstruction, and flagship geometric objects}}{19}{subsection.3.3}%
+\contentsline {part}{\tocpart {Part}{}{Part II. Operator Collapse Dynamics, Heterogeneous Coordinates, and Formal Verification}}{21}{section*.3}%
+\contentsline {part}{Part II. Operator Collapse Dynamics, Heterogeneous Coordinates, and Formal Verification}{21}{section*.3}%
+\contentsline {section}{\tocsection {}{4}{Operator collapse dynamics, 2-to-1 hyperoperation pairing, and elliptic $\wp $-peaks}}{21}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Complete 3-regime phase diagram and exact 2-to-1 hyperoperation pairing involution}}{22}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{Universal Strip-$k$ self-similarity, Strip-2 S-wave phase, groupoid cocycle, and cross-$s$ KL flow}}{24}{subsection.4.2}%
+\contentsline {subsection}{\tocsubsection {}{4.3}{Rank-space binary algebra $\star _{s, r_0}$ and the Goodstein collapse defect}}{26}{subsection.4.3}%
+\contentsline {subsection}{\tocsubsection {}{4.4}{Elliptic strip-collapse on $E_\tau $: universal $\wp $-peak and 2-torsion wall unification}}{27}{subsection.4.4}%
+\contentsline {section}{\tocsection {}{5}{Heterogeneous 5D coordinate systems and emergent computational personas}}{28}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{Tensor-hull upper bound, 4-type collapse atlas, and Strip-2 operand asymmetry}}{28}{subsection.5.1}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{Emergent hyperdual detectors, characteristic-2 threshold engine, and complex pinch radar}}{29}{subsection.5.2}%
+\contentsline {subsection}{\tocsubsection {}{5.3}{Complex rank $\times $ natural operands, mixed-domain obstructions, and 9-persona Hasse architecture}}{32}{subsection.5.3}%
+\contentsline {section}{\tocsection {}{6}{Machine-checked Lean 4 ledger and open problems}}{34}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{Machine-checked Lean 4 verification ledger}}{34}{subsection.6.1}%
+\contentsline {subsection}{\tocsubsection {}{6.2}{Companion Python verification ledger}}{35}{subsection.6.2}%
+\contentsline {subsection}{\tocsubsection {}{6.3}{Consolidated open problems}}{36}{subsection.6.3}%
+\contentsline {section}{\tocsection {}{}{References}}{36}{section*.4}%

@@ -1,0 +1,452 @@
+\section{Rank-\texorpdfstring{$q$}{q} calculus, midpoints, and the dequantized limit}\label{sec:calculus}
+% Source: GROUPS_ELLIPTIC_FINDINGS.md Sec. 4; ROUND5_FINDINGS.md Secs. 4, 6, 20;
+% Lean: RankCalculus.lean, RankMidpoint.lean, DeqBoxplus.lean, BoxplusSpectral.lean,
+%       HilbertRank.lean.
+
+We now examine the analytic and operator-theoretic structures induced by Construction A's
+generator $\Phiq(x) = (1-q)x + q\ln x$ on $\Rpos$.
+
+\subsection{The Maurer--Cartan rank-dropping derivative}
+
+In non-Newtonian and multiplicative calculus \cite{grossman1972,bashirov2008}, the classical
+derivative $f'$ is a homomorphism from pointwise addition $+$ to $+$, while the logarithmic
+derivative $f'/f = (\ln \circ f)'$ drops pointwise multiplication $\times$ to $+$. Pulling
+ordinary differentiation back along $\Phiq$ interpolates the two.\footnote{Certified in Lean~4
+in \lean{Hyperops.Groups.RankCalculus}; see Table~\ref{tab:lean-calc}.}
+
+% Source: ROUND5_FINDINGS.md Sec. 4; Lean: RankCalculus.lean.
+\begin{theorem}[Rank-$q$ derivative, rank drop, and deformed Leibniz rule]\label{thm:rank-calc}
+For $q \in \R$ and a function $f : I \to \Rpos$ differentiable at $x \in I \subset \R$, define
+the \emph{rank-$q$ Maurer--Cartan derivative}
+\[
+  \dq f(x) := (\Phiq \circ f)'(x).
+\]
+\begin{enumerate}[label=(\roman*)]
+\item \emph{(Blend formula)}
+  \[
+    \dq f(x) = (1-q)\,f'(x) + q\,\frac{f'(x)}{f(x)},
+  \]
+  which equals $f'(x)$ at $q = 0$ and $f'(x)/f(x)$ at $q = 1$.
+\item \emph{(Rank drop $1+q \to 1$)} If $f, g : I \to \Rpos$ are differentiable at $x$ and
+  $h : I \to \Rpos$ satisfies $\Phiq \circ h = \Phiq \circ f + \Phiq \circ g$ on $I$
+  (in particular, $h = \Aq(f,g)$ pointwise for $q \in (0,1)$), then
+  \[
+    \dq h(x) = \dq f(x) + \dq g(x).
+  \]
+\item \emph{(Deformed Leibniz rule)} If $f : I \to \Rpos$ and $g : I \to \R$ are differentiable
+  at $x$ and $m : I \to \Rpos$ satisfies $\Phiq \circ m = g \cdot (\Phiq \circ f)$ on $I$
+  (in particular, $m = \Mq(f,g)$ pointwise for $q \in (0,1)$), then
+  \[
+    \dq m(x) = g'(x)\,\Phiq(f(x)) + g(x)\,\dq f(x),
+  \]
+  which is the ordinary product rule $(gf)' = g'f + gf'$ at $q = 0$ and the logarithmic power
+  rule $(f^g)'/f^g = g'\ln f + g f'/f$ at $q = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $y > 0$, $\Phiq'(y) = (1-q) + q/y$. By the chain rule,
+$(\Phiq \circ f)'(x) = \Phiq'(f(x)) f'(x) = (1-q)f'(x) + q f'(x)/f(x)$.
+(ii) Differentiating $\Phiq \circ h = \Phiq \circ f + \Phiq \circ g$ at $x$ gives
+$\dq h(x) = (\Phiq \circ f)'(x) + (\Phiq \circ g)'(x) = \dq f(x) + \dq g(x)$.
+(iii) Differentiating $\Phiq \circ m = g \cdot (\Phiq \circ f)$ at $x$ by the ordinary product
+rule yields $\dq m(x) = g'(x)\Phiq(f(x)) + g(x)\dq f(x)$. Setting $q=0$ ($\Phi_0(y) = y$,
+$\delta_0 f = f'$) and $q=1$ ($\Phi_1(y) = \ln y$, $\delta_1 f = f'/f$) gives the two endpoint
+rules.
+\end{proof}
+
+\begin{remark}
+Fractional differentiation order and hyperoperation rank are orthogonal axes: any operator
+transported by $\Phiq^{-1} \circ L \circ \Phiq$ (including fractional derivatives of arbitrary
+order) preserves the rank-$q$ group law rather than lowering rank.
+\end{remark}
+
+\subsection{Interior metrics, bi-Lipschitz pinching, and completeness}
+
+For each $q \in [0,1]$, $\Phiq$ induces a translation-invariant metric on $(\Rpos, \Aq)$:
+\[
+  d_q(x,y) := |\Phiq(x) - \Phiq(y)| \qquad (x,y \in \Rpos).
+\]
+At $q=0$ this is the Euclidean metric $|x-y|$; at $q=1$ it is the multiplicative metric
+$|\ln(x/y)|$.
+
+% Source: ROUND5_FINDINGS.md Sec. 4; Lean: RankCalculus.lean.
+\begin{theorem}[Exact bi-Lipschitz pinching on the interior]\label{thm:bilipschitz}
+Let $q, q' \in (0,1)$, and set
+\[
+  m(q,q') := \min\!\left(\frac{q}{q'},\ \frac{1-q}{1-q'}\right), \qquad
+  M(q,q') := \max\!\left(\frac{q}{q'},\ \frac{1-q}{1-q'}\right).
+\]
+\begin{enumerate}[label=(\roman*)]
+\item For every $x > 0$,
+  \[
+    m(q,q')\bigl((1-q')x + q'\bigr) \le (1-q)x + q \le M(q,q')\bigl((1-q')x + q'\bigr).
+  \]
+\item For all $x, y \in \Rpos$,
+  \[
+    m(q,q')\,d_{q'}(x,y) \le d_q(x,y) \le M(q,q')\,d_{q'}(x,y),
+  \]
+  and the constants $m(q,q')$ and $M(q,q')$ are sharp.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $x > 0$, $q' > 0$, and $1-q' > 0$,
+\[
+  (1-q)x = \frac{1-q}{1-q'}(1-q')x \le M(q,q')(1-q')x, \qquad
+  q = \frac{q}{q'}q' \le M(q,q')q'.
+\]
+Adding the two inequalities yields the upper bound; the lower bound is symmetric with $m(q,q')$.
+
+(ii) By symmetry it suffices to assume $0 < x \le y$. Define
+$g(t) := M(q,q')\Phi_{q'}(t) - \Phiq(t)$ for $t > 0$. By (i),
+\[
+  g'(t) = \frac{M(q,q')\bigl((1-q')t + q'\bigr) - \bigl((1-q)t + q\bigr)}{t} \ge 0
+\]
+for all $t > 0$, so $g$ is nondecreasing on $\Rpos$. Thus $g(x) \le g(y)$, i.e.,
+$\Phiq(y) - \Phiq(x) \le M(q,q')(\Phi_{q'}(y) - \Phi_{q'}(x))$. Swapping $q$ and $q'$ (using
+$M(q',q) = 1/m(q,q')$) yields the lower bound. Sharpness follows from
+$\lim_{x\to 0^+} \Phiq'(x)/\Phi_{q'}'(x) = q/q'$ and
+$\lim_{x\to \infty} \Phiq'(x)/\Phi_{q'}'(x) = (1-q)/(1-q')$.
+\end{proof}
+
+\begin{corollary}[Three Lipschitz classes and completeness switch]\label{cor:three-classes}
+As $q$ varies over $[0,1]$:
+\begin{enumerate}[label=(\roman*)]
+\item Every metric $d_q$ induces the standard Euclidean topology on $\Rpos$.
+\item The metrics $\{d_q : q \in [0,1]\}$ form exactly three bi-Lipschitz equivalence classes:
+  $\{0\}$, $(0,1)$, and $\{1\}$.
+\item The metric space $(\Rpos, d_q)$ is complete if and only if $q \in (0,1]$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) For every $q \in [0,1]$, $\Phiq$ is a homeomorphism from $\Rpos$ onto the open interval
+$\Phiq(\Rpos) \subset \R$ (which is $(0,\infty)$ for $q=0$ and $\R$ for $q \in (0,1]$).
+
+(ii) By Theorem~\ref{thm:bilipschitz}, all $q \in (0,1)$ are mutually bi-Lipschitz equivalent.
+To separate $q=0$ from any $q \in (0,1]$, fix $y = 1$ and let $x \to 0^+$: then
+$d_0(x,1) = 1 - x \to 1$, whereas $d_q(x,1) \ge q\ln(1/x) \to +\infty$, so $d_q/d_0$ is
+unbounded. To separate $q=1$ from any $q \in [0,1)$, fix $x = 1$ and let $y \to +\infty$: then
+$d_1(1,y) = \ln y$, whereas $d_q(1,y) \ge (1-q)(y-1)$, so $d_q(1,y)/d_1(1,y) \to +\infty$.
+
+(iii) By definition of $d_q$, $\Phiq : (\Rpos, d_q) \to (\Phiq(\Rpos), |\cdot|)$ is a
+surjective isometry. Since $\Phi_0(\Rpos) = (0,\infty)$ is incomplete while $\Phiq(\Rpos) = \R$
+is complete for $q \in (0,1]$, completeness holds iff $q > 0$.
+\end{proof}
+
+\subsection{Midpoints, non-existence of real half-inverses, and \texorpdfstring{$U(1)$}{U(1)} medial quasigroups}
+
+For any $q \in (0,1]$, the group inversion $\iq(x) = \Phiq^{-1}(-\Phiq(x))$ is conjugate via
+$\Phiq$ to negation $u \mapsto -u$ on $\R$. Asking for a half-way operation between $\Aq$ and
+its inverse operation $\ominus_q$ (i.e., a real square root of $\iq$) hits a topological
+obstruction.\footnote{Certified in Lean~4 in \lean{Hyperops.Groups.RankMidpoint}; see
+Table~\ref{tab:lean-calc}.}
+
+% Source: ROUND5_FINDINGS.md Sec. 6; Lean: RankMidpoint.lean.
+\begin{proposition}[No real half-inverse and homogeneity of $2\star 2 = 4$]\label{prop:no-half-inv}
+\mbox{}
+\begin{enumerate}[label=(\roman*)]
+\item No continuous map $g : \R \to \R$ satisfies $g(g(x)) = -x$ for all $x \in \R$.
+  Consequently, for no $q \in (0,1]$ does $\iq$ admit a continuous real half-inverse
+  on $\Rpos$.
+\item If $F : \R^2 \to \R$ is positively $1$-homogeneous (specifically
+  $F(2u,2v) = 2F(u,v)$ for all $u,v \in \R$), then $F(4, \ln 4) = 2F(2, \ln 2)$. Thus the
+  invariant $2 \star 2 = 4$ holds for every $1$-homogeneous combination of the endpoint
+  generators and cannot select a canonical midpoint between $+$ and $\times$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Suppose $g : \R \to \R$ is continuous with $g \circ g = -\mathrm{id}$. Then $g$ is
+injective ($g(a) = g(b) \implies -a = g(g(a)) = g(g(b)) = -b \implies a = b$). A continuous
+injective map $\R \to \R$ is either strictly increasing or strictly decreasing. In either case,
+$g \circ g$ is strictly increasing, contradicting $g(g(0)) = 0 > -1 = g(g(1))$. Transporting by
+$\Phiq : \Rpos \xrightarrow{\sim} \R$ rules out a continuous $h : \Rpos \to \Rpos$ with
+$h \circ h = \iq$.
+
+(ii) Since $\ln 4 = 2\ln 2$, $F(4,\ln 4) = F(2\cdot 2, 2\ln 2) = 2F(2,\ln 2)$.
+\end{proof}
+
+Extending to complex generator values resolves the obstruction via the unit circle
+$\zeta = e^{i\pi t} \in U(1)$ (which on $\Rpos$ corresponds locally via the Wright $\omega$
+complex inverse of $\Phiq$ \cite{corless2002} to $a \oplus_t b = \Phiq^{-1}(\Phiq a + e^{i\pi t}\Phiq b)$).
+
+% Source: ROUND5_FINDINGS.md Sec. 6; Lean: RankMidpoint.lean.
+\begin{proposition}[Twisted medial quasigroups and swap-power lift]\label{prop:twist-quasigroup}
+Let $R$ be a commutative ring and $\zeta \in R$, and define $u \star_\zeta v := u + \zeta v$
+on $R$.
+\begin{enumerate}[label=(\roman*)]
+\item $\star_\zeta$ is medial (entropic):
+  $(u \star_\zeta v) \star_\zeta (w \star_\zeta z) = (u \star_\zeta w) \star_\zeta (v \star_\zeta z)$.
+\item $\star_\zeta$ is associative if and only if $\zeta^2 = \zeta$, and commutative if and
+  only if $\zeta = 1$. Over $R = \C$ with $\zeta = e^{i\pi t} \in U(1)$, $\star_\zeta$ is
+  associative (or commutative) solely at $t \equiv 0 \pmod 2$.
+\item At the half-step $\zeta = i$ ($t = 1/2$), negating the second real generator coordinate
+  is complex conjugation: $\sigma + i(-\tau) = \overline{\sigma + i\tau}$ for all
+  $\sigma,\tau \in \R$.
+\item For $z \in \C$, define the principal swap power on $\C^2$ by
+  \[
+    P^z(v_1,v_2) := \left(\frac{v_1+v_2}{2} + z\frac{v_1-v_2}{2},\;
+                          \frac{v_1+v_2}{2} - z\frac{v_1-v_2}{2}\right).
+  \]
+  Then $P^z \circ P^w = P^{zw}$, $(P^z v)_1 - (P^z v)_2 = z(v_1 - v_2)$, and
+  $(P^z(1,0))_1 = \tfrac{1+z}{2} = \tfrac{1}{2} + z(1 - \tfrac{1}{2})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Both sides expand to $u + \zeta v + \zeta w + \zeta^2 z$.
+(ii) Associativity is $u + \zeta v + \zeta w = u + \zeta v + \zeta^2 w$, which holds for all
+$u,v,w$ iff $\zeta^2 = \zeta$ (testing $u=v=0, w=1$). Commutativity is
+$u + \zeta v = v + \zeta u$, which holds iff $\zeta = 1$ (testing $u=1, v=0$).
+(iii) Immediate from $\overline{\sigma + i\tau} = \sigma - i\tau$.
+(iv) Direct verification: the eigenbasis $(1,1)$ and $(1,-1)$ of the swap matrix has
+eigenvalues $1$ and $z$, so $P^z \circ P^w = P^{zw}$, the difference of coordinates multiplies
+by $z$, and at $(1,0)$ the first coordinate is $(1+z)/2$.
+\end{proof}
+
+\subsection{Maslov dequantization: the \texorpdfstring{$\boxp$}{boxplus} monoid and leaky-ReLU semimodule}
+
+In Maslov dequantization \cite{litvinov2007}, conjugating $+$ by $u \mapsto e^{u/h}$ and
+sending $h \to 0^+$ produces $\max(u,v)$, while conjugating $\times$ produces $u + v$. At any
+fixed interior rank $q \in (0,1)$, the dequantization limit of Construction A is neither
+$\max$ nor $+$, but an ordinal-sum hybrid of the two.\footnote{The monoid and semimodule laws
+of Theorems~\ref{thm:boxplus-limit} and~\ref{thm:boxplus-semimodule} are certified in Lean~4 in
+\lean{Hyperops.Groups.DeqBoxplus} and \lean{Hyperops.Groups.BoxplusSpectral}; see
+Table~\ref{tab:lean-calc}.}
+
+% Source: GROUPS_ELLIPTIC_FINDINGS.md Sec. 4; Lean: DeqBoxplus.lean.
+\begin{theorem}[Dequantization limit $\boxp$]\label{thm:boxplus-limit}
+Fix $q \in (0,1)$. For all $u,v \in \R$, the Maslov dequantization limit exists and is
+independent of $q$:
+\begin{equation}\label{eq:boxplus-def}
+  u \boxp v := \lim_{h \to 0^+} h \ln \Aq\!\left(e^{u/h}, e^{v/h}\right)
+  = \begin{cases}
+      \max(u,v) & \text{if } \max(u,v) > 0, \\
+      u + v & \text{if } u \le 0 \text{ and } v \le 0.
+    \end{cases}
+\end{equation}
+Moreover:
+\begin{enumerate}[label=(\roman*)]
+\item $(\R, \boxp, 0)$ is a commutative monoid, idempotent on $[0,\infty)$ ($u \boxp u = u$
+  for $u \ge 0$) and additive on $(-\infty,0]$.
+\item Every positive scaling $u \mapsto cu$ ($c > 0$) is an endomorphism of $(\R,\boxp)$.
+\item $\boxp$ is neither $\max$ nor $+$, and is not cancellative:
+  $(-1) \boxp (-1) = -2 \neq -1$, $1 \boxp 1 = 1 \neq 2$, and $1 \boxp (-1) = 1 = 1 \boxp 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $\alq = (1-q)/q > 0$ and let $z_h := h \ln \Aq(e^{u/h}, e^{v/h})$, so $z_h$ is uniquely
+determined by
+\[
+  \alq e^{z_h/h} + \frac{z_h}{h}
+  = \alq\bigl(e^{u/h} + e^{v/h}\bigr) + \frac{u+v}{h} =: R_h.
+\]
+\emph{Case 1:} $M := \max(u,v) > 0$. As $h \to 0^+$, $e^{M/h}$ dominates $1/h$, so
+$R_h = \alq e^{M/h}(1 + e^{-(M-\min(u,v))/h} + o(1)) \to +\infty$. For small $h$,
+$R_h > \alq$, hence $z_h > 0$. Using $0 < t < e^t$ for $t = z_h/h > 0$, we obtain
+$\alq e^{z_h/h} < R_h < (\alq + 1)e^{z_h/h}$, so
+\[
+  h\ln R_h - h\ln(\alq + 1) < z_h < h\ln R_h - h\ln\alq.
+\]
+Since $h\ln R_h = M + O(h)$, this forces $z_h \to M = \max(u,v)$.
+
+\emph{Case 2:} $u \le 0$ and $v \le 0$. If $u = v = 0$, then $z_h = h\ln \Aq(1,1) \to 0 = u+v$.
+If $u+v < 0$, then $\alq(e^{u/h} + e^{v/h}) \in [0, 2\alq]$ is bounded while $(u+v)/h \to -\infty$,
+so $R_h = (u+v)/h + O(1) \to -\infty$. Hence $z_h < 0$ for small $h$, which implies
+$0 < e^{z_h/h} < 1$, and therefore $z_h = h R_h - \alq h e^{z_h/h} = (u+v) + O(h) \to u+v$.
+
+For (i), commutativity and $0 \boxp v = v$ are immediate from \eqref{eq:boxplus-def}. For
+associativity, we check the sign cases of $u,v,w$: if all three are $\le 0$, both
+$(u \boxp v) \boxp w$ and $u \boxp (v \boxp w)$ equal $u + v + w$; if at least one of $u,v,w$
+is $> 0$, then every nonpositive term (or sum of nonpositive terms) is $\le 0$ and therefore
+absorbed by the positive maximum, so both sides equal $\max(u,v,w)$. Idempotence on
+$[0,\infty)$ is immediate. For (ii), $c > 0$ preserves positivity of $\max(u,v)$ and
+distributes over both $\max$ and $+$. Part~(iii) is checked directly from \eqref{eq:boxplus-def}.
+\end{proof}
+
+Applying the same dequantization limit to the second-strip scalar action $\Mq$ produces a
+leaky-ReLU semimodule structure over $(\Rnn,+,\cdot)$.
+
+% Source: GROUPS_ELLIPTIC_FINDINGS.md Sec. 4; Lean: BoxplusSpectral.lean.
+\begin{theorem}[Leaky-ReLU semimodule over $(\Rnn,+,\cdot)$]\label{thm:boxplus-semimodule}
+Fix $q \in (0,1)$. For $w \in \Rnn$ and $u \in \R$, the dequantized scalar action exists and
+equals
+\begin{equation}\label{eq:star-def}
+  w \star u := \lim_{h \to 0^+} h \ln \Mq\!\left(e^{u/h}, w\right)
+  = \begin{cases}
+      0 & \text{if } w = 0, \\
+      u^+ + w u^- & \text{if } w > 0,
+    \end{cases}
+\end{equation}
+where $u^+ := \max(u,0)$ and $u^- := \min(u,0)$. With $\star$, $(\R,\boxp)$ is an ordered
+semimodule over the semiring $(\Rnn,+,\cdot)$: for all $a,b \in \Rnn$ and $u,v \in \R$,
+\begin{align*}
+  (ab) \star u &= a \star (b \star u), &
+  a \star (u \boxp v) &= (a \star u) \boxp (a \star v), \\
+  (a+b) \star u &= (a \star u) \boxp (b \star u), &
+  1 \star u &= u, \qquad 0 \star u = 0, \qquad a \star 0 = 0,
+\end{align*}
+and $u \le v \implies a \star u \le a \star v$. Consequently, nonnegative matrices
+$W \in \Rnn^{n \times n}$ act functorially on $\R^n$ via
+$(F_W x)_i := \boxp_{j=1}^n (W_{ij} \star x_j)$, satisfying $F_V \circ F_W = F_{VW}$.
+\end{theorem}
+
+\begin{proof}
+At $w = 0$, $\Mq(e^{u/h}, 0) = \eq$ is independent of $h$, so $h\ln \eq \to 0$. For $w > 0$,
+$z_h := h\ln \Mq(e^{u/h}, w)$ solves
+$\alq e^{z_h/h} + z_h/h = w(\alq e^{u/h} + u/h) =: S_h$.
+If $u > 0$, $S_h = w\alq e^{u/h}(1+o(1)) \to +\infty$, so the same squeeze
+$S_h/(\alq+1) < e^{z_h/h} < S_h/\alq$ gives $z_h = h\ln S_h + O(h) \to u = u^+ + wu^-$.
+If $u = 0$, $\Mq(1,w)$ is constant in $h$, so $z_h \to 0$. If $u < 0$,
+$S_h = wu/h + O(1) \to -\infty$, so $z_h < 0$ for small $h$ and $z_h = h S_h + O(h) \to wu$.
+
+For the semimodule axioms, note that for $a > 0$, $a \star u > 0 \iff u > 0$, with
+$a \star u = u$ for $u > 0$ and $a \star u = au$ for $u \le 0$. The case $a=0$ or $b=0$ is
+trivial using $0 \boxp v = v$ and $0 \boxp 0 = 0$. For $a,b > 0$:
+\begin{itemize}
+\item $(ab) \star u = a \star (b \star u)$ holds since both equal $u$ for $u > 0$ and $abu$ for
+  $u \le 0$.
+\item $a \star (u \boxp v) = (a \star u) \boxp (a \star v)$: if $u,v \le 0$, both sides equal
+  $a(u+v)$; if $u > 0$ and $v \le 0$, both sides equal $u$ (since $av \le 0$); if $u,v > 0$,
+  both sides equal $\max(u,v)$.
+\item $(a+b) \star u = (a \star u) \boxp (b \star u)$: if $u > 0$, both sides equal $u$ by
+  idempotence of $\boxp$ on $(0,\infty)$; if $u \le 0$, both sides equal $(a+b)u$.
+\item Monotonicity follows directly on each sign region, and matrix functoriality
+  $F_V \circ F_W = F_{VW}$ is a formal consequence of the semimodule laws.
+\end{itemize}
+\end{proof}
+
+\begin{remark}[No higher dequantized tower and $\boxp$ spectral dynamics]\label{rem:boxplus-growth}
+In the interior $q \in (0,1)$, matrix maps over the transported ring $(\Rpos, \Aq, \cdot_q)$
+are conjugate to ordinary linear algebra via $\Phiq$ (`transportRingEquiv`), so all spectra are
+invariant in $q$. Above rank~2, $(\times, \wedge)$ fails to be a near-semiring (on $\N$,
+$(ab)^c = a^c b^c$, but $2^{1\cdot 1} \neq 2^1 \cdot 2^1$ and $(2^2)^3 \neq 2^{(2^3)}$), and
+higher rungs dequantize to max-plus. For the $\boxp$-matrix maps $F_W$ of
+Theorem~\ref{thm:boxplus-semimodule}, the negative cone $(-\infty,0]^n$ is invariant, and on
+positive vectors every $\lambda > 0$ is an eigenvalue; the asymptotic growth rate of iterates
+$F_W^k$ combines a Boolean max-plus bit with the Perron--Frobenius radius on the coordinates
+never reached from the positive support (proved in outline and verified on $891$ test matrices
+in the external notebook; Open Problem~\ref{openp:boxplus-spectral}).
+\end{remark}
+
+\subsection{Warped Fourier analysis and the fractional sophomore's dream}
+
+We close Section~\ref{sec:calculus} with two analytic threads tying Construction A to operator
+theory and fractional integration. First, extending $\Phiq$ to $\C \setminus (-\infty,0]$ via
+the principal logarithm gives the complex-analytic core of the rank-$q$ Hilbert-space
+dictionary.\footnote{Certified in Lean~4 in \lean{Hyperops.Groups.HilbertRank}; see
+Table~\ref{tab:lean-calc}.}
+
+% Source: ROUND5_FINDINGS.md Sec. 20; Lean: HilbertRank.lean.
+\begin{proposition}[Pick property, slit fold, and commutator ratios]\label{prop:hilbert-pick}
+Let $\Phiq(z) := (1-q)z + q\operatorname{Log} z$ on $\C \setminus (-\infty,0]$ (principal
+branch, $\operatorname{Im}\operatorname{Log} z = \arg z \in (-\pi,\pi]$).
+\begin{enumerate}[label=(\roman*)]
+\item \emph{(Pick/Herglotz property)} For every $q \in [0,1]$, $\operatorname{Im} z > 0$
+  implies $\operatorname{Im}\Phiq(z) > 0$.
+\item \emph{(Slit fold at the $\omega$-zero)} On the negative real axis $x < 0$ (upper limit),
+  $\operatorname{Im}\Phiq(x) = q\pi$. For $q \in (0,1)$, $\Phiq'$ vanishes at
+  $x = -c := -q/(1-q)$, mapping this fold to the slit tip
+  \[
+    \operatorname{Re}\Phiq(-c) = q(-1 - \ln\alq), \qquad \operatorname{Im}\Phiq(-c) = q\pi.
+  \]
+\item \emph{(Carrier fold threshold)} For $q \neq 1$, the zero $q/(q-1)$ of $\Phiq'$ lies on
+  the carrier $\Rpos$ if and only if $q < 0$ or $q > 1$.
+\item \emph{(Transition-kernel and ratio identities)} For all $q, q', \xi, \eta \in \R$,
+  \[
+    q'\bigl((1-q')\xi - (1-q)\eta\bigr) - (1-q')\bigl(q'\xi - q\eta\bigr) = (q - q')\eta,
+  \]
+  and whenever $q' \notin \{0,1\}$ and $(1-q')x + q' \neq 0$, the density ratio
+  $r(x) := \Phiq'(x)/\Phi_{q'}'(x) = ((1-q)x + q)/((1-q')x + q')$ satisfies
+  \[
+    r(x) - \frac{q}{q'} = \frac{x(q' - q)}{q'((1-q')x + q')}, \qquad
+    r(x) - \frac{1-q}{1-q'} = \frac{q - q'}{(1-q')((1-q')x + q')}.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Since $\operatorname{Im}\Phiq(z) = (1-q)\operatorname{Im} z + q\arg z$, for
+$\operatorname{Im} z > 0$ we have $\arg z \in (0,\pi)$, so both summands are nonnegative and
+at least one is strictly positive for $q \in [0,1]$.
+(ii) For $x < 0$, $\arg x = \pi$, giving $\operatorname{Im}\Phiq(x) = q\pi$. At
+$x = -q/(1-q)$, $(1-q) + q/(-q/(1-q)) = 0$, and
+$(1-q)(-q/(1-q)) + q\ln(q/(1-q)) = -q - q\ln((1-q)/q) = q(-1 - \ln\alq)$.
+(iii) $q/(q-1) > 0$ iff either $q > 0$ and $q - 1 > 0$ (so $q > 1$), or $q < 0$ and
+$q - 1 < 0$ (so $q < 0$).
+(iv) Direct algebraic expansion clears denominators and verifies all three identities.
+\end{proof}
+
+\begin{remark}[Warped Fourier transform and self-adjointness boundary]\label{rem:hilbert-deficiency}
+Pulling the Fourier transform on $L^2(\R)$ back along the change of variable $u = \Phiq(x)$
+gives a unitary transform $F_q : L^2(\Rpos, \Phiq'(x)\,dx) \to L^2(\R)$---a warped Fourier
+transform in the sense of Baraniuk and Jones \cite{baraniuk1995}---intertwining the rank-$q$
+translation group with multiplication by $e^{i\xi u}$. Its infinitesimal generator is
+$-i D_q$ with $D_q = (\Phiq'(x))^{-1}\frac{d}{dx}$. The deficiency indices of $-i D_q$ are
+$(0,0)$ (essential self-adjointness) exactly on $q \in (0,1]$, governed by both the carrier
+fold of Proposition~\ref{prop:hilbert-pick}(iii) and the $x = 0$ boundary (which fails
+completeness at $q = 0$, Corollary~\ref{cor:three-classes}(iii)).
+% TODO: import full proof from external notebook (hilbert_rank.md: full functional-analytic
+% deficiency-index computation on L^2(R_{>0}, Phi_q'(x) dx)).
+\end{remark}
+
+Second, we record an elementary fractional-calculus generalization of Bernoulli's sophomore's
+dream discovered while separating the fractional-order axis from the rank axis.
+
+% Source: ROUND5_FINDINGS.md Sec. 4 (fractional sophomore's dream).
+\begin{proposition}[Fractional sophomore's dream]\label{prop:frac-sophomore}
+For every $\alpha > 0$, the Riemann--Liouville fractional integral of order $\alpha$ of
+$t \mapsto t^t$ evaluated at $x = 1$ satisfies
+\begin{equation}\label{eq:frac-sophomore}
+  I^{\alpha}[t^t](1)
+  := \frac{1}{\Gamma(\alpha)}\int_0^1 (1-t)^{\alpha - 1}\,t^t\,dt
+  = \sum_{n=0}^{\infty} \frac{1}{n!}\,\left.\frac{\partial^n}{\partial a^n}
+    \left(\frac{\Gamma(a+1)}{\Gamma(a+1+\alpha)}\right)\right|_{a=n}.
+\end{equation}
+At $\alpha = 1$, \eqref{eq:frac-sophomore} reduces to Bernoulli's identity
+$\int_0^1 t^t\,dt = \sum_{m=1}^{\infty} (-1)^{m-1} m^{-m}$.
+\end{proposition}
+
+\begin{proof}
+For $t \in (0,1]$, we have $|t \ln t| \le e^{-1}$, so the exponential series
+\[
+  t^t = e^{t \ln t} = \sum_{n=0}^{\infty} \frac{t^n (\ln t)^n}{n!}
+\]
+converges uniformly on $(0,1]$ with partial sums bounded by $e^{1/e}$. Since
+$(1-t)^{\alpha - 1} \in L^1(0,1)$ for every $\alpha > 0$, dominated convergence permits
+term-by-term integration:
+\[
+  I^{\alpha}[t^t](1)
+  = \sum_{n=0}^{\infty} \frac{1}{n!\,\Gamma(\alpha)}
+    \int_0^1 (1-t)^{\alpha - 1}\,t^n (\ln t)^n\,dt.
+\]
+For any fixed $\alpha > 0$ and any $a > -1$, the Beta integral gives
+\[
+  \frac{1}{\Gamma(\alpha)}\int_0^1 (1-t)^{\alpha - 1}\,t^a\,dt
+  = \frac{B(a+1, \alpha)}{\Gamma(\alpha)}
+  = \frac{\Gamma(a+1)}{\Gamma(a+1+\alpha)}.
+\]
+On every compact interval $[a_0, a_1] \subset (-1,\infty)$, the integrands
+$(1-t)^{\alpha - 1} t^a (\ln t)^k$ are dominated by
+$C\,(1-t)^{\alpha-1} t^{a_0} |\ln t|^k \in L^1(0,1)$, justifying $n$-fold differentiation under
+the integral sign with respect to $a$. Evaluating the $n$-th derivative at $a = n$ yields
+\[
+  \frac{1}{\Gamma(\alpha)}\int_0^1 (1-t)^{\alpha - 1}\,t^n (\ln t)^n\,dt
+  = \left.\frac{\partial^n}{\partial a^n}
+    \left(\frac{\Gamma(a+1)}{\Gamma(a+1+\alpha)}\right)\right|_{a=n},
+\]
+and summing over $n \ge 0$ proves \eqref{eq:frac-sophomore}. At $\alpha = 1$,
+$\Gamma(a+1)/\Gamma(a+2) = (a+1)^{-1}$, whose $n$-th derivative at $a = n$ is
+$(-1)^n n!\,(n+1)^{-(n+1)}$; dividing by $n!$ and re-indexing $m = n+1$ recovers
+$\sum_{m=1}^{\infty} (-1)^{m-1} m^{-m}$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:frac-sophomore} is proved completely here, and was also spot-checked
+numerically in the project notes at $\alpha = \tfrac{1}{2}, 1, \tfrac{5}{2}$. Its originality
+against the fractional-calculus literature has not yet been audited
+(Open Problem~\ref{openp:prior-art}).
+\end{remark}

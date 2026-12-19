@@ -1,0 +1,179 @@
+\section{Prime numbers, Riemann explicit-formula fold duality, and primorial growth}\label{sec:primes}
+
+We now embed the prime numbers into $\Mfive(\tau)$ across three interlocking layers: infinite $s = -1$ Strip-1 fold duality between primes and Riemann zeros, exact primality and arithmetic-geometric prime sieves, and measured-growth / Borel-$k$ / rank-profile stratification of prime-theoretic functions. Throughout, for $q \in \C^\times$, recall Paper~10's zero-centered $s = -1$ Picard fold \cite{louderback-paper10}:
+\begin{gather*}
+  \Phi_{-1,q}^{\mathrm{zero}}(u) = \frac{1}{q}\ln(1 + qu), \qquad
+  M_{-1,q}^{\mathrm{zero}}(u, b) = \frac{(1 + qu)^b - 1}{q}, \\
+  1 + q\bigoplus_{k=1}^{\infty}{}_{\!(-1,q)} u_k = \prod_{k=1}^{\infty}(1 + q u_k).
+\end{gather*}
+
+\subsection{Euler--Hadamard fold duality and Riemann's explicit formula}
+
+\begin{theorem}[Euler $\leftrightarrow$ Hadamard $A_{-1,q}^{\mathrm{zero}}$-fold duality and explicit formula; \texttt{[PROVED]} + \texttt{[CITED]} + \texttt{[NUMERICAL]}]\label{thm:euler-hadamard-fold}
+Fix any nonzero rank parameter $q \in \C^\times$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Prime side (Euler products and Strip-1 group inversion on $\re z > 1$).} For every prime $p$ and $\re z > 1$, set
+  \begin{equation}\label{eq:prime-summands}
+    u_p(z) := -\frac{1}{q\,p^z}, \qquad v_p(z) := M_{-1,q}^{\mathrm{zero}}\bigl(u_p(z), -1\bigr) = \frac{1}{q(p^z - 1)}.
+  \end{equation}
+  Then $u_p(z) \oplus_q v_p(z) = 0$, and both infinite $s = -1$ Strip-1 folds converge absolutely, uniformly on compact subsets of $\{\re z > 1\}$, and unconditionally to
+  \begin{equation}\label{eq:zeta-folds}
+    1 + q\bigoplus_{p}{}_{\!(-1,q)} u_p(z) = \frac{1}{\zeta(z)}, \qquad
+    1 + q\bigoplus_{p}{}_{\!(-1,q)} v_p(z) = \zeta(z),
+  \end{equation}
+  with global Strip-1 group inversion $U_{\mathrm{prime}}^{-1}(z) \oplus_q U_{\mathrm{prime}}(z) = 0$ for $U_{\mathrm{prime}}(z) := (\zeta(z) - 1)/q$. More generally, for any Dirichlet character $\chi \pmod N$, setting $u_p(z; \chi) := -\chi(p)/(qp^z)$ and $v_p(z; \chi) := \chi(p)/(q(p^z - \chi(p)))$ gives $1 + q\bigoplus_p u_p(z; \chi) = L(z, \chi)^{-1}$ and $1 + q\bigoplus_p v_p(z; \chi) = L(z, \chi)$ on $\re z > 1$.
+
+  \item \emph{Zero side (completed $\xi(z)$ as a zero-prefactor paired Genus-$0$ fold on all of $\C$).} Let $\xi(z) := \frac{1}{2}z(z - 1)\pi^{-z/2}\Gamma(z/2)\zeta(z)$ ($\xi(0) = \xi(1) = \frac{1}{2}$, $\xi(z) = \xi(1 - z)$), and pair each nontrivial zero $\rho$ with $\im\rho > 0$ against $1 - \rho$. Defining
+  \begin{equation}\label{eq:zero-summands}
+    w_\rho(z) := -\frac{z(1 - z)}{q\,\rho(1 - \rho)} \qquad (\im\rho > 0),
+  \end{equation}
+  we have $\sum_{\im\rho > 0} |w_\rho(z)| < \infty$ unconditionally (with $\sum_{\im\rho > 0} \frac{1}{\rho(1-\rho)} = -B_0 = 1 + \frac{\gamma}{2} - \frac{1}{2}\ln(4\pi) = 0.023095708966\ldots$) and the globally convergent $A_{-1,q}^{\mathrm{zero}}$-fold identities on all of $\C$:
+  \begin{equation}\label{eq:xi-fold}
+    \xi(z) = \frac{1}{2}\!\left(1 + q\bigoplus_{\im\rho > 0}{}_{\!(-1,q)} w_\rho(z)\right)
+    = \frac{1}{2}\,e^{B_0 z}\!\left(1 + q\bigoplus_{\rho}{}_{\!(-1,q)} u_{q,1}(z; \rho)\right),
+  \end{equation}
+  where $u_{q,1}(z; \rho) = q^{-1}((1 - z/\rho)e^{z/\rho} - 1)$ is the Genus-$1$ Weierstrass summand of \cite{louderback-paper10}.
+
+  \item \emph{Riemann's explicit formula as $s = -1$ fold-logarithm duality.} Put $U_{\mathrm{zero}}(z) := (2\xi(z) - 1)/q$ and $U_{\mathrm{arch}}(z) := (2(z - 1)\pi^{-z/2}\Gamma(1 + z/2) - 1)/q$. On $\{\re z > 1\}$,
+  \begin{equation}\label{eq:fold-duality}
+    U_{\mathrm{zero}}(z) = U_{\mathrm{arch}}(z) \oplus_q U_{\mathrm{prime}}(z).
+  \end{equation}
+  Applying the linearizing generator $\Phi_{-1,q}^{\mathrm{zero}}(u) = q^{-1}\ln(1 + qu)$ converts both infinite folds into convergent sums:
+  \begin{equation}\label{eq:fold-linearize}
+  \begin{aligned}
+    \Phi_{-1,q}^{\mathrm{zero}}(U_{\mathrm{prime}}(z)) &= \frac{1}{q}\sum_{n=2}^{\infty}\frac{\Lambda(n)}{\ln n}\,n^{-z}, \\
+    \Phi_{-1,q}^{\mathrm{zero}}(U_{\mathrm{zero}}(z)) &= \frac{1}{q}\sum_{\im\rho > 0}\ln\!\left(1 - \frac{z(1 - z)}{\rho(1 - \rho)}\right),
+  \end{aligned}
+  \end{equation}
+  and applying $-q\frac{d}{dz}$ yields the Riemann--von Mangoldt logarithmic-derivative identity
+  \begin{equation}\label{eq:explicit-formula}
+    \sum_{n=1}^{\infty}\frac{\Lambda(n)}{n^z} = -\frac{\zeta'(z)}{\zeta(z)}
+    = \frac{1}{z - 1} - \sum_{\im\rho > 0}\!\left(\frac{1}{z - \rho} + \frac{1}{z - (1 - \rho)}\right) + \frac{1}{2}\psi_0\!\left(1 + \frac{z}{2}\right) - \frac{1}{2}\ln\pi.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Directly $1 + q u_p(z) = 1 - p^{-z}$ and $1 + q v_p(z) = (1 - p^{-z})^{-1}$, so $u_p \oplus_q v_p = 0$. On compacta $K \subset \{\re z \ge \sigma_0 > 1\}$, $\sum_p |q u_p(z)| \le \sum_p p^{-\sigma_0} < \infty$ and $\sum_p |q v_p(z)| \le 2\sum_p p^{-\sigma_0} < \infty$, so Paper~10's Weierstrass--Hadamard fold convergence theorem \cite{louderback-paper10} and Euler's product (\texttt{[CITED]}) give \eqref{eq:zeta-folds} and its Dirichlet character lift.
+
+(ii) Since $\zeta(x) < 0$ on $(0, 1)$, $\xi$ has no real zeros, so $z \mapsto 1 - z$ pairs $\{\im\rho > 0\}$ bijectively with $\{\im\rho < 0\}$, with $(1 - z/\rho)(1 - z/(1-\rho)) = 1 + q w_\rho(z)$. By Riemann--von Mangoldt (\texttt{[CITED]}), $N(T) \sim \frac{T}{2\pi}\ln T$, so $\sum_{\im\rho > 0} |\rho(1-\rho)|^{-1} < \infty$ unconditionally. Thus $P(z) := \frac{1}{2}\prod_{\im\rho > 0}(1 + q w_\rho(z))$ is entire of order $1$ with the same zeros as $\xi$, $P(0) = \frac{1}{2} = \xi(0)$, and $P(z) = P(1 - z)$. By Hadamard factorization (\texttt{[CITED]}), $\xi(z) = e^{Az}P(z)$; symmetry $\xi(z) = \xi(1 - z)$ forces $e^{A(2z-1)} \equiv 1$, hence $A = 0$. Differentiating $\ln\xi(z)$ at $z = 0$ gives $B_0 = \xi'(0)/\xi(0) = -\frac{\gamma}{2} - 1 + \frac{1}{2}\ln(4\pi) = -\sum_{\im\rho > 0}\frac{1}{\rho(1-\rho)}$, proving \eqref{eq:xi-fold}.
+
+(iii) Since $1 + q U_{\mathrm{zero}}(z) = 2\xi(z) = (1 + q U_{\mathrm{arch}}(z))(1 + q U_{\mathrm{prime}}(z))$, the $s = -1$ homomorphism proves \eqref{eq:fold-duality}. Applying $\Phi_{-1,q}^{\mathrm{zero}}$ linearizes $\oplus_q$ to $+$ and gives \eqref{eq:fold-linearize}; termwise differentiation yields \eqref{eq:explicit-formula}. At 80~dps in \code{verify\_primes\_5d.py}, finite Euler fold inverses hold to $5.27 \times 10^{-81}$, raw Euler folds match $\zeta(20)$ to $1.31 \times 10^{-65}$ and $L(15, \chi_4)$ to $1.17 \times 10^{-55}$, and 50-zero tail-compensated $\xi(1/2)$ matches to $1.90 \times 10^{-9}$.
+\end{proof}
+
+\subsection{The exact \texorpdfstring{$s = -1$}{s=-1} Primality Triad, Kummer sieve, and supersingular filtration}
+
+\begin{theorem}[The $s = -1$ Primality Triad; \texttt{[PROVED]} + \texttt{[PROVED (computer-\allowbreak assisted)]}]\label{thm:primality-triad}
+Let $n \ge 2$ be an integer, and work with the polynomials $A_{-1,q}^{\mathrm{zero}}(u, v) = u + v + quv$ and $M_{-1,q}^{\mathrm{zero}}(u, n) = \sum_{k=1}^{n}\binom{n}{k}q^{k-1}u^k \in \Z[q, u]$. The following four statements are equivalent:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item $n$ is prime.
+  \item \emph{(Strip-2 AKS/Frobenius criterion)} $M_{-1,q}^{\mathrm{zero}}(u, n) \equiv q^{n-1}u^n \pmod{n\,\Z[q, u]}$. Moreover, for every composite $n \ge 4$ with smallest prime factor $p$, the defect appears at $q^{p-1}u^p$ with exact valuation $v_p(\binom{n}{p}) = v_p(n) - 1 < v_p(n)$.
+  \item \emph{(Strip-1 polynomial Wilson criterion)} $\bigoplus_{a=1}^{n-1}{}_{\!(-1,q)} a \equiv -q^{n-2} \pmod{n\,\Z[q]}$.
+  \item \emph{(Strip-1 group Wilson criterion)} For any (equivalently every) $q \in (\Z/n\Z)^\times$,
+  \begin{equation}\label{eq:group-wilson}
+    \bigoplus_{a \in (\Z/n\Z)\setminus\{-q^{-1}\}}{}_{\!(-1,q)} a \equiv -2q^{-1} \pmod n.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$(1) \iff (2)$: If $n = p$ is prime, $p \mid \binom{p}{k}$ for $1 \le k \le p - 1$ and $\binom{p}{p} = 1$. If $n \ge 4$ is composite with smallest prime factor $p$, then $\binom{n}{p} = \frac{n}{p}\prod_{j=1}^{p-1}\frac{n-j}{j}$ has $p \nmid (n-j), j$ for $1 \le j \le p - 1$, giving $v_p(\binom{n}{p}) = v_p(n) - 1$, so $n \nmid \binom{n}{p}$.
+
+$(1) \iff (3)$: Write $W_{\mathrm{full}}(q) := \bigoplus_{a=1}^{n-1} a$, so $1 + q W_{\mathrm{full}}(q) = \prod_{a=1}^{n-1}(1 + qa)$. If $n = p$ is prime, homogenizing $\prod_{a=1}^{p-1}(X + a) = X^{p-1} - 1$ in $\Fp[X]$ yields $\prod_{a=1}^{p-1}(1 + qa) \equiv 1 - q^{p-1} \pmod{p\,\Z[q]}$, hence $W_{\mathrm{full}}(q) \equiv -q^{p-2} \pmod{p\,\Z[q]}$. Conversely, comparing the top coefficient $q^{n-2}$ gives $(n-1)! \equiv -1 \pmod n$, forcing $n$ prime by Wilson's theorem (\texttt{[CITED]}).
+
+$(1) \iff (4)$: Under the bijection $\psi_q(a) = 1 + qa$ mapping $(\Z/n\Z)\setminus\{-q^{-1}\}$ onto $\{1, \dots, n-1\}$, $1 + q\bigoplus_{a \neq -q^{-1}} a \equiv (n-1)! \pmod n$, so \eqref{eq:group-wilson} holds iff $(n-1)! \equiv -1 \pmod n$, i.e.\ iff $n$ is prime. Verified exhaustively for all $2 \le n \le 100$ and all $3{,}043$ coprime pairs $(n, q)$ in \code{verify\_primes\_5d.py}.
+\end{proof}
+
+\begin{theorem}[Negative-$s$ Kummer prime sieve; \texttt{[PROVED]} + \texttt{[CITED]} + \texttt{[PROVED (computer-assisted)]}]\label{thm:kummer-sieve}
+Fix any finite non-empty set $S = \{m_1, \dots, m_k\} \subset \Z_{\ge 2}$, let $M := \lcm(S)$, and for any prime $p \nmid M$ fix a unit parameter $c_q \in \Zp^\times$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item The negative-$s$ formal group laws $F_{-m,q}^{(0)}(X, Y)$ of \cite{louderback-paper9} are simultaneously $\Zp$-integral across all $m \in S$ \textbf{if and only if} $p \equiv 1 \pmod M$ (equivalently, $p$ splits completely in $\Q(\zeta_M)$).
+  \item By Dirichlet's theorem (\texttt{[CITED]}), the surviving prime set $\Pcal_S$ is infinite with exact natural density $\delta(\Pcal_S) = 1/\varphi(M)$.
+  \item Boolean differences of the integrality indicators isolate non-$1$ residue classes (e.g.\ passing $s = -2$ while failing $s = -4$ filters precisely $p \equiv 3 \pmod 4$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Paper~9's Kummer descent theorem \cite{louderback-paper9}, $F_{-m,q}^{(0)} \in \Zp[[X, Y]]$ iff $p \equiv 1 \pmod m$ for $p \nmid m$. Simultaneous divisibility $m_i \mid (p - 1)$ for all $i$ is equivalent to $M \mid (p - 1)$, proving (i) and (iii), and Dirichlet's theorem gives (ii). Verified by exact rational FGL valuations across $13$ pairs $(m, p)$ and a full census of all $1{,}229$ primes $p \le 10{,}000$ in \code{verify\_primes\_5d.py} (e.g.\ $S = \{-3, -4, -5\}$, $M = 60$: $76/1229 = 0.06184$ vs.\ $1/\varphi(60) = 0.06250$).
+\end{proof}
+
+\begin{theorem}[Elliptic 5D CM and supersingular filtration via $P(\tau) \bmod p$; \texttt{[PROVED]} + \texttt{[CITED]} + \texttt{[PROVED (computer-assisted)]}]\label{thm:ss-filtration}
+For every prime $p \ge 5$, let $A_p \in \Fp[E_4, E_6]$ be the weight-$(p-1)$ Hasse invariant, $B_p := 12\,\partial_{p-1}(A_p) \equiv E_2 \pmod p$, and $P_p := B_p^3 - 3B_p E_4 A_p^2 + 2E_6 A_p^3 \equiv P(\tau) \pmod p$ \cite{louderback-paper9}.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Writing $p - 1 = 12\lfloor p/12 \rfloor + 4\delta_4 + 6\delta_6$ ($\delta_4 = \mathbf{1}_{p \equiv 2 \bmod 3}$, $\delta_6 = \mathbf{1}_{p \equiv 3 \bmod 4}$), Igusa's separability theorem (\texttt{[CITED]}) gives the exact supersingular count
+  \begin{equation}\label{eq:ss-count}
+    \#\SSloc(\Fpbar) = \left\lfloor\frac{p}{12}\right\rfloor + \delta_4 + \delta_6.
+  \end{equation}
+  \item For every prime $p \ge 5$, $\Delta \mid P_p$ and $P_p \equiv B_p^3 \pmod{A_p}$ force $\gcd(A_p, P_p) = 1$ in $\Fp[E_4, E_6]$, so $P(\tau) \bmod p$ never vanishes at any supersingular $j \in \Fpbar$.
+  \item Across all $44$ primes $5 \le p \le 200$ (verified by exact $\Fp[E_4, E_6]$ arithmetic in \code{verify\_primes\_5d.py}), $p = 7$ is the unique prime where $j = 3456$ is a root of $P_p/\Delta$, while $j = 3456$ is supersingular exclusively at $p \in \{71, 131\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Factor $A_p(E_4, E_6) = E_4^{\delta_4} E_6^{\delta_6}\Delta^d \widetilde{A}_p(j)$ with $d = \lfloor p/12 \rfloor$ and $\widetilde{A}_p$ square-free with $\widetilde{A}_p(0), \widetilde{A}_p(1728) \neq 0$ (\texttt{[CITED]}, \cite{serre1973,swinnertondyer1973}), yielding \eqref{eq:ss-count}; combining with Paper~9's mod-$p$ cusp theorem \cite{louderback-paper9} gives $\gcd(A_p, P_p) = 1$. Exhaustive $\Fp$-Gaussian elimination and polynomial GCD checks for all $44$ primes $5 \le p \le 200$ establish (iii).
+\end{proof}
+
+\subsection{Primorial Borel-\texorpdfstring{$k$}{k} gap-skipping, Mertens prime fold, and \texorpdfstring{$r_\zeta, r_{\li}$}{r\_zeta, r\_li}}
+
+We now place prime-theoretic sequences on Paper~10's three-tier measured-growth ruler $\Rcal(f) = (r_{\mathrm{macro}}, s_{\mathrm{scale}}, q_{\mathrm{micro}})$ \cite{louderback-paper10} and Paper~12's iterated Borel--EGF ladder $F_a^{(k)}(y) := \sum_{n=0}^{\infty} a_n y^n/(n!)^k$ with critical convergence rank $q_{\max}^{(k)}(a) = (1 + \tau_k(a))^{-1}$, $\tau_k(a) := \limsup_{n\to\infty}(|a_n|/(n!)^{k-1})^{1/n}$ \cite{louderback-paper12}.
+
+\begin{theorem}[Primorial permanent overtake, Borel-$k$ gap-skipping $(0, 0, 1)$, reciprocal duality, and Mertens prime fold; \texttt{[PROVED]} + \texttt{[CITED]} + \texttt{[NULL]} + \texttt{[NUMERICAL]}]\label{thm:prime-growth-atlas}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Mirror defects of $\pi(n), \li(x), p_n$.} Both $\pi(n) \sim n/\ln n$ and $p_n \sim n\ln n$ sit on the Stolarsky phase boundary ($r_{\mathrm{macro}} = 0$, $q_{\max} = \frac{1}{2}$, $q_{\mathrm{base}}^{(0)} \to 0^\mp$) with mirror elasticities $\Ecal_1(p; n) = 1 + (\ln n)^{-1} + O(\ln\ln n/(\ln n)^2)$ and
+  \begin{equation}\label{eq:li-elasticity}
+    \Ecal_1(\li; x) = \frac{x/\ln x}{\li(x)} \sim 1 - \sum_{k=1}^{\infty} \frac{I_k}{(\ln x)^k},
+  \end{equation}
+  where $I_k = 1, 1, 3, 13, 71, 461, \dots$ are the indecomposable permutation numbers inverting $\sum_{k=0}^{\infty} k!\,u^k$.
+
+  \item \emph{Primorial $p_n\# = \prod_{k=1}^n p_k$: permanent overtake at $n_* = 13$ and Borel-$k$ gap-skipping $(0, 0, 1)$.}
+  \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item Although $p_n\# < n^n$ on $4 \le n \le 12$, $p_n\#$ \textbf{permanently overtakes $n^n$ at $n_* = 13$} ($p_{13} = 41$, $\ln(p_{13}\#) \approx 33.3489 > 33.3443 \approx 13\ln 13$), pushing its $s = -1$ Stirling parameter $q_{p\#}^{(-1)}(n) \sim (\ln n)/e \to +\infty$ strictly past $q_{\mathrm{micro}} = 1$ (\texttt{[NULL]} for any interior $s = -1$ rank).
+    \item On the Borel-$k$ ladder, $R_{F^{(1)}} = 0$ ($q_{\max}^{(1)} = 0$), $F_{p\#}^{(2)}$ is entire of order $\rho = 1$ and infinite type $\tau_2 = +\infty$ ($q_{\max}^{(2)} = 0$), and $F_{p\#}^{(3)}$ is entire of order $\rho = \frac{1}{2}$ and zero type $\tau_3 = 0$ ($q_{\max}^{(3)} = 1$). Thus $p_n\#$ has the exact gap-skipping signature
+    \begin{equation}\label{eq:primorial-gap}
+      \bigl(q_{\max}^{(1)},\; q_{\max}^{(2)},\; q_{\max}^{(3)}\bigr)(p_n\#) = (0,\; 0,\; 1),
+    \end{equation}
+    skipping the open interval $(0, 1)$ at every integer Borel level $k \ge 1$ (contrasted with $n! : (0, \frac{1}{2}, 1)$ and $n^n : (0, \frac{1}{1+e}, 1)$).
+  \end{itemize}
+
+  \item \emph{Cutoff primorial reciprocal duality.} Both $e^{\vartheta(n)} = \prod_{p \le n} p$ and $\lcm(1, \dots, n) = e^{\psi(n)}$ have exponential type $\tau = e$, placing them at
+  \begin{equation}\label{eq:cutoff-dual}
+    q_{\max}\bigl(e^{\vartheta(n)}\bigr) = q_{\max}\bigl(\lcm(1,\dots,n)\bigr) = \frac{1}{1 + e}, \qquad \alpha(q_{\max}) = e = \frac{1}{q_\Gamma(-1)},
+  \end{equation}
+  dual to Paper~10's Stirling--Gamma rank $q_\Gamma(-1) = e^{-1}$ \cite{louderback-paper10}.
+
+  \item \emph{Mertens sum and Genus-$1$ prime fold.} On the Kneser super-logarithm ladder, $H_n = \ln n + \gamma + O(n^{-1})$ sits on $r_{\mathrm{macro}} = -1$ and $M(n) = \sum_{p \le n} p^{-1} = \ln\ln n + M_0 + O((\ln n)^{-1})$ sits on $r_{\mathrm{macro}} = -2$. Furthermore, the exponential Mertens--Euler defect is literally the Genus-$1$ Weierstrass $A_{-1,q}^{\mathrm{zero}}$-fold of the primes at $x = 1$:
+  \begin{equation}\label{eq:mertens-fold}
+    e^{M_0 - \gamma} = \prod_{p}\left(1 - \frac{1}{p}\right)e^{1/p} = 1 + q\bigoplus_{p}{}_{\!(-1,q)} u_{q,1}(1; p) = 0.729264744257\ldots
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Substituting $\li(x) \sim \frac{x}{\ln x}\sum_{k=0}^{\infty} k!(\ln x)^{-k}$ into $\Ecal_1(\li; x) = \frac{x/\ln x}{\li(x)}$ inverts the formal series $\sum k!\,u^k$, giving \eqref{eq:li-elasticity}.
+
+(ii) By the Prime Number Theorem and Cipolla's expansion (\texttt{[CITED]}), $\ln(p_n\#) = \vartheta(p_n) = n\ln n + n\ln\ln n - n + O(n\ln\ln n/\ln n)$, whence $(p_n\#/n!)^{1/n} \sim \ln n \to \infty$ and $(p_n\#/(n!)^2)^{1/n} \sim e(\ln n)/n \to 0$. Direct verification for $1 \le n \le 2000$ confirms $p_n\# \le n^n \iff 4 \le n \le 12$, while for $n > 2000$ the explicit Rosser--Schoenfeld bounds $\vartheta(x) > x - \frac{x}{2\ln x}$ ($x \ge 563$) and $p_n > n(\ln n + \ln\ln n - 1)$ \cite{rosserschoenfeld1962} (\texttt{[CITED]}) give $\vartheta(p_n) > n(\ln n + \ln\ln n - 1)(1 - \frac{1}{2\ln p_n}) > n\ln n$ unconditionally (as $\ln\ln 2000 - 1 > 1.02 > 0.50$), proving permanent overtake at $n_* = 13$. Computing order $\rho$ and type $\tau_k$ of $c_n^{(k)} = p_n\#/(n!)^k$ gives $R_{F^{(1)}} = 0$; at $k = 2$, $\rho = \lim \frac{n\ln n}{n\ln n - n\ln\ln n - n} = 1$ and $\tau_2 = \lim \ln n = \infty$; at $k = 3$, $\rho = \frac{1}{2}$ and $\tau_3 = 0$, proving \eqref{eq:primorial-gap}.
+
+(iii)--(iv) PNT gives $\vartheta(n) \sim \psi(n) \sim n \implies \tau = e$ and \eqref{eq:cutoff-dual}. From $\slog_e(\ln x) = \slog_e(x) - 1$, $H_n$ and $M(n)$ occupy $r_{\mathrm{macro}} = -1, -2$, and Mertens' second theorem $M_0 - \gamma = \sum_p (\ln(1 - 1/p) + 1/p) = \sum_p \ln(1 + q u_{q,1}(1; p))$ exponentiates directly to \eqref{eq:mertens-fold}. Numerical tests in \code{verify\_primes\_5d.py} confirm $F_{p\#}^{(3)}$ convergence to $2.41 \times 10^{-53}$ at $q = 0.70$ alongside $F_{p\#}^{(2)}$ blowup to $9.43 \times 10^{50}$.
+\end{proof}
+
+Applying Paper~10's Strip-1 rank profile $r_f(x) = 1 + \frac{a + b - f(x)}{(a + b - f(x)) + \ln(f(x)/(ab))}$ \cite{louderback-paper10} at the universal base $(a, b) = (\frac{1}{2}, c_0)$ centered at $x_0 = 2$ ($r_f(2) = 1 + (1 + 2\ln 2)^{-1} \approx 1.419060$, poles $f_\pm(\frac{1}{2}, c_0) = -\W_{-1/0}(-\frac{1}{2}c_0 e^{-(\frac{1}{2}+c_0)})$) yields the prime-theoretic rank profiles $r_\zeta$ and $r_{\li}$.
+
+\begin{theorem}[5D analytic rank profiles $r_\zeta(x)$ and $r_{\li}(x)$; \texttt{[PROVED]} + \texttt{[NUMERICAL]}]\label{thm:zeta-li-rank}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Riemann zeta profile $r_\zeta(x)$ on $(1, \infty)$ ($c_0 = \zeta(2) = \pi^2/6$).} Here $f_- \approx 0.107185 < 1 < \zeta(2) < f_+ \approx 3.629467$. Thus $r_\zeta(x)$ never hits $f_-$ on $(1, \infty)$, increases monotonically on $(x_*, \infty)$ to the finite Strip-1 ceiling $r_\zeta(\infty) = 1.8541855740\ldots \in (1, 2)$, and hits a unique real simple pole at
+  \begin{equation}\label{eq:rzeta-pole}
+    x_* = 1.33016934164504463825\ldots \in (1, 2) \qquad \bigl(\zeta(x_*) = f_+(\tfrac{1}{2}, \zeta(2))\bigr),
+  \end{equation}
+  fixing exact Taylor convergence radius $R_{r_\zeta} = 2 - x_* \approx 0.669831 < 1$ strictly inside the zeta-pole disk. Across $x_*$, $r_\zeta(x)$ rebounds to the multiplicative rung $r = 2^+$ with exact boundary law
+  \begin{equation}\label{eq:rzeta-rebound}
+    r_\zeta(1 + \varepsilon) = 2 + \varepsilon\!\left(\ln\frac{1}{\varepsilon} - \ln\frac{\pi^2}{12}\right) + O(\varepsilon^2\ln^2\varepsilon) \longrightarrow 2^+ \qquad (\varepsilon \to 0^+).
+  \end{equation}
+  \item \emph{Logarithmic integral profile $r_{\li}(x)$ on $(\mu, \infty)$ ($c_0 = \li(2) \approx 1.045164$, Soldner's zero $\mu \approx 1.451369$).} Because $\li : (\mu, \infty) \xrightarrow{\sim} (0, \infty)$ is bijective, $r_{\li}(x)$ hits both real Lambert-$\W$ poles: $x_-^{\li} = 1.5005748159\ldots \in (\mu, 2)$ (fixing $R_{r_{\li}} = 2 - x_-^{\li} \approx 0.499425$) and $x_+^{\li} = 4.6703301966\ldots > 2$, staying inside Strip~1 on $(1.683616\ldots, 2.390822\ldots)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\zeta : (1, \infty) \to (1, \infty)$ is strictly decreasing and bijective and $f_- < 1 < \zeta(2) < f_+$, the rank denominator vanishes uniquely at $x_* \in (1, 2)$ solving $\zeta(x_*) = f_+$. Substituting $\zeta(1 + \varepsilon) = \varepsilon^{-1} + \gamma + O(\varepsilon)$ into $r_\zeta = 2 - \frac{\ln(\zeta/(ab))}{(a+b-\zeta) + \ln(\zeta/(ab))}$ yields \eqref{eq:rzeta-rebound}. The identical monotonicity argument on $\li : (\mu, \infty) \xrightarrow{\sim} (0, \infty)$ proves (ii). In \code{verify\_primes\_5d.py} (80~dps), degree-$40$ Taylor ratios match $2 - x_*$ to $5.35 \times 10^{-11}$, forward reconstruction holds to $< 10^{-70}$, and degree-$70$ Taylor ratios match $2 - x_-^{\li}$ to $1.38 \times 10^{-6}$.
+\end{proof}

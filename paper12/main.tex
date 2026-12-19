@@ -1,0 +1,213 @@
+% !TEX program = pdflatex
+% !TEX encoding = ASCII
+%
+% Paper 12: Universal Function Encodings, Boolean Circuits, Iterated
+% Combinatorial Growth, and Algebraic Complexity on the 5D Master Space
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; do not redefine in section files) ----------
+% -- inherited from Papers 1-10 (house style) --
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Rnn}{\mathbb{R}_{\ge 0}}
+\newcommand{\Phiq}{\Phi_q}
+\newcommand{\Aq}{A_q}
+\newcommand{\Mq}{M_q}
+\newcommand{\Tq}{T_q}
+\newcommand{\W}{W}
+\newcommand{\Om}{\Omega}
+\newcommand{\lociA}{\mathcal{L}_1}
+\newcommand{\lociB}{\mathcal{L}_2}
+\newcommand{\loci}{\mathcal{L}}
+\newcommand{\Phis}{\Phi_s}
+\newcommand{\Phisq}{\Phi_{s,q}}
+\newcommand{\As}{A_s}
+\newcommand{\Ms}{M_s}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+\newcommand{\affone}{\mathfrak{aff}(1)}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\Dbb}{\mathbb{D}}
+\newcommand{\Hbb}{\mathbb{H}}
+\newcommand{\Obb}{\mathbb{O}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Sbb}{\mathbb{S}}
+\newcommand{\Tbb}{\mathbb{T}}
+\newcommand{\Jbb}{\mathbb{J}}
+\newcommand{\Fbb}{\mathbb{F}}
+\newcommand{\Ftwo}{\mathbb{F}_2}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Ncal}{\mathcal{N}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Vcal}{\mathcal{V}}
+\newcommand{\Mfive}{\mathcal{M}_5}
+\newcommand{\Msixmod}{\mathcal{M}_6^{\mathrm{mod}}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Bern}{\mathrm{Bern}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\BR}{\operatorname{BR}}
+\newcommand{\slog}{\operatorname{slog}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\slalg}{\mathfrak{sl}}
+\newcommand{\soalg}{\mathfrak{so}}
+\newcommand{\bi}{\mathbf{i}}
+\newcommand{\bj}{\mathbf{j}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\bc}{\mathbf{c}}
+
+% -- new in Paper 12 --
+\newcommand{\ep}[1]{\textup{[#1]}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\PV}{\operatorname{PV}}
+\newcommand{\Si}{\operatorname{Si}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\BV}{\mathrm{BV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\dc}{\operatorname{dc}}
+\newcommand{\bdc}{\overline{\operatorname{dc}}}
+\newcommand{\perm}{\operatorname{perm}}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Thr}{\mathrm{Thr}}
+\newcommand{\Parity}{\mathrm{Parity}}
+\newcommand{\Maj}{\mathrm{Majority}}
+\newcommand{\OR}{\mathrm{OR}}
+\newcommand{\AND}{\mathrm{AND}}
+\newcommand{\XOR}{\mathrm{XOR}}
+\newcommand{\NAND}{\mathrm{NAND}}
+\newcommand{\NOR}{\mathrm{NOR}}
+\newcommand{\XNOR}{\mathrm{XNOR}}
+\newcommand{\Imp}{\mathrm{Imp}}
+\newcommand{\Bfun}{\mathrm{B}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\gLR}{\mathfrak{g}_{\mathrm{LR}}}
+\newcommand{\gfull}{\mathfrak{g}_{\mathrm{full}}}
+\newcommand{\Ktriv}{\mathcal{K}_{\mathrm{triv}}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Pcls}{\mathrm{P}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\QP}{\mathrm{QP}}
+\newcommand{\SUBEXP}{\mathrm{SUBEXP}}
+\newcommand{\EXP}{\mathrm{EXP}}
+\newcommand{\VP}{\mathrm{VP}}
+\newcommand{\VNP}{\mathrm{VNP}}
+\newcommand{\VBP}{\mathrm{VBP}}
+\newcommand{\ACz}{\mathrm{AC}^0}
+\newcommand{\MOD}{\mathrm{MOD}}
+\newcommand{\pspec}{p_{\mathrm{spec}}}
+\newcommand{\qmax}{q_{\max}}
+\newcommand{\qTier}{q_{\mathrm{Tier1}}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\begin{document}
+
+\title[Universal encodings, Boolean circuits, growth, and complexity]{Universal Function Encodings, Boolean Circuits, Iterated Combinatorial Growth, and Algebraic Complexity on the 5D Master Space}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+% MSC 2020:
+% Primary 39B22 (functional equations for real functions);
+% Secondary 68Q17 (computational difficulty of problems), 68Q06 (networks and circuits),
+% 06E30 (Boolean functions), 41A30 (approximation by other special function classes),
+% 46F05 (distributions), 05A16 (asymptotic enumeration), 15A15 (determinants, permanents),
+% 33B15 (Gamma, beta, polygamma functions).
+\subjclass[2020]{Primary 39B22; Secondary 68Q17, 68Q06, 06E30, 41A30, 46F05, 05A16, 15A15, 33B15}
+\keywords{5D elliptic master space, polynomial encoding unification, Borel Lax flow, polynomiality mirror duality, universal function encoding, Weierstrass fractal, meromorphic compression, Wiener algebra, zero-activation ridge networks, Schwartz distributions, Boolean circuits, Sugeno--Weber t-norms, Algebraic Branching Programs, Russo--Margulis influence, Shapley--Shubik power index, Bonami--Beckner Mobius rank flow, ETH phase boundary, Barnes G-function, determinant-permanent deformation, Eisenstein DFT revival, complexity barriers}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/intro}
+
+\part*{Part I. Continuous Unification and Universal Function Encoding}
+\addcontentsline{toc}{part}{Part I. Continuous Unification and Universal Function Encoding}
+\input{sections/poly_unification}
+\input{sections/universal_encoding}
+
+\part*{Part II. Boolean Circuits, Iterated Combinatorial Growth, and Algebraic Complexity}
+\addcontentsline{toc}{part}{Part II. Boolean Circuits, Iterated Combinatorial Growth, and Algebraic Complexity}
+\input{sections/boolean_circuits}
+\input{sections/iterated_boolean_combinatorics}
+\input{sections/iterated_growth_complexity}
+\input{sections/det_perm_barriers}
+\input{sections/verification_open}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

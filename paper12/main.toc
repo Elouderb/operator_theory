@@ -1,0 +1,34 @@
+\contentsline {section}{\tocsection {}{1}{Introduction}}{4}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{Completing the twelve-paper program on the 5D master space}}{4}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Standing 5D conventions and epistemic provenance discipline}}{5}{subsection.1.2}%
+\contentsline {part}{\tocpart {Part}{}{Part I. Continuous Unification and Universal Function Encoding}}{6}{section*.2}%
+\contentsline {part}{Part I. Continuous Unification and Universal Function Encoding}{6}{section*.2}%
+\contentsline {section}{\tocsection {}{2}{Continuous unification of the four polynomial encodings and the $s = \pm 1$ mirror wall}}{6}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{Exact $\varepsilon $-homotopy inside E1 and the spectral--Vieta bridge E1 $\leftrightarrow $ E2}}{6}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{Global $C^\omega $ $(s, \gamma )$-homotopy of E3 and affine Box--Cox $s = -1$ collapse}}{8}{subsection.2.2}%
+\contentsline {subsection}{\tocsubsection {}{2.3}{Borel Lax flow of E4 and the $s = -1 \leftrightarrow s = +1$ Polynomiality Mirror Wall}}{10}{subsection.2.3}%
+\contentsline {section}{\tocsection {}{3}{Universal function encodings: global diffeomorphisms, meromorphic compression, harmonic analysis, neural universality, and distributions}}{12}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{Global $s = -1$ isometry and pole-free $s = +1$ diffeomorphisms}}{13}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{Meromorphic compression and $\ell ^2(\mathbb {Z})$ Wiener harmonic analysis}}{14}{subsection.3.2}%
+\contentsline {subsection}{\tocsubsection {}{3.3}{Multivariate $C(K)$ universality, rational derivative transport, and Schwartz distributions}}{17}{subsection.3.3}%
+\contentsline {part}{\tocpart {Part}{}{Part II. Boolean Circuits, Iterated Combinatorial Growth, and Algebraic Complexity}}{19}{section*.3}%
+\contentsline {part}{Part II. Boolean Circuits, Iterated Combinatorial Growth, and Algebraic Complexity}{19}{section*.3}%
+\contentsline {section}{\tocsection {}{4}{5D Boolean algebra, formula-to-nilpotent-rank compilation, and reliability rank profiles}}{19}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Exact $s = -1$ Boolean gates, De Morgan/Sugeno--Weber duality, Schaefer Fourier flow, and tropical limits}}{19}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{Exact compilation of ABPs, DAGs, and Boolean formulas into nilpotent matrix-rank}}{21}{subsection.4.2}%
+\contentsline {subsection}{\tocsubsection {}{4.3}{5D reliability rank profiles, Russo--Margulis velocity, and the $S_n$-histogram obstruction}}{22}{subsection.4.3}%
+\contentsline {section}{\tocsection {}{5}{Iterated calculus on Boolean circuits, threshold gates, and the Bonami--Beckner M\"obius rank flow}}{24}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{Triple $D^m p_C$ influence law, universal self-dual curvature, and the Shapley--Shubik Hankel sandwich}}{24}{subsection.5.1}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{Threshold gates from $\partial _q^m F_{n,q}$, Stirling--M\"obius duality, and the Bonami--Beckner M\"obius rank flow}}{26}{subsection.5.2}%
+\contentsline {section}{\tocsection {}{6}{Iterated measured-growth calculus and the combinatorial complexity atlas}}{28}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{The $\Psi ^{(m)}_{1,q}$ ETH phase-transition theorem, eigenfunction kernel, and Borel--EGF ladder}}{28}{subsection.6.1}%
+\contentsline {subsection}{\tocsubsection {}{6.2}{Iterated calculus on the negative-$s$ growth ruler}}{30}{subsection.6.2}%
+\contentsline {subsection}{\tocsubsection {}{6.3}{Unified quantitative complexity atlas: canonical benchmarks and eight enumerative circuit classes}}{31}{subsection.6.3}%
+\contentsline {section}{\tocsection {}{7}{Continuous $\det _n \leadsto \operatorname {perm}_n$ deformation, $n = 3$ Eisenstein DFT revival, and the four-barrier complexity audit}}{33}{section.7}%
+\contentsline {subsection}{\tocsubsection {}{7.1}{$q$-Exterior algebra, isolated $\det _n$ symmetry spike, and the $n = 3$ Eisenstein DFT revival}}{33}{subsection.7.1}%
+\contentsline {subsection}{\tocsubsection {}{7.2}{Universal Mignon--Ressayre Hessians, Grenet matrices, and exponential monotone ABP lower bounds}}{35}{subsection.7.2}%
+\contentsline {subsection}{\tocsubsection {}{7.3}{The Four-Barrier Complexity Audit and three barrier-free regimes}}{36}{subsection.7.3}%
+\contentsline {section}{\tocsection {}{8}{Verification ledger and open problems}}{38}{section.8}%
+\contentsline {subsection}{\tocsubsection {}{8.1}{Consolidated verification ledger}}{38}{subsection.8.1}%
+\contentsline {subsection}{\tocsubsection {}{8.2}{Consolidated open problems}}{38}{subsection.8.2}%
+\contentsline {section}{\tocsection {}{}{References}}{39}{section*.4}%

@@ -1,0 +1,145 @@
+\section{Dual, hyperdual, and complex-dual numbers on 5D and universal \texorpdfstring{$\Abb_\kappa$}{A\_kappa} contraction}\label{sec:dual-numbers}
+
+While Paper~8 lifted individual ranks to dual numbers $\Dbb = \R[\varepsilon]/(\varepsilon^2)$ \cite{louderback-paper8} and Paper~10 used fixed-parameter truncated jet algebras $\Jbb_d$ \cite{louderback-paper10}, we now lift \textbf{all five collapsed coordinates} $(\tilde{s}, \tilde{u}, \tilde{r}, \tilde{a}, \tilde{b})$ simultaneously (together with the modular parameter $\tilde{\tau} = \tau + \varepsilon\dot{\tau}$ on $\Msixmod$) into $\Dbb$, hyperduals $\Dbb^{\otimes 2}, \Dbb^{\otimes 3}$, complex-duals $\C[\varepsilon]/(\varepsilon^2)$, and the generalized-complex contraction family $\Abb_\kappa = \R[j]/(j^2 = \kappa)$.
+
+\subsection{Tangent-bundle realization \texorpdfstring{$\Mfive(\Dbb) \cong T\Mfive$}{M5(D) = TM5}, five-channel AD, and Martinet seam discontinuity}
+
+By the universal property of the Weil tangent functor $T = (-)(\Dbb)$ \cite{kolarmichorslovak1993} (\texttt{[CITED]}), lifting all five coordinates to $\tilde{z} = z + \varepsilon\dot{z} \in \Dbb^5 \cong T\R^5$ lifts every $C^1$ generator on an open strip $r \in (n, n+1)$ ($q = r - n$) via $\Phi_{\tilde{s}, \tilde{q}}(\tilde{x}) = \Phi_{s,q}(x) + \varepsilon(\Phi'_{s,q}(x)\dot{x} + \partial_q\Phi_{s,q}(x)\dot{r} + \partial_s\Phi_{s,q}(x)\dot{s})$. Recall the tilted Bernoulli probability $p_{s,q}(w) := q w^s / ((1-q) + q w^s)$ and binary Kullback--Leibler divergence $\DKL(\Bern(p) \| \Bern(q))$.
+
+\begin{theorem}[5-channel dual transport, KL-divergence $\dot{s}$-channel, and Martinet seam discontinuity; \texttt{[PROVED]} + \texttt{[PROVED (computer-assisted)]} + \texttt{[NUMERICAL]} + \texttt{[NULL]}]\label{thm:dual-transport}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Exact 5-channel Strip-1 and Strip-2 transport.} Whenever $\Phi'_{s,q}(u) \neq 0$, the dual Strip-1 equation $\Phi_{\tilde{s}, \tilde{r}-1}(\tilde{u}) = \Phi_{\tilde{s}, \tilde{r}-1}(\tilde{a}) + \Phi_{\tilde{s}, \tilde{r}-1}(\tilde{b})$ and Strip-2 equation $\Phi_{\tilde{s}, \tilde{r}-2}(\tilde{u}) = \tilde{b}\Phi_{\tilde{s}, \tilde{r}-2}(\tilde{a})$ admit unique solutions $\tilde{u} = u + \varepsilon\dot{u}$ with
+  \begin{align}
+    \dot{u}_{\mathrm{S1}} &= \frac{\Phi'(a)\dot{a} + \Phi'(b)\dot{b} + \Delta_q^{(1)}\Phi\,\dot{r} + \Delta_s^{(1)}\Phi\,\dot{s}}{\Phi'_{s,q}(u)}, \label{eq:dual-s1} \\
+    \dot{u}_{\mathrm{S2}} &= \frac{b\Phi'(a)\dot{a} + \Phi(a)\dot{b} + (b\partial_q\Phi(a) - \partial_q\Phi(u))\dot{r} + (b\partial_s\Phi(a) - \partial_s\Phi(u))\dot{s}}{\Phi'_{s,q}(u)}, \label{eq:dual-s2}
+  \end{align}
+  where $\Delta_\bullet^{(1)}\Phi := \partial_\bullet\Phi(a) + \partial_\bullet\Phi(b) - \partial_\bullet\Phi(u)$, and functorially on Strip~0 (recovering softmax weights $\frac{e^{a/h^*}}{e^{a/h^*}+e^{b/h^*}}$ at $r = 0$) and Strip~3.
+  \item \emph{KL-divergence $\dot{s}$-channel.} For all $(s, q, w) \in \R \times (0, 1) \times \Rpos$, $\partial_s\ln F_{s,q}(w) = \frac{\DKL(\Bern(p_{s,q}(w)) \| \Bern(q))}{s^2} \ge 0$ (extending smoothly to $\frac{1}{2}q(1-q)(\ln w)^2$ at $s = 0$), so in canonical gauge the $\dot{s}$-channel is the exact integrated KL-divergence $\partial_s\Phi_{s,q}^{\mathrm{can}}(x) = \int_1^x \Phi'_{s,q}(t)\frac{\DKL(\Bern(p_{s,q}(t^{-1})) \| \Bern(q))}{s^2}\,dt$.
+  \item \emph{Discontinuous tangent bundle across $\{r \in \Z\}$ (\texttt{[NULL]}).} Across integer-rung Martinet seams $\{r = m \in \Z\}$, $\Hcal_4(\Dbb)$ suffers the exact dual jump $\Delta\dot{u}|_{r=m} = \dot{r}(R_s^{(m)} - L_s^{(m)})$. At $r = 3, a = 1, b = n \ge 2$, Paper~8's Left-Identity Obstruction \cite{louderback-paper8} yields the $s$-independent jump
+  \begin{equation}\label{eq:dual-r3-jump}
+    \tilde{u}(3^-) = 1 - \varepsilon(n - 1)\dot{r} \;\neq\; 1 + 0\varepsilon = \tilde{u}(3^+) \qquad (\forall\, s \in \R,\; \dot{r} \neq 0).
+  \end{equation}
+  Replacing $\{r\}$ by a smooth clock $\sigma_k(\{r\})$ ($k \ge 2$, e.g.\ $\sigma_2(t) = \sin^2(\frac{\pi}{2}t)$) glues $\widetilde{\Hcal}_4(\Dbb)$ continuously while pushing the discontinuity into $\Dbb^{\otimes k}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding $\Phi_{\tilde{s},\tilde{q}}(\tilde{u}) = \Phi_{\tilde{s},\tilde{q}}(\tilde{a}) + \Phi_{\tilde{s},\tilde{q}}(\tilde{b})$ and $\tilde{b}\Phi_{\tilde{s},\tilde{q}}(\tilde{a})$ modulo $\varepsilon^2 = 0$ yields \eqref{eq:dual-s1}--\eqref{eq:dual-s2}. Writing $Z = (1-q) + qw^s$ and $p = qw^s/Z$, direct differentiation gives $\partial_s(\frac{1}{s}\ln Z) = \frac{sp\ln w - \ln Z}{s^2} = \frac{\DKL(\Bern(p) \| \Bern(q))}{s^2}$. One-sided limits $r \to m^\pm$ in \eqref{eq:dual-s1}--\eqref{eq:dual-s2} give \eqref{eq:dual-r3-jump} from $L_s^{(3)}(1, n) = -(n-1)$ and $R_s^{(3)}(1, n) = 0$. Verified across $s \in \{-1, 0, \frac{1}{2}, +1\}$ to $10^{-47}$--$10^{-62}$ in \code{verify\_dual\_numbers\_5d.py}.
+\end{proof}
+
+\subsection{Dual degeneracy \texorpdfstring{$T\lociA$}{TL1}, frozen-real \texorpdfstring{$(2,2)$}{(2,2)} drift, and Galilean dual sphere \texorpdfstring{$TS^4$}{TS4}}
+
+\begin{theorem}[Dual degeneracy $\lociA(\Dbb) = T\lociA$, frozen-real $(2,2)$ drift, and zero-divisor rank fiber; \texttt{[PROVED]} + \texttt{[PROVED (computer-assisted)]} + \texttt{[NULL]}]\label{thm:dual-l1}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Dual degeneracy.} $\lociA(\Dbb) = \{(\tilde{a}, \tilde{b}) \in \Dbb^2 : \tilde{a} + \tilde{b} = \tilde{a}\tilde{b}\} = T\lociA$; at $s = 1$, $A_{1,q}(\tilde{a}, \tilde{b})$ is $q$-independent iff $(\tilde{a}, \tilde{b}) \in T\lociA$.
+  \item \emph{Frozen-real off-$T\lociA$ dual drift.} For $(a, b) \in \lociA$ ($a, b > 1$) and any $(\dot{a}, \dot{b}) \in \R^2$, the real part of $A_{1,q}(\tilde{a}, \tilde{b})$ stays frozen at $a + b = ab$ while the $\varepsilon$-part sweeps via
+  \begin{equation}\label{eq:dual-l1-drift}
+    A_{1,q}(a + \varepsilon\dot{a}, b + \varepsilon\dot{b}) = (a + b) + \varepsilon\!\left[(\dot{a} + \dot{b}) + \frac{q((b-1)\dot{a} + (a-1)\dot{b})}{(1-q)ab + q}\right].
+  \end{equation}
+  At $(2, 2)$, $A_{1,q}(2 + \varepsilon\dot{a}, 2 + \varepsilon\dot{b}) = 4 + \varepsilon\frac{4 - 2q}{4 - 3q}(\dot{a} + \dot{b})$. For $s \neq 1$, canonical gauge bows away from $4$ (\texttt{[NULL]}), while the unique $(2,2)$-frozen gauge $C_{s,q}^{\mathrm{frz}} := \int_2^4 \Phi'_{s,q} - \int_1^2 \Phi'_{s,q}$ freezes $A_{s,q}^{\mathrm{frz}}(2, 2) \equiv 4$ for all $s \in \R$ with dual drift $\frac{\Phi'_{s,q}(2)}{\Phi'_{s,q}(4)}(\dot{a} + \dot{b})$ (e.g.\ $2^q(\dot{a}+\dot{b})$ at $s = 0$, $\frac{1+3q}{1+q}(\dot{a}+\dot{b})$ at $s = -1$).
+  \item \emph{Zero-divisor rank-inversion fiber (\texttt{[NULL]}).} Solving $A_{1,\tilde{q}}(\tilde{a}, \tilde{b}) = \tilde{y}$ on $\lociA$ collapses $\tilde{q}\tilde{D} = \tilde{N}$ into the nilpotent ideal $(\varepsilon)$ so $\dot{q}$ drops out identically: off $T\lociA$, $q_0 \in (0, 1)$ is uniquely recovered while $\dot{q} \in \R$ forms a free $1$-parameter nilpotent fiber; on $T\lociA$, either the entire $2$-parameter strip $[0, 1] + \varepsilon\R$ solves ($\dot{y} = \dot{a}+\dot{b}$) or no solution exists.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding $(a + \varepsilon\dot{a}) + (b + \varepsilon\dot{b}) = (a + \varepsilon\dot{a})(b + \varepsilon\dot{b})$ gives (i). Evaluating \eqref{eq:dual-s1} on $\lociA$ with $\dot{s} = \dot{r} = 0$ gives \eqref{eq:dual-l1-drift} and the $(2,2)$-frozen formula. For (iii), $D_0 = N_0 = 0$ on $\lociA$ makes $(q_0 + \varepsilon\dot{q})(\varepsilon D_1) = \varepsilon(q_0 D_1) = \varepsilon N_1$ independent of $\dot{q}$, yielding the exact dichotomy.
+\end{proof}
+
+\begin{theorem}[Dual unit sphere $S^4(\Dbb) \cong TS^4$, Galilean contact cylinder, and 6D symplectic subbundle; \texttt{[PROVED]} + \texttt{[NUMERICAL]}]\label{thm:dual-sphere}
+On $\Dbb^5 = \{x + \varepsilon\dot{x}\}$ with $\alpha_0 := \sum_{j=1}^5 (x_j d\dot{x}_j - \dot{x}_j dx_j)$ and parabolic phase group $P_1 = \{1 + \varepsilon\theta\}$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item The algebraic dual unit sphere $S^4(\Dbb) := \{\sum \tilde{x}_j^2 = 1\} = \{\|x\|^2 = 1, x\cdot\dot{x} = 0\} \cong TS^4$ is $8$-dimensional symplectic with Liouville $1$-form $\lambda = \sum x_j d\dot{x}_j = \frac{1}{2}\alpha_0|_{TS^4}$ and $d\lambda = \omega_{\mathrm{can}}$.
+  \item The conjugate-norm cylinder $S^4_{\mathrm{cyl}}(\Dbb) = \{\|x\|^2 = 1\} = S^4 \times \R^5$ is a $9$D Galilean contact manifold with $\alpha_0 = d\theta + 2\lambda$ ($\theta := x\cdot\dot{x}$) and vertical parabolic Reeb field $R_0 = x\cdot\partial_{\dot{x}}$, whose Reeb quotient $(S^4 \times \R^5)/P_1$ is canonically $S^4(\Dbb) \cong TS^4$.
+  \item Intersecting with $\Mfive(\Dbb) = T\Mfive^{\R}$ (where $\|\nabla G_1\|^2 - (E_{\R} G_1)^2 > 0$) yields the $7$D Galilean contact manifold $\Sigma_7^{(0)} = \Mfive(\Dbb) \cap (S^4 \times \R^5)$ with vertical Reeb field
+  \begin{equation}\label{eq:galilean-reeb}
+    R_{\Sigma_7^{(0)}}(x, \dot{x}) = \frac{\|\nabla G_1(x)\|^2}{\|\nabla G_1(x)\|^2 - (E_{\R} G_1(x))^2}\!\left(x - \frac{E_{\R} G_1(x)}{\|\nabla G_1(x)\|^2}\nabla G_1(x)\right)\!\cdot\partial_{\dot{x}},
+  \end{equation}
+  and intersecting with $S^4(\Dbb)$ yields the $6$D symplectic tangent subbundle $T(\Mfive^{\R} \cap S^4) \subset TS^4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Equating primal and $\varepsilon$-parts of $\sum \tilde{x}_j^2 = 1$ gives $TS^4$ and $\sum x_j d\dot{x}_j = -\sum \dot{x}_j dx_j$. Setting $\dot{x} = \dot{x}_\perp + \theta x$ gives $\alpha_0 = d\theta + 2\lambda$ directly. For \eqref{eq:galilean-reeb}, $R$ annihilates $\|x\|^2 - 1$, $G_1(x)$, and $\nabla G_1\cdot\dot{x}$, while $\alpha_0(R) = 1$ and $\iota_R d\alpha_0 = -2v\cdot dx \equiv 0$ on $T\Sigma_7^{(0)}$.
+\end{proof}
+
+\subsection{Modular-dual lifts, nilpotent Whitney cusp criteria, and hyperdual extraction}
+
+\begin{theorem}[Modular-dual Ramanujan lift, dual Weierstrass $(\wp, \zeta, \sigma)$, and algebraic nilpotent singularity criteria; \texttt{[PROVED]} + \texttt{[NUMERICAL]}]\label{thm:modular-dual}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Modular-dual Ramanujan lift.} Evaluating $(E_2, E_4, E_6, \Delta, j)$ at $\tilde{\tau} = \tau + \varepsilon\dot{\tau}$ encodes Ramanujan's differential system \cite{zagier2008} inside the $\varepsilon$-slot:
+  \begin{align*}
+    E_2(\tilde{\tau}) &= E_2 + 2\pi i\varepsilon\dot{\tau}\frac{E_2^2 - E_4}{12},\qquad
+    E_4(\tilde{\tau}) = E_4 + 2\pi i\varepsilon\dot{\tau}\frac{E_2 E_4 - E_6}{3}, \\
+    E_6(\tilde{\tau}) &= E_6 + 2\pi i\varepsilon\dot{\tau}\frac{E_2 E_6 - E_4^2}{2}, \\
+    \Delta(\tilde{\tau}) &= \Delta(1 + 2\pi i\varepsilon\dot{\tau}E_2), \qquad
+    j(\tilde{\tau}) = j\!\left(1 - 2\pi i\varepsilon\dot{\tau}\frac{E_6}{E_4}\right),
+  \end{align*}
+  giving $j(i + \varepsilon\dot{\tau}) = 1728 + 0\varepsilon$ and $j(e^{2\pi i/3} + \varepsilon\dot{\tau}) \equiv 0$ in $\C[\varepsilon]/(\varepsilon^2)$.
+  \item \emph{Dual Weierstrass functions $(\wp, \zeta, \sigma)(\tilde{u}; \tilde{\tau})$.} For fixed $\omega_1 > 0$ and $\tilde{u} = u + \varepsilon\dot{u}$, $\tilde{\tau} = \tau + \varepsilon\dot{\tau}$, Paper~9's modular heat PDEs \cite{louderback-paper9} yield the closed dual lifts (verified to $3.97 \times 10^{-44}$):
+  \begin{align}
+    \wp(\tilde{u}; \tilde{\tau}) &= \wp(u) + \varepsilon\!\left(\wp'\dot{u} + \frac{\omega_1^2}{i\pi}\!\left[2\!\left(\zeta - \frac{\eta_1}{\omega_1}u\right)\wp' + 4\wp^2 - 4\frac{\eta_1}{\omega_1}\wp - \frac{2}{3}g_2\right]\dot{\tau}\right), \label{eq:dual-wp} \\
+    \zeta(\tilde{u}; \tilde{\tau}) &= \zeta(u) + \varepsilon\!\left(-\wp\dot{u} + \frac{\omega_1^2}{i\pi}\!\left[-\wp' - 2\!\left(\zeta - \frac{\eta_1}{\omega_1}u\right)\wp - 2\frac{\eta_1}{\omega_1}\zeta + \frac{g_2}{6}u\right]\dot{\tau}\right), \label{eq:dual-zeta} \\
+    \sigma(\tilde{u}; \tilde{\tau}) &= \sigma(u)\!\left[1 + \varepsilon\!\left(\zeta\dot{u} + \frac{\omega_1^2}{i\pi}\!\left[\zeta^2 - \wp - 2\frac{\eta_1}{\omega_1}(u\zeta - 1) + \frac{g_2}{12}u^2\right]\dot{\tau}\right)\right]. \label{eq:dual-sigma}
+  \end{align}
+  \item \emph{Purely algebraic nilpotent criteria.} On $I = (0, 2\omega_1)$ with $Q_C(x) = \Phi_C(x)/x$ and Strip-3 map $f_{s,q;a}(x) = \Phi_C^{-1}(x\Phi_C(a))$: (a) a $2$-torsion wall ($s = 1, q = q_{\max}$) holds iff $\Phi_{1,q_{\max};\tau}(\omega_1 + \varepsilon\dot{u}) \in \R$ (zero $\varepsilon$-part); (b) a Strip-3 fold at $x_*$ holds iff $f(x_* + \varepsilon\dot{x}) = x_* + \varepsilon\dot{x}$ in $\Dbb$ ($\iff Q_C(x_* + \varepsilon\dot{x}) \in \R$); and (c) the Strip-3 Whitney cusp at $x_* = \omega_1$ ($P(\tcusp) = 0$) holds iff $f(\omega_1 + \varepsilon_1 + \varepsilon_2) = \omega_1 + \varepsilon_1 + \varepsilon_2 + 0\varepsilon_1\varepsilon_2$ in $\Dbb^{\otimes 2}$ ($\iff Q_C(\omega_1 + \varepsilon_1 + \varepsilon_2) \in \R$), with supercritical pitchfork coefficient $[\varepsilon_1\varepsilon_2\varepsilon_3]f(\omega_1 + \varepsilon_1 + \varepsilon_2 + \varepsilon_3) = -\Phi'''(\omega_1)/\Phi'(\omega_1) < 0$ in $\Dbb^{\otimes 3}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) is immediate from Ramanujan's identities; \eqref{eq:dual-wp}--\eqref{eq:dual-zeta} follow from Paper~9's modular heat PDEs, while \eqref{eq:dual-sigma} follows by differentiating $\ln\sigma(u;\tau) = \ln\frac{2\omega_1}{\pi} + \frac{\eta_1}{2\omega_1}u^2 + \ln\theta_1 - \ln\theta_1'(0)$ in $\tau$ (whose $u$-derivative recovers \eqref{eq:dual-zeta}). Part~(iii) follows from Taylor jets in $\Dbb, \Dbb^{\otimes 2}, \Dbb^{\otimes 3}$ and Paper~8's cusp identities \cite{louderback-paper8} (verified at $\Tcusp \approx 0.354730$ to $10^{-51}$--$10^{-61}$).
+\end{proof}
+
+\begin{theorem}[Hyperdual single-pass extraction of $\Om_{\mathrm{Lie}}$ and Lam\'e Schwarzian potentials; \texttt{[PROVED]} + \texttt{[PROVED (computer-assisted)]} + \texttt{[NUMERICAL]}]\label{thm:hyperdual-curvature}
+In the hyperdual algebras $\Dbb^{\otimes 2} = \R[\varepsilon_1, \varepsilon_2]/(\varepsilon_1^2, \varepsilon_2^2)$ \cite{fikealonso2011} and $\Dbb^{\otimes 3}$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Single-pass $\Om_{\mathrm{Lie}}$ and holonomy ratio.} Evaluating $\ln F_{s,q}(\wp(u))$ in $\Dbb^{\otimes 2}$ extracts both components of Paper~9's rank-$1$ curvature $2$-form $\Om_{\mathrm{Lie}}$ \cite{louderback-paper9} directly:
+  \begin{align*}
+    [\varepsilon_1\varepsilon_2]\ln F_{s+\varepsilon_1, q}(\wp(u + \varepsilon_2)) &= p_{s,q}(\wp)(1 - p_{s,q}(\wp))\frac{\wp'(u)}{\wp(u)}\ln\wp(u) = \Om_{\mathrm{Lie}}(\partial_s, \partial_u), \\
+    [\varepsilon_1\varepsilon_2]\ln F_{s, q+\varepsilon_1}(\wp(u + \varepsilon_2)) &= \frac{p_{s,q}(\wp)(1 - p_{s,q}(\wp))}{q(1 - q)}\frac{\wp'(u)}{\wp(u)} = \Om_{\mathrm{Lie}}(\partial_q, \partial_u),
+  \end{align*}
+  whose ratio recovers the $s$-independent holonomy slope $q(1 - q)\ln\wp(u)$, while $\varepsilon_1 \leftrightarrow \varepsilon_2$ symmetry of $[\varepsilon_1\varepsilon_2]\ln F_{s+\varepsilon_1, q+\varepsilon_2}(e^x)$ certifies horizontal flatness $d_B\Acal = 0$.
+  \item \emph{Single-pass Lam\'e potentials $V_{\mathrm{eff}}, V_+$.} Reading off $d_1 = [\varepsilon_1]\psi, d_2 = [\varepsilon_1\varepsilon_2]\psi$ from $\psi := \ln F_{s,q}(\wp(u + \varepsilon_1 + \varepsilon_2)) \in \Dbb^{\otimes 2}$ (with zero integration!) extracts simultaneously the superpotential $W = -\frac{1}{2}d_1$, the Schwarzian Lam\'e potential $V_{\mathrm{eff}} = -\frac{1}{2}S(\Phi) = \frac{1}{4}d_1^2 - \frac{1}{2}d_2$, and its Darboux/SUSY partner $V_+ = \frac{1}{4}d_1^2 + \frac{1}{2}d_2$ (likewise from $c_1, c_2, c_3$ of $\Phi(u + \varepsilon_1 + \varepsilon_2 + \varepsilon_3) \in \Dbb^{\otimes 3}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Immediate from $f(u + \varepsilon_1, v + \varepsilon_2) = f + f_u\varepsilon_1 + f_v\varepsilon_2 + f_{uv}\varepsilon_1\varepsilon_2$ and $d_1 = \Phi''/\Phi' = -2W$, $d_2 = -2W'$. Verified to $4.67 \times 10^{-61}$ ($\Om_{\mathrm{Lie}}$) and $6.43 \times 10^{-52}$--$1.61 \times 10^{-49}$ across all four finite-gap Lam\'e/Darboux benchmarks of \cite{louderback-paper9} in \code{verify\_dual\_numbers\_5d.py}.
+\end{proof}
+
+\subsection{Complex-duals \texorpdfstring{$T\Sigma_7^{\mathrm{tr}}$}{TSigma7} and the Universal \texorpdfstring{$\kappa$}{kappa}-Reeb Contraction Theorem}
+
+\begin{theorem}[Complex-dual tangent bundle $T\Sigma_7^{\mathrm{tr}}$ and Universal $\kappa$-Reeb Contraction on $\Abb_\kappa$; \texttt{[PROVED]} + \texttt{[PROVED (computer-assisted)]} + \texttt{[NUMERICAL]}]\label{thm:complex-dual-akappa}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Complex-duals $\C[\varepsilon]/(\varepsilon^2)$.} With Hermitian conjugation $\overline{z + \varepsilon\dot{z}} = \bar{z} + \varepsilon\bar{\dot{z}}$ on $(\C[\varepsilon]/(\varepsilon^2))^5$, $\{G_1(\tilde{z}) = 0\} \cap \{\sum \tilde{z}_k\overline{\tilde{z}_k} = 1\}$ is canonically the $14$D tangent bundle $T\Sigma_7^{\mathrm{tr}} = T\Mfive^{\C} \cap TS^9$, containing $H\Sigma_7 = \{\langle \dot{z}, z \rangle = 0\}$, the global Reeb section $z \mapsto z + \varepsilon R_{\Sigma_7}(z)$, and vertical fiber poles $\dot{u} \propto (\Phi'_q(u))^{-1}$ at every Construction~A pinch $u_* = -\frac{q}{1-q}$.
+  \item \emph{Universal $\kappa$-Reeb Contraction Theorem on $\Abb_\kappa = \R[j]/(j^2 = \kappa)$.} For every $\kappa \in \R$, equip $\Abb_\kappa = \{x + jy : j^2 = \kappa\}$ with conjugation $\overline{x+jy} = x - jy$, norm $N_\kappa(x+jy) = x^2 - \kappa y^2$, unit quadric $S_\kappa^9 := \{\|x\|^2 - \kappa\|y\|^2 = 1\}$, universal $1$-form $\alpha_\kappa := \sum_{k=1}^5 (x_k dy_k - y_k dx_k)$, and Reeb field $R_\kappa(\tilde{z}) = j\tilde{z}$. Then $(S_\kappa^9, \alpha_\kappa)$ is a smooth $9$D contact manifold for \textbf{all} $\kappa \in \R$, and on $\Sigma_7^{(\kappa)} := \Mfive(\Abb_\kappa) \cap S_\kappa^9$ (with $g = \nabla_{\Abb_\kappa} G_1$, $E_\kappa G_1 = \sum \tilde{z}_k g_k$) wherever $N_\kappa(g) - N_\kappa(E_\kappa G_1) \neq 0$, the unique Reeb vector field is given by the single $\kappa$-universal formula
+  \begin{equation}\label{eq:kappa-reeb}
+    R_{\Sigma_7^{(\kappa)}}(\tilde{z}) = \frac{1}{N_\kappa(g) - N_\kappa(E_\kappa G_1)}\,j\Bigl(N_\kappa(g)\,\tilde{z} - (E_\kappa G_1)\,\bar{g}\Bigr).
+  \end{equation}
+  For any real-analytic hyperoperation $f$, $f^{\Abb_\kappa}(x + jy) = (f(x) + \frac{\kappa}{2}D^2 f(x)[y, y] + O(\kappa^2)) + j(Df(x)[y] + \frac{\kappa}{6}D^3 f(x)[y, y, y] + O(\kappa^2))$ contracts continuously across all three geometric regimes (Table~\ref{tab:akappa-phases}): Sasakian $\Sigma_7 \subset S^9$ ($\kappa < 0$), Galilean $\Sigma_7^{(0)} \subset S^4 \times \R^5$ ($\kappa = 0$), and decoupled hyperbolic $\Mfive^{\R} \times \Mfive^{\R}$ ($\kappa > 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Three-phase contraction on $\Abb_\kappa = \R[j]/(j^2 = \kappa)$ unified by the Universal $\kappa$-Reeb Theorem~\ref{thm:complex-dual-akappa}(ii).}
+\label{tab:akappa-phases}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}llp{2.3cm}p{2.2cm}p{3.4cm}@{}}
+\toprule
+Regime & Algebra & Quadric $S_\kappa^9$ & Phase group $e^{j\theta}$ & Quotient $S_\kappa^9/\{e^{j\theta}\}$ \& $\Sigma_7^{(\kappa)}$ \\
+\midrule
+$\kappa < 0$ & $\C$ & Compact $S^9$ & Compact $U(1)$ & $\C\Pbb^4$; Sasakian CR $\Sigma_7$ \eqref{eq:reeb-sigma7} \\
+$\kappa = 0$ & $\Dbb$ & $S^4 \times \R^5$ & Parabolic $1 + \varepsilon\theta$ & $TS^4$; Galilean $\Sigma_7^{(0)}$ \eqref{eq:galilean-reeb} \\
+$\kappa > 0$ & $\R \oplus \R$ & $\{z_+\cdot z_- = 1\}$ & Lorentz $\SO^+(1,1)$ & Split-K\"ahler; decoupled $\Mfive^{\R} \times \Mfive^{\R}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Part~(i) follows directly from expanding $\tilde{z}_k\overline{\tilde{z}_k} = |z_k|^2 + 2\varepsilon\re(\bar{z}_k\dot{z}_k)$ and $G_1(z + \varepsilon\dot{z}) = G_1(z) + \varepsilon\,\partial G_1(z)[\dot{z}]$. For (ii), define the $\Abb_\kappa$-Hermitian pairing $\langle \tilde{u}, \tilde{w} \rangle_\kappa = \sum \tilde{u}_k\overline{\tilde{w}_k}$, so $\alpha_\kappa(\tilde{v}) = \im_j\langle \tilde{v}, \tilde{z} \rangle_\kappa$ and $d\alpha_\kappa(\tilde{u}, \tilde{w}) = -2\im_j\langle \tilde{u}, \tilde{w} \rangle_\kappa$. Putting $U := N_\kappa(g)\tilde{z} - (E_\kappa G_1)\bar{g}$ and $R = jU / (N_\kappa(g) - N_\kappa(E_\kappa G_1))$ gives: (1) $\langle jU, \bar{g} \rangle_\kappa = j(N_\kappa(g)E_\kappa G_1 - (E_\kappa G_1)N_\kappa(g)) \equiv 0$; (2) $\langle R, \tilde{z} \rangle_\kappa = j$ on $S_\kappa^9$ ($\rho_\kappa = 1$), yielding both tangency to $S_\kappa^9$ and $\alpha_\kappa(R) = 1$; and (3) for any $\tilde{w} \in T_{\tilde{z}}\Sigma_7^{(\kappa)}$ ($\langle \tilde{w}, \bar{g} \rangle_\kappa = 0$ and $\langle \tilde{w}, \tilde{z} \rangle_\kappa = jt$, $t \in \R$), $\langle jU, \tilde{w} \rangle_\kappa = -\kappa N_\kappa(g)t \in \R$ has vanishing $j$-part, proving $\iota_R d\alpha_\kappa = 0$ for all $\kappa \in \R$! For $\kappa = \lambda^2 > 0$, the idempotents $e_\pm = \frac{1}{2}(1 \pm j/\lambda)$ decouple $f^{\Abb_\kappa}(x + jy) = f(x + \lambda y)e_+ + f(x - \lambda y)e_-$, giving the two-sided expansion across $\kappa = 0$. Certified symbolically for arbitrary $\kappa$ and to $2.84 \times 10^{-44}$--$6.22 \times 10^{-61}$ in \code{verify\_dual\_numbers\_5d.py}.
+\end{proof}

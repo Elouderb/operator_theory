@@ -1,0 +1,83 @@
+\section{Preliminaries and Setup}\label{sec:setup}
+
+Throughout, we fix a basepoint $x_0 \in (0,\infty)$ and work inside the differential field $\M$ of germs of meromorphic functions at $x_0$ with derivation $' = d/dx$ (or $\dot{} = d/dt$ when working in the forward variable $t$). Every differential subfield $K \subseteq \M$ containing $\C$ has constant field exactly $\C$. For any subfield $K \subseteq \M$, $\overline{K}$ denotes the relative algebraic closure of $K$ inside $\M$; since $\operatorname{char} \M = 0$, $\overline{K}$ is again a differential subfield whenever $K$ is.
+
+\subsection{Nested exponentials and iterated Lambert functions}
+
+Define entire functions $N_k, E_k : \C \to \C$ recursively by $N_0(t) := t$, $E_0(t) := 1$, and
+\[
+  E_k(t) := e^{N_{k-1}(t)}, \qquad N_k(t) := t\,E_k(t) \qquad (k \ge 1).
+\]
+Define polynomials $R_k \in \Z[t, E_1, \dots, E_{k-1}]$ by
+\[
+  R_0 := 1, \qquad R_k := 1 + t\,E_{k-1} R_{k-1} \qquad (k \ge 1).
+\]
+An immediate induction gives $\dot{N}_k = E_k R_k$ ($k \ge 0$) and $\dot{E}_k = E_k \dot{N}_{k-1} = E_k E_{k-1} R_{k-1}$ ($k \ge 1$). On $(0,\infty)$ we have $E_k > 0$, $R_k > 0$, $\dot{N}_k > 0$, $N_k(0^+) = 0$, and $N_k(+\infty) = +\infty$, so each $N_k : (0,\infty) \to (0,\infty)$ is a strictly increasing real-analytic bijection. Its inverse is the $k$-th iterated Lambert function $W_k := N_k^{-1}$.
+
+For $y = W_n(x)$ on $(0,\infty)$, we write $E_k := E_k(y)$ ($0 \le k \le n$), so $x = N_n(y) = y E_n$, $E_n = x/y$, and differentiating $x = N_n(y)$ gives the rational first-order system
+\begin{equation}\label{eq:Wn-system}
+  y' = \frac{1}{E_n R_n} = \frac{y}{x\,R_n}, \qquad E_k' = E_k E_{k-1} R_{k-1}\,y' \qquad (1 \le k \le n-1).
+\end{equation}
+
+We record the elementary algebraic independence of the forward tower exponentials.
+
+\begin{lemma}[Algebraic independence of nested exponentials]\label{lem:alg-indep}
+For every $n \ge 1$, the entire functions $t, E_1(t), \dots, E_n(t)$ are algebraically independent over $\C$. Consequently, $B_k := \C(t, E_1, \dots, E_k)$ has $\trdeg_{\C} B_k = k + 1$ for every $k \ge 0$, and precomposition $f \mapsto f \circ \theta$ with any nonconstant germ $\theta \in \M$ embeds $B_k$ into $\M$.
+\end{lemma}
+
+\begin{proof}
+Set $N_{-1} := 0$. For exponent vectors $a = (a_0, \dots, a_n) \ne b$ in $\Z_{\ge 0}^{n+1}$, let $j = \max\{i : a_i \ne b_i\}$ and assume $a_j > b_j$. With $c = a - b$ ($c_j \ge 1$), as $t \to +\infty$ along $\R$,
+\[
+  \ln\frac{t^{a_0} E_1^{a_1} \cdots E_n^{a_n}}{t^{b_0} E_1^{b_1} \cdots E_n^{b_n}}
+  \;=\; c_j N_{j-1}(t) + \sum_{1 \le i < j} c_i N_{i-1}(t) + c_0 \ln t \;\longrightarrow\; +\infty,
+\]
+since $c_0 \ln t \to +\infty$ if $j = 0$, while for $j \ge 1$ the leading term $c_j t e^{N_{j-2}(t)}$ strictly dominates $O(N_{j-2}(t) + \ln t)$. Hence in any nonzero polynomial $P \in \C[T, U_1, \dots, U_n]$, the monomial maximal for this reverse lexicographic order strictly dominates all other terms as $t \to +\infty$, so $P(t, E_1(t), \dots, E_n(t)) \not\equiv 0$. Because $t, E_1, \dots, E_n$ are entire, the identity theorem ensures that no nontrivial algebraic relation holds on any nonempty open subset of $\C$; since a nonconstant germ $\theta \in \M$ has open image, $f \mapsto f \circ \theta$ is injective on $B_k$.
+\end{proof}
+
+\subsection{\texorpdfstring{$W_S$-elementary}{W\_S-elementary} towers and cited differential-algebraic tools}
+
+\begin{definition}[$W_S$-elementary towers and $\Elem(W_S)$]\label{def:WS-tower}
+Let $S \subseteq \Z_{\ge 1}$, and let $K \subseteq G \subseteq \M$ be differential fields containing $\C(x)$. Call $G$ a \emph{$W_S$-elementary tower over $K$} if there exists a chain of differential subfields $K = F_0 \subseteq F_1 \subseteq \dots \subseteq F_L = G$ such that each step $F_i / F_{i-1}$ is one of:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \emph{algebraic:} $F_i = F_{i-1}(\theta)$ with $\theta \in \overline{F_{i-1}}$;
+  \item \emph{exponential:} $F_i = F_{i-1}(\theta)$ with $\theta \in \M^\times$ and $\theta'/\theta = g'$ for some $g \in F_{i-1}$;
+  \item \emph{logarithmic:} $F_i = F_{i-1}(\theta)$ with $\theta' = g'/g$ for some $g \in F_{i-1}^\times$;
+  \item[($\mathrm{d}_k$)] \emph{$W_k$-step ($k \in S$):} there exist $g \in F_{i-1}^\times$ and a germ $\theta \in \M$ satisfying $N_k(\theta) = g$, and $F_i = F_{i-1}(\theta, E_1(\theta), \dots, E_{k-1}(\theta))$.
+\end{enumerate}
+Let $\Elem(W_S) \subseteq \M$ be the union of all $W_S$-elementary towers over $\C(x)$.
+\end{definition}
+
+When $S = \varnothing$, $\Elem(W_\varnothing) = \Elem$ is the classical field of elementary functions. When $k = 1$, $N_1(\theta) = g \in F_{i-1}^\times$ is equivalent in $\M$ to the differential $W$-step $\theta' = \theta g'/(g(1+\theta))$ ($\theta \notin \{0,-1\}$): indeed, $(\theta e^\theta / g)' = 0$ forces $\theta e^\theta = c g \in F_{i-1}^\times$ for some $c \in \C^\times$. For any $k \in S$, if $g \in \C^\times$ then $\theta \in \C$ (as $N_k$ is nonconstant entire) and $F_i = F_{i-1}$; if $g$ is nonconstant then $\theta$ is nonconstant, $\dot{N}_k(\theta) = E_k(\theta) R_k(\theta) \ne 0$ in $\M$, and differentiating $N_k(\theta) = g$ yields $\theta' = \theta g'/(g R_k(\theta)) \in F_i$ and $E_j(\theta)' = E_j(\theta) E_{j-1}(\theta) R_{j-1}(\theta)\theta' \in F_i$, so $F_i$ is indeed a differential field. Moreover, every step type (a)--($\mathrm{d}_k$) is invariant under precomposition with any nonconstant germ $h \in \Elem(W_S)$, so $\Elem(W_S)$ is a differential field closed under composition, algebraic operations, $\exp$, $\log$, and all branches of $W_k$ ($k \in S$).
+
+Every $W_k$-step is defined over $F_{i-1}$ by the exponential-polynomial system $u_j - e^{\theta u_{j-1}} = 0$ ($1 \le j \le k$, $u_0 = 1$) and $\theta u_k - g = 0$, whose Jacobian determinant with respect to $(\theta, u_1, \dots, u_k)$ is $\pm u_k R_k(\theta) \ne 0$. By Kirby's Jacobian characterization of the exponential algebraic closure pregeometry \cite{kirby2010}, every $W_S$-elementary tower lies inside $\ecl(\C(x))$, so $\Elem(W_S) \subseteq \ecl(\C(x))$ for every $S \subseteq \Z_{\ge 1}$.
+
+We invoke three classical theorems from differential algebra.
+
+\begin{theorem}[Ax {\cite[Theorem~3]{ax1971}}; cf.\ Kirby {\cite[Theorem~1.1]{kirby2009}}]\label{thm:ax}
+Let $K$ be a differential field of characteristic zero with derivation $D$ and constant subfield $C$. Suppose $n \ge 1$ and $z_1, \dots, z_n \in K$, $y_1, \dots, y_n \in K^\times$ satisfy $D y_i / y_i = D z_i$ for $1 \le i \le n$. If $z_1, \dots, z_n$ are $\Q$-linearly independent modulo $C$, then
+\[
+  \trdeg_C C(z_1, \dots, z_n, y_1, \dots, y_n) \;\ge\; n + 1.
+\]
+\end{theorem}
+
+\begin{theorem}[Rosenlicht {\cite[Proposition, p.~21]{rosenlicht1969}}]\label{thm:rosenlicht1969}
+Let $k$ be a differential field of characteristic zero and let $y_1, \dots, y_n \in L^\times$, $z_1, \dots, z_n \in L$ lie in a Liouvillian extension $L$ of $k$ having the same subfield of constants as $k$. Suppose $y_i'/y_i = z_i'$ for $1 \le i \le n$, and that $k(y_1,\dots,y_n, z_1,\dots,z_n)$ is algebraic over both $k(y_1,\dots,y_n)$ and $k(z_1,\dots,z_n)$. Then $y_1,\dots,y_n, z_1,\dots,z_n$ are all algebraic over $k$.
+\end{theorem}
+
+\begin{theorem}[Liouville--Rosenlicht {\cite[p.~968]{rosenlicht1972}}]\label{thm:liouville}
+Let $K$ be a differential field of characteristic zero with constant subfield $C$, and let $f \in K$. If $y' = f$ has a solution in an elementary differential extension of $K$ with constant subfield $C$, then there exist $v \in K$, $u_1, \dots, u_q \in K^\times$, and $c_1, \dots, c_q \in C$ such that $f = v' + \sum_{j=1}^q c_j u_j'/u_j$.
+\end{theorem}
+
+As an immediate warm-up illustrating Theorem~\ref{thm:rosenlicht1969}, we record the base case $S = \varnothing$ (the case $n = 1$ is \cite[p.~22]{rosenlicht1969} and \cite{bronstein2008}).
+
+\begin{proposition}\label{prop:non-liouv}
+For every $n \ge 1$, $W_n$ lies in no Liouvillian extension of $\C(x)$ inside $\M$. In particular, $W_n \notin \Elem$.
+\end{proposition}
+
+\begin{proof}
+Suppose $y = W_n(x)$ lies in a Liouvillian extension $L \subseteq \M$ of $k := \C(x)$. Then $L' := L(E_1(y), \dots, E_n(y)) \subseteq \M$ is again a Liouvillian extension of $k$ with constant field $\C$, since $E_i(y)'/E_i(y) = N_{i-1}(y)' \in L(E_1(y), \dots, E_{i-1}(y))$. Set $z_i := N_{i-1}(y) = y E_{i-1}(y)$ and $y_i := E_i(y)$ ($1 \le i \le n$). Since $E_n(y) = x/y$ and $x \in k$, we have
+\[
+  k(z_1,\dots,z_n) = k(y, E_1,\dots,E_{n-1}) = k(y, E_1,\dots,E_n) = k(y_1,\dots,y_n).
+\]
+Theorem~\ref{thm:rosenlicht1969} forces $y$ to be algebraic over $\C(x)$, contradicting Lemma~\ref{lem:alg-indep} (as $x = y E_n(y)$ implies $\trdeg_{\C}\C(x,y) = \trdeg_{\C}\C(y, E_n(y)) = 2$).
+\end{proof}

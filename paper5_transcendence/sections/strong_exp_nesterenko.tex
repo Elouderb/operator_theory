@@ -1,0 +1,155 @@
+\section{Strong Exponentials Around \texorpdfstring{$\pi^\pi$}{pi\^{}pi} and Nesterenko's Elliptic Bridge}\label{sec:strong-exp}
+
+We next investigate how far multi-variable exponential methods---Gelfond--Schneider, Roy's Strong Six Exponentials theorem, the conditional Strong Four Exponentials Conjecture, and Nesterenko's modular transcendence theorem---reach around $\pi^\pi$, Construction~A, and the elliptic $(s,u,q)$ pencil of \cite{louderback-paper4}.
+
+\subsection{Gelfond--Schneider and Roy's Strong Six Exponentials (unconditional)}
+
+We begin with an unconditional lemma showing that assuming $\pi^\pi \in \Qbar$ for contradiction automatically forces $\ln\pi \notin \Qbar$, without requiring any higher level of the $\pi$-tower.
+
+\begin{lemma}[Unconditional $\{\ln\pi, \pi^\pi\}$ disjunction]\label{lem:GS-logpi}
+At least one of $\ln\pi$ and $\pi^\pi$ is unconditionally transcendental.
+\end{lemma}
+
+\begin{proof}
+Suppose $\beta := \ln\pi \in \Qbar$. Because $\pi > 1$, $\beta$ is a positive real algebraic number, so $-i\beta \in \Qbar \setminus \Q$. Writing $\pi^\pi = e^{\beta\pi} = (e^{i\pi})^{-i\beta} = (-1)^{-i\beta}$, the Gelfond--Schneider theorem \cite{gelfond1934,schneider1934} implies that $\pi^\pi \notin \Qbar$.
+\end{proof}
+
+Recall \textbf{Roy's Strong Six Exponentials Theorem} \cite[Corollary~2]{roy1992} (see also \cite[Theorem~11.18]{waldschmidt2000}): if $x_1, x_2, x_3 \in \C$ are $\Qbar$-linearly independent and $y_1, y_2 \in \C$ are $\Qbar$-linearly independent, then at least one of the six products $x_i y_j$ ($1 \le i \le 3$, $1 \le j \le 2$) does not belong to $\Ltilde = \Qbar + \Qbar \cdot \Lcal$. Using both dual orientations $y = (1, \ln\pi)$ and $y = (1, \pi)$ together with Baker's theorem yields four unconditional $3$-term families around $\{\pi^\pi, \pi^{\pi^\pi}\}$, together with a sharp diagnosis of why pure-$\pi$ triples cannot close under Roy's theorem.
+
+\begin{theorem}[Four unconditional $3$-term $\pi$-tower disjunctions and Roy obstruction]\label{thm:roy-four}
+Let $a \in \Qbar \cap \Rpos$ with $a \ne 1$, and let $q \in (0,1) \cap \Qbar$. Then at least one element is unconditionally transcendental in each of the following four triples:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item $\bigl\{\pi^\pi,\; \pi^{\pi^\pi},\; \pi^{\ln a}\bigr\}$ \emph{(equivalently $\{\pi^\pi, \pi^{\pi^\pi}, a^{\ln\pi}\}$)};
+  \item $\bigl\{\pi^\pi,\; \pi^{\pi^\pi},\; M_q(a, \ln\pi)\bigr\}$;
+  \item $\bigl\{\pi^\pi,\; \pi^{\pi^\pi},\; a^\pi\bigr\}$;
+  \item $\bigl\{\pi^\pi,\; \pi^{\pi^\pi},\; M_q(a, \pi)\bigr\}$.
+\end{enumerate}
+Moreover:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,start=5]
+  \item \emph{($2$-term sharpening of Six Exponentials)} For any multiplicatively independent $a, b \in \Qbar \cap \Rpos$ (e.g.\ $a = 2, b = 3$), at least one of $\{a^\pi, b^\pi\}$ is unconditionally transcendental.
+  \item \emph{(Obstruction for pure-$\pi$ triples under Roy)} Assuming $A := \pi^\pi \in \Qbar$ and $B := \pi^A \in \Qbar$ places $\pi$, $\ln\pi$, and $\pi\ln\pi$ in $\Ltilde$, but neither $\pi^2$ nor $(\ln\pi)^2$ is known to lie in $\Ltilde$ (and Schanuel's Conjecture predicts $\pi^2, (\ln\pi)^2 \notin \Ltilde$). Consequently, no $3 \times 2$ matrix with $y = (1, \ln\pi)$ or $y = (1, \pi)$ and third row $x_3 \in \{\pi^2, \ln\pi, \ln\sigma_q(\pi)\}$ closes inside $\Ltilde$ to produce a pure-$\pi$ triple such as $\{\pi^\pi, \pi^{\pi^\pi}, \pi^{\pi^{\pi^\pi}}\}$ or $\{\pi^\pi, \pi^{\pi^\pi}, M_q(\pi,\pi)\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $A := \pi^\pi > 1$, $B := \pi^A > 1$, and $L := \ln\pi > 0$. In parts~(i)--(iv), assume for contradiction that $A, B \in \Qbar$ together with the third element. Then $L = A^{-1}\ln B \in \Ltilde$, $\pi L = \ln A \in \Ltilde$, and $\pi = (-i)\ln(-1) \in \Ltilde$. Furthermore, $L \notin \Qbar$ (by Lemma~\ref{lem:GS-logpi}, or directly because $B = e^{AL} \in \Qbar$ with $A \in \Qbar^\times$ forces $L \notin \Qbar$ by Hermite--Lindemann).
+
+\emph{Parts~(i) and~(ii).} Set $y := (1, L)$, which is $\Qbar$-linearly independent because $L \notin \Qbar$. Since $i\pi = \ln(-1) \in i\R \setminus \{0\}$ and $\ln a \in \R \setminus \{0\}$ are $\Q$-linearly independent, Baker's theorem \cite{baker1966} guarantees that $1, i\pi, \ln a$---and hence $1, \pi, \ln a$---are $\Qbar$-linearly independent. Because $\alpha_q a \in \Qbar$, the triple $1, \pi, \ln\sigma_q(a) = \alpha_q a + \ln a$ is likewise $\Qbar$-linearly independent.
+\begin{itemize}[leftmargin=1.5em]
+  \item For~(i), take $x := (1, \pi, \ln a)$. The six products $x_i y_j$ are $1, L, \pi, \pi L = \ln A, \ln a, (\ln a)L = \ln(\pi^{\ln a})$, all in $\Ltilde$, contradicting Roy's Strong Six Exponentials theorem \cite{roy1992}.
+  \item For~(ii), take $x := (1, \pi, \ln\sigma_q(a))$. Using $\ln\sigma_q(M_q(a, L)) = L\ln\sigma_q(a)$, the six products are $1, L, \pi, \ln A, \ln\sigma_q(a), \ln\sigma_q(M_q(a, L))$, all in $\Ltilde$, contradicting Roy's theorem.
+\end{itemize}
+
+\emph{Parts~(iii) and~(iv).} Set $y := (1, \pi)$, which is $\Qbar$-linearly independent by Lindemann's theorem. We first claim that under $A, B \in \Qbar$ and either~(iii) $a^\pi \in \Qbar$ or~(iv) $y_0 := M_q(a,\pi) \in \Qbar$, the algebraic numbers $B$ and $a$ are multiplicatively independent.
+
+Indeed, suppose $B^m = a^n$ for some $(m,n) \in \Z^2 \setminus \{(0,0)\}$. Since $B > 1$ and $a \in \Rpos \setminus \{1\}$, both $m \ne 0$ and $n \ne 0$, and $m A L = m \ln B = n \ln a$, so $\pi\ln a = (mA/n)\pi L = (mA/n)\ln A$.
+\begin{itemize}[leftmargin=1.5em]
+  \item In case~(iii) ($a^\pi \in \Qbar$): $\ln(a^\pi) = (mA/n)\ln A$ with $a^\pi, A \in \Qbar_{>0} \setminus \{1\}$ and $mA/n \in \Qbar^\times$. By Baker's theorem (or Gelfond--Schneider), the ratio of two nonzero logarithms of algebraic numbers is algebraic only if it is rational, forcing $mA/n \in \Q^\times$ and hence $A = r \in \Q_{>0}$. Then $B^m = \pi^{rm} = a^n \in \Qbar$ forces $\pi \in \Qbar$, contradicting Lindemann's theorem.
+  \item In case~(iv) ($y_0 = M_q(a,\pi) \in \Qbar_{>0}$): the defining equation $\alpha_q y_0 + \ln y_0 = \alpha_q a\pi + \pi\ln a = \alpha_q a\pi + (mA/n)\ln A$, upon substituting $\pi = (-i)\ln(-1)$, becomes
+  \[
+    \alpha_q y_0 + \ln y_0 - \frac{mA}{n}\ln A + (i\alpha_q a)\ln(-1) \;=\; 0.
+  \]
+  Because the constant term $\alpha_q y_0$ is algebraic and strictly positive, this contradicts Baker's inhomogeneous theorem \cite{baker1966}, \cite[Theorem~2.1]{baker1975}.
+\end{itemize}
+This proves multiplicative independence of $B$ and $a$. By Baker's theorem, $1, \ln B, \ln a$ are $\Qbar$-linearly independent; since $A \in \Qbar^\times$ and $\alpha_q a \in \Qbar$, both $x^{(3)} := (1, L, \ln a)$ and $x^{(4)} := (1, L, \ln\sigma_q(a))$ are $\Qbar$-linearly independent. All six products $x_i^{(3)} y_j$ ($1, \pi, L, \ln A, \ln a, \ln(a^\pi)$) and $x_i^{(4)} y_j$ ($1, \pi, L, \ln A, \ln\sigma_q(a), \ln\sigma_q(M_q(a,\pi))$) lie in $\Ltilde$, contradicting Roy's theorem.
+
+\emph{Part~(v).} Because $a, b \in \Qbar \cap \Rpos$ are multiplicatively independent, Baker's theorem guarantees that $x := (1, \ln a, \ln b)$ is $\Qbar$-linearly independent, while $y := (1, \pi)$ is $\Qbar$-linearly independent by Lindemann. If $a^\pi, b^\pi \in \Qbar$, all six products $1, \pi, \ln a, \ln(a^\pi), \ln b, \ln(b^\pi)$ lie in $\Ltilde$, contradicting Roy's theorem.
+
+\emph{Part~(vi).} Against $y = (1, L)$, the candidate $x_3 = \pi^2$ fails at $x_3 y_1 = \pi^2$; $x_3 = L$ fails at $x_3 y_2 = L^2$; and $x_3 = \ln\sigma_q(\pi) = \alpha_q\pi + L$ fails at $x_3 y_2 = \alpha_q\pi L + L^2$ (while against $y = (1, \pi)$, $x_3 y_2 = \alpha_q\pi^2 + \pi L$ still contains $\pi^2$). Taking $x_3 = A$ loses $\Qbar$-linear independence from $x_1 = 1$ under $A \in \Qbar$.
+\end{proof}
+
+\subsection{Conditional reductions under Strong Four Exponentials}
+
+Recall the \textbf{Strong Four Exponentials Conjecture} \cite{waldschmidt1988,roy1992}: if $x_1, x_2 \in \C$ and $y_1, y_2 \in \C$ are each $\Qbar$-linearly independent, then at least one of the four products $x_i y_j$ ($1 \le i,j \le 2$) does not belong to $\Ltilde$. This conjecture closes the exact $2 \times 2$ block $\{1,\pi\} \times \{1, \ln\pi\}$ that blocked Roy's theorem in Theorem~\ref{thm:roy-four}(vi).
+
+\begin{theorem}[Conditional Strong Four Exponentials reductions]\label{thm:strong-four}
+Assume the Strong Four Exponentials Conjecture. Let $a \in \Qbar \cap \Rpos$ with $a \ne 1$, and let $q \in (0,1) \cap \Qbar$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item At least one of $\bigl\{\pi^\pi,\; \pi^{\pi^\pi}\bigr\}$ is transcendental.
+  \item At least one of $\bigl\{\pi^\pi,\; M_q(a, \ln\pi)\bigr\}$ is transcendental, and at least one of $\bigl\{\pi^\pi,\; \pi^{\ln a}\bigr\}$ is transcendental.
+  \item Both $a^\pi$ and $M_q(a, \pi)$ are individually transcendental.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Assume $A := \pi^\pi \in \Qbar$ and $B := \pi^A \in \Qbar$. Then $x := (1, \pi)$ is $\Qbar$-linearly independent by Lindemann's theorem, and $y := (1, L)$ is $\Qbar$-linearly independent by Lemma~\ref{lem:GS-logpi}. All four products $1, L = A^{-1}\ln B, \pi = (-i)\ln(-1), \pi L = \ln A$ belong to $\Ltilde$, contradicting Strong Four Exponentials.
+
+(ii) Assume $A = \pi^\pi \in \Qbar$ and $M_q(a, L) \in \Qbar$ (resp.\ $\pi^{\ln a} \in \Qbar$). By Lemma~\ref{lem:GS-logpi}, $y := (1, L)$ is $\Qbar$-linearly independent. By Baker's theorem, $1, \pi, \ln a$ are $\Qbar$-linearly independent, so $x := (\pi, \ln\sigma_q(a))$ (resp.\ $x := (\pi, \ln a)$) is $\Qbar$-linearly independent. All four products $\pi, \ln A, \ln\sigma_q(a), \ln\sigma_q(M_q(a, L))$ (resp.\ $\pi, \ln A, \ln a, \ln(\pi^{\ln a})$) lie in $\Ltilde$, contradicting Strong Four Exponentials.
+
+(iii) Set $x := (1, \ln a)$ (resp.\ $x := (1, \ln\sigma_q(a))$), which is $\Qbar$-linearly independent by Hermite--Lindemann (as $\ln a \notin \Qbar$ and $\alpha_q a \in \Qbar$), and $y := (1, \pi)$, which is $\Qbar$-linearly independent by Lindemann. If $a^\pi \in \Qbar$ (resp.\ $M_q(a, \pi) \in \Qbar$), all four products lie in $\Ltilde$, contradicting Strong Four Exponentials.
+\end{proof}
+
+\subsection{Nesterenko's elliptic \texorpdfstring{$(s,u,q)$}{(s,u,q)} and Construction~A bridge (unconditional)}\label{sec:nesterenko}
+
+In Paper~4 \cite{louderback-paper4}, Construction~A ($s = 1$) arises as the trigonometric/rational degeneration of the elliptic $(s,u,q)$ generator attached to a smooth real Weierstrass curve $E_\tau : y^2 = 4x^3 - g_2 x - g_3$ with period lattice $\Lambda = 2\omega_1\Z + 2\omega_3\Z$ ($\omega_1 > 0$, $\tau = \omega_3/\omega_1 \in \mathbb{H}$), quasi-periods $\eta_k = \zeta(\omega_k;\tau)$ satisfying Legendre's relation $\eta_1\omega_3 - \eta_3\omega_1 = i\pi/2$, Legendre circle radius $R_\Lambda := \pi/\Area(\Lambda)$, and $s = 1$ generator
+\[
+  \Phi_{1,q;\,\tau}(u) \;=\; (1 - q)u - q\,\zeta(u;\tau).
+\]
+At the two classical CM moduli $\tau = i$ ($j = 1728$) and $\tau = e^{\pi i/3}$ ($j = 0$), \textbf{Nesterenko's theorem} \cite{nesterenko1996} states unconditionally that
+\begin{equation}\label{eq:nesterenko-cited}
+  \trdeg_{\Q}\Q\bigl(\pi, e^\pi, \Gamma(\tfrac{1}{4})\bigr) = 3,
+  \qquad
+  \trdeg_{\Q}\Q\bigl(\pi, e^{\pi\sqrt{3}}, \Gamma(\tfrac{1}{3})\bigr) = 3.
+\end{equation}
+This yields unconditional algebraic independence of maximum transcendence degree~$3$ for the elliptic $(s,u,q)$ half-periods, Legendre radii, $2$-torsion wall periods, and Construction~A moving-identity and inverse ranks.
+
+\begin{theorem}[Unconditional elliptic $(s,u,q)$ and Construction~A bridge via Nesterenko]\label{thm:nesterenko-bridge}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item \emph{Lemniscatic CM curve ($j = 1728$, $\tau = i$, $y^2 = 4x^3 - g_2 x$, any $g_2 \in \Qbar_{>0}$):}
+  For the normalized curve $g_2 = 4, g_3 = 0$ ($e_1 = 1, e_2 = 0, e_3 = -1$; general algebraic $g_2 > 0$ scales $\omega_1 \mapsto \lambda\omega_1$ and $\eta_1 \mapsto \lambda^{-1}\eta_1$ by the algebraic factor $\lambda = (4/g_2)^{1/4} \in \Qbar_{>0}$),
+  \begin{equation}\label{eq:cm-lemniscatic}
+    \omega_1 = \frac{\Gamma(1/4)^2}{4\sqrt{2\pi}},
+    \qquad
+    \eta_1 = \frac{\pi}{4\omega_1} = \frac{\sqrt{2}\,\pi^{3/2}}{\Gamma(1/4)^2},
+    \qquad
+    R_{\Lambda_i} = \frac{\pi}{4\omega_1^2} = \frac{8\pi^2}{\Gamma(1/4)^4}.
+  \end{equation}
+  Consequently, for every $q \in \Qbar$, $\Phi_{1,q;\,i}(\omega_1) = (1-q)\omega_1 - q\eta_1$ is unconditionally transcendental and algebraically independent of $e^\pi$; for any two distinct $q_1, q_2 \in \Qbar$,
+  \[
+    \trdeg_{\Q}\Q\Bigl(\Phi_{1,q_1;\,i}(\omega_1),\; \Phi_{1,q_2;\,i}(\omega_1),\; e^\pi\Bigr) \;=\; 3;
+  \]
+  moreover, $\trdeg_{\Q}\Q(\pi, R_{\Lambda_i}, e^\pi) = 3$, and the $s = -1$ $2$-torsion wall $A$-period of \cite{louderback-paper4} at $q_3 = -e_3/(1 - e_3) = \frac{1}{2}$ (for $g_2 = 4$) equals $\Pi_A(-1, \tfrac{1}{2};\, i) = 2(\omega_1 + \eta_1)$, which is unconditionally transcendental and algebraically independent of $e^\pi$ (and of $\Phi_{1,q;\,i}(\omega_1)$ for every $q \in \Qbar \setminus \{-1\}$).
+
+  \item \emph{Eisenstein CM curve ($j = 0$, $\tau = e^{\pi i/3}$, $y^2 = 4x^3 - g_3$, any $g_3 \in \Qbar_{>0}$):}
+  For the normalized curve $g_2 = 0, g_3 = 4$ ($e_1 = 1$; general algebraic $g_3 > 0$ scales by $\lambda = (4/g_3)^{1/6} \in \Qbar_{>0}$),
+  \begin{align}\label{eq:cm-eisenstein}
+    \omega_1 &= \frac{\Gamma(1/3)^3}{2^{7/3}\pi},
+    \qquad
+    \eta_1 = \frac{\pi}{2\sqrt{3}\,\omega_1} = \frac{2^{4/3}\pi^2}{\sqrt{3}\,\Gamma(1/3)^3}, \nonumber \\
+    R_{\Lambda_{\mathrm{Eis}}} &= \frac{\pi}{2\sqrt{3}\,\omega_1^2} = \frac{2^{11/3}\pi^3}{\sqrt{3}\,\Gamma(1/3)^6}.
+  \end{align}
+  Consequently, for any two distinct $q_1, q_2 \in \Qbar$,
+  \[
+    \trdeg_{\Q}\Q\Bigl(\Phi_{1,q_1;\,e^{\pi i/3}}(\omega_1),\; \Phi_{1,q_2;\,e^{\pi i/3}}(\omega_1),\; e^{\pi\sqrt{3}}\Bigr) \;=\; 3,
+  \]
+  and $\trdeg_{\Q}\Q(\pi, R_{\Lambda_{\mathrm{Eis}}}, e^{\pi\sqrt{3}}) = 3$.
+
+  \item \emph{Construction~A and $s = -1$ corollaries:}
+  \begin{itemize}[leftmargin=1.5em]
+    \item The unique Construction~A rank $q^*(e^{-\pi}) = (1 + \pi e^\pi)^{-1} \in (0,1)$ with moving identity $e_{q^*} = e^{-\pi}$ is unconditionally transcendental and algebraically independent of $\Gamma(1/4)$ (and $q^*(e^{-\pi\sqrt{3}}) = (1 + \pi\sqrt{3}\,e^{\pi\sqrt{3}})^{-1}$ is transcendental and algebraically independent of $\Gamma(1/3)$).
+    \item For every algebraic $c \in (0, e^{-\pi})$ (e.g.\ $c = \frac{1}{24}$), the unique Strip~2 rank $q_*(c) = \frac{1 - c e^\pi}{1 - c e^\pi + c\pi} \in (0,1)$ solving $M_{q_*}(e^\pi, c) = 1$ is unconditionally transcendental; for any two distinct algebraic $c_1, c_2 \in (0, e^{-\pi})$,
+    \[
+      \trdeg_{\Q}\Q\bigl(q_*(c_1),\; q_*(c_2),\; \Gamma(\tfrac{1}{4})\bigr) \;=\; 3.
+    \]
+    \item For any two distinct algebraic $q_1, q_2 \in [0,1]$,
+    \[
+      \trdeg_{\Q}\Q\bigl(A_{-1,q_1}^{\mathrm{BC}}(\pi, e^\pi),\; A_{-1,q_2}^{\mathrm{BC}}(\pi, e^\pi),\; \Gamma(\tfrac{1}{4})\bigr) \;=\; 3.
+    \]
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $y^2 = 4x^3 - 4x$, substituting $x = t^{-1/2}$ in $\omega_1 = \frac{1}{2}\int_1^\infty (x^3 - x)^{-1/2}\,dx$ yields $\omega_1 = \frac{1}{4} B(\frac{1}{4}, \frac{1}{2}) = \frac{\Gamma(1/4)\sqrt{\pi}}{4\Gamma(3/4)} = \frac{\Gamma(1/4)^2}{4\sqrt{2\pi}}$ via Euler's reflection formula $\Gamma(1/4)\Gamma(3/4) = \pi\sqrt{2}$. By $\Z[i]$-invariance of $\Lambda_i$, $\omega_3 = i\omega_1$ and $\eta_3 = \zeta(i\omega_1) = -i\eta_1$, so Legendre's relation $\eta_1\omega_3 - \eta_3\omega_1 = 2i\eta_1\omega_1 = i\pi/2$ gives $\eta_1 = \pi/(4\omega_1)$ and $R_{\Lambda_i} = \pi/(4\omega_1^2)$, proving~\eqref{eq:cm-lemniscatic}.
+
+Put $X := \sqrt{\pi}$, $Y := \Gamma(1/4)$, and $Z := e^\pi$, which are algebraically independent over $\Qbar$ by~\eqref{eq:nesterenko-cited}. For any $g_2 \in \Qbar_{>0}$ with $\lambda = (4/g_2)^{1/4} \in \Qbar_{>0}$, we have $\omega_1 \eta_1 = X^2/4$ and $\omega_1/\eta_1 = \lambda^2 Y^4/(8 X^4)$, whence $\Qbar(\omega_1, \eta_1, e^\pi) = \Qbar(X, Y, Z)$ has transcendence degree~$3$ over $\Q$. For any $q \in \Qbar$,
+\[
+  \Phi_{1,q;\,i}(\omega_1) \;=\; \frac{(1-q)\lambda Y^4 - 8q\lambda^{-1} X^4}{4\sqrt{2}\, X Y^2} \;\in\; \Qbar(X, Y) \setminus \Qbar,
+\]
+because the monomials $Y^4, X^4, XY^2$ are distinct and $(1-q, q) \ne (0,0)$; thus $\Phi_{1,q;\,i}(\omega_1)$ is transcendental and algebraically independent of $Z = e^\pi$. For distinct $q_1, q_2 \in \Qbar$, $\det\bigl(\begin{smallmatrix} 1-q_1 & -q_1 \\ 1-q_2 & -q_2 \end{smallmatrix}\bigr) = q_1 - q_2 \ne 0$, so $\Qbar(\Phi_{1,q_1;\,i}(\omega_1), \Phi_{1,q_2;\,i}(\omega_1)) = \Qbar(\omega_1, \eta_1)$, yielding transcendence degree~$3$ with $e^\pi$. Similarly, $R_{\Lambda_i} \propto X^4/Y^4$ gives $\trdeg_{\Q}\Q(\pi, R_{\Lambda_i}, e^\pi) = 3$, and $\Pi_A(-1, \tfrac{1}{2}; i) = 2(\omega_1 + \eta_1) = 2\Phi_{1,-1;\,i}(\omega_1)$ gives the $2$-torsion wall statement.
+
+(ii) For $y^2 = 4x^3 - 4$, substituting $x = t^{-1/3}$ in $\omega_1 = \frac{1}{2}\int_1^\infty (x^3 - 1)^{-1/2}\,dx$ gives $\omega_1 = \frac{1}{6}B(\frac{1}{6}, \frac{1}{2}) = \frac{\Gamma(1/6)\sqrt{\pi}}{6\Gamma(2/3)}$. Combining Legendre's duplication formula $\Gamma(1/6)\Gamma(2/3) = 2^{2/3}\sqrt{\pi}\,\Gamma(1/3)$ with Euler's reflection formula $\Gamma(1/3)\Gamma(2/3) = 2\pi/\sqrt{3}$ gives $\omega_1 = \Gamma(1/3)^3/(2^{7/3}\pi)$. By $\Z[e^{\pi i/3}]$-invariance, $\omega_3 = e^{\pi i/3}\omega_1$ and $\eta_3 = e^{-\pi i/3}\eta_1$, so Legendre's relation $i\sqrt{3}\,\eta_1\omega_1 = i\pi/2$ yields $\eta_1 = \pi/(2\sqrt{3}\,\omega_1)$ and $R_{\Lambda_{\mathrm{Eis}}} = \pi/(2\sqrt{3}\,\omega_1^2)$, proving~\eqref{eq:cm-eisenstein}. Since $\omega_1\eta_1 = \pi/(2\sqrt{3})$ and $\omega_1/\eta_1 \propto \Gamma(1/3)^6/\pi^3$, we have $\Qbar(\omega_1, \eta_1, e^{\pi\sqrt{3}}) = \Qbar(\pi, \Gamma(1/3), e^{\pi\sqrt{3}})$ of transcendence degree~$3$ by~\eqref{eq:nesterenko-cited}, and the invertible linear transformation $(q_1, q_2)$ gives the claimed transcendence degree~$3$.
+
+(iii) Solving $\Phi_q(e^{-\pi}) = (1-q)e^{-\pi} - q\pi = 0$ yields $q^*(e^{-\pi}) = (1 + \pi e^\pi)^{-1} \in \Qbar(\pi, e^\pi) \setminus \Qbar$, hence transcendental and algebraically independent of $\Gamma(1/4)$ by~\eqref{eq:nesterenko-cited} (and identically for $e^{-\pi\sqrt{3}}$). Solving $\Phi_q(1) = c\,\Phi_q(e^\pi)$ yields $\alpha_{q_*(c)} = c\pi/(1 - c e^\pi) > 0$ for $0 < c < e^{-\pi}$, whence $q_*(c) = \frac{1 - ce^\pi}{1 - ce^\pi + c\pi} \in (0,1)$. For distinct algebraic $c_1, c_2 \in (0, e^{-\pi})$, the equations $\alpha_{q_*(c_j)}^{-1} = (c_j\pi)^{-1} - e^\pi/\pi$ ($j = 1, 2$) form an invertible linear system in $(\pi^{-1}, e^\pi/\pi)$, so $\Qbar(q_*(c_1), q_*(c_2), \Gamma(1/4)) = \Qbar(\pi, e^\pi, \Gamma(1/4))$ has transcendence degree~$3$. Finally, $A_{-1,q}^{\mathrm{BC}}(\pi, e^\pi) = (1-q)(\pi + e^\pi - 1) + q\pi e^\pi$ recovers both elementary symmetric polynomials $\pi + e^\pi$ and $\pi e^\pi$ from any two distinct algebraic $q_1, q_2 \in [0,1]$, so $\Qbar(A_{-1,q_1}^{\mathrm{BC}}(\pi, e^\pi), A_{-1,q_2}^{\mathrm{BC}}(\pi, e^\pi), \Gamma(1/4)) = \Qbar(\pi, e^\pi, \Gamma(1/4))$ again has transcendence degree~$3$.
+\end{proof}

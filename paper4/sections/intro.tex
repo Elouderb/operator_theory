@@ -1,0 +1,106 @@
+\section{Introduction}\label{sec:intro}
+% Source: GROUPS_ELLIPTIC_FINDINGS.md and ROUND5_FINDINGS.md (ambient structure & calculus).
+
+\subsection{Zooming out from the degeneracy locus}
+
+Papers~1--3 of this series \cite{louderback2026a,louderback2026b,louderback2026c} study
+Construction A: the one-parameter family of generators
+\begin{equation}\label{eq:intro-Phiq}
+  \Phiq(x) = (1-q)x + q\ln x \qquad (x > 0,\ q \in [0,1])
+\end{equation}
+and the deformed operations $\Aq(a,b) = \Phiq^{-1}(\Phiq a + \Phiq b)$ and
+$\Mq(a,b) = \Phiq^{-1}(b\,\Phiq a)$ interpolating $+$, $\times$, and exponentiation on
+$\Rpos$. In Paper~1 \cite{louderback2026a}, real-analyticity together with preservation of the
+two degeneracy loci $\lociA = \{a+b=ab\}$ and $\lociB = \{a^b=ab\}$ characterizes the affine
+pencil $Ax + B\ln x$, and the ladder is extended across strips from rank~$0$ to pentation.
+Paper~2 \cite{louderback2026b} establishes the stationarity and rank-flow no-go theorem at the
+rank-$2$ junction together with the deformed factorial hierarchy and sharp extremal windows,
+while Paper~3 \cite{louderback2026c} shows that the locus $\loci = \lociA \cup \lociB$
+coincides with the base locus, stationary set, trivial-monodromy locus, rank-inverse singular
+set, and junction smoothness locus of the rank curve $r \mapsto a\,[r]\,b$.
+
+The present paper asks what lies \emph{around} Construction A once we zoom out from the
+degeneracy locus. Three interlocking structures emerge.
+
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Ambient algebraic and geometric families.} In group-theoretic terms, $\Phiq$ is
+  the integral of the pencil $(1-q)\,dx + q\,dx/x$ of invariant differentials on
+  $\Ga \times \Gm$, whose generalized Jacobian is Serre's extension of $\mathbb{P}^1$ with
+  modulus $[0]+2[\infty]$ \cite{serre1988}. Replacing $\Ga \times \Gm$ by a smooth real
+  Weierstrass elliptic curve $E$ produces the \emph{elliptic pencil}
+  $\Phis(u) = (1-s)u - s\zeta(u)$ in the universal vector extension $\Enat$: it carries exact
+  elliptic analogues of the strip-1 and strip-2 loci, an elliptic $2+2 = 2\cdot 2 = 2^2$
+  identity at inflection points $\wp''(a)=0$ (the real $3$-torsion point at $j=0$),
+  everywhere infinite-dimensional pairwise Lie algebras, and a split-nodal degeneration that
+  recovers Lambert $\W$ and Construction A. Orthogonally, varying the power-mean exponent $s$
+  in $\Phisq'(x) = [(1-q)+q x^{-s}]^{1/s}$ embeds Construction A ($s=1$, linear $1$-forms),
+  Box--Cox/Tsallis ($s=0$, \cite{boxcox1964,tsallis1988}), and the affine/$\sltwo$ line
+  ($s=-1$, linear vector fields) on one $(s,q)$ generator surface, which in turn is the
+  $\beta=0$ cusp edge of the incomplete-beta Schwarz--Christoffel family.
+\item \textbf{Lie-algebraic classification across the surface and strips.} Whole-locus
+  degeneracy preservation and finite-dimensional Lie compatibility with $+$ and $\times$ are
+  mutually exclusive outside the endpoints. More sharply, imposing fixed-carrier closure on
+  $\Rpos$ splits $\sltwo$-generated laws into three clopen components, proving an audited
+  Projective No-Go Theorem from which the $s=-1$ affine path escapes only by enlarging its
+  carrier. Using Lie's $1$-dimensional classification \cite{lie1880} and an exact Schwarzian/ODE
+  criterion, we classify all pairwise Lie algebras across Construction A (finding $\affone$,
+  the positive Witt algebra $\mathfrak{W}_{\ge 1}$, a non-isomorphic stabilizing algebra, and
+  an exact codimension-$1$ two-pole rational algebra), globally across the $(s,q)$ surface,
+  and across the Strip-$(1{+}2)$ algebras $\affone_q$. We also give a group-cohomological
+  transversality proof of Paper~2's rank-$2$ no-go theorem \cite{louderback2026b} and show
+  that Paper~1's Strip~$3 \to 4$ Julia vector field breaks completely out of $\sltwo(\R)_q$.
+\item \textbf{Rank-$q$ calculus and its dequantized endpoint.} Pulling differentiation back
+  along $\Phiq$ defines the Maurer--Cartan derivative $\dq f = (\Phiq \circ f)' = (1-q)f' + q f'/f$,
+  which drops rank from $1+q$ to $1$ and satisfies a single deformed Leibniz rule interpolating
+  the classical product rule ($q=0$) and the logarithmic power rule ($q=1$). The associated
+  metrics $d_q(x,y) = |\Phiq(x)-\Phiq(y)|$ collapse into exactly three Lipschitz classes
+  ($q=0$, $0<q<1$, $q=1$), with metric completeness switching on at $q>0$. Attempting to bisect
+  an operation and its inverse yields no real continuous half-inverse and forces a $U(1)$ family
+  of medial quasigroups. Finally, Maslov dequantization \cite{litvinov2007} at fixed $q\in(0,1)$
+  produces neither $\max$ nor $+$, but the ordinal-sum monoid $u \boxp v$ acting together with
+  a leaky-ReLU scalar action as a semimodule over $(\Rnn,+,\cdot)$.
+\end{enumerate}
+
+\subsection{Organization and epistemic status}
+
+Section~\ref{sec:prelim} records the group-theoretic preliminaries that govern any transported
+law: the abelian obstruction, the conjugation quandle at non-abelian rung~3, the polynomial
+shadows of $\operatorname{Hom}(\Gm,\Ga) = 0$ and $\operatorname{Hom}(\Ga,\Gm) = 0$, and the
+exact classification of distributivity between ranks. Section~\ref{sec:elliptic} develops the
+elliptic $(s,u)$ pencil, proves its bijection threshold, locus geometry, elliptic
+$2+2=2\cdot 2=2^2$ identity, and non-rigidity of (F1) alone via Vieta/trace identities, states
+meromorphic (F1)+(F2) rigidity together with its five elementary corner lemmas, describes the
+split-nodal degeneration to Lambert $\W$, and proves pairwise Lie-infiniteness of the elliptic
+pencil. Section~\ref{sec:surface} introduces the $(s,q)$ generator surface, proves the
+degeneracy--Lie tradeoff, the incomplete-beta embedding and $\beta=0$ boundary characterization,
+cross-interpolation duality and its $3$-jet obstruction, and the algebraic cores of the
+Stieltjes/Thorin mixture representation. Section~\ref{sec:lie} carries out the Lie-algebraic
+classification: Lie's $1$-dimensional theorem and the Schwarzian/ODE dichotomy, the audited
+fixed-carrier Projective No-Go Theorem, exact pairwise Lie algebras for Construction A and
+globally across the $(s,q)$ surface, cross-rank $\affone_q$ rigidity and Lax deformation,
+cohomological transversality at $r=2$, Strip~$3 \to 4$ Julia breakout, and a structural audit
+of the Heisenberg/Weyl and Minkowski/Cayley--Klein dictionaries. Section~\ref{sec:calculus}
+develops rank-$q$ calculus, bi-Lipschitz metric pinching, complex midpoint twists, the
+dequantized $\boxp$ semimodule, the Pick/slit-tip identities behind the warped Fourier
+transform, and an elementary fractional sophomore's dream identity. Section~\ref{sec:formal}
+maps the machine-checked statements to nineteen files in \lean{Hyperops.Groups} (Lean~4 /
+Mathlib \lean{v4.34.0-rc2}), and Section~\ref{sec:open} lists the remaining open problems.
+
+We maintain a strict separation of provenance throughout. Every algebraic and elementary
+analytic theorem proved in this repository is proved from scratch in full, and its Lean~4
+counterpart is indexed in Table~\ref{tab:lean} and Table~\ref{tab:lean-calc}; the sole
+computer-assisted step in the paper is the exact symbolic $17 \times 17$ polynomial determinant
+over $\Q(r)$ establishing the finite base case of Theorem~\ref{thm:lie-construction-a}(iv)(b)--(c)
+(all other Lie-algebraic proofs in Sections~\ref{sec:elliptic} and~\ref{sec:lie} are pure-hand).
+Known ambient identifications---Serre's generalized Jacobian for $\Ga\times\Gm$ \cite{serre1988},
+Lie's $1$-dimensional classification \cite{lie1880}, Coleman--McGuinness's rational formal
+group laws \cite{coleman1991}, the Kubo--Ando/Hansen and James representations of
+operator-monotone power means \cite{kuboando1980,james2010}, and the warped Fourier transform
+\cite{baraniuk1995}---are attributed to the literature rather than claimed as new. Four deeper
+analytic derivations that reside in an external working notebook outside this repository (the
+complex-analytic corner continuation in Theorem~\ref{thm:ell-strip2-rigid}, the full
+split-nodal theta-function asymptotics of Proposition~\ref{prop:nodal-corner}, the full
+Stieltjes/Thorin measure construction in Theorem~\ref{thm:mixture-rep}, and the
+functional-analytic deficiency-index proof of Remark~\ref{rem:hilbert-deficiency}) are stated
+with explicit source-import markers rather than sketched informally; purely numerical findings
+appear only in remarks and never in numbered statements.

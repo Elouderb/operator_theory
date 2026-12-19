@@ -1,0 +1,328 @@
+\section{Weyl--Heisenberg operators and operator-valued rank \texorpdfstring{$Q$}{Q}}\label{sec:weyl}
+
+For $n \ge 1$, let $\Herm_n := \{H \in M_n(\C) : H^* = H\}$ equipped with the Hilbert--Schmidt inner product $\langle H, K\rangle_{\mathrm{HS}} := \Tr(HK)$ and norm $\|H\|_{\mathrm{HS}} = \sqrt{\Tr(H^2)}$, and let $\SPD_n := \{A \in \Herm_n : A > 0\}$ be the open cone of strictly positive-definite Hermitian matrices. Denote eigenvalues in nonincreasing and nondecreasing order by $\lambda_1^\downarrow(A) \ge \cdots \ge \lambda_n^\downarrow(A)$ and $\lambda_1^\uparrow(A) \le \cdots \le \lambda_n^\uparrow(A)$, the logarithmic mean by
+\[
+  L(\lambda,\mu) := \begin{cases} \dfrac{\lambda - \mu}{\ln\lambda - \ln\mu}, & \lambda \neq \mu,\\ \lambda, & \lambda = \mu, \end{cases}
+  \qquad \frac{1}{L(\lambda,\mu)} = \int_0^\infty \frac{dt}{(\lambda+t)(\mu+t)} > 0,
+\]
+and scalar Construction~A by $\phi_q(x) := (1-q)x + q\ln x$, $a_q(x) := 1/\phi'_q(x) = x/((1-q)x+q)$, with operator extension $\Phiq(A) := (1-q)A + q\ln A$ on $\SPD_n$. Write $[X,Y] := XY - YX$ and $\{X,Y\} := XY + YX$.
+
+\begin{remark}[Honest audit fence: $2$-jet and generic identities (null boundaries)]\label{rem:weyl-null}
+Before stating the nonlinear operator theorems of this section, we quarantine three identities that are algebraically valid but do not represent new phenomena specific to Construction~A \cite{louderback-paper4}:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Heisenberg $H_3(\R)$ $2$-jet collapse:} On $H_3(\R) = \{I + N : N^3 = 0\}$, $\widetilde{\Phi}_{s,q}(I+N) = N - \frac{q}{2}N^2$ depends only on $\Phi''_{s,q}(1) = -q$, independent of $s$ (varying $q$ shifts the Heisenberg $2$-cocycle only by a $2$-coboundary, \lean{WeylPhase.cocycle\_coboundary}).
+  \item \emph{Inversion flip $q \leftrightarrow 2-q$:} Under $x \mapsto 1/x$, any $C^2$ generator with $\Phi(1) = 0, \Phi'(1) = 1, \Phi''(1) = -q$ maps to $\Psi(x) = -\Phi(1/x)$ with $\Psi''(1) = -(2-q)$, matching textbook $\tau \leftrightarrow 1-\tau$ quantization ordering (\lean{WeylOrdering.lean}).
+  \item \emph{Abstract Weyl rule:} $[f(X), P] = i\hbar f'(X)$ holds for any smooth $f$; the structural content in Theorem~\ref{thm:lame-rectification} is the identification of $\Phis'(X)$ with the Weierstrass Lam\'e potential and its exact alignment with Paper~4's bijection threshold.
+\end{enumerate}
+Every theorem below goes strictly beyond $2$-jets and relies on the full nonlinear functional calculus on $\SPD_n$.
+\end{remark}
+
+\subsection{Global \texorpdfstring{$\SPD_n$}{SPD\_n} diffeomorphism, Weyl BCH phase, and trace rank-velocity}
+
+\begin{theorem}[Global $\SPD_n$ diffeomorphism and Daleckii--Krein Fr\'echet derivative]\label{thm:spd-diffeo}
+Fix $n \ge 1$ and $q \in (0,1]$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item $\Phiq : \SPD_n \xrightarrow{\sim} \Herm_n$ is a global real-analytic diffeomorphism, with inverse $\Phiq^{-1}(Y) = \phi_q^{-1}(Y)$ given by functional calculus of $\phi_q^{-1}(w) = \alq^{-1}\W_0(\alq e^{w/q})$ ($q \in (0,1)$) or $e^Y$ ($q = 1$).
+  \item For every $A \in \SPD_n$ and $H \in \Herm_n$,
+    \begin{equation}\label{eq:spd-frechet}
+      D\Phiq(A)[H] = (1-q)H + q\int_0^\infty (A+tI)^{-1} H (A+tI)^{-1}\,dt.
+    \end{equation}
+    In an eigenbasis $A = U\diag(\lambda_1,\dots,\lambda_n)U^*$ ($\widetilde{H} := U^* H U$), $(U^* D\Phiq(A)[H] U)_{ij} = ((1-q) + q/L(\lambda_i,\lambda_j))\widetilde{H}_{ij}$. Hence $D\Phiq(A)$ is self-adjoint and strictly positive-definite on $(\Herm_n, \langle\cdot,\cdot\rangle_{\mathrm{HS}})$:
+    \[
+      \left((1-q) + \frac{q}{\lambda_{\max}(A)}\right)\|H\|_{\mathrm{HS}}^2
+      \le \langle H, D\Phiq(A)[H]\rangle_{\mathrm{HS}}
+      \le \left((1-q) + \frac{q}{\lambda_{\min}(A)}\right)\|H\|_{\mathrm{HS}}^2.
+    \]
+  \item The transported law $\Aq(A,B) := \Phiq^{-1}(\Phiq(A)+\Phiq(B))$ makes $(\SPD_n, \Aq)$ a unitarily equivariant real-analytic abelian Lie group isomorphic to $(\Herm_n, +)$, with neutral element $\eq I$ and endpoint limits $\lim_{q \to 0^+}\Aq(A,B) = A + B$ and $\lim_{q \to 1^-}\Aq(A,B) = e^{\ln A + \ln B}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Functional calculus of the bijection $\phi_q : \Rpos \xrightarrow{\sim} \R$ gives global bijectivity. Since $\phi_q$ is holomorphic on $\C \setminus (-\infty,0] \supset \sigma(A)$, Riesz--Dunford functional calculus proves real-analyticity of $\Phiq$. For $q \in (0,1)$ and $w = u + iv$ in the horizontal strip $S_q := \{|\im w| < q\pi\}$, $\arg(\alq e^{w/q}) = v/q \in (-\pi,\pi)$, so $\alq e^{w/q} \notin (-\infty,0] \supset (-\infty,-1/e]$; hence $\phi_q^{-1}$ is holomorphic on $S_q \supset \R$, and Riesz--Dunford calculus on a contour inside $S_q$ enclosing $\sigma(Y) \subset \R$ proves real-analyticity of $\Phiq^{-1}$.
+
+(ii) Differentiating $\ln A = \int_0^\infty ((1+t)^{-1}I - (A+tI)^{-1})\,dt$ via $D(A+tI)^{-1}[H] = -(A+tI)^{-1}H(A+tI)^{-1}$ gives \eqref{eq:spd-frechet}. Conjugating by $U$ evaluates the $(i,j)$ integral to $1/L(\lambda_i,\lambda_j) \in [\lambda_{\max}(A)^{-1}, \lambda_{\min}(A)^{-1}]$, giving self-adjointness and both Hilbert--Schmidt bounds.
+
+(iii) Transport from $(\Herm_n,+)$ gives the group axioms and unitary equivariance. As $q \to 0^+$, $Y_q := \Phiq(A)+\Phiq(B) \to A+B \in \SPD_n$; on a compact spectral interval $[m,M] \subset \Rpos$ enclosing $\sigma(A+B)$, $x = \phi_q^{-1}(y)$ stays in $[m/2, 2M]$ for small $q$ and obeys $|x - y| = \frac{q}{1-q}|x - \ln x| = O(q)$ uniformly, so $\Aq(A,B) \to A+B$. As $q \to 1^-$, $Y_q \to \ln A + \ln B$ and $\phi_q^{-1} \to \exp$ uniformly on compacta, giving $\Aq(A,B) \to e^{\ln A + \ln B}$.
+\end{proof}
+
+\begin{proposition}[Weyl exponentials and exact BCH self-adjointness phase]\label{prop:weyl-bch}
+For Hermitian $X, P$ satisfying the canonical commutation relation $[X,P] = i\hbar$ with central $i\hbar$ (in the Weyl algebra or on the common analytic-vector domain in $L^2(\R)$; note by \lean{WeylPhase.no\_finite\_ccr} that no finite-dimensional matrices satisfy $[X,P] = i\hbar I$ for $\hbar \neq 0$), setting $A = e^X$ and $B = e^P$ gives
+\begin{equation}\label{eq:weyl-bch}
+  A_0(e^X, e^P) = e^X + e^P, \qquad
+  A_1(e^X, e^P) = e^{X+P} = e^{-i\hbar/2}e^X e^P = e^{+i\hbar/2}e^P e^X.
+\end{equation}
+For $\hbar \notin 2\pi\Z$, $e^X e^P$ is not self-adjoint, and $e^{-i\hbar/2}$ is the unique unimodular factor (fixed in sign by positivity) restoring self-adjointness to $e^X e^P$.
+\end{proposition}
+
+\begin{proof}
+Since $[X,[X,P]] = [P,[X,P]] = 0$, the Baker--Campbell--Hausdorff formula truncates at second order: $e^X e^P = e^{X+P + \frac{1}{2}[X,P]} = e^{+i\hbar/2}e^{X+P}$ and $e^P e^X = e^{-i\hbar/2}e^{X+P}$, giving \eqref{eq:weyl-bch}. Taking adjoints, $(e^{i\theta}e^X e^P)^* = e^{-i\theta}e^P e^X = e^{-i\theta - i\hbar}e^X e^P$ equals $e^{i\theta}e^X e^P$ iff $e^{2i\theta} = e^{-i\hbar}$, i.e., $e^{i\theta} = \pm e^{-i\hbar/2}$; positivity selects $+e^{-i\hbar/2}$.
+\end{proof}
+
+\begin{theorem}[Operator and trace rank-velocity, trace--determinant conservation, and Karamata--Lidskii sandwich]\label{thm:op-velocity}
+Fix $A, B \in \SPD_n$ and set $C(q) := \Aq(A,B)$ for $q \in (0,1)$, $C(0) := A+B$, $C(1) := e^{\ln A + \ln B}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Operator and trace velocity)} For every $q \in (0,1)$,
+    \[
+      D\Phiq(C(q))[C'(q)] = \frac{1}{q}\bigl(C(q) - A - B\bigr) = \frac{1}{1-q}\bigl(\ln A + \ln B - \ln C(q)\bigr),
+    \]
+    and with $a_q(C) := C((1-q)C+qI)^{-1}$,
+    \begin{equation}\label{eq:trace-vel}
+      \frac{d}{dq}\Tr\Aq(A,B)
+      = \frac{1}{q}\Tr\bigl(a_q(C(q))(C(q)-A-B)\bigr)
+      = \frac{1}{1-q}\Tr\bigl(a_q(C(q))(\ln A + \ln B - \ln C(q))\bigr),
+    \end{equation}
+    with exact endpoint derivatives $\left.\frac{d}{dq}\Tr\Aq\right|_{0^+} = \ln\frac{\det(A)\det(B)}{\det(A+B)}$ and $\left.\frac{d}{dq}\Tr\Aq\right|_{1^-} = \Tr(C(1)^2 - C(1)(A+B))$.
+  \item \emph{(Trace--determinant conservation and AM--GM lower bound)} For every $q \in [0,1]$,
+    \[
+      (1-q)\Tr\Aq(A,B) + q\ln\det\Aq(A,B) = (1-q)\Tr(A+B) + q\ln\det(AB),
+    \]
+    and hence $\frac{1}{n}\Tr\Aq(A,B) \ge \phi_q^{-1}\bigl((1-q)\frac{\Tr(A+B)}{n} + q\ln(\det(AB)^{1/n})\bigr)$.
+  \item \emph{(Karamata--Lidskii sandwich and Golden--Thompson)} For every $q \in (0,1]$,
+    \begin{equation}\label{eq:karamata-sandwich}
+      \sum_{i=1}^{n} \Aq\bigl(\lambda_i^\downarrow(A),\,\lambda_i^\uparrow(B)\bigr)
+      \le \Tr\Aq(A,B)
+      \le \sum_{i=1}^{n} \Aq\bigl(\lambda_i^\downarrow(A),\,\lambda_i^\downarrow(B)\bigr),
+    \end{equation}
+    strict on both sides whenever $[A,B] \neq 0$. At $q = 1$, Golden--Thompson \cite[Thm.~IX.3.7]{bhatia1997} refines the upper bound to $\Tr(e^{\ln A+\ln B}) \le \Tr(AB) \le \sum_{i=1}^n \lambda_i^\downarrow(A)\lambda_i^\downarrow(B)$, strict whenever $[A,B] \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Differentiating $(1-q)C(q) + q\ln C(q) = (1-q)(A+B) + q(\ln A+\ln B)$ in $q$ gives $D\Phiq(C)[C'] = (\ln A + \ln B - \ln C) + (C - A - B)$, and substituting $(1-q)(C-A-B) = q(\ln A+\ln B-\ln C)$ eliminates either term. By self-adjointness of $D\Phiq(C)$ on $\Herm_n$,
+\[
+  \frac{d}{dq}\Tr C(q) = \langle I, C'(q)\rangle_{\mathrm{HS}}
+  = \bigl\langle (D\Phiq(C))^{-1}[I],\, D\Phiq(C)[C'(q)]\bigr\rangle_{\mathrm{HS}};
+\]
+since $D\Phiq(C)[I] = \Phiq'(C)$, $(D\Phiq(C))^{-1}[I] = a_q(C)$, proving \eqref{eq:trace-vel}. Taking $q \to 0^+$ ($a_0(A+B) = I$) and $q \to 1^-$ ($a_1(C(1)) = C(1)$) gives the endpoint velocities.
+
+(ii) Taking the trace of $\Phiq(C(q)) = \Phiq(A) + \Phiq(B)$ gives conservation; AM--GM $\ln\det C(q) \le n\ln(\Tr C(q)/n)$ and monotonicity of $\phi_q^{-1}$ yield the lower bound.
+
+(iii) Set $X := \Phiq(A)$ and $Y := \Phiq(B)$. By the Lidskii--Wielandt majorization theorem \cite[Thm.~III.4.1]{bhatia1997}, $\lambda^\downarrow(X) + \lambda^\uparrow(Y) \prec \lambda^\downarrow(X+Y) \prec \lambda^\downarrow(X) + \lambda^\downarrow(Y)$. Because $\phi_q''(x) = -q/x^2 < 0$, $\phi_q^{-1}$ is strictly convex on $\R$; Karamata's majorization inequality \cite[Thm.~II.3.1]{bhatia1997} immediately yields \eqref{eq:karamata-sandwich}, with equality on either side iff $\lambda^\downarrow(X+Y)$ equals the corresponding endpoint sum, which by top-eigenvector induction forces simultaneous diagonalization and $[A,B] = 0$.
+\end{proof}
+
+\subsection{Complete collapse of \texorpdfstring{$\lociA^{\mathrm{op}}(n)$}{L\_1\^{}op(n)} and the \texorpdfstring{$\cot$}{cot} vs.\ \texorpdfstring{$\coth$}{coth} geometric bifurcation}
+
+In Theorem~\ref{thm:noncomm-locus}(iii), the compact spherical geometry of $\Hbb$ generated a $5$-dimensional non-commuting Strip-1 degeneracy locus governed by $\theta_a\cot\theta_a + \theta_b\cot\theta_b = w\cot w$. On the non-compact hyperbolic cone $\SPD_n$, the opposite phenomenon occurs: every non-commuting solution is destroyed in all dimensions $n \ge 1$.
+
+\begin{theorem}[Complete collapse of $\lociA^{\mathrm{op}}(n)$ to the commuting variety]\label{thm:op-collapse}
+Fix $n \ge 1$ and set $\lociA^{\mathrm{op}}(n) := \{(A,B) \in \SPD_n^2 : \Aq(A,B) \text{ is independent of } q \in [0,1]\}$.\footnote{The general-$n$ AM--GM and trace--determinant collapse core and the $n = 2$ hyperbolic $r\coth r$ obstruction are machine-checked in Lean~4 in \lean{Hyperops.Groups.NonCommDegeneracy} (\lean{am\_gm\_eq\_one\_of\_prod\_eq\_one\_sum\_le}, \lean{spd\_eq\_one\_of\_det\_eq\_one\_trace\_le}, \lean{op\_degeneracy\_det\_inv\_sum\_eq\_one}, \lean{op\_degeneracy\_comm\_of\_gt}, \lean{lt\_sinh\_of\_pos}, \lean{rcoth\_strictMono}, \lean{coth\_strictAnti}, \lean{spd2\_coth\_obstruction}); see Table~\ref{tab:lean-all}.}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item For $(A,B) \in \SPD_n^2$, the following are equivalent: $(A,B) \in \lociA^{\mathrm{op}}(n)$; $A_{q_1}(A,B) = A_{q_2}(A,B)$ for some $q_1 \neq q_2$ in $[0,1]$; and $A + B = e^{\ln A + \ln B}$. Every such pair satisfies $A > I$, $B > I$, and $A + B \ge 4I$.
+  \item \emph{(Global commutation for all $n \ge 1$)} Every $(A,B) \in \SPD_n^2$ satisfying $A + B = e^{\ln A + \ln B}$ necessarily commutes and obeys $A + B = AB$:
+    \begin{equation}\label{eq:op-collapse}
+      \lociA^{\mathrm{op}}(n) = \bigl\{(A,B) \in \SPD_n^2 : [A,B] = 0,\ (A-I)(B-I) = I\bigr\}.
+    \end{equation}
+  \item \emph{(Direct $n = 2$ hyperbolic $\coth$ obstruction)} Writing $A = e^X$, $B = e^Y \in \SPD_2$ in Pauli coordinates $X = x_0 I + \vec{r}_1\cdot\vec{\sigma}$, $Y = y_0 I + \vec{r}_2\cdot\vec{\sigma}$ ($r_i = \|\vec{r}_i\|$, $R = \|\vec{r}_1 + \vec{r}_2\|$), non-commutation $[X,Y] \neq 0$ reduces $e^X + e^Y = e^{X+Y}$ to $r_1\coth r_1 + r_2\coth r_2 = R\coth R$, which has no solutions because $r \mapsto r\coth r$ is strictly increasing and strictly subadditive on $(0,\infty)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If $C := A + B = e^{\ln A + \ln B}$, then $\ln C = \ln A + \ln B$, so $\Phiq(C) = \Phiq(A) + \Phiq(B)$ for all $q \in [0,1]$. Conversely, $A_{q_1}(A,B) = A_{q_2}(A,B) =: C$ ($q_1 \neq q_2$) gives $(1-q_k)(C-A-B) + q_k(\ln C - \ln A - \ln B) = 0$ ($k=1,2$), whose $2\times 2$ determinant is $q_2 - q_1 \neq 0$, forcing $C = A+B$ and $\ln C = \ln A + \ln B$. By operator monotonicity of $\ln$, $\ln A + \ln B = \ln(A+B) > \ln A \implies B > I$ (and $A > I$); by operator concavity of $\ln$, $\ln((A+B)/2) \ge \frac{1}{2}(\ln A + \ln B) = \frac{1}{2}\ln(A+B) \implies \ln(A+B) \ge (\ln 4)I \implies A+B \ge 4I$.
+
+(ii) Put $X := \ln A$ and $Y := \ln B$, so $e^X + e^Y = e^{X+Y}$. Multiply on the left by $e^{-(X+Y)}$ and take the trace, then apply the weak Golden--Thompson inequality $\Tr(e^U e^V) \ge \Tr(e^{U+V})$ \cite[Thm.~IX.3.7]{bhatia1997} twice:
+\[
+  n = \Tr(I) = \Tr\bigl(e^{-(X+Y)}e^X\bigr) + \Tr\bigl(e^{-(X+Y)}e^Y\bigr)
+  \ge \Tr(e^{-Y}) + \Tr(e^{-X}) = \Tr(A^{-1} + B^{-1}).
+\]
+On the other hand, $M := A^{-1} + B^{-1} \in \SPD_n$ satisfies $AMB = A + B = e^{X+Y}$, so $\det(A)\det(M)\det(B) = \det(e^{X+Y}) = e^{\Tr X + \Tr Y} = \det(A)\det(B)$, forcing $\det(M) = 1$. By AM--GM on the positive eigenvalues $\mu_1,\dots,\mu_n$ of $M$,
+\[
+  n \ge \Tr(M) = \sum_{i=1}^{n}\mu_i \ge n\Bigl(\prod_{i=1}^{n}\mu_i\Bigr)^{1/n} = n\,\det(M)^{1/n} = n.
+\]
+Equality in AM--GM forces $\mu_1 = \cdots = \mu_n = 1$, hence $M = A^{-1} + B^{-1} = I$. Multiplying on the left by $A$ and on the right by $B$ yields $A + B = AB$, i.e., $(A-I)(B-I) = I$. Since left inverses of square matrices are right inverses (\lean{Hermitian.degeneracy\_comm}), $(B-I)(A-I) = I$, giving $BA = A + B = AB$ and $[A,B] = 0$.
+
+(iii) Using $e^{v_0 I + \vec{v}\cdot\vec{\sigma}} = e^{v_0}(\cosh\|\vec{v}\|I + \sinhc(\|\vec{v}\|)\vec{v}\cdot\vec{\sigma})$ ($\sinhc(t) := (\sinh t)/t$), non-commutation forces $\vec{r}_1, \vec{r}_2 \in \R^3$ to be linearly independent, so $r_1, r_2 > 0$ and $0 < R < r_1 + r_2$. Equating traceless parts of $e^X + e^Y = e^{X+Y}$ yields $e^{-y_0} = \sinhc(R)/\sinhc(r_1)$ and $e^{-x_0} = \sinhc(R)/\sinhc(r_2)$; substituting into the scalar part divided by $e^{x_0+y_0}$ produces $r_1\coth r_1 + r_2\coth r_2 = R\coth R$. However, $(r\coth r)' = (\sinh(2r) - 2r)/(2\sinh^2 r) > 0$ and $(\coth r)' = -\operatorname{csch}^2 r < 0$ on $(0,\infty)$, so
+\[
+  R\coth R < (r_1+r_2)\coth(r_1+r_2) = r_1\coth(r_1+r_2) + r_2\coth(r_1+r_2) < r_1\coth r_1 + r_2\coth r_2,
+\]
+a contradiction.
+\end{proof}
+
+\begin{remark}[Numerical spectral flow of Harper--Hofstadter and discrete-torus Weyl operators]\label{rem:harper-flow}
+To illustrate $\Aq(A,B)$ on non-commuting physical Hamiltonians, consider the shifted Harper--Hofstadter pair $A = cI + U_N + U_N^*$, $B = cI + V_N + V_N^*$ ($U_N V_N = e^{2\pi i p/N} V_N U_N$, $c = 2.5$). Table~\ref{tab:harper-flow} (computed in \texttt{scratch/verify\_weyl\_operator\_rank.py}) shows non-monotone trace flow (dipping near $q \approx 0.4$--$0.5$ before surging upward), $2.8\times$--$4.2\times$ expansion of the principal Hofstadter band gap without gap closure, and strictly positive Golden--Thompson gaps $\Tr(AB) - \Tr(A_1) \in \{1.0385,\, 2.0003,\, 0.1327\}$. On discrete-torus Weyl exponentials ($N = 16$, $\beta = 0.8$, $A = e^{\beta X_N}$, $B = e^{\beta P_N}$), $\Tr\Aq$ is likewise non-monotone ($66.45 \to 52.19 \to 62.46$) while the mean consecutive level-spacing ratio drifts monotonically from $\langle r\rangle = 0.8216$ ($q = 0$) to $0.6342$ ($q = 1$). On the truncated harmonic oscillator ($N = 16$, $\beta = 0.35$, $[X_N,P_N] = i(I - N|N-1\rangle\langle N-1|)$), $\det(\Aq)^{1/N}$ flows monotonically from $2.4543$ down to $1$ and $\Tr(\Aq)$ decreases monotonically from $49.039$ to $35.735$.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{Numerical spectral flow of $\Aq(A,B)$ for shifted Harper--Hofstadter operators ($c = 2.5$).}
+\label{tab:harper-flow}
+\scriptsize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Flux $p/N$ ($N$) & $q$ & $\lambda_{\min}$ & $\lambda_{\max}$ & Width & Max gap & $\Tr(\Aq)$ & $\det(\Aq)^{1/N}$ \\
+\midrule
+$1/3$ ($N=12$) & $0.00$ & $2.55051$ & $7.73205$ & $5.18154$ & $2.44949$ & $60.00000$ & $4.59454$ \\
+               & $0.50$ & $1.89491$ & $8.17482$ & $6.27991$ & $2.83111$ & $59.82095$ & $4.39161$ \\
+               & $1.00$ & $0.96833$ & $12.72828$ & $11.75995$ & $6.94881$ & $73.96148$ & $4.32657$ \\
+$2/5$ ($N=15$) & $0.00$ & $2.50431$ & $7.61803$ & $5.11372$ & $1.99722$ & $75.00000$ & $4.56959$ \\
+               & $0.50$ & $1.78066$ & $7.99548$ & $6.21482$ & $2.40610$ & $74.21977$ & $4.26577$ \\
+               & $1.00$ & $0.86133$ & $11.66183$ & $10.80050$ & $5.64424$ & $91.74968$ & $4.04956$ \\
+$1/12$ ($N=12$)& $0.00$ & $1.48996$ & $8.51004$ & $7.02008$ & $0.91542$ & $60.00000$ & $4.52368$ \\
+               & $0.50$ & $0.87976$ & $9.18170$ & $8.30194$ & $1.05285$ & $59.40199$ & $4.20404$ \\
+               & $1.00$ & $0.47287$ & $17.97905$ & $17.50618$ & $3.88119$ & $74.86726$ & $3.99967$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Non-commuting operator-valued rank \texorpdfstring{$Q$}{Q} and Global Diffeomorphism on \texorpdfstring{$0 < Q \le I$}{0 < Q <= I}}
+
+Promote scalar rank to a Hermitian observable $Q \in \Herm_n$ not necessarily commuting with $A \in \SPD_n$, and define
+\begin{align}\label{eq:op-rank-gens}
+  \Phi_Q^L(A) &:= (I-Q)A + Q\ln A, \qquad
+  \Phi_Q^R(A) := (\Phi_Q^L(A))^*, \nonumber\\
+  \Phi_Q^{\mathrm{Weyl}}(A) &:= \frac{1}{2}\{I-Q, A\} + \frac{1}{2}\{Q, \ln A\} \in \Herm_n.
+\end{align}
+
+\begin{theorem}[Ordering--velocity identity and Lambert-conjugate Hermiticity kernel]\label{thm:ordering-velocity}
+For every $Q \in \Herm_n$ and $A \in \SPD_n$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item The left, right, and Weyl-symmetrized generators satisfy
+    \begin{align*}
+      \Phi_Q^L(A) - \Phi_Q^{\mathrm{Weyl}}(A) &= \frac{1}{2}[Q, \ln A - A] = \frac{1}{2}[Q, \partial_q\Phiq(A)], \\
+      \Phi_Q^L(A) - \Phi_Q^R(A) &= [Q, \partial_q\Phiq(A)],
+    \end{align*}
+    giving the exact Hermitian/skew-Hermitian decomposition of $\Phi_Q^L(A)$.
+  \item In an eigenbasis $A = U\diag(\lambda_1,\dots,\lambda_n)U^*$ ($\widetilde{Q} := U^* Q U$),
+    \[
+      \bigl(U^*(\Phi_Q^L(A) - \Phi_Q^{\mathrm{Weyl}}(A))U\bigr)_{ij}
+      = \frac{1}{2}\left(\frac{1}{L(\lambda_i,\lambda_j)} - 1\right)\bigl(U^*[Q,A]U\bigr)_{ij}.
+    \]
+    Hence $\Phi_Q^L(A) \in \Herm_n$ iff $\widetilde{Q}_{ij} = 0$ for all $(i,j)$ with $L(\lambda_i,\lambda_j) \neq 1$. If $\sigma(A) \subseteq (0,1]$ or $\sigma(A) \subseteq [1,\infty)$, then $\Phi_Q^L(A) \in \Herm_n \iff [Q,A] = 0$; however, if $A$ has a Lambert-conjugate eigenvalue pair $\lambda_1 < 1 < \lambda_2$ with $\lambda_1 e^{-\lambda_1} = \lambda_2 e^{-\lambda_2}$ (equivalently $L(\lambda_1,\lambda_2) = 1$, $\lambda_2 = -\W_{-1}(-\lambda_1 e^{-\lambda_1})$), then $\Phi_Q^L(A) = \Phi_Q^{\mathrm{Weyl}}(A)$ is Hermitian even for non-commuting $Q$ coupling those eigenspaces.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $\Phi_Q^L(A) - \Phi_Q^R(A) = (I-Q)A - A(I-Q) + Q\ln A - (\ln A)Q = [Q, \ln A - A]$, which is skew-Hermitian, and $\Phi_Q^L - \Phi_Q^{\mathrm{Weyl}} = \frac{1}{2}(\Phi_Q^L - \Phi_Q^R)$. (ii) Putting $u(x) := \ln x - x$, $(U^*[Q,u(A)]U)_{ij} = \widetilde{Q}_{ij}(u(\lambda_j)-u(\lambda_i)) = (L(\lambda_i,\lambda_j)^{-1}-1)\widetilde{Q}_{ij}(\lambda_j-\lambda_i)$. Since $u'(x) = x^{-1}-1$ is $> 0$ on $(0,1)$ and $< 0$ on $(1,\infty)$, $u(\lambda_1) = u(\lambda_2)$ with $\lambda_1 < \lambda_2$ holds iff $0 < \lambda_1 < 1 < \lambda_2$ and $\lambda_1 e^{-\lambda_1} = \lambda_2 e^{-\lambda_2}$.
+\end{proof}
+
+\begin{theorem}[Robertson rank--value uncertainty and commutator equivalence]\label{thm:rank-uncertainty}
+For every $Q \in \Herm_n$, $A \in \SPD_n$, unit state $|\psi\rangle \in \C^n$, and scalar $q \in [0,1]$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item $\Delta_\psi Q\cdot\Delta_\psi A \ge \frac{1}{2}|\langle\psi|[Q,A]|\psi\rangle|$ and $\Delta_\psi Q\cdot\Delta_\psi\Phiq(A) \ge \frac{1}{2}|(1-q)\langle\psi|[Q,A]|\psi\rangle + q\langle\psi|[Q,\ln A]|\psi\rangle|$.
+  \item In contrast to $\ln A - A$ in Theorem~\ref{thm:ordering-velocity},
+    \[
+      \left((1-q) + \frac{q}{\lambda_{\max}(A)}\right)\|[Q,A]\|_{\mathrm{HS}}
+      \le \bigl\|[Q,\Phiq(A)]\bigr\|_{\mathrm{HS}}
+      \le \left((1-q) + \frac{q}{\lambda_{\min}(A)}\right)\|[Q,A]\|_{\mathrm{HS}},
+    \]
+    so $[Q,\Phiq(A)] = 0 \iff [Q,A] = 0$ unconditionally for every $q \in [0,1]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Immediate from Robertson's uncertainty inequality. (ii) In an eigenbasis of $A$, $(U^*[Q,\Phiq(A)]U)_{ij} = \phi_q^{[1]}(\lambda_i,\lambda_j)(U^*[Q,A]U)_{ij}$; squaring and summing using $(1-q)+q/\lambda_{\max} \le \phi_q^{[1]}(\lambda_i,\lambda_j) \le (1-q)+q/\lambda_{\min}$ proves the two-sided bound.
+\end{proof}
+
+We now prove that non-commutation $[Q,A] \neq 0$ can \emph{never} create fold points inside the physical rank interval $0 \le Q \le I$, and that $\Phi_Q^{\mathrm{Weyl}}$ is a global diffeomorphism on all of $\SPD_n$ whenever $0 < Q \le I$.
+
+\begin{theorem}[Global Diffeomorphism Theorem for $\Phi_Q^{\mathrm{Weyl}}$ on $0 < Q \le I$ with zero fold points]\label{thm:weyl-global-diffeo}
+Fix $n \ge 1$ and $Q \in \Herm_n$. Let $L_Q(H) := \frac{1}{2}\{Q,H\}$ and $M_A(H) := D\ln(A)[H]$ on $(\Herm_n, \langle\cdot,\cdot\rangle_{\mathrm{HS}})$.\footnote{The positive-spectrum factorization $L_Q((L_Q^{-1}-I)+M_A) = (I-L_Q) + L_Q M_A$ and zero-fold-point theorem are machine-checked in Lean~4 in \lean{Hyperops.Groups.NonCommDegeneracy} (\lean{posDef\_prod\_eigenvalue\_pos}, \lean{weyl\_jacobian\_factorization}, \lean{inv\_sub\_one\_posSemidef}, \lean{weyl\_rank\_spectrum\_pos}, \lean{weyl\_rank\_no\_fold\_points}); see Table~\ref{tab:lean-all}.}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Universal $2[Q]2 = 4$)} For every $Q \in \Herm_n$ and every $(a,b) \in \lociA$, $\Phi_Q^{\mathrm{Weyl}}(aI) + \Phi_Q^{\mathrm{Weyl}}(bI) = \Phi_Q^{\mathrm{Weyl}}((a+b)I)$; in particular, $\Phi_Q^{\mathrm{Weyl}}(2I) + \Phi_Q^{\mathrm{Weyl}}(2I) = \Phi_Q^{\mathrm{Weyl}}(4I)$.
+  \item \emph{(Strictly real positive spectrum and zero fold points on $0 \le Q \le I$)} For every $A \in \SPD_n$,
+    \begin{equation}\label{eq:weyl-jac}
+      D\Phi_Q^{\mathrm{Weyl}}(A) = L_{I-Q} + L_Q \circ M_A.
+    \end{equation}
+    Whenever $0 \le Q \le I$, every eigenvalue of $D\Phi_Q^{\mathrm{Weyl}}(A)$ is strictly real and strictly positive (hence zero fold points exist). Specifically, for $0 < Q \le I$, $D\Phi_Q^{\mathrm{Weyl}}(A)$ is similar to the strictly positive-definite self-adjoint operator
+    \begin{equation}\label{eq:weyl-sim}
+      L_Q^{-1/2}\,D\Phi_Q^{\mathrm{Weyl}}(A)\,L_Q^{1/2}
+      = L_Q^{1/2}\Bigl((L_Q^{-1} - I_{\Herm_n}) + M_A\Bigr)L_Q^{1/2} > 0.
+    \end{equation}
+    Moreover, its symmetric part $\mathcal{S}(Q,A) := \frac{1}{2}(D\Phi_Q^{\mathrm{Weyl}}(A) + D\Phi_Q^{\mathrm{Weyl}}(A)^*)$ satisfies $\mathcal{S}(Q,A) \ge \lambda_{\max}(A)^{-1}I_{\Herm_n} > 0$ whenever $\lambda_{\min}(A)^{-1} + \lambda_{\max}(A)^{-1} \le 2$ (in particular, for all $A \ge I$), whereas for $\lambda_{\min}(A) < 1$ non-normality can make $\lambda_{\min}(\mathcal{S}(Q,A)) < 0$ while $\sigma(D\Phi_Q^{\mathrm{Weyl}}(A)) \subset \Rpos$.
+  \item \emph{(Global Diffeomorphism Theorem on $0 < Q \le I$)} For every $0 < Q \le I$, $\Phi_Q^{\mathrm{Weyl}} : \SPD_n \xrightarrow{\sim} \Herm_n$ is a global real-analytic diffeomorphism, making $(\SPD_n, A_Q^{\mathrm{Weyl}})$ a globally defined real-analytic abelian Lie group isomorphic to $(\Herm_n, +)$ with neutral element $E_Q = U\diag(e_{q_1},\dots,e_{q_n})U^*$ (where $Q = U\diag(q_1,\dots,q_n)U^*$) and universal identity $A_Q^{\mathrm{Weyl}}(2I, 2I) = 4I$.
+  \item \emph{(Fold points outside $[0,I]$)} When $\lambda_{\max}(Q) > 1$ or $\lambda_{\min}(Q) < 0$, $\det D\Phi_Q^{\mathrm{Weyl}}(A) = 0$ acquires genuine fold hypersurfaces in $\SPD_n$ (e.g., at $A = \frac{q_0}{q_0-1}I$ for any $q_0 \in \sigma(Q) \setminus [0,1]$, shifted by non-commutation $[Q,A] \neq 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since scalar matrices $cI$ are central, $\Phi_Q^{\mathrm{Weyl}}(cI) = c(I-Q) + (\ln c)Q$, giving additivity on $\lociA$.
+
+(ii) Differentiating \eqref{eq:op-rank-gens} yields \eqref{eq:weyl-jac}. In an eigenbasis $Q = U\diag(q_1,\dots,q_n)U^*$, $(U^* L_Q(H) U)_{ij} = \frac{q_i+q_j}{2}(U^* H U)_{ij}$, so $L_Q$ is self-adjoint on $\Herm_n$ with spectrum $\{\frac{q_i+q_j}{2}\}$. When $0 < Q \le I$, we have $0 < L_Q \le I_{\Herm_n}$, hence $L_Q^{-1} - I_{\Herm_n} \ge 0$ (indeed $L_Q^{-1} - I = (I-L_Q) + (I-L_Q)L_Q^{-1}(I-L_Q) \ge 0$), while $M_A > 0$ by Theorem~\ref{thm:spd-diffeo}(ii). Factoring $L_{I-Q} + L_Q M_A = L_Q((L_Q^{-1} - I_{\Herm_n}) + M_A)$ and conjugating by $L_Q^{-1/2}$ yields \eqref{eq:weyl-sim}, proving $\sigma(D\Phi_Q^{\mathrm{Weyl}}(A)) \subset \Rpos$. On the closed boundary $0 \le Q \le I$, decomposing $\Herm_n = V_0 \oplus V_1$ with $V_0 = \ker L_Q$ and $V_1 = V_0^\perp$ puts $D\Phi_Q^{\mathrm{Weyl}}(A)$ in block lower-triangular form $\left(\begin{smallmatrix} I_{V_0} & 0 \\ L_Q P_1 M_A P_0 & L_{I-Q}|_{V_1} + L_Q|_{V_1}(P_1 M_A P_1) \end{smallmatrix}\right)$; its eigenvalues are $1$ on $V_0$ and the eigenvalues of $L_{I-Q}|_{V_1} + L_Q|_{V_1}(P_1 M_A P_1)$ on $V_1$, which are strictly positive real by the same conjugation using $P_1 M_A P_1 > 0$. For the symmetric part, write $M_A = \mu_0 I_{\Herm_n} + \Delta_A$ where $\mu_0 = \frac{1}{2}(\lambda_{\min}^{-1} + \lambda_{\max}^{-1})$ and $\|\Delta_A\|_{\mathrm{op}} = \frac{1}{2}(\lambda_{\min}^{-1} - \lambda_{\max}^{-1})$. When $\mu_0 \le 1$, $I + (\mu_0 - 1)Q \ge \mu_0 I$ implies $L_{I+(\mu_0-1)Q} \ge \mu_0 I_{\Herm_n}$, while $\|L_Q\|_{\mathrm{op}} \le 1$ gives $\|\frac{1}{2}(L_Q\Delta_A + \Delta_A L_Q)\|_{\mathrm{op}} \le \|\Delta_A\|_{\mathrm{op}}$, yielding $\mathcal{S}(Q,A) \ge (\mu_0 - \|\Delta_A\|_{\mathrm{op}})I_{\Herm_n} = \lambda_{\max}(A)^{-1}I_{\Herm_n} > 0$.
+
+(iii) By (ii), $\Phi_Q^{\mathrm{Weyl}}$ is a real-analytic local diffeomorphism everywhere on $\SPD_n$. To prove properness for $0 < q_{\min}I \le Q \le I$, let $K \subset \Herm_n$ be compact with $\|Y\|_{\mathrm{op}} \le R$ for all $Y \in K$, and let $\Phi_Q^{\mathrm{Weyl}}(A) \in K$. For a unit eigenvector $v$ of $A$ with eigenvalue $\lambda_{\max} = \lambda_{\max}(A)$, putting $\theta := \langle v, Qv\rangle \in [q_{\min}, 1]$ gives
+\[
+  R \ge \langle v, \Phi_Q^{\mathrm{Weyl}}(A)v\rangle = (1-\theta)\lambda_{\max} + \theta\ln\lambda_{\max}.
+\]
+If $\lambda_{\max} \ge 1$, then $(1-\theta)\lambda_{\max} + \theta\ln\lambda_{\max} \ge \ln\lambda_{\max}$, so $\lambda_{\max}(A) \le e^R$. For a unit eigenvector $w$ with eigenvalue $\lambda_{\min} = \lambda_{\min}(A)$, putting $\eta := \langle w, Qw\rangle \in [q_{\min}, 1]$, if $\lambda_{\min} \le 1$ then
+\[
+  -R \le \langle w, \Phi_Q^{\mathrm{Weyl}}(A)w\rangle = (1-\eta)\lambda_{\min} + \eta\ln\lambda_{\min}
+  \le (1 - q_{\min}) + q_{\min}\ln\lambda_{\min},
+\]
+forcing $\lambda_{\min}(A) \ge \exp(-(R + 1 - q_{\min})/q_{\min}) > 0$. Hence $(\Phi_Q^{\mathrm{Weyl}})^{-1}(K)$ is compact. Since $\SPD_n$ is connected and $\Herm_n \cong \R^{n^2}$ is simply connected, Hadamard's global inverse function theorem \cite[Thm.~6.2.8]{krantzparks2002} proves $\Phi_Q^{\mathrm{Weyl}}$ is a global real-analytic diffeomorphism, and $\Phi_Q^{\mathrm{Weyl}}(E_Q) = U\diag(\phi_{q_i}(e_{q_i}))U^* = 0$.
+
+(iv) At $A = \lambda I$, $D\Phi_Q^{\mathrm{Weyl}}(\lambda I) = L_{I + (\lambda^{-1}-1)Q}$ becomes singular at $\lambda = q_0/(q_0-1) > 0$ for any $q_0 \in \sigma(Q) \setminus [0,1]$.
+\end{proof}
+
+\begin{remark}[Numerical non-normality and shifted fold witnesses]\label{rem:weyl-num}
+At $A = \diag(0.001, 1)$ and $Q = \left(\begin{smallmatrix} 0.5 & 0.49 \\ 0.49 & 0.5 \end{smallmatrix}\right)$ ($\sigma(Q) = \{0.01, 0.99\}$), $\sigma(D\Phi_Q^{\mathrm{Weyl}}(A)) = \{1.000, 2.533, 3.957, 501.925\} \subset \Rpos$ while $\sigma(\mathcal{S}(Q,A))$ contains $-51.017 < 0$. Outside $[0,I]$, for $Q = \left(\begin{smallmatrix} 0.7 & 0.5 \\ 0.5 & 0.7 \end{smallmatrix}\right)$ ($\sigma(Q) = \{0.2, 1.2\}$, scalar fold $6.0$), fixing $\lambda_2 = 1$ shifts the non-commuting fold ($\det J = 0$) to $A = \diag(48.3284, 1)$; for $Q = \left(\begin{smallmatrix} 0.2 & 0.5 \\ 0.5 & 0.2 \end{smallmatrix}\right)$ ($\sigma(Q) = \{-0.3, 0.7\}$, scalar fold $3/13$), the fold shifts to $A = \diag(0.02429, 1)$.
+\end{remark}
+
+\subsection{Elliptic Lam\'e potential and sharp dimensional asymmetry of \texorpdfstring{$|s| \le 1$}{|s| <= 1} operator monotonicity}
+
+On $L^2(I, du)$ ($I = (0, 2\omega_1)$, real Weierstrass elliptic curve $E = \C/\Lambda$ with $\emin = \wp(\omega_1)$ and elliptic pencil $\Phis(u) = (1-s)u - s\zeta(u)$ of Paper~4 \cite{louderback-paper4}) with $(X\psi)(u) = u\psi(u)$ and $P = -i\hbar\frac{d}{du}$ on $C_c^\infty(I)$, define the Lam\'e Hamiltonian $H_s := P^2 + \Phis'(X) = -\hbar^2\frac{d^2}{du^2} + (1-s) + s\wp(u)$ and the symmetrized elliptic translation momentum $P_s^{\mathrm{ell}} := \frac{1}{2}(\Phis'(X)^{-1}P + P\Phis'(X)^{-1})$.
+
+\begin{theorem}[Elliptic Lam\'e commutator, positivity threshold, and unitary rectification]\label{thm:lame-rectification}
+Let $s > 0$ and $\alpha = (1-s)/s$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item On $C_c^\infty(I)$, $[\Phis(X), P] = i\hbar\Phis'(X) = i\hbar((1-s) + s\wp(X)) = i\hbar s(\alpha + \wp(X))$.
+  \item The Lam\'e potential $\Phis'(u)$ is strictly positive on $I$ if and only if $\alpha > -\emin$ (identically Paper~4's bijection threshold \cite[Prop.~2.1]{louderback-paper4}), in which case $\langle\psi, H_s\psi\rangle \ge s(\alpha + \emin)\|\psi\|^2 > 0$ for all $\psi \in C_c^\infty(I)\setminus\{0\}$. (By Kalf--Schmincke \cite{kalfschmincke1972}, since $\wp(u) \sim u^{-2}$ at the endpoints, $H_s$ is bounded below iff $s \ge -\frac{1}{4}\hbar^2$, essentially self-adjoint iff $s \ge \frac{3}{4}\hbar^2$, and finite-gap at $s = \hbar^2 n(n+1)$.)
+  \item Whenever $\alpha > -\emin$, the unitary map $U_s : L^2(I,du) \xrightarrow{\sim} L^2(\R,dw)$ defined by $(U_s\psi)(w) := (\Phis'(u))^{-1/2}\psi(u)$ ($w = \Phis(u)$) intertwines
+    \[
+      U_s\,P_s^{\mathrm{ell}}\,U_s^{-1} = -i\hbar\frac{d}{dw} \qquad \text{on } C_c^\infty(\R).
+    \]
+    Hence $P_s^{\mathrm{ell}}$ is essentially self-adjoint on $C_c^\infty(I)$ (deficiency indices $(0,0)$, purely absolutely continuous spectrum $\R$), whereas at $s = 0$, $P_0^{\mathrm{ell}} = -i\hbar\frac{d}{du}$ on $(0,2\omega_1)$ has deficiency indices $(1,1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Immediate from $\zeta' = -\wp$. (ii) Since $\min_I \wp = \emin$ and $P^2 \ge 0$ on $C_c^\infty(I)$, $\min_I\Phis' = s(\alpha + \emin) > 0 \iff \alpha > -\emin$ gives the form lower bound. (iii) Since $\Phis : I \xrightarrow{\sim} \R$ is a diffeomorphism with $\Phis' > 0$, $\int_{\R}|(U_s\psi)(w)|^2\,dw = \int_I (\Phis'(u))^{-1}|\psi(u)|^2\Phis'(u)\,du = \|\psi\|_{L^2(I)}^2$, so $U_s$ is unitary mapping $C_c^\infty(I) \xrightarrow{\sim} C_c^\infty(\R)$. Putting $f := (\Phis')^{-1} > 0$ and $\psi(u) = f(u)^{-1/2}\varphi(\Phis(u))$,
+\begin{align*}
+  \frac{1}{2}(f\partial_u + \partial_u f)\psi &= f\psi' + \frac{1}{2}f'\psi \\
+  &= f\Bigl(-\frac{1}{2}f^{-3/2}f'\varphi + f^{-1/2}\varphi'(\Phis(u))f^{-1}\Bigr) + \frac{1}{2}f'f^{-1/2}\varphi \\
+  &= f^{-1/2}\varphi'(\Phis(u)),
+\end{align*}
+so $U_s P_s^{\mathrm{ell}} U_s^{-1}\varphi = -i\hbar\varphi'$. Since $-i\hbar\frac{d}{dw}$ is essentially self-adjoint on $C_c^\infty(\R)$, so is $P_s^{\mathrm{ell}}$; at $s = 0$, $e^{\mp u/\hbar} \in L^2(0,2\omega_1)$ yield deficiency indices $(1,1)$.
+\end{proof}
+
+Finally, return to the rational $(s,q)$ generator surface $\Phisq(x) := \int_1^x \Phisq'(t)\,dt$ ($s \in \R$, $q \in (0,1)$, $\Phisq'(x) = [(1-q)+qx^{-s}]^{1/s}$ for $s \neq 0$, $x^{-q}$ for $s = 0$). Recall that $f : \Rpos \to \R$ is $n$-monotone (operator-monotone on $\SPD_n$) iff every $n \times n$ L\"owner matrix $L_f(x_1,\dots,x_n)_{ij} := f^{[1]}(x_i,x_j)$ is positive semidefinite.
+
+\begin{theorem}[Operator-monotonicity band $|s| \le 1$ and sharp dimensional asymmetry]\label{thm:op-mono-band}
+Fix $q \in (0,1)$ and $s \in \R$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Sufficiency on $|s| \le 1$)} For every $|s| \le 1$, $\Phisq$ is both operator-monotone and operator-concave on $\SPD_n$ for every $n \ge 1$.
+  \item \emph{(Exact Schwarzian and $2$-monotonicity asymmetry)} With $w(x) := \frac{q}{q+(1-q)x^s} \in (0,1)$,
+    \begin{equation}\label{eq:sq-schwarzian}
+      S(\Phisq)(x) = \frac{w(x)}{x^2}\left((1+s)\bigl(1 - w(x)\bigr) + \frac{1}{2}w(x)\right).
+    \end{equation}
+    Consequently, $\Phisq$ is $2$-monotone (operator-monotone on all of $\SPD_2$) if and only if $s \ge -1$: for every $s < -1$, operator monotonicity already fails at $n = 2$, whereas for every $s > +1$, $S(\Phisq) > 0$ globally on $\Rpos$ and no $2 \times 2$ counterexample exists.
+  \item \emph{(Failure of full operator monotonicity for every $|s| > 1$)} For every $|s| > 1$, the analytic continuation of $\Phisq$ has an algebraic branch point strictly inside the upper half-plane $\C_+$ at
+    \[
+      z_0 := \left(\frac{q}{1-q}\right)^{1/s} e^{i\pi/|s|} \in \C_+
+    \]
+    with non-integer branch exponent $1 + 1/s \in (0,1) \cup (1,2)$, violating L\"owner's theorem \cite[Thm.~V.4.7]{bhatia1997}. Thus $\Phisq$ fails $n$-monotonicity for sufficiently large $n$ (and for $s = +2$ already at the minimal dimension $n = 3$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Let $z = r e^{i\theta} \in \C_+$ ($\theta \in (0,\pi)$). For $0 < s \le 1$, $\arg(z^{-s}) = -s\theta \in (-\pi,0)$, adding $1-q > 0$ keeps $\arg((1-q)+qz^{-s}) \in (-s\theta,0)$, and raising to $1/s$ gives $\arg\Phisq'(z) \in (-\theta,0)$. For $-1 \le s < 0$ ($p := -s \in (0,1]$), $\arg(z^p) = p\theta \in (0,\pi)$ and raising to $-1/p$ again yields $\arg\Phisq'(z) \in (-\theta,0)$ (and at $s = 0$, $\arg(z^{-q}) = -q\theta \in (-\theta,0)$). Thus $\im\Phisq'(z) < 0$ and $\im(z\Phisq'(z)) > 0$ on $\C_+$, so $\Phisq'$ is a Stieltjes function \cite{kuboando1980,louderback-paper4}: $\Phisq'(x) = \int_0^1 \frac{d\nu_{s,q}(b)}{(1-b)+bx}$ for a probability measure $\nu_{s,q}$ on $[0,1]$. Integrating termwise from $1$ to $x$ expresses $\Phisq(A) = \int_0^1 g_b(A)\,d\nu_{s,q}(b)$ with $g_0(A) = A - I$ and $g_b(A) = b^{-1}\ln((1-b)I + bA)$ ($b > 0$). Because $X \mapsto \ln X$ is both operator-monotone and operator-concave on $\SPD_n$ \cite[Prop.~V.1.6, Thm.~V.2.5]{bhatia1997}, each $g_b$ and hence $\Phisq$ is operator-monotone and operator-concave for all $n \ge 1$.
+
+(ii) For $s \neq 0$, $\Phisq''/\Phisq' = -w(x)/x$ and $w'(x) = -(s/x)w(x)(1-w(x))$, so
+\[
+  S(\Phisq) = \left(-\frac{w}{x}\right)' - \frac{1}{2}\left(-\frac{w}{x}\right)^2
+  = \frac{w - xw'}{x^2} - \frac{w^2}{2x^2}
+  = \frac{w\bigl((1+s)(1-w) + \frac{1}{2}w\bigr)}{x^2},
+\]
+matching $S(\Phi_{0,q}) = q(1 - q/2)/x^2$ at $s = 0$ ($w \equiv q$). We now verify Dobsch's equivalence: $f$ is $2$-monotone $\iff S(f) \ge 0$ on $\Rpos$. ($\Rightarrow$) Expanding $\det L_f(x, x+h) = f'(x)f'(x+h) - ((f(x+h)-f(x))/h)^2 = \frac{h^2}{6}(f'(x))^2 S(f)(x) + O(h^3)$ forces $S(f) \ge 0$. ($\Leftarrow$) Put $h(t) := (f'(t))^{-1/2} > 0$; then $h''(t) = -\frac{1}{2}h(t)S(f)(t) \le 0$, so $h$ is concave on $\Rpos$, whence for $0 < x < y$,
+\begin{align*}
+  \frac{f(y)-f(x)}{y-x}
+  &= \int_0^1 \frac{d\theta}{h((1-\theta)x+\theta y)^2} \\
+  &\le \int_0^1 \frac{d\theta}{\bigl((1-\theta)h(x)+\theta h(y)\bigr)^2}
+   = \frac{1}{h(x)h(y)} = \sqrt{f'(x)f'(y)},
+\end{align*}
+giving $\det L_f(x,y) \ge 0$ and hence $L_f(x,y) \ge 0$ everywhere. Since $w(\Rpos) = (0,1)$, the affine function $(1+s)(1-w)+\frac{1}{2}w$ is $\ge 0$ on $(0,1)$ iff its endpoint values $1+s$ and $\frac{1}{2}$ are $\ge 0$, i.e., $s \ge -1$.
+
+(iii) For $|s| > 1$, $0 < \pi/|s| < \pi$ places $z_0 \in \C_+$, and $(1-q) + q z_0^{-s} = (1-q) + q\frac{1-q}{q}e^{\mp i\pi} = 0$ with nonzero derivative $-sq z_0^{-s-1} \neq 0$. Thus $\Phisq'(z) = c_0(z-z_0)^{1/s}(1 + O(z-z_0))$ ($c_0 \neq 0$), and integrating gives a Puiseux expansion $\Phisq(z) = \Phisq(z_0) + \frac{c_0}{1+1/s}(z-z_0)^{1+1/s}(1 + O(z-z_0))$. Because $|s| > 1$, $1 + 1/s \in (0,1) \cup (1,2)$ is never an integer, so $\Phisq$ has an algebraic branch point inside $\C_+$ and cannot be Pick/holomorphic on $\C_+$, violating L\"owner's theorem.
+\end{proof}
+
+\begin{remark}[Explicit minimal-dimension witnesses at $s = \pm 2$, $q = \frac{1}{2}$]\label{rem:op-mono-witnesses}
+At $s = -2$ ($n = 2$), taking $A = \diag(\frac{1}{5}, \frac{4}{5})$ and $B = A + \frac{1}{2}\mathbf{1}\mathbf{1}^T \ge A$ yields $\sigma(\Phi_{-2,1/2}(B) - \Phi_{-2,1/2}(A)) = \{-0.006166,\, +1.016361\}$. At $s = +2$ (where $n = 2$ is impossible by Theorem~\ref{thm:op-mono-band}(ii)), taking $A = \diag(\frac{1}{2}, 2, 20)$ and $B = A + \frac{1}{10}\mathbf{1}\mathbf{1}^T \ge A$ gives $\lambda_{\min}(L_3(\frac{1}{2},2,20)) = -1.019 \times 10^{-3} < 0$ and $\sigma(\Phi_{2,1/2}(B) - \Phi_{2,1/2}(A)) = \{-9.9 \times 10^{-5},\, 0.029142,\, 0.263199\}$.
+\end{remark}

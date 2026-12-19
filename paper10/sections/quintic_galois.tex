@@ -1,0 +1,209 @@
+\section{Quintic inverses, elliptic modular \texorpdfstring{$T_5$}{T5}-Hecke solutions, and \texorpdfstring{$S_5 / A_5$}{S5/A5} Galois geometry}\label{sec:quintic-galois}
+
+In this final mathematical section we show that inverting the general quintic polynomial $P_5(x) = t$ is not an external addendum to the 5D master space $\Mcal_5(\tau) = \{(s, u, r, a, b)\}$ and its 6D modular lift $\Mcal_6^{\mathrm{mod}} \to \Mcal_{1,1}$: every geometric and group-theoretic ingredient required to solve the general quintic globally across $\C$ is already canonically present in Papers~8 and~9---specifically, Paper~9's $s = -1$ $2$-torsion wall cross-ratio $\lambda(\tau)$, the $s = +1$ level-$5$ Hecke correspondence $T_5$ over $\Pbb^1(\Fbb_5)$, Paper~8's Hurwitz quaternions $2T \subset 2I \subset S^3 \subset \Hbb$, and the $s = -5$ cyclotomic/$\Q(\sqrt{5})$ structure.
+
+\subsection{Bring--Jerrard deformed generator, Tschirnhaus reduction, and 5D rank level sets}
+
+Replacing $\ln x$ in Construction~A's $\Phi_{1,q}(x) = (1-q)x + q\ln x$ by the degree-$5$ endpoint $M_{-1,1}^{\mathrm{zero}}(x, 5) = x^5$ produces the global real-analytic diffeomorphism $\Phi_q^{(5)}(x) := (1-q)x + qx^5$ ($q \in (0, 1)$, $(\Phi_q^{(5)})'(x) = (1-q) + 5qx^4 > 0$). Let the \emph{Bring radical} $\BR(z)$ be the unique real root of $y^5 + y = z$ on $\R$, continued analytically as a $5$-valued algebraic function on $\C_z$ with principal branch $\BR(0) = 0, \BR'(0) = 1$.
+
+\begin{theorem}[Bring-radical inversion of $\Phi_q^{(5)}$, ${}_4F_3$ series, and branch locus]\label{thm:bring-generator}
+For every $q \in (0, 1)$ ($\alpha_q := (1-q)/q > 0$) and $t \in \R$ (and analytically on $\C_t$):
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact generator inverse; machine-checked on $\R$ in Lean~4.)}
+  \begin{equation}\label{eq:phi5-inv}
+    \bigl(\Phi_q^{(5)}\bigr)^{-1}(t) = \left(\frac{1-q}{q}\right)^{1/4}\BR\!\left(\frac{q^{1/4}}{(1-q)^{5/4}}\,t\right),
+  \end{equation}
+  reducing at the midpoint $q = \frac{1}{2}$ to $(\Phi_{1/2}^{(5)})^{-1}(t) = \BR(2t)$.
+  \item \emph{(Lagrange--B\"urmann and ${}_4F_3$ expansion.)} On the open disk $|z| < R_{\BR} := \frac{4}{5^{5/4}} = (\frac{256}{3125})^{1/4} = 0.53499224398\ldots$,
+  \begin{equation}\label{eq:br-4f3}
+    \BR(z) = \sum_{k=0}^\infty \frac{(-1)^k\binom{5k}{k}}{4k+1}z^{4k+1} = z\,{}_4F_3\!\left(\frac{1}{5}, \frac{2}{5}, \frac{3}{5}, \frac{4}{5};\; \frac{1}{2}, \frac{3}{4}, \frac{5}{4};\; -\frac{3125}{256}z^4\right).
+  \end{equation}
+  \item \emph{(Finite branch locus.)} The radius $R_{\BR}$ is realized by the four simple square-root branch points $z_k = \frac{4}{5^{5/4}}e^{i\pi(2k+1)/4}$ ($z_k^4 = -\frac{256}{3125}$, $k = 0,1,2,3$) corresponding to $5y_k^4 + 1 = 0$, giving branch points $t_k(q) = \frac{4}{5^{5/4}}q^{-1/4}(1-q)^{5/4}e^{i\pi(2k+1)/4}$ for $(\Phi_q^{(5)})^{-1}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Setting $x = \alpha_q^{1/4}y$ gives $(1-q)x + qx^5 = q^{-1/4}(1-q)^{5/4}(y^5 + y)$, proving \eqref{eq:phi5-inv}. Applying Lagrange--B\"urmann inversion to $z = y/\psi(y)$ ($\psi(y) = (1+y^4)^{-1}$) yields $[z^{4k+1}]\BR(z) = \frac{1}{4k+1}\binom{-(4k+1)}{k} = \frac{(-1)^k}{4k+1}\binom{5k}{k}$, which Gauss's multiplication formulas for $(5k)!$ and $(4k+1)!$ rewrite as \eqref{eq:br-4f3}. The critical points $5y_k^4 + 1 = 0$ satisfy $f''(y_k) = 20y_k^3 \neq 0$ and $z_k = \frac{4}{5}y_k$, proving (iii).
+\end{proof}
+
+\begin{theorem}[Tschirnhaus reduction ($S_3 \subset S_5$) and 5D Strip-1 rank-level-set inversion]\label{thm:tschirnhaus-rank}
+Let $P_5(x) = x^5 + a_4 x^4 + a_3 x^3 + a_2 x^2 + a_1 x + a_0 \in \C[x]$ be any quintic (encoded inside $\Mcal_5$ via Theorem~\ref{thm:matrix-rank-encoding}(iv), Theorem~\ref{thm:hypercomplex-root-folds}(i), or Theorem~\ref{thm:jet-diffeo}(iii)).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Solvable Bring--Jerrard reduction \cite{bring1786,jerrard1834}.)} Every generic quintic $P_5(x) = 0$ reduces to $y^5 \pm y - t_{\mathrm{BJ}} = 0$ by three explicit radical steps of degrees $1, 2, 3$: linear depression $x_1 = x + a_4/5$; quadratic Tschirnhaus $w = x_1^2 + \alpha x_1 + 2c_3/5$ solving $\sum w_j^2 = 0$ to reach the principal quintic $w^5 + d_2 w^2 + d_1 w + d_0 = 0$ ($q_1 = q_2 = 0$); and Bring's quartic Tschirnhaus $z = A(w) + \gamma_1 w$ ($A(w) = w^4 + \gamma_3 w^3 + \gamma_2 w^2 + \gamma_0$), where $\sum A(w_j) = \sum A(w_j)w_j = 0$ solve linearly for $\gamma_0, \gamma_2$, $q_2 = 0$ decouples $\gamma_1$ from the quadratic equation $\sum A(w_j)^2 = 0$ in $\gamma_3$, and $\sum z_j^3 = 0$ becomes a pure cubic in $\gamma_1$.
+  \item \emph{(Exact 5D rank-level-set inversion; machine-checked in Lean~4.)} Fix $(a, b) \in \Rpos^2 \setminus \lociA$ with Strip-1 image $I_{a,b} = (\min(a+b,ab), \max(a+b,ab))$. For any $t \in I_{a,b}$ and domain $U \subseteq \R$ with $P_5(U) \subseteq I_{a,b}$, putting
+  \begin{align*}
+    r_{P_5}(x) &:= 1 + \frac{a + b - P_5(x)}{(a + b - P_5(x)) + \ln(P_5(x)/(ab))}, \\
+    r_t &:= 1 + \frac{a + b - t}{(a + b - t) + \ln(t/(ab))},
+  \end{align*}
+  solving $P_5(x) = t$ on $U$ is equivalent to intersecting the 5D rank curve with the constant-rank slice: $P_5(x) = t \iff r_{P_5}(x) = r_t$ for all $x \in U$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) follows directly from Newton's identities and $q_2 = \sum w_j^2 = 0$, which yields $\sum z_j^2 = \sum A(w_j)^2 + 2\gamma_1\sum A(w_j)w_j + \gamma_1^2 q_2 = \sum A(w_j)^2$ independently of $\gamma_1$ (verified to $1.74 \times 10^{-51}$ on $x^5 + x^4 - 2x^3 + x^2 - x + 1 = 0$ in 55-digit \texttt{mpmath}). Part (ii) follows from strict monotonicity of $q \mapsto A_q(a, b)$ off $\lociA$, whose inverse $y \mapsto 1 + q_y$ is $r_y$ (Theorem~\ref{thm:rank-profile-bijection}(i)).
+\end{proof}
+
+\subsection{Flagship: global 5D elliptic modular / \texorpdfstring{$T_5$}{T5}-Hecke quintic solver via \texorpdfstring{$2$}{2}-torsion walls}
+
+The hypergeometric series \eqref{eq:br-4f3} fails beyond $|z| = 4/5^{5/4} \approx 0.535$. Inside $\Mcal_6^{\mathrm{mod}} \to \Mcal_{1,1}$, however, Paper~9 \cite{louderback-paper9} established two structural identities: (a) the cross-ratio of the three $s = -1$ $2$-torsion walls $(q_1(\tau), q_2(\tau), q_3(\tau))$ and $q = 1$ equals the modular lambda function identically,
+\[
+  \lambda(\tau) = k(\tau)^2 = \CR\bigl(1, q_3(\tau);\, q_1(\tau), q_2(\tau)\bigr) = \frac{\vartheta_2(\tau)^4}{\vartheta_3(\tau)^4};
+\]
+and (b) the $s = +1$ universal vector extension $\Enat$ is closed under the level-$5$ Hecke operator $T_5$, summing over the $6$ cyclic $5$-isogeny sublattices parametrized by $\Pbb^1(\Fbb_5) = \{\infty, 0, 1, 2, 3, 4\}$. Define the eighth root of the $2$-torsion wall cross-ratio ($q_{\mathrm{jac}} := e^{\pi i\tau}$):
+\[
+  u(\tau) := k(\tau)^{1/4} = \left(\frac{\vartheta_2(\tau)}{\vartheta_3(\tau)}\right)^{1/2} = \lambda(\tau)^{1/8} = \sqrt{2}\,q_{\mathrm{jac}}^{1/8}\prod_{n=1}^\infty \frac{1 + q_{\mathrm{jac}}^{2n}}{1 + q_{\mathrm{jac}}^{2n-1}},
+\]
+together with its $6$-point $T_5$-Hecke orbit on $\Pbb^1(\Fbb_5)$:
+\begin{equation}\label{eq:t5-orbit}
+  v_\infty(\tau) := +u(5\tau), \qquad v_r(\tau) := -u\!\left(\frac{\tau + 16r}{5}\right) \qquad (r = 0, 1, 2, 3, 4).
+\end{equation}
+
+\begin{theorem}[Flagship: exact 5D elliptic modular / $T_5$-Hecke solution of the general quintic]\label{thm:hermite-t5-quintic}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Jacobi's modular equation and Hermite's syntheme resolvent \cite{hermite1858}.)} For every $\tau \in \Hbb$, the six $T_5$-Hecke values \eqref{eq:t5-orbit} are the exact roots of Jacobi's degree-$5$ modular equation
+  \[
+    v^6 - u^6 + 5u^2 v^2(v^2 - u^2) + 4uv(1 - u^4 v^4) = 0,
+  \]
+  whose Galois group over $\C(\lambda)$ is $\PSL_2(\Fbb_5) \cong A_5$. The five cyclic syntheme products (indices mod~$5$)
+  \[
+    \Phi_m(\tau) := (v_\infty - v_m)(v_{m+1} - v_{m+4})(v_{m+2} - v_{m+3}) \qquad (m = 0, 1, 2, 3, 4)
+  \]
+  are the exact five roots of $\Phi^5 - 2^4\cdot 5^3 u^4(1-u^8)^2\Phi + 2^6\cdot 5^{5/2}u^3(1-u^8)^2(1+u^8) = 0$.
+  \item \emph{(Global $5$-root formula for $y^5 - y - t = 0$ from $2$-torsion walls.)} Given any $t \in \C^\times$ with $\Delta := 3125t^4 - 256 \neq 0$, put $A(t) := \frac{5^{5/2}}{4}t^2$, solve the pure quadratic (machine-checked algebraic equivalence in Lean~4)
+  \begin{equation}\label{eq:wall-quad}
+    s^2 + A(t)s + 4 = 0 \qquad \left(s = k - k^{-1},\quad \text{discriminant } A(t)^2 - 16 = \frac{\Delta}{16}\right),
+  \end{equation}
+  and solve $k^2 - sk - 1 = 0$ for $|k(t)| < 1$, obtaining the $2$-torsion wall cross-ratio $\lambda(t) = k(t)^2$ and period ratio $\tau(t) := i K'(k(t))/K(k(t)) \in \Hbb$. Setting $u = u(\tau(t))$, $t_u := \frac{2}{5^{5/4}}\frac{1+u^8}{u^2\sqrt{1-u^8}}$, and $\varepsilon := t/t_u \in \{\pm 1\}$, all five roots of $y^5 - y - t = 0$ are given globally by
+  \begin{equation}\label{eq:hermite-5roots}
+    y_m(t) = -\varepsilon\frac{\Phi_m(\tau(t))}{2\cdot 5^{3/4}u(\tau(t))\sqrt{1 - u(\tau(t))^8}} \qquad (m = 0, 1, 2, 3, 4).
+  \end{equation}
+  For real supercritical $|t| > 4/5^{5/4}$, $\lambda(t) \in (0, 1)$ and $\tau(t) \in i\Rpos$ lies strictly on the rectangular $2$-torsion wall trajectory.
+  \item \emph{(Global $5$-root formula for the Bring radical $y^5 + y - t = 0$.)} Setting $\zeta_8 := e^{i\pi/4}$ and $\tilde{t} := -\bar{\zeta}_8 t$, $y = \zeta_8\tilde{y}$ maps $y^5 + y - t = 0$ identically to $\tilde{y}^5 - \tilde{y} - \tilde{t} = 0$, giving all five roots via $y_m = \zeta_8\tilde{y}_m(\tilde{t})$. For every $t \in \R^\times$ (arbitrarily far outside $|t| < 0.535$), $\lambda(\tilde{t}) < 0$ and $\tau(\tilde{t}) = 1 + iT(t)$ lies on the $T$-translated rectangular wall axis with $T(t) \sim \frac{4}{\pi}\ln|t| \to +\infty$ as $|t| \to \infty$ (exponentially accelerating modular convergence precisely where ${}_4F_3$ diverges).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) is Hermite's theorem \cite{hermite1858} (with the signs in \eqref{eq:t5-orbit} uniquely fixed by leading $q_{\mathrm{jac}}$-powers). For (ii), substituting $\Phi = 2\cdot 5^{3/4}u\sqrt{1-u^8}\,y$ into Hermite's resolvent yields $y^5 - y + t_u = 0$, and replacing $y \mapsto -\varepsilon y$ gives $y^5 - y - t = 0$ since $t_u^2 = \frac{4}{5^{5/2}}\frac{(1+k^2)^2}{k(1-k^2)} = t^2$. Clearing denominators in $\frac{(1+k^2)^2}{k(1-k^2)} = A$ gives $k^4 + Ak^3 + 2k^2 - Ak + 1 = 0$, which divides by $k^2$ into $(k^2 + k^{-2}) + A(k - k^{-1}) + 2 = s^2 + As + 4 = 0$ with $A^2 - 16 = \Delta/16$. For real $|t| > 4/5^{5/4}$, $A > 4 \implies s < -2 \implies k \in (0, 1)$, so $\lambda = k^2 \in (0, 1)$ and $\tau \in i\Rpos$. For (iii), $\zeta_8^4 = -1$ gives $y^5 + y - t = -\zeta_8(\tilde{y}^5 - \tilde{y} + \bar{\zeta}_8 t)$, and for $t \in \R^\times$, $A(\tilde{t}) = -iB$ ($B > 0$) gives purely imaginary $s = i\sigma$ ($\sigma > 2$), $k = i\kappa$ ($\kappa \in (0, 1)$), $\lambda = -\kappa^2 < 0$, and $\tau = 1 + iT(t)$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{55-digit verification of the 5D elliptic modular / $T_5$-Hecke quintic solver (Theorem~\ref{thm:hermite-t5-quintic}).}
+\label{tab:quintic-cert}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Quintic & $\lambda$ and $\tau$ & Max err & Real root (18 digits) \\
+\midrule
+$y^5 - y - 1$ ($S_5$) & $0.005285$, $2.5506i$ & $1.45\times 10^{-54}$ & $1.167303978261418684$ \\
+$y^5 + y - 3$ ($S_5$) & $-6.32\times 10^{-5}$, $1+3.9604i$ & $5.88\times 10^{-52}$ & $1.132997565885065267$ \\
+$y^5 + y - 2$ (red.) & $-3.19\times 10^{-4}$, $1+3.4447i$ & $2.99\times 10^{-53}$ & $1.000000000000000000$ \\
+$y^5 - y - 0.2$ & $-0.347-0.334i$, $-0.797+1.168i$ & $2.04\times 10^{-54}$ & matches ${}_4F_3$ ($1.8\times 10^{-55}$) \\
+$y^5 + y - \pi$ & $-5.25\times 10^{-5}$, $1+4.0191i$ & $2.13\times 10^{-52}$ & $1.147965385527755033$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Universal \texorpdfstring{$S_n$}{Sn} monodromy ladder and the 4-pillar group-theoretic dictionary}
+
+\begin{theorem}[Universal $S_n$ monodromy of $x^n + x$ and 5D degree-deformation ladder]\label{thm:sn-monodromy}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Indecomposability and $S_n$ monodromy; indecomposability machine-checked over any $\operatorname{char} 0$ field in Lean~4.)} For every integer $n \ge 2$, $f_n(x) = x^n + x$ is indecomposable over $\C$ (never $g(h(x))$ with $\deg g, \deg h \ge 2$). Consequently, the global monodromy group of $x^n + x = t$ over $\C_t$ is the full symmetric group $S_n$ for every $n \ge 2$; in particular $\Mon(\BR) = S_5$ with simple commutator subgroup $[S_5, S_5] = A_5$.
+  \item \emph{(5D degree-deformation homotopy $x + x^r = t$, $r \in [1, 5]$.)} Integer rungs climb $S_1 \to S_2 \to S_3 \to S_4 \to S_5$ (first non-solvable rung at $r = 5$); non-integer rational $r = p/q$ ($\gcd(p,q)=1, p>q\ge 2$) reduces via $x = u^q$ to finite monodromy $\le S_p$; and every irrational $r \in (1, 5) \setminus \Q$ acquires infinite-order monodromy $x \mapsto e^{2\pi i/r}x$ around $t = \infty$, exploding to infinite non-abelian monodromy (mirroring Paper~3's $\FSym(\Z)$ for Construction~A \cite{louderback-paper3}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose $x^n + x = g(h(x))$ with $\deg g = d \ge 2, \deg h = m \ge 2$ ($dm = n$), normalized to monic $g, h$ with $h(0) = g(0) = 0$. Write $h(x) = x^m + \sum_{k=1}^{m-1} b_k x^k$. Some $b_k$ must be nonzero (else $g(x^m)$ omits $x$). Let $j \in \{1,\dots,m-1\}$ be maximal with $b_j \neq 0$; then $[x^{(d-1)m+j}]g(h(x)) = d b_j \neq 0$, contradicting $1 < (d-1)m + j < n$. Now $f_n'(x) = nx^{n-1} + 1$ has $n-1$ simple roots with distinct critical values, so $\Mon(f_n^{-1}) \le S_n$ is transitive and generated by transpositions; by L\"uroth's theorem indecomposability implies primitivity, forcing the transposition graph to be connected, hence $\Mon(f_n^{-1}) = S_n$. Part (ii) is immediate from $x = u^q$ and the asymptotic $x(t) \sim t^{1/r}$.
+\end{proof}
+
+\begin{theorem}[4-pillar group-theoretic dictionary uniting $\Mcal_5(\tau)$ with $S_5 / A_5$]\label{thm:four-pillar-quintic}
+Four structures from Papers~8 and~9 converge canonically on the quintic Galois group $A_5 \subset S_5$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Pillar~1: mod-$5$ $s = -1$ projective group and $T_5$-Hecke synthemes; exhaustive finite-group check and Lean~4 cardinalities.)} Over $\Fbb_5$, $\PGL_2(\Fbb_5)$ (order $120$) and $\PSL_2(\Fbb_5)$ (order $60$) permute the $6$ points of $\Pbb^1(\Fbb_5)$---in canonical bijection with the $6$ cyclic $5$-isogeny sublattices of Paper~9's $T_5$ on $\Enat$---and act faithfully on the $5$ Hermite synthemes $\Scal_m = \{\{\infty, m\}, \{m+1, m+4\}, \{m+2, m+3\}\}$, inducing explicit isomorphisms $\PGL_2(\Fbb_5) \xrightarrow{\sim} S_5$ and $\PSL_2(\Fbb_5) \xrightarrow{\sim} A_5$.
+  \item \emph{(Pillar~2: $120$ quaternionic icosians $2I \supset 2T$ in $S^3 \subset \Hbb$ and Klein's modular identity; exhaustive $14{,}400$-product check in $\Z[\phi]$.)} Over $\Z[\phi]$ ($\phi = \frac{1+\sqrt{5}}{2}$), combining Paper~8's $24$ Hurwitz units $2T = \Hcal^\times$ ($2T/\{\pm 1\} \cong A_4$) with the $96$ even coordinate permutations of $(0, \pm\frac{1}{2}, \pm\frac{\phi}{2}, \pm\frac{\phi-1}{2})$ yields the closed $120$-element binary icosahedral group $2I \subset S^3 \subset \Hbb$ (order histogram $\{1:1, 2:1, 3:20, 4:30, 5:24, 6:20, 10:24\}$, $6$ Sylow-$5$ subgroups). Conjugation of $2I$ on the $5$ conjugates of the index-$5$ subgroup $2T$ yields $2I/\{\pm 1\} \cong A_5$. Moreover, with the Rogers--Ramanujan continued fraction $R(\tau) = q_\tau^{1/5}\prod_{n=1}^\infty(1-q_\tau^n)^{(\frac{n}{5})}$ and Klein's icosahedral forms $f(w) = w(w^{10}+11w^5-1)$, $H(w) = -(w^{20}-228w^{15}+494w^{10}+228w^5+1)$, $T(w)^2 + H(w)^3 = 1728f(w)^5$ \cite{klein1884},
+  \[
+    J(\tau) = \frac{j(\tau)}{1728} = Z(R(\tau)) = \frac{H(R(\tau))^3}{1728\,f(R(\tau))^5}
+  \]
+  (verified to relative error $2.46 \times 10^{-55}$ at generic $\tau$ and $3.66 \times 10^{-53}$ at the quintic modulus of $y^5 - y - 1 = 0$).
+  \item \emph{(Pillar~3: $s = -5$ cyclotomic formal group and $\Q(\sqrt{5})$ logistic $2$-cycle.)} The $s = -5$ formal group law $F_{-5,q}$ is $\Zp$-integral iff $p \equiv 1 \pmod 5$ (splitting in $\Q(\zeta_5)$), and its quadratic subfield $\Q(\sqrt{5}) = \Q(\phi)$ simultaneously governs $\Z[\phi]$ for $2I$, the character field of $A_5$, and Paper~9's bielliptic companion $2$-cycle $j_\pm = \frac{3456(5 \mp \sqrt{5})}{5}$ \cite{louderback-paper9}.
+  \item \emph{(Pillar~4: Lie-algebra solvability parallel.)} The finite Galois solvability threshold along $x + x^r = t$ mirrors the Lie-algebra solvability transition across $\Mcal_5(\tau)$ summarized in Table~\ref{tab:lie-galois}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Pillars~1 and~2 are established by exhaustive exact verification over $\Fbb_5$ ($120$ elements of $\PGL_2(\Fbb_5)$ acting on $\{\Scal_m\}$) and over $\Z[\phi]$ ($14{,}400/14{,}400$ products in $2I$, index-$5$ conjugation on $2T$), combined with Klein's modular identity \cite{klein1884}. Pillars~3 and~4 synthesize Paper~9's $p$-adic and bielliptic theorems \cite{louderback-paper9} with Theorem~\ref{thm:sn-monodromy}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Parallel between finite Galois solvability and continuous 5D Lie-algebra solvability (Theorem~\ref{thm:four-pillar-quintic}(iv)).}
+\label{tab:lie-galois}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{2.2cm}p{4.6cm}p{4.8cm}@{}}
+\toprule
+Threshold & Finite Galois / monodromy ladder & Continuous 5D generator Lie algebra \\
+\midrule
+Solvable & $S_1, S_2, S_3, S_4$; Hurwitz $2T/\{\pm 1\} \cong A_4$ & $2\text{D}$ solvable Borel $\affone$ ($s = 0$, affine $s = -1$) \\
+Simple threshold & $S_5 \triangleright A_5 \cong \PSL_2(\Fbb_5) \cong 2I/\{\pm 1\}$ & $3\text{D}$ simple $\sltwo(\R)$ ($s = -1$, $6$ CM $s = 0$ islands) \\
+Infinite / transc. & Irrational $x + x^r = t$; Constr.~A $\FSym(\Z)$ & Infinite Krichever--Novikov $\Kcal(\tau; Z)$ (Virasoro $H^2 \neq 0$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Transcendence placement, iterated antiderivative tower \texorpdfstring{$I^m[\BR]$}{I-m[BR]}, and numeric values}
+
+Let $\C(z)^{\mathrm{rad}}$ be the radical closure of $\C(z)$, $\Ecal_{\mathrm{rad}}$ the radical-elementary field generated by $+,-,\times,\div,\sqrt[n]{\cdot},\exp,\log$, and $\Ecal = \Ecal(W_\varnothing)$ Paper~5's full elementary differential field allowing arbitrary algebraic extensions \cite{louderback-paper5}.
+
+\begin{theorem}[Three-way placement of $\BR(z)$ in Paper~5's transcendence hierarchy]\label{thm:br-hierarchy}
+In the strict chain $\C(z) \subsetneq \C(z)^{\mathrm{rad}} \subsetneq \overline{\C(z)} \subsetneq \Ecal \subsetneq \Ecal(W_1) \subsetneq \Ecal(W_1, W_2) \subsetneq \cdots$, the Bring radical satisfies: (i) $\BR(z) \notin \C(z)^{\mathrm{rad}}$ (Abel--Ruffini); (ii) $\BR(z) \notin \Ecal_{\mathrm{rad}}$ (by Khovanskii's topological Galois theory \cite{khovanskii2014}, every function in $\Ecal_{\mathrm{rad}}$ has solvable monodromy, whereas $\Mon(\BR) = S_5$); and (iii) $\BR(z) \in \overline{\C(z)} \subset \Ecal$ has differential order~$0$ over $\C(z)$, strictly below Lambert $\W_1 \notin \Ecal$ \cite{rosenlicht1969,louderback-paper5}.
+\end{theorem}
+
+\begin{proof}
+Immediate from Theorem~\ref{thm:sn-monodromy}(i), Khovanskii \cite{khovanskii2014}, and Paper~5 \cite{louderback-paper5}.
+\end{proof}
+
+Mirroring Construction~A's pure-polynomial tower $\Psi^{(m)}_{1,q}(y)$ (Theorem~\ref{thm:psi-poly-tower}), every $m$-fold antiderivative $I^m[\BR](z) := \int_0^z I^{m-1}[\BR](t)\,dt$ ($I^0[\BR] = \BR$) stays purely polynomial in $\BR(z)$.
+
+\begin{theorem}[All-order pure-polynomial iterated antiderivative tower {$I^m[\BR](z)$}]\label{thm:br-antideriv-tower}
+For every integer $m \ge 0$ (setting $y := \BR(z)$; machine-checked to all orders in Lean~4):
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item $I^m[\BR](z) = P_m(\BR(z))$ where $P_m(y) = \sum_{j=0}^m c_{m,j}y^{m+1+4j} \in \Q[y]$ has exact degree $5m+1$, strictly positive rational coefficients, and exact two-term Pascal recurrence ($c_{0,0} = 1$, $c_{m,j} = 0$ outside $0 \le j \le m$)
+  \begin{align*}
+    (m + 1 + 4j)\,c_{m,j} &= c_{m-1,j} + 5c_{m-1,j-1}, \\
+    c_{m,0} &= \frac{1}{(m+1)!}, \qquad c_{m,m} = \frac{5^m}{\prod_{r=1}^m(5r+1)}.
+  \end{align*}
+  \item Reducing modulo $y^5 + y - z = 0$ expresses $I^m[\BR](z)$ uniquely in $\Q[z][\BR(z)]$ of degree $\le 4$ in $y$; explicitly,
+  \begin{align*}
+    I^1[\BR](z) &= \tfrac{5}{6}y^6 + \tfrac{1}{2}y^2 = \tfrac{5}{6}zy - \tfrac{1}{3}y^2, \\
+    I^2[\BR](z) &= \tfrac{25}{66}y^{11} + \tfrac{10}{21}y^7 + \tfrac{1}{6}y^3 = \tfrac{25}{66}z^2 y - \tfrac{65}{231}zy^2 + \tfrac{16}{231}y^3, \\
+    I^3[\BR](z) &= \tfrac{125}{1056}y^{16} + \tfrac{425}{1848}y^{12} + \tfrac{55}{336}y^8 + \tfrac{1}{24}y^4 \\
+    &= \tfrac{125}{1056}z^3 y - \tfrac{925}{7392}z^2 y^2 + \tfrac{145}{2464}zy^3 - \tfrac{1}{96}y^4.
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $dz = (5y^4 + 1)\,dy$ and $y(0) = 0$, induction gives
+\[
+  I^m[\BR](z) = \int_0^y P_{m-1}(u)(5u^4 + 1)\,du = P_m(y),
+\]
+yielding the recurrence and boundary values immediately. Polynomial division by $y^5 + y - z$ produces the unique degree-$\le 4$ reductions (verified symbolically through $m = 5$ and by 55-digit quadrature at $z_0 = 0.4, 3.0$ to $\le 2.45 \times 10^{-55}$).
+\end{proof}
+
+\begin{theorem}[Numeric transcendence vs.\ reducible and irreducible $S_5$ values]\label{thm:br-numeric-galois}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item For every transcendental $\tau \in \C \setminus \Qbar$---in particular $\pi$ \cite{lindemann1882}, $e$ \cite{hermite1873}, and $e^\pi$ \cite{gelfond1934}---every root of $y^5 \pm y = \tau$ is unconditionally transcendental; hence $\BR(\pi)$, $\BR(e)$, and $\BR(e^\pi)$ all lie outside $\Qbar$.
+  \item \emph{(Reducibility trap; null boundary.)} At small integers, $y^5 + y - 1 = (y^2 - y + 1)(y^3 + y^2 - 1)$ ($\Gal \cong S_3 \times C_2$) and $y^5 + y - 2 = (y - 1)(y^4 + y^3 + y^2 + y + 2)$ (so $\BR(2) = 1 \in \Q$) are both reducible and solvable by radicals.
+  \item \emph{(Dedekind-certified irreducible $S_5$ witnesses; computer-assisted exact mod-$p$ factorizations.)} Both $y^5 - y - 1$ ($\Delta = 2869 = 19 \cdot 151$; Frobenius cycles $(5)$ at $p = 3$, $(2,3)$ at $p = 2$, $(1,1,1,2)$ at $p = 163$) and $y^5 + y - 3$ ($\Delta = 253381$; cycles $(5)$ at $p = 7$, $(2,3)$ at $p = 2$, $(1,1,1,2)$ at $p = 263$) are irreducible over $\Q$ with full non-solvable Galois group $S_5$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) is immediate since $y \in \Qbar \implies y^5 \pm y \in \Qbar$. Parts (ii)--(iii) follow from explicit polynomial factorizations and Dedekind's Frobenius theorem together with Jordan's lemma (a subgroup of $S_5$ containing a $5$-cycle and a transposition is $S_5$).
+\end{proof}

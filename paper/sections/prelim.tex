@@ -13,8 +13,11 @@ tied together by the Goodstein recursion \eqref{eq:goodstein} of \cite{goodstein
 usual initial values $H_{r+1}(a,1) = a$ for $r \ge 2$. A \emph{strip} is a closed rank interval
 $[n,n+1]$ between two consecutive integer ranks. We write $\Aq$ for the operation at rank $1+q$,
 $\Mq$ at rank $2+q$ and $\Tq$ at rank $3+q$, with $q \in [0,1]$ the deformation parameter of the
-strip in question. The parameter $q$ is never identified with rank position; the symbol $r$ is
-reserved for rank, and the reparametrization question is taken up in Section~\ref{sec:nogo}.
+strip in question. Section~\ref{sec:strip34} develops $\Tq$, Section~\ref{sec:strip45} develops the fourth strip
+$T^{(4)}_q$, and Section~\ref{sec:strip01} extends the ladder downward to rank~$0$. The parameter
+$q$ is never identified with rank position; the symbol $r$ is reserved for rank, and the
+reparametrization and rank-flow obstructions are treated in the companion paper
+\cite{louderback-paper2}.
 
 Solving $H_r(a,b) = c$ for $r$ gives the \emph{rank spectrum}
 $\mathcal{R}(a,b;c) = \{r : H_r(a,b) = c\}$, of which only the integer part is canonical, every
@@ -43,8 +46,10 @@ axiom: taking $M_\Phi(a,b) = \Phi^{-1}(b\Phi(a))$ for all real $b$ amounts to de
   M(a,b+b') = A\bigl(M(a,b), M(a,b')\bigr) \qquad (b,b' > 0),
 \end{equation}
 the \emph{scalar-action axiom}, which the recursion forces only at integer increments.
-Section~\ref{sec:nogo} exhibits a $1$-periodic wobble compatible with the recursion and violating
-\eqref{eq:scalaraxiom}; Section~\ref{sec:selection} gives the convexity condition excluding it.
+The companion paper \cite{louderback-paper2} exhibits a $1$-periodic wobble compatible with the
+recursion and violating \eqref{eq:scalaraxiom}, and establishes the Bohr--Mollerup convexity
+criterion that excludes it; here we apply the same convexity principle in Koenigs coordinates on
+the third and fourth strips (Sections~\ref{sec:strip34} and~\ref{sec:strip45}).
 
 \subsection{Construction A}
 
@@ -54,9 +59,10 @@ For $q \in [0,1]$ let
   \Phiq(x) = (1-q)x + q\ln x \qquad (x > 0),
 \end{equation}
 and for $q \in (0,1)$ set $\alq = (1-q)/q \in (0,\infty)$. \emph{Construction A} is the pair of
-operations $\Aq = A_{\Phiq}$ and $\Mq = M_{\Phiq}$ obtained from \eqref{eq:conj}, together with
-the third-strip operation $\Tq(a,b) = f_{q,a}^{\circ b}(1)$, where $f_{q,a} = \Mq(a,\cdot)$ and the
-iterate is the ordinary one at integer $b$.
+operations $\Aq = A_{\Phiq}$ and $\Mq = M_{\Phiq}$ obtained from \eqref{eq:conj}. The third-strip
+operation $\Tq(a,h)$ extends the integer iterates $f_{q,a}^{\circ n}(1)$ of $f_{q,a} = \Mq(a,\cdot)$
+via Koenigs linearization on the attracting regime $e_q < a < \aplus$, developed in
+Section~\ref{sec:strip34}.
 \end{definition}
 
 Since $\Phi_0 = \mathrm{id}$ and $\Phi_1 = \ln$, the endpoint operations are $A_0(a,b) = a+b$,
@@ -122,9 +128,12 @@ Moreover $\eq \to 0$ as $q \downarrow 0$ and $\eq \to 1$ as $q \uparrow 1$.
 \begin{proof}
 $\Aq(a,e) = a$ for one, hence all, $a$ if and only if $\Phiq(e) = 0$, and $\Phiq$ is injective, so
 the identity is unique when it exists. Solving $\alq e + \ln e = 0$ gives $e\,e^{\alq e} = 1$,
-i.e. $(\alq e)e^{\alq e} = \alq$, so $\alq \eq = \W(\alq)$. At $q = 1/2$ we have $\alq = 1$ and
-$\eq = \W(1) = \Om$, the omega constant. The endpoint limits are those of $\W(\alq)/\alq$ as
-$\alq \to \infty$ and $\alq \to 0$.
+i.e. $(\alq e)e^{\alq e} = \alq$, so $\alq \eq = \W(\alq)$. Since $\Phiq(1) = 1-q > 0 = \Phiq(\eq)$
+and $\Phiq$ is strictly increasing on $\Rpos$, we have $\eq \in (0,1)$. At $q = 1/2$ we have
+$\alq = 1$ and $\eq = \W(1) = \Om$, the omega constant. For the endpoint limits: as $q \downarrow 0$
+we have $\alq \to \infty$, and $\alq\eq = -\ln\eq$ forces $\eq \to 0$ (if $\eq \ge c > 0$ along a
+subsequence, the left-hand side would diverge while the right stayed bounded by $\ln(1/c)$); as
+$q \uparrow 1$ we have $\alq \to 0^+$ and $\W(\alq) \to 0$, so $\eq = e^{-\W(\alq)} \to 1$.
 \end{proof}
 
 \begin{proposition}[Algebraic structure and the recursion]\label{prop:recurrence}
@@ -257,18 +266,22 @@ statement about $\mathcal{R}$.
 
 So the invariant that Crespo and Mont{\'a}ns impose as Condition~11 \cite{crespo2016} is here a
 theorem, holding not at the single point $(2,2)$ they verify but on the entire loci. Their
-$H_{3/2}$ already fails at $(3,\frac{3}{2})$, and the deformed arithmetics of
-\cite{tsallis1988,borges2004,kaniadakis2002} fail even at $(2,2)$ --- structurally, since a family
-with endpoints $a+b-1$ and $ab$ admits no nontrivial invariant triple at all
-(Lemma~\ref{lem:endpoint-obstruction}). Every statement of this section is formalized in Lean~4 and
-Mathlib; Table~\ref{tab:lean} of Section~\ref{sec:formal} names the declarations.
+$H_{3/2}$ already fails at $(3,\frac{3}{2})$; the Tsallis--Borges family \cite{tsallis1988,borges2004}
+and the Naudts-normalized linear path $L_q$ fail structurally, since a family with endpoints
+$a+b-1$ and $ab$ admits no nontrivial invariant triple at all
+(Lemma~\ref{lem:endpoint-obstruction}); and Kaniadakis' product $\otimes_\kappa$ \cite{kaniadakis2002}
+fails at $(2,2)$ as well (Section~\ref{sec:comparison}). The closed forms, moving identity,
+algebraic laws, degeneracy lemma, and operation-level invariant $2\,[r]\,2 = 4$ on $q \in (0,1)$
+are formalized in Lean~4 and Mathlib (the rank inverse of Proposition~\ref{prop:rankinverse} is
+formalized in \lean{RankInverse.lean}, while endpoint limits $q \to 0, 1$ are not formalized);
+Table~\ref{tab:lean} of Section~\ref{sec:formal} records the exact scope of each declaration.
 Section~\ref{sec:char} takes up the converse question: how much of Construction A is forced by
 \eqref{eq:F1} and \eqref{eq:F2}.
 
 \subsection{Notation}
 
 Table~\ref{tab:notation} collects the symbols used throughout, with the section in which each is
-fixed; $\eta$ and $\lambda$ are the two reused in unrelated roles.
+fixed.
 
 \begin{table}[h]
 \footnotesize
@@ -278,7 +291,7 @@ fixed; $\eta$ and $\lambda$ are the two reused in unrelated roles.
 \toprule
 Symbol & Meaning & Fixed in \\
 \midrule
-$H_r$, $a\,[r]\,b$ & hyperoperation of rank $r$; $H_1 = {+}$, $H_2 = {\times}$, $H_3 = {}^{\wedge}$
+$H_r$, $a\,[r]\,b$ & hyperoperation of rank $r$; $H_1 = {+}$, $H_2 = {\times}$, $H_3 = {}^{\wedge}$, $H_4 = {\uparrow\uparrow}$
   & \S\ref{sec:prelim} \\
 $q$ & deformation parameter of a strip, $q \in [0,1]$; never rank & \S\ref{sec:prelim} \\
 $\Phiq$, $\alq$ & $\Phiq(x) = (1-q)x + q\ln x$; $\alq = (1-q)/q$ & \S\ref{sec:prelim} \\
@@ -287,22 +300,23 @@ $\eq$ & identity of $\Aq$, equal to $\W(\alq)/\alq$ & \S\ref{sec:prelim} \\
 $\W$, $\wright$, $\Om$ & principal Lambert $\W$; Wright omega; $\Om = \W(1)$ & \S\ref{sec:prelim} \\
 $\lociA$, $\lociB$ & degeneracy loci $\{a+b = ab\}$, $\{a^{b} = ab\}$ & \S\ref{sec:prelim} \\
 \eqref{eq:F1}, \eqref{eq:F2} & the two conditional Cauchy equations & \S\ref{sec:intro} \\
-$s$ & $s = \ln x$ & \S\ref{sec:char} \\
 $D$, $\zeta$, $\fatou$, $\Lambda$ & disc coordinate $D(z) = \Phi(2/(1-z))$;
-  $\zeta(z) = (1+z^{2})/2$; Fatou coordinate; periodic defect & \S\ref{sec:char} \\
-$\Phi_t$, $\theta$ & generator family with $\Phi_0 = \mathrm{id}$, $\Phi_1 = \ln$; rank clock
-  & \S\ref{sec:nogo} \\
-$\lambda$, $\mu$ & clock speeds $\theta_1'(1^-)$, $\theta_2'(0^+)$ & \S\ref{sec:nogo} \\
-$\Ltan$, $\Rtan$ & one-sided tangent forms at $r = 2$ & \S\ref{sec:nogo} \\
-$\tau$, $\nu$, $\rho$ & flow time; Gr\"onwall norm $\nu(\tau)$; generator gauge & \S\ref{sec:nogo} \\
-$p(a,b)$ & wobble, $1$-periodic in $b$ with $p(a,1) = 0$ & \S\ref{sec:nogo} \\
-$\eta$ & orbit curve $\tau \mapsto \mathcal S_\tau(H_2)$; Hamel-additive solution
-  & \S\ref{sec:nogo}, \S\ref{sec:selection} \\
-$(H)$ & standing hypothesis of \S\ref{sec:selection} & \S\ref{sec:selection} \\
+  $\zeta(z) = (1+z^{2})/2$; Fatou coordinate; periodic defect & \S\ref{sec:char}, App.~\ref{sec:app-readingc} \\
+$\operatorname{lse}_h$, $h^*$ & log-sum-exp $h\ln(e^{a/h}+e^{b/h})$; forced temperature $h^* = 2/\ln 2$
+  & \S\ref{sec:strip01} \\
+$\Phi_q^{(0)}$ & strip $0\to 1$ generator $\Phiq(e^{x/h^*})$ & \S\ref{sec:strip01} \\
+$f_{q,a}$, $C_q$, $\aplus$, $\aminus$ & third-strip map $\Mq(a,\cdot)$; fixed-point invariant; bifurcation curves
+  & \S\ref{sec:strip34} \\
+$L$, $\lambda$, $\psi$, $J$ & principal fixed point of $f_{q,a}$, multiplier, Koenigs function, immediate basin
+  & \S\ref{sec:strip34} \\
+$\eta$, $V_a$, $\Upsilon$ & $\eta = \psi/\psi'$; flow vector field $V_a = (\ln\lambda)\eta$; ratio $\Upsilon = V_a(z)/z$
+  & \S\ref{sec:strip34} \\
+$g_a$, $p_0$, $p_1$, $\lambda_5$, $\psi_5$ & height map $\Tq(a,\cdot)$, its fixed points, multiplier, Koenigs function
+  & \S\ref{sec:strip45} \\
+$T^{(4)}_q$, $\eta_5$, $V^{(5)}$ & fourth-strip operation (rank $4+q$); $\eta_5 = \psi_5/\psi_5'$; flow field $(\ln\lambda_5)\eta_5$
+  & \S\ref{sec:strip45} \\
 $\varsigma$, $\varphi$, $v$ & Tsallis index; Naudts deformation function; its integration variable
   & \S\ref{sec:comparison} \\
-$\lambda$ & multiplier of a fixed point (unrelated to the clock speeds above)
-  & Appendix~\ref{sec:bifurcation} \\
 \bottomrule
 \end{tabular}
 \end{table}

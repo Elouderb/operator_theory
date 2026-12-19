@@ -1,0 +1,382 @@
+\section{\texorpdfstring{$p$}{p}-Adic formal groups, mod-\texorpdfstring{$p$}{p} reduction, and the unified elliptic thread}\label{sec:padic-unified}
+
+We now pass from complex modular geometry on $\Msixmod$ to $p$-adic formal groups, ultrametric convergence, mod-$p$ reductions, and the unifying arithmetic bridges connecting Archimedean periods, Morita's $p$-adic Gamma function, bielliptic companions, and Swinnerton-Dyer mod-$p$ cusp forms. Throughout, $v_p$ denotes the normalized $p$-adic valuation ($v_p(p) = 1$, $|x|_p = p^{-v_p(x)}$). We repeatedly invoke \emph{Hazewinkel's Functional Equation Lemma} \cite[Thm.~10.2.1]{hazewinkel1978} ({\rm [CITED]}): a formal logarithm $\ell(z) = \sum_{n\ge 1}\frac{a_n}{n}z^n \in \Qp[[z]]$ ($a_1 = 1$, $a_n \in \Zp$) defines a $\Zp$-integral formal group law $F(X,Y) = \ell^{-1}(\ell(X)+\ell(Y)) \in \Zp[[X,Y]]$ if and only if there exist $s_k \in \Zp$ such that $\ell(z) - \frac{1}{p}\sum_{k\ge 1} s_k\ell(z^{p^k}) \in \Zp[[z]]$ (yielding at $r = 1$ the necessary congruence $a_{pm} \equiv a_p a_m \pmod p$ for all $p \nmid m$).
+
+\subsection{Rational \texorpdfstring{$(s,q)$}{(s,q)} formal group integrality across all integers \texorpdfstring{$s$}{s}}
+
+On the rational $(s,q)$ slice $\Phi'_{s,q}(x) = ((1-q) + qx^{-s})^{1/s}$ ($s \neq 0$) and $\Phi'_{0,q}(x) = x^{-q}$, we study the normalized formal logarithms in the identity-centered $t$-chart ($x = 1 + t$, $\ell_{s,q}^{(t)}(t) = \int_0^t \Phi'_{s,q}(1+u)\,du$, defined for all $s \in \Z$) and, for $s = -m \le -1$ with $1 - q \in \Zp^\times$, the origin-centered chart $\ell_{-m,q}^{(0)}(x) := \int_0^x (1 + c_q u^m)^{-1/m}\,du$ ($c_q := \frac{q}{1-q}$).
+
+\begin{theorem}[Kummer descent and exact cyclotomic splitting for all $s = -m$; {\rm [PROVED]} + {\rm [PROVED (computer-assisted)]}]\label{thm:kummer-cyclotomic}
+Fix an integer $m \ge 1$, a prime $p \nmid m$, and $q \in \Zp$ with $1 - q \in \Zp^\times$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Universal Kummer descent):} With $v(x) := x((1-q)+qx^m)^{-1/m}$, identically
+  \begin{equation}\label{eq:kummer-descent}
+    \Phi'_{-m,q}(x)\,dx = \frac{dx}{((1-q)+qx^m)^{1/m}} = \frac{dv}{1 - qv^m}.
+  \end{equation}
+  The strict $\Zp$-isomorphisms $\tilde{v}(x) := (1-q)^{1/m}v(x) \in x + x^2\Zp[[x]]$ and $w(t) := \frac{v(1+t)-1}{1-q} \in t + t^2\Zp[[t]]$ identify $\ell_{-m,q}^{(0)}$ with $\ell_v(v) := \sum_{k\ge 0} \frac{c_q^k}{mk+1} v^{mk+1}$ and $\ell_{-m,q}^{(t)}$ with $\ell^{(w)}(w) := \int_1^{1+(1-q)w} \frac{dv}{1-qv^m}$.
+  \item \emph{(Exact cyclotomic splitting criterion in both charts):} Assume $q \in \Zp^\times$. Then both $F_{-m,q}^{(0)}$ and $F_{-m,q}^{(t)}$ lie in $\Zp[[X,Y]]$ \emph{if and only if} $p \equiv 1 \pmod m$ (i.e.\ $p$ splits completely in $\Q(\zeta_m)$):
+  \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+    \item If $p \equiv 1 \pmod m$, both are $\Zp$-integral of height~$1$, satisfying $\ell_v(v) - \frac{c_q^{(p-1)/m}}{p}\ell_v^{(\sigma)}(v^p) \in \Zp[c_q][[v]]$ and $\ell^{(w)}(w) - \frac{q^{(p-1)/m}}{p}\ell^{(w)}(w^p) \in \Zp[[w]]$.
+    \item If $p \not\equiv 1 \pmod m$, let $r \in \{2, \dots, m-1\}$ satisfy $rp \equiv 1 \pmod m$ and write $r = p^e u$ ($p \nmid u$). Then $F_v \notin \Zp[[X,Y]]$ fails sharply at total degree $rp$ with exact valuation $v_p(c_{p^{e+1}, (u-1)p^{e+1}}) = -(e+1)$ if $u \ge 2$ and $v_p(c_{p^e, (p-1)p^e}) = -e$ if $u = 1$; likewise $F_{-m,q}^{(t)} \notin \Zp[[X,Y]]$.
+  \end{itemize}
+  \item \emph{(Boundary $q \in p\Zp$):} For $p > m$ and $q \in p\Zp$, $\ell_v(v) \in v + pv^2\Zp[[v]]$, giving $F_{-m,q}^{(0)} \cong_{\Zp} \widehat{\Ga}$ (height~$\infty$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Direct differentiation of $v(x)$ gives $\frac{dv}{dx} = (1-q)((1-q)+qx^m)^{-1-1/m}$ and $1 - qv^m = (1-q)((1-q)+qx^m)^{-1}$, proving~\eqref{eq:kummer-descent}. Since $p \nmid m$, $\binom{-1/m}{k} \in \Zp$, making $\tilde{v}$ and $w$ strict $\Zp$-isomorphisms.
+
+(ii) When $p \equiv 1 \pmod m$, in the $v$-chart $n \equiv 1 \pmod m$ is divisible by $p$ iff $n = p(mj+1)$, where $(n-1)/m = pj + (p-1)/m$, so $\ell_v(v) - \frac{c_q^{(p-1)/m}}{p}\ell_v^{(\sigma)}(v^p) \in \Zp[c_q][[v]]$. In the $w$-chart, over the unramified extension $K = \Qp(\theta)$ ($\theta^m = q$, $\zeta_m \in \Zp^\times$), partial fractions give $\ell^{(w)}(w) = -\frac{1}{m\theta}\sum_{j=0}^{m-1} \zeta_m^{-j}\ln(1 - \beta_j w)$ with $\beta_j := \frac{\zeta_m^j\theta(1-q)}{1-\zeta_m^j\theta} \in \Ocal_K$. Frobenius $\sigma(\theta) = q^{(p-1)/m}\theta$ fixes $\zeta_m$ and satisfies $\sigma(\beta_j) \equiv \beta_j^p \pmod{p\Ocal_K}$; Dieudonn\'e--Dwork yields $\ln(1-\beta_j w) - \frac{1}{p}\ln(1-\sigma(\beta_j)w^p) \in \Ocal_K[[w]]$, whence $\ell^{(w)}(w) - \frac{q^{(p-1)/m}}{p}\ell^{(w)}(w^p) \in \Ocal_K[[w]] \cap \Qp[[w]] = \Zp[[w]]$.
+
+Conversely, if $p \not\equiv 1 \pmod m$, $n = rp = up^{e+1}$ is the least integer $\equiv 1 \pmod m$ divisible by $p$. All terms of $\ell_v$ of degree $< rp$ are $\Zp$-integral, while in $\ell_v(F_v(X,Y)) = \ell_v(X) + \ell_v(Y)$ the term $\frac{c_q^{(rp-1)/m}}{rp} F_v^{rp}$ contributes $\frac{c_q^{(rp-1)/m}}{rp}\binom{rp}{k} X^k Y^{rp-k}$. By Lucas's theorem (at $k = p^{e+1}$ for $u \ge 2$) and Kummer's carry theorem (at $k = p^e$ for $u = 1$), this produces the exact negative valuations stated. In the $w$-chart, Cartier shifts the residue character $\zeta_m^{-j} \mapsto \zeta_m^{-pj}$, which is linearly independent of $\zeta_m^{-j}$ when $p \not\equiv 1 \pmod m$, violating $a_{pn} \equiv a_p a_n \pmod p$. (iii) For $p > m$ and $v_p(c_q) \ge 1$, $v_p(mk+1) \le k$ for all $k \ge 1$, so $\ell_v \in v + pv^2\Zp[[v]]$.
+\end{proof}
+
+\begin{theorem}[Complete $\Zp$-integrality classification for $s \in \Z_{\ge 0}$ in the $t$-chart; {\rm [PROVED]} + {\rm [PROVED (computer-assisted)]}]\label{thm:rat-nonneg-s}
+Fix a prime $p$ and $q \in \Zp$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{($s = 0$, Box--Cox):} $F_{0,q}^{(t)} \in \Zp[[X,Y]]$ iff $q \in \{1\} \cup (\Zp \setminus (1+p\Zp))$, yielding $F_{0,q}^{(t)} \cong_{\Zp} \widehat{\Ga}$ for $1-q \in \Zp^\times$, $F_{0,1}^{(t)} = \widehat{\Gm}$ (isolated), and failure at degree $2p^k$ on $(1+p\Zp)\setminus\{1\}$.
+  \item \emph{($s = +1$, Construction~A):} $F_{1,q}^{(t)} \in \Zp[[X,Y]]$ iff $q \in \{0\} \cup (1+p\Zp)$, yielding $F_{1,0}^{(t)} = \widehat{\Ga}$ (isolated), $F_{1,q}^{(t)} \cong_{\Zp} \widehat{\Gm}$ via $\psi_q(t) = (1+t)\exp(\alq_q t) - 1$ for $q \in 1 + p\Zp$ (including $p = 2$), failure on $p\Zp\setminus\{0\}$, and for $q(1-q) \not\equiv 0 \pmod p$, $\Zp$-integrality in all degrees $< 2p$ with sharp degree-$2p$ obstruction
+  \begin{equation}\label{eq:pcpp-obstruction}
+    p\,c_{p,p} \equiv q(1 - q) \pmod p \implies v_p(c_{p,p}) = -1.
+  \end{equation}
+  \item \emph{($s = +m \ge 2$, odd $p > m$):} Both open disks $q \in p\Zp$ ($\cong_{\Zp} \widehat{\Ga}$) and $q \in 1 + p\Zp$ ($\cong_{\Zp} \widehat{\Gm}$) are $\Zp$-integral, while generic $q(1-q) \not\equiv 0 \pmod p$ fails.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $1 - q \in \Zp^\times$, the $t^n$-coefficient of $\ell_{0,q}^{(t)}(t) = \frac{(1+t)^{1-q}-1}{1-q}$ is $\frac{1}{1-q}\binom{1-q}{n} \in \Zp$, giving $\ell_{0,q}^{(t)} \in t + t^2\Zp[[t]]$. For $q = 1 + p^k v$ ($k \ge 1, v \in \Zp^\times$), $a_n = \binom{-1-p^k v}{n-1}$ violates Hazewinkel's congruence at $n = 2p^k$.
+(ii) For $q \in 1 + p\Zp$, $v_p(\alq_q) \ge 1$, so $v_p(\alq_q^n/n!) = n v_p(\alq_q) - \frac{n-s_p(n)}{p-1} \ge \frac{s_p(n)}{p-1} > 0$ (even at $p = 2$), giving $\psi_q \in t + t^2\Zp[[t]]$ and $q\ln(1+\psi_q(t)) = \ell_{1,q}^{(t)}(t)$. For $q(1-q) \not\equiv 0 \pmod p$, $\ell_{1,q}^{(t)}(t) - \frac{q}{p}\ell_{1,q}^{(t)}(t^p)$ is $\Zp$-integral in degrees $< 2p$ with degree-$2p$ term $-\frac{q(1-q)}{2p}t^{2p}$; equating $X^p Y^p$ coefficients using $\binom{2p}{p} \equiv 2 \pmod p$ yields~\eqref{eq:pcpp-obstruction}.
+(iii) Expanding $((1-q)+q(1+t)^{-m})^{1/m}$ around $q = 0$ contains no $(1+t)^{-1}$ term; for $p > m$ and $v_p(q) \ge 1$, every denominator $mj-1$ with $p^r \mid (mj-1)$ has $k \ge j > r$, giving $\ell_{+m,q}^{(t)} \in t + pt^2\Zp[[t]]$. Around $q = 1$, $\ell_{+m,q}^{(t)}(t) = q^{1/m}\ln(1+t) + H_m(t)$ with $H_m \in pt\Zp[[t]]$, yielding $F_{+m,q}^{(t)} \cong_{\Zp} \widehat{\Gm}$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Rational $(s,q)$ formal-group $\Zp$-integrality phase diagram ($t$-chart, odd $p > |s|$).}
+\label{tab:rat-zp}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{1.65cm}p{1.0cm}p{1.95cm}p{2.75cm}p{2.15cm}p{1.2cm}@{}}
+\toprule
+Slice $s$ & $q = 0$ & $q \in p\Zp\setminus\{0\}$ & $q \in \Zp^\times\setminus(1+p\Zp)$ & $q \in (1+p\Zp)\setminus\{1\}$ & $q = 1$ \\
+\midrule
+$s = -1$ & $\widehat{\Ga}$ & $\Zp$-int ($\widehat{\Ga}\bmod p$) & $\Zp$-int (ht~$1$, $X+Y+qXY$) & $\Zp$-int (ht~$1$) & $\widehat{\Gm}$ \\
+$s = -m$ ($m \ge 2$) & $\widehat{\Ga}$ & $\Zp$-int ($\cong \widehat{\Ga}$) & $\Zp$-int iff $p \equiv 1 \pmod m$ & $\Zp$-int (ht~$1$) & $\widehat{\Gm}$ \\
+$s = 0$ (Box--Cox) & $\widehat{\Ga}$ & $\Zp$-int ($\cong \widehat{\Ga}$) & $\Zp$-int ($\cong \widehat{\Ga}$) & Fails (deg~$2p^k$) & $\widehat{\Gm}$ (isol.) \\
+$s = +1$ (Constr.~A) & $\widehat{\Ga}$ (isol.) & Fails (log poles) & Fails ($p c_{p,p} \equiv q(1-q)$) & $\Zp$-int ($\cong \widehat{\Gm}$) & $\widehat{\Gm}$ \\
+$s = +m$ ($m \ge 2$) & $\widehat{\Ga}$ & $\Zp$-int ($\cong \widehat{\Ga}$) & Fails & $\Zp$-int ($\cong \widehat{\Gm}$) & $\widehat{\Gm}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Elliptic \texorpdfstring{$(s,u,q)$}{(s,u,q)} formal groups over \texorpdfstring{$\Zp$}{Zp}: \texorpdfstring{$B = 0$}{B = 0} miracle and CM-matched slices}
+
+Let $p \ge 5$ and let $E : Y^2 = X^3 + A X + B$ ($A, B \in \Zp$, $\Delta = -16(4A^3+27B^2) \in \Zp^\times$) have good reduction over $\Zp$, with Silverman formal coordinates $z = -X/Y$, $w = -1/Y = z^3 + Azw^2 + Bw^3$, $X^{-1} = w/z \in z^2\Zp[A,B][[z]]$, invariant differential $\omega_E = \frac{dX}{2Y} = (1 + 2Az^4 + 3Bz^6 + \dots)\,dz$, Honda logarithm $\ell_E(z) = \int_0^z \omega_E$, and Honda operator $L_p(f)(z) := f(z) - \frac{a_p(E)}{p} f(z^p) + \frac{1}{p} f(z^{p^2})$ ($L_p(\ell_E) \in \Zp[[z]]$, $H_p(E) := a_p(E) \bmod p$) \cite{honda1970,silverman2009}.
+
+\begin{theorem}[Origin polarity vs.\ negative-$s$ elliptic formal group deformations; {\rm [PROVED]} + {\rm [PROVED (computer-assisted)]}]\label{thm:ell-origin-dichotomy}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item For every $s > 0$ and $q \neq 0$, $\Phi'_{s,q;\tau}(u)\,du = q^{1/s} z^{-2}(1 + O(z^{\min(4,2s)}))\,dz$ has a double pole at $O \in E$, obstructing an origin-centered formal group logarithm ({\rm [NULL]}).
+  \item For every $s = -m$ ($m \ge 1$, $p \nmid m$) and $c_q \in \Zp$, the normalized differential $\widetilde{\omega}_{-m,q;E}(z) := (1 + c_q X(z)^{-m})^{-1/m}\omega_E(z) = \sum_{n\ge 1} a_n^{(m)}(E, c_q) z^{n-1}\,dz$ is holomorphic, odd-indexed, and $\Zp$-integral ($a_1^{(m)} = 1$, $a_n^{(m)} \in \Zp[A,B,c_q]$), defining a $1$-parameter odd formal group deformation $\widehat{F}_{-m,q;E}(X,Y)$ of $\widehat{E} = \widehat{F}_{-m,0;E}$. At $s = -1$,
+  \begin{align*}
+    a_1 &= 1,\qquad a_3 = -c_q,\qquad a_5 = 2A + c_q^2, \\
+    a_7 &= 3B - 3A c_q - c_q^3,\qquad a_9 = 6A^2 + 4A c_q^2 - 4B c_q + c_q^4.
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Immediate from $X(z) = z^{-2}(1 + O(z^4))$, $X(z)^{-1} \in z^2\Zp[A,B][[z]]$, and $\binom{-1/m}{k} \in \Zp$ for $p \nmid m$; the explicit $s = -1$ coefficients follow directly from $w = z^3 + Azw^2 + Bw^3$.
+\end{proof}
+
+\begin{theorem}[$2\times 2$ Cartier matrix and unit-parameter obstruction at $s = -1$; {\rm [PROVED]} + {\rm [PROVED (computer-assisted)]}]\label{thm:cartier-2x2}
+Let $f(X) := X^3 + AX + B$ and $c_q \in \Zp^\times$. Write $\widetilde{\omega}_{-1,q;E} = \omega_E - c_q\eta_P$ where $\eta_P := \frac{\omega_E}{X + c_q}$ is the 3rd-kind Rosenlicht differential with poles at $\pm P = (-c_q, \pm y_0)$ ($y_0^2 = f(-c_q)$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Over $\Fp$, the Cartier operator $\Ccal$ preserves $V_P = \operatorname{span}_{\Fp}\{\omega_E, \eta_P\}$ modulo exact differentials with triangular matrix
+  \begin{equation}\label{eq:cartier-2x2}
+    \Ccal\begin{pmatrix} \omega_E \\ \eta_P \end{pmatrix} = \begin{pmatrix} H_p(E) & 0 \\ \mu_p(E, c_q) & \chi_p(f(-c_q)) \end{pmatrix}\begin{pmatrix} \omega_E \\ \eta_P \end{pmatrix} \pmod{d\Fp(E)},
+  \end{equation}
+  where $\chi_p(f(-c_q)) = \bigl(\frac{(-c_q)^3 - A c_q + B}{p}\bigr) \in \{+1, -1, 0\}$ is the Legendre character of Rosenlicht's torus over $\Fp$.
+  \item The first-order Hazewinkel congruence $a_{pm} \equiv a_p a_m \pmod p$ holds iff $H_p(E) - c_q\mu_p(E, c_q) \equiv \chi_p(f(-c_q)) \pmod p$ (eigenvalue $\chi_p(f(-c_q))$). Generically this fails, breaking $\Zp$-integrality of $\widehat{F}_{-1,q;E}$ at total degree $3p$ ($v_p(c_{p,2p}) = -1$). Even at isolated mod-$p$ eigenforms (such as $E_0 : Y^2 = X^3 - 1$, $p = 5$, $c_q \equiv 3 \pmod 5 \leadsto 8 \pmod{25}$), all $5$ lifts mod $125$ fail at $n = 375$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $\Ccal(\omega_E) = H_p(E)\omega_E$ is classical \cite{katz1973,silverman2009}. When $f(-c_q) \not\equiv 0 \pmod p$, $\Res_P(\eta_P) = (2y_0)^{-1}$ transforms under $\Ccal$ by
+\[
+  \Res_P(\Ccal(\eta_P)) = (2y_0)^{-1/p} = (2y_0)^{-1}\bigl((y_0^2)^{(p-1)/2}\bigr)^{1/p} = \chi_p(f(-c_q))\Res_P(\eta_P);
+\] when $f(-c_q) \equiv 0 \pmod p$, $\eta_P$ has zero residue ($2$-torsion double pole), so $\Res(\Ccal(\eta_P)) = 0 = \chi_p(0)$. Subtracting $\chi_p(f(-c_q))\eta_P$ removes all poles, leaving $\mu_p(E, c_q)\omega_E$. (ii) Applying~\eqref{eq:cartier-2x2} to $\omega_E - c_q\eta_P$ gives the eigenform condition; exact rational expansion at $p = 5$ and exhaustive mod-$125$ checks verify the degree-$3p$ and mod-$p^3$ obstructions.
+\end{proof}
+
+\begin{theorem}[$B = 0$ ($j = 1728$) $p$-adic integrality miracle, $B \neq 0$ rigidity, and $2$-torsion restoration; {\rm [PROVED]} + {\rm [PROVED (computer-assisted)]}]\label{thm:bzero-miracle}
+Let $E : Y^2 = X^3 + A X + B$ have good reduction over $\Zp$ ($p \ge 5$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Pole-reduction identity):} For every integer $k \ge 2$, $\frac{Y}{X^k} \in -z^{2k-3} + z^{2k+1}\Zp[A,B][[z]]$ satisfies
+  \begin{equation}\label{eq:pole-red}
+    \frac{d}{du}\!\left(\frac{Y}{X^k}\right) = \frac{3 - 2k}{X^{k-2}} + \frac{(1 - 2k)A}{X^k} - \frac{2k B}{X^{k+1}}.
+  \end{equation}
+  \item \emph{($B = 0$ integrality miracle across ordinary and supersingular primes):} If $B = 0$ ($j = 1728$, $p \nmid A$), then for \emph{every} $c_q \in p\Zp$ and \emph{every} prime $p \ge 5$---both ordinary ($p \equiv 1 \pmod 4$) and supersingular ($p \equiv 3 \pmod 4$)---
+  \begin{equation}\label{eq:bzero-iso}
+    \widehat{F}_{-1,q;E}(X, Y) \in \Zp[[X, Y]] \qquad \text{and} \qquad \widehat{F}_{-1,q;E} \cong_{\Zp} \widehat{E},
+  \end{equation}
+  preserving height~$1$ at $p \equiv 1 \pmod 4$ and height~$2$ at $p \equiv 3 \pmod 4$.
+  \item \emph{($B \neq 0$ rigidity and $2$-torsion wall restoration):} If $p \nmid B$, then $\frac{\omega_E}{X}$ is 3rd-kind with nonzero residues $\pm(2\sqrt{B})^{-1}$, breaking $\Zp$-integrality for $c_q \in p^k\Zp^\times$ at degree $3 p^{k+1}$. Conversely, if $E/\Zp$ has a $\Zp$-rational $2$-torsion point $(e_k, 0)$, shifting to $U := X - e_k$ puts $E$ in the form $Y^2 = U^3 + 3e_k U^2 + f'(e_k)U$ ($a_6 = 0$), restoring $\widehat{F}_{-1,q;E,e_k} \cong_{\Zp} \widehat{E}$ on the full disk $c_q \in p\Zp$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Direct differentiation using $X' = 2Y$, $Y' = 3X^2 + A$, and $Y^2 = X^3 + AX + B$ yields~\eqref{eq:pole-red}.
+(ii) Setting $B = 0$ in~\eqref{eq:pole-red} gives $\frac{\omega_E}{X^k} = \frac{2k-3}{(2k-1)A}\frac{\omega_E}{X^{k-2}} - \frac{1}{(2k-1)A} d(Y/X^k)$. Unrolling by step~$2$ reduces even powers to $\gamma_{2m}\omega_E + d(h_{2m})$ and odd powers to $\gamma_{2m+1}\frac{\omega_E}{X} + d(h_{2m+1})$ with denominators dividing $A^m\prod_{j=1}^m(4j \pm 1)$. By Legendre's formula for $p \ge 5$, $v_p(\prod_{j=1}^m(4j\pm 1)) \le v_p((4m+1)!) \le \frac{4m}{p-1} \le m$. Hence for $c_q \in p\Zp$, summing $\widetilde{\omega}_{-1,q;E} = \sum_{k\ge 0}(-c_q)^k\frac{\omega_E}{X^k}$ converges $p$-adically to
+\[
+  \ell_{-1,q;E}(z) = \Gamma_{\mathrm{even}}(c_q)\,\ell_E(z) - c_q\,\Gamma_{\mathrm{odd}}(c_q)\int_0^z \frac{\omega_E}{X} + H(z)
+\]
+with $\Gamma_{\mathrm{even}}, \Gamma_{\mathrm{odd}} \in 1 + p\Zp$ and $H \in pz\Zp[[z]]$. Because $B = 0$, $X = 0$ is a $2$-torsion point ($e_2 = 0$), so $\frac{\omega_E}{X}$ is a 2nd-kind differential whose crystalline class lies in $H^1_{\mathrm{dR}}(E/\Zp)$ and satisfies $L_p(\int_0^z \frac{\omega_E}{X}) \in \frac{1}{p}\Zp[[z]]$ \cite{honda1970,stienstra1987} ({\rm [CITED]}). Multiplying by $c_q \in p\Zp$ clears $1/p$, yielding $L_p(\ell_{-1,q;E}) \in \Zp[[z]]$ and~\eqref{eq:bzero-iso} by Hazewinkel's Lemma.
+(iii) When $p \nmid B$, $\frac{\omega_E}{X}$ has third Frobenius eigenvalue $\chi_p(B) = \pm 1$, giving $L_p(\int \frac{\omega_E}{X})$ valuation $-r$ at $z^{3p^r}$. Shifting $U = X - e_k$ makes $U^{-1}\omega_E$ 2nd-kind and yields an analogous pole-reduction recurrence with the same valuation bound $\le m$ for $p \ge 5$.
+\end{proof}
+
+\begin{theorem}[CM-matched elliptic formal groups on $E_1$ ($s = -2$) and $E_0$ ($s = -3$); {\rm [PROVED]} + {\rm [PROVED (computer-assisted)]}]\label{thm:cm-matched-fgl}
+Let $p \ge 5$ and $t := X^{-1/2} \in z + z^5\Zp[[z]]$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{($E_1 : Y^2 = X^3 - X$ at $s = -2$):} $\widetilde{\omega}_{-2,q;E_1} = \frac{-dt}{\sqrt{(1-t^4)(1+c_q t^4)}}$ carries $\alpha(t,Y) = (it, Y)$ ($\alpha^*\widetilde{\omega} = i\widetilde{\omega}$). For $c_q \in p\Zp$ and all $p \ge 5$, $\widehat{F}_{-2,q;E_1} \cong_{\Zp} \widehat{E}_1$. At every ordinary prime $p \equiv 1 \pmod 4$, $\Z[i]$-idempotent splitting makes $\widehat{F}_{-2,q;E_1} \in \Zp[[X,Y]]$ for \emph{all} $c_q \in \Zp$. At supersingular primes $p \equiv 3 \pmod 4$, generic $c_q \in \Zp^\times$ fails, with three exceptions: $c_q \in p\Zp$ (height~$2$); $c_q = -1$ ($\frac{-dt}{1-t^4}$, $\Zp$-integral iff $p \equiv 1 \pmod 4$); and $c_q = +1$ ($C_8 : Y^2 = 1 - t^8$, $\widetilde{\omega} = \frac{-dt}{\sqrt{1-t^8}}$), which is $\Zp$-integral of height~$1$ at $p \equiv 1 \pmod 8$, height~$2$ at $p \equiv 5, 7 \pmod 8$, and fails at every $p \equiv 3 \pmod 8$.
+  \item \emph{($E_0 : Y^2 = X^3 - 1$ at $s = -3$):} $\widetilde{\omega}_{-3,q;E_0} = \frac{-dt}{(1-t^6)^{1/2}(1+c_q t^6)^{1/3}}$ carries $\alpha(t,Y) = (\zeta_6 t, Y)$. For $c_q \in p\Zp$ and all $p \ge 5$, step-$3$ reduction in~\eqref{eq:pole-red} ($A = 0$) gives $\widehat{F}_{-3,q;E_0} \cong_{\Zp} \widehat{E}_0$. At every ordinary prime $p \equiv 1 \pmod 3$, $\Z[\omega]$-idempotent splitting makes $\widehat{F}_{-3,q;E_0} \in \Zp[[X,Y]]$ for \emph{all} $c_q \in \Zp$. At $p \equiv 2 \pmod 3$, generic $c_q \in \Zp^\times$ fails except $c_q \in p\Zp$ and the Fermat-sextic wall $c_q = -1$ (height~$2$ at $p \equiv 2 \pmod 3$, height~$1$ at $p \equiv 1 \pmod 3$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Substituting $X = t^{-2}$ produces the $t$-differentials. On $c_q \in p\Zp$,~\eqref{eq:pole-red} with $B = 0$ (step~$2$) and $A = 0$ (step~$3$, $v_p(\prod_{j=1}^m(6j-2)) < \frac{6m}{p-1} < 3m$) reduces every $X^{-mk}\omega_E$ directly to $\omega_E$ plus exact differentials, yielding strict $\Zp$-isomorphism to $\widehat{E}_1, \widehat{E}_0$. At split primes ($p \equiv 1 \pmod 4$, resp.\ $p \equiv 1 \pmod 3$), Frobenius preserves the $1$-dimensional $+i$- (resp.\ $\zeta_6$-) eigenspace over $\Zp$, giving a $1$-dimensional $\Zp$-integral formal group by Stienstra's theorem \cite{stienstra1987} ({\rm [CITED]}). For $\frac{-dt}{\sqrt{1-t^8}} = -\sum_{k\ge 0}\frac{\binom{2k}{k}}{4^k}t^{8k}\,dt$, let $r_p := (-8^{-1} \bmod p) \in \{1,\dots,p-1\}$; by Kummer's theorem $p \mid \binom{2r_p}{r_p} \iff r_p \ge \frac{p+1}{2}$, which holds for $p \equiv 5, 7 \pmod 8$ (height~$2$) and fails for $p \equiv 3 \pmod 8$ ($r_p = \frac{3p-1}{8} < \frac{p}{2}$, violating Hazewinkel's congruence at $n = 3p$), while $p \equiv 1 \pmod 8$ has $8r_p+1 = p$ (height~$1$). On $E_0$ at $c_q = -1$, $w = t(1-t^6)^{-1/6}$ transforms $\frac{-dt}{(1-t^6)^{5/6}} = \frac{-dw}{(1+w^6)^{1/3}}$, which has height~$2$ at $p \equiv 2 \pmod 3$.
+\end{proof}
+
+\subsection{\texorpdfstring{$p$}{p}-Adic Lambert \texorpdfstring{$W_p$}{Wp}, ultrametric Construction~A, and mod-\texorpdfstring{$p$}{p} jet shadows}
+
+\begin{theorem}[Convergence disk, boundary divergence, and isometry of $W_p$; {\rm [PROVED]}]\label{thm:padic-lambert}
+For every prime $p \ge 2$, the $p$-adic Lambert series $W_p(z) := \sum_{n=1}^{\infty} \frac{(-n)^{n-1}}{n!} z^n \in \Qp[[z]]$ has exact radius of convergence
+\begin{equation}\label{eq:Rp-Wp}
+  R_p(W_p) = p^{-1/(p-1)} = R_p(\exp_p),
+\end{equation}
+diverges everywhere on $|z|_p = p^{-1/(p-1)}$, and defines a bijective analytic isometry ($|W_p(z)|_p = |z|_p$) on $D_p(\exp_p) := \{z \in \Cp : v_p(z) > \frac{1}{p-1}\}$ inverse to $w \mapsto w\exp_p(w)$.
+\end{theorem}
+
+\begin{proof}
+By Legendre's formula, $a_n := (-n)^{n-1}/n!$ satisfies $v_p(a_n) = (n-1)v_p(n) - \frac{n-s_p(n)}{p-1} > -\frac{n}{p-1}$, while along $n_k := p^k + 1$ ($v_p(n_k) = 0$, $s_p(n_k) = 2$), $v_p(a_{n_k}) = -\frac{n_k - 2}{p-1}$, yielding~\eqref{eq:Rp-Wp} and boundary divergence ($v_p(a_{n_k}z^{n_k}) = \frac{2}{p-1} \not\to \infty$). On $D_p(\exp_p)$, $v_p(a_n z^n) > v_p(z)$ for all $n \ge 2$, giving $|W_p(z)|_p = |z|_p$ and termwise convergence of $W_p(w\exp_p(w)) = w$.
+\end{proof}
+
+\begin{theorem}[$p$-Adic Construction~A, Teichm\"uller covering, and ultrametric {$2[1+q]2 = 4$}; {\rm [PROVED]} + {\rm [NULL]}]\label{thm:padic-constr-a}
+Let $\alq_q := \frac{1-q}{q}$, $U_p := 1 + p\Zp$ ($p \ge 3$) or $1 + 4\Z_2$ ($p = 2$), and let $\log_p$ be Iwasawa's $p$-adic logarithm.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Whenever $v_p(\alq_q) > \frac{1}{p-1}$ (i.e.\ $q \in U_p$), $\Phi_q : U_p \xrightarrow{\sim} D_p(\exp_p) \cap \Qp$ is an analytic bijection with moving identity $e_q = W_p(\alq_q)/\alq_q \in U_p$, and $A_q^{(p)}(a,b) = W_p(\alq_q ab\exp_p(\alq_q(a+b)))/\alq_q$, $M_q^{(p)}(a,c) = W_p(\alq_q a^c\exp_p(\alq_q ca))/\alq_q$ make $(U_p, A_q^{(p)}, M_q^{(p)}) \cong (U_p, \times, (\cdot)^c)$ with $A_q^{(p)}(a,b) \equiv ab \pmod{p^{v_p(1-q)}}$.
+  \item For odd $p \ge 3$ and $q \in 1 + p\Zp$, $\Phi_q : \Zp^\times \to p\Zp$ is an exact $(p-1)$-to-$1$ covering over Teichm\"uller cosets $\zeta(1+p\Zp)$ ($\zeta \in \mu_{p-1}$). Choosing the product-coset branch $\omega_p(A_q^{(p)}(a,b)) := \omega_p(a)\omega_p(b)$ extends $(U_p, A_q^{(p)})$ to $(\Zp^\times, A_q^{(p)}) \cong (\Zp^\times, \times)$ and yields exact degeneracy preservation on $\lociA \cap (\Zp^\times)^2$:
+  \begin{equation}\label{eq:padic-224}
+    A_q^{(p)}(2, 2) = \frac{W_p(4\alq_q\exp_p(4\alq_q))}{\alq_q} = 4, \qquad M_q^{(p)}(2, 2) = 4 \qquad (\forall p \ge 3,\; \forall q \in 1 + p\Zp).
+  \end{equation}
+  \item \emph{(Ultrametric interpolation obstruction; {\rm [NULL]}):} At $q \in p\Zp$, $\Phi_q(1+p\Zp) = (1-q)+p\Zp$ misses $0$ and loses additive closure; $p$-adic rank cannot connect $q = 0$ to $q = 1$ in a single $p$-adic group domain.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Immediate from Theorem~\ref{thm:padic-lambert} and $\Phi_q(y) = w \iff \alq_q y\exp_p(\alq_q y) = \alq_q\zeta\exp_p(w/q)$ on each Teichm\"uller coset $\zeta(1+p\Zp)$. On $\lociA \cap (\Zp^\times)^2$ ($a+b = ab = C$), $C\alq_q \in D_p(\exp_p)$ gives $A_q^{(p)}(a,b) = W_p(C\alq_q\exp_p(C\alq_q))/\alq_q = C$, specializing to~\eqref{eq:padic-224} at $(2,2)$.
+\end{proof}
+
+Over $\Fp$ itself, $s = -1$ survives cleanly while Construction~A survives on truncated jet rings twice as far as its logarithm:
+
+\begin{theorem}[$\Fp$-group isomorphism at $s = -1$; {\rm [PROVED]}]\label{thm:fp-s-neg1}
+For every prime $p$ and $q \in \Fp^\times$, $A_{-1,q}(a,b) := a + b + qab$ has unique absorbing element $-q^{-1}$ and $\psi_q(a) := 1 + qa$ is an exact group isomorphism $(\Fp \setminus \{-q^{-1}\}, A_{-1,q}) \xrightarrow{\sim} (\Fp^\times, \times) \cong C_{p-1}$ (jumping in order from $p$ at $q = 0$ to $p - 1$ for $q \neq 0$).
+\end{theorem}
+
+\begin{proof}
+$1 + q(a + b + qab) = (1 + qa)(1 + qb)$ and $1 + qa = 0 \iff a = -q^{-1}$.
+\end{proof}
+
+\begin{theorem}[Construction~A mod-$p$ obstruction and doubled jet-ring shadow {$\Fp[t]/(t^{2p})$}; {\rm [PROVED]} + {\rm [NULL]}]\label{thm:fp-constr-a-jets}
+Let $p$ be any prime and $q \in \Fp \setminus \{0, 1\}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{({\rm [NULL]} on $\Fp$):} Construction~A admits no polynomial or group-homomorphic reduction on $\Fp$, obstructed both by~\eqref{eq:pcpp-obstruction} ($v_p(c_{p,p}) = -1$) and by $\Hom(\Fp^\times, \Fp) = 0$ since $\gcd(p, p-1) = 1$.
+  \item \emph{(Logarithm shadow on $\Fp[t]/(t^p)$):} On $R_p := \Fp[t]/(t^p)$ with $\mathfrak{m} = (t)$, $\Phi_q(1+u) := (1-q)u + q\sum_{k=1}^{p-1}\frac{(-1)^{k-1}}{k}u^k : 1 + \mathfrak{m} \xrightarrow{\sim} \mathfrak{m}$ induces a commutative associative group law of order $p^{p-1}$.
+  \item \emph{(Doubled group-law shadow on $\Fp[t]/(t^{2p})$):} Because all coefficients of $F_{1,q}^{(t)}(X,Y)$ of total degree $< 2p$ lie in $\Zp[q]$ (Theorem~\ref{thm:rat-nonneg-s}(ii)), reducing $F_{1,q}^{(t)} \bmod p$ defines a genuine associative commutative polynomial group law of order $p^{2p-1}$ on $\mathfrak{m} \subset \Fp[t]/(t^{2p})$ before breaking sharply at $\Fp[t]/(t^{2p+1})$ via $p c_{p,p} \equiv q(1-q) \not\equiv 0 \pmod p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Follows from Theorem~\ref{thm:rat-nonneg-s}(ii) and $\gcd(p, p-1) = 1$. (ii) Since $1, \dots, p-1 \in \Fp^\times$ and $\mathfrak{m}^p = 0$, $\exp$ and $\ln$ truncate mutually inversely mod $t^p$ and $\Phi_q(1+u) = u + O(u^2)$ is bijective. (iii) Associativity of $F_{1,q}^{(t)}$ truncated modulo $(X,Y,Z)^{2p}$ uses only $\Zp[q]$-integral terms of degree $< 2p$, hence reduces mod $p$ on $\mathfrak{m} \subset \Fp[t]/(t^{2p})$; on $\Fp[t]/(t^{2p+1})$, $X = Y = t$ activates $X^p Y^p = t^{2p}$ with $v_p(c_{p,p}) = -1$.
+\end{proof}
+
+\subsection{The unified elliptic thread: Chowla--Selberg \texorpdfstring{$\leftrightarrow$}{<->} Gross--Koblitz, \texorpdfstring{$j = 3456$}{j = 3456}, and mod-\texorpdfstring{$p$}{p} cusp forms}
+
+In the coordinate $t = X^{-1/2}$, all three distinguished curves $E_1 : Y^2 = X^3 - X$ ($N = 4$), $E_0 : Y^2 = X^3 - 1$ ($N = 6$), and $C_8 : Y^2 = 1 - t^8$ ($N = 8$) uniformize to $\omega_N = -(1-t^N)^{-1/2}\,dt$. Recall Morita's $p$-adic Gamma function $\Gamma_p : \Zp \to \Zp^\times$ \cite{morita1975,robert2000} ({\rm [CITED]}), obeying $\Gamma_p(z)\Gamma_p(1-z) = (-1)^{R(z)}$ ($R(z) \in \{1,\dots,p\}$, $R(z) \equiv z \pmod p$) and $\Gamma_p(\frac{1}{2})^2 = (-1)^{(p+1)/2}$, together with the Gross--Koblitz formula $g(\omega^{-a}) = \pi^a\Gamma_p(\frac{a}{p-1})$ ($0 \le a < p-1$, $\pi^{p-1} = -p$) \cite{grosskoblitz1979} ({\rm [CITED]}).
+
+\begin{theorem}[Universal Beta--Gamma Archimedean $\leftrightarrow$ $p$-adic period and unit-root duality; {\rm [PROVED]} + {\rm [CITED]} + {\rm [PROVED (computer-assisted)]}]\label{thm:beta-gamma-duality}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Universal Beta--Gamma mirror for $N \in \{4, 6, 8\}$):} At every splitting prime $p \equiv 1 \pmod N$, the Archimedean half-period of $\omega_N$ and the $p$-adic Frobenius unit root $\pi_p^{(N)} \in \Zp^\times$ on the $\chi_N$-eigenspace are exact $\Gamma \leftrightarrow \Gamma_p$ mirrors with unit positive sign:
+  \begin{equation}\label{eq:beta-gamma-mirror}
+    \int_0^1 \frac{dt}{\sqrt{1 - t^N}} = \frac{1}{N}\,\frac{\Gamma(\frac{1}{N})\Gamma(\frac{1}{2})}{\Gamma(\frac{1}{N}+\frac{1}{2})}
+    \;\longleftrightarrow\;
+    \pi_p^{(N)} = +\,\frac{\Gamma_p(\frac{1}{N})\Gamma_p(\frac{1}{2})}{\Gamma_p(\frac{1}{N}+\frac{1}{2})} \in \Zp^\times.
+  \end{equation}
+  \item \emph{(Pure-$\Gamma$ Chowla--Selberg $\leftrightarrow$ Gross--Koblitz formulas on $E_1$ and $E_0$):}
+  \begin{align}
+    \omega_1(E_1) &= \frac{1}{4\sqrt{2}}\,\frac{\Gamma(\frac{1}{4})^2}{\Gamma(\frac{1}{2})}
+    \;\longleftrightarrow\;
+    \pi_p(E_1) = \omega(2)^{(p-1)/2}\,\frac{\Gamma_p(\frac{1}{4})^2}{\Gamma_p(\frac{1}{2})} \qquad (p \equiv 1 \pmod 4), \label{eq:E1-mirror}\\
+    \omega_1(E_0) &= \frac{1}{2^{7/3}}\,\frac{\Gamma(\frac{1}{3})^3}{\Gamma(\frac{1}{2})^2}
+    \;\longleftrightarrow\;
+    \pi_p(E_0) = \omega(2)^{(p-1)/3}\,\frac{\Gamma_p(\frac{1}{3})^3}{\Gamma_p(\frac{1}{2})^2} \qquad (p \equiv 1 \pmod 3), \label{eq:E0-mirror}
+  \end{align}
+  satisfying $a_p(E) = \pi_p(E) + p/\pi_p(E) \in \Z$ (verified mod $p^4$ across $p \le 41$).
+  \item \emph{(Identification with elliptic $(s,u,q)$ Honda/Cartier unit roots):} For all $c_q \in p\Zp$, the strict $\Zp$-isomorphisms of Theorems~\ref{thm:bzero-miracle}--\ref{thm:cm-matched-fgl} force $\widehat{F}_{-1,q;E_1}$ and $\widehat{F}_{-2,q;E_1}$ ($p \equiv 1 \pmod 4$) to have exact unit root $\pi_p(E_1)$, $\widehat{F}_{-3,q;E_0}$ ($p \equiv 1 \pmod 3$) to have unit root $\pi_p(E_0)$, and $\widehat{F}_{-2,+1;E_1}$ on $C_8$ ($p \equiv 1 \pmod 8$) to have unit root $\pi_p^{(8)} = +\frac{\Gamma_p(1/8)\Gamma_p(1/2)}{\Gamma_p(5/8)}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On the Archimedean side, $u = t^N$ gives $\frac{1}{N}B(\frac{1}{N},\frac{1}{2})$, and Euler reflection / Legendre duplication give the left-hand sides of~\eqref{eq:E1-mirror}--\eqref{eq:E0-mirror}. On the $p$-adic side, setting $\chi_N := \omega^{-(p-1)/N}$ and $\chi_p := \omega^{-(p-1)/2}$, Jacobi-sum character counting gives $a_p(E_1) = -(J(\chi_4,\chi_p) + J(\chi_4^3,\chi_p))$ and $a_p(E_0) = -\chi_p(-1)(J(\chi_3,\chi_p) + J(\chi_3^2,\chi_p))$. Applying Gross--Koblitz~\cite{grosskoblitz1979} cancels the Dwork constant $\pi$ identically because $\frac{1}{N} + \frac{1}{2} - (\frac{1}{N}+\frac{1}{2}) = 0$, giving $\pi_p(E_1) = -J(\chi_4,\chi_p) = +\frac{\Gamma_p(1/4)\Gamma_p(1/2)}{\Gamma_p(3/4)}$ and $\pi_p^{(8)} = -J(\chi_8,\chi_p) = +\frac{\Gamma_p(1/8)\Gamma_p(1/2)}{\Gamma_p(5/8)}$. For $E_1$ ($p = 4k+1$), $R(\frac{1}{4}) = 3k+1 \implies \Gamma_p(\frac{1}{4})\Gamma_p(\frac{3}{4}) = -(\frac{2}{p})$, yielding~\eqref{eq:E1-mirror}. For $E_0$ ($p = 6k+1$), $R(\frac{1}{6}) - R(\frac{1}{3}) = k \equiv \frac{p-1}{2} \pmod 2$ flips $(-1)^{(p-1)/2}\frac{\Gamma_p(1/3)\Gamma_p(1/2)}{\Gamma_p(5/6)}$ to $+\frac{\Gamma_p(1/6)\Gamma_p(1/2)}{\Gamma_p(2/3)}$, and Hasse--Davenport \cite{irelandrosen1990} ({\rm [CITED]}) gives $J(\chi_3,\chi_p) = \chi_3(4)G(\chi_3)^3/p = \omega(2)^{(p-1)/3}\Gamma_p(\frac{1}{3})^3$, yielding~\eqref{eq:E0-mirror} via $-\chi_p(-1) = \Gamma_p(\frac{1}{2})^{-2}$. Part~(iii) follows from invariance of Honda type under strict $\Zp$-isomorphism.
+\end{proof}
+
+\begin{theorem}[4-fold CM splitting equivalence; {\rm [PROVED]} + {\rm [CITED]}]\label{thm:fourfold-cm}
+For $K_4 = \Q(i)$ ($E_1$, $m = 2$, $N = 4$) and $K_3 = \Q(\omega)$ ($E_0$, $m = 3$, $N = 6$) and every prime $p \ge 5$, the following four conditions are strictly equivalent:
+(i) $p$ splits in $\Ocal_{K_4}$ ($p \equiv 1 \pmod 4$), resp.\ $\Ocal_{K_3}$ ($p \equiv 1 \pmod 3$);
+(ii) $E_1/\Fp$ (resp.\ $E_0/\Fp$) is ordinary with Morita $\Gamma_p$ unit root~\eqref{eq:E1-mirror} (resp.~\eqref{eq:E0-mirror});
+(iii) on the rational $(s,q)$ surface, $F_{-4,q}$ (resp.\ $F_{-3,q}$) is $\Zp$-integral for all $q \in \Zp\setminus(1+p\Zp)$;
+(iv) on the elliptic $(s,u,q)$ surface, $\widehat{F}_{-2,q;E_1}$ (resp.\ $\widehat{F}_{-3,q;E_0}$) is $\Zp$-integral for all $c_q \in \Zp$.
+\end{theorem}
+
+\begin{proof}
+Immediate by combining Deuring's CM criterion, Theorem~\ref{thm:beta-gamma-duality}, Theorem~\ref{thm:kummer-cyclotomic}, and Theorem~\ref{thm:cm-matched-fgl}.
+\end{proof}
+
+We now turn to the mod-$p$ arithmetic of the bielliptic companion $E'$ of Theorem~\ref{thm:belyi-companion}.
+
+\begin{theorem}[Twist-free companion model and genus-$2$ point-count factorization; {\rm [PROVED]}]\label{thm:twistfree-companion}
+Over any field $K$ of characteristic $\neq 2, 3$, let $E : Y^2 = X^3 + AX + B$ ($B \neq 0$, $\Delta(E) \neq 0$) and $C : Y^2 = z^6 + Az^2 + B$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item The commuting $K$-rational involutions $\sigma_1(z,Y) = (-z,Y)$ and $\sigma_2(z,Y) = (-z,-Y)$ have $K$-rational quotients $\pi_1(z,Y) = (z^2, Y) \in E$ and $\pi_2(z,Y) = (\frac{B}{z^2}+\frac{A}{3}, \frac{BY}{z^3}) \in E'$, where $E'/K$ has the exact twist-free Weierstrass equation
+  \begin{align}\label{eq:twistfree-Eprime}
+    E' &: (Y')^2 = (X')^3 - \frac{A^2}{3} X' + \left(\frac{2A^3}{27} + B^2\right), \nonumber\\
+    \Delta(E') &= B^2\Delta(E), \qquad j(E') = \frac{j(E)^2}{4(j(E)-1728)},
+  \end{align}
+  so $\Jac(C) \sim_K E \times E'$ via a $(2,2)$-isogeny over $K$ \cite{kanirosen1989}.
+  \item For every prime $p \ge 5$ of good reduction ($p \nmid B\Delta(E)$), $\#C(\Fp) = p + 1 - a_p(E) - a_p(E')$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Direct algebraic identity (machine-checked in Lean~4 as \lean{bielliptic\_\allowbreak birational\_\allowbreak identity}, \lean{companion\_\allowbreak disc\_\allowbreak eq}, and \lean{companion\_\allowbreak j\_\allowbreak eq}):
+\[
+  (Y')^2 - \left((X')^3 - \frac{A^2}{3}X' + \frac{2A^3}{27} + B^2\right) = \frac{B^2}{z^6}\bigl(Y^2 - (z^6 + Az^2 + B)\bigr).
+\]
+(ii) Counting $\Fp$-points of $C$ (which has $2$ smooth points at $\infty$) via $X = z^2$ gives
+\begin{align*}
+  \#C(\Fp) &= 2 + \sum_{z \in \Fp}\bigl(1 + \chi_p(z^6 + Az^2 + B)\bigr) \\
+  &= p + 2 + \chi_p(B) + \sum_{X \in \Fp^\times}(1 + \chi_p(X))\chi_p(X^3 + AX + B).
+\end{align*}
+The $1$-sum equals $-a_p(E)$, while the $\chi_p(X)$-sum equals $\sum_{X\in\Fp}\chi_p(X(X^3+AX+B)) = \#E'(\Fp) - p - 2 = -a_p(E') - 1$ (since $W^2 = X(X^3+AX+B)$ has $2$ points at $\infty$), giving $\#C(\Fp) = p + 1 - a_p(E) - a_p(E')$.
+\end{proof}
+
+\begin{theorem}[Four-regime ordinary/supersingular split and $B = 0$ miracle transfer at $j = 3456$; {\rm [PROVED]} + {\rm [PROVED (computer-assisted)]}]\label{thm:j3456-four-regime}
+Consider the minimal non-CM curve $E_{3456} : Y^2 = X^3 - 6X + 4$ ($j = 3456$, $\Delta = 2^8\cdot 3^3$) and its bielliptic companion $E'_{3456} : (Y')^2 = (X')^3 - 12 X'$ ($j' = 1728$, CM by $\Z[i]$, $\Delta' = 2^{12}\cdot 3^3$) from $C_{3456} : Y^2 = z^6 - 6z^2 + 4$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item All three curves have good reduction for every prime $p \ge 5$, and the pair $(p\text{-rank}(E_{3456}),\, p\text{-rank}(E'_{3456}))$ realizes all four regimes in $\{0,1\}^2$: $(1,1)$ at density $\frac{1}{2}$ ($p = 5, 13, 17, \dots$); mixed $(1,0)$ at density $\frac{1}{2}$ ($p = 7, 11, 19, 23, \dots$); reverse mixed $(0,1)$ (explicitly at $p = 257, 281$); and $(0,0)$ (explicitly at $p = 71, 131, 263, 283, 479$).
+  \item Although $\widehat{F}_{-1,q;E_{3456}}$ fails $\Zp$-integrality for every nonzero $c_q \in p\Zp$ ($B = 4 \in \Zp^\times$), passing to $E'_{3456}$ sets $B' = 0$, activating both the $B = 0$ $p\Zp$-integrality miracle (Theorem~\ref{thm:bzero-miracle}(ii)) for all $p \ge 5$ and full-$\Zp$ integrality at $s = -2$ for all $p \equiv 1 \pmod 4$ (Theorem~\ref{thm:cm-matched-fgl}(i)).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct substitution in~\eqref{eq:twistfree-Eprime} gives $A' = -12$, $B' = 0$ (machine-checked as \lean{E3456\_companion\_lemniscatic}). Since $E'_{3456}$ has CM by $\Z[i]$, it is ordinary iff $p \equiv 1 \pmod 4$, while non-CM $E_{3456}$ is ordinary at density~$1$ by Serre's theorem; exact point counts (Table~\ref{tab:j3456-traces}) witness all four regimes. Part~(ii) follows from Theorems~\ref{thm:bzero-miracle} and~\ref{thm:cm-matched-fgl}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Selected mod-$p$ Frobenius traces of $C_{3456} \to E_{3456} \times E'_{3456}$ witnessing all four $p$-rank pairs.}
+\label{tab:j3456-traces}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrrrll@{}}
+\toprule
+$p$ & $p \bmod 4$ & $a_p(E_{3456})$ & $a_p(E'_{3456})$ & $\#C_{3456}(\Fp)$ & $p$-rank pair & Regime \\
+\midrule
+$5$   & $1$ & $-2$  & $-4$  & $12$  & $(1,1)$ & Both ordinary \\
+$7$   & $3$ & $-2$  & $0$   & $10$  & $(1,0)$ & Mixed ($E$ ord, $E'$ ss; density $1/2$) \\
+$11$  & $3$ & $+4$  & $0$   & $8$   & $(1,0)$ & Mixed ($E$ ord, $E'$ ss) \\
+$71$  & $3$ & $0$   & $0$   & $72$  & $(0,0)$ & Both supersingular \\
+$257$ & $1$ & $0$   & $-32$ & $290$ & $(0,1)$ & Reverse mixed ($E$ ss, $E'$ ord) \\
+$281$ & $1$ & $0$   & $+32$ & $250$ & $(0,1)$ & Reverse mixed ($E$ ss, $E'$ ord) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Quadratic-twist cancellation at fixed points $j = 2304$ and $j = 0$; {\rm [PROVED]}]\label{thm:fixed-twist}
+For $E_{2304} : Y^2 = X^3 - 3X + 1$ ($j = 2304$) and $E_0 : Y^2 = X^3 - 1$ ($j = 0$), the companion $E'$ is the exact $(-1)$-quadratic twist of $E$, forcing $a_p(E') = (\frac{-1}{p})a_p(E)$ for all $p \ge 5$, hence $\#C_{2304}(\Fp) = p + 1$ for all $p \equiv 3 \pmod 4$ and $\#C_0(\Fp) = p + 1$ for all $p \equiv 2 \pmod 3$ and $p \equiv 7 \pmod{12}$ (density $\frac{3}{4}$).
+\end{theorem}
+
+\begin{proof}
+Formula~\eqref{eq:twistfree-Eprime} gives $(A', B') = (-3, -1)$ for $E_{2304}$ (machine-checked as \lean{E2304\_companion\_twist}) and $(0, +1)$ for $E_0$. Substituting $X = -U$ reverses the sign of $B$ while multiplying $Y^2$ by $-1$, giving $a_p(E') = \chi_p(-1)a_p(E)$ and the stated point counts via Theorem~\ref{thm:twistfree-companion}(ii).
+\end{proof}
+
+Next, we establish the exact mod-$p$ Swinnerton-Dyer/Serre theory \cite{serre1973,swinnertondyer1973} of the cusp polynomial $P(\tau) = 72 D^2 E_2(\tau)$ from Theorem~\ref{thm:cusp-poly}. For $p \ge 5$, let $A_p(E_4, E_6) \in \Fp[E_4, E_6]$ (weight $p - 1$, $A_p \equiv 1 \pmod p$) be the Hasse invariant polynomial and $B_p(E_4, E_6) \in \Fp[E_4, E_6]$ (weight $p + 1$, $B_p \equiv E_2 \pmod p$).
+
+\begin{theorem}[Mod-$p$ Swinnerton-Dyer theory of $P(\tau)$, supersingular non-vanishing, and the $p = 7$ miracle; {\rm [PROVED]} + {\rm [CITED]} + {\rm [PROVED (computer-assisted)]}]\label{thm:modp-cusp}
+Let $p \ge 5$ and define the homogenized weight-$(3p+3)$ polynomial
+\begin{equation}\label{eq:Pp-def}
+  P_p(E_4, E_6) := B_p^3 - 3 B_p E_4 A_p^2 + 2 E_6 A_p^3 \in \Fp[E_4, E_6].
+\end{equation}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Writing $P(\tau) = \sum_{n\ge 1} c_P(n) q_\tau^n$ ($c_P(n) = -1728 n^2 \sigma_1(n)$), $v_p(c_P(p^k m)) \ge 2k$ for all $k, m \ge 1$, and $c_P(n) \equiv 0 \pmod p$ whenever $\ell \parallel n$ for a prime $\ell \equiv -1 \pmod p$.
+  \item In $\Fp[E_4, E_6]$, $B_p = 12\,\partial_{p-1}(A_p)$, $P_p \equiv P(\tau) \pmod p$ in $q_\tau$-expansion, $\Delta \mid P_p$, and $\gcd(A_p, P_p) = 1$, giving exact Serre filtration $w(P \bmod p) = 3p + 3$.
+  \item \emph{(Universal supersingular non-vanishing):} $P_p \equiv B_p^3 \equiv (12\partial_{p-1}A_p)^3 \pmod{A_p}$. By Igusa's separability theorem ({\rm [CITED]}), $P_p$ \emph{never vanishes at any supersingular $j \in \Fpbar$}---the exact mod-$p$ mirror of $j(\tcusp) \notin \Qbar$ (Theorem~\ref{thm:tcusp-transcendence}).
+  \item \emph{(The $p = 7$ cross-bridge miracle):} At $p = 5$, $P_5 \equiv -E_6(E_4^3 - E_6^2) \pmod 5$ (unique finite zero $j = 1728 \equiv 3 \pmod 5$). At $p = 7$ ($A_7 = E_6$, $B_7 = E_4^2$),
+  \begin{equation}\label{eq:P7-miracle}
+    P_7(E_4, E_6) \equiv (E_4^3 - E_6^2)(E_4^3 - 2 E_6^2) \equiv 6\,\Delta\,(E_4^3 - 2 E_6^2) \pmod 7,
+  \end{equation}
+  whose \emph{unique} finite zero in $\overline{\mathbb{F}}_7$ is $E_4^3 = 2E_6^2 \iff j = 3456 \equiv 5 \pmod 7$ (ordinary, whereas supersingular is $j = 1728 \equiv 6 \pmod 7$)---identifying the mod-$7$ cusp root identically with the Lemniscatic companion locus of Theorem~\ref{thm:j3456-four-regime}!
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Immediate from $c_P(n) = -1728 n^2 \sigma_1(n)$. (ii)--(iii) Since $A_p \equiv 1 \pmod p$ in $q_\tau$-series, $\partial_{p-1}(A_p) = D A_p - \frac{p-1}{12}E_2 A_p \equiv \frac{1}{12} E_2 \equiv \frac{1}{12}B_p \pmod p$; since $M_2(\SL_2(\Z)) = 0$, no weight-$(p+1)$ polynomial is a multiple of $A_p$, so $B_p = 12\partial_{p-1}(A_p)$ holds identically in $\Fp[E_4, E_6]$. Since $P(i\infty) = 0$, $P_p(1,1) = 0$ in $\Fp$, forcing $(E_4^3 - E_6^2) \mid P_p$. Reducing~\eqref{eq:Pp-def} mod $A_p$ leaves $B_p^3$; Igusa's theorem \cite{katz1973,swinnertondyer1973} states that $A_p$ has only simple zeros in $\Fpbar$, so $\gcd(A_p, \partial_{p-1}A_p) = \gcd(A_p, P_p) = 1$, proving $A_p \nmid P_p$, $w(P \bmod p) = 3p + 3$, and universal supersingular non-vanishing. (iv) Direct polynomial identities in $\mathbb{F}_5[E_4, E_6]$ and $\mathbb{F}_7[E_4, E_6]$ (machine-checked in Lean~4 as \lean{swinnertonDyerP\_p5}, \lean{swinnertonDyerP\_p7}, and \lean{swinnertonDyerP\_p7\_root\_j}).
+\end{proof}
+
+\begin{theorem}[The 7-layer elliptic synthesis and $\tau \to i\infty$ degeneration functor; {\rm [PROVED]}]\label{thm:seven-layer}
+Across the elliptic slices $s = +1$, $s = 0$ (and rank-averaged $s = -\frac{1}{2}$), $s = -1$, and CM-matched $s = -2, -3$ on $\Msixmod$, all seven structural layers---1-motives, complex-rank monodromy, Lie/Virasoro algebras, modular/Hecke/Picard--Fuchs structures, $p$-adic/mod-$p$ formal groups, transcendence, and binary/integration geometry---assemble into the coherent correspondence of Table~\ref{tab:seven-layer} and degenerate functorially as $\tau \to i\infty$ onto Paper~4's rational $(s,q)$ surface, Construction~A, $\lociA$, and the $\pi^\pi$ tower.
+\end{theorem}
+
+\begin{proof}
+Each entry of Table~\ref{tab:seven-layer} synthesizes the theorems proved in Sections~\ref{sec:modular-pf}--\ref{sec:transcendence} of this paper together with Papers~4, 7, and~8 \cite{louderback-paper4,louderback-paper7,louderback-paper8}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{The 7-layer elliptic unification across $\Msixmod$ and its $\tau \to i\infty$ degeneration.}
+\label{tab:seven-layer}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}p{1.65cm}p{2.35cm}p{2.35cm}p{2.45cm}p{2.55cm}@{}}
+\toprule
+Layer & $s = +1$ ($\Enat$) & $s = 0$ / $\overline{\Phi}_{-1/2}$ & $s = -1$ ($J_{\tau,p}$) & $\tau \to i\infty$ degeneration \\
+\midrule
+1.\ 1-Motive & $0 \to \Ga \to \Enat \to E \to 0$ & Bielliptic $C \to E \times E'$ & $0 \to \Gm \to J_{\tau,p} \to E \to 0$ & $\Ga \times \Gm$ (Constr.~A) \\
+2.\ Monodromy & $d_{\mathrm{per}}=2$, Legendre circle & Fixed $\wp=0,\infty$ branch pts & $d_{\mathrm{per}}=3$, dense in $\widehat{\C}_q$ & $\alpha = -\frac{1}{3}$ / $x+y+qxy$ \\
+3.\ Lie/Virasoro & $\mathfrak{g}_{1}(q_1,q_2)$ codim~$\ge 3$ & $6$ CM $\sltwo$ islands $\to \mathfrak{W}$ & $\mathfrak{g}_{-1} = \Kcal(\tau;Z)$, $H^2 \neq 0$ & $\sltwo(\R)$ / codim-$3$ rat. \\
+4.\ Modular/PF & Uniquely Hecke-closed; $P = 72 D^2 E_2$ & Logistic $x'=4x(1-x)$, ${}_2 F_1$ PF & 3rd-ord.\ Fuchsian PF; Hecke-open; $\CR=\lambda$ & $P\to 0$; $\tau' \sim \tau - \frac{i\ln 4}{2\pi}$ \\
+5.\ $p$-Adic/mod-$p$ & Double pole at $O$; $P_p \neq 0$ on $\SSloc$ & $B\neq 0 \to B'=0$ at $j=3456$ & $B=0$ $p\Zp$ miracle; CM full-$\Zp$ ($-2,-3$) & $\Fp[t]/(t^{2p})$; $p\equiv 1\pmod m$ \\
+6.\ Transcend. & Ax--Schanuel $2m+3, 2m+5$; $j(\tcusp)\notin\Qbar$ & Elementary at CM $q=\frac{1}{2}$ & Ostrowski $m+3$; Kirby $6$; $\Gamma\leftrightarrow\Gamma_p$ & Hermite--Pad\'e / Waldschmidt $\pi^\pi$ \\
+7.\ Binary/Int. & $\lociAell$ disjoint from $\wp>0$; $\sigma$-potential & Self-dual $\overline{\Phi}_{-1/2} = \sqrt{\wp}$, arcsine & Compact $\Sbb^1$; elliptic $\Li_2$ potential & Rational $\lociA : a+b=ab$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We close Section~\ref{sec:padic-unified} by recording the chaotic Chebyshev dynamics of iterating the bielliptic companion map $E \mapsto E' \mapsto E'' \mapsto \cdots$ on $\Pbb^1_j$.
+
+\begin{theorem}[Iterated logistic companion dynamics on the $j$-line; {\rm [PROVED]} + {\rm [PROVED (computer-assisted)]}]\label{thm:chebyshev-dynamics}
+Write $x = \frac{1728}{j} = \sin^2\theta$ and $y = 1 - 2x = \cos(2\theta)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item For all $n \ge 0$, $x_n = f^{\circ n}(x_0) = \sin^2(2^n\theta)$, $y_n = T_{2^n}(y_0)$, and $j(E^{(n)}) = 1728\csc^2(2^n\theta)$, giving topological entropy $\ln 2$ and exact arcsine invariant measure $\frac{dx}{\pi\sqrt{x(1-x)}}$ on $j \in [1728, \infty]$ (matching Paper~7's self-dual $s = -\frac{1}{2}$ arcsine Picard measure).
+  \item Fixed points of $\phi$ on $\Pbb^1_j$ are $j \in \{\infty, 0, 2304\}$ ($j = 0$ totally ramified). Factoring $f^{\circ 2}(x) - x = -x(4x-3)(16x^2-20x+5)$ yields the unique period-$2$ cycle $E_+ \leftrightarrow E_-$ over $\Q(\sqrt{5})$:
+  \[
+    x_\pm = \frac{5 \pm \sqrt{5}}{8} \iff j_\pm = \frac{3456(5 \mp \sqrt{5})}{5} \approx 1910.43,\; 5001.57,
+  \]
+  splitting into an $\Fp$-rational $2$-cycle whenever $p \equiv \pm 1 \pmod 5$.
+  \item The $n$-th backward orbit $\phi^{-n}(1728)$ consists of $2^{n-1}$ totally real algebraic $j$-invariants generating $\Q(\zeta_{2^{n+2}})^+$ densely in $[1728, \infty)$: $j = 3456$ ($n = 1$), $j = 3456(2 \mp \sqrt{2})$ ($n = 2$), and $j = 1728\csc^2\frac{(2k+1)\pi}{16}$ ($n = 3$).
+  \item Over $\Fp$, $\phi$ mixes ordinary and supersingular loci: e.g.\ $5\text{ (ord)} \mapsto 6\text{ (ss)}$ over $\mathbb{F}_7$ and the 2-step switching chain $19\text{ (ss)} \mapsto 6\text{ (ord)} \mapsto 3\text{ (ss)}$ over $\mathbb{F}_{23}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct algebra gives $4\sin^2\theta(1-\sin^2\theta) = \sin^2(2\theta)$, $f^{\circ 2}(x) - x = -x(4x-3)(16x^2-20x+5)$, and the dyadic pre-images; all algebraic and finite-field claims in (i)--(iv) are machine-checked in Lean~4 (Table~\ref{tab:lean-part1}).
+\end{proof}

@@ -1,11 +1,8 @@
-% Sources: theorems/deformed_hierarchy.md (refereed 2026-08-26; referee report
-% theorems/deformed_hierarchy_REFEREE.md): Defs. 0.1-0.3, Lem. 0.4, Def. 0.5, Lem. 0.6,
-% Thm. 0.7, Rem. 0.8, Lem. 1.1, Lem. 2.3 (Sign Lemma), Cor. 2.4, Thm. A with its hypothesis
-% table, Rem. 3.1, Rem. 3.2, Thm. B, Cor. B.1, Rems. B.2, B.3, Lem. D.0, Thm. D, Rem. D.1,
-% Thm. E, Rem. E.1, Props. 6.1, 6.2, sec. 6.4.
-% Level-k <-> level-1 label map (that file's header): Thm. A <-> thm:F, Thm. B <-> prop:G,
-% Cor. B.1 <-> cor:least-order, Rem. 3.2 <-> sec:rem-p1, Lem. 1.1 <-> sec:lem-inhomog,
-% Cor. 2.4 <-> sec:lem-fq, Props. 6.1-6.2 <-> prop:sandwich, prop:invariant.
+% Part II, Section 7.
+% Sources: theorems/deformed_hierarchy.md (refereed 2026-08-26): Defs. 0.1-0.3, Lem. 0.4,
+% Def. 0.5, Lem. 0.6, Thm. 0.7, Rem. 0.8, Lem. 1.1, Lem. 2.1, Cor. 2.2, Lem. 2.3 (Sign
+% Lemma), Cor. 2.4, Thm. A, Rem. 3.1, Rem. 3.2, Thm. B, Cor. B.1, Rems. B.2, B.3, Lem. D.0,
+% Thm. D, Rem. D.1, Thm. E, Rem. E.1, Props. 6.1, 6.2, sec. 6.4.
 \section{The hierarchy: at level \texorpdfstring{$k$}{k}, order \texorpdfstring{$k$}{k} fails
 and order \texorpdfstring{$k+1$}{k+1} selects}\label{sec:hier}
 
@@ -39,25 +36,44 @@ polynomial half and a log half, each iterated separately:
   L_{k}(x) = \sum_{m=0}^{k-1}c_{k,m}(x)\,\lambda_{m}(x+1) ,
 \]
 where $\lambda_{m}(x) := \zeta'(-m,x)-\zeta'(-m)$ with $\zeta(s,x)$ the Hurwitz zeta function
-and $' = \partial_{s}$, and where the $c_{k,m}$ are the coefficients of
-$\sum_{m<k}c_{k,m}(x)t^{m} = \binom{x-t+k-1}{k-1}$.
+and $' = \partial_{s}$, and where the polynomials $c_{k,m}$ are the coefficients of
+\[
+  Q_{k}(x,t) := \binom{x-t+k-1}{k-1} = \sum_{m=0}^{k-1}c_{k,m}(x)\,t^{m} .
+\]
 \end{definition}
 
-Here $P_{1} = \Tri$ and $L_{1} = \ln\Gamma(\cdot+1)$, so level $1$ is Definition~\ref{def:Fq}
-and \eqref{eq:Rk} is \eqref{eq:R}; $P_{2}(n) = \binom{n+2}3$ is the tetrahedral number and
-$L_{2} = \ln G(\cdot+2)$ with Barnes' $G$ --- an identification taken from the literature, and
-used only for naming (Section~\ref{sec:intro}) --- so $\Fhier{2}$ is the deformed superfactorial.
-Both closed forms satisfy the summation recursions defining them, by Pascal's rule
-$\binom{y+1}{k+1}-\binom y{k+1} = \binom yk$: at $y = x+k$ it gives
-$\Delta P_{k}(x) = P_{k-1}(x+1)$, and applied to
-$Q_{k}(x,t) := \binom{x-t+k-1}{k-1} = \sum_{m<k}c_{k,m}(x)t^{m}$ --- with
-$\Delta\lambda_{m}(x) = x^{m}\ln x$, $\lambda_{m}(1) = 0$ and $Q_{k}(y,y) = 1$, all immediate
-from $\zeta(s,x) = x^{-s}+\zeta(s,x+1)$ --- it gives $\Delta L_{k}(x) = L_{k-1}(x+1)$,
-$L_{k}(0) = 0$. Iterating, $\Delta^{j}P_{k} = P_{k-j}(\cdot+j)$ and
-$\Delta^{j}L_{k} = L_{k-j}(\cdot+j)$ for $j \le k$, so $\Delta^{k+1}P_{k} \equiv 1$,
-$\Delta^{k+2}P_{k} \equiv 0$. Thus $\Fhier{k} = \Phiq^{-1}\circ G^{[k]}
-= \alq^{-1}\W\bigl(\alq e^{L_{k}}e^{\alq P_{k}}\bigr)$ is real-analytic on $(-1,\infty)$, not
-merely a sequence, degenerating to $P_{k}$ at $q = 0$ and to $e^{L_{k}}$ at $q = 1$.
+Here $P_{1} = \Tri$, and Lerch's formula $\zeta'(0,x) = \ln\Gamma(x)-\frac12\ln(2\pi)$ with
+$\zeta'(0) = -\frac12\ln(2\pi)$ gives $\lambda_{0}(x) = \ln\Gamma(x)$, so
+$L_{1}(x) = \lambda_{0}(x+1) = \ln\Gamma(x+1)$ and level~$1$ is Definition~\ref{def:Fq} with
+\eqref{eq:Rk} equal to \eqref{eq:R}. At level~$2$, $P_{2}(n) = \binom{n+2}3$ is the
+tetrahedral number and $L_{2}(x) = (x+1)\ln\Gamma(x+1)-\lambda_{1}(x+1) = \ln G(x+2)$ with
+Barnes' $G$, proved below as a three-line corollary of Theorem~\ref{thm:hierD}(a), so
+$\Fhier{2}$ is the deformed superfactorial.
+
+Both closed forms satisfy the summation recursions defining them. For the polynomial half,
+Pascal's rule $\binom{y+1}{k+1}-\binom y{k+1} = \binom yk$ at $y = x+k$ gives
+$\Delta P_{k}(x) = P_{k-1}(x+1)$ and $P_{k}(0) = \binom k{k+1} = 0$. For the log half,
+differentiating $\zeta(s,x) = x^{-s}+\zeta(s,x+1)$ in $s$ at $s = -m$ gives
+$\Delta\lambda_{m}(x) = x^{m}\ln x$ and $\lambda_{m}(1) = 0$. Applying Pascal's rule at
+$y = x-t+k-1$ gives the kernel identity $Q_{k}(x+1,t)-Q_{k}(x,t) = Q_{k-1}(x+1,t)$, i.e.\
+$c_{k,m}(x+1)-c_{k,m}(x) = c_{k-1,m}(x+1)$ (with $c_{k-1,k-1}\equiv 0$). For $k \ge 2$,
+writing $\lambda_{m}(x+1) = \lambda_{m}(x+2)-(x+1)^{m}\ln(x+1)$ in the second sum yields
+\begin{align*}
+  \Delta L_{k}(x)
+  &= \sum_{m=0}^{k-1}c_{k,m}(x+1)\bigl[\lambda_{m}(x+2)-\lambda_{m}(x+1)\bigr] \\
+  &\quad + \sum_{m=0}^{k-1}\bigl[c_{k,m}(x+1)-c_{k,m}(x)\bigr]\lambda_{m}(x+1) \\
+  &= Q_{k}(x+1,x+1)\ln(x+1) \\
+  &\quad + \sum_{m=0}^{k-2}c_{k-1,m}(x+1)\bigl[\lambda_{m}(x+2)-(x+1)^{m}\ln(x+1)\bigr] \\
+  &= \ln(x+1) + L_{k-1}(x+1) - \ln(x+1) = L_{k-1}(x+1),
+\end{align*}
+since $Q_{j}(y,y) = \binom{j-1}{j-1} = 1$ for every $j \ge 1$; for $k = 1$ the second sum is
+empty and $\Delta L_{1}(x) = \ln(x+1) = L_{0}(x+1)$. Moreover
+$L_{k}(0) = \sum_{m}c_{k,m}(0)\lambda_{m}(1) = 0$. Iterating gives
+$\Delta^{j}P_{k} = P_{k-j}(\cdot+j)$ and $\Delta^{j}L_{k} = L_{k-j}(\cdot+j)$ for
+$0 \le j \le k$, hence $\Delta^{k+1}P_{k} \equiv 1$ and $\Delta^{k+2}P_{k} \equiv 0$. Thus
+$\Fhier{k} = \Phiq^{-1}\circ G^{[k]} = \alq^{-1}\W\bigl(\alq e^{L_{k}}e^{\alq P_{k}}\bigr)$
+is real-analytic on $(-1,\infty)$, degenerating to $P_{k}$ at $q = 0$ and to $e^{L_{k}}$ at
+$q = 1$.
 
 Transport is Lemma~\ref{lem:transport} with $\Phiq(\Fhier{k-1}(x)) = G^{[k-1]}(x)$ in place of
 $\Phiq(x)$: in the coordinate $f = \Phiq \circ \mathfrak F(\cdot-1)$, with the same unit shift
@@ -74,19 +90,20 @@ Adding the two halves computes every difference of the inhomogeneity of \eqref{e
 $\Delta^{k-1}g_{k}(x) = \Phiq(x+k-1) \to \infty$, then
 $\Delta^{k}g_{k}(x) = (1-q)+q\ln\bigl(1+\frac1{x+k-1}\bigr) \to 1-q \ne 0$, and finally
 $\Delta^{k+1}g_{k}(x) = q\ln\bigl(1-\frac1{(x+k)^{2}}\bigr) \to 0$, of modulus at most
-$q/x^{2}$. So $p = k+1$ is the least integer $p \ge 0$ with $\Delta^{p}g_{k}(n) \to 0$, for
-every $q \in (0,1)$ and every $k \ge 1$: orders $p \le k-1$ fail because $\Delta^{p}g_{k}$
-dominates the polynomial part $(1-q)P_{k-1-p} \to \infty$, and $p = k$ fails because
-$1-q \ne 0$. At $q = 1$, where $g_{k} = L_{k-1}$, the least such $p$ is $k$; at $q = 0$ it is
-again $k+1$; at $k = 1$ this is Lemma~\ref{sec:lem-inhomog}. The mechanism is level-independent:
-the deformation adds to $g_{k}$ the polynomial $(1-q)P_{k-1}$ of degree $k$, whose $k$-th
-difference is the constant $1$, and so misses the classical hypothesis by exactly $1-q$ --- the
-same $1-q$ that reappears below as the amplitude of an order-$k$ impostor.
+$q/((x+k-1)(x+k+1)) \le q/x^{2}$. So $p = k+1$ is the least integer $p \ge 0$ with
+$\Delta^{p}g_{k}(n) \to 0$, for every $q \in (0,1)$ and every $k \ge 1$: orders $p \le k-1$
+fail because $\Delta^{p}g_{k}$ dominates the polynomial part $(1-q)P_{k-1-p} \to \infty$, and
+$p = k$ fails because $1-q \ne 0$. At $q = 1$, where $g_{k} = L_{k-1}$, the least such $p$ is
+$k$; at $q = 0$, where $g_{k} = P_{k-1}$, it is again $k+1$; at $k = 1$ this is
+Lemma~\ref{sec:lem-inhomog}. The mechanism is level-independent: the deformation adds to
+$g_{k}$ the polynomial $(1-q)P_{k-1}$ of degree $k$, whose $k$-th difference is the constant
+$1$, and so misses the classical hypothesis by exactly $1-q$ --- the same $1-q$ that reappears
+below as the amplitude of an order-$k$ impostor.
 
 \subsection{The sign of the high derivatives, and order \texorpdfstring{$k+1$}{k+1}}
 
-Everything now turns on two derivatives of $\ell_{k}$. At level $1$ they are classical,
-$\ell_{1}'' = \psi' > 0$ and $\ell_{1}''' = \psi'' < 0$ (Lemma~\ref{sec:lem-fq}); at level $k$
+Everything now turns on two derivatives of $\ell_{k}$. At level~$1$ they are classical,
+$\ell_{1}'' = \psi' > 0$ and $\ell_{1}''' = \psi'' < 0$ (Lemma~\ref{sec:lem-fq}); at level~$k$
 they are not, and their signs must be computed rather than assumed.
 
 \begin{lemma}[Sign Lemma]\label{lem:sign}
@@ -102,18 +119,89 @@ $\Rpos$, for every $k \ge 1$, with $\ell_{k}^{(k+1)}(x) \sim 1/x$ and
 $\ell_{k}^{(k+2)}(x) \sim -1/x^{2}$.
 \end{lemma}
 
-% Proof sketch; the full argument is deformed_hierarchy.md Lem. 2.3 (Sign Lemma), Cor. 2.4.
-\begin{proof}[Proof sketch]
-Leibniz on $\ell_{k} = \sum_{m<k}c_{k,m}(\cdot-1)\lambda_{m}$, with
-$\lambda_{m}^{(i)} = (-1)^{i+m}m!\,(i-m-1)!\,\zeta(i-m,\cdot)$ for $i \ge m+2$ (from
-$\partial_{x}\zeta(s,x) = -s\,\zeta(s+1,x)$ and the vanishing of $(s)_{i}$ at $s = -m$), makes
-every term of $\ell_{k}^{(j)}$ an $O(x^{k-j})$, since $\deg c_{k,m} \le k-1-m$; so
-$\ell_{k}^{(j)} \to 0$, and telescoping the $j$-th derivative of
-$\Delta\ell_{k} = \ell_{k-1}(\cdot+1)$ gives
-$\ell_{k}^{(j)} = -\sum_{n\ge1}\ell_{k-1}^{(j)}(\cdot+n)$. Induction on $k$ closes the formula,
-by the substitution $N = n+M$ with $\sum_{M<N}\binom M{k-2} = \binom N{k-1}$; expanding
-$\binom N{k-1}$ as a polynomial in $x+N$ rewrites the series as a \emph{finite} combination of
-Hurwitz zetas, whence the asymptotics.
+\begin{proof}
+We proceed in four steps.
+
+\emph{Step 1 (derivatives of $\lambda_{m}$ and decay of $\ell_{k}^{(j)}$).}
+Iterating $\partial_{x}\zeta(s,x) = -s\,\zeta(s+1,x)$ gives
+$\partial_{x}^{i}\zeta(s,x) = (-1)^{i}(s)_{i}\,\zeta(s+i,x)$, where
+$(s)_{i} := s(s+1)\cdots(s+i-1)$. Differentiating in $s$ yields
+\[
+  \partial_{x}^{i}\zeta'(s,x) = (-1)^{i}\Bigl[\tfrac{d}{ds}(s)_{i}\cdot\zeta(s+i,x)
+  + (s)_{i}\,\zeta'(s+i,x)\Bigr].
+\]
+For $i \ge m+2$, the factor $(s+m)$ occurs in $(s)_{i}$, so $(s)_{i}|_{s=-m} = 0$, while
+$\frac{d}{ds}(s)_{i}|_{s=-m} = \prod_{0\le r\le i-1,\,r\ne m}(r-m) = (-1)^{m}m!\,(i-m-1)!$,
+and $\zeta(i-m,x) = \sum_{n\ge 0}(x+n)^{-(i-m)}$ converges absolutely; hence
+\[
+  \lambda_{m}^{(i)}(x) = (-1)^{i+m}\,m!\,(i-m-1)!\,\zeta(i-m,x)
+  \qquad (i \ge m+2,\ x > 0).
+\]
+For $x > 1$ and $s \ge 2$, integral comparison gives
+$\zeta(s,x) \le \int_{x-1}^{\infty}t^{-s}\,dt = (x-1)^{1-s}/(s-1)$, so
+$\lambda_{m}^{(i)}(x) = O(x^{m+1-i})$. Now fix $j \ge k+1$ and differentiate
+$\ell_{k}(x) = \sum_{m=0}^{k-1}c_{k,m}(x-1)\lambda_{m}(x)$ by the Leibniz rule. Every
+surviving term has the form $\binom{j}{r}c_{k,m}^{(r)}(x-1)\lambda_{m}^{(j-r)}(x)$ with
+$0 \le r \le \deg c_{k,m} \le k-1-m$, which forces
+\[
+  j-r \ge (k+1) - (k-1-m) = m+2 .
+\]
+Thus the formula above applies to every surviving term with $i = j-r$, giving
+$|c_{k,m}^{(r)}(x-1)| = O(x^{k-1-m-r})$ and $|\lambda_{m}^{(j-r)}(x)| = O(x^{m+1-(j-r)})$,
+so every product is $O(x^{k-j}) = O(x^{-1}) \to 0$. Hence $\ell_{k}^{(j)}(x) \to 0$ as
+$x \to \infty$.
+
+\emph{Step 2 (telescoping).}
+Differentiating $\Delta\ell_{k} = \ell_{k-1}(\cdot+1)$ $j$ times gives
+$\Delta\ell_{k}^{(j)}(x) = \ell_{k-1}^{(j)}(x+1)$, so for every $M \ge 1$,
+$\ell_{k}^{(j)}(x+M)-\ell_{k}^{(j)}(x) = \sum_{n=1}^{M}\ell_{k-1}^{(j)}(x+n)$. Letting
+$M \to \infty$ and using Step~1 yields
+\[
+  \ell_{k}^{(j)}(x) = -\sum_{n=1}^{\infty}\ell_{k-1}^{(j)}(x+n) .
+\]
+
+\emph{Step 3 (induction on $k$).}
+At $k = 1$, $\ell_{1} = \lambda_{0} = \ln\Gamma$ and Step~1 with $m = 0$ gives
+$\ell_{1}^{(j)}(x) = (-1)^{j}(j-1)!\,\zeta(j,x)
+= (-1)^{1+j+1}(j-1)!\sum_{N\ge 0}\binom{N}{0}(x+N)^{-j}$ for $j \ge 2$. Assuming the formula
+at $k-1$ (valid for all $j \ge k$, hence for our $j \ge k+1$) and inserting it into Step~2,
+the terms are all of one sign so absolute convergence permits substituting $N = n+M$:
+  \begin{align*}
+    \ell_{k}^{(j)}(x)
+    &= (-1)^{k+j+1}(j-1)!\sum_{n=1}^{\infty}\sum_{M=0}^{\infty}\binom{M}{k-2}(x+n+M)^{-j} \\
+    &= (-1)^{k+j+1}(j-1)!\sum_{N=1}^{\infty}\Bigl[\sum_{M=0}^{N-1}\binom{M}{k-2}\Bigr](x+N)^{-j} \\
+    &= (-1)^{k+j+1}(j-1)!\sum_{N=0}^{\infty}\binom{N}{k-1}(x+N)^{-j},
+  \end{align*}
+by the hockey-stick identity $\sum_{M=0}^{N-1}\binom{M}{k-2} = \binom{N}{k-1}$ and
+$\binom{0}{k-1} = 0$ for $k \ge 2$. Since $\binom{N}{k-1}(x+N)^{-j} = O(N^{k-1-j})$ with
+$j-k+1 \ge 2$, the series converges absolutely and locally uniformly on $\Rpos$; each term
+is nonnegative and strictly decreasing in $x$ (and positive for $N \ge k-1$), giving the
+sign and strict monotonicity of $|\ell_{k}^{(j)}|$.
+
+\emph{Step 4 (asymptotics via a finite Hurwitz-zeta identity).}
+Expanding the polynomial $\binom{N}{k-1} = \frac{1}{(k-1)!}\prod_{i=0}^{k-2}\bigl((x+N)-(x+i)\bigr)$
+in powers of $u = x+N$ gives
+\begin{gather*}
+  \sum_{N\ge 0}\binom{N}{k-1}(x+N)^{-j} = \sum_{r=0}^{k-1}a_{r}(x)\,\zeta(j-r,x), \\
+  a_{r}(x) := \frac{(-1)^{k-1-r}}{(k-1)!}\,e_{k-1-r}(x,x+1,\dots,x+k-2),
+\end{gather*}
+where $e_{m}$ is the $m$-th elementary symmetric polynomial and every argument satisfies
+$j-r \ge j-k+1 \ge 2$. As $x \to \infty$, integral comparison
+$\int_{x}^{\infty}t^{-s}\,dt \le \zeta(s,x) \le x^{-s}+\int_{x}^{\infty}t^{-s}\,dt$ gives
+$\zeta(s,x) = \frac{x^{1-s}}{s-1}+O(x^{-s})$, while
+$e_{i}(x,\dots,x+k-2) = \binom{k-1}{i}x^{i}+O(x^{i-1})$. Setting $i = k-1-r$, every term
+contributes at order $x^{k-j}$, with total leading coefficient
+\[
+  \frac{1}{(k-1)!}\sum_{i=0}^{k-1}\frac{(-1)^{i}\binom{k-1}{i}}{(j-k)+i} .
+\]
+For any integer $m \ge 0$, the rational function $R(z) := m!/\bigl(z(z+1)\cdots(z+m)\bigr)$
+vanishes at $\infty$ and has simple poles at $z = -i$ ($0 \le i \le m$) with residues
+$\operatorname{Res}_{z=-i}R(z) = (-1)^{i}\binom{m}{i}$, giving the partial-fraction identity
+$\sum_{i=0}^{m}(-1)^{i}\binom{m}{i}(z+i)^{-1} = m!/\bigl(z(z+1)\cdots(z+m)\bigr)$. Evaluating
+at $m = k-1$ and $z = j-k$ turns the leading coefficient into
+$\frac{1}{(j-k)\cdots(j-1)} = \frac{(j-k-1)!}{(j-1)!}$. Multiplying by $(-1)^{k+j+1}(j-1)!$
+yields $\ell_{k}^{(j)}(x) = (-1)^{k+j+1}(j-k-1)!\,x^{k-j}(1+o(1))$, and specializing to
+$j = k+1,k+2$ gives the final assertions.
 \end{proof}
 
 Since $\mathcal P_{k}^{(k+1)} \equiv 1$ and $\mathcal P_{k}^{(k+2)} \equiv 0$, this settles the
@@ -138,16 +226,23 @@ limit holds at level $k$, uniformly on bounded subsets of $\Rpos$: in the notati
 Theorem~\textup{\ref{sec:thm-mz}}, $f_{k} = \lim_{n}f^{k+1}_{n}[g_{k}]$.
 \end{theorem}
 
-% Proof sketch; the full argument is deformed_hierarchy.md Thm. A.
-\begin{proof}[Proof sketch]
-Put $f := \Phiq \circ \mathfrak F(\cdot-1)$, so that $\Delta f = g_{k}$ and $f(1) = 0$ by
-\eqref{eq:Kk}. The hypotheses of Theorem~\ref{sec:thm-mz} at $p = k+1$, $g = g_{k}$ hold line by
-line, as the right-hand column of Table~\ref{tab:hyp} records, so it applies to \emph{both} $f$
-and $f_{k}$ and makes both equal to their value at $1$ plus $\lim_{n}f^{k+1}_{n}[g_{k}]$;
-subtracting, $f = f_{k}$ and $\mathfrak F = \Fhier{k}$. Existence needs no appeal to the cited
-theorem: the closed form of Definition~\ref{def:Fk} \emph{is} a solution, and the display after
-Lemma~\ref{lem:sign} verifies the axiom for it, globally and together with $k$-convexity; the
-Gauss limit is the same conclusion at $f = f_{k}$.
+\begin{proof}
+Let $\mathfrak F \colon (-1,\infty) \to \Rpos$ satisfy \eqref{eq:Rk} and $(\mathrm N)$ with
+$\Phiq \circ \mathfrak F$ eventually $(k+1)$-convex or eventually $(k+1)$-concave, and put
+$f := \Phiq \circ \mathfrak F(\cdot-1) \colon \Rpos \to \R$. By transport \eqref{eq:Kk},
+$\Delta f = g_{k} = G^{[k-1]}$ on $\Rpos$ and $f(1) = 0$. The right-hand column of
+Table~\ref{tab:hyp} verifies every hypothesis of Theorem~\ref{sec:thm-mz} at $p = k+1$ and
+$g = g_{k}$: $g_{k}$ is real-analytic on $\Rpos$, $\Delta^{k+1}g_{k}(n) \to 0$ by the order
+count above, and $f_{k}$ solves \eqref{eq:Kk} with $f_{k}^{(k+2)} = q\ell_{k}^{(k+2)} < 0$ on
+$\Rpos$ (Lemma~\ref{lem:sign}), so $f_{k}$ is globally $(k+1)$-concave. Theorem~\ref{sec:thm-mz}
+therefore applies to \emph{both} $f$ and $f_{k}$, yielding
+$f(x) = f(1)+\lim_{n\to\infty}f_{n}^{k+1}[g_{k}](x)$ and
+$f_{k}(x) = f_{k}(1)+\lim_{n\to\infty}f_{n}^{k+1}[g_{k}](x)$, uniformly on bounded subsets of
+$\Rpos$. Subtracting and using $f(1) = 0 = f_{k}(1)$ gives $f = f_{k}$, whence
+$\mathfrak F = \Phiq^{-1}\circ f_{k}(\cdot+1) = \Fhier{k}$. Existence is witnessed directly by
+$\Fhier{k}$, which is globally $\Phiq$-$(k+1)$-concave and globally $\Phiq$-$k$-convex by the
+derivative signs recorded after Lemma~\ref{lem:sign}; the Gauss limit is the displayed limit
+for $f_{k}$ with $f_{k}(1) = 0$.
 \end{proof}
 
 At $k = 1$ this is Theorem~\ref{thm:F}. As there the disjunction may be replaced by its concave
@@ -189,23 +284,63 @@ $F := f_{k}+w_{\varepsilon}$. Then:
 \end{enumerate}
 \end{theorem}
 
-% Proof sketch; the full argument is deformed_hierarchy.md Thm. B (with Cor. B.1, Rem. B.2).
-\begin{proof}[Proof sketch]
-The proof of Proposition~\ref{prop:G} applies with $k+1$ in place of $2$; only three steps feel
-the level. (1), (2), (5) are unchanged, $w_{\varepsilon}$ being $1$-periodic, vanishing at every
-integer, and nonzero at $\frac32$. (3) $w_{\varepsilon}^{(k+1)} \ge -\varepsilon(2\pi)^{k+1}
-\ge -(1-q)$, so $F^{(k+1)} \ge q\,\ell_{k}^{(k+1)} > 0$ by the Sign Lemma --- which is also why
-the endpoint $\varepsilon = (1-q)(2\pi)^{-(k+1)}$ is admissible. (4) For $j \le k$ the
-polynomial part $(1-q)\mathcal P_{k}^{(j+1)}$, of exact degree $k-j \ge 0$ with positive leading
-coefficient, dominates both the bounded wobble term and
-$q\ell_{k}^{(j+1)} = O(x^{k-j-1}\ln^{2}(ex))$ --- the latter by induction on $k$ from
-$\Delta\ell_{k}^{(i)} = \ell_{k-1}^{(i)}(\cdot+1)$, with Lemma~\ref{lem:sign} at level $k-1$
-supplying the top index $i = k$ --- so $F^{(j+1)} > 0$ eventually for $j < k$, while $j = k$ is
-(3), globally. (6) From $\binom N{k-1} \le (x+N)^{k-1}/(k-1)!$,
-$0 < \delta_{k}(x) \le qk(k+1)/(2(x-1)^{2})$ for $x > 1$, so the stated $T$ makes
-$\delta_{k}(T) < \varepsilon(2\pi)^{k+2}$; as $[T,T+1]$ is a full period of
-$\cos\bigl(2\pi x+\frac{(k+2)\pi}2\bigr)$ and $\delta_{k}$ decreases, $F^{(k+2)}$ is $>0$ at its
-peak and $<0$ at its trough, as in Proposition~\ref{prop:G}(6).
+\begin{proof}
+(1), (2), (5) Because $w_{\varepsilon}$ is $1$-periodic with $w_{\varepsilon}(n) = 0$ for every
+integer $n$, we have $\Delta F = \Delta f_{k} = g_{k}$, $F(1) = f_{k}(1) = 0$, and
+$F(n+1) = f_{k}(n+1)$ for all $n \ge 0$; transport gives (1) and (2), while
+$w_{\varepsilon}(\frac32) = -2\varepsilon \ne 0$ and injectivity of $\Phiq^{-1}$ give (5).
+
+(3) Since $w_{\varepsilon}^{(k+1)}(x) = \varepsilon(2\pi)^{k+1}\cos\bigl(2\pi x+\frac{(k+1)\pi}2\bigr)
+\ge -\varepsilon(2\pi)^{k+1} \ge -(1-q)$, the display after Lemma~\ref{lem:sign} gives
+\[
+  F^{(k+1)}(x) = (1-q) + q\,\ell_{k}^{(k+1)}(x) + w_{\varepsilon}^{(k+1)}(x)
+  \ge q\,\ell_{k}^{(k+1)}(x) > 0
+\]
+for all $x > 0$, proving global $k$-convexity (including at the window endpoint
+$\varepsilon = (1-q)(2\pi)^{-(k+1)}$).
+
+(4) We first establish an elementary summation bound: if $u \in C(\Rpos)$ satisfies
+$\Delta u = h$ with $|h(x)| \le C x^{a}\ln^{s}(ex)$ for $x \ge 1$ ($a \ge -1$, $s \ge 0$),
+writing $x = x_{1}+N$ with $x_{1} \in [1,2)$ and $N \in \N$ gives
+$|u(x)| \le \max_{[1,2]}|u| + \sum_{n=0}^{N-1}|h(x_{1}+n)|$, which is
+$O(x^{a+1}\ln^{s}(ex))$ if $a \ge 0$ (since $t \mapsto t^{a}\ln^{s}(et)$ is nondecreasing) and
+$O(\ln^{s+1}(ex))$ if $a = -1$ (since $\sum_{n=0}^{N-1}(x_{1}+n)^{-1} \le 1+\ln x$).
+We deduce by induction on $k \ge 1$ that $\ell_{k}^{(i)}(x) = O(x^{k-i}\ln^{2}(ex))$ for all
+$0 \le i \le k$. For $k = 1$, $\Delta\ell_{1} = \ln x$ gives $\ell_{1}(x) = O(x\ln(ex))$
+($a = 0, s = 1$) and $\Delta\ell_{1}' = 1/x$ gives $\ell_{1}'(x) = O(\ln(ex))$
+($a = -1, s = 0$). For $k \ge 2$, $\Delta\ell_{k}^{(i)} = \ell_{k-1}^{(i)}(\cdot+1)$: if
+$i \le k-1$ the induction hypothesis bounds the right-hand side by
+$O(x^{k-1-i}\ln^{2}(ex))$ and the summation bound with $a = k-1-i \ge 0$ gives
+$O(x^{k-i}\ln^{2}(ex))$; if $i = k$, Lemma~\ref{lem:sign} at level $k-1$ and order $j = k$
+gives $\ell_{k-1}^{(k)}(x+1) = O(x^{-1})$, so the summation bound with $a = -1, s = 0$ gives
+$\ell_{k}^{(k)}(x) = O(\ln(ex))$. Now for $0 \le j < k$,
+\[
+  F^{(j+1)}(x) = (1-q)\mathcal P_{k}^{(j+1)}(x) + q\,\ell_{k}^{(j+1)}(x)
+  + O\bigl(\varepsilon(2\pi)^{j+1}\bigr),
+\]
+where $\mathcal P_{k}^{(j+1)}$ is a polynomial of exact degree $k-j \ge 1$ with positive leading
+coefficient $1/(k-j)!$, dominating both $q\ell_{k}^{(j+1)}(x) = O(x^{k-j-1}\ln^{2}(ex))$ and
+the bounded wobble derivative. Hence $F^{(j+1)}(x) > 0$ for all sufficiently large $x$, giving
+eventual $j$-convexity for $j < k$, while $j = k$ is (3).
+
+(6) From $\binom{N}{k-1} \le N^{k-1}/(k-1)! \le (x+N)^{k-1}/(k-1)!$ and integral comparison for
+$x > 1$,
+\[
+  0 < \delta_{k}(x)
+  \le q\,\frac{(k+1)!}{(k-1)!}\sum_{N\ge 0}(x+N)^{-3}
+  = qk(k+1)\,\zeta(3,x)
+  \le \frac{qk(k+1)}{2(x-1)^{2}} .
+\]
+Hence $T > 1+\bigl(k(k+1)q/(2\varepsilon(2\pi)^{k+2})\bigr)^{1/2}$ forces
+$\delta_{k}(T) < \varepsilon(2\pi)^{k+2}$. On the full period $[T,T+1]$ there are points
+$x_{\pm}$ with $\cos\bigl(2\pi x_{\pm}+\frac{(k+2)\pi}{2}\bigr) = \pm 1$; since $\delta_{k}$ is
+decreasing,
+\[
+  F^{(k+2)}(x_{+}) \ge -\delta_{k}(T)+\varepsilon(2\pi)^{k+2} > 0
+  > -\delta_{k}(x_{-})-\varepsilon(2\pi)^{k+2} = F^{(k+2)}(x_{-}) .
+\]
+Thus $F^{(k+2)}$ changes sign in every such unit interval, ruling out eventual
+$(k+1)$-convexity and eventual $(k+1)$-concavity.
 \end{proof}
 
 So no order $j \le k$ selects $\Fhier{k}$: there is a continuum of counterexamples, one for each
@@ -215,8 +350,8 @@ $(1-q)/4\pi^{2}$ of Proposition~\ref{prop:G}, endpoint included. The window is a
 proportional to the deficiency $1-q$ of the order count and again closes as $q \to 1^{-}$: the
 failures of the classical hypothesis and of the classical conclusion are one failure, level by
 level. Its $k$-dependence is a factor $(2\pi)^{-1}$ per level, a unit-amplitude wobble costing
-$(2\pi)^{k+1}$ in the $(k+1)$-st derivative against a level-independent budget $1-q$; as at
-level $1$ it is sufficient and not necessary (Remark~\ref{sec:rem-window}).
+$(2\pi)^{k+1}$ in the $(k+1)$-st derivative against a level-independent budget $1-q$;
+Section~\ref{sec:extremal} determines the sharp window over \emph{all} $1$-periodic profiles.
 
 One warning has no counterpart at level $1$: for $j < k$ the impostor is $j$-convex only
 eventually, and genuinely fails to be so near the origin --- at $q = \frac12$ and
@@ -225,9 +360,12 @@ $\varepsilon = \varepsilon^{\max}_{k}$, $F'(0.3) = -0.0388$, $F''(0.1) = -0.655$
 at $k = 3$ --- because for $k \ge 2$ the polynomial $\mathcal P_{k}^{(j+1)}$ is small near $0$
 while $\ell_{k}^{(j+1)}$ is negative there, whereas at $k = 1$, $\mathcal P_{1}'' \equiv 1$ and
 $\ell_{1}'' = \psi' > 0$ make global convexity free (Proposition~\ref{prop:G}(3)).
-Theorem~\ref{thm:hierB} must therefore not be paraphrased as ``the impostor satisfies the
-literal Bohr--Mollerup axiom at every lower order'': it satisfies the \emph{eventual} axiom at
-every $j \le k$, and the global one only at $j = k$.
+Corollary~\ref{cor:unrepairable} in Section~\ref{sec:extremal} upgrades this observation to an
+unrepairability theorem: for $k = 2$ and $q > (2+\gamma)^{-1}$, \emph{no} $2$-convex periodic
+impostor whatsoever can also be globally convex on $\Rpos$. Theorem~\ref{thm:hierB} must
+therefore not be paraphrased as ``the impostor satisfies the literal Bohr--Mollerup axiom at
+every lower order'': it satisfies the \emph{eventual} axiom at every $j \le k$, and the global
+one only at $j = k$.
 
 \subsection{The order-shift theorem}
 
@@ -239,47 +377,91 @@ $\ell_{k}$, with $\ell_{1} = \ln\Gamma$ and $\ell_{2} = \ln G(\cdot+1)$.
 Let $k \ge 1$. \textup{(a)} $\ell_{k}$ is the unique eventually $k$-convex or eventually
 $k$-concave solution of $\Delta f = L_{k-1}$, $f(1) = 0$; equivalently, $e^{L_{k}}$ is the unique
 solution of $\mathfrak F(x+1) = \mathfrak F(x)e^{L_{k-1}(x+1)}$, $\mathfrak F(0) = 1$ with
-eventually $k$-convex-or-concave logarithm. \textup{(b)} No order $j \le k-1$ selects: for every $0 \le j \le k-1$ and every
-$\varepsilon > 0$ --- with $w_{\varepsilon}(x) = \varepsilon(\cos2\pi x-1)$ as in
-Theorem~\textup{\ref{thm:hierB}}, but now with no window --- the function
-$\ell_{k}+w_{\varepsilon}$ is another solution and is eventually $j$-convex. So $p = k$ is the least selecting order at $q = 1$.
-\end{theorem}
-
-% Proof sketch; the full argument is deformed_hierarchy.md Lem. D.0 and Thm. D.
-\begin{proof}[Proof sketch]
-(a) The hypotheses of Theorem~\ref{sec:thm-mz} at $p = k$, $g = L_{k-1}$ hold as in
-Table~\ref{tab:hyp}, one order lower: $\Delta^{k}L_{k-1}(x) = \ln\bigl(1+\frac1{x+k-1}\bigr)
-\to 0$; $\Delta\ell_{k} = L_{k-1}$ with $\ell_{k}(1) = L_{k}(0) = 0$; and $\ell_{k}^{(k+1)} > 0$
-by Lemma~\ref{lem:sign}, so $\ell_{k}$ is globally $k$-convex, which is existence. (b) The
-perturbation is $1$-periodic and vanishes at the integers, so the equation and the normalization
-survive it; and since
-$(\ell_{k}+w_{\varepsilon})^{(j+1)} \ge \ell_{k}^{(j+1)}-\varepsilon(2\pi)^{j+1}$ for
-$1 \le j+1 \le k$, it is enough that $\ell_{k}^{(i)} \to +\infty$ for every $1 \le i \le k$ ---
-an induction on $k$ along $\Delta\ell_{k}^{(i)} = \ell_{k-1}^{(i)}(\cdot+1)$ whose top index
-$i = k$ uses $\ell_{k-1}^{(k)}(x) \ge c/x$ from Lemma~\ref{lem:sign}.
-\end{proof}
-
-At $k = 1$ this is Bohr--Mollerup, and at $k = 2$ the classical order-two characterization of
-Barnes' $G$, whose multiplicative form is Rassias and Trif \cite{rassias2007}; the attribution
-of the general classical order rests on sources we could not consult
-(Section~\ref{sec:intro-notnew}), which is why it is proved here from the cited engine instead.
-
-\begin{theorem}[the deformation raises the least selecting order by exactly one]\label{thm:hierE}
-For $k \ge 1$ and $q \in [0,1]$, with the endpoint conventions $\Phi_{0} = \mathrm{id}$,
-$\Phi_{1} = \ln$ of Section~\ref{sec:intro}, let $p^{\min}(k,q)$ be the least $p \ge 0$ for
-which eventual $p$-convexity-or-concavity of $\Phiq \circ \mathfrak F$ selects $\Fhier{k}$ among
-the solutions of \eqref{eq:Rk}, $(\mathrm N)$. Then
-$p^{\min}(k,q) = k+1$ for every $q \in [0,1)$, while $p^{\min}(k,1) = k$.
+eventually $k$-convex-or-concave logarithm. \textup{(b)} No order $j \le k-1$ selects: for every
+$0 \le j \le k-1$ and every $\varepsilon > 0$ --- with $w_{\varepsilon}(x) = \varepsilon(\cos2\pi x-1)$
+as in Theorem~\textup{\ref{thm:hierB}}, but now with no window --- the function
+$\ell_{k}+w_{\varepsilon}$ is another solution and is eventually $j$-convex. So $p = k$ is the
+least selecting order at $q = 1$.
 \end{theorem}
 
 \begin{proof}
-Theorem~\ref{thm:hierA} gives $p^{\min} \le k+1$, and Theorem~\ref{thm:hierB} gives
-$p^{\min} > k$ for $q \in (0,1)$ --- part (4) excluding \emph{every} $j \le k$, not merely
-$j = k$. At $q = 0$ the same computation applies with $\ge$ in place of $>$ in (3), ending at
-$F^{(k+1)} \ge q\,\ell_{k}^{(k+1)} = 0$, which is still $k$-convexity. At $q = 1$,
-Theorem~\ref{thm:hierD}(a) gives $p^{\min} \le k$ and (b) excludes every $j \le k-1$. There is
-no circularity: Theorem~\ref{thm:hierA} rests on Theorem~\ref{sec:thm-mz} and on the sign of
-$f_{k}^{(k+2)}$, Theorem~\ref{thm:hierB} on Lemma~\ref{lem:sign} and the display after it alone.
+(a) We verify the hypotheses of Theorem~\ref{sec:thm-mz} at $p = k$, $g = L_{k-1}$: $L_{k-1}$
+is real-analytic on $\Rpos$, $\Delta^{k}L_{k-1}(x) = \ln\bigl(1+\frac1{x+k-1}\bigr) \to 0$,
+$\Delta\ell_{k} = L_{k-1}$ with $\ell_{k}(1) = L_{k}(0) = 0$, and $\ell_{k}^{(k+1)} > 0$ on
+$\Rpos$ by Lemma~\ref{lem:sign}, so $\ell_{k}$ is globally $k$-convex. Hence
+Theorem~\ref{sec:thm-mz} applies to both $\ell_{k}$ and any other eventually $k$-convex or
+eventually $k$-concave solution $f$ with $f(1) = 0$, forcing $f = \ell_{k}$.
+
+(b) We first show by induction on $k \ge 1$ that $\ell_{k}^{(i)}(x) \to +\infty$ as
+$x \to \infty$ for every $1 \le i \le k$. At $k = 1$, $i = 1$, $\ell_{1}' = \psi$ satisfies
+$\Delta\psi(x) = 1/x$, so summing over $n \ge 0$ gives $\psi(x) \to +\infty$. For $k \ge 2$,
+differentiating $\Delta\ell_{k} = \ell_{k-1}(\cdot+1)$ gives
+$\Delta\ell_{k}^{(i)}(x) = \ell_{k-1}^{(i)}(x+1)$. If $1 \le i \le k-1$, the induction
+hypothesis gives $\ell_{k-1}^{(i)} \to +\infty$: for any $M > 0$ there is $B > 0$ with
+$\Delta\ell_{k}^{(i)} \ge M$ on $[B,\infty)$, so writing $x = x_{1}+N$ with
+$x_{1} \in [B,B+1)$ and $N \in \N$ yields
+$\ell_{k}^{(i)}(x) = \ell_{k}^{(i)}(x_{1}) + \sum_{n=0}^{N-1}\ell_{k-1}^{(i)}(x_{1}+n+1)
+\ge \min_{[B,B+1]}\ell_{k}^{(i)} + NM \to +\infty$. If $i = k$, Lemma~\ref{lem:sign} at level
+$k-1$ and order $j = k$ gives $\ell_{k-1}^{(k)}(x) \sim 1/x$, so $\ell_{k-1}^{(k)}(x) \ge c/x$
+on $[B,\infty)$ for some $c > 0$, whence
+$\ell_{k}^{(k)}(x) \ge \min_{[B,B+1]}\ell_{k}^{(k)} + c\sum_{n=1}^{N}(x_{1}+n)^{-1} \to +\infty$.
+
+Now fix $\varepsilon > 0$ and $0 \le j \le k-1$. Since $w_{\varepsilon}$ is $1$-periodic with
+$w_{\varepsilon}(1) = 0$, $\ell_{k}+w_{\varepsilon} \ne \ell_{k}$ still satisfies
+$\Delta f = L_{k-1}$ and $f(1) = 0$. Moreover $1 \le j+1 \le k$, so
+$(\ell_{k}+w_{\varepsilon})^{(j+1)} \ge \ell_{k}^{(j+1)} - \varepsilon(2\pi)^{j+1} \to +\infty$,
+making $\ell_{k}+w_{\varepsilon}$ eventually $j$-convex. With (a), this shows $p = k$ is least.
+\end{proof}
+
+At $k = 1$ Theorem~\ref{thm:hierD}(a) is Bohr--Mollerup; at $k = 2$ it is the order-two
+characterization of Barnes' $G$ \cite[Ex.~1.6, \S10.5]{mzbook2022} (whose multiplicative form
+is \cite{rassias2007}); and at general $k$ it recovers the classical higher-order
+characterization of the Barnes--Vign\'eras multiple gamma functions
+\cite[Sec.~5.2]{mzbook2022}, \cite[Prop.~2.8]{vigneras1979}, proved here directly from
+Theorem~\ref{sec:thm-mz} so that the hierarchy is self-contained. In particular, comparing
+Theorem~\ref{thm:hierD}(a) at $k = 2$ with \cite[Ex.~1.6]{mzbook2022} gives the Lerch--Barnes
+identity in three lines: by \cite[Ex.~1.6]{mzbook2022}, $\ln G$ is the unique eventually
+$2$-convex solution of $\Delta h = \ln\Gamma$ on $\Rpos$ with $h(1) = 0$, so
+$\widetilde h(x) := \ln G(x+1)$ is eventually $2$-convex on $\Rpos$ with
+$\Delta\widetilde h(x) = \ln\Gamma(x+1) = L_{1}(x)$ and
+$\widetilde h(1) = \ln G(2) = \ln G(1)+\ln\Gamma(1) = 0$; by Theorem~\ref{thm:hierD}(a) at
+$k = 2$ this forces $\ell_{2}(x) = \ln G(x+1)$ on $\Rpos$, hence
+\[
+  \lambda_{1}(x) = x\ln\Gamma(x) - \ln G(x+1) = (x-1)\ln\Gamma(x) - \ln G(x) \quad (x > 0),
+\]
+and $L_{2}(x) = \ell_{2}(x+1) = \ln G(x+2)$ on $(-1,\infty)$.
+
+\begin{theorem}[the deformation raises the least selecting order by exactly one]\label{thm:hierE}
+Let $k \ge 1$ and $q \in [0,1]$, with the endpoint conventions $\Phi_{0} = \mathrm{id}$,
+$\Phi_{1} = \ln$ of Section~\ref{sec:prelim}. Consider solutions of \eqref{eq:Rk} and
+$(\mathrm N)$ taking values in $\Rpos$ for $q \in (0,1]$ and in $\R$ for $q = 0$
+\textup{(}where $\mathfrak{F}^{[k]}_{0} = P_{k}$ vanishes at $0$\textup{)}, and let $p^{\min}(k,q)$ be
+the least $p \ge 0$ for which eventual $p$-convexity-or-concavity of $\Phiq \circ \mathfrak F$
+selects $\Fhier{k}$ among such solutions. Then $p^{\min}(k,q) = k+1$ for every $q \in [0,1)$,
+while $p^{\min}(k,1) = k$.
+\end{theorem}
+
+\begin{proof}
+For $q \in (0,1)$, Theorem~\ref{thm:hierA} gives $p^{\min}(k,q) \le k+1$, and
+Theorem~\ref{thm:hierB} gives $p^{\min}(k,q) > k$ --- part~(4) excluding \emph{every}
+$0 \le j \le k$, not merely $j = k$.
+
+At $q = 0$, the equation \eqref{eq:Kk} reads $\Delta f = P_{k-1}$ on $\Rpos$ with $f(1) = 0$,
+solved by $\mathcal P_{k}$. Since $\Delta^{k+1}P_{k-1} \equiv 0$ and
+$\mathcal P_{k}^{(k+2)} \equiv 0$, $\mathcal P_{k}$ is globally $(k+1)$-convex and
+$(k+1)$-concave, so Theorem~\ref{sec:thm-mz} at $p = k+1$, $g = P_{k-1}$ gives uniqueness and
+hence $p^{\min}(k,0) \le k+1$. Conversely, for $0 < \varepsilon \le (2\pi)^{-(k+1)}$,
+$F := \mathcal P_{k} + w_{\varepsilon} \ne \mathcal P_{k}$ solves the same equation and
+normalization, has $F^{(k+1)}(x) = 1 + w_{\varepsilon}^{(k+1)}(x) \ge 0$ on $\Rpos$ (global
+$k$-convexity), and for every $0 \le j < k$ satisfies
+$F^{(j+1)}(x) = \mathcal P_{k}^{(j+1)}(x) + O(1) \to +\infty$ because $\mathcal P_{k}^{(j+1)}$
+is a polynomial of exact degree $k-j \ge 1$ with positive leading coefficient (eventual
+$j$-convexity). Hence $p^{\min}(k,0) > k$, giving $p^{\min}(k,0) = k+1$.
+
+At $q = 1$, Theorem~\ref{thm:hierD}(a) gives $p^{\min}(k,1) \le k$ and (b) excludes every
+$0 \le j \le k-1$, giving $p^{\min}(k,1) = k$. There is no circularity:
+Theorem~\ref{thm:hierA} rests on Theorem~\ref{sec:thm-mz} and the sign of $f_{k}^{(k+2)}$,
+Theorem~\ref{thm:hierB} on Lemma~\ref{lem:sign} and the display after it alone.
 \end{proof}
 
 So the deformation costs exactly one order of convexity at every level, paid abruptly at
@@ -289,20 +471,31 @@ it, while degree $d > k$ would shift the order to $d+1$. The deformation is thus
 perturbation that shifts the order at all, which is why the answer is uniform in $k$.
 
 \begin{remark}[the level-two invariant set]\label{rem:invariant2}
-Propositions~\ref{prop:sandwich} and~\ref{prop:invariant} of the next section lift verbatim:
-subtracting $(1-q)P_{k}(x)+qL_{k}(x)$ from $\Phiq(y) = G^{[k]}(x)$, $y = \Fhier{k}(x)$, gives the
-level-$k$ form of (E), affine in $q$, whence
+Propositions~\ref{prop:invariant} and~\ref{prop:sandwich} of Section~\ref{sec:prop} lift
+verbatim: subtracting $(1-q)P_{k}(x)+qL_{k}(x)$ from $\Phiq(y) = G^{[k]}(x)$,
+$y = \Fhier{k}(x)$, gives the level-$k$ form of (E), affine in $q$, whence
 $\min\bigl(P_{k},e^{L_{k}}\bigr) \le \Fhier{k} \le \max\bigl(P_{k},e^{L_{k}}\bigr)$ with
 equality on either side only where $P_{k}(x) = e^{L_{k}(x)}$, and $q \mapsto \Fhier{k}(x)$ is
 constant on $(0,1)$ exactly then, with common value $P_{k}(x)$. At level two the invariant set
-again has exactly two points, since $\varphi_{2} := L_{2}-\ln P_{2}$ is strictly convex on
-$\Rpos$ --- $\varphi_{2}'' = \psi(x+1)+(x+1)\psi'(x+1)-1+x^{-2}+(x+1)^{-2}+(x+2)^{-2} > 0$
-because $y\psi'(y) > 1$, while $\psi(x+1) \ge \psi(2) > 0$ for $x \ge 1$ and, for $x < 1$,
-$\psi(x+1) \ge \psi(1) = -\gamma$ against $x^{-2} > 1$ --- and it has the zeros $x = 1$ and,
-numerically, $x_{2}^{\star} = 2.883648084\ldots$, where
-$\Fhier{2}(x_{2}^{\star}) = 9.115389674\ldots$ for every $q$: the count is proved, the location
-is not. Unlike the level-one set $\{1,3\}$, \emph{the second point is not an integer}: the
-coincidence $\Fq(3) = 6$ does not propagate. Numerically these points decrease with the level
---- $x_{1}^{\star} = 3$, $x_{2}^{\star} = 2.8836\ldots$, $x_{3}^{\star} = 2.8171\ldots$ --- and
-whether the sequence converges, and to what, is open (Section~\ref{sec:open}).
+again has exactly two points. Indeed, differentiating $\partial_{x}\zeta(s,x) = -s\zeta(s+1,x)$
+in $s$ at $s = -1$ gives $\lambda_{1}'(x) = -\zeta(0,x)+\zeta'(0,x) = x-\frac12+\ln\Gamma(x)
+-\frac12\ln(2\pi)$ (using $\zeta(0,x) = \frac12-x$ and Lerch's formula), whence
+$\lambda_{1}'' = 1+\psi$ and
+$L_{2}''(x) = \bigl((x+1)\lambda_{0}(x+1)-\lambda_{1}(x+1)\bigr)''
+= \psi(x+1)+(x+1)\psi'(x+1)-1$. Therefore $\varphi_{2} := L_{2}-\ln P_{2}$ satisfies
+\[
+  \varphi_{2}''(x) = \psi(x+1)+(x+1)\psi'(x+1)-1
+  + \frac{1}{x^{2}} + \frac{1}{(x+1)^{2}} + \frac{1}{(x+2)^{2}} > 0
+\]
+on $\Rpos$, because $y\psi'(y) > 1$ (from $\psi'(y) = \sum_{n\ge 0}(y+n)^{-2} > \int_{y}^{\infty}t^{-2}\,dt = 1/y$),
+while $\psi(x+1) \ge \psi(2) > 0$ for $x \ge 1$ and $\psi(x+1) \ge \psi(1) = -\gamma > -1$
+against $x^{-2} > 1$ for $0 < x < 1$. Strict convexity gives at most two zeros on $\Rpos$; we
+have $\varphi_{2}(1) = \ln 1 - \ln 1 = 0$, while $\varphi_{2}(2) = \ln 2 - \ln 4 < 0$ and
+$\varphi_{2}(3) = \ln 12 - \ln 10 > 0$, so the intermediate value theorem supplies a unique
+second zero $x_{2}^{\star} \in (2,3)$, numerically $x_{2}^{\star} = 2.883648084\ldots$, where
+$\Fhier{2}(x_{2}^{\star}) = 9.115389674\ldots$ for every $q$. Unlike the level-one set
+$\{1,3\}$, \emph{the second point is not an integer}: the coincidence $\Fq(3) = 6$ does not
+propagate. Numerically these points decrease with the level --- $x_{1}^{\star} = 3$,
+$x_{2}^{\star} = 2.8836\ldots$, $x_{3}^{\star} = 2.8171\ldots$ --- and whether the sequence
+converges, and to what, is open (Section~\ref{sec:open}).
 \end{remark}

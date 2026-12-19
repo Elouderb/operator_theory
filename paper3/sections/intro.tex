@@ -5,7 +5,7 @@
 %   - the locus L = L_1 u L_2, L_2 the FULL curve (DEFINITIONS.md Sec. 3.2-3.3;
 %     rank_velocity.md Rem. 0.1-0.2);
 %   - the five descriptions, each cited to its section;
-%   - what is inherited from paper 1: the characterization Theorem 4 and the no-go, CITED;
+%   - what is inherited from papers 1 and 2: the characterization theorem and the no-go, CITED;
 %   - what is not here: third strip, Koenigs, super-root path, base-monotonicity.
 
 \subsection{Rank as a variable}
@@ -96,21 +96,20 @@ rational closed form \eqref{eq:rankinv} and is $0/0$ exactly on $\loci$
 (Theorems~\ref{thm:rankinv}--\ref{thm:rankinv-rational}). Section~\ref{sec:corner} settles the
 smoothness of the rank curve at the junction (Theorems~\ref{thm:C1}--\ref{thm:C3}).
 Section~\ref{sec:complexrank} continues the rank into the complex plane and locates the branch
-points and the monodromy. Sections~\ref{sec:inverse}, \ref{sec:selfroot} and~\ref{sec:ladder}
-treat the inverse structure of the deformed operations, the self-roots, and the position of
-the rank-$r$ closed forms in the tower of elementary functions.
-Section~\ref{sec:rigidity} records what the locus data do \emph{not} determine,
-Section~\ref{sec:formal} what is machine-checked, and Section~\ref{sec:open} what is open.
+points and the monodromy. Section~\ref{sec:rigidity} records what the locus data do \emph{not}
+determine, Section~\ref{sec:formal} what is machine-checked, and Section~\ref{sec:open} what is
+open.
 
 \subsection{What is not proved here}
 
-Two results of \cite{louderback2026a} are used and not reproved. The first is its
-characterization theorem (Theorem~4 there): a generator real-analytic on a neighbourhood of
-$[1,\infty)$ and satisfying both locus equations is $Ax+B\ln x$ on $[1,\infty)$, and is that
-on all of $\Rpos$ as soon as it is analytic on all of $\Rpos$. It is what selects
-Construction A, and it is the analytic ingredient in the pencil-theoretic statement at the end
-of Section~\ref{sec:pencil}. The second is its no-go theorem: a rank curve satisfying a mild
-regularity hypothesis and differentiable at $r = 2$ for every pair has tangent identically
+Two results from the companion papers \cite{louderback2026a,louderback2026b} are used and not
+reproved. The first is the characterization theorem of \cite{louderback2026a}: a generator
+real-analytic on a neighbourhood of $[1,\infty)$ and satisfying both locus equations is
+$Ax+B\ln x$ on $[1,\infty)$, and is that on all of $\Rpos$ as soon as it is analytic on all of
+$\Rpos$. It is what selects Construction A, and it is the analytic ingredient in the
+pencil-theoretic statement at the end of Section~\ref{sec:pencil}. The second is the
+stationarity and rank-flow no-go theorem of \cite{louderback2026b}: a rank curve satisfying a
+mild regularity hypothesis and differentiable at $r = 2$ for every pair has tangent identically
 zero there. Construction A has non-zero tangents, so it must have a corner, and
 Section~\ref{sec:corner} says exactly where the corner is absent and where the no-go theorem's
 conclusion is instead realised.
@@ -129,7 +128,12 @@ appear as remarks and are never numbered: the component count of $\corner$, and 
 Section~\ref{sec:complexrank} the accumulation rate of the branch points.
 
 Finally, the scope. This is the third paper of a series: \cite{louderback2026a} proves the
-characterization and no-go theorems quoted above, and \cite{louderback2026b} runs the analogous
-programme one level down, for a deformed factorial interpolating the triangular numbers and the
-Gamma function. The third strip $r\in[3,4]$, its Koenigs coordinates, the super-root path,
-base-monotonicity and the third super-root belong to a fourth paper; this one stops at $r=3$.
+characterization theorem quoted above and extends the Construction~A ladder across strips from
+rank~$0$ to pentation (including the third strip $r\in[3,4]$ and its Koenigs coordinates),
+while \cite{louderback2026b} proves the stationarity and rank-flow no-go theorem quoted above,
+classifies wobble-selection axioms on the multiplicative strip, and develops the deformed
+factorial hierarchy and its sharp extremal windows. Ambient geometric and differential
+structures of the deformed arithmetic (the elliptic pencil, the $(s,q)$ generator surface, and
+rank-dropping differentiation) and the differential transcendence of iterated Lambert functions
+are treated in further companion manuscripts; this paper stops at $r=3$ and stays focused on
+the five descriptions of $\loci$.

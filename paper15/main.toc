@@ -1,0 +1,45 @@
+\contentsline {section}{\tocsection {}{1}{Introduction}}{4}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{The two-volume capstone of the 5D master-space transcendence program}}{4}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Two-part architecture and section roadmap}}{5}{subsection.1.2}%
+\contentsline {subsection}{\tocsubsection {}{1.3}{Standing 5D conventions and epistemic provenance tags}}{6}{subsection.1.3}%
+\contentsline {part}{\tocpart {Part}{}{Part I. Schanuel Predimension Hierarchies, Zilber Separation, and Classical Zoo Atlas on $\mathcal {M}_5$}}{7}{section*.2}%
+\contentsline {part}{Part I. Schanuel Predimension Hierarchies, Zilber Separation, and Classical Zoo Atlas on M5}{7}{section*.2}%
+\contentsline {section}{\tocsection {}{2}{The 3-Point Schanuel Frontier on $\mathbf {z}_\pi $ Inside $\mathcal {M}_5$}}{7}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{Complete Predimension Lattice on $\mathbf {z}_\pi $}}{7}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{Subvariety Slicing Tower, Minimal Non-Rotundity, and Ax--Schanuel Isolation}}{8}{subsection.2.2}%
+\contentsline {subsection}{\tocsubsection {}{2.3}{Zilber-Axiom Separation: $\textup {EC}+\textup {SEC}+\textup {CCP}$ vs.\ $\textup {SP}$}}{10}{subsection.2.3}%
+\contentsline {subsection}{\tocsubsection {}{2.4}{Five-Step Strict Sub-Axiom Hierarchy Below $\mathrm {Sch}_3$ and $\textup {AIL}$ Insufficiency}}{11}{subsection.2.4}%
+\contentsline {subsection}{\tocsubsection {}{2.5}{Unconditional Higher-Tower Disjunctions and Linear $\operatorname {trdeg}\ge t$ Growth}}{12}{subsection.2.5}%
+\contentsline {subsection}{\tocsubsection {}{2.6}{Birational Transport into $\mathcal {M}_5$ and the $\mathrm {Sch}_3 \to \mathrm {Sch}_4$ Lift}}{14}{subsection.2.6}%
+\contentsline {section}{\tocsection {}{3}{Unified $\mathrm {Sch}_2$--$\mathrm {Sch}_4$ and $\mathcal {M}_5$ Atlas Across the Classical Zoo $\mathcal {Z}_7$}}{14}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{Zero-Black-Box Hermite $3\times 3$ Pad\'e and Vieta Measure for $\{e+\pi , e\pi \}$}}{15}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{Universal 5D Fold Landmarks and Effective Measure Atlas Across $\mathcal {Z}_7$}}{16}{subsection.3.2}%
+\contentsline {subsection}{\tocsubsection {}{3.3}{Higher-Tower Disjunctions and Optimal Linear $\operatorname {trdeg}\ge t$ Growth}}{17}{subsection.3.3}%
+\contentsline {subsection}{\tocsubsection {}{3.4}{Exact Minimal Schanuel Tier $n_{\min }\in \{2,3,4\}$: $\pi ^e$ Survives Full $\mathrm {Sch}_3$}}{18}{subsection.3.4}%
+\contentsline {subsection}{\tocsubsection {}{3.5}{Complete 4-Tier Partition of All 21 Classical Pairs}}{19}{subsection.3.5}%
+\contentsline {part}{\tocpart {Part}{}{Part II. Universal Archimedean Zero-Estimate Barriers, Adelic $p$-Curvature, the Three-World Rosetta Stone, and Formal Verification}}{20}{section*.3}%
+\contentsline {part}{Part II. Universal Archimedean Zero-Estimate Barriers, Adelic p-Curvature, the Three-World Rosetta Stone, and Formal Verification}{20}{section*.3}%
+\contentsline {section}{\tocsection {}{4}{Height-2 Exponential Periods and Universal Archimedean Zero-Estimate Barriers}}{20}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Height-2 Exponential Periods and Seven Certified Integrals for $\ln \pi $ and $\pi ^\pi $}}{20}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{Systems II--V: Height-2 Autonomous ODE, Ramanujan--Log, Heisenberg PDE, and Mahler Obstructions}}{21}{subsection.4.2}%
+\contentsline {subsection}{\tocsubsection {}{4.3}{Architectures A--C on Holonomic $\{e+\pi , e\pi , \ln \pi \}$ and the Supergolden Ceiling}}{23}{subsection.4.3}%
+\contentsline {section}{\tocsection {}{5}{Entire Height-2 Polynomial ODE Laboratory on $e^e$ and $\pi ^e$}}{25}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{Systems E1a/E1b and M\"obius-E1 on $e^e$}}{25}{subsection.5.1}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{System E2 on $\pi ^e$, Simultaneous Two-Strip $(e,e)$ Rigidity, and the Critical-Line Law}}{27}{subsection.5.2}%
+\contentsline {section}{\tocsection {}{6}{The Three-World Transcendence Rosetta Stone ($\mathbb {C}$ vs.\ $\mathbb {C}_p$ vs.\ $\mathbb {C}_\infty $)}}{29}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{The Carlitz Function Field $\mathbb {C}_\infty $: $q=2$ vs.\ $q \ge 3$, Frobenius $t$-Motives, and $\mathcal {M}_5^{(C)}$}}{29}{subsection.6.1}%
+\contentsline {subsection}{\tocsubsection {}{6.2}{The $p$-Adic World $\mathbb {C}_p$: Heegner-9 $L_p^{\mathrm {MSD}}$, Leopoldt $L_p(1,\chi _D)$, and Pell--Wieferich $p=13$}}{30}{subsection.6.2}%
+\contentsline {subsection}{\tocsubsection {}{6.3}{Master Rosetta Stone, Mirror Duality, and Universal Cross-World Walls}}{31}{subsection.6.3}%
+\contentsline {section}{\tocsection {}{7}{Adelic Bost Arakelov Slopes, Mod-$p$ $p$-Curvature, and the O-Minimal Chasm}}{32}{section.7}%
+\contentsline {subsection}{\tocsubsection {}{7.1}{Bost Calibration, Exact Global $p$-Adic LCM for $G(w)$, and Adelic Equivalence}}{32}{subsection.7.1}%
+\contentsline {subsection}{\tocsubsection {}{7.2}{Exact Closed-Form Mod-$p$ $p$-Curvature Laws Across All Five Height-2 ODEs}}{34}{subsection.7.2}%
+\contentsline {subsection}{\tocsubsection {}{7.3}{Adelic Transfer Obstructions and the 1-to-0 O-Minimal Galois-Orbit Chasm}}{35}{subsection.7.3}%
+\contentsline {section}{\tocsection {}{8}{Group-Theoretic Anatomy, Minimum-Viable Theorems, and the Master Closure Synthesis}}{36}{section.8}%
+\contentsline {subsection}{\tocsubsection {}{8.1}{The Four-Group Anatomy and Analytic--Algebraic Duality}}{36}{subsection.8.1}%
+\contentsline {subsection}{\tocsubsection {}{8.2}{Universal Critical Scaling Law, MVT Catalog, and Master Closure Meta-Theorem}}{37}{subsection.8.2}%
+\contentsline {subsection}{\tocsubsection {}{8.3}{Recalibrated Dual-Axis Distance-to-Proof Scorecard and Pareto Inversion}}{38}{subsection.8.3}%
+\contentsline {section}{\tocsection {}{9}{Lean\nonbreakingspace 4 Formalization, Verification Audit, and Consolidated Open Problems}}{39}{section.9}%
+\contentsline {subsection}{\tocsubsection {}{9.1}{Machine-Checked Lean\nonbreakingspace 4 Ledger ({\ttfamily \small \def \_{\textunderscore \allowbreak }FrontierTranscendence5D.lean})}}{39}{subsection.9.1}%
+\contentsline {subsection}{\tocsubsection {}{9.2}{Deterministic Computational Verification Audit ($294/294$ Checks)}}{39}{subsection.9.2}%
+\contentsline {subsection}{\tocsubsection {}{9.3}{Consolidated Frontier Open Problems}}{39}{subsection.9.3}%
+\contentsline {section}{\tocsection {}{}{References}}{41}{section*.4}%

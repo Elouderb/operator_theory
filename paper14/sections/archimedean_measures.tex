@@ -1,0 +1,172 @@
+\section{Archimedean Interpolation Determinants and Explicit Effective Transcendence Measures}\label{sec:arch-measures}
+
+Having proved in Section~\ref{sec:model-indep} that purely algebraic exponential-field axioms $\Tclasstot + \SfourE$ cannot decide $\pi^\pi \notin \Qbar$, we now bring full Archimedean analytic machinery to bear on the 1-parameter subgroup $\Gamma(z) := (e^{iz}, e^{i\pi z}) = (e^{iz}, 2 f_{\mathrm{Euler}}(z) - 1)$ at $\Gamma(-i\ln\pi) = (\pi, \pi^\pi)$ and upgrade all four qualitative 5D $\pi^\pi$ disjunctions into explicit quantitative transcendence measures. Every proof constant, determinant, LP optimum, and $125$-dps LLL/PSLQ check below is certified in \code{verify\_pi\_pi\_archimedean\_}\allowbreak\code{interpolant\_5d.py} ($11/11$ PASS, $100$ dps) and \code{verify\_pi\_pi\_effective\_}\allowbreak\code{measures\_5d.py} ($125$ dps, Table~\ref{tab:verif-scripts}).
+
+\subsection{Zero-black-box Laurent--Schneider measure for \texorpdfstring{$\{\pi^\pi, \pi^{i\pi}\}$}{\{pi\textasciicircum pi, pi\textasciicircum (i*pi)\}} and \texorpdfstring{$\Psi^{(m)}_{1,q}$}{Psi\textasciicircum (m)\_\{1,q\}} determinant laws}
+
+Set $\omega := \pi\ln\pi$, $\alpha_1 := \pi^\pi = e^\omega$, $\alpha_2 := \pi^{i\pi} = e^{i\omega}$. On the rank-$2$ lattice $z_{r,s} = (r + si)(-i\ln\pi)$, $\psi_{a,b}(z) := (\frac{iz}{\ln\pi})^a e^{i\pi b z}$ evaluates to $(r + si)^a (\alpha_1^r \alpha_2^s)^b$. Notice that naive proofs often assume $\alpha_2 = \pi^{i\pi}$ is not a root of unity (which is \ep{OPEN} since $\alpha_2^m = 1 \iff m\ln\pi \in 2\Z$); our 15-line Sylvester-resultant zero estimate avoids \emph{all} black boxes and makes \emph{zero} assumption on $\alpha_2$:
+
+\begin{lemma}[Zero-black-box Sylvester-resultant zero estimate on $\Ga \times \Gm$; \ep{PROVED (unconditional)}]\label{lem:bezout-zero-est}
+Let $\alpha_1, \alpha_2 \in \C^\times$ with $|\alpha_1| \neq 1$ (no hypothesis on $\alpha_2 \neq 0$), and let $A, B, R_0, S_0 \in \Z_{\ge 1}$ satisfy $R_0 \ge B$ and $R_0 S_0 \ge 2 A B$. Then no nonzero $P(X, Y) \in \C[X, Y]$ with $\deg_X P < A$ and $\deg_Y P < B$ vanishes at all $4 R_0 S_0$ points $(r + si, \alpha_1^r \alpha_2^s)$ for $(r, s) \in \{0, \dots, 2 R_0 - 1\} \times \{0, \dots, 2 S_0 - 1\}$. Equivalently, the $L \times (4 R_0 S_0)$ matrix ($L = AB$) has an $L \times L$ nonzero minor $\Delta_L \neq 0$.
+\end{lemma}
+
+\begin{proof}
+Assume $Y \nmid P$ (factoring out powers of $Y$), and set $P_{r,s}(X, Y) := P(X + r + si, \alpha_1^r \alpha_2^s Y)$ on $\Sigma_1 = \{0, \dots, R_0 - 1\} \times \{0, \dots, S_0 - 1\}$. If an irreducible $F \in \C[X, Y]$ divides all $P_{r,s}$, then each $F_{r,s}(X, Y) = F(X - r - si, \alpha_1^{-r}\alpha_2^{-s} Y)$ divides $P$. If $\deg_Y F = 0$, $P$ acquires $R_0 S_0 \ge 2AB > A$ distinct $X$-roots, impossible. If $\deg_Y F \ge 1$, pigeonholing $R_0 \ge B > \deg_Y P$ translates $F_{r,0}$ gives $h \ge 1$ and $\lambda \in \C^\times$ with $F(X, Y) = \lambda F(X + h, \alpha_1^h Y)$; comparing leading $X$-coefficients of each $Y^j$ gives $\lambda \alpha_1^{jh} = 1$, which holds for at most one $j$ since $|\alpha_1| \neq 1$, forcing $F = c Y^{d_Y}$ and $Y \mid P$, contradiction. Hence $\gcd_{\Sigma_1} P_{r,s} = 1$. Picking $V \in \spann_\C\{P_{r,s}\}$ coprime to $U := P_{0,0}$, neither $U$ nor $V$ has $\deg_Y = 0$, so $R(X) := \Res_Y(U, V) \in \C[X] \setminus \{0\}$ has $\deg_X R \le 2(B - 1)(A - 1) < 2AB \le R_0 S_0$ yet vanishes at all $R_0 S_0$ distinct points $r + si$, contradiction.
+\end{proof}
+
+\begin{theorem}[Zero-black-box Laurent--Schneider measure for $\{\pi^\pi, \pi^{i\pi}\}$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:laurent-schneider}
+\mbox{}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item For all $\beta_1, \beta_2 \in \Qbar$ generating $K := \Q(i, \beta_1, \beta_2)$ of degree $D := [K : \Q] \ge 2$ and maximum logarithmic Weil height $h := \max(1, h(\beta_1), h(\beta_2))$,
+  \begin{equation}\label{eq:laurent-schneider-measure}
+    \max\Bigl(\bigl|\pi^\pi - \beta_1\bigr|,\; \bigl|\pi^{i\pi} - \beta_2\bigr|\Bigr) \;>\; \exp\!\left(-5 \times 10^{10}\,\frac{D^8 h^4}{\bigl(\ln(e D h)\bigr)^3}\right).
+  \end{equation}
+  In particular, for Gaussian rationals $\beta_1, \beta_2 \in \Q(i)$ of height $\le H$ ($H \ge 3$), $\max(|\pi^\pi - \beta_1|, |\pi^{i\pi} - \beta_2|) > \exp(-1.28 \times 10^{13} (\ln H)^4 / (\ln(2e\ln H))^3)$ (exponentially sharper in height than Hermite--Pad\'e).
+  \item \textbf{Purely exponential \ep{NULL} contrast:} Without derivatives, $\det(e^{(a + bi)\pi z_{r,s}})$ has Hadamard growth $\exp(c_1 R L^2)$ matching the Laurent zero order $\binom{L}{2}$, pinning $R_{\mathrm{opt}} = O(1)$ \ep{NULL}; restoring derivatives $(\frac{1}{\pi}\frac{d}{dz})^t$ yields the Gelfond--Laurent matrix with exact super-threshold ratio $\Theta_{\max}^{\mathrm{A}} = \frac{4}{3} > 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $U := \ln(e D h)$, $B := 6D$, $A := \lceil 50000 D^3 h^2 / U^2 \rceil$, $L := AB$, $R_0 := \lceil\sqrt{2L}\rceil$, $S_0 := \lceil 2L/R_0 \rceil$. Assuming $\delta := \max(|\pi^\pi - \beta_1|, |\pi^{i\pi} - \beta_2|) \le \frac{1}{4}$, $|\beta_1| > 36 > 1$, so Lemma~\ref{lem:bezout-zero-est} gives a nonzero $L \times L$ minor $\Delta_{\mathrm{alg}} \in K^\times$. The Liouville product formula gives $\ln|\Delta_{\mathrm{alg}}| \ge -E_L$ with $E_L = \frac{D}{2}[\frac{L}{2}\ln L + \frac{L(A-1)}{2}\ln W + L(B-1)(R_0 + S_0)h]$. Centering the analytic determinant $\Delta_{\mathrm{an}}$ at $w_0 = (R_0 - \frac{1}{2}) + i(S_0 - \frac{1}{2})$, the Laurent zero order $\binom{L}{2}$ and Maximum Modulus Principle \cite{laurent1991,waldschmidt2000} at $R = A/(\omega \widetilde{W})$ yield $\frac{(-E_L - \ln 2) - \ln|\Delta_{\mathrm{an}}|}{\frac{1}{2}LA(B-1)} > g(U) := 0.60535 U - 0.81818\ln U - 0.50085 \ge g(1 + \ln 2) = 0.09325 > 0$, forcing $|\Delta_{\mathrm{an}}| < \frac{1}{2}|\Delta_{\mathrm{alg}}|$ for all $D \ge 2, h \ge 1$. Row-telescoping $|\Delta_{\mathrm{alg}} - \Delta_{\mathrm{an}}| \le e^{E_{\mathrm{pert}}}\delta$ gives $-\ln\delta < E_L + \ln 2 + E_{\mathrm{pert}} < 5 \times 10^{10} D^8 h^4 / U^3$.
+\end{proof}
+
+\begin{theorem}[Exact 5D $\Psi^{(m)}_{1,q}$ Barnes-$G$ cancellation and critical conditioning rank $\qbal$; \ep{PROVED (unconditional)} + \ep{NUMERICAL}]\label{thm:psi-det-laws}
+For $M_L(q; \bz) := (\Psi^{(m)}_{1,q}(z_k))_{0 \le m < L,\; 1 \le k \le L}$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+  \item Universally, $\det M_L(q; \bz) = \frac{(1-q)^{\binom{L}{2}}}{\prod_{m=1}^L m!} (\prod_{k=1}^L z_k)\prod_{j < k}(z_k - z_j)$.
+  \item On $z_k = k(-i\ln\pi)$, the Barnes $G$-function $\prod_{m=1}^L m!$ cancels identically to give
+  \begin{equation}\label{eq:barnes-cancel}
+  \begin{aligned}
+    \Delta_L^\Psi(q) &= (-i\ln\pi)^{\binom{L+1}{2}} (1 - q)^{\binom{L}{2}}, \\
+    \qbal &:= 1 - \frac{1}{\ln\pi} = 0.1264314732\ldots < \qmax = \frac{1}{1+\pi},
+  \end{aligned}
+  \end{equation}
+  separating $+c L^2$ growth ($q < \qbal$) from $-c L^2$ decay ($q \in (\qbal, \qmax)$).
+  \item Replacing the final row by $\tilde{f}_{\mathrm{Euler}}(z_k) = \frac{\pi^{\pi k} - 1}{2}$ yields
+  \[
+    \Delta_L^{\mathrm{Euler}}(q) = \frac{1}{2}(-i\ln\pi)^{\binom{L}{2}}(1 - q)^{\binom{L-1}{2}}(\pi^\pi - 1)^L,
+  \]
+  and the hybrid 2D matrix $(\Psi^{(a-1)}_{1,q}(z_j) e^{i\pi b z_j})$ factors block-triangularly with scalar $(\frac{(1-q)^{\binom{A-1}{2}}}{\prod_{m=1}^{A-1} m!})^B$ (verified to $10^{-92}$--$10^{-101}$ at $100$ dps).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The transition matrix from $\{z, \dots, z^L\}$ to $\{\Psi^{(0)}_{1,q}, \dots, \Psi^{(L-1)}_{1,q}\}$ is lower-triangular with diagonal $\frac{(1-q)^m}{(m+1)!}$, yielding (i) and (iii). On $z_k = k h$ ($h = -i\ln\pi$), $(\prod z_k)\prod_{j<k}(z_k - z_j) = h^{\binom{L+1}{2}}\prod_{m=1}^L m!$ cancels the Barnes $G$-factor identically, giving (ii); the divided-difference identity $\Delta_h^L \tilde{f}_{\mathrm{Euler}}(0) = \frac{1}{2}(\pi^\pi - 1)^L$ completes (iii).
+\end{proof}
+
+\subsection{Exact Archimedean Parameter-Balance Deficit Theorem for \texorpdfstring{$(\pi, \pi^\pi)$}{(pi, pi\textasciicircum pi)}}
+
+Suppose for contradiction that $\pi^\pi = \alpha \in \Qbar$ of degree $D = [\Q(\alpha) : \Q] \ge 1$. Because both $z_0 = -i\ln\pi$ and $e^{iz_0} = \pi$ are transcendental, only one coordinate of $\Gamma(z_0) = (\pi, \alpha)$ is algebraic.
+
+\begin{theorem}[Exact Archimedean Parameter-Balance Deficit Theorem; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]\label{thm:arch-deficit}
+Assume $\pi^\pi = \alpha \in \Qbar$ ($D = [\Q(\alpha) : \Q] \ge 1$). Across all three 1-variable auxiliary architectures on $\Gamma(z) = (e^{iz}, e^{i\pi z})$, a Schwarz-vs-Liouville/Mahler contradiction requires exponent ratio $\Theta > 1$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Architecture C(i) ($P(e^{i\pi z})$ alone) \ep{NULL}:} Univariate root counting gives $ST < B$, $R_{\mathrm{opt}} = O(1)$, and $\Theta_{\mathrm{C(i)}} = 0$.
+  \item \textbf{Architecture C(ii) ($P(z, e^{i\pi z})$ with rational $u/v \approx \ln\pi$) \ep{NULL}:} Simultaneous Schwarz decay and perturbation dominance force $\kappa > (2D + 1)A \gg D^4 \frac{\ln v}{\ln\ln v} \to \infty$, so no finite irrationality exponent $\kappa < \infty$ of $\ln\pi$ closes the proof ($\Theta_{\mathrm{C(ii)}}(\kappa) \to 0$).
+  \item \textbf{Architecture C(iii) ($F(z) = \sum p_{a,b} e^{i(a + b\pi)z}$ with $(-i\frac{d}{dz})^t$ at $z_s = -is\ln\pi$, eliminating $\ln\pi$ into $\Z[\pi, \alpha]$) \ep{NULL}:}
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em,itemsep=1pt]
+    \item \emph{Optimal-Mahler LP Factor-of-2 Deficit:} Allowing $p_{a,b} \in \Z[\pi]$ and assuming even the Dirichlet-optimal conceivable transcendence measure $|P(\pi)| > \exp(-c d_P h_P)$ (stronger than Mahler--Hata \cite{mahler1953,hata1993}) at $D = 1$, parameterizing $(A, B, S, T) \asymp (N^\alpha, N^\beta, N^\sigma, N^\tau)$ with $\alpha + \beta = \sigma + \tau = 1$ and $\tau \ge \max(\alpha, \beta)$ yields the exact LP maximum
+    \begin{equation}\label{eq:arch-deficit-23}
+      \Theta_{\max}^{\mathrm{C(iii),Mahler}} = \sup \frac{1}{\max(\tau, \alpha + \sigma) + \max(\tau, \beta + \sigma)} = \frac{2}{3} = \frac{1}{2}\Theta_{\max}^{\mathrm{A}} < 1,
+    \end{equation}
+    uniquely attained at $(\alpha, \beta, \sigma, \tau) = (\frac{1}{2}, \frac{1}{2}, \frac{1}{4}, \frac{3}{4})$ (exact factor-of-$2$ drop from System~A's $\frac{4}{3}$!).
+    \item \emph{Rational-$\pi$ Irrationality-Exponent Barrier vs.\ Zeilberger--Zudilin \cite{zeilbergerzudilin2020}:} Replacing $\pi$ by $u/v$ ($|\pi - u/v| \le v^{-\kappa}$) forces unconditionally
+    \begin{align*}
+      \kappa &> 276.28\, D^2 \qquad (\forall S \ge 2,\; D \ge 1), \\
+      \kappa_{\min}(D = 1) &= 357.01 \qquad \text{at } (S, A, B, T) = (2, 60, 35, 374),
+    \end{align*}
+    barred by Zeilberger--Zudilin's $\mu(\pi) \le 7.103205334137$ \cite{zeilbergerzudilin2020} by a $50.3\times$ gap (with perturbation/Liouville floor ratios exploding from $4.06 \times 10^3$ to $2.08 \times 10^{137}$ on convergents of $\pi$).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)--(ii) follow from univariate root bounds and the Siegel, Schwarz, and perturbation chain. (iii)(a) Let $M := \max(\tau, \alpha + \sigma) + \max(\tau, \beta + \sigma)$. Then $M \ge 2\tau$ and $M \ge (\alpha + \beta) + 2\sigma = 3 - 2\tau$; averaging gives $M \ge \frac{3}{2}$, with equality iff $\tau = \alpha + \sigma = \beta + \sigma = \frac{3}{4}$, proving \eqref{eq:arch-deficit-23}. (iii)(b) Hermite Schwarz positivity $ST > c_S(A + \pi B)$ ($c_S = e(S!)^{1/S}\ln\pi \ge c_2 = 4.4006$) with $AB = \lambda D ST$ gives $A > \pi c_S \lambda D$, $ST > 4\pi c_S^2 \lambda D$; minimizing the perturbation versus Liouville exponent $\frac{a\lambda}{\lambda - 1} + b\lambda \ge (\sqrt{a} + \sqrt{b})^2$ over $\lambda > 1$ yields $\kappa > 276.28 D^2$, and exhaustive integer search pins down $\kappa_{\min}(1) = 357.01$.
+\end{proof}
+
+\subsection{Universal polynomial-to-root bridge and explicit measures for all four 5D disjunctions}
+
+To transfer simultaneous algebraic approximation measures to arbitrary (possibly reducible or non-squarefree) nonzero polynomials $P_j \in \Z[X]$ of degree $\le D$ and classical height $\le H$ without losing powers of $D$ to root multiplicity, we establish:
+
+\begin{lemma}[Universal zero-multiplicity-loss polynomial-to-root bridge; \ep{PROVED (unconditional)}]\label{lem:poly-root-bridge}
+Let $P \in \Z[X] \setminus \{0\}$ have degree $\le D$, height $\le H$ ($D \ge 1, H \ge 2$), closest root $\beta$ to $y \in \C$, minimal polynomial $Q$ of degree $d_Q$, and multiplicity $e \ge 1$ in $P$ ($e d_Q \le D$). Put $\widetilde{h} := \ln H + \frac{1}{2}\ln(D + 1)$. Then $h(\beta) \le \widetilde{h}/(e d_Q) \le \widetilde{h}$ and $\ln|P(y)| \ge e\ln|y - \beta| - (D^2\ln 2 + 3D\ln H + 3D\ln(2D))$. Consequently, for any $k$-tuple obeying $\max_{1 \le j \le k} |y_j - \beta_j| > \exp(-C d_{\mathrm{joint}}^A \Psi(h, d_{\mathrm{joint}}))$ with $A \ge 1$ and $d_{\mathrm{joint}} \le c_0 \prod d_{Q_j}$, the cancellation $e_{j_0} d_{\mathrm{joint}}^A \le c_0^A D^{kA}$ yields
+\begin{equation}\label{eq:poly-bridge}
+  \max_{1 \le j \le k} |P_j(y_j)| > \exp\!\Bigl(-C c_0^A D^{kA} \Psi(\widetilde{h}, c_0 D^k) - D^2\ln 2 - 3D\ln H - 3D\ln(2D)\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Mahler-measure multiplicativity $M(Q)^e M(R) = M(P) \le \sqrt{D + 1}\, H$ bounds $h(\beta)$. Factoring $P = Q^e R$ and using $|\beta - \zeta| \le 2|y - \zeta|$ for every root $\zeta \neq \beta$, together with $|\Disc(Q)| \ge 1$ and $|\Res(Q, R)| \ge 1$, yields the lower bound on $\ln|P(y)|$, whence $d_{Q_j} \le D/e_j$ gives $e_{j_0} (c_0 D^k / \prod e_j)^A \le c_0^A D^{kA}$ and \eqref{eq:poly-bridge}.
+\end{proof}
+
+\begin{theorem}[Measure 1: Hermite--Pad\'e and Waldschmidt measures for $\{\pi^\pi, y^*(\pi, \pi), r_{\mathrm{eff}}\}$ and Strip-2 tetration; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]\label{thm:hp-waldschmidt-conj}
+Let $(y_1, y_2, y_3) = (\pi^\pi, y^*(\pi, \pi), r_{\mathrm{eff}}(\pi^\pi; \pi, \pi))$ (satisfying $\frac{y_1}{y_2} = \exp(\frac{y_3 - 2}{y_3 - 1}(y_1 - y_2))$ with certified Lipschitz constants $C_{\mathrm{Lip}}^{\mathrm{conj}} < 21.31$, $C_{\mathrm{exp}}^{\mathrm{conj}} < 60.86$ on $\delta \le 0.005$).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Zero-black-box Hermite--Pad\'e simultaneous rational measures:} For every integer $Q \ge 2$ and all $p_j \in \Z$,
+  \begin{equation}\label{eq:hp-measure}
+  \begin{aligned}
+    \max_{1 \le j \le 3}\left|y_j - \frac{p_j}{Q}\right| &> \exp(-35\, Q^2\ln Q) \qquad (\text{$Q \ge 10$: } 9), \\
+    \max_{1 \le j \le 3}\left|y_j - \frac{p_j}{q_j}\right| &> \exp(-28\, Q^3\ln Q) \qquad (q_j \le Q;\; \text{$Q \ge 10$: } 12),
+  \end{aligned}
+  \end{equation}
+  with asymptotic constants $6.9240$ ($\kappa = 2$) and $10.3860$ ($\kappa = 3$). For the Strip-2 tetration triple $(\pi^{\pi^\pi}, y^{*(2)}, r_{\mathrm{eff}}^{(2)})$, the identical method yields $\exp(-31257\, Q^2\ln Q)$ and $\exp(-35086\, Q^3\ln Q)$.
+  \item \textbf{Waldschmidt algebraic and polynomial measure \cite{philipponwaldschmidt1988,waldschmidt1993,waldschmidt2000}:} For both Strip-1 and Strip-2 triples, $\max_j |y_j - \beta_j| > \exp(-C_{\mathrm{W}}^{(\nu)} d^3 h (h + \ln d)\ln(e d h))$ ($d = [\Q(\beta_1, \beta_2, \beta_3) : \Q] \le D^3$), and by Lemma~\ref{lem:poly-root-bridge},
+  \[
+    \max_{1 \le j \le 3} |P_j(y_j)| > \exp\!\Bigl(-C_{\mathrm{W,poly}}^{(\nu)}\, D^9\, \widetilde{h}(\widetilde{h} + \ln D)\ln(e D \widetilde{h})\Bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Using diagonal Hermite--Pad\'e approximants $A_n(x) - B_n(x)e^x = (-1)^{n+1} I_n(x)$ with $A_n B_{n+1} - A_{n+1} B_n = 2(-1)^{n+1} x^{2n+1} \neq 0$, write $w = u/v$ and $\beta = A/B$ ($v < 1.0503 Q^\kappa$, $B < 13.482 Q^{\kappa - 1}$ for $\kappa = 2$ common vs.\ $\kappa = 3$ independent denominators). Choosing $n = \lceil 2 e \rho_{\mathrm{ub}} Q^\kappa + \kappa\ln Q + 8 \rceil$ ($\rho_{\mathrm{ub}} = 0.3184$) gives $v^k B |I_k(w)| < \frac{1}{2}$ for $k \in \{n, n+1\}$ while $M_k = v^k(A_k(w)B - B_k(w)A) \in \Z \setminus \{0\}$ for at least one $k$; Stirling's bound + certified checks on $2 \le Q \le 59$ give \eqref{eq:hp-measure}.
+(ii) Applying Philippon--Waldschmidt / Waldschmidt \cite{philipponwaldschmidt1988,waldschmidt1993,waldschmidt2000} to the $n = 1$ inhomogeneous form $w - \ln(\beta_1/\beta_2) \neq 0$ plus Lemma~\ref{lem:poly-root-bridge} ($k = 3, A = 3 \implies D^9$) gives the bound.
+\end{proof}
+
+\begin{theorem}[Measure 2: Sharp $D^8$ and $D^6$ Gelfond--Schneider pair measures; \ep{PROVED (unconditional)} + \ep{CITED}]\label{thm:gs-pair-measures}
+Applying Philippon--Waldschmidt / Waldschmidt \cite{philipponwaldschmidt1988,waldschmidt1993,waldschmidt2000} (for non-rational algebraic coefficients) and Lemma~\ref{lem:poly-root-bridge}:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Pair~1 $\{\pi^\pi, \pi^{i\pi}\}$:} Using $\Lambda_{\mathrm{GS1}} = (\Log\beta_2 + 2\pi i) - i\ln\beta_1$ ($C_{\mathrm{Lip}}^{\mathrm{GS1}} < 1.0802$, $h(-i) = 0$, $d \le 2 D^2$), $\max(|\pi^\pi - \beta_1|, |\pi^{i\pi} - \beta_2|) > \exp(-C_{\mathrm{GS1}} d^4 h^2 (\ln(e d h))^2)$ and
+  \[
+    \max\bigl(|P_1(\pi^\pi)|,\, |P_2(\pi^{i\pi})|\bigr) > \exp\!\Bigl(-C_{\mathrm{GS1,poly}}\, D^8\, \widetilde{h}^2 (\ln(e D \widetilde{h}))^2\Bigr).
+  \]
+  \item \textbf{Pair~2 $\{y_{\mathrm{fold}}^+(\pi, \pi), y_{\mathrm{fold}}^-(\pi, \pi)\}$ and $\{r_{\max}(\pi, \pi), r_{\min}(\pi, \pi)\}$ ($h(-1) = 0$ height collapse!):} Using $\Lambda_{\mathrm{GS2}} = \ln(\beta_+/\beta_-) + i\gamma(\beta_+, \beta_-)\ln(-1)$ ($C_{\mathrm{Lip}}^{\mathrm{GS2}} < 1.292$, $\re(\gamma) > 0.606$ on $\delta \le 0.05$ ensuring $i\gamma \notin \R$), $\alpha_2 = -1$ satisfies $h(-1) = 0 \implies \log A_2 = \pi/d$, saving an entire factor of $d \cdot h$ ($d^4 \to d^3 \le 8 D^6$):
+  \[
+    \max\bigl(|P_1(y_{\mathrm{fold}}^+)|,\, |P_2(y_{\mathrm{fold}}^-)|\bigr) > \exp\!\Bigl(-C_{\mathrm{GS2,poly}}\, D^6\, \widetilde{h}(\widetilde{h} + \ln D)^2\Bigr),
+  \]
+  and identically for $\{r_{\max}(\pi, \pi), r_{\min}(\pi, \pi)\}$ via the integer M\"obius involution $y_{\mathrm{fold}}^\pm = 1 + (r_{\max/\min} - 2)^{-1}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Measures 3 and 4: Quantitative Strong-Six Dirichlet triple with Salikhov \ep{NULL} barrier, and explicit Baker--W\"ustholz $m = 3$ 4-rank bound; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]\label{thm:dirichlet-measure}\label{thm:bw-four-rank}
+\mbox{}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Dirichlet triple $\{\pi^\pi, L_4^{L_4}, L_3^{L_3}\}$:} On $\delta \le 0.05$, the three $2 \times 2$ minors of the Roy matrix $\bigl(\begin{smallmatrix} 1 & \ln 2 & \ln 3 \\ \pi & \Lambda_1 & \Lambda_2 \end{smallmatrix}\bigr)$ satisfy $|\Delta_{12}| \le 2.588\delta$, $|\Delta_{13}| \le 5.056\delta$, $|\Delta_{23}| \le 6.347\delta$. By Waldschmidt's Quantitative Linear Subgroup Theorem \cite{waldschmidt2000} and Laurent--Roy \cite{laurentroy1999}, the triple obeys an explicit polynomial-in-$(D, \widetilde{h})$ measure (and the rational-exponent twin $\{\pi^\pi, L_4^{L_4}, L_3^{\sqrt{3} L_3}\}$ obeys $\exp(-C'_{\mathrm{LR}} d^6 h^3 (\ln(e d h))^3)$ and $D^{18}\widetilde{h}^3(\ln(e D \widetilde{h}))^3$). \textbf{Salikhov/ZZ \ep{NULL} obstruction:} On $\Lambda_q^{(1)} = q\ln\beta_1 - 4q\ln\beta_2 - 2p\ln 2$, Baker--W\"ustholz \cite{bakerwustholz1993} gives exponent $-1{,}174{,}136{,}684{,}544\, d^5 \ln(6d) h'(\beta_1) h'(\beta_2)(\ln 2)\ln\max(4q, 2|p|)$, exceeding Salikhov/Zeilberger--Zudilin's $\mu(\pi) \le 7.103206$ \cite{salikhov2008,zeilbergerzudilin2020} by a factor $> 2.389 \times 10^{11}$, barring naive $\mu(\pi)$-substitution.
+  \item \textbf{Explicit $m = 3$ Baker--W\"ustholz 4-rank lower bound:} On the four genuine Strip-1 overhang ranks $r_j \in \{\frac{39}{19}, \frac{47}{23}, \frac{59}{29}, \frac{79}{39}\} \subset (2, r_{\max})$ for both $(\pi, \pi)$ and $(e, \pi)$ ($\alpha_j = -\frac{1}{20}, -\frac{1}{24}, -\frac{1}{30}, -\frac{1}{40}$, exact integer weights $M = (1, -2, 1)$, $M' = (2, -3, 1)$, coefficient height $B' = 3$), on the critical collinear locus $\Delta_g = 0$ Rolle's theorem on $\alpha_{\mathrm{infl}}$ forces at least one homogeneous $m = 3$ form to be nonzero, and Baker--W\"ustholz \cite{bakerwustholz1993} yields the completely explicit bound
+  \begin{equation}\label{eq:bw-4rank}
+    \delta > \frac{1}{C_{\mathrm{Lip}}^{(4)}}\exp\!\Bigl(-1{,}174{,}136{,}684{,}544\, d^5 \ln(6d)\, h'_{\max}{}^3 \ln 3\Bigr) \qquad (d \le D^3),
+  \end{equation}
+  combining with Branch~B ($\Delta_g \neq 0$, Waldschmidt $d^3$) and Lemma~\ref{lem:poly-root-bridge} to yield $\max_{1 \le j \le 4} |P_j(u_j)| > \exp(-C_{\mathrm{BW},4}\, D^{15} \ln(6 D^3) \widetilde{h}^3 \ln 3)$ (with $C_{\mathrm{Lip}}^{(4)} = 0.1932$ at $(\pi, \pi)$ and $0.3330$ at $(e, \pi)$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{125-dps PSLQ and simultaneous LLL Diophantine census}
+
+Across all four flagship tuples at $125$ dps, $17/17$ PSLQ searches (individual degrees $\le 6$, joint $\Q$-linear, and joint polynomial relations) returned \code{NULL}, and exact-integer simultaneous LLL reduction up to $q > 2.6 \times 10^{12}$ confirms generic Dirichlet-optimal non-Liouville exponents $\omega_{\mathrm{emp}} \in [1.368, 1.751]$ (Table~\ref{tab:lll-census}).
+
+\begin{table}[t]
+\centering
+\caption{125-dps simultaneous LLL Diophantine census ($Q$ up to $2.6 \times 10^{12}$, $17/17$ PSLQ \code{NULL}; \ep{NUMERICAL}).}
+\label{tab:lll-census}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}l@{\;\;}c@{\;\;}l@{\;\;}c@{\;\;}l@{}}
+\toprule
+Tuple (Dirichlet) & $\max \omega$ & Large-$q$ LLL hit ($q$, $\delta$, $\omega_{\mathrm{emp}}$) & PSLQ & Proved floor \\
+\midrule
+$\{\pi^\pi, y^*, r_{\mathrm{eff}}\}$ ($4/3$) & $1.682$ & $2.66\!\times\! 10^{11}$, $7.06\!\times\! 10^{-17}$, $1.414$ & NULL & Thm.~\ref{thm:hp-waldschmidt-conj} \\
+$\{\pi^\pi, \re\pi^{i\pi}, \im\pi^{i\pi}\}$ ($4/3$) & $1.520$ & $2.60\!\times\! 10^{12}$, $1.03\!\times\! 10^{-17}$, $1.368$ & NULL & Thm.~\ref{thm:laurent-schneider}, \ref{thm:gs-pair-measures}(i) \\
+$\{y_{\mathrm{fold}}^+, y_{\mathrm{fold}}^-\}$ ($3/2$) & $1.751$ & $7.03\!\times\! 10^{11}$, $2.10\!\times\! 10^{-19}$, $1.577$ & NULL & Thm.~\ref{thm:gs-pair-measures}(ii) ($D^6$) \\
+$\{\pi^\pi, L_4^{L_4}, L_3^{L_3}\}$ ($4/3$) & $1.573$ & $5.09\!\times\! 10^{11}$, $4.98\!\times\! 10^{-17}$, $1.393$ & NULL & Thm.~\ref{thm:dirichlet-measure}(i) \\
+\bottomrule
+\end{tabular}
+\end{table}

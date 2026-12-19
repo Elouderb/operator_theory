@@ -1,0 +1,106 @@
+\section{Machine-checked Lean~4 ledger and open problems}\label{sec:formal-open}
+
+\subsection{Machine-checked Lean~4 certificates in \texorpdfstring{\lean{EllipticModular5D.lean}}{EllipticModular5D.lean}}
+
+Sixty-seven core public theorems of this paper (supported by $5$ private helper lemmas) are machine-checked in Lean~4 \cite{lean4} against Mathlib \cite{mathlib2020} in the single module \lean{Hyperops.\allowbreak Groups.\allowbreak EllipticModular5D}, completely \lean{sorry}-free and depending exclusively on Lean's standard axiom triple (\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}). Tables~\ref{tab:lean-part1} and~\ref{tab:lean-part2} index every public declaration verbatim together with its paper theorem reference and exact scope.
+
+\begin{table}[t]
+\centering
+\caption{Lean~4 certificates in \lean{Hyperops.Groups.EllipticModular5D}, Parts~1--2 (42 public theorems; \lean{sorry}-free, standard axioms only).}
+\label{tab:lean-part1}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{4.35cm}p{1.8cm}p{5.05cm}@{}}
+\toprule
+Lean~4 declaration & Paper ref. & Certified statement \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Part~1: 2-Torsion wall cross-ratio and $\SL_2$ cocycle equivariance (7 public theorems)}} \\
+\lean{oddsOfRank\_twoTorsionWall} & Thm.~\ref{thm:twotorsion-walls}(i) & $c_{q_k} = -e_k$ for $q_k = -e_k/(1-e_k)$ over any field $K$. \\
+\lean{twoTorsionWall\_add\_bijectivityWall} & Thm.~\ref{thm:twotorsion-walls}(iii) & Rhombic complementarity $q_k + q_{\max,k} = 1$. \\
+\lean{crossRatio\_twoTorsionWalls} & Thm.~\ref{thm:twotorsion-walls}(i) & $\CR(1, q_3; q_1, q_2) = (e_2-e_3)/(e_1-e_3) = \lambda$. \\
+\lean{crossRatio\_bijectivityWalls} & Thm.~\ref{thm:twotorsion-walls}(i) & $\CR(0, q_{\max,3}; q_{\max,1}, q_{\max,2}) = \lambda$. \\
+\lean{oddsRatio\_twoTorsionWalls\_23} & Thm.~\ref{thm:twotorsion-walls}(i) & $c_{q_2}/c_{q_3} = (1-2\lambda)/(1+\lambda)$ for $\sum e_k = 0$. \\
+\lean{oddsRatio\_twoTorsionWalls\_13} & Thm.~\ref{thm:twotorsion-walls}(i) & $c_{q_1}/c_{q_3} = (\lambda-2)/(1+\lambda)$ for $\sum e_k = 0$. \\
+\lean{mobiusNegOne\_twoTorsionWall} & Thm.~\ref{thm:twotorsion-walls}(ii) & $\SL_2$ cocycle equivariance $\gamma\cdot_{-1} q(me) = q(e)$. \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Part~2: Legendre $j$, logistic Belyi map, companion $E'$, $\Q(\sqrt{5})$ cycle, mod-$p$ (35 theorems)}} \\
+\lean{jLegendre\_half}, \lean{jLegendre\_symm}, \lean{jLegendre\_inv}, \lean{jLegendre\_order3} & Thm.~\ref{thm:twotorsion-walls}(i) & $j(\frac{1}{2}) = 1728$ and full $S_3$ anharmonic invariance of $j(\lambda)$. \\
+\lean{invJ\_companionJ\_eq\_logisticMap}, \lean{companionJ\_of\_invJ} & Thm.~\ref{thm:belyi-companion}(i) & $x(\phi(j)) = 4x(1-x)$ and $\phi(1728/x) = 1728/L(x)$ over any $K$. \\
+\lean{logisticMap\_half}, \lean{companionJ\_3456}, \lean{companionJ\_zero}, \lean{companionJ\_2304}, \lean{logisticMap\_three\_quarters} & Thm.~\ref{thm:belyi-companion}(i),(iii) & $L(\frac{1}{2}) = 1$, $\phi(3456) = 1728$, fixed points $\phi(0) = 0$, $\phi(2304) = 2304$, $L(\frac{3}{4}) = \frac{3}{4}$. \\
+\lean{depth2\_lemniscatic\_preimage}, \lean{depth2\_lemniscatic\_Qsqrt2} & Thm.~\ref{thm:chebyshev-dynamics}(iii) & $8x^2-8x+1 = 0 \implies j \mapsto 3456 \mapsto 1728$; explicit $\Q(\sqrt{2})$ roots $3456(2\mp\sqrt{2})$. \\
+\lean{bielliptic\_birational\_identity}, \lean{companion\_disc\_eq}, \lean{companion\_j\_eq} & Thm.~\ref{thm:twistfree-companion}(i) & Twist-free birational identity, $\Delta(E') = B^2\Delta(E)$, $j(E') = \phi(j(E))$. \\
+\lean{E3456\_companion\_lemniscatic}, \lean{E2304\_companion\_twist} & Thms.~\ref{thm:j3456-four-regime}, \ref{thm:fixed-twist} & $E_{3456} \mapsto E'_{3456}$ ($B'=0, j'=1728$); $E_{2304} \mapsto (-1)$-twist. \\
+\lean{logisticMap\_iter2\_sub\_factor} & Thm.~\ref{thm:chebyshev-dynamics}(ii) & $L(L(x)) - x = -x(4x-3)(16x^2-20x+5)$. \\
+\lean{logisticMap\_xPlus5}, \lean{logisticMap\_xMinus5}, \lean{xPlus5\_ne\_xMinus5}, \lean{logisticMap\_period2\_xPlus5}, \lean{logisticMap\_period2\_xMinus5} & Thm.~\ref{thm:chebyshev-dynamics}(ii) & Exact period-$2$ logistic orbit $x_+ \leftrightarrow x_-$ ($x_\pm = \frac{5\pm\sqrt{5}}{8}$, $x_+ \neq x_-$). \\
+\lean{j\_of\_xPlus5}, \lean{j\_of\_xMinus5}, \lean{companionJ\_period2\_Qsqrt5} & Thm.~\ref{thm:chebyshev-dynamics}(ii) & $1728/x_\pm = j_\pm = \frac{3456(5\mp\sqrt{5})}{5}$ and $\phi$-cycle $j_+ \leftrightarrow j_-$. \\
+\lean{logisticMap\_sin\_sq} & Thm.~\ref{thm:chebyshev-dynamics}(i) & Exact Chebyshev semiconjugacy $L(\sin^2\theta) = \sin^2(2\theta)$. \\
+\lean{j3456\_mod7}, \lean{j1728\_mod7}, \lean{companionJ\_mod7\_3456} & Thms.~\ref{thm:modp-cusp}, \ref{thm:chebyshev-dynamics} & $3456 \equiv 5$, $1728 \equiv 6 \pmod 7$, and $\phi(5) = 6$ in $\mathbb{F}_7$. \\
+\lean{swinnertonDyerP\_p5}, \lean{swinnertonDyerP\_p7}, \lean{swinnertonDyerP\_p7\_root\_j} & Thm.~\ref{thm:modp-cusp}(iv) & $P_5 = -E_6(E_4^3-E_6^2)$, $P_7 = (E_4^3-E_6^2)(E_4^3-2E_6^2)$, unique root $j = 3456 \pmod 7$. \\
+\lean{companionJ\_mod23\_chain} & Thm.~\ref{thm:chebyshev-dynamics}(iv) & Exact $\mathbb{F}_{23}$ switching chain $\phi(19) = 6$, $\phi(6) = 3$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Lean~4 certificates in \lean{Hyperops.Groups.EllipticModular5D}, Parts~3--5 (25 public theorems; \lean{sorry}-free, standard axioms only).}
+\label{tab:lean-part2}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{4.35cm}p{1.8cm}p{5.05cm}@{}}
+\toprule
+Lean~4 declaration & Paper ref. & Certified statement \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Part~3: Ramanujan differential algebra and cusp inflection identity (7 public theorems)}} \\
+\lean{ramanujanD\_E2}, \lean{ramanujanD\_E4}, \lean{ramanujanD\_E6} & Eq.~\eqref{eq:ramanujan-ode} & Ramanujan derivation $D$ on $\Q[E_2, E_4, E_6]$. \\
+\lean{ramanujan\_cusp\_inflection} & Thm.~\ref{thm:cusp-poly}(i) & $72\,D(D E_2) = E_2^3 - 3E_4 E_2 + 2E_6$ in $\Q[E_2, E_4, E_6]$. \\
+\lean{ramanujanD\_delta} & Thm.~\ref{thm:cusp-poly}(i) & $D(E_4^3 - E_6^2) = E_2(E_4^3 - E_6^2)$. \\
+\lean{cuspPoly\_vieta\_factorization} & Thm.~\ref{thm:cusp-poly}(i) & $\prod_{k=1}^3(E_2 + X_k) = E_2^3 - 3E_4 E_2 + 2E_6$. \\
+\lean{cuspPoly\_depth3\_anomaly} & Thm.~\ref{thm:cusp-poly}(ii) & $\prod(F_k + \xi) = P + 3\xi(E_2^2-E_4) + 3\xi^2 E_2 + \xi^3$. \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Part~4: Cole--Hopf $q$-Burgers PDE and Master Schwarzian / Lam\'e reductions (9 public theorems)}} \\
+\lean{coleHopf\_kpz\_of\_heat}, \lean{coleHopf\_burgers\_of\_heat} & Thm.~\ref{thm:modular-heat-burgers}(ii) & Analytic \lean{HasDerivAt} Cole--Hopf KPZ and viscous Burgers PDEs. \\
+\lean{qBurgers\_modular\_\allowbreak of\_weierstrass\_heat}, \lean{qBurgers\_modular\_q\_one} & Thm.~\ref{thm:modular-heat-burgers}(ii) & Exact $q$-deformed modular Burgers PDE and $q = 1$ reduction. \\
+\lean{schwarzian\_darboux\_riccati} & Thm.~\ref{thm:darboux-susy} & Analytic $W^2 + W' = -\frac{1}{2}S(\Phi)$ for $W = -\frac{1}{2}\Phi''/\Phi'$. \\
+\lean{master\_schwarzian\_potential} & Thm.~\ref{thm:master-lame} & Universal 3-term master formula~\eqref{eq:master-Veff} over any field ($\mathrm{char}\neq 2$). \\
+\lean{master\_schwarzian\_s\_neg\_half} & Thm.~\ref{thm:master-lame} & Exact $s = -\frac{1}{2}$ cancellation of $\wp$ and all $p^2$ terms. \\
+\lean{master\_schwarzian\_s\_one\_lame\_wall} & Thm.~\ref{thm:master-lame}(i) & Universal $s = +1$ 1-gap Lam\'e partial-fraction reduction. \\
+\lean{master\_schwarzian\_s\_neg\_one\_wall} & Thm.~\ref{thm:master-lame}(iv) & Double $(\wp - e_k)$-pole cancellation on $s = -1$ at $2$-torsion walls. \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Part~5: Exponential-family rank-$1$ curvature and $s$-independent holonomy ratio (9 public theorems)}} \\
+\lean{tiltedBern\_eq\_sigmoid} & Thm.~\ref{thm:expfam-curvature}(i) & $p(s,q,x) = \sigma(\logit(q) + sx)$. \\
+\lean{hasDerivAt\_logPowerMean\_x}, \lean{hasDerivAt\_logPowerMean\_q} & Thm.~\ref{thm:expfam-curvature}(i)--(ii) & Exact $\partial_x f = p$ and $\partial_q f = \Acal_q$ via \lean{HasDerivAt}. \\
+\lean{hasDerivAt\_tiltedBern\_s}, \lean{hasDerivAt\_tiltedBern\_q}, \lean{hasDerivAt\_logPowerMean\_q\_x} & Thm.~\ref{thm:expfam-curvature}(ii) & Mixed curvature partials $\partial_s\partial_x f = p(1-p)x$ and $\partial_q\partial_x f = \partial_x\partial_q f = \frac{p(1-p)}{q(1-q)}$. \\
+\lean{holonomy\_ratio\_s\_independent}, \lean{null\_holonomy\_kernel\_s\_independent} & Thm.~\ref{thm:expfam-curvature}(ii) & Exact cancellation giving $s$-independent ratio $q(1-q)x$ and null kernel. \\
+\lean{expFam\_rank1\_holonomy\_universal} & Thm.~\ref{thm:expfam-curvature}(iii) & Universal $s$-independent ratio $x/\lambda'(q)$ for any exponential family. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Scope boundaries of formalization]
+The 67 public theorems in Tables~\ref{tab:lean-part1}--\ref{tab:lean-part2} (together with $5$ private helper lemmas \lean{ramanujanD\_C}, \lean{mgf\_pos}, \lean{tiltedBern\_pos}, \lean{one\_\allowbreak sub\_\allowbreak tiltedBern}, \lean{tiltedBern\_\allowbreak var\_\allowbreak pos}) formalize the exact algebraic, modular-ring, finite-field, \lean{HasDerivAt}-differential, and exponential-family curvature cores of Sections~\ref{sec:modular-pf}--\ref{sec:lie-differential}. Analytic Weierstrass $q_\tau$-expansions, contour winding numbers, $p$-adic formal-group computations, symbolic determinants, and transcendence deductions invoking external theorems of Schneider, Ostrowski, W\"ustholz, Waldschmidt, Nesterenko, and Kirby are proved in full in the text and cross-checked in deterministic verification scripts.
+\end{remark}
+
+\subsection{Consolidated open problems}
+
+We close Paper~9 with five focused open problem clusters arising directly from Sections~\ref{sec:modular-pf}--\ref{sec:transcendence}.
+
+\begin{openproblem}[Global zero trees of $P(\tau)$ and $\widehat{P}(\tau)$, and $2$-variable Gauss--Manin connection]\label{openp:modular-pf}
+Describe the global fractal distribution of the infinitely many lower zeros of $P(\tau) = 72 D^2 E_2(\tau)$ below $\im\tau = \Tcusp$ accumulating on $\R$, and prove unconditionally that $\tau = i$ is the unique finite zero of the almost-holomorphic cusp form $\widehat{P}(\tau)$ in $\Fcal$ (Theorem~\ref{thm:maass-legendre}(iv)). Determine the explicit coupled $(q,\tau)$ Gauss--Manin flat connection on $H^1_{\mathrm{dR}}(E_\tau\setminus\{\pm p\})$ extending Theorem~\ref{thm:pf-odes}, and classify all arithmetic intersection points of $j' = \frac{j^2}{4(j-1728)}$ with the modular curves $\Phi_N(j, j') = 0$ ($N \ge 2$).
+\end{openproblem}
+
+\begin{openproblem}[Unit-$c_q$ formal group non-existence, Dwork unit-root curves, and $p$-adic Schanuel]\label{openp:padic-arith}
+Prove unconditionally that no smooth $E/\Zp$ ($p \ge 5$) admits a unit $c_q \in \Zp^\times$ making $\widehat{F}_{-1,q;E} \in \Zp[[X,Y]]$ to all orders (Theorem~\ref{thm:cartier-2x2}(ii)). Derive the exact Dwork $p$-adic analytic formula for the unit root $u_p(c_q)$ of $\widehat{F}_{-2,q;E_1}$ ($p \equiv 1 \pmod 4$) interpolating $\pi_p(E_1)$, $1$, and $\pi_p^{(8)}$ across $c_q \in \Zp^\times$. Determine whether any prime $p \ge 5$ admits a direct nonzero supersingular edge $j \mapsto \phi(j)$ in $\SSloc(\Fpbar)\setminus\{0\}$, and investigate the $p$-adic algebraic independence of Morita's $\Gamma_p(\frac{1}{4})$ and $\log_p(\pi_p(E_1))$.
+\end{openproblem}
+
+\begin{openproblem}[Exact $\dim H^2(\mathfrak{g}_{-1;\tau}, \C)$, complete ambient Lie and finite-gap classifications]\label{openp:lie-diff}
+Does $H^2(\mathfrak{g}_{-1;\tau}, \C)$ coincide identically with the $b_1(E_\tau\setminus Z)$-dimensional space of Gelfand--Fuchs cycle cocycles (dimension~$3$ for $g_3 \neq 0$, dimension~$2$ for $g_3 = 0$, Theorem~\ref{thm:virasoro-h2})? Are the six CM $s = 0$ islands plus the ambient $\beta \neq 0$ islands of Theorem~\ref{thm:ambient-beta-sl2} exhaustive across $(s,\beta,q) \in \R^3$, and are the five Lam\'e/DTV families of Theorem~\ref{thm:master-lame} exhaustive among all finite-gap reductions of $V_{\mathrm{eff}}(u;s,q,\tau)$? Determine the contact-topology type (tight vs.\ overtwisted) of $(\Mfive(\tau)\setminus\Sigma_{\mathrm{Martinet}}^{(1)}, \ker\alpha_5^{(1)})$ in the compact $\Sbb^1$-phase.
+\end{openproblem}
+
+\begin{openproblem}[Elliptic higher-rung pinch $c_\infty(a) = p^{(\infty)}(a)$ and corner blow-up of $\overline{\Mcal}_5$]\label{openp:boundaries}
+In Theorem~\ref{thm:ell-r-bounded}, does strict hyperbolicity $0 < L_n'(p^{(n)}) < 1$ hold for all $n \ge 1$ and $a \in (2, 2\omega_1)$, forcing the pinch gap $p^{(\infty)}(a) - c_\infty(a)$ to vanish identically? Does a real Melrose corner blow-up of $\overline{\Mcal}_5$ resolve all seven non-commuting codimension-$2$ corners of Proposition~\ref{prop:corner-audit} into smooth boundary hypersurfaces carrying canonical matching laws?
+\end{openproblem}
+
+\begin{openproblem}[Unconditional transcendence of $\pi^\pi$, $\omega_1^{\omega_1}$, and $\Tcusp$]\label{openp:transcendence}
+Resolve unconditionally the transcendence of $\pi^\pi$, $\omega_1(E_i)^{\omega_1(E_i)}$, and the rhombic cusp modulus $\Tcusp = 0.3547298925\dots$ (where Theorem~\ref{thm:tcusp-transcendence} establishes $\Tcusp^2 \notin \Q$, $j(\tcusp) \notin \Qbar$, and $e^{-2\pi\Tcusp} \notin \Qbar$ unconditionally, while $\Tcusp \notin \Qbar$ remains conditional on Modular Schanuel).
+\end{openproblem}

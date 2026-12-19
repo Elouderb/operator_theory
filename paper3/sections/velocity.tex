@@ -10,14 +10,15 @@ for statements that cross the junction.
 
 \subsection{The two closed forms}
 
-% Source: rank_velocity.md Lem. 1.1, which RESULTS.md Sec. 6 assigns to paper 1: cited, not
-% reproved here (referee item T6a).
-For fixed $(a,b)$, both $q\mapsto\Aq(a,b)$ and $q\mapsto\Mq(a,b)$ are real-analytic on $(0,1)$
-and are the unique solutions of their defining identities; this is proved in
-\cite{louderback2026a} by the analytic implicit function theorem applied to
-$\Psi_1(q,y):=\Phiq(y)-\Phiq(a)-\Phiq(b)$ and $\Psi_2(q,y):=\Phiq(y)-b\,\Phiq(a)$, whose
-$y$-derivative $\Phiq'(y)=(1-q)+q/y$ is everywhere positive, so that each has exactly one zero.
-Differentiating there, with $\partial_q\Phiq=u:=\ln-\mathrm{id}$,
+% Source: rank_velocity.md Lem. 1.1.
+For fixed $(a,b)\in\Rpos^2$, both $q\mapsto\Aq(a,b)$ and $q\mapsto\Mq(a,b)$ are real-analytic
+on $(0,1)$ and are the unique solutions of their defining identities. Indeed,
+$\Psi_1(q,y):=\Phiq(y)-\Phiq(a)-\Phiq(b)$ and $\Psi_2(q,y):=\Phiq(y)-b\,\Phiq(a)$ are
+real-analytic on $(0,1)\times\Rpos$, and for each fixed $q\in(0,1)$ the map
+$y\mapsto\Psi_i(q,y)$ is a strictly increasing bijection $\Rpos\to\R$ with
+$\partial_y\Psi_i(q,y)=\Phiq'(y)=(1-q)+q/y>0$ everywhere; thus each has a unique zero, and the
+analytic implicit function theorem gives real-analyticity in $q$ on all of $(0,1)$.
+Differentiating implicitly with $\partial_q\Phiq = u := \ln - \mathrm{id}$ yields
 \begin{equation}\label{eq:naive}
   \partial_q\Aq(a,b) = \frac{u(a)+u(b)-u(y)}{\Phiq'(y)}, \qquad
   \partial_q\Mq(a,b) = \frac{b\,u(a)-u(y)}{\Phiq'(y)},
@@ -68,7 +69,8 @@ singularities cancel.
 
 % Source: rank_velocity.md Prop. 1.6.
 \begin{proposition}[Endpoint reductions]\label{prop:endpoints}
-Fix $(a,b) \in \Rpos^2$. Then, with $u = v = \ln - \mathrm{id}$,
+Fix $(a,b) \in \Rpos^2$. With $\Ltan, \Rtan$ denoting the tangent kernels of
+\cite{louderback2026b} evaluated at $u = v = \ln - \mathrm{id}$,
 \begin{align*}
   \lim_{q\to0^+}\partial_q\Aq(a,b) &= \ln\frac{ab}{a+b}, &
   \lim_{q\to1^-}\partial_q\Aq(a,b) &= ab\,(ab-a-b) = \Ltan(a,b), \\
@@ -216,12 +218,12 @@ $\loci_1 := \lociA$ and $\loci_2 := \lociB$.
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Proof \textup{(}see \cite{louderback2026a}\textup{)}]
+\begin{proof}
 (1) is Theorem~\ref{thm:signlaw}(2): off $\loci_i$ the velocity has one strict sign, so
 $q\mapsto a\,[i+q]\,b$ is a strictly monotone real-analytic bijection of $(0,1)$ onto
 $\operatorname{int}I_i$, extended to the closed intervals by
-Proposition~\ref{prop:endpoints}; invert it. (2) is the implicit function theorem in $q$
-applied to $F_1:=\Phiq(n)-\Phiq(a)-\Phiq(b)$ and $F_2:=\Phiq(n)-b\Phiq(a)$, whose
+Proposition~\ref{prop:endpoints}; invert it. (2) is the analytic implicit function theorem in
+$q$ applied to $F_1:=\Phiq(n)-\Phiq(a)-\Phiq(b)$ and $F_2:=\Phiq(n)-b\Phiq(a)$, whose
 $q$-derivatives are $-\bigl(n-(a+b)\bigr)/q$ and $-(n-ab)/q$, nonzero exactly off $\loci_i$ by
 Corollary~\ref{thm:stationary}.
 \end{proof}
@@ -241,32 +243,37 @@ $(2,2)$ both strips degenerate: $\{r \in [1,3] : 2\,[r]\,2 = n\}$ is all of $[1,
 $n = 4$ and empty otherwise.
 \end{theorem}
 
-% Source: rank_velocity.md Thm. 6.4 (formula cited there from inverse_structure.md Sec. 5.6).
+% Source: rank_velocity.md Thm. 6.4.
 \begin{theorem}[Rational closed form and sharp domain criterion]\label{thm:rankinv-rational}
-Write, on strip 1 resp.\ strip 2,
+For $(a,b,n) \in \Rpos^3$, write, on strip 1 resp.\ strip 2,
 \[
-  P := a+b-y, \quad Q := \ln\frac{ab}{y}
+  P := a+b-n, \quad Q := \ln\frac{ab}{n}
   \qquad\text{resp.}\qquad
-  P := ab-y, \quad Q := b\ln a-\ln y
+  P := ab-n, \quad Q := b\ln a-\ln n
 \]
-(so $P = -S_i$ and $Q = P_i$ in the notation \eqref{eq:defects}). Because $\Phiq$ is affine in
-$q$, each defining identity is linear in $q$ and reads $(1-q)P+qQ = 0$, whence, as observed in
-\cite{louderback2026a},
+(so $P = -S_i|_{y=n}$ and $Q = P_i|_{y=n}$ in the notation \eqref{eq:defects}). Because $\Phiq$
+is affine in $q$, each defining identity $a\,[i+q]\,b = n$ is linear in $q$ and reads
+$(1-q)P+qQ = 0$, whence
 \begin{equation}\label{eq:rankinv}
-  q = \frac{P}{P-Q}, \qquad \rankinv_i(a,b,y) = i + \frac{P}{P-Q} \qquad (P \neq Q).
+  q = \frac{P}{P-Q}, \qquad \rankinv_i(a,b,n) = i + \frac{P}{P-Q} \qquad (P \neq Q).
 \end{equation}
 Consequently:
 \begin{enumerate}
-\item \eqref{eq:rankinv} is the unique real solution of the defining identity when $P\neq Q$,
-  and conversely; whenever $PQ<0$ that $q$ lies in $(0,1)$, where $\Phiq$ is a bijection
-  $\Rpos\to\R$, so $y$ is the value of the operation and there is no second branch to exclude.
-  What disqualifies a $q$ outside $(0,1)$ is admissibility, not a branch choice.
-\item The domain is $\{PQ<0\}$, which is the sandwich: $1-q = -Q/(P-Q)$, so $q\in(0,1)$ iff $P$
-  and $Q$ have opposite strict signs; $P=0$ gives $q=0$ and $Q=0$ gives $q=1$.
-\item On $\loci_i$, $P=Q=0$ and \eqref{eq:rankinv} reads $0/0$: every $q$ solves it, the full
-  fibre of Theorem~\ref{thm:rankinv-sing}. If $P=Q\neq0$ the equation reads $P=0$ and the fibre
-  is empty. The trichotomy --- unique point, full strip, empty --- is visible in one rational
-  expression, and $\{P=Q=0\}$ is exactly the indeterminacy set.
+\item \eqref{eq:rankinv} is the unique real solution of $(1-q)P+qQ=0$ when $P\neq Q$, and
+  conversely; whenever $PQ<0$ that $q$ lies in $(0,1)$, where $\Phiq$ is a bijection
+  $\Rpos\to\R$, so $n = a\,[i+q]\,b$ and there is no second branch to exclude. What
+  disqualifies a $q$ outside $(0,1)$ is admissibility, not a branch choice.
+\item The open domain is $\{PQ<0\}$, which is the sandwich: $1-q = -Q/(P-Q)$, so $q\in(0,1)$
+  iff $P$ and $Q$ have opposite strict signs; $P=0$, $Q\neq0$ gives $q=0$ and $Q=0$, $P\neq0$
+  gives $q=1$.
+\item On $\loci_i$ with $n = ab$, we have $P=Q=0$ and \eqref{eq:rankinv} reads $0/0$: every
+  $q\in[0,1]$ solves $(1-q)P+qQ=0$, giving the full fibre $[i,i+1]$ of
+  Theorem~\ref{thm:rankinv-sing}. Whenever $PQ>0$ --- in particular whenever $(a,b)\in\loci_i$
+  and $n\neq ab$, or whenever $P=Q\neq0$ (where the equation reduces to $P=0$) --- no
+  $q\in[0,1]$ solves it and the fibre is empty. Thus the trichotomy --- unique point when
+  $PQ\le0$ and $(P,Q)\neq(0,0)$, full strip when $P=Q=0$, empty when $PQ>0$ --- is visible in
+  one rational expression, and the indeterminacy set $\{P=Q=0\}$ is precisely
+  $\{(a,b,n) : (a,b)\in\loci_i,\ n = ab\}$.
 \end{enumerate}
 \end{theorem}
 

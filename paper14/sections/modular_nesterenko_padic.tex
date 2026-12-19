@@ -1,0 +1,171 @@
+\section{Nesterenko's Modular Lift at \texorpdfstring{$\taupipi = \frac{i\ln\pi}{2}$}{tau\_\{pi\textasciicircum pi\} = i*ln(pi)/2} and Universal Heegner-9 \texorpdfstring{$p$}{p}-Adic Self-Power Transcendence}\label{sec:mod-padic}
+
+We conclude our mathematical development by lifting $\pi^\pi$ onto the six-dimensional modular bundle $\Msixmod \to \Mcal_{1,1}$ via Nesterenko's modular zero-estimate theorem \cite{nesterenko1996}, and by generalizing the unconditional $p$-adic self-power transcendence breakthrough of Paper~11 \cite{louderback-paper11} to all nine Heegner class-number-$1$ CM elliptic curves and their $p$-adic 5D Construction-A towers. All $79/79$ modular, $\Fp$-point-count, functional-equation, and mod-$p^6$ checks are certified in \code{verify\_pi\_pi\_modular\_}\allowbreak\code{nesterenko\_padic\_5d.py} ($0.71\,\mathrm{s}$, Table~\ref{tab:verif-scripts}).
+
+\subsection{Unconditional Nesterenko modular rank-3 theorem at \texorpdfstring{$q(\taupipi) = \pi^{-\pi}$}{q(tau) = pi\textasciicircum (-pi)}}
+
+Consider the purely imaginary modular point and its $S$-dual inside the $\SL_2(\Z)$ fundamental domain $\Fcal$:
+\begin{equation}\label{eq:tau-pipi-def}
+\begin{aligned}
+  \taupipi &:= \frac{i\ln\pi}{2} \in \Hbb \qquad \bigl(q(\taupipi) = e^{2\pi i \taupipi} = \pi^{-\pi}\bigr), \\
+  \tauinv &:= -\frac{1}{\taupipi} = \frac{2i}{\ln\pi} \in \operatorname{int}(\Fcal) \qquad \bigl(\qinv = e^{-4\pi/\ln\pi}\bigr).
+\end{aligned}
+\end{equation}
+Here $\im(\taupipi) = 0.57236494\ldots > \Tcusp = 0.35472989\ldots$ sits strictly above Paper~9's 5D Whitney cusp height \cite{louderback-paper9}, where the symmetrized cusp polynomial $P(\tau) = E_2^3 - 3 E_4 E_2 + 2 E_6 = 72 D^2 E_2$ is strictly negative ($P(\taupipi) = -64.385682\ldots$).
+
+\begin{theorem}[Unconditional Nesterenko modular rank-$3$ theorem at $q = \pi^{-\pi}$, exact modular dichotomy, and $1$-slot \ep{NULL} barrier; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NUMERICAL} + \ep{NULL}]\label{thm:nesterenko-pipi}
+Let $(E_2, E_4, E_6)$ be the Ramanujan Eisenstein series, $\Delta = (E_4^3 - E_6^2)/1728$, $j = 1728 E_4^3/(E_4^3 - E_6^2)$, $D = q\frac{d}{dq}$, and $P = E_2^3 - 3 E_4 E_2 + 2 E_6$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Unconditional Nesterenko rank-$3$ \cite{nesterenko1996}:}
+  \begin{equation}\label{eq:nesterenko-rank3}
+  \begin{aligned}
+    \trdeg_\Q \Q\bigl(\pi^\pi,\; E_2(\pi^{-\pi}),\; E_4(\pi^{-\pi}),\; E_6(\pi^{-\pi})\bigr) &\ge 3, \\
+    \trdeg_\Q \Q\bigl(\pi^\pi,\; j(\taupipi),\; j'(\taupipi),\; j''(\taupipi)\bigr) &\ge 3.
+  \end{aligned}
+  \end{equation}
+  \item \textbf{Exact modular dichotomy and Gelfond--Schneider $\taupipi$-lock:} If $\pi^\pi \in \Qbar$, then unconditionally $\trdeg_\Q \Q(E_2(\pi^{-\pi}), E_4(\pi^{-\pi}), E_6(\pi^{-\pi})) = 3$, forcing $j(\taupipi)$, $P(\taupipi)$, $\Delta(\pi^{-\pi})$, $j'(\taupipi)$, and $j''(\taupipi)$ to be transcendental (so $E_{\taupipi}$ cannot be defined over $\Qbar$ or have CM), AND (via Gelfond--Schneider on $\pi^\pi = (-1)^{-i\ln\pi}$) forcing $\ln\pi \notin \Qbar$ and $\taupipi \notin \Qbar$. Contrapositively, any algebraic relation over $\Qbar$ among $E_2(\pi^{-\pi}), E_4(\pi^{-\pi}), E_6(\pi^{-\pi})$---in particular $j(\taupipi) \in \Qbar$ or $P(\taupipi) \in \Qbar$---immediately implies $\pi^\pi \notin \Qbar$.
+  \item \textbf{$S$-duality and $\GL_2^+(\Q)$ isogeny orbit:} With $T_{\pi^\pi} := \frac{\ln\pi}{2}$, the exact modular $S$-transformations hold ($j(\tauinv) = j(\taupipi)$, $E_4(\tauinv) = T_{\pi^\pi}^4 E_4(\taupipi)$, $E_6(\tauinv) = -T_{\pi^\pi}^6 E_6(\taupipi)$, $E_2(\tauinv) = -T_{\pi^\pi}^2 E_2(\taupipi) + \frac{3\ln\pi}{\pi}$, $\Delta(\tauinv) = T_{\pi^\pi}^{12} \Delta(\taupipi)$, verified to $10^{-84}$--$10^{-91}$), and Nesterenko at $\qinv$ gives
+  \[
+    \trdeg_\Q \Q\bigl(e^{-4\pi/\ln\pi},\; E_2(\qinv),\; E_4(\qinv),\; E_6(\qinv)\bigr) \ge 3.
+  \]
+  Thus $j(\taupipi) \in \Qbar$ would force both $\pi^\pi \notin \Qbar$ and $e^{-4\pi/\ln\pi} \notin \Qbar$ (and $q(\gamma\taupipi) \notin \Qbar$ across the entire $\GL_2^+(\Q)$-isogeny orbit).
+  \item \textbf{Effective measure \cite{philippon1998,philippon1999,nesterenkophilippon2001} and $1$-slot \ep{NULL} barrier:} The 4-tuple $(\pi^\pi, E_2, E_4, E_6)$ satisfies Philippon--Nesterenko's effective simultaneous measure $\max_i |\theta_i - \alpha_i| > \exp(-C \Phi_{\mathrm{PN}}(D, h))$ (polynomial in $D, h$). However, because \eqref{eq:nesterenko-rank3} bounds $4$ quantities from below by $3$, one free algebraic slot remains \ep{NULL}: unlike CM points ($j \in \Qbar$) or Paper~9's Whitney cusp $\tcusp$ ($P(\tcusp) = 0$), no algebraic relation among $(E_2, E_4, E_6)$ is known at $\taupipi$ (all four $80$-dps PSLQ searches returned \code{None}; Table~\ref{tab:mod-pipi}), leaving $\pi^\pi \notin \Qbar$ \ep{OPEN}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $0 < \pi^{-\pi} < 1$, Nesterenko \cite{nesterenko1996} yields the first bound in \eqref{eq:nesterenko-rank3}; because $\im\tauinv = 2/\ln\pi > 1$, $j(\taupipi) = j(\tauinv) > 1728$ ($59294.412\ldots$), so $E_4, E_6, \Delta, j' \neq 0$ and Ramanujan's birational isomorphism gives $\Q(E_2, E_4, E_6) = \Q(j, j', j'')$ \cite{zagier2008,louderback-paper9}. If $\pi^\pi \in \Qbar$, $\trdeg_\Q \Q(E_2, E_4, E_6) = 3$ excludes any nonconstant algebraic rational function of $(E_2, E_4, E_6)$; and $\ln\pi \in \Qbar \implies -i\ln\pi \in \Qbar \setminus \Q \implies \pi^\pi = (-1)^{-i\ln\pi} \notin \Qbar$ by Gelfond--Schneider \cite{gelfond1934}. Parts (iii)--(iv) follow from the standard $S$-transformation laws, modular polynomials $\Phi_n$, and \cite{philippon1998,philippon1999,nesterenkophilippon2001}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{80-digit certified modular atlas at $\taupipi = \frac{i\ln\pi}{2}$ and $\tauinv = \frac{2i}{\ln\pi}$ (\ep{NUMERICAL}, $24$ digits shown; Legendre relation to $2.5 \times 10^{-91}$, $4/4$ PSLQ \code{None}).}
+\label{tab:mod-pipi}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l@{\;\;\;}l@{\;\;\;}l@{\;\;\;}l@{}}
+\toprule
+Quantity & Certified value & Quantity & Certified value \\
+\midrule
+$q(\taupipi) = \pi^{-\pi}$ & \code{0.027425693123298106119556} & $\qinv = e^{-4\pi/\ln\pi}$ & \code{1.708028189774116415e-5} \\
+$E_2(\pi^{-\pi})$ & \code{0.285549456519725621266871} & $E_2(\qinv)$ & \code{0.999590052228981697279563} \\
+$E_4(\pi^{-\pi})$ & \code{9.355883829092703906584280} & $E_4(\qinv)$ & \code{1.004099897838768850157873} \\
+$E_6(\pi^{-\pi})$ & \code{-28.1971314124381718325584} & $E_6(\qinv)$ & \code{0.991386685157065789560395} \\
+$\Delta(\pi^{-\pi})$ & \code{0.013811495101495686808921} & $j(\taupipi) = j(\tauinv)$ & \code{59294.412184022435622558} \\
+$P(\taupipi)$ & \code{-64.3856821807437412305245} & $\omega_1^{\mathrm{jac}}(\taupipi)$ & \code{2.789952463440302562400109} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Universal Heegner-9 \texorpdfstring{$p$}{p}-adic self-power transcendence and \texorpdfstring{$p$}{p}-adic 5D towers}
+
+Let $D$ range over all nine imaginary quadratic fundamental discriminants of class number~$1$, $D \in \{-3, -4, -7, -8, -11, -19, -43, -67, -163\}$, with $K_D := \Q(\sqrt{D})$. For the five odd prime discriminants $q \in \{11, 19, 43, 67, 163\}$ ($q \equiv 3 \pmod 8$), Gross's minimal curve $A(q)$ has root number $w(A(q)) = -1$, forcing $L(A(q), 1) = 0$ \ep{NULL} \cite{gross1980}. Applying the uniform integral $(-3)$-quadratic twist $E_{-q}^{(-3)} : y^2 + y = x^3 - 3 a_2 x^2 + 9 a_4 x - (27 a_6 + 7)$ (conductor $9 q^2$, same Heegner $j$-invariant) flips $w$ to $+1$; combined with `36a1`, `32a2`, `49a1`, and `256b1`, we obtain canonical analytic-rank-$0$ models $E_D/\Q$ for all nine Heegner discriminants (Table~\ref{tab:heegner9-atlas}), all with $c_D = L(E_D, 1)/\Omega^+(E_D) \in \{\frac{1}{6}, \frac{1}{4}, \frac{1}{2}, 1, 2, 4\} \subset \Zp^\times$ for every prime $p \ge 5$!
+
+\begin{table}[t]
+\centering
+\caption{Certified atlas of all nine analytic-rank-$0$ ($w = +1$) Heegner CM elliptic curves (\ep{PROVED (computer-assisted)} + \ep{NUMERICAL}, FE/rational errors $0$--$1.3 \times 10^{-49}$).}
+\label{tab:heegner9-atlas}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}r@{\;\;}l@{\;\;}r@{\;\;}c@{\;\;}l@{\;\;}l@{}}
+\toprule
+$D$ & Canonical curve $E_D/\Q$ & $N_D$ & $c_D$ & $L(E_D, 1)$ & $\Omega^+(E_D)$ \\
+\midrule
+$-3$ & `36a1`: $y^2 = x^3 + 1$ & $36$ & $\frac{1}{6}$ & $0.701091052663$ & $4.206546315976$ \\
+$-4$ & `32a2`: $y^2 = x^3 - x$ & $32$ & $\frac{1}{4}$ & $0.655514388573$ & $2.622057554292$ \\
+$-7$ & `49a1`: $y^2 + xy = x^3 - x^2 - 2x - 1$ & $49$ & $\frac{1}{2}$ & $0.966655852808$ & $1.933311705617$ \\
+$-8$ & `256b1`: $y^2 = x^3 - x^2 - 3x - 1$ & $256$ & $1$ & $1.781150396113$ & $1.781150396113$ \\
+$-11$ & $E_{-11}^{(-3)}$: $y^2 + y = x^3 + 3x^2 - 63x - 277$ & $1089$ & $2$ & $1.671988493291$ & $0.835994246645$ \\
+$-19$ & $E_{-19}^{(-3)}$: $y^2 + y = x^3 - 342x - 2437$ & $3249$ & $4$ & $2.220207638053$ & $0.555051909513$ \\
+$-43$ & $E_{-43}^{(-3)}$: $y^2 + y = x^3 - 7740x - 262096$ & $16641$ & $4$ & $1.017991802294$ & $0.254497950574$ \\
+$-67$ & $E_{-67}^{(-3)}$: $y^2 + y = x^3 - 66330x - 6575263$ & $40401$ & $4$ & $0.594979566386$ & $0.148744891596$ \\
+$-163$ & $E_{-163}^{(-3)}$: $y^2 + y = x^3 - 19569780x - 33321690691$ & $239121$ & $4$ & $0.143559872677$ & $0.035889968169$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Universal Heegner-$9$ $p$-adic self-power transcendence and $9$-fold Brumer independence; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{PROVED (computer-assisted)}]\label{thm:heegner9-padic}
+Let $E_D/\Q$ be any of the nine curves in Table~\ref{tab:heegner9-atlas}, let $p \ge 5$ be any ordinary good prime for $E_D$ ($p \nmid 6|D|$, $(\frac{D}{p}) = +1$), let $\alpha_p(E_D) \in \Zp^\times \cap \Ocal_{K_D}$ be the unit root of $X^2 - a_p(E_D)X + p = 0$, and let $\Lmsd(E_D, 1) := c_D(1 - \alpha_p(E_D)^{-1})^2$ be the Mazur--Swinnerton-Dyer $p$-adic $L$-value \cite{mazurtateteitelbaum1986}.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Strict quadratic irrationality and zero-exception non-unitary norm:} For all $9$ curves and every ordinary good prime $p \ge 5$, $\Lmsd(E_D, 1) \in K_D \setminus \Q$ with $\re(\Lmsd(E_D, 1)) > 0$, $\im(\Lmsd(E_D, 1)) \neq 0$, and
+  \[
+    \Nm_{K_D/\Q}\bigl(\Lmsd(E_D, 1)\bigr) = c_D^2\,\frac{(p + 1 - a_p(E_D))^2}{p^2} \neq 1 \qquad (\text{zero exceptions!}).
+  \]
+  \item \textbf{Anomalous-prime classification:} For $D \in \{-3, -4, -7, -8, -11\}$, $E_D$ has \emph{zero} anomalous primes $p \ge 5$, so $\Lmsd(E_D, 1) \in \Zp^\times$ for $100\%$ of ordinary good primes $p \ge 5$. For $D \in \{-19, -43, -67, -163\}$, $\Lmsd(E_D, 1) \in \Zp^\times$ at every non-anomalous prime (led by Euler's $p = \frac{|D| + 9}{4} \in \{7, 13, 19, 43\}$ with $a_p = 3$), while at anomalous primes ($4p = 1 + |D| y^2$, $a_p = 1$, led by the Euler-lucky primes $p = \frac{|D| + 1}{4} \in \{5, 11, 17, 41\}$), $v_p(\Lmsd(E_D, 1)) = 2$ and $\tilde{\alpha}_p := \Lmsd(E_D, 1)/p^2 \in \Zp^\times \cap (K_D \setminus \Q)$.
+  \item \textbf{Universal unconditional Heegner-$9$ $p$-adic self-power transcendence \cite{mahler1935}:} For \emph{all $9$ Heegner discriminants} and \emph{every ordinary good prime $p \ge 5$} (including anomalous primes under canonical Iwasawa $\log_p(p) = 0$),
+  \begin{equation}\label{eq:heegner9-selfpower}
+    \Bigl(\Lmsd(E_D, 1)\Bigr)^{\Lmsd(E_D, 1)} := \exp_p\!\Bigl(\Lmsd(E_D, 1)\,\log_p\!\bigl(\Lmsd(E_D, 1)\bigr)\Bigr) \;\notin\; \Qbar.
+  \end{equation}
+  \item \textbf{$9$-fold simultaneous Brumer independence \cite{brumer1967}:} The compositum $L_{\mathrm{Heeg}} = \prod_D K_D$ has Galois group $(\Z/2\Z)^9$ ($[L_{\mathrm{Heeg}} : \Q] = 512$). At every prime $p \ge 5$ splitting completely in $L_{\mathrm{Heeg}}$ (density $\frac{1}{512}$; smallest $p_{\mathrm{all9}} = 15073$, Table~\ref{tab:heegner9-15073}), the nine unit parts $\{\tilde{\alpha}_{p, D}\}$ are multiplicatively independent, whence Brumer's theorem \cite{brumer1967} forces all nine $p$-adic logarithms $\{\log_p \Lmsd(E_D, 1)\}_D$ to be $\Qbar$-linearly independent (with effective $p$-adic lower bounds by Yu \cite{yu1990,yu2007}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Writing $\alpha_p = u + iv$ ($u = a_p/2$, $u^2 + v^2 = p$, $|u| < \sqrt{p}$), $\im((1 - \alpha_p^{-1})^2) = 2(p - u)v/p^2 \neq 0$ and $\re((1 - \alpha_p^{-1})^2) > (p - 2\sqrt{p})/p > 0$ for $p \ge 5$. For $\Nm = 1$, $c_D = u_D/v_D$ gives $(u_D - v_D)p = u_D(a_p - 1)$: for $c_D \neq 1, p \ge 7$, $p \nmid u_D \in \{1, 2, 4\}$ forces $p \mid (a_p - 1)$, hence $a_p = 1$ (since $|a_p - 1| < 2\sqrt{p} + 1 < p$), contradiction; at $p = 5$, parity/size/inertness exclude every $c_D \neq 1$; for $c_{-8} = 1$, $a_p(E_{-8})$ is always even, ruling out $a_p = 1$.
+(ii) Parity of $a_p$ rules out $D \in \{-3, -4, -8\}$; $4p = 1 + 7y^2 \equiv 0 \pmod 8$ rules out $D = -7$; for $D = -11$, $3 \mid y \implies (\frac{-3}{p}) = +1$ while $A(11)$ has sign $(\frac{2}{11}) = -1$, forcing $a_p(E_{-11}^{(-3)}) = -1$.
+(iii) Writing $\alpha = p^{2\epsilon}\tilde{\alpha}$ ($\epsilon \in \{0, 1\}$), $\tilde{\alpha}$ is algebraic and not a root of unity, $v_p(\alpha\log_p\tilde{\alpha}) \ge 2\epsilon + 1 > \frac{1}{p-1}$, and Mahler's $p$-adic Gelfond--Schneider theorem \cite{mahler1935} yields \eqref{eq:heegner9-selfpower}.
+(iv) Lower-triangularity mod~$2$ of the $9$ squarefree parts gives $\Gal(L_{\mathrm{Heeg}}/\Q) \cong (\Z/2\Z)^9$. Applying the automorphism $\sigma_{D_0}$ conjugating $K_{D_0}$ alone to $\prod \tilde{\alpha}_{p, D}^{m_D} = 1$ yields $(\tilde{\alpha}_{p, D_0}/\overline{\tilde{\alpha}}_{p, D_0})^{m_{D_0}} = 1$; direct checking of $\mu(K_{D_0})$ (including $\mu(K_{-4})$ and $\mu(K_{-3})$ via $p = c^2 + 3 d^2$) forces $m_{D_0} = 0$, whence Brumer \cite{brumer1967} applies.
+\end{proof}
+
+\begin{theorem}[Unconditional $p$-adic 5D Construction-A towers at $\alpha = \Lmsd(E_D, 1)$; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{OPEN}]\label{thm:padic-5d-towers}
+Fix any Heegner discriminant $D$, any non-anomalous ordinary good prime $p \ge 5$ of $E_D$, and $\alpha := \Lmsd(E_D, 1) \in \Zp^\times \cap (K_D \setminus \Q)$. For every $q \in (1 + p\Zp) \cap \Qbar$ ($\alpha_q = \frac{1-q}{q} \in p\Zp$):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Exact $W_p$-disk convergence:} Both $A_{1,q}^{(p)}(\alpha, \alpha) \in \alpha^2 + p\Zp$ and $M_{1,q}^{(p)}(\alpha, \alpha) \in 1 + p\Zp$ converge strictly inside Paper~9's $p$-adic Lambert disk $D_p(W_p) \supseteq p\Zp$ \cite{louderback-paper9}.
+  \item \textbf{Strip-1 individual unconditional transcendence:} For every $q \in (1 + p\Zp) \cap \Qbar \setminus \{1\}$, $A_{1,q}^{(p)}(\alpha, \alpha) \notin \Qbar$ individually by Mahler's $p$-adic Hermite--Lindemann theorem \cite{mahler1932}.
+  \item \textbf{Strip-2 exact 2-rank disjunction:} At $q = 1$, $M_{1,1}^{(p)}(\alpha, \alpha) = \alpha^\alpha \notin \Qbar$. For every pair of distinct algebraic ranks $q_1 \neq q_2 \in (1 + p\Zp) \cap \Qbar$, at least one of $\{M_{1, q_1}^{(p)}(\alpha, \alpha), M_{1, q_2}^{(p)}(\alpha, \alpha)\}$ is unconditionally transcendental (so at most one exceptional algebraic rank can exist across the entire infinite algebraic disk; upgrading to individual interior Strip-$2$ transcendence reduces to the \ep{OPEN} inhomogeneous $n = 2$ $p$-adic Baker problem).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $v_p(\alpha_q) \ge 1$ and $v_p(\log_p\alpha) \ge 1$, both arguments lie in $p\Zp \subset D_p(W_p)$.
+(ii) If $z_q = A_{1,q}^{(p)}(\alpha, \alpha) \in \Qbar$, then $\exp_p(\alpha_q(2\alpha - z_q)) = z_q/\alpha^2 \in \Qbar$, so Mahler \cite{mahler1932} forces $\alpha_q(2\alpha - z_q) = 0$ and $z_q = \alpha^2$, giving $\alpha \in \{0, 2\} \subset \Q$, contradiction.
+(iii) Subtracting $\alpha_j y_j + \log_p(y_j) = \alpha_j \alpha^2 + \alpha\log_p(\alpha)$ ($j = 1, 2$) eliminates $\alpha\log_p(\alpha)$ to yield $\exp_p((\alpha_1 - \alpha_2)\alpha^2 - \alpha_1 y_1 + \alpha_2 y_2) = y_1/y_2$. If $y_1, y_2 \in \Qbar$, Mahler \cite{mahler1932} forces $y_1 = y_2 = \alpha^2$, whence $(2 - \alpha)\log_p(\alpha) = 0$, contradicting $\alpha \notin \Q$ and $\log_p(\alpha) \neq 0$.
+\end{proof}
+
+Tables~\ref{tab:heegner9-modp6} and~\ref{tab:heegner9-15073} record certified exact mod-$p^6$ and $p_{\mathrm{all9}} = 15073$ data across all nine curves.
+
+\begin{table}[t]
+\centering
+\caption{Certified mod-$p_D^6$ $p$-adic self-powers and 5D Construction-A towers at the smallest non-anomalous ordinary good prime $p_D \ge 5$ ($q_1 = 1 - p_D$, $q_2 = 1 - 2p_D$; \ep{PROVED (computer-assisted)}).}
+\label{tab:heegner9-modp6}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}r@{\;\;}r@{\;\;}r@{\;\;}r@{\;\;}r@{\;\;}r@{\;\;}r@{\;\;}r@{}}
+\toprule
+$D$ & $p_D$ & $a_{p_D}$ & $\alpha = L_{p_D}^{\mathrm{MSD}}$ & $\alpha^\alpha \notin \Qbar$ & $A_{1, q_1}^{(p_D)} \notin \Qbar$ & $M_{1, q_1}^{(p_D)}$ & $M_{1, q_2}^{(p_D)}$ \\
+\midrule
+$-3$ & $7$ & $-4$ & $57104$ & $17641$ & $49970$ & $59998$ & $32481$ \\
+$-4$ & $5$ & $-2$ & $4744$ & $1996$ & $821$ & $6196$ & $7271$ \\
+$-7$ & $11$ & $4$ & $1063152$ & $106173$ & $1370384$ & $585729$ & $1525569$ \\
+$-8$ & $11$ & $6$ & $810591$ & $584442$ & $480283$ & $966560$ & $367731$ \\
+$-11$ & $5$ & $3$ & $747$ & $4391$ & $13709$ & $12506$ & $1096$ \\
+$-19$ & $7$ & $3$ & $3333$ & $46551$ & $52830$ & $19454$ & $110006$ \\
+$-43$ & $13$ & $3$ & $1989438$ & $4026036$ & $1465870$ & $2027130$ & $4117517$ \\
+$-67$ & $19$ & $3$ & $33081628$ & $16338937$ & $2811010$ & $40421551$ & $25061305$ \\
+$-163$ & $43$ & $3$ & $5719083159$ & $1822345505$ & $3849663245$ & $3784097869$ & $457162929$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Simultaneous $9$-Heegner split prime $p_{\mathrm{all9}} = 15073$: all nine self-powers are unconditionally transcendental and all nine logarithms are $\Qbar$-linearly independent (\ep{PROVED (computer-assisted)}, mod $15073^3$ shown).}
+\label{tab:heegner9-15073}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}r@{\;\;}r@{\;\;}r@{\;\;}r@{\;\;}r@{}}
+\toprule
+$D$ & $a_{15073}$ & $L_{15073}^{\mathrm{MSD}} \bmod 15073^3$ & $(L_{15073}^{\mathrm{MSD}})^{L_{15073}^{\mathrm{MSD}}} \bmod 15073^3$ & $\log_{15073}(L_{15073}^{\mathrm{MSD}}) \bmod 15073^3$ \\
+\midrule
+$-3$ & $242$ & $1789428584968$ & $1934723825015$ & $2370293385615$ \\
+$-4$ & $226$ & $1428252053850$ & $1667877070317$ & $2124220631415$ \\
+$-7$ & $78$ & $321762122216$ & $2037297519359$ & $115355251665$ \\
+$-8$ & $-62$ & $1158828448303$ & $2967198655696$ & $2927952467602$ \\
+$-11$ & $-89$ & $176102407756$ & $701621365280$ & $3335923711882$ \\
+$-19$ & $-199$ & $3016222806313$ & $1604692320449$ & $2664291496965$ \\
+$-43$ & $222$ & $3393583164265$ & $3092172516216$ & $1388084296794$ \\
+$-67$ & $-107$ & $212346020193$ & $2696104028138$ & $2086962210270$ \\
+$-163$ & $-217$ & $593424045229$ & $1431907145097$ & $3021743848350$ \\
+\bottomrule
+\end{tabular}
+\end{table}

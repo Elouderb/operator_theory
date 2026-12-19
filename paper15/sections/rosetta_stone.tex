@@ -1,0 +1,136 @@
+% ============================================================================
+% Section 6 (Part II): Three-World Transcendence Rosetta Stone (C vs C_p vs C_inf)
+% Source: theorems/carlitz_padic_rosetta_stone_5d.md (54/54 checks PASS)
+% ============================================================================
+
+\section{The Three-World Transcendence Rosetta Stone (\texorpdfstring{$\C$}{C} vs.\ \texorpdfstring{$\Cp$}{C\_p} vs.\ \texorpdfstring{$\Cinf$}{C\_inf})}
+\label{sec:rosetta-stone}
+
+To isolate which transcendence barriers are artifacts of characteristic-$0$ Archimedean analysis and which are genuinely universal, we compare all six classical constants $\{e+\pi, e\pi, \ln\pi, e^e, \pi^e, \pi^\pi\}$ and $\Mfive$ across complex $\C$, $p$-adic $\Cp$, and the Carlitz function field $\Cinf = \widehat{\overline{\Fq((1/T))}}$ ($54/54$ verified checks across exact $\Fq((1/T))$ Laurent expansions mod $T^{-42}$ and $60$-digit mod-$p^{60}$ arithmetic).
+
+\subsection{The Carlitz Function Field \texorpdfstring{$\Cinf$}{C\_inf}: \texorpdfstring{$q=2$}{q=2} vs.\ \texorpdfstring{$q \ge 3$}{q >= 3}, Frobenius \texorpdfstring{$t$}{t}-Motives, and \texorpdfstring{$\Mfive^{(C)}$}{M5\^{}(C)}}
+\label{subsec:carlitz-world}
+
+Fix a prime power $q = p^m \ge 2$, $A := \Fq[T]$ (monics $A_+$), $k := \Fq(T)$, $v_\infty(a/b) := \deg b - \deg a$, $|x|_\infty := q^{-v_\infty(x)}$, Carlitz factorials $D_n = [n]D_{n-1}^q$ and $L_n = [n]L_{n-1}$ ($[n] = T^{q^n} - T$), and the $\Fq$-linear Carlitz exponential $\expC(z) = \sum_{n\ge 0} z^{q^n}/D_n$ (entire) and logarithm $\logC(z) = \sum_{n\ge 0} (-1)^n z^{q^n}/L_n$ (bijective isometry on $D_\infty(\logC) := \{|z|_\infty < q^{q/(q-1)}\}$) \cite{carlitz1935}. With $\lambda = (-T)^{1/(q-1)}$ and $\xi = \prod_{i \ge 1}(1 - T^{1-q^i})^{-1}$, the fundamental period of $\ker(\expC) = \pitilde A$ is $\pitilde := \lambda^q \xi = -T\pibar$, which sits strictly on the boundary $|\pitilde|_\infty = q^{q/(q-1)}$ (so $\logC(\pitilde)$ diverges, whereas $\logC(\pibar)$ converges super-exponentially). Set $e_C := \expC(1)$ and $a^{\odot b} := \expC(b\logC(a))$.
+
+\begin{theorem}[Carlitz $\zetaC(1) = \logC(1)$, sharp $q=2$ vs.\ $q \ge 3$ dichotomy, and universal $P$-adic pole independence; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:carlitz-zeta1}
+In the Carlitz function field $\Cinf$, the following hold:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Exact Carlitz identity.)} For all $q \ge 2$ and $d \ge 0$, $\sum_{a \in A_+,\, \deg a = d} a^{-1} = (-1)^d / L_d$, whence $\zetaC(1) := \sum_{a \in A_+} a^{-1} = \logC(1)$ \cite{carlitz1935}.
+  \item \emph{(Sharp $q=2$ torsion collapse vs.\ $q \ge 3$ independence.)} At $q = 2$, $C_{T^2+T}(1) = 0$ forces the algebraic collapse $(T^2+T)\zetaC(1) = \pitilde$ ($\trdeg_{\kbar}\kbar(\pitilde, \zetaC(1)) = 1$, \ep{NULL}). For every $q \ge 3$, $v_\infty(\pitilde) = -\frac{q}{q-1} \notin \Z$ while $v_\infty(\zetaC(1)) = 0 \in \Z$ (Lean~4: \lean{carlitz\_val\_separation\_of\_ge\_three}), forcing $k$-linear independence and hence by Papanikolas~\cite[Theorem~1.1.1]{papanikolas2008} and Chang--Yu~\cite{changyu2007}:
+  \begin{equation}\label{eq:carlitz-q3}
+    \trdeg_{\kbar}\kbar\bigl(\pitilde,\; \zetaC(1)\bigr) = 2 \qquad (\forall\, q \ge 3),
+  \end{equation}
+  so both $\pitilde + \zetaC(1) \notin \kbar$ and $\pitilde\zetaC(1) \notin \kbar$ unconditionally.
+  \item \emph{(Universal $P$-adic pole independence.)} For \emph{every} $q \ge 2$ and any distinct monic irreducibles $P_1, \dots, P_r \in A_+$, $\{\pitilde, \logC(1/P_1), \dots, \logC(1/P_r)\}$ is $k$-linearly independent, whence unconditionally by Papanikolas~\cite{papanikolas2008}:
+  \begin{equation}\label{eq:carlitz-poles}
+    \trdeg_{\kbar}\kbar\bigl(\pitilde,\; \logC(1/P_1),\; \dots,\; \logC(1/P_r)\bigr) = r + 1.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The monic $\Fq$-linear polynomial $e_d(X) = \prod_{\deg b < d}(X-b)$ satisfies $e_d(T^d) = D_d$ and constant derivative $e_d'(T^d) = (-1)^d \prod_{j=0}^{d-1} D_j^{q-1} = (-1)^d D_d/L_d$, so $\sum_{\deg a = d} a^{-1} = e_d'(T^d)/e_d(T^d) = (-1)^d/L_d$.
+(2) At $q=2$, $C_T(1) = T+1$ and $C_{T^2}(1) = T+1$, so $C_{T^2+T}(1) = 0$ and leading-term matching gives $(T^2+T)\zetaC(1) = \pitilde$. For $q \ge 3$, $v_\infty(a\logC(1)) \in \Z$ cannot cancel $v_\infty(b\pitilde) \in \Z - \frac{q}{q-1}$.
+(3) If $b\pitilde + \sum_{i=1}^r a_i \logC(1/P_i) = 0$ ($a_i, b \in A$), applying $\expC$ yields $\sum_{i=1}^r C_{a_i}(1/P_i) = 0$. If $a_m \neq 0$ ($\deg a_m = d_m$), then $v_{P_m}(C_{a_m}(1/P_m)) = -q^{d_m} \le -1$ whereas $v_{P_m}(C_{a_i}(1/P_i)) \ge 0$ for $i \neq m$, contradiction; thus all $a_i = 0$ and $b = 0$, and \cite{papanikolas2008} gives \eqref{eq:carlitz-poles}.
+\end{proof}
+
+\begin{theorem}[Frobenius $t$-motives and $6$-constant audit in $\Cinf$; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{OPEN}]
+\label{thm:carlitz-motives}
+With $\Omega(t) := (-T)^{-q/(q-1)}\prod_{i \ge 1}(1 - t/T^{q^i})$ and $L_\alpha(t) := \alpha + \sum_{n \ge 1} \alpha^{q^n}/\prod_{j=1}^n (t - T^{q^j})$, the $(r+1)\times(r+1)$ matrices $\Phi_{\underline{\alpha}}(t) = \bigl(\begin{smallmatrix} t-T & 0 \\ (t-T)\underline{\alpha}^{(-1)} & I_r \end{smallmatrix}\bigr)$ and $\Psi_{\underline{\alpha}}(t) = \bigl(\begin{smallmatrix} \Omega(t) & 0 \\ \Omega(t)\underline{L}_{\underline{\alpha}}(t) & I_r \end{smallmatrix}\bigr)$ obey the exact ABP/Papanikolas Frobenius difference equation $\Psi_{\underline{\alpha}}^{(-1)}(t) = \Phi_{\underline{\alpha}}(t)\Psi_{\underline{\alpha}}(t)$ \cite{abp2004,papanikolas2008} and evaluate at $t = T$ to $\Psi_{\underline{\alpha}}(T)^{-1} = \bigl(\begin{smallmatrix} \pitilde & 0 \\ -\underline{\log}_C(\underline{\alpha}) & I_r \end{smallmatrix}\bigr)$. For every $q \ge 3$, $v_\infty(\logC(\pibar)) = -\frac{1}{q-1} \notin \Z$ implies $\logC(\pibar) \notin k$, so Carlitz Gelfond--Schneider \cite{yu1986} proves unconditionally that at least one of $\{\logC(\pibar), \pibar^{\odot \pitilde}\}$ is transcendental over $k$. Conversely, because $e_C = \expC(1)$ is \emph{not} a $t$-motive period and $\expC$ is additive, $\trdeg_k(e_C, \pitilde) = 2$, $e_C + \pitilde$, $e_C\pitilde$, Carlitz Lindemann--Weierstrass, $\logC(\pibar)$, $e_C^{\odot e_C}$, $\pibar^{\odot e_C}$, and $\pibar^{\odot \pitilde}$ all remain \ep{OPEN} in $\Cinf$.
+\end{theorem}
+
+\begin{theorem}[Carlitz 5D Master Space $\Mfive^{(C)}$: Strip-$1$ collapse, single-rank Strip-$2$ transcendence, and $(r+1)$-fold fold independence; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:carlitz-5d}
+Define the Carlitz Construction-A generator $\Phi_\rho^{(C)}(x) := (1-\rho)x + \rho\logC(x)$ on $D_\infty(\logC)$ ($|\rho|_\infty \le 1$).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Strip-$1$ collapse; \ep{NULL}.)} Because $\Phi_\rho^{(C)}$ is a bijective $\Fq$-linear isometry, Carlitz Strip-$1$ collapses identically: $A_{1,\rho}^{(C)}(a, b) := (\Phi_\rho^{(C)})^{-1}(\Phi_\rho^{(C)}(a) + \Phi_\rho^{(C)}(b)) = a + b$.
+  \item \emph{(Single-rank interior Strip-$2$ transcendence.)} The Strip-$2$ operation $M_{1,\rho}^{(C)}(a,b) := (\Phi_\rho^{(C)})^{-1}(b\,\Phi_\rho^{(C)}(a))$ interpolates $ba$ ($\rho=0$) to $a^{\odot b}$ ($\rho=1$) with inverse $\rho_{\mathrm{eff}}^{(C)}(u;a,b) = \frac{u - ba}{(u-ba) - (\logC(u) - b\logC(a))}$. Whenever $a, b \in \kbar^\times$ ($a \in D_\infty(\logC)$) satisfy $ba \neq a^{\odot b}$, we have $M_{1,\rho}^{(C)}(a, b) \notin \kbar$ \emph{unconditionally for every algebraic interior rank} $\rho \in \kbar \setminus \{0, 1\}$ (strictly beating $\Cp$, where single-rank Strip-$2$ transcendence is open!).
+  \item \emph{(Unconditional $(r+1)$-fold algebraic independence of rank folds.)} For distinct monic irreducibles $Q, P_1, \dots, P_r \in A_+$ and $b_i \in \kbar^\times$ with $u_i = 1/Q \neq b_i/P_i$,
+  \begin{equation}\label{eq:carlitz-5d-indep}
+    \trdeg_{\kbar}\kbar\Bigl(\pitilde,\; \rho_{\mathrm{eff}}^{(C)}(u_1; 1/P_1, b_1),\; \dots,\; \rho_{\mathrm{eff}}^{(C)}(u_r; 1/P_r, b_r)\Bigr) = r + 1
+  \end{equation}
+  unconditionally (beating both $\C$ and $\Cp$, where even $\trdeg = 2$ for algebraic-input rank folds is open!).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(2) If $y_\rho = M_{1,\rho}^{(C)}(a,b) \in \kbar$, then $\logC(y_\rho) - b\logC(a) = \frac{\rho-1}{\rho}(y_\rho - ba) \in \kbar$; by Yu's inhomogeneous Submodule Theorem~\cite{yu1997}, both sides must vanish, forcing $y_\rho = ba$ and hence $ba = a^{\odot b}$, contradiction.
+(3) Since $\logC(1/P_i) \in \kbar(\logC(1/Q), \rho_i)$, we have
+\[
+  \kbar\bigl(\pitilde, \logC(1/Q), \logC(1/P_1), \dots, \logC(1/P_r)\bigr)
+  \;\subseteq\;
+  \kbar\bigl(\pitilde, \logC(1/Q), \rho_1, \dots, \rho_r\bigr),
+\]
+and the subfield has transcendence degree $r+2$ by \eqref{eq:carlitz-poles}.
+\end{proof}
+
+\subsection{The \texorpdfstring{$p$}{p}-Adic World \texorpdfstring{$\Cp$}{C\_p}: Heegner-9 \texorpdfstring{$\Lmsd$}{L\_p\^{}MSD}, Leopoldt \texorpdfstring{$L_p(1,\chi_D)$}{L\_p(1,chi\_D)}, and Pell--Wieferich \texorpdfstring{$p=13$}{p=13}}
+\label{subsec:padic-world}
+
+For an odd prime $p \ge 5$, set $e_p := \exp_p(p) \in 1 + p\Zp$ ($e_p \notin \Qbar$ by Mahler~\cite{mahler1932}). Then $e_p^{e_p} = \exp_p(p e_p)$ converges strictly in $1 + p\Zp$, though $e_p^{e_p} \notin \Qbar$ remains \ep{OPEN}. Because $\exp_p$ has no nonzero period, $\pi$ splits into three $p$-adic avatars: Avatar~A (Heegner-9 CM $\pi_p^{\mathrm{MSD}}(D) := \Lmsd(E_D, 1) \in K_D \setminus \Q$, Paper~14~\cite{louderback-paper14}), Avatar~B (Leopoldt $L_p(1, \chi_D) = (1 - \frac{\chi_D(p)}{p})\frac{2 h(D)\log_p(\varepsilon_D)}{\sqrt{D}} \in \Qp$ for real quadratic $D > 0$, since odd $L_p(s,\chi_{-4}) \equiv 0$ \cite{leopoldt1975}), and Avatar~C (Morita $\Gamma_p(\frac{1}{2})$, which is algebraic as $\Gamma_p(\frac{1}{2})^2 = (-1)^{(p+1)/2}$ \cite{morita1975,grosskoblitz1979}, and Fontaine's $t_p \in \BdR^+ \setminus \Cp$ \cite{fontaine1994}).
+
+\begin{theorem}[Heegner-9 $4$-of-$6$ transcendence and $7$-of-$9$ $(\pi_p^{\mathrm{MSD}})^{e_p}$ theorem; \ep{PROVED (unconditional)} + \ep{CITED}]
+\label{thm:padic-msd-7of9}
+For Avatar~A across all $9$ Heegner CM elliptic curves, the following hold unconditionally:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item For all $9$ Heegner CM curves $E_D$ and every ordinary good prime $p \ge 5$, all four of $e_p + \pi_p^{\mathrm{MSD}}(D)$, $e_p \pi_p^{\mathrm{MSD}}(D)$, $\log_p(\pi_p^{\mathrm{MSD}}(D))$, and $(\pi_p^{\mathrm{MSD}}(D))^{\pi_p^{\mathrm{MSD}}(D)}$ are unconditionally transcendental over $\Q$ (via Mahler~\cite{mahler1932,mahler1935}).
+  \item At every simultaneous $9$-Heegner split prime $p \ge 5$ (smallest $p_{\mathrm{all9}} = 15073$), the $9$ logarithms $\log_p(\pi_p^{\mathrm{MSD}}(D))$ are $\Q$-linearly independent (Paper~14~\cite{louderback-paper14}). Applying the $p$-adic Six Exponentials Theorem \cite{adams1966,lang1966} to $\{1, e_p\} \times \{\log_p(\pi_p^{\mathrm{MSD}}(D_j))\}_{j=1}^3$ forces at least one of every triple to be transcendental, proving unconditionally that \emph{at least $7$ of the $9$} values $\{(L_{15073}^{\mathrm{MSD}}(E_D, 1))^{e_{15073}}\}$ are transcendental over $\Q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Leopoldt $L_p(1,\chi_D)$, Pell--Wieferich $p=13$, and inert-prime Gelfond--Schneider disjunction; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:padic-leopoldt}
+Let $D > 0$ be a real quadratic fundamental discriminant with $h(D) = 1$ (e.g.\ $D \in \{5, 8\}$) and $p \ge 5$ with $p \nmid D$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $L_p(1,\chi_D) \notin \Qbar$ unconditionally \cite{mahler1932}, and $\{L_p(1,\chi_D)\}_D$ are $\Qbar$-linearly independent \cite{brumer1967}. Generically $v_p(L_p(1,\chi_D)) = 0$, except at Pell--Wieferich primes where $v_p(\log_p\varepsilon_D) \ge 2$; explicitly, for $D = 8$ ($\varepsilon_8 = 1+\sqrt{2}$), $p = 13$ is a Pell--Wieferich witness with $v_{13}(\log_{13}(1+\sqrt{2})) = 2$ and $v_{13}(L_{13}(1,\chi_8)) = 1$ ($L_{13}(1,\chi_8) \equiv 39 \pmod{13^2}$, cross-checked against $B_{156,\chi_8}$).
+  \item \emph{(Inert-prime Gelfond--Schneider disjunction.)} For every inert prime $p \ge 5$ ($\bigl(\frac{D}{p}\bigr) = -1$, including $p = 13$ for $D = 8$), at least one of $\{\log_p(L_p(1,\chi_D)),\; L_p(1,\chi_D)^{L_p(1,\chi_D)}\}$ is unconditionally transcendental over $\Q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(2), put $c_p = (1 + p^{-1})\frac{2}{\sqrt{D}} \in \sqrt{D}\Q^\times$, so $L_p(1,\chi_D)^{L_p(1,\chi_D)} = \varepsilon_D^\beta$ with $\beta := c_p \log_p(L_p(1,\chi_D))$. If $\log_p(L_p(1,\chi_D)) \in \Qbar$, then $\beta \in \Qbar$. Moreover $\beta \neq 0$ (since $L_p(1,\chi_D) \notin \Qbar$), and since $L_p(1,\chi_D) \in \Qp$ while $\sqrt{D} \notin \Qp$ (inert $p$), $\beta \in \sqrt{D}\Qp^\times$ cannot lie in $\Q^\times$. Thus $\beta \in \Qbar \setminus \Q$ with $v_p(\beta\log_p\varepsilon_D) \ge 1 > \frac{1}{p-1}$, so Mahler's $p$-adic Gelfond--Schneider theorem \cite{mahler1935} gives $\varepsilon_D^\beta \notin \Qbar$.
+\end{proof}
+
+\subsection{Master Rosetta Stone, Mirror Duality, and Universal Cross-World Walls}
+\label{subsec:rosetta-walls}
+
+Table~\ref{tab:rosetta-stone} synthesizes all three worlds side by side, exposing an exact structural mirror duality and two universal barriers.
+
+\begin{table}[ht]
+\centering
+\caption{The Three-World Transcendence Rosetta Stone ($\C$ vs.\ $\Cp$ vs.\ $\Cinf$; Section~\ref{sec:rosetta-stone}).}
+\label{tab:rosetta-stone}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Axis / Constant & Complex $\C$ & $p$-Adic $\Cp$ ($p \ge 5$) & Carlitz $\Cinf$ ($\Fq[T]$) \\
+\midrule
+Lindemann--Weierstrass & \textbf{PROVED} \cite{weierstrass1885} & \textbf{PROVED} \cite{mahler1932} & \ep{OPEN} (additive $\expC$) \\
+Baker (hom.\ / inhom.) & \textbf{PROVED} both \cite{baker1966} & Hom.\ \cite{brumer1967}; inhom.\ \ep{OPEN} & \textbf{PROVED} both \cite{yu1997} \\
+Full $\AIL$ & \ep{OPEN} & \ep{OPEN} & \textbf{PROVED} \cite{papanikolas2008} \\
+Period + log pair & $\{\pi, \ln 2\}$ \ep{OPEN} & Lin.\ indep.\ \cite{brumer1967}; alg.\ \ep{OPEN} & $\trdeg(\pitilde, \zetaC(1))=2$ ($q\ge 3$); $q=2$ \ep{NULL} \\
+$e+\pi,\; e\pi$ & \ep{OPEN} (disj.\ proved) & A: \textbf{PROVED}; B: \ep{OPEN} & $e_C,\pitilde$: \ep{OPEN}; $\pitilde,\zetaC(1)$: \textbf{PROVED} \\
+$\ln\pi$ & \ep{OPEN} & A: \textbf{PROVED}; B: \ep{OPEN} & $\logC(\pitilde)$ \ep{NULL}; $\logC(\pibar)$ \ep{OPEN} \\
+$e^e$ & \ep{OPEN} & \ep{OPEN} ($e_p^{e_p} \in 1+p\Zp$) & \ep{OPEN} ($e_C^{\odot e_C} = \expC(e_C)$) \\
+$\pi^e$ & \ep{OPEN} & A: $\ge 7/9$ at $15073$; B: \ep{OPEN} & \ep{OPEN} ($\pibar^{\odot e_C}$) \\
+$\pi^\pi$ & \ep{OPEN} & A: \textbf{PROVED} (all $9$); B: \ep{OPEN} & \ep{OPEN} ($\pibar^{\odot \pitilde}$) \\
+$\{\log\pi, \pi^\pi\}$ disj. & \textbf{PROVED} (GS) & \textbf{PROVED} (inert $p$, Thm.~\ref{thm:padic-leopoldt}) & \textbf{PROVED} ($q \ge 3$, Thm.~\ref{thm:carlitz-motives}) \\
+$\Mfive$ Strip-$1$ (alg.) & \textbf{PROVED} (HL) & \textbf{PROVED} \cite{mahler1932} & \ep{NULL} ($A_{1,\rho}^{(C)} = a+b$) \\
+$\Mfive$ Strip-$2$ (alg.) & Single rk \textbf{PROVED}; multi \ep{OPEN} & Single \ep{OPEN}; $2$-rk disj.\ \textbf{PROVED} & Single \textbf{PROVED} + $(r+1)$-indep.\ \textbf{PROVED} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{theorem}[Mirror duality and the two Universal Cross-World Walls; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{OPEN}]
+\label{thm:cross-world-walls}
+Comparing $\C$, $\Cp$, and $\Cinf$ isolates three universal structural laws:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Mirror duality.)} In $\C$ and $\Cp$, multiplicativity of $\exp$ linearizes monomials and delivers Lindemann--Weierstrass while leaving $\AIL$ open; in $\Cinf$, additivity of $\expC$ breaks Lindemann--Weierstrass and collapses Strip-$1$, while Frobenius $t$-motives \cite{abp2004,papanikolas2008} deliver full $\AIL$ and $(r+1)$-fold Strip-$2$ rank independence.
+  \item \emph{(Universal $3$-world $\{\log\pi_*, \pi_*^{\pi_*}\}$ disjunction.)} In all three worlds, intrinsic Galois or valuation obstructions ($i\R^\times \cap \Q = \emptyset$, $\sqrt{D}\Qp^\times \cap \Q = \emptyset$, $v_\infty = -\frac{1}{q-1} \notin \Z$) force at least one of $\{\log\pi_*, \pi_*^{\pi_*}\}$ to be transcendental unconditionally.
+  \item \emph{(Two Universal Cross-World Walls; \ep{OPEN} in $\C$, $\Cp$, and $\Cinf$ simultaneously.)} Even with Papanikolas's full $t$-motivic Galois machine in $\Cinf$ and Mahler--Brumer--MSD theory in $\Cp$, \emph{Wall~I} (non-motivic $\exp(1)$-vs.-period independence: $\trdeg(e,\pi)=2$, $\trdeg(e_p, L_p(1,\chi_D))=2$, $\trdeg(e_C, \pitilde)=2$) and \emph{Wall~II} (height-$2$ nested exponentials and transcendental-base self-powers: $e^e, e_p^{e_p}, e_C^{\odot e_C}$ and $\pi^\pi, L_p^{L_p}, \pibar^{\odot \pitilde}$) remain universally open across all three worlds.
+\end{enumerate}
+\end{theorem}

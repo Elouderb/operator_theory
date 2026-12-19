@@ -1,12 +1,15 @@
-% Sources: checkpoint sec.0 (2026-08-25 additions), sec.2, sec.5-sec.9, sec.12-sec.14,
-% sec.22.1, sec.91-sec.93, sec.111; review_2026-08-25.md; literature/deformed_arithmetic_prior_art.md sec.4;
-% theorems/characterization.md sec.0; theorems/no_go.md sec.0, sec.8; lean/STATUS.md.
+% Sources: checkpoint sec.0, sec.2, sec.5-sec.9, sec.12-sec.14, sec.22.1, sec.111;
+% literature/deformed_arithmetic_prior_art.md sec.4; theorems/characterization.md sec.0;
+% ROUND5_FINDINGS.md sec.2 & Round 6; theorems/third_strip.md; theorems/third_strip_order.md;
+% theorems/higher_strip_locus.md; theorems/tetration_derivatives.md Part C;
+% theorems/pentation_concavity.md; lean/STATUS.md.
 \section{Introduction}\label{sec:intro}
 
 \subsection{Two conditional Cauchy equations}
 
-Write $H_1(a,b) = a+b$, $H_2(a,b) = ab$, $H_3(a,b) = a^b$ and $H_4(a,b) = {}^{b}a$ for the first
-four members of the hyperoperation hierarchy, tied together by the Goodstein recursion
+Write $H_1(a,b) = a+b$, $H_2(a,b) = ab$, $H_3(a,b) = a^b$, $H_4(a,b) = {}^{b}a$, and
+$H_5(a,b) = a\,[5]\,b$ for the first five members of the hyperoperation hierarchy, tied together
+by the Goodstein recursion
 \begin{equation}\label{eq:goodstein}
   H_{r+1}(a,b+1) = H_r\bigl(a, H_{r+1}(a,b)\bigr),
 \end{equation}
@@ -17,9 +20,10 @@ extension is a choice, and the choices are abundant. A construction is only as i
 principle that singles it out.
 
 One candidate principle is visible at the base point $a = b = 2$, where the hierarchy collapses,
-$2+2 = 2\cdot 2 = 2^{2} = {}^{2}2 = 4$. The collapse propagates. For $r \ge 2$ the initial value
-$H_{r+1}(a,1) = a$ turns \eqref{eq:goodstein} at $b = 1$ into $H_{r+1}(a,2) = H_r(a,a)$, so
-$H_r(2,2) = 4$ forces $H_{r+1}(2,2) = 4$; since $H_1(2,2) = H_2(2,2) = 4$ directly, induction gives
+$2+2 = 2\cdot 2 = 2^{2} = {}^{2}2 = 2\,[5]\,2 = 4$. The collapse propagates. For $r \ge 2$ the
+initial value $H_{r+1}(a,1) = a$ turns \eqref{eq:goodstein} at $b = 1$ into
+$H_{r+1}(a,2) = H_r(a,a)$, so $H_r(2,2) = 4$ forces $H_{r+1}(2,2) = 4$; since
+$H_1(2,2) = H_2(2,2) = 4$ directly, induction gives
 \begin{equation}\label{eq:invariant}
   2\,[n]\,2 = 4 \qquad \text{for every integer } n \ge 1 .
 \end{equation}
@@ -48,8 +52,8 @@ when
     \tag{F2}\label{eq:F2}
 \end{align}
 The point $(2,2)$ lies on both loci, so \eqref{eq:F1} and \eqref{eq:F2} are exactly the demand
-\eqref{eq:invariant}, made along whole curves rather than at one point. Our main result is that
-they answer the question above: a generator real-analytic on $\Rpos$ satisfying both lies in
+\eqref{eq:invariant}, made along whole curves rather than at one point. Our first main result is
+that they answer the question above: a generator real-analytic on $\Rpos$ satisfying both lies in
 $\operatorname{span}\{x,\ln x\}$ (Theorem~\ref{thm:char}), whereas either equation alone determines
 nothing.
 
@@ -60,7 +64,8 @@ equations on restricted domains \cite{kuczma1978} and Dhombres and Ger's work on
 equations \cite{dhombresger1978}. The behaviour of Theorem~\ref{thm:cinf-fails} --- the curve
 carries a well-founded recursion, which leaves the values on a whole interval free --- is the
 free-choice phenomenon familiar in that tradition. What is specific here is the interaction of two
-such equations on two different curves.
+such equations on two different curves, and the hyperoperation ladder --- from rank~$0$ through
+pentation --- that grows out of the resulting pencil.
 
 \subsection{Continuous-rank families on record}
 
@@ -76,9 +81,9 @@ Tsallis \cite{tsallis1988}, Nivanen, Le M{\'e}haut{\'e} and Wang \cite{nivanen20
 \cite{borges2004}, Kaniadakis \cite{kaniadakis2002} and Naudts \cite{naudts2002,naudts2011}.
 Section~\ref{sec:comparison} compares them with the family below on computed grounds.
 
-\subsection{Construction A and the results}
+\subsection{Construction A and the ladder from rank~$0$ to pentation}
 
-All of the paper takes place on $\Rpos$. Set
+On $\Rpos$, set
 \begin{equation}\label{eq:phiq}
   \Phiq(x) = (1-q)x + q\ln x, \qquad q \in [0,1], \quad x > 0,
 \end{equation}
@@ -86,52 +91,67 @@ so that $\Phi_0 = \mathrm{id}$ and $\Phi_1 = \ln$, and define
 \begin{equation}\label{eq:AqMq}
   \Aq = A_{\Phiq}, \qquad \Mq = M_{\Phiq},
 \end{equation}
-at ranks $1+q$ and $2+q$; iterating $\Mq(a,\cdot)$ gives a third-strip operation $\Tq$ at rank
-$3+q$. We call \eqref{eq:phiq}--\eqref{eq:AqMq} \emph{Construction A}. The results are these.
+at ranks $1+q$ and $2+q$. We call \eqref{eq:phiq}--\eqref{eq:AqMq} \emph{Construction A}. This
+paper develops the characterization of Construction~A and extends it downward to rank~$0$ and
+upward through deformed tetration and pentation. The results are these.
 
 \emph{Closed forms and the invariant} (Theorem~\ref{thm:closedforms},
-Propositions~\ref{prop:identity} and \ref{prop:rankinverse}, Lemma~\ref{lem:degeneracy},
-Corollary~\ref{cor:twotwo}). With $\alq = (1-q)/q$ the generator and both operations invert
+Propositions~\ref{prop:identity}--\ref{prop:rankinverse}, Lemma~\ref{lem:degeneracy},
+Corollary~\ref{cor:twotwo}). With $\alq = (1-q)/q$, the generator and both operations invert
 through the Lambert $\W$ function; at the midpoint $A_{1/2}(a,b) = \W(ab\,e^{a+b})$, the identity
-element moves along $\eq = \W(\alq)/\alq$, through the omega constant at exactly $q = 1/2$, and
-the rank coordinate inverts rationally. Because $\Phiq$ is a linear combination of $x$ and
-$\ln x$, while \eqref{eq:F1} and \eqref{eq:F2} are affine in the generator, every $\Phiq$
-satisfies both; so $2\,[r]\,2 = 4$ for every real $r \in [1,4]$, and not only at $(2,2)$ but on
+element moves along $\eq = \W(\alq)/\alq \in (0,1)$, passing through the omega constant $\Om$ at
+$q = 1/2$, and the rank coordinate inverts rationally. Because $\Phiq$ is a linear combination of
+$x$ and $\ln x$, every $\Phiq$ satisfies \eqref{eq:F1} and \eqref{eq:F2}; so $2\,[r]\,2 = 4$ on
 the whole of $\lociA$ and $\lociB$.
 
-\emph{Characterization} (Theorem~\ref{thm:char}). Conversely, a generator real-analytic on $\Rpos$
-and satisfying \eqref{eq:F1} and \eqref{eq:F2} has the form $\Phi(x) = Ax + B\ln x$; a family with
-$\Phi_0 = \mathrm{id}$ and $\Phi_1 = \ln$ then lies in the pencil \eqref{eq:phiq}
-(Corollary~\ref{cor:constructionA-selected}). The invariant does select the construction ---
-provided one asks for it on two strips.
+\emph{Characterization and sharpness} (Theorems~\ref{thm:strip2}, \ref{thm:char},
+\ref{thm:cinf-fails} and \ref{thm:analytic-fails}, Corollary~\ref{cor:constructionA-selected}).
+Conversely, a generator real-analytic on $\Rpos$ satisfying \eqref{eq:F1} and \eqref{eq:F2} has
+the form $\Phi(x) = Ax + B\ln x$, selecting the Construction-A pencil \eqref{eq:phiq}. One strip
+alone is not enough: \eqref{eq:F2} is solved completely and leaves a free function on
+$[e,\infty)$; \eqref{eq:F1} admits $C^\infty$ counterexamples and, under holomorphy on
+$\{\operatorname{Re}x > 1\}$, a solution space containing a subspace in linear bijection with
+$\ell^\infty$. The remaining case --- \eqref{eq:F1} alone under real-analyticity on all of $\Rpos$
+--- is open (Open Problem~\ref{openp:readingC}, Appendix~\ref{sec:app-readingc}).
 
-\emph{Sharpness} (Theorems~\ref{thm:strip2}, \ref{thm:cinf-fails} and \ref{thm:analytic-fails}).
-One strip is not enough. Equation \eqref{eq:F2} is solved outright, and its solution space is a
-free function's worth of data. For \eqref{eq:F1} with $C^\infty$ generators there is an explicit
-strictly increasing counterexample family; for generators real-analytic only on
-$\{\operatorname{Re}x > 1\}$, the whole region the locus and its image occupy, the solution space
-contains a subspace in linear bijection with $\ell^\infty$. The remaining case, one strip with
-real-analyticity on all of $\Rpos$, is open (Open Problem~\ref{openp:readingC},
-Appendix~\ref{sec:app-readingc}).
+\emph{Operation~$0$ and Strip~$0\to 1$} (Proposition~\ref{prop:rank0-obstructions},
+Theorems~\ref{thm:lse-forced} and~\ref{thm:strip01}). Below addition, no injective transport law
+iterates affinely to $+$, Goodstein's recursion forces $2\,[0]\,2 = 3$, and Rubtsov--Romerio
+zeration fails associativity. Among translation-iterated transport laws, the invariant
+$2\,[0]\,2 = 4$ uniquely forces log-sum-exp in base $\sqrt{2}$,
+$\operatorname{lse}_{h^*}(a,b) = h^*\ln(e^{a/h^*}+e^{b/h^*})$ with $h^* = 2/\ln 2$, whose
+exponential $x \mapsto (\sqrt{2})^x$ fixes both $2$ and $4$. Conjugating Construction~A by
+$e^{x/h^*}$ produces Strip~$0\to 1$ on all of $\R$, transferring both the degeneracy locus and
+Theorem~\ref{thm:char}, with $2\,[r]\,2 = 4$ extending down to $r \in [0,1]$.
 
-\emph{No-go} (Theorems~\ref{thm:stationary} and \ref{thm:nogo}). For a generator-strip rank curve
-whose junction paths admit a leading-order profile at $r = 2$, differentiability at multiplication
-forces the tangent there to vanish identically; a flow orbit is differentiable everywhere and,
-under an Osgood condition, stationary only at equilibria, while multiplication is not one. Hence no
-generator-strip architecture --- Construction A included --- is the orbit of a global rank flow.
-Both qualifications matter: Construction A in its raw parameter is not differentiable at $r = 2$ at
-all, and the smooth clock that repairs the kink is exactly what kills the tangent
-(Remark~\ref{rem:nogo-kink}); and the theorem rests not on smoothness but on
-the \emph{scalar-action axiom} $N(a,b+b') = A(N(a,b),N(a,b'))$ for the second-strip continuation,
-an explicit $1$-periodic wobble satisfying the recursion at every integer height giving a $C^1$
-rank curve with nonzero tangent (Proposition~\ref{prop:wobble-counterexample}).
+\emph{Strip~$3\to 4$: deformed tetration} (Theorems~\ref{thm:aplus}, \ref{thm:aminus},
+\ref{thm:kbm34}, \ref{thm:q-to-1}, \ref{thm:strip34-concave}, \ref{thm:strip34-no-order} and
+\ref{thm:strip34-signlaw}). Iterating $f_{q,a} = \Mq(a,\cdot)$ exhibits closed-form bifurcation
+curves $\aminus < \eq < 1 < \aplus$ deforming Euler's interval $[e^{-e}, e^{1/e}]$. On the
+attracting Regime~(A) ($\eq < a < \aplus$), Koenigs linearization defines the regular third strip
+$\Tq(a,h) = \psi^{-1}(\lambda^h\psi(1))$, which is uniquely selected by Koenigs-coordinate
+convexity on an interval of length $>1$, converges to Szekeres's regular tetration \cite{szekeres1958}
+at rate $O(1-q)$ as $q \to 1^-$, is strictly concave on its whole domain $(h_{\min},\infty)$ when
+$1 < a < \aplus$, and satisfies an exact sign law relative to $a^h$. In contrast to Koenigs
+coordinates, no finite-order eventual convexity axiom in the natural coordinate $\Tq$ or
+$\Phiq\circ\Tq$ selects $\Tq$ (including Szekeres tetration at $q = 1$).
 
-\emph{Selection of the axiom} (Theorem~\ref{thm:bohr-mollerup}). What excludes the wobble is a
-Bohr--Mollerup-type argument: convexity of $b \mapsto \Phi(N(a,b))$ on an interval of length
-greater than $1$ forces it to vanish, as log-convexity selects $\Gamma$ among interpolations of
-the factorial \cite{artin1964}; boundedness with a doubling law does the same
-(Theorem~\ref{thm:doubling}). Appendix~\ref{sec:bifurcation} records the fixed-point thresholds
-$\aplus$ and $\aminus$ of $x \mapsto \Mq(a,x)$, which deform $e^{1/e}$ and $e^{-e}$.
+\emph{Strip~$4\to 5$: deformed pentation} (Theorems~\ref{thm:pentation-fixedpoints},
+\ref{thm:pentation-sigmoid}, \ref{thm:koenigs-concave} and~\ref{thm:unique-inflection}). On
+$1 < a < \aplus$, the height map $g_a = \Tq(a,\cdot)$ extends real-analytically across $h_{\min}$
+with exactly two hyperbolic fixed points $p_0 < p_1$, yielding the regular fourth strip
+$T^{(4)}_q(a,y) = \psi_5^{-1}(\lambda_5^y\psi_5(1))$ (deformed pentation) on all of $\R$ with
+bounded range $(p_0, p_1)$, selected by the same Koenigs--Bohr--Mollerup principle. Because a
+strictly increasing function on $\R$ bounded below cannot be concave, $T^{(4)}_q(a,\cdot)$ is
+never concave --- even though $\psi_5$ itself is strictly concave. Using the log-convexity of
+$g_a'$ and $\psi_5'$, we prove that $T^{(4)}_q(a,\cdot)$ is a strictly increasing sigmoid with a
+\emph{unique} inflection point $y^* \in \R$.
+
+\emph{Companion paper.} The structural obstruction to smooth rank flows across multiplication
+($r = 2$) --- showing that differentiability at $r = 2$ forces the tangent to vanish under the
+scalar-action axiom, while an explicit $1$-periodic wobble bypasses the obstruction --- together
+with the Bohr--Mollerup selection theory for the second strip and the deformed factorial
+$\mathfrak{F}_q$ are developed in the companion paper \cite{louderback-paper2}.
 
 \subsection{What is not new}
 
@@ -141,44 +161,47 @@ $f^{-1}(f(a)+f(b))$ is classical; deformed-logarithm arithmetic is fully develop
 Construction A is an un-normalized Naudts $\varphi$-logarithm; exact interpolation of $+$ and
 $\times$ is already achieved by exponential iteration; a moving identity is forced rather than
 discovered; that one parameter drives two strips is a tautology; that $2\,[r]\,2 = 4$ is a
-reasonable demand is Crespo and Mont{\'a}ns' Condition~11 \cite{crespo2016}; and Lambert $\W$ is
-long established in the study of exponential towers. What remains, and what this paper claims, is
+reasonable demand is Crespo and Mont{\'a}ns' Condition~11 \cite{crespo2016}; Lambert $\W$ is
+long established in the study of exponential towers; and Koenigs--Schr\"oder linearization is
+classical \cite{koenigs1884,szekeres1958,milnor2006}. What remains, and what this paper claims, is
 narrower: the \emph{linear} generator path and the constant that takes it outside Naudts'
 normalization; the closed forms and the rational rank inverse that linearity buys; locus
-preservation as a \emph{theorem} rather than an axiom; and the two structural theorems, each with
-its hypotheses, its sharpness statements and its open case.
+preservation as a \emph{theorem} and selection principle; the base-$\sqrt{2}$ characterization of
+rank~$0$; and the dynamical, concavity, no-finite-order, sign-law, and unique-inflection theorems
+for the third and fourth strips.
 
 \subsection{Domain, and what is not recovered}
 
-Construction A lives on $\Rpos$ and nowhere else, and the additive endpoint is singular in a
-structural rather than a numerical sense. For $q > 0$ the generator $\Phiq$ maps $\Rpos$
-\emph{onto} $\R$, so $(\Rpos, \Aq)$ is a group isomorphic to $(\R,+)$ with identity $\eq > 0$
-inside the domain; at $q = 0$ the generator is the identity, its image is $\Rpos$, and $(\Rpos,+)$
-is only a semigroup, the identity having left the domain. Thus $\Aq \to a+b$ pointwise and
-uniformly on compacta, but the algebraic structure jumps at $q = 0$. \textbf{Addition on all of
-$\R$ --- negatives and zero --- is never recovered, at any $q$.} Every statement about
-``interpolating addition'' below means interpolating its restriction to the positive reals. A
-second caution: the raw parameter $q$ is a badly non-uniform clock. The value $\Aq(3,5)$ is $8.15$, $8.39$, $8.80$ and $9.73$ at $q = 0.2,0.4,0.6,0.8$, reaching
-$14.9$ only at $q = 0.999$. The reason is that the operation is governed not by $q$ but by
-$\alq = (1-q)/q$, which runs from $\infty$ to $0$ across the strip and is still $1/4$ at
-$q = 0.8$: almost all of the passage from $a+b$ to $ab$ happens in the last few percent of $q$.
-We therefore never identify $q$ with rank position, and reserve the symbol $r$ for rank.
+Construction A on Strips~$1\to 2$ and $2\to 3$ lives on $\Rpos$ and nowhere else, and the additive
+endpoint is singular in a structural rather than a numerical sense. For $q > 0$ the generator
+$\Phiq$ maps $\Rpos$ \emph{onto} $\R$, so $(\Rpos, \Aq)$ is a group isomorphic to $(\R,+)$ with
+identity $\eq \in (0,1)$ inside the domain; at $q = 0$ the generator is the identity, its image is
+$\Rpos$, and $(\Rpos,+)$ is only a semigroup, the identity having left the domain. Thus
+$\Aq \to a+b$ pointwise and uniformly on compacta, but the algebraic structure jumps at $q = 0$.
+(By contrast, Strip~$0\to 1$ lives on all of $\R$, since $e^{x/h^*} \in \Rpos$ for every $x\in\R$.)
+\textbf{Addition on all of $\R$ is never recovered on Strip~$1\to 2$, at any $q$.} A second
+caution: the raw parameter $q$ is a badly non-uniform clock. The value $\Aq(3,5)$ is $8.15$,
+$8.39$, $8.80$ and $9.73$ at $q = 0.2,0.4,0.6,0.8$, reaching $14.9$ only at $q = 0.999$, because
+the operation is governed by $\alq = (1-q)/q$, which runs from $\infty$ to $0$. We therefore never
+identify $q$ with rank position, and reserve the symbol $r$ for rank.
 
 \subsection{Plan of the paper, and formal verification}
 
-Section~\ref{sec:prelim} defines Construction A and proves the closed forms, the moving identity,
-the rank inverse, the degeneracy lemma and the invariant; it ends with a table of notation.
-Section~\ref{sec:char} solves \eqref{eq:F2}, proves the characterization theorem and establishes
-the sharpness of its hypotheses; Section~\ref{sec:nogo} proves the stationarity and no-go theorems
-and isolates the scalar-action axiom; Section~\ref{sec:selection} proves the selection theorems
-that supply it. Sections~\ref{sec:comparison}--\ref{sec:open} give the comparison with existing
-deformed arithmetics, the formalization, and the open problems; the two appendices treat the
-fixed-point structure of the second strip and what is known about the one-strip problem.
+Section~\ref{sec:prelim} defines Construction~A and proves the closed forms, moving identity, rank
+inverse, degeneracy lemma, and invariant; it ends with a table of notation.
+Section~\ref{sec:char} solves \eqref{eq:F2}, proves the characterization theorem, and establishes
+the sharpness of its hypotheses. Section~\ref{sec:strip01} characterizes rank~$0$ as base-$\sqrt{2}$
+log-sum-exp and builds Strip~$0\to 1$. Section~\ref{sec:strip34} constructs and analyzes the
+third strip $\Tq$ (bifurcations, Koenigs selection, $q\to 1^-$ convergence, strict concavity,
+impossibility of natural-coordinate finite-order selection, and the sign law).
+Section~\ref{sec:strip45} constructs the fourth strip $T^{(4)}_q$, proves non-concavity and
+Koenigs concavity, and establishes uniqueness of the inflection point.
+Sections~\ref{sec:comparison}--\ref{sec:open} present the comparison with existing deformed
+arithmetics, the formal verification ledger, and open problems; Appendix~\ref{sec:app-readingc}
+records the parabolic-dynamics reduction of the open one-strip problem.
 
-The core of the paper is machine-checked. A Lean~4 development \cite{lean4} against Mathlib
-\cite{mathlib2020} constructs the principal Lambert $\W$ branch on $[0,\infty)$ from scratch and
-proves the closed forms, the operation-level identities, the degeneracy lemma with the invariant
-$2\,[r]\,2 = 4$, and the characterization and rank-flow no-go theorems in full; every declaration
-cited is \texttt{sorry}-free and depends only on Lean's three standard axioms.
-Section~\ref{sec:formal} gives the correspondence with the informal statements and records the two
-places where the formalization strengthens or corrects the informal hypotheses.
+The algebraic, characterization, rank-$0$, and order-theoretic cores of the paper are
+machine-checked in Lean~4 \cite{lean4} against Mathlib \cite{mathlib2020}, with every cited
+declaration \texttt{sorry}-free and depending only on Lean's three standard axioms.
+Section~\ref{sec:formal} gives the exact declaration-by-declaration correspondence and explicitly
+separates what is formalized in Lean from the analytic proofs carried out in the text.

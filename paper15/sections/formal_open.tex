@@ -1,0 +1,100 @@
+% ============================================================================
+% Section 9 (Part II): Lean 4 Formalization, Verification Audit, and Open Problems
+% Sources: lean/Hyperops/Groups/FrontierTranscendence5D.lean (77 public thms)
+%          8 verification scripts (294/294 checks PASS)
+% ============================================================================
+
+\section{Lean~4 Formalization, Verification Audit, and Consolidated Open Problems}
+\label{sec:formal-open}
+
+\subsection{Machine-Checked Lean~4 Ledger (\texorpdfstring{\code{FrontierTranscendence5D.lean}}{FrontierTranscendence5D.lean})}
+\label{subsec:lean-ledger-15}
+
+The algebraic, analytic, KKT, 5D fold, Schanuel-separation, Carlitz-valuation, differential-algebraic, and odd-factorial foundations of Paper~15 are formally verified in Lean~4 / Mathlib inside \code{lean/Hyperops/Groups/FrontierTranscendence5D.lean} ($1{,}204$ lines; $77$ public \code{theorem}s plus $3$ private helpers $= 80$ theorems total, together with $15$ public \code{def}/\code{structure} declarations $= 95$ declarations; $0$ \code{sorry}s; unified \code{lake build} across $8{,}786$ jobs relying strictly on the three standard axioms \code{[propext, Classical.choice, Quot.sound]}). Table~\ref{tab:lean-ledger-15} indexes all $77$ public theorems verbatim across Parts~1--5 of the module.
+
+\begin{table}[ht]
+\centering
+\caption{Verbatim index of all $77$ public machine-checked Lean~4 theorems in \code{FrontierTranscendence5D.lean} (0 \code{sorry}s; standard axioms only).}
+\label{tab:lean-ledger-15}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}clp{9.2cm}@{}}
+\toprule
+Part & Count & Verbatim Public Theorem Names in \code{FrontierTranscendence5D.lean} \\
+\midrule
+1 & $19$ &
+  \lean{thetaMax\_nesterenko}, \lean{thetaMax\_systemI\_pi\_pi}, \lean{thetaMax\_systemII\_pi\_pi}, \lean{thetaMax\_ramanujan\_log\_q0}, \lean{thetaMax\_2pt\_ramanujan}, \lean{thetaMax\_entire\_E1a}, \lean{thetaMax\_entire\_E1b\_critical}, \lean{thetaMax\_pie\_over\_branch}, \lean{thetaMax\_E2a\_2e\_and\_pie}, \lean{targetSpec\_nonsing\_iff}, \lean{targetSpec\_sing\_iff}, \lean{thetaMaxOver\_lt\_one}, \lean{thetaMaxSing\_eq\_half\_of\_eq}, \lean{thetaMaxOver\_gt\_sing\_of\_over}, \lean{siegel\_theta\_formula}, \lean{siegel\_theta\_lt\_five\_sevenths}, \lean{siegel\_theta\_strictMono}, \lean{siegel\_theta\_g2}, \lean{siegel\_theta\_g3}. \\
+\midrule
+2 & $10$ &
+  \lean{amgm\_zero\_height\_duality}, \lean{amgm\_zero\_height\_duality\_eq\_iff}, \lean{mixed\_EG\_aniso\_ridge\_bound}, \lean{supergolden\_poly}, \lean{supergolden\_inv\_eq}, \lean{supergolden\_sq\_inv\_eq}, \lean{supergolden\_bounds}, \lean{supergolden\_unique}, \lean{supergolden\_kkt\_log\_eq}, \lean{supergolden\_malmsten\_ceiling\_lt\_one}. \\
+\midrule
+3 & $13$ &
+  \lean{h1\_symm\_at\_a}, \lean{h2\_symm\_at\_a}, \lean{h2\_eb\_at\_e}, \lean{R2\_eb\_at\_e}, \lean{R1\_ee\_at\_e}, \lean{unique\_symm\_strip1\_fixed\_point\_e}, \lean{unique\_symm\_strip2\_fixed\_point\_e\_of\_ne\_one}, \lean{unique\_symm\_two\_strip\_fixed\_point\_e}, \lean{R1\_ee\_at\_e\_pow\_e}, \lean{R2\_ee\_at\_tet3\_e}, \lean{kappa\_e\_eq\_iff}, \lean{kappa\_e\_eq}, \lean{strip1\_comm}. \\
+\midrule
+4 & $11$ &
+  \lean{vieta\_alg\_of\_sum\_prod\_alg}, \lean{not\_both\_alg\_sum\_prod}, \lean{not\_alg\_add\_of\_transcendental\_alg}, \lean{not\_alg\_mul\_of\_transcendental\_alg}, \lean{schanuel\_satisfies\_mono}, \lean{minimal\_drop\_satisfies\_prev}, \lean{minimal\_drop\_violates\_full}, \lean{sch2\_minimal\_drop}, \lean{sch3\_minimal\_drop}, \lean{sch4\_minimal\_drop}, \lean{sch\_threshold\_strict\_separation}. \\
+\midrule
+5 & $24$ &
+  \lean{carlitz\_pi\_val\_int\_iff}, \lean{carlitz\_pi\_val\_not\_int\_of\_ge\_three}, \lean{carlitz\_pi\_val\_rat\_not\_int}, \lean{carlitz\_pi\_val\_rat\_q2}, \lean{carlitz\_val\_separation\_of\_ge\_three}, \lean{ideal\_span\_singleton\_deriv\_invariant}, \lean{ideal\_span\_pair\_deriv\_invariant}, \lean{derivE1a\_generators}, \lean{derivE1a\_invariant\_u}, \lean{derivE1a\_invariant\_v}, \lean{derivE1a\_invariant\_u\_v\_sub\_c}, \lean{derivSelfPower\_generators}, \lean{derivSelfPower\_invariant\_x}, \lean{derivSelfPower\_invariant\_y}, \lean{derivSelfPower\_invariant\_x\_y\_sub\_c}, \lean{two\_pow\_mul\_oddPart}, \lean{oddPart\_dvd}, \lean{oddPart\_odd}, \lean{oddPart\_mul}, \lean{oddPart\_dvd\_oddPart\_of\_dvd}, \lean{odd\_fact\_dvd\_mul}, \lean{odd\_dvd\_oddPart\_factorial\_of\_le}, \lean{two\_factorization\_factorial\_le}, \lean{factorial\_dvd\_two\_pow\_mul\_oddPart}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\sloppy
+The $15$ supporting public definitions and structures in \code{FrontierTranscendence5D.lean} are \lean{thetaMaxNonSing}, \lean{thetaMaxSing}, \lean{thetaMaxOver}, \lean{siegelDim}, \lean{siegelVars}, \lean{IsSupergolden}, \lean{SchanuelTupleModel} (with dot-methods \lean{SchanuelTupleModel.predim}, \lean{SchanuelTupleModel.SatisfiesSch}, and \lean{SchanuelTupleModel.IsMinimalDrop}), \lean{sch2Model}, \lean{sch3ModelPiPi}, \lean{sch4ModelPiE}, \lean{oddPart}, and \lean{oddDoubleFact}.
+\par}
+
+\subsection{Deterministic Computational Verification Audit (\texorpdfstring{$294/294$}{294/294} Checks)}
+\label{subsec:verif-audit-15}
+
+Every computer-assisted claim, LP optimum, Hermite--Pad\'e perfection table, Carlitz Laurent expansion, $p$-adic LCM, and mod-$p$ $p$-curvature proof in Paper~15 is backed by eight deterministic Python scripts executed under a strict $4$-CPU-thread cap (Table~\ref{tab:verif-scripts-15}), passing $294/294$ checks with $0$ failures (combining with the $183/183$ checks of companion Paper~16~\cite{louderback-paper16} for $477/477$ total post-Paper-14 checks).
+
+\begin{table}[ht]
+\centering
+\caption{Deterministic verification scripts backing Paper~15 ($294/294$ checks PASS, $0$ failures).}
+\label{tab:verif-scripts-15}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccp{5.1cm}@{}}
+\toprule
+Verification Script & Sec. & Checks & Key Certified Objects \\
+\midrule
+\code{verify\_schanuel\_3point\_frontier\_5d.py} & \S\ref{sec:schanuel-3pt} & $33/33$ & $11$ profiles, $127$ $M$-ranks, $5$-step models, $220$-dps PSLQ \\
+\code{verify\_classical\_constants\_sch2\_m5\_atlas.py} & \S\ref{sec:classical-zoo} & $68/68$ & $3\times 3$ Pad\'e, $332$ $\pi^e$ ranks, $25$ models, $150$-dps PSLQ \\
+\code{verify\_height2\_zero\_estimate\_engine\_5d.py} & \S\ref{sec:height2-arch} & $33/33$ & $7$ integrals ($135$ dps), $19/19$ HP, $12$ HiGHS LPs \\
+\code{verify\_target\_spec\_archimedean\_epi\_lnpi.py} & \S\ref{sec:height2-arch} & $36/36$ & Mixed $E+G$ HP, Malmsten $2\ln\psi$, Siegel $\frac{5g+3}{7(g+1)}$ \\
+\code{verify\_entire\_height2\_ode\_lab\_ee\_pie.py} & \S\ref{sec:entire-ode} & $39/39$ & $70/70$ HP, $D_n(E)=\odd(n!)$, $14$ LPs, $2$-strip $(e,e)$ \\
+\code{verify\_carlitz\_padic\_rosetta\_stone\_5d.py} & \S\ref{sec:rosetta-stone} & $54/54$ & $\Fq((1/T))$ mod $T^{-42}$, $60$-digit $\Qp$, $p=13$, $15073$ \\
+\code{verify\_adelic\_bost\_slope\_transfer\_5d.py} & \S\ref{sec:adelic-bost} & $13/13$ & $\arctan(\frac{9}{11})$ Bost, $80/80$ $D_n(G)$, $5$ $p$-curvatures \\
+\code{verify\_group\_theory\_mvt\_synthesis\_5d.py} & \S\ref{sec:group-mvt} & $18/18$ & $105$-digit $w_{\mathrm{crit}}$, $15$ LPs, Pareto rank inversion \\
+\midrule
+\textbf{Total (Paper~15)} & \S\ref{sec:schanuel-3pt}--\S\ref{sec:group-mvt} & $\mathbf{294/294}$ & \textbf{All 8 scripts exit code 0 (Paper~16 adds $183/183$)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Consolidated Frontier Open Problems}
+\label{subsec:open-problems-15}
+
+\begin{openproblem}[Pinned $\Sch_3$ and $\Sch_4$ exponential isolation; \ep{OPEN}]
+\label{openp:sch-frontier}
+Establish the first unconditional pinned transcendental-coordinate $\Sch_3$ theorem $\AxSch(\pi)$ (or even $\AxIso(V_\alpha)$ for $\pi^\pi \notin \Qbar$, equivalently codimension-$1$ non-collapse of $Q_\pi$ in $\Dcal_3 \subset \Mfive$), or resolve $\SfourE$ to settle $e^{\pi^2} \notin \Qbar$ and the three $e\pi$-anchored pairs of Theorem~\ref{thm:21-pairs}.
+\end{openproblem}
+
+\begin{openproblem}[Crossing the Refined Target-Spec and critical line; \ep{OPEN}]
+\label{openp:target-spec-15}
+Construct a closed $r=1$ arithmetic differential system satisfying Refined Axioms (A1)--(A4) of Theorem~\ref{thm:refined-spec} --- in particular, suppressing $L_{\den}(D)$ below $o((\ln\ln D)^2)$ on an entire height-$2$ system for $e^e$, or realizing $> 28.5455\%$ LCM prime cancellation on prime-cancelled Malmsten--Binet linear forms for $\ln\pi$.
+\end{openproblem}
+
+\begin{openproblem}[Adelic global-relations transfer beyond $G$-functions; \ep{OPEN}]
+\label{openp:adelic-transfer}
+Formulate and prove a non-$G$ global-relations transfer principle ($\AxAdelic^{(1)}$ of Theorem~\ref{thm:adelic-transfer}) linking an Archimedean algebraic evaluation of a height-$2$ leaf (such as $E(w_1)$ or $G(w_\pi)$) to non-Archimedean evaluations at primes $p$ where $R_p(G) = p^{-\frac{p}{p^2-1}}$ strictly beats $R_p(e^z)$.
+\end{openproblem}
+
+\begin{openproblem}[Breaking the two Universal Cross-World Walls; \ep{OPEN}]
+\label{openp:rosetta-walls}
+Even in the Carlitz function field $\Cinf$ where full $\AIL$ holds via Papanikolas~\cite{papanikolas2008}, prove $\trdeg_k(e_C, \pitilde) = 2$ (Wall~I) or $e_C^{\odot e_C} = \expC(\expC(1)) \notin \kbar$ (Wall~II), establishing a prototype transcendence mechanism beyond classical and Anderson $t$-motives.
+\end{openproblem}
+
+For the positive counterpart to this barrier architecture --- including unbounded $\trdeg = \infty$ Mittag--Leffler $E$-function towers, sharpened polylogarithm Rodrigues thresholds ($q_0 = 7$ for $\Li_2$, $q_0 = 55$ for Catalan--Lerch $\Ti_2$, $q_0 = 552$ for $\Li_3$), unconditional transcendence of modular and elliptic 5D peaks, the full $S_5$ restoration and recalibration for Catalan's $G$ and $\zeta(5)$, and nine newly mined unconditional theorem families across Papers~1--14 --- we refer directly to companion Paper~16~\cite{louderback-paper16}.

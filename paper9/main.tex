@@ -1,0 +1,177 @@
+% !TEX program = pdflatex
+% !TEX encoding = ASCII
+%
+% Paper 9: Elliptic, Modular, p-Adic, Differential, and Transcendence
+% Structures on the 5D Master Space
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; do not redefine in section files) ----------
+% -- inherited from Papers 1-8 (house style) --
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fpbar}{\overline{\mathbb{F}}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Rnn}{\mathbb{R}_{\ge 0}}
+\newcommand{\Dbb}{\mathbb{D}}
+\newcommand{\Hbb}{\mathbb{H}}
+\newcommand{\Obb}{\mathbb{O}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Sbb}{\mathbb{S}}
+\newcommand{\Phiq}{\Phi_q}
+\newcommand{\Aq}{A_q}
+\newcommand{\Mq}{M_q}
+\newcommand{\Tq}{T_q}
+\newcommand{\alq}{\alpha}
+\newcommand{\W}{W}
+\newcommand{\Om}{\Omega}
+\newcommand{\eq}{e_q}
+\newcommand{\iq}{\iota_q}
+\newcommand{\lociA}{\mathcal{L}_1}
+\newcommand{\lociB}{\mathcal{L}_2}
+\newcommand{\loci}{\mathcal{L}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Enat}{E^{\natural}}
+\newcommand{\lociAell}{\mathcal{L}_1^{\mathrm{ell}}}
+\newcommand{\lociBell}{\mathcal{L}_2^{\mathrm{ell}}}
+\newcommand{\Phis}{\Phi_s}
+\newcommand{\Phisq}{\Phi_{s,q}}
+\newcommand{\As}{A_s}
+\newcommand{\Ms}{M_s}
+\newcommand{\emin}{e_{\min}}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+\newcommand{\affone}{\mathfrak{aff}(1)}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+% -- Paper 8 & Paper 9 geometric/modular/differential macros --
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Jcal}{\mathcal{J}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Vcal}{\mathcal{V}}
+\newcommand{\Zcal}{\mathcal{Z}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\CR}{\operatorname{CR}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\SSloc}{\mathrm{SS}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\Bern}{\mathrm{Bern}}
+\newcommand{\tcusp}{\tau_{\mathrm{cusp}}}
+\newcommand{\Tcusp}{T_{\mathrm{cusp}}}
+\newcommand{\qcusp}{q_{\mathrm{cusp}}}
+\newcommand{\pcusp}{p_{\mathrm{cusp}}}
+\newcommand{\Ccusp}{C_{\mathrm{cusp}}}
+\newcommand{\Mfive}{\mathcal{M}_5}
+\newcommand{\Msixmod}{\mathcal{M}_6^{\mathrm{mod}}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\begin{document}
+
+\title[Elliptic, modular, $p$-adic, differential, and transcendence structures]{Elliptic, Modular, \texorpdfstring{$p$}{p}-Adic, Differential, and Transcendence\\ Structures on the 5D Master Space}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+% MSC 2020:
+% Primary 39B22 (functional equations for real functions);
+% Secondary 11F11 (holomorphic modular forms), 11F33 (congruences for modular and p-adic modular forms),
+% 11J81 (transcendence proofs), 11J91 (transcendence theory of other special functions),
+% 11S31 (class field theory; p-adic formal groups), 14L05 (formal groups, p-divisible groups),
+% 17B66 (Lie algebras of vector fields), 33E05 (elliptic functions and integrals),
+% 34M35 (singularities, monodromy, Picard-Fuchs equations), 37J39 (relations of finite-dimensional
+% Hamiltonian and Lagrangian systems with topology, geometry and differential geometry),
+% 53D10 (contact manifolds), 68V20 (formalization of mathematics in theorem provers).
+\subjclass[2020]{Primary 39B22; Secondary 11F11, 11F33, 11J81, 11J91, 11S31, 14L05, 17B66, 33E05, 34M35, 37J39, 53D10, 68V20}
+\keywords{5D elliptic master space, 6D modular bundle, quasi-modular forms, Picard--Fuchs equations, logistic Belyi map, Hecke operators, $p$-adic formal groups, Morita $p$-adic Gamma function, Gross--Koblitz formula, Krichever--Novikov algebras, Virasoro central extension, finite-gap Lam\'e operators, $b$-Poisson geometry, 5D contact geometry, directional complex infinities, Hermite--Pad\'e approximation, Elliptic Ax--Schanuel, Nesterenko's theorem, Lean 4}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/intro}
+\input{sections/modular_pf}
+\input{sections/padic_unified}
+\input{sections/lie_differential}
+\input{sections/boundaries_infinities}
+\input{sections/transcendence_frontier}
+\input{sections/formal_open}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

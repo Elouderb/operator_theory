@@ -1,0 +1,215 @@
+% Section 4. Sources: ROUND5_FINDINGS.md sec. 2;
+% lean/Hyperops/Groups/RankZero.lean; lean/Hyperops/Groups/RankLadder.lean.
+\section{Operation 0 and the strip $0\to 1$}\label{sec:strip01}
+
+Before climbing above exponentiation, we ask what sits one rung \emph{below} addition.
+Two competing ideas appear in the literature: iterating a rank-$0$ operation via the Goodstein
+recursion \eqref{eq:goodstein} to recover addition, and conjugating addition downward by a
+logarithm as in Bennett's commutative hierarchy \cite{bennett1915}. They agree on the ranks
+$1$ and $2$, and split at rank~$0$. We show that no commutative-associative transport law
+iterates affinely to addition, that Goodstein's recursion and Rubtsov--Romerio zeration fail
+respectively the $2\,[0]\,2 = 4$ invariant and associativity, and that among translation-iterated
+transport laws the invariant $2\,[0]\,2 = 4$ uniquely selects log-sum-exp in base $\sqrt{2}$.
+Conjugating Strip~$1\to 2$ by $x \mapsto (\sqrt{2})^{x}$ then produces a canonical strip
+$0 \to 1$ inheriting both the pencil structure and Theorem~\ref{thm:char}.
+
+\subsection{Obstructions to rank-$0$ candidates}
+
+Write $A_\Psi(a,b) = \Psi^{-1}(\Psi(a)+\Psi(b))$ for the transport law of an injective generator
+$\Psi\colon\R\to\R$. Its $n$-fold iterate $a \mapsto A_\Psi^{\circ(n-1)}(a,a)$ is given in
+$\Psi$-coordinates by $\Psi \mapsto n\,\Psi(a)$. If $A_\Psi$ were to iterate via an affine shift
+to addition --- in particular via Goodstein's recursion \eqref{eq:goodstein} --- then
+$\Psi(a + c(n-1)) = n\,\Psi(a)$ would hold for all $a \in \R$ and $n \ge 1$. That is impossible.
+
+\begin{proposition}\label{prop:rank0-obstructions}
+% Lean: Hyperops.Groups.RankZero.no_transport_iterates_affinely,
+% goodstein_forces_diag, goodstein_two_zero_two, zer_not_assoc, zer_eq_log, zer_not_goodstein
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(No affine iteration of a transport law.)} There exist no injective function
+    $\Psi\colon\R\to\R$ and constant $c\in\R$ such that
+    $\Psi\bigl(a + c(n-1)\bigr) = n\,\Psi(a)$ for all $a\in\R$ and every integer $n\ge 1$.
+  \item \textup{(Goodstein recursion forces $2\,[0]\,2 = 3$.)} If $H_0\colon\N\times\N\to\N$
+    satisfies the Goodstein recursion $a + (n+1) = H_0(a, a+n)$ for all $a,n\in\N$, then
+    $H_0(a,a) = a+1$ for every $a\in\N$; in particular $H_0(2,2) = 3 \neq 4$.
+  \item \textup{(Zeration fails associativity and Goodstein recursion.)} The Rubtsov--Romerio
+    zeration on $\N$,
+    \[
+      \operatorname{zer}(a,b) =
+      \begin{cases}
+        a+2, & a=b,\\
+        \max(a,b)+1, & a\neq b,
+      \end{cases}
+    \]
+    is commutative, satisfies $\operatorname{zer}(2,2) = 4$ and
+    $\operatorname{zer}(a,b) = \lfloor \log_2(2^{a+1}+2^{b+1})\rfloor$, and fails both
+    associativity and Goodstein's recursion.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Suppose such $\Psi$ and $c$ exist. Taking $n=2$ gives $\Psi(a+c) = 2\Psi(a)$ for all $a$;
+applying this twice gives $\Psi(a+2c) = 4\Psi(a)$, whereas taking $n=4$ gives
+$\Psi(a+3c) = 4\Psi(a)$. Evaluating at $a=0$ and using injectivity yields $3c = 2c$, so $c = 0$.
+Then $\Psi(a) = 2\Psi(a)$ for all $a$, forcing $\Psi \equiv 0$ and contradicting injectivity.
+
+(ii) Setting $n = 0$ in $a + (n+1) = H_0(a, a+n)$ gives $H_0(a,a) = a+1$, hence $H_0(2,2) = 3$.
+
+(iii) Commutativity and $\operatorname{zer}(2,2) = 4$ are immediate. If $a = b$, then
+$2^{a+1}+2^{b+1} = 2^{a+2}$, whose integer base-$2$ logarithm is $a+2$; if $a < b$, then
+$2^{b+1} < 2^{a+1}+2^{b+1} < 2^{b+2}$, so the integer base-$2$ logarithm is $b+1 = \max(a,b)+1$,
+and symmetrically for $a > b$. Associativity fails at $(1,3,3)$:
+$\operatorname{zer}(\operatorname{zer}(1,3),3) = \operatorname{zer}(4,3) = 5$, while
+$\operatorname{zer}(1,\operatorname{zer}(3,3)) = \operatorname{zer}(1,5) = 6$. Goodstein's
+recursion fails by (ii), since $\operatorname{zer}(2,2) = 4 \neq 3$.
+\end{proof}
+
+\subsection{Log-sum-exp and the forced base $\sqrt{2}$}
+
+Proposition~\ref{prop:rank0-obstructions}(i) rules out an affine translation amount $c(n-1)$ for
+the continuous iterate of $A_\Psi$. Asking instead that the continuous iterate be a translation by
+\emph{some} function $f(b)$ of the count $b > 0$ uniquely forces log-sum-exp, and the invariant
+$2\,[0]\,2 = 4$ fixes its temperature.\footnote{The algebraic steps of
+Proposition~\ref{prop:rank0-obstructions} and Theorems~\ref{thm:lse-forced} and~\ref{thm:strip01}
+are formalized in \lean{Hyperops.Groups.RankZero} and \lean{Hyperops.Groups.RankLadder}; see
+Table~\ref{tab:lean} of Section~\ref{sec:formal}.}
+
+\begin{theorem}[Uniqueness of base-$\sqrt{2}$ log-sum-exp]\label{thm:lse-forced}
+% Lean: Hyperops.Groups.RankZero.iterShift_mul, psi_exp_of_log,
+% lse_diag, lse_hstar_diag, lse_hstar_two_two, expS_two, expS_four
+Let $\Psi\colon\R\to\R$ be injective and $f\colon\Rpos\to\R$ satisfy
+\begin{equation}\label{eq:rank0-shift}
+  \Psi\bigl(a + f(b)\bigr) = b\,\Psi(a) \qquad \text{for all } a\in\R,\ b > 0.
+\end{equation}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item Then $f(bc) = f(b) + f(c)$ for all $b,c > 0$.
+  \item If $f$ is continuous (or measurable, or monotone), then $f(b) = h\ln b$ for some
+    $h \in \R\setminus\{0\}$, and $\Psi(x) = \Psi(0)\,e^{x/h}$ with $\Psi(0) \neq 0$. The
+    induced transport law $A_\Psi$ is therefore the log-sum-exp operation at temperature $h$:
+    \begin{equation}\label{eq:lse}
+      \operatorname{lse}_h(a,b) := h\ln\!\bigl(e^{a/h} + e^{b/h}\bigr), \qquad a,b\in\R.
+    \end{equation}
+  \item For every $h \neq 0$ and $a\in\R$, $\operatorname{lse}_h(a,a) = a + h\ln 2$. Consequently
+    $\operatorname{lse}_h(2,2) = 4$ holds if and only if
+    \begin{equation}\label{eq:hstar}
+      h = h^* := \frac{2}{\ln 2},
+    \end{equation}
+    for which $e^{x/h^*} = (\sqrt{2})^{x}$,
+    $\operatorname{lse}_{h^*}(a,b) = \log_{\sqrt{2}}\!\bigl((\sqrt{2})^a + (\sqrt{2})^b\bigr)$,
+    and $\operatorname{lse}_{h^*}(a,a) = a+2$ for every $a\in\R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $b,c > 0$, \eqref{eq:rank0-shift} gives
+\[
+  \Psi\bigl(f(bc)\bigr) = (bc)\,\Psi(0) = c\bigl(b\,\Psi(0)\bigr)
+  = c\,\Psi\bigl(f(b)\bigr) = \Psi\bigl(f(b) + f(c)\bigr);
+\]
+injectivity of $\Psi$ yields $f(bc) = f(b) + f(c)$.
+
+(ii) By Cauchy's functional equation on $(\Rpos,\times) \cong (\R,+)$, any continuous (or
+measurable, or monotone) solution has the form $f(b) = h\ln b$ for some $h \in \R$. If $h = 0$,
+then \eqref{eq:rank0-shift} with $b = 2$ gives $\Psi(a) = 2\Psi(a)$, forcing $\Psi \equiv 0$,
+impossible. Thus $h \neq 0$. Setting $a = 0$ and $b = e^{x/h} > 0$ in \eqref{eq:rank0-shift} gives
+$\Psi(x) = \Psi(0)\,e^{x/h}$, and injectivity requires $\Psi(0) \neq 0$. Since scaling a generator
+by a nonzero constant leaves $A_\Psi$ unchanged,
+$A_\Psi(a,b) = h\ln(e^{a/h}+e^{b/h}) = \operatorname{lse}_h(a,b)$.
+
+(iii) Evaluating \eqref{eq:lse} on the diagonal gives
+$\operatorname{lse}_h(a,a) = h\ln(2e^{a/h}) = a + h\ln 2$. Setting $a = 2$ gives
+$\operatorname{lse}_h(2,2) = 4 \iff 2 + h\ln 2 = 4 \iff h = 2/\ln 2 = h^*$. Then
+$e^{1/h^*} = e^{(\ln 2)/2} = \sqrt{2}$, giving the base-$\sqrt{2}$ form and
+$\operatorname{lse}_{h^*}(a,a) = a+2$.
+\end{proof}
+
+Note that $\operatorname{max}(a,b) = \lim_{h \downarrow 0} \operatorname{lse}_h(a,b)$ is the
+tropical dequantization limit, which loses strict monotonicity and invertibility. At $h = h^*$,
+the conjugation map $E(x) := e^{x/h^*} = (\sqrt{2})^{x}$ and its inverse
+$E^{-1}(y) = h^*\ln y = \log_{\sqrt{2}} y$ fix both $2$ and $4$:
+\begin{equation}\label{eq:sqrt2-fixed}
+  E(2) = 2, \qquad E(4) = 4, \qquad E^{-1}(2) = 2, \qquad E^{-1}(4) = 4.
+\end{equation}
+Thus both steps of the base-$\sqrt{2}$ Bennett ladder \cite{bennett1915} --- conjugating an
+operation $H$ up by $E \circ H \circ (E^{-1}\times E^{-1})$ or down by
+$E^{-1}\circ H\circ(E\times E)$ --- preserve $H(2,2) = 4$; the down-step from $+$ is precisely
+$\operatorname{lse}_{h^*}$. Conjugation (Bennett) and iteration (Goodstein) therefore agree at
+ranks $1$ and $2$ and split at both ends: rank~$0$ ($\operatorname{lse}_{h^*}$ versus successor)
+and rank~$3$ ($a^{\log_{\sqrt{2}} b}$ versus $a^b$).
+
+\subsection{The strip $0\to 1$ as the conjugate of strip $1\to 2$}
+
+Set $E(x) = e^{x/h^*} = (\sqrt{2})^{x}$, a real-analytic increasing bijection $\R \to \Rpos$.
+Conjugating the Construction-A pencil $\Phiq$ of \eqref{eq:phiqdef} by $E$ defines the strip
+$0 \to 1$ generator on all of $\R$:
+\begin{equation}\label{eq:phi0}
+  \Phi_q^{(0)}(x) := \Phiq\bigl(E(x)\bigr) = (1-q)\,(\sqrt{2})^{x} + q\,\frac{\ln 2}{2}\,x,
+  \qquad q\in[0,1],\quad x\in\R,
+\end{equation}
+with induced transport law
+$A_q^{(0)}(a,b) := (\Phi_q^{(0)})^{-1}\bigl(\Phi_q^{(0)}(a)+\Phi_q^{(0)}(b)\bigr)
+= E^{-1}\bigl(\Aq(E(a),E(b))\bigr)$.
+
+\begin{theorem}[Strip $0\to 1$]\label{thm:strip01}
+% Lean: Hyperops.Groups.RankZero.strip01_degenerate, strip01_two_two_four;
+% Hyperops.Groups.RankLadder.pencil01_fix_two, pencil01_fix_four
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textup{(Endpoints and closed form.)} For every $q\in(0,1)$, $A_q^{(0)}$ is a commutative,
+    associative group law on all of $\R$ with
+    \begin{equation}\label{eq:A0-closed}
+      A_q^{(0)}(a,b)
+      = h^*\ln\!\left[\frac{1}{\alq}\,\W\!\Bigl(\alq\,e^{(a+b)/h^*}
+        \exp\!\bigl(\alq(e^{a/h^*}+e^{b/h^*})\bigr)\Bigr)\right],
+    \end{equation}
+    identity $e_q^{(0)} = h^*\ln\eq < 0$, and endpoints $A_0^{(0)} = \operatorname{lse}_{h^*}$
+    and $A_1^{(0)}(a,b) = a+b$ on $\R$.
+  \item \textup{(Degeneracy locus and $2\,[r]\,2 = 4$.)} Define the rank-$0\to 1$ degeneracy locus
+    \[
+      \mathcal{L}_0 := \{(a,b)\in\R^2 : \operatorname{lse}_{h^*}(a,b) = a+b\}
+      = \{(a,b)\in\R^2 : e^{a/h^*}+e^{b/h^*} = e^{(a+b)/h^*}\}.
+    \]
+    Then $A_q^{(0)}(a,b) = a+b$ for every $(a,b)\in\mathcal{L}_0$ and every $q\in[0,1]$. In
+    particular $(2,2)\in\mathcal{L}_0$, so $A_q^{(0)}(2,2) = 4$ for every $q\in[0,1]$, extending
+    Corollary~\ref{cor:twotwo} to all real ranks $r\in[0,4]$.
+  \item \textup{(Characterization transfer.)} Let $\Psi\colon\R\to\R$ be real-analytic. Suppose
+    $\Psi(a)+\Psi(b) = \Psi(a+b)$ for all $(a,b)\in\mathcal{L}_0$, and
+    $b\,\Psi(a) = \Psi(a + h^*\ln b)$ for all $(a,b)\in\R\times\Rpos$ with
+    $(E(a),b)\in\lociB$. Then $\Psi(x) = A\,(\sqrt{2})^x + B\,x$ for constants $A,B\in\R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $E\colon\R\to\Rpos$ is a real-analytic increasing bijection, $A_q^{(0)}$ is the
+conjugate of $\Aq$ by $E$. Substituting $E(a),E(b)$ into \eqref{eq:Aclosed} and applying $E^{-1}$
+gives \eqref{eq:A0-closed}; its identity is $E^{-1}(\eq) = h^*\ln\eq < 0$ (since $\eq \in (0,1)$
+by Proposition~\ref{prop:identity}). At $q = 0$, $\Phi_0^{(0)} = E$, giving
+$A_0^{(0)} = \operatorname{lse}_{h^*}$; at $q = 1$, $\Phi_1^{(0)}(x) = x/h^*$, giving
+$A_1^{(0)}(a,b) = a+b$.
+
+(ii) The map $(a,b)\mapsto(E(a),E(b))$ sends $\mathcal{L}_0$ bijectively onto $\lociA$, because
+$E(a)E(b) = E(a+b)$. By Lemma~\ref{lem:degeneracy}, $\Phiq(E(a))+\Phiq(E(b)) = \Phiq(E(a+b))$ on
+$\mathcal{L}_0$ for every $q\in[0,1]$, so $A_q^{(0)}(a,b) = a+b$ there. By \eqref{eq:sqrt2-fixed},
+$E(2)+E(2) = 4 = E(4)$, so $(2,2)\in\mathcal{L}_0$ and $A_q^{(0)}(2,2) = 4$.
+
+(iii) Set $\Phi := \Psi \circ E^{-1}\colon\Rpos\to\R$, which is real-analytic on $\Rpos$.
+Writing $u = E(a)$, $v = E(b)$, the first condition reads $\Phi(u)+\Phi(v) = \Phi(uv)$ for all
+$(u,v)\in\lociA$, i.e.\ \eqref{eq:F1}, and the second reads $b\,\Phi(u) = \Phi(ub)$ for all
+$(u,b)\in\lociB$, i.e.\ \eqref{eq:F2}. By Theorem~\ref{thm:char}, $\Phi(u) = Au + B_0\ln u$, so
+$\Psi(x) = \Phi(E(x)) = A(\sqrt{2})^x + B x$ with $B = B_0/h^*$.
+\end{proof}
+
+\begin{remark}[The base-$\sqrt{2}$ gauge and the junction at $r=1$]\label{rem:junction-r1}
+In the rescaled base-$\sqrt{2}$ gauge
+$G_q^{(0)}(x) = (1-q)(\sqrt{2})^x + qx$ (strip $0\to 1$) and
+$G_q^{(1)}(x) = (1-q)x + q\log_{\sqrt{2}} x$ (strip $1\to 2$), every generator fixes both $2$ and
+$4$ identically, $G_q^{(j)}(2) = 2$ and $G_q^{(j)}(4) = 4$, giving $2\,[r]\,2 = 4$ directly
+without re-normalizing across $r=1$. Because $(\sqrt{2})^x$, $x$, and $\log_{\sqrt{2}} x$ are
+linearly independent on $\Rpos$, the two linear spans $\operatorname{span}\{(\sqrt{2})^x, x\}$
+and $\operatorname{span}\{x, \log_{\sqrt{2}} x\}$ intersect only along $\operatorname{span}\{x\}$
+(\lean{RankLadder.span\_pair\_inter}), so the piecewise-pencil path has a kink at $r=1$ in the
+space of generators. Crucially, however, \emph{both} strips $0\to 1$ and $1\to 2$ are transport
+laws $A_\Psi$ in the same operational slot: unlike rank~$2$, where the switch from conjugated
+addition $A_\Phi$ to scalar action $M_\Phi$ creates the rank-flow no-go obstruction of
+\cite{louderback-paper2}, there is no associative-vs-scalar tangent obstruction at $r=1$.
+Note also that on $\mathcal{L}_0$ the defining equation $2^{-a/2}+2^{-b/2} = 1$ is the Kraft
+equality measured in half-bits ($h^* = 2/\ln 2$).
+\end{remark}

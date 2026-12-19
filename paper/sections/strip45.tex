@@ -1,0 +1,363 @@
+% Section 6. Sources: theorems/tetration_derivatives.md Part C;
+% theorems/pentation_concavity.md; ROUND5_FINDINGS.md Round 6 (Q7.1);
+% lean/Hyperops/Groups/Pentation.lean, Q71.lean, Q71Surface.lean.
+\section{The fourth strip $4\to 5$: deformed pentation}\label{sec:strip45}
+
+The Koenigs framework propagates one rank further. On the upper half of Regime~(A),
+$q \in (0,1]$ and $1 < a < \aplus$, the height map $g_a(x) := \Tq(a,x)$ of the third strip
+is strictly increasing and strictly concave (Theorem~\ref{thm:strip34-concave}). We show that
+$g_a$ extends one unit to the left across $h_{\min}$, admits exactly two hyperbolic fixed points
+$p_0 < p_1$, and therefore supports a regular fourth strip $T^{(4)}_q(a,y)$ (at rank $4+q$,
+deforming regular tetration toward regular pentation $a\,[5]\,y$ at $q=1$). In contrast to
+Strip~$3\to 4$, which is strictly concave on a half-line $(h_{\min},\infty)$, the fourth strip
+lives on all of $\R$ with bounded range $(p_0, p_1)$; consequently it cannot be concave, and is
+instead a strictly increasing sigmoid with a unique inflection point $y^* \in \R$.
+
+\subsection{The height map $g_a$ and its two fixed points}
+
+Throughout Section~\ref{sec:strip45}, fix $q \in (0,1]$ and $1 < a < \aplus$ (with
+$a_+(1) = e^{1/e}$ and $e_1 = 1$). Recall from Section~\ref{sec:strip34} that $f_{q,a}\colon\R\to\Rpos$
+is a real-analytic increasing bijection with exact inverse $f_{q,a}^{-1}(z) = \Phiq(z)/\Phiq(a)$
+on all of $\Rpos$ \eqref{eq:fqa-inv}, and that $\Tq(a,\cdot)\colon(h_{\min},\infty)\to(0,L)$ is
+real-analytic, strictly increasing, and strictly concave (Proposition~\ref{prop:strip34-domain}
+and Theorem~\ref{thm:strip34-concave}), with $h_{\min} = h_e - 1 \le -1$ (equality iff $q = 1$).
+
+% source: theorems/tetration_derivatives.md Lemma C.0, Lemma C.1
+\begin{lemma}[Analytic extension of the height map]\label{lem:height-map}
+Set $g_a(x) := \Tq(a,x)$ on $(h_{\min},\infty)$ and extend $g_a$ to
+$\mathfrak{D}_a := (h_{\min}-1, \infty)$ by
+\begin{equation}\label{eq:ga-ext}
+  g_a(x) := \frac{\Phiq\bigl(g_a(x+1)\bigr)}{\Phiq(a)} = f_{q,a}^{-1}\bigl(g_a(x+1)\bigr).
+\end{equation}
+Then $g_a$ is real-analytic, strictly increasing, and strictly concave on all of $\mathfrak{D}_a$,
+satisfies $g_a(x+1) = f_{q,a}(g_a(x))$ throughout $\mathfrak{D}_a$, and has
+\[
+  g_a(h_{\min}) = 0, \quad g_a(0) = 1, \quad g_a(1) = a, \quad
+  \lim_{x\downarrow h_{\min}-1} g_a(x) = -\infty, \quad \lim_{x\to+\infty} g_a(x) = L.
+\]
+\end{lemma}
+
+\begin{proof}
+On $(h_{\min},\infty)$, \eqref{eq:R3} gives $\Phiq(g_a(x+1)) = g_a(x)\Phiq(a)$, so
+\eqref{eq:ga-ext} agrees with $g_a$ on $(h_{\min},\infty)$. For $x \in (h_{\min}-1, h_{\min}]$,
+we have $g_a(x+1) \in (0, \eq] \subset \Rpos$, so the right-hand side of \eqref{eq:ga-ext} is
+real-analytic there and satisfies $f_{q,a}(g_a(x)) = g_a(x+1)$. Differentiating \eqref{eq:ga-ext}
+twice on $(h_{\min}-1, h_{\min}]$ yields
+\[
+  g_a'(x) = \frac{\Phiq'(g_a(x+1))\,g_a'(x+1)}{\Phiq(a)} > 0, \qquad
+  g_a''(x) = \frac{\Phiq''(g_a(x+1))\,g_a'(x+1)^2 + \Phiq'(g_a(x+1))\,g_a''(x+1)}{\Phiq(a)} < 0,
+\]
+using $\Phiq(a) > 0$, $\Phiq' > 0$, $\Phiq'' < 0$, and Theorem~\ref{thm:strip34-concave}. Since
+$g_a(h_e) = \eq$ and $\Phiq(\eq) = 0$, we obtain $g_a(h_{\min}) = 0$, and as
+$x \downarrow h_{\min}-1$ we have $g_a(x+1) \downarrow 0$, whence
+$\Phiq(g_a(x+1)) \to -\infty$.
+\end{proof}
+
+% source: theorems/tetration_derivatives.md Thm. C.2, Cor. C.2.1
+\begin{theorem}[Fixed-point structure of $g_a$]\label{thm:pentation-fixedpoints}
+Let $q \in (0,1]$ and $1 < a < \aplus$. The height map $g_a$ has exactly two fixed points in
+$\mathfrak{D}_a$,
+\[
+  p_0 \in (h_{\min}-1,\ h_{\min}) \qquad \text{and} \qquad p_1 \in (a,\ L),
+\]
+with $g_a(x) > x$ on $(p_0, p_1)$ and $g_a(x) < x$ on $\mathfrak{D}_a \setminus [p_0, p_1]$. Their
+multipliers satisfy
+\[
+  0 < \lambda_5 := g_a'(p_1) < 1 \quad (\text{attracting}), \qquad
+  \mu := g_a'(p_0) > 1 \quad (\text{repelling}),
+\]
+and the immediate attracting basin of $p_1$ is $J_5 = (p_0, \infty)$, which contains $1$ with
+$1 < a < p_1$. Moreover, $\lambda_5 = V_a(p_1) = (\ln\lambda)\,\psi(p_1)/\psi'(p_1)$, where
+$V_a$ is the third-strip flow field \eqref{eq:eta-V}.
+\end{theorem}
+
+\begin{proof}
+Set $\varphi(x) := g_a(x) - x$ on $\mathfrak{D}_a$; by Lemma~\ref{lem:height-map}, $\varphi$ is
+real-analytic and strictly concave. Its boundary and interior values satisfy
+$\varphi(x) \to -\infty$ as $x \downarrow h_{\min}-1$, $\varphi(h_{\min}) = -h_{\min} \ge 1 > 0$,
+$\varphi(a) = g_a(a) - g_a(1) > 0$ (as $g_a$ increases and $a > 1$), and
+$\varphi(x) < L - x \to -\infty$ as $x \to +\infty$. A strictly concave function negative at both
+ends and positive inside has exactly two zeros $p_0 < p_1$, is positive strictly between them and
+negative outside; the positive values at $h_{\min}$ and $a$ place $p_0 \in (h_{\min}-1, h_{\min})$
+and $p_1 > a$, while $p_1 = g_a(p_1) \in (0,L)$ gives $p_1 < L$.
+
+Since $\varphi'$ is strictly decreasing, $\varphi'(p_0) \ge 0 \ge \varphi'(p_1)$; equality at
+either zero would make it the global maximum of $\varphi$, forcing $\varphi \le 0$ everywhere and
+contradicting $\varphi(a) > 0$. Thus $\mu = 1 + \varphi'(p_0) > 1$ and
+$\lambda_5 = 1 + \varphi'(p_1) < 1$, while $\lambda_5 > 0$ by Lemma~\ref{lem:height-map}.
+Because $g_a$ is increasing with $g_a > \mathrm{id}$ on $(p_0, p_1)$ and $g_a < \mathrm{id}$ on
+$(p_1,\infty)$, every orbit in $(p_0,\infty)$ converges monotonically to $p_1$; for $x < p_0$,
+the orbit strictly decreases and leaves $\mathfrak{D}_a$ in finitely many steps (it cannot
+converge to $h_{\min}-1$ because $g_a(x) \to -\infty$ there). Hence $J_5 = (p_0,\infty)$. Finally,
+$p_1 \in (a,L)$ gives $\lambda_5 = g_a'(p_1) = V_a(g_a(p_1)) = V_a(p_1)$ by \eqref{eq:flow34}.
+\end{proof}
+
+\subsection{Koenigs construction of the fourth strip and selection}
+
+Since $g_a$ is real-analytic and strictly increasing on $J_5 = (p_0,\infty)$ with attracting
+fixed point $p_1 \in J_5$ of multiplier $\lambda_5 \in (0,1)$, Koenigs' linearization theorem
+\cite{koenigs1884,milnor2006} applies verbatim, supplying a unique real-analytic strictly
+increasing bijection $\psi_5\colon J_5 \to \psi_5(J_5)$ with $\psi_5' > 0$ satisfying
+\begin{equation}\label{eq:schroder45}
+  \psi_5\bigl(g_a(x)\bigr) = \lambda_5\,\psi_5(x), \qquad \psi_5(p_1) = 0, \qquad \psi_5'(p_1) = 1.
+\end{equation}
+For any $x \in (p_0, p_1)$, its backward iterates $g_a^{\circ(-n)}(x) \downarrow p_0$ satisfy
+$\psi_5(g_a^{\circ(-n)}(x)) = \lambda_5^{-n}\psi_5(x) \to -\infty$; at the upper end,
+$g_a(x) \uparrow L \in J_5$ as $x \to +\infty$ gives $\psi_5(x) = \lambda_5^{-1}\psi_5(g_a(x))
+\uparrow \lambda_5^{-1}\psi_5(L) < \infty$. Hence
+$\psi_5(J_5) = (-\infty, \lambda_5^{-1}\psi_5(L))$, and $\psi_5(1) < 0$ automatically since
+$1 < a < p_1$.
+
+% source: theorems/tetration_derivatives.md Def. C.4, Prop. C.4, Prop. C.5, Thm. C.7
+\begin{definition}[Regular deformed pentation]\label{def:strip45}
+For $q \in (0,1]$ and $1 < a < \aplus$, define the fourth-strip operation at rank $4+q$ by
+\begin{equation}\label{eq:T4-def}
+  T^{(4)}_q(a,y) := \psi_5^{-1}\bigl(\lambda_5^{\,y}\,\psi_5(1)\bigr), \qquad y \in \R.
+\end{equation}
+At $q = 1$, $T^{(4)}_1(a,y) = a\,[5]\,y$ is regular pentation on $1 < a < e^{1/e}$.
+\end{definition}
+
+\begin{proposition}[Properties and Koenigs--Bohr--Mollerup selection at rank $4+q$]\label{prop:strip45-props}
+Let $q \in (0,1]$ and $1 < a < \aplus$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item $T^{(4)}_q(a,\cdot)$ is a real-analytic, strictly increasing bijection
+    $\R \to (p_0, p_1)$, with $T^{(4)}_q(a,y) \uparrow p_1$ as $y \to +\infty$ and
+    $T^{(4)}_q(a,y) \downarrow p_0$ as $y \to -\infty$.
+  \item $T^{(4)}_q(a,\cdot)$ solves the strip-$4$ recursion
+    \begin{equation}\label{eq:R4}
+      S(y+1) = g_a\bigl(S(y)\bigr) = \Tq\bigl(a, S(y)\bigr), \qquad S(0) = 1,
+    \end{equation}
+    so $T^{(4)}_q(a,1) = a$, $T^{(4)}_q(a,2) = g_a(a) = \Tq(a,a)$, and
+    $T^{(4)}_q(a,n) = g_a^{\circ n}(1)$ for all $n \in \N_0$.
+  \item Writing $\eta_5 := \psi_5/\psi_5'$ and $V^{(5)} := (\ln\lambda_5)\,\eta_5$ on $J_5$,
+    $T^{(4)}_q(a,\cdot)$ is the autonomous flow of $V^{(5)}$:
+    \begin{equation}\label{eq:flow45}
+      \partial_y T^{(4)}_q(a,y) = V^{(5)}\bigl(T^{(4)}_q(a,y)\bigr) > 0, \qquad
+      \partial_y^2 T^{(4)}_q(a,y) = (\ln\lambda_5)^2\,(\eta_5\,\eta_5')\bigl(T^{(4)}_q(a,y)\bigr).
+    \end{equation}
+  \item \textup{(Selection.)} Let $I \subseteq \R$ be an interval with $I+1 \subseteq I$ and
+    $0 \in I$, and let $S\colon I \to J_5 \setminus \{p_1\}$ be any continuous solution of
+    \eqref{eq:R4}. Then $\psi_5(S(y)) = \lambda_5^{y} e^{p(y)} \psi_5(1)$ for a unique
+    $1$-periodic continuous $p\colon\R\to\R$ with $p(0) = 0$ (and conversely every such $p$
+    defines a solution on all of $\R$). If $y \mapsto \ln|\psi_5(S(y))|$ is convex or concave on
+    an interval of length $> 1$ (or on $[c,c+1]$ with endpoint differentiability), then $p \equiv 0$
+    and $S = T^{(4)}_q(a,\cdot)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Since $\psi_5(1) < 0$ and $\lambda_5 \in (0,1)$, the image
+$\{\lambda_5^{y}\psi_5(1) : y\in\R\} = (-\infty, 0)$ lies inside
+$\psi_5(J_5) = (-\infty, \lambda_5^{-1}\psi_5(L))$, and $\psi_5^{-1}$ maps $(-\infty,0)$
+increasingly onto $(p_0, p_1)$.
+(ii)--(iii) Identical to Proposition~\ref{prop:strip34-domain}(iv) and \eqref{eq:flow34}, with
+$(f_{q,a}, L, \lambda, \psi, J)$ replaced by $(g_a, p_1, \lambda_5, \psi_5, J_5)$.
+(iv) Identical to Theorem~\ref{thm:kbm34}: here $\psi_5(1) \neq 0$ holds automatically since
+$1 < a < p_1$, and $(-\infty,0) \subset \psi_5(J_5)$ makes the range proviso vacuous.
+\end{proof}
+
+\begin{remark}[{The fold $2\,[5]\,2 = 4$ and the domain/range trade}]\label{rem:strip45-trade}
+Since $C_q(2) = \alq + \ln 2 \ge \ln 2 > 1/e = C_q(\aplus)$, we have $\aplus < e^{1/e} < 2$ for
+every $q \in (0,1]$. Thus base $a = 2$ lies outside Regime~(A), and the identity
+$2\,[4+q]\,2 = 2\,[3+q]\,2 = 2\,[2+q]\,2 = 4$ holds at integer heights via the fold identity
+$a\,[n]\,2 = a\,[n-1]\,a$ and $\Phiq(4) = 2\Phiq(2)$ (\lean{Pentation.phi\_four\_eq\_two\_phi\_two}),
+not through the Koenigs map $T^{(4)}_q(2,\cdot)$. Notice also the structural trade across rank~$4$:
+Strip~$3\to 4$ has a bounded-below domain $(h_{\min},\infty)$ and exits $\Rpos$ at $h_{\min}$
+(with $\Tq(a,-1) = \Phiq(1)/\Phiq(a) = 0 \iff q = 1$, formalized in
+\lean{Pentation.rung\_four\_witness}), whereas Strip~$4\to 5$ has domain all of $\R$ and bounded
+range $(p_0, p_1)$, the singularity having become the repelling fixed point $p_0$ approached as
+$y \to -\infty$. For $\eq < a < 1$, $g_a$ is strictly decreasing with $\lambda_5 < 0$, which is
+the orientation-reversing analogue of Regime~(B) and lies outside the real-valued construction.
+\end{remark}
+
+\subsection{Non-concavity and concavity of the Koenigs function}
+
+The domain/range trade of Remark~\ref{rem:strip45-trade} immediately destroys global concavity at
+rank~$4$, while concavity of $g_a$ transfers directly to $\psi_5$.
+
+% source: theorems/pentation_concavity.md Thm. 2.1, Lemma 3.1, Prop. 3.2, Prop. 3.3, Cor. 3.4
+\begin{theorem}[Sigmoid structure of the fourth strip]\label{thm:pentation-sigmoid}
+Let $q \in (0,1]$ and $1 < a < \aplus$, and write $T(y) := T^{(4)}_q(a,y)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item $T$ is \emph{not} concave on $\R$: there exist points with $T''(y) > 0$.
+  \item $\lim_{x\downarrow p_0} V^{(5)}(x) = 0$, so $T'(y) \to 0$ as $y \to \pm\infty$, and $T'$
+    attains a global maximum at a finite inflection point.
+  \item Concavity propagates forward and convexity backward:
+    $T''(y) \le 0 \implies T''(y+1) < 0$ and $T''(y) \ge 0 \implies T''(y-1) > 0$. Moreover,
+    $y^* := \sup\{y \in \R : T''(y) \ge 0\}$ is finite, with $T''(y^*) = 0$, $T'' < 0$ on
+    $(y^*,\infty)$, and $T'' > 0$ at arbitrarily negative heights.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If a $C^1$ concave function $S\colon\R\to\R$ had $S'(y_0) = c > 0$, then
+$S(y) \le S(y_0) + c(y - y_0) \to -\infty$ as $y \to -\infty$, contradicting boundedness below.
+Since $T\colon\R\to(p_0,p_1)$ is strictly increasing and bounded below by $p_0$, $T$ cannot be
+concave.
+
+(ii) Fix $x_* \in (p_0, p_1)$ and the compact fundamental domain $F = [x_*, g_a(x_*)]$, on which
+$V^{(5)} \le M < \infty$. Since $g_a'(p_0) = \mu > 1$, choose $\delta > 0$ with
+$g_a' \ge \nu := (1+\mu)/2 > 1$ on $(p_0, p_0+\delta]$. Every $x \in (p_0, x_*]$ has the form
+$x = g_a^{\circ(-n)}(u)$ for some $u \in F$ and $n \ge 1$; the backward orbit of $F$ enters
+$(p_0, p_0+\delta]$ in a uniform number $N$ of steps, so the Julia equation
+$V^{(5)} \circ g_a = g_a'\cdot V^{(5)}$ iterated $n$ times gives
+$V^{(5)}(x) = V^{(5)}(u)/(g_a^{\circ n})'(x) \le M c^{-N}\nu^{N-n} \to 0$ as $n \to \infty$
+(where $c = \min_{[p_0, g_a(x_*)]} g_a' > 0$). Thus $T'(y) = V^{(5)}(T(y)) \to 0$ as
+$y \to -\infty$, while $T'(y) \to V^{(5)}(p_1) = 0$ as $y \to +\infty$; since $T' > 0$, $T'$
+achieves a global maximum on $\R$.
+
+(iii) Differentiating $T(y+1) = g_a(T(y))$ twice gives
+$T''(y+1) = g_a''(T(y))\,T'(y)^2 + g_a'(T(y))\,T''(y)$, and $g_a'' < 0 < g_a'$, $T' > 0$ yield
+both propagation implications. Since $\eta_5'(p_1) = 1$ and $T(y) \uparrow p_1$, \eqref{eq:flow45}
+with $\eta_5 < 0$ gives $T''(y) < 0$ for all sufficiently large $y$; with (i), $y^*$ is finite,
+$T''(y^*) = 0$ by continuity, and $T'' < 0$ on $(y^*,\infty)$. Finally, $\eta_5(p_0^+) = 0$ by
+(ii) and $\eta_5 < 0$ on $(p_0, p_1)$, so for every $x \in (p_0, p_1)$ the mean value theorem on
+$[p_0, x]$ produces $\xi \in (p_0, x)$ with $\eta_5'(\xi) = \eta_5(x)/(x - p_0) < 0$, giving
+$T'' > 0$ at arbitrarily negative heights by \eqref{eq:flow45}.
+\end{proof}
+
+% source: theorems/pentation_concavity.md Thm. 4.1
+\begin{theorem}[Concavity of the Koenigs function]\label{thm:koenigs-concave}
+Let $g\colon J \to J$ be $C^2$, strictly increasing, and concave on an interval $J$, with an
+attracting fixed point $p \in J$ of multiplier $\lambda = g'(p) \in (0,1)$ and $g^{\circ n} \to p$
+on $J$. Then the Koenigs function $\psi(x) = \lim_{n\to\infty}\lambda^{-n}(g^{\circ n}(x) - p)$
+is strictly increasing and concave on $J$. If moreover $g'' < 0$ on $J$, then $\psi'' < 0$
+throughout $J$. In particular, $\psi_5'' < 0$ on $J_5 = (p_0, \infty)$.
+\end{theorem}
+
+\begin{proof}
+A composition of increasing concave maps is increasing and concave, since
+$(g\circ h)'' = g''(h)(h')^2 + g'(h)h'' \le 0$. Thus each $x \mapsto \lambda^{-n}(g^{\circ n}(x) - p)$
+is concave on $J$, and its pointwise limit $\psi$ is concave on $J$, hence $\psi'' \le 0$.
+Differentiating $\psi \circ g = \lambda\psi$ twice gives
+\[
+  \psi''(g(x))\,g'(x)^2 + \psi'(g(x))\,g''(x) = \lambda\,\psi''(x).
+\]
+If $g'' < 0$ and $\psi''(x) = 0$ at some $x \in J$, then
+$\psi''(g(x))\,g'(x)^2 = -\psi'(g(x))\,g''(x) > 0$, contradicting $\psi'' \le 0$. Hence
+$\psi'' < 0$ on all of $J$. Applying this to $g_a$ on $J_5$ (Lemma~\ref{lem:height-map}) gives
+$\psi_5'' < 0$ on $J_5$.
+\end{proof}
+
+\subsection{Uniqueness of the inflection point}
+
+Theorem~\ref{thm:pentation-sigmoid} leaves open whether $T^{(4)}_q(a,\cdot)$ can have multiple
+inflections below $y^*$ (Question~7.1 of the project archive). We now prove that the inflection
+is unique for every $(q,a)$ in the upper half of Regime~(A).\footnote{The order-theoretic,
+telescoping, and chain-rule cores of this proof are formalized in \lean{Hyperops.Groups.Q71} and
+\lean{Hyperops.Groups.Q71Surface} (see Table~\ref{tab:lean} of Section~\ref{sec:formal}); the
+real-analytic limit and differentiability links below are proved in the text and are not
+separately formalized in Lean.}
+
+% source: ROUND5_FINDINGS.md Round 6 (Q7.1); lean/Hyperops/Groups/Q71.lean, Q71Surface.lean
+\begin{theorem}[Unique inflection of the fourth strip]\label{thm:unique-inflection}
+Let $q \in (0,1]$ and $1 < a < \aplus$. Then $T^{(4)}_q(a,\cdot)$ has a \emph{unique} inflection
+point $y^* \in \R$:
+\[
+  \partial_y^2 T^{(4)}_q(a,y) > 0 \quad (y < y^*), \qquad
+  \partial_y^2 T^{(4)}_q(a,y^*) = 0, \qquad
+  \partial_y^2 T^{(4)}_q(a,y) < 0 \quad (y > y^*).
+\]
+Equivalently, $\eta_5'$ vanishes exactly once on $(p_0, p_1)$, the flow generator $V^{(5)}$ is
+unimodal on $(p_0, p_1)$, and $-\psi_5$ switches from strictly log-convex to strictly log-concave
+exactly once.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (log-concavity of $f_{q,a}'$).} Put $c := \Phiq(a) > 0$ and
+$h(u) := 1/\Phiq'(u) = u/((1-q)u+q)$ on $\Rpos$. For $q = 1$, $h(u) = u$ has $h' = 1 > 0$ and
+$h'' = 0$; for $q \in (0,1)$,
+\[
+  h'(u) = \frac{q}{\bigl((1-q)u+q\bigr)^2} > 0, \qquad
+  h''(u) = \frac{-2q(1-q)}{\bigl((1-q)u+q\bigr)^3} < 0 \qquad (u > 0).
+\]
+Since $f_{q,a}(y) \in \Rpos$ for all $y \in \R$ and $f_{q,a}'(y) = c\,h(f_{q,a}(y))$, the
+function $F(y) := \ln f_{q,a}'(y) = \ln c + \ln h(f_{q,a}(y))$ satisfies
+\[
+  F'(y) = \frac{h'(f_{q,a}(y))}{h(f_{q,a}(y))}\,f_{q,a}'(y) = c\,h'\bigl(f_{q,a}(y)\bigr) > 0,
+  \qquad
+  F''(y) = c\,h''\bigl(f_{q,a}(y)\bigr)\,f_{q,a}'(y) \le 0
+\]
+for every $y \in \R$.
+
+\emph{Step 2 (strict log-convexity of $g_a'$).} Set $\ell_g(x) := \ln g_a'(x)$ and
+$\varphi(x) := F(g_a(x))$ on $\mathfrak{D}_a = (h_{\min}-1,\infty)$. By Lemma~\ref{lem:height-map},
+$g_a(x+1) = f_{q,a}(g_a(x))$ on $\mathfrak{D}_a$, so differentiating and taking logarithms gives
+$\ell_g(x+1) = \ell_g(x) + \varphi(x)$, hence
+\begin{equation}\label{eq:ellg-rec}
+  \ell_g''(x+1) = \ell_g''(x) + \varphi''(x) \qquad (x \in \mathfrak{D}_a).
+\end{equation}
+Because $F' > 0$, $F'' \le 0$ on $\R$ and $g_a'' < 0$ on $\mathfrak{D}_a$,
+\[
+  \varphi''(x) = F''\bigl(g_a(x)\bigr)\,g_a'(x)^2 + F'\bigl(g_a(x)\bigr)\,g_a''(x) < 0
+  \qquad (x \in \mathfrak{D}_a).
+\]
+Fix any $x \in \mathfrak{D}_a$. For every integer $n \ge 1$ we have $x + n > h_{\min}$, so
+$g_a(x+n) \in (0,L)$ and $g_a'(x+n) = V_a(g_a(x+n))$ by \eqref{eq:flow34}. Taking logarithms and
+differentiating twice yields
+\[
+  \ell_g'(x+n) = \frac{V_a'(g_a(x+n))\,g_a'(x+n)}{V_a(g_a(x+n))} = V_a'\bigl(g_a(x+n)\bigr),
+  \qquad
+  \ell_g''(x+n) = V_a''\bigl(g_a(x+n)\bigr)\,V_a\bigl(g_a(x+n)\bigr).
+\]
+As $n \to \infty$, $g_a(x+n) \uparrow L$ and $V_a$ is real-analytic at $L$ with $V_a(L) = 0$, so
+$\ell_g''(x+n) \to 0$. Iterating \eqref{eq:ellg-rec} gives
+$\ell_g''(x+N) = \ell_g''(x) + \sum_{n=0}^{N-1}\varphi''(x+n) \le \ell_g''(x) + \varphi''(x)$ for
+all $N \ge 1$; letting $N \to \infty$ yields $\ell_g''(x) \ge -\varphi''(x) > 0$. Thus $\ell_g$ is
+strictly decreasing ($\ell_g' = g_a''/g_a' < 0$) and strictly convex ($\ell_g'' > 0$) on
+$\mathfrak{D}_a$.
+
+\emph{Step 3 (strict log-convexity of $\psi_5'$).} Differentiating \eqref{eq:schroder45} gives
+$\psi_5'(x) = \lambda_5^{-1}\psi_5'(g_a(x))\,g_a'(x)$ on $J_5 = (p_0,\infty) \subset \mathfrak{D}_a$.
+Iterating $N$ times and taking logarithms gives
+\begin{equation}\label{eq:logpsi5-sum}
+  \ln\psi_5'(x) - \ln\psi_5'\bigl(g_a^{\circ N}(x)\bigr)
+  = \sum_{k=0}^{N-1}\Bigl(\ell_g\bigl(g_a^{\circ k}(x)\bigr) - \ln\lambda_5\Bigr)
+  \qquad (x \in J_5).
+\end{equation}
+Since $g_a$ maps $J_5$ into $J_5$ and is increasing and concave, every iterate $g_a^{\circ k}$
+($k \ge 0$) is increasing and concave on $J_5$. Because $\ell_g' < 0 < \ell_g''$ on $J_5$, each
+composition $\ell_g \circ g_a^{\circ k}$ satisfies
+$(\ell_g \circ g_a^{\circ k})'' = \ell_g''(g_a^{\circ k})((g_a^{\circ k})')^2
++ \ell_g'(g_a^{\circ k})(g_a^{\circ k})'' \ge 0$ on $J_5$, so the right-hand side of
+\eqref{eq:logpsi5-sum} is convex on $J_5$ for every $N \ge 1$. As $N \to \infty$,
+$g_a^{\circ N}(x) \to p_1$ and $\psi_5'(p_1) = 1$, so the left-hand side converges pointwise to
+$\ln\psi_5'(x)$. Being a pointwise limit of convex functions, $\ln\psi_5'$ is convex on $J_5$;
+writing $\kappa := (\ln\psi_5')' = \psi_5''/\psi_5'$, we obtain $\kappa' \ge 0$ on $J_5$.
+Differentiating $\ln\psi_5'(x) = -\ln\lambda_5 + \ln\psi_5'(g_a(x)) + \ell_g(x)$ twice then gives
+\[
+  \kappa'(x) = \kappa'\bigl(g_a(x)\bigr)\,g_a'(x)^2 + \kappa\bigl(g_a(x)\bigr)\,g_a''(x) + \ell_g''(x)
+  \ge \ell_g''(x) > 0 \qquad (x \in J_5),
+\]
+using $\kappa' \ge 0$, $\kappa < 0$ (Theorem~\ref{thm:koenigs-concave}), $g_a'' < 0$, and Step~2.
+
+\emph{Step 4 (up-crossing uniqueness).} On $(p_0, p_1)$, $\eta_5' = 1 - \eta_5\kappa$, so
+$\eta_5'' = -\eta_5'\kappa - \eta_5\kappa'$. At any $x \in (p_0, p_1)$ with $\eta_5'(x) = 0$, we
+have $\eta_5(x) < 0$ and $\kappa'(x) > 0$, hence $\eta_5''(x) = -\eta_5(x)\kappa'(x) > 0$.
+Therefore the smooth function $\phi(y) := \eta_5'(T^{(4)}_q(a,y))$ on $\R$ has strictly positive
+derivative $\phi'(y) = \eta_5''(T^{(4)}_q(a,y))\,\partial_y T^{(4)}_q(a,y) > 0$ at every zero.
+Such a function has at most one zero on $\R$: if $z_1 < z_2$ were two zeros, then $\phi > 0$ on
+$(z_1, z_1+\delta)$ for some $\delta > 0$, and the smallest zero $m$ of $\phi$ in
+$[z_1 + \min(\delta/2, (z_2-z_1)/2), z_2]$ would satisfy $\phi > 0$ immediately to the left of $m$,
+contradicting $\phi'(m) > 0$. By Theorem~\ref{thm:pentation-sigmoid}, $\phi$ takes both signs on
+$\R$; hence $\phi$ has a unique zero $y^*$, with $\phi < 0$ on $(-\infty, y^*)$ and $\phi > 0$ on
+$(y^*, \infty)$. By \eqref{eq:flow45} (with $\eta_5 < 0$), this yields the stated sign of
+$\partial_y^2 T^{(4)}_q(a,\cdot)$ on $\R$. Since $(\ln(-\psi_5))'' = -\eta_5'/\eta_5^2$, the
+log-convexity switch of $-\psi_5$ is equivalent.
+\end{proof}
+
+\begin{remark}[Numerical values and scope]\label{rem:strip45-numerics}
+High-precision ($40$-digit) evaluations of $T^{(4)}_q$ confirm the sigmoid shape and place the
+unique inflection near the middle of the range $(p_0, p_1)$: for example, at classical pentation
+$q = 1$, $a = 1.20$ one finds $p_0 \approx -1.4109$, $p_1 \approx 1.2158$,
+$\lambda_5 \approx 0.0621$, $y^* \approx -0.9606$, $T^{(4)}_1(1.20, y^*) \approx +0.0510$; at
+$q = 0.5$, $a = 1.10$ one finds $p_0 \approx -3.9463$, $p_1 \approx 1.1083$,
+$\lambda_5 \approx 0.0749$, $y^* \approx -1.5732$, $T^{(4)}_{0.5}(1.10, y^*) \approx -1.6593$.
+As $y \to -\infty$, $\eta_5'(T^{(4)}_q(a,y))$ does not converge to a limit, instead oscillating
+$1$-periodically around $\ln\mu/\ln\lambda_5 < 0$ (as expected from the repelling Schr\"oder
+coordinate at $p_0$), while remaining strictly negative by Theorem~\ref{thm:unique-inflection}.
+The key log-concavity condition $h'' \le 0$ of Step~1 extends to the one-parameter power-mean
+family $h(u) = ((1-q)+qu^{-s})^{-1/s}$ (Construction~A being $s = 1$) precisely for $s \ge -1$
+(\lean{Q71Surface.H3\_iff}). Outside the bounded attracting regime (for Kneser-regime bases
+$a > \aplus$), the uniqueness theorem does not apply and multiple inflections can occur.
+\end{remark}

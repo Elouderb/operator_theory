@@ -1,0 +1,278 @@
+\section{General Taylor series, exponential-type entirety rigidity, and analytic closure}\label{sec:taylor-encoding}
+
+Passing from finite-degree polynomials ($d < \infty$) to infinite Taylor series $f(x) = \sum_{n=0}^\infty c_n x^n \in \Jbb_\infty := \varprojlim_d \Jbb_d = \R[[x]]$ and convergent analytic germs $\C\{x\}$ natively on the collapsed 5D master space $(s, u, r, a, b)$ reveals both universal exact bijections and sharp analytic rigidity walls.
+
+\subsection{Formal inverse limit \texorpdfstring{$\Jbb_\infty = \R[[x]]$}{J-infty = R[[x]]} and analytic 5D rank-profile bijections}
+
+\begin{theorem}[Formal and analytic 5D rank-profile bijection and slit-plane reality of poles]\label{thm:rank-profile-bijection}
+Fix any scalar base pair $(a, b) \in \Rpos^2 \setminus \lociA$ ($a + b \neq ab$), set $K(a, b) := ab\,e^{-(a+b)}$, and define its two positive real Lambert-$\W$ pole values
+\[
+  0 < f_-(a, b) := -\W_0(-K(a, b)) < 1 < f_+(a, b) := -\W_{-1}(-K(a, b)) < \infty.
+\]
+Let $f(x) = \sum_{n=0}^\infty c_n x^n \in \R[[x]]$ have $c_0 > 0$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact formal bijection on $\Jbb_\infty = \R[[x]]$.)} There exists $r_f(x) \in \R[[x]]$ solving $A_{r_f(x)-1}(a, b) = f(x)$ identically in $\R[[x]]$ \emph{if and only if} $c_0 \notin \{f_-(a, b), f_+(a, b)\}$. Whenever this holds, $r_f(x)$ is unique and given by the exact one-line quotient
+  \begin{equation}\label{eq:rf-quotient}
+    r_f(x) = 1 + \frac{a + b - f(x)}{(a + b - f(x)) + \ln(f(x)/(ab))} \in \R[[x]].
+  \end{equation}
+  \item \emph{(Slit-plane reality of poles.)} For every $(a, b) \in \Rpos^2$, $0 < K(a, b) \le e^{-2} < e^{-1}$ (equality iff $a = b = 1$; machine-checked in Lean~4). On the entire slit complex plane $\C \setminus (-\infty, 0]$ (principal $\ln$), the denominator $D(f) := (a + b - f) + \ln(f/(ab))$ has \emph{zero non-real roots}---its only zeros are the two positive real numbers $f_-(a, b)$ and $f_+(a, b)$.
+  \item \emph{(Universal base $(\frac{1}{2}, c_0)$.)} For every $c_0 > 0$, choosing $(a, b) = (\frac{1}{2}, c_0) \notin \lociA$ satisfies $K(\frac{1}{2}, c_0) < c_0 e^{-c_0}$, forcing the universal strict sandwich $0 < f_-(\frac{1}{2}, c_0) < c_0 < f_+(\frac{1}{2}, c_0) < \infty$ and fixing the $c_0$-independent initial 5D rank
+  \[
+    r_f(0) = 1 + \frac{1}{1 + 2\ln 2} = 1.4190597841964052\ldots \in (1, 2).
+  \]
+  \item \emph{(Analyticity preservation and exact pole radius.)} If $f \in \C\{x\}$ has convergence radius $R_f > 0$ and $c_0 \notin \{f_-, f_+\}$, put $R_0 := \min(R_f,\, \inf\{|z| < R_f : f(z) = 0\}) > 0$ and define $D_f(z) := (a + b - f(z)) + L_f(z) - \ln(ab)$ ($L_f$ the holomorphic branch of $\ln f$ on $\Dbb(0, R_0)$). Then $r_f(z)$ is meromorphic on $\Dbb(0, R_0)$ with strictly positive radius of convergence
+  \[
+    R_{r_f} \ge \min\bigl(R_0,\; R_{\mathrm{pole}}(D_f)\bigr) > 0, \qquad R_{\mathrm{pole}}(D_f) := \inf\bigl\{|z| < R_0 : D_f(z) = 0\bigr\},
+  \]
+  with exact equality $R_{r_f} = R_{\mathrm{pole}}(D_f)$ whenever $R_{\mathrm{pole}}(D_f) < R_0$, and exact equality $R_{r_f} = R_0$ at any zero of $f$ on $|z| = R_0$ (logarithmic singularity).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), projecting modulo $x^{d+1}$ and invoking Theorem~\ref{thm:jet-diffeo}(iii) shows that $A_{r_f-1}(a,b) = f$ is equivalent to $q(x)D_f(x) = a + b - f(x)$ (where $q = r_f - 1$). The denominator $D_f(x)$ is a unit in $\R[[x]]$ iff $D(c_0) = \ln(c_0 e^{-c_0}) - \ln K(a,b) \neq 0$. Since $x \mapsto xe^{-x}$ is unimodal on $\Rpos$ with maximum $e^{-1}$ at $x = 1$ and $K(a,b) = (ae^{-a})(be^{-b}) \le e^{-2} < e^{-1}$, $c_0 e^{-c_0} = K(a,b)$ has exactly the two positive real roots $f_\pm(a,b)$, proving \eqref{eq:rf-quotient}.
+
+For (ii), write $f = \rho e^{i\theta}$ ($\rho > 0$, $\theta \in (-\pi, \pi)$). Vanishing of $\im(\ln f - f) = \theta - \rho\sin\theta$ for $\theta \neq 0$ forces $\rho = \theta/\sin\theta$, and by evenness assume $\theta \in (0, \pi)$. Setting $\psi(\theta) := \ln(\theta/\sin\theta) - \theta\cot\theta$, we compute
+\[
+  \psi'(\theta) = \frac{1}{\theta} - 2\cot\theta + \theta\csc^2\theta = \frac{(\theta - \sin\theta\cos\theta)^2 + \sin^4\theta}{\theta\sin^2\theta} > 0 \qquad (\forall\theta \in (0, \pi)).
+\]
+Since $\lim_{\theta \to 0^+}\psi(\theta) = -1$, we have $\re(\ln f - f) = \psi(\theta) > -1 > -2 \ge \ln K(a,b)$, ruling out all non-real roots on $\C \setminus (-\infty, 0]$.
+
+For (iii), $K(\frac{1}{2}, c_0) = (\frac{1}{2}e^{-1/2})c_0 e^{-c_0} < c_0 e^{-c_0}$ forces $f_- < c_0 < f_+$, and $D(c_0) = \frac{1}{2} + \ln 2$, $a + b - c_0 = \frac{1}{2}$ give $r_f(0) = 1 + (1 + 2\ln 2)^{-1}$. For (iv), $D_f(z)$ is holomorphic on $\Dbb(0, R_0)$ with $D_f(0) \neq 0$; numerator and denominator cannot vanish simultaneously because $a + b - f(z_*) = 0$ and $D_f(z_*) = 0$ would force $f(z_*) = ab = a + b$, contradicting $(a, b) \notin \lociA$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact universal-base 5D rank-profiles $r_f(x)$ ($r_f(0) = 1.4190598$, 45-digit \texttt{mpmath} residual $\le 1.75 \times 10^{-46}$; Theorem~\ref{thm:rank-profile-bijection}).}
+\label{tab:taylor-profiles}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$f(x)$ & $f_-,\, f_+$ & Leading $r_f(x)$ & Exact $R_{r_f}$ (ratio) \\
+\midrule
+$e^x$ & $0.1266, 3.4239$ & $1.419 - 0.838x - 0.243x^2 - 0.432x^3$ & $1.23079157$ ($1.23079157$) \\
+$2 + \sin x$ & $0.0898, 3.8474$ & $1.419 - 0.663x - 0.234x^2 - 0.072x^3$ & $1.99137138$ ($1.9809$) \\
+$(1 - x/2)^{-1}$ & $0.1266, 3.4239$ & $1.419 - 0.419x - 0.166x^2 - 0.119x^3$ & $1.41587740$ ($1.41587740$) \\
+$\Gamma(1 + x)$ & $0.1266, 3.4239$ & $1.419 + 0.484x - 0.770x^2 + 0.650x^3$ & $0.73608122$ ($0.73608123$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Elliptic 5D analytic rank-profile lift]\label{thm:ell-rank-profile}
+Let $E_\tau$ be a smooth real elliptic curve ($\omega_1 > 0, e_1 > 0$) with $s = 1$ origin-gauge generator $\Phi^{\mathrm{orig}}_{1,q;\,\tau}(u) = (1-q)u - q\zeta(u;\tau)$ on $I = (0, 2\omega_1)$. For any $(a, b) \in I^2$ off the elliptic stationary locus and any analytic germ $f \in \C\{x\}$ with $c_0 = f(0) \in I$ and $D^{\mathrm{ell}}(c_0) := (c_0 + \zeta(c_0)) - (a + b + \zeta(a) + \zeta(b)) \neq 0$, the unique analytic rank-profile solving $A^{\mathrm{ell,orig}}_{r_f^{\mathrm{ell}}(x)-1}(a, b) = f(x)$ is
+\[
+  r_f^{\mathrm{ell}}(x) = 1 + \frac{f(x) - (a + b)}{(f(x) - (a + b)) + (\zeta(f(x);\tau) - \zeta(a;\tau) - \zeta(b;\tau))}.
+\]
+Whenever $\eta_1 = \zeta(\omega_1) > 0$ (e.g., $\tau = i$), the universal base $(\omega_1, c_0)$ makes $D^{\mathrm{ell}}(c_0) = -(\omega_1 + \eta_1) < 0$ independently of $c_0 \in I$ and fixes $r_f^{\mathrm{ell}}(0) = 1 + \frac{\omega_1}{\omega_1 + \eta_1} \in (1, 2)$ (verified to $0.0$ error at 45 dps on $\tau = i, \omega_1 = 2$).
+\end{theorem}
+
+\begin{proof}
+Setting $q(x) = r_f^{\mathrm{ell}}(x) - 1$, $(1-q)f - q\zeta(f) = (1-q)(a+b) - q(\zeta(a)+\zeta(b))$ is linear in $q$ with denominator $D^{\mathrm{ell}}(f(x))$ holomorphic away from $f(z) \in \Lambda$ and nonvanishing at $z = 0$. At $(a, b) = (\omega_1, c_0)$, both $c_0$ and $\zeta(c_0)$ cancel identically in $D^{\mathrm{ell}}(c_0) = -(\omega_1 + \eta_1)$.
+\end{proof}
+
+\subsection{Flagship Two-Tier Convergence Law and All-or-Nothing Entirety Rigidity}
+
+Extending Theorem~\ref{thm:psi-stirling-basis}'s Stirling-1 inverse to an infinite series $f(y) = \sum_{n=1}^\infty c_n y^n$ ($f(0) = 0$) produces the formal Construction~A expansion
+\begin{align}
+  f(y) &\sim \sum_{m=0}^\infty \beta_m(q)\,\Psi^{(m)}_{1,q}(y), \label{eq:psi-formal-exp}\\
+  \beta_m(q) &:= \frac{1}{(1-q)^m}\sum_{n=m+1}^\infty n\,c_n\,(-1)^{n-1-m}\,\bigl|s(n, n-m)\bigr|\,\rho(q)^{n-1-m}, \notag
+\end{align}
+where $\rho(q) := \frac{q}{1-q} = \alpha(q)^{-1}$ is the pole radius of $V_q = \frac{y}{(1-q)y + q}\frac{d}{dy}$ (pole at $y_* = -\rho(q)$). Define the removable-pole divided-difference operator $\Dcal_q$ and its right inverse $J_q$ ($p := 1 - q > 0$) by
+\[
+  (\Dcal_q g)(y) := \frac{y}{p(y + \rho(q))}\bigl(g'(y) - g'(-\rho(q))\bigr), \qquad (J_q h)(y) := \int_0^y h(t)\frac{p(t + \rho(q))}{t}\,dt.
+\]
+
+\begin{theorem}[Flagship: Two-Tier Convergence Law and All-or-Nothing Entirety Rigidity]\label{thm:two-tier-psi}
+Fix $q \in (0, 1)$, $p := 1-q$, $\rho := \frac{q}{1-q}$, $\alpha := \frac{1-q}{q}$, and let $f(y) = \sum_{n=1}^\infty c_n y^n$ ($f(0) = 0$) have convergence radius $R_f \in (0, \infty]$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Tier~1: inner convergence threshold and divided-difference identity.)} Every Stirling series $\beta_m(q)$ in \eqref{eq:psi-formal-exp} converges absolutely iff $R_f > \rho(q)$ (and diverges for $R_f < \rho(q)$). Whenever $f$ is holomorphic on a simply connected domain containing $0$ and $-\rho$ (in particular $R_f > \rho$), $\beta_m(q) = (\Dcal_q^m f)'(-\rho)$ for all $m \ge 0$, with exact finite-order remainder $f(y) = \sum_{m=0}^{M-1}\beta_m(q)\Psi^{(m)}_{1,q}(y) + J_q^M[\Dcal_q^M f](y)$.
+  \item \emph{(Exact exponential and Borel generating functions; verified symbolically in \texttt{SymPy}.)} For $f_\lambda(y) := e^{\lambda y} - 1$ ($\lambda \in \C$),
+  \begin{equation}\label{eq:beta-gf}
+    B_{e^{\lambda y} - 1}(z) := \sum_{m=0}^\infty \beta_m(q; \lambda)\,z^m = \lambda\left(1 - \frac{\lambda z}{1-q}\right)^{\frac{q}{z} - 1} \qquad \left(|z| < \frac{1-q}{|\lambda|}\right),
+  \end{equation}
+  and for any entire $f$ of exponential type $\tau < \infty$ with Borel transform $\Bcal[f](\lambda) := \sum_{n=1}^\infty n!\,c_n\lambda^{-n-1}$, $B_f(z) = \frac{1}{2\pi i}\oint_{|\lambda|=\tau+\varepsilon} \lambda(1 - \frac{\lambda z}{1-q})^{q/z - 1}\Bcal[f](\lambda)\,d\lambda$ ($|z| < \frac{1-q}{\tau}$).
+  \item \emph{(Exact asymptotics and uniform exponential-type bound of $\Psi^{(m)}_{1,q}$.)} For every $m \ge 0$ and $y \in \C$, $0 < a_{m,k} \le \frac{1}{(k-1)!}$ yields (machine-checked on $\R$ in Lean~4)
+  \begin{equation}\label{eq:psi-asymp}
+    \bigl|\Psi^{(m)}_{1,q}(y)\bigr| \le q^m |y|\,e^{\alpha|y|}, \qquad \Psi^{(m)}_{1,q}(y) = q^m y e^{\alpha y} + O_K\!\left(\left(\frac{q}{2}\right)^m\right) \quad (m \to \infty),
+  \end{equation}
+  uniformly on every compact $K \subset \C$.
+  \item \emph{(Tier~2: All-or-Nothing Entirety Rigidity, global sufficiency, non-entire divergence, and boundary trichotomy; null obstruction for non-entire germs.)}
+  \begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=1pt,topsep=1pt]
+    \item For any sequence $\{\beta_m\} \subset \C$, $\sum_{m=0}^\infty \beta_m \Psi^{(m)}_{1,q}(y)$ converges at a single $y_0 \neq 0$ \emph{if and only if} $\sum_{m=0}^\infty \beta_m q^m$ converges---in which case it converges uniformly on compact subsets of $\C$ to an \emph{entire function of exponential type $\le \alpha(q) = \frac{1-q}{q}$}.
+    \item For \emph{every} non-entire germ ($R_f < \infty$, even when $R_f > \rho(q)$ so every $\beta_m(q)$ converges absolutely), $\sum_{m=0}^\infty \beta_m(q)\Psi^{(m)}_{1,q}(y)$ \emph{diverges factorially at every $y \neq 0$}.
+    \item If $f$ ($f(0) = 0$) is entire of exponential type $\tau < \alpha(q)$, then $f(y) = \sum_{m=0}^\infty \beta_m(q)\Psi^{(m)}_{1,q}(y)$ converges absolutely and uniformly on compacta of $\C$ at geometric rate $O((\frac{\tau}{\alpha(q)}+\varepsilon)^m)$ (so tuning $q \in [0, \frac{1}{1+\tau})$ achieves global convergence for any finite $\tau > 0$). If $\tau > \alpha(q)$, it diverges at every $y \neq 0$.
+    \item At the critical boundary $|\lambda| = \alpha(q)$ for $f_\lambda(y) = e^{\lambda y} - 1$: $\lambda = +\alpha(q)$ converges absolutely ($\beta_m q^m \sim Cm^{-2}$, tail $O(1/M)$); $\lambda = -\alpha(q)$ diverges linearly ($\beta_m q^m \sim Cm$); and $\lambda = \pm i\alpha(q)$ oscillates with $|\beta_m q^m| \sim \mathrm{const} > 0$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), fixed-$m$ Stirling asymptotics $|s(n, n-m)| \sim \frac{n^{2m}}{2^m m!}$ give Cauchy--Hadamard threshold $R_f = \rho(q)$. Because $\frac{d}{dy}(J_q[\Dcal_q g](y)) = g'(y) - g'(-\rho)$ and both sides vanish at $0$, $g = g'(-\rho)\Psi^{(0)}_{1,q} + J_q[\Dcal_q g]$ iterates to the exact remainder identity; matching on monomials via Theorem~\ref{thm:psi-stirling-basis} gives $\beta_m(q) = (\Dcal_q^m f)'(-\rho)$.
+
+For (ii), substituting $\sum_{m=0}^{n-1}(-1)^{n-1-m}|s(n,n-m)|q^{n-1-m}z^m = \prod_{j=1}^{n-1}(jz - q)$ into $B_{f_\lambda}(z)$ with $c_n = \lambda^n/n!$ yields $\lambda\sum_{k=0}^\infty \frac{\Gamma(k+1-q/z)}{k!\,\Gamma(1-q/z)}(\frac{\lambda z}{p})^k = \lambda(1 - \frac{\lambda z}{p})^{-(1-q/z)}$ by the generalized binomial theorem, proving \eqref{eq:beta-gf}; integrating against $\Bcal[f]$ gives the Borel formula.
+
+For (iii), induction on $k\,a_{m,k} = a_{m-1,k-1} + a_{m-1,k}$ gives $a_{m,k} \le \frac{1}{(k-1)!}$, whence $|\Psi^{(m)}_{1,q}(y)| \le q^m|y|\sum_{j=0}^m \frac{(\alpha|y|)^j}{j!} \le q^m|y|e^{\alpha|y|}$. Isolating $j = 1$ in \eqref{eq:amk-closed} leaves a remainder bounded by $2^{2k-m-3}/(k-1)!$, giving
+\[
+  \bigl|\Psi^{(m)}_{1,q}(y) - q^m y e^{\alpha y}\bigr| \le \left(\frac{q}{2}\right)^m \frac{|y|}{4}e^{4\alpha|y|} + q^m\frac{(\alpha|y|)^{m+1}|y|}{(m+1)!}e^{\alpha|y|} = O_K\!\left(\left(\frac{q}{2}\right)^m\right),
+\]
+proving \eqref{eq:psi-asymp}.
+
+For (iv), write $\Psi^{(m)}_{1,q}(y) = q^m y e^{\alpha y} + R_m(y)$ with $|R_m(y)| \le C_K (q/2)^m$. If $\sum \beta_m \Psi^{(m)}_{1,q}(y_0)$ converges for $y_0 \neq 0$, then $\beta_m q^m \to 0$, so $\sum \beta_m R_m(y)$ converges absolutely on compacta of $\C$, hence $\sum \beta_m q^m$ converges and the total sum is entire of exponential type $\le \alpha(q)$ via \eqref{eq:psi-asymp}, proving (a). For (b), if the series converged at any $y_0 \neq 0$ to an entire function $g$, termwise differentiation would force $(\Dcal_q^m g)'(-\rho) = \beta_m(q) = (\Dcal_q^m f)'(-\rho)$ for all $m$, hence $g^{(k)}(-\rho) = f^{(k)}(-\rho)$ for all $k \ge 1$ and $g \equiv f$, contradicting $R_f < \infty$. For (c), when $\tau < \alpha(q)$, $\sum_{m=0}^{n-1}|s(n, n-m)| = n!$ bounds the absolute double sum by $|y|e^{\alpha|y|}\sum_{n=1}^\infty n\cdot n!\,|c_n|\rho^{n-1} < \infty$, justifying Fubini's theorem on all of $\C$. For (d), setting $w = \lambda z/p$ in \eqref{eq:beta-gf} yields $B_{f_\lambda}(z) = \lambda(1-w)^{(\rho\lambda - 1) + \rho\lambda(1-w) + O((1-w)^2)}$; Flajolet--Sedgewick singularity analysis \cite{flajoletsedgewick2009} gives $[w^m]B_{f_\lambda} \sim C m^{-2}$ at $\rho\lambda = 1$ (from $(1-w)\ln(1-w)$) and $m^{-\rho\lambda}/\Gamma(1-\rho\lambda)$ otherwise, proving the exact trichotomy.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Verification of the Two-Tier Convergence Law and boundary trichotomy ($45$-digit \texttt{mpmath}; Theorem~\ref{thm:two-tier-psi}).}
+\label{tab:two-tier-num}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Target $f(y)$ & $q$ ($\alpha, \rho$) & Regime & Inner $\beta_m$ & Outer $\sum_{m=0}^M \beta_m\Psi^{(m)}_{1,q}$ \\
+\midrule
+$e^y - 1$ ($\tau=1$) & $0.3$ ($2.33, 0.43$) & $\tau < \alpha$ & Exact \eqref{eq:beta-gf} & $\|S_{120}-f\| = 8.41 \times 10^{-45}$ \\
+$e^y - 1$ ($\lambda=+\alpha$) & $0.5$ ($1.0, 1.0$) & Bdy $+$ & Exact \eqref{eq:beta-gf} & $O(1/M)$: $\|S_{120}-f\| = 0.0341$ \\
+$e^y - 1$ ($\tau=1$) & $0.6$ ($0.67, 1.5$) & $\tau > \alpha$ & Exact \eqref{eq:beta-gf} & Diverges: $|\mathrm{term}_{120}| = 8.4 \times 10^{17}$ \\
+$e^{-y} - 1$ ($\lambda=-\alpha$) & $0.5$ ($1.0, 1.0$) & Bdy $-$ & Exact \eqref{eq:beta-gf} & Linear div.: $|\mathrm{term}_{60}| = 262.0$ \\
+$\sin y$ ($\tau=1$) & $0.3/0.5/0.6$ & Sub/Bdy/Sup & $\im$\eqref{eq:beta-gf} & $6.0\times 10^{-44}$ / osc.\ / $5.1\times 10^{21}$ \\
+$y/(1-y/2)$ & $0.25$ ($3, 1/3$) & $R_f>\rho$ & Conv.\ ($10^{-46}$) & Fact.\ div.: $|\mathrm{term}_{40}| = 1.3\times 10^9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Infinite \texorpdfstring{$s = -1$}{s = -1} limits: Laplace--Borel mixtures, Weierstrass folds, and shift operators}
+
+\begin{theorem}[$d \to \infty$ Hausdorff-to-Bernstein--Widder Laplace--Borel limit]\label{thm:laplace-borel}
+Apply the Poisson rank scaling $q = \lambda/d$ to the $s = -1$ shifted-power basis $B_{d,q}(x) = ((1-q)+qx)^d$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(P\'olya--Borel contour encoding.)} For every entire $f(x)$ of exponential type $\tau < \infty$ with Borel transform $\Bcal[f_1](\lambda) = \sum_{k=0}^\infty f^{(k)}(1)\lambda^{-k-1}$ of $f_1(t) := f(1+t)$ and any $R > \tau$, the finite-$d$ rank mixtures
+  \[
+    P_d(x) := \frac{1}{2\pi i}\oint_{|\lambda|=R} B_{d,\lambda/d}(x)\,\Bcal[f_1](\lambda)\,d\lambda
+  \]
+  converge uniformly on compacta of $\C$ to $f(x)$ at exact rate $f(x) - P_d(x) = \frac{(x-1)^2}{2d}f''(x) + O_K(d^{-2})$.
+  \item \emph{(Bernstein--Widder positive cone.)} Rescaling the Hausdorff Hankel matrices of Theorem~\ref{thm:matrix-rank-encoding}(iii) by $D_d := \diag(1, d, d^2, \dots)$ gives $D_d H_0 D_d \to (f^{(i+j)}(1))_{i,j \ge 0} \succeq 0$ and $d\,D_d H_1 D_d \to (f^{(i+j+1)}(1))_{i,j \ge 0} \succeq 0$. By the Bernstein--Widder theorem \cite{widder1941}, $f$ on $(-\infty, 1]$ is a pointwise limit of bounded-mass positive rank mixtures $\int_0^1 B_{d,q}(x)\,d\mu_d(q)$ ($\mu_d \ge 0$) \emph{if and only if} $t \mapsto f(1-t)$ is completely monotone on $[0, \infty)$, i.e., there exists a unique finite positive measure $\nu \ge 0$ on $[0, \infty)$ such that
+  \[
+    f(x) = \int_0^\infty e^{\lambda(x-1)}\,d\nu(\lambda) = \lim_{d\to\infty}\int_0^d B_{d,\lambda/d}(x)\,d\nu(\lambda).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), $(1 + \frac{\lambda(x-1)}{d})^d = e^{\lambda(x-1)}(1 - \frac{\lambda^2(x-1)^2}{2d} + O_K(d^{-2}))$ uniformly on $|\lambda| = R$; integrating against $\Bcal[f_1](\lambda)$ gives $f(x) - \frac{(x-1)^2}{2d}f''(x) + O_K(d^{-2})$. For (ii), $0 \le (1 - \frac{\lambda(1-x)}{d})^d \le e^{-\lambda(1-x)} \le 1$ on $x \le 1, \lambda \in [0, d]$ (machine-checked in Lean~4 alongside all-order complete monotonicity of $B_{d,q}(1-t)$ and $B_{d,q}(e^{-t})$) gives sufficiency by Dominated Convergence; Helly's selection theorem on the pushed-forward measures $\lambda = dq$ gives necessity.
+\end{proof}
+
+\begin{theorem}[Weierstrass--Hadamard infinite folds and elliptic $\sigma$-self-closure]\label{thm:weierstrass-folds}
+Fix $q \in \C^\times$ and define
+\[
+  \bigoplus_{k=1}^\infty{}_{\!(-1,q)}\,u_k := \lim_{N\to\infty} A_{-1,q}^{\mathrm{zero}}(u_1,\dots,u_N) = q^{-1}\left(\prod_{k=1}^\infty(1+qu_k) - 1\right),
+\]
+converging unconditionally on compact $K \subset \C$ whenever $\sum_{k=1}^\infty \sup_K |u_k| < \infty$. With genus-$p$ Weierstrass summands $u_{q,p}(x; r) := q^{-1}(E_p(x/r) - 1)$ ($E_p(w) := (1-w)\exp(\sum_{j=1}^p w^j/j)$):
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Every finite-order entire function $f$ (genus $p$, zero of order $m$ at $0$, nonzero zeros $\{r_k\}$) satisfies $f(x) = x^m e^{P(x)}(1 + q\bigoplus_{k=1}^\infty{}_{\!(-1,q)}\,u_{q,p}(x; r_k))$.
+  \item Explicitly: Genus~$0$ encodes $\frac{\sin(\pi x)}{\pi x}$, $\cos(\pi x)$, $\frac{\sinh(\pi x)}{\pi x}$, and $J_0(x)$ via $u_k = \mp x^2/(q r_k^2)$; Genus~$1$ encodes $1/\Gamma(1+x) = e^{\gamma x}(1 + q\bigoplus_{k=1}^\infty{}_{\!(-1,q)}\,q^{-1}((1+x/k)e^{-x/k} - 1))$; and Genus~$2$ yields \emph{elliptic self-closure} for the Weierstrass $\sigma$-function building $J_{\tau,p}$:
+  \begin{align*}
+    \sigma(u;\tau) &= u\Bigl(1 + q\bigoplus_{\omega \in \Lambda \setminus \{0\}}{}_{\!(-1,q)}\,u_{q,2}(u;\omega)\Bigr) \\
+    &= \frac{2\omega_1}{\pi}e^{\frac{\eta_1 u^2}{2\omega_1}}\sin\!\left(\frac{\pi u}{2\omega_1}\right)\!\left(1 + q\bigoplus_{n=1}^\infty{}_{\!(-1,q)}\,\frac{\frac{1-2q_\tau^n\cos(\pi u/\omega_1)+q_\tau^{2n}}{(1-q_\tau^n)^2} - 1}{q}\right).
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $1 + q\bigoplus_{k=1}^N u_k = \prod_{k=1}^N(1+qu_k)$ and $|E_p(w) - 1| \le |w|^{p+1}$ for $|w| \le 1$, absolute convergence follows from $\sum |r_k|^{-(p+1)} < \infty$, and substituting the classical Weierstrass--Hadamard and Jacobi product formulas proves (i)--(ii) (Jacobi $q_\tau$-fold verified to $5.25 \times 10^{-46}$ at 45 dps).
+\end{proof}
+
+\begin{proposition}[Infinite commuting shift operator $Q_f$ and Hardy-space Toeplitz encoding]\label{prop:inf-shift-op}
+Let $f(x) = \sum_{k=0}^\infty c_k x^k \in \C[[x]]$ (radius $R_f > 0$ for $\ell^2$), with orthonormal basis $\{e_k\}_{k \ge 0}$ of $\ell^2(\Z_{\ge 0})$, backward shift $Se_k = e_{k-1}$ ($Se_0 = 0$), and forward shift $S^T e_k = e_{k+1}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Setting $b_m := (-1)^{m+1}c_{m+1}$ ($m \ge 1$), $Q_f e_0 := 0$, $Q_f e_k := b_k e_0 + e_{k+1}$ ($k \ge 1$), and $A_f(x) := xI - (c_0 + c_1 x)E_{0,1}$, we have $[Q_f, A_f(x)] = 0$ identically and
+  \[
+    \bigl[M_{-1,Q_f}^{\mathrm{zero}}(A_f(x), -1)\bigr]_{0,1} := \left\langle e_0,\; \sum_{k=1}^\infty (-1)^k Q_f^{k-1}A_f(x)^k e_1\right\rangle = f(x)
+  \]
+  in $\C[[x]]$. Rescaling $e_{k+1} \mapsto r^{-1}e_{k+1}$ for any $0 < r < R_f$ makes $Q_f^{(r)}$ bounded on $\ell^2$ with spectral radius $r^{-1}$, giving operator-norm convergence on $|x| < r$.
+  \item For $q \in \C^\times$, $\sum |c_n| < \infty$, and $U_f := q^{-1}(\sum_{n=0}^\infty c_n S^n - I)$, $f(x) = 1 + q\langle e_0,\, A_{-1,q}^{\mathrm{zero}}(U_f, M_{-1,q}^{\mathrm{zero}}(-\frac{x}{q}S^T, -1))e_0\rangle$ for all $|x| < 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Both $Q_f E_{0,1} = 0$ and $E_{0,1}Q_f = 0$ hold by definition, giving $[Q_f, A_f(x)] = 0$. Inductively $(Q_f^m)_{0,1} = b_m$, while $E_{0,1}^2 = 0$ leaves $\langle e_0, -A_f(x)e_1\rangle = c_0 + c_1 x$ at $k = 1$ and $(-1)^k x^k b_{k-1} = c_k x^k$ for $k \ge 2$; $r$-rescaling gives $\sum |b_m^{(r)}|^2 < \infty$ for $r < R_f$. For (ii), $(I+qU_f)(I - xS^T)^{-1}$ applied to $e_0$ has inner product $\sum_{m,n} c_m x^n \langle (S^T)^m e_0, (S^T)^n e_0\rangle = \sum c_n x^n = f(x)$.
+\end{proof}
+
+\subsection{Analytic closure, Lambert-\texorpdfstring{$\W$}{W} pinch radius, and branch-point annihilation jump}
+
+\begin{theorem}[Rational 5D convergence-radius closure and discontinuous branch-point annihilation jump]\label{thm:rat-radius-closure}
+Let $f, g \in \C\{x\}$ have radii $R_f, R_g > 0$ and $f(0), g(0) > 0$; fix $q \in (0, 1)$, $\alpha := \frac{1-q}{q}$, $r_{\mathrm{zero}}(h) := \inf\{|z| < R_h : h(z) = 0\}$, and $r_{\mathrm{crit}}(h; q) := \inf\{|z| < R_h : h(z) = -\alpha\}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{($s = -1$ and $s = 0$.)} We have $R(A_{-1,q}(f,g)) \ge \min(R_f, R_g)$ (zero shrinkage), $R(M_{-1,q}(f,g)) \ge \min(R_f, R_g, r_{\mathrm{crit}}(f; q))$ (or $R_f$ if $g \equiv n \in \Z_{\ge 0}$), and
+  \[
+    R\bigl(A_{0,q}^{(0)}(f,g)\bigr) \ge \min\bigl(R_f,\, R_g,\, r_{\mathrm{zero}}(f),\, r_{\mathrm{zero}}(g),\, r_{\mathrm{pinch}}^{(0)}\bigr).
+  \]
+  \item \emph{($s = 1$ Strip-1 principal-sheet zero regularity and Lambert-$\W$ pinch radius.)} Writing $H_A(z) := \alpha f(z)g(z)e^{\alpha(f(z)+g(z))}$, we have $A_{1,q}(f,g) = \alpha^{-1}\W_0(H_A(z))$. Because $\W_0(w)$ is holomorphic at $w = 0$, zeros of $f$ and $g$ are \emph{never} singularities on the principal $\W_0$ sheet; every interior singularity in $\Dbb(0, \min(R_f, R_g))$ occurs exclusively at a principal-sheet pinch $H_A(z_*) = -e^{-1}$ (square-root branch point if $H_A'(z_*) \neq 0$) or a non-principal zero hit $f(z_*)g(z_*) = 0$ reached after a transition to $\W_k$ ($k \neq 0$). Hence $R(A_{1,q}(f,g)) \ge \min(R_f, R_g, r_{\mathrm{branch}}^{(A)}(f, g; q))$.
+  \item \emph{(Exact collision and branch-point annihilation jump for $A_{1,q}(2+x, 3+x)$.)} For $f(x) = 2+x$, $g(x) = 3+x$, $A_{1,q}(2+x, 3+x)$ is analytic at $x = -2$ with $R(q) > 2$ for every $q \in (0, 1)$. On $(-3, -2)$, $H_A$ attains its minimum $H_{\min}(\alpha) = -\frac{t}{2\alpha}e^t$ ($t := \sqrt{1+\alpha^2}-1$) at $z_{\min} = -\frac{5}{2} + \frac{t}{2\alpha}$, colliding with $-e^{-1}$ at the unique critical rank
+  \begin{align}
+    t_c &= 0.498815270234\ldots, \qquad \alpha_c = \sqrt{t_c(t_c+2)} = 1.11644400410\ldots, \label{eq:qc-annih}\\
+    q_c &= \frac{1}{1+\alpha_c} = 0.472490648495\ldots, \notag
+  \end{align}
+  with double root $z_c = -2.27660533426\ldots$ ($H_A(z_c) = -e^{-1}, H'_A(z_c) = 0$). The nearest singularity is a real square-root pinch for $q \in (0, q_c)$ and a conjugate pair for $q \in (q_c, 1)$. At $q = q_c$, the two square-root branch points \emph{annihilate} ($\sqrt{(z-z_c)^2}$ is single-valued), transferring analytic continuation smoothly onto $\W_{-1}$ until hitting the logarithmic branch point $g(-3) = 0$, so $R(q)$ jumps discontinuously upward:
+  \[
+    \lim_{q \to q_c} R(q) = |z_c| = 2.27660533426\ldots \;<\; R(q_c) = 3.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts (i)--(ii) follow directly from the closed forms and the fact that the Lambert-$\W$ Riemann surface has only two finite branch points: $w = -e^{-1}$ (square-root branch point joining $\W_0$ and $\W_{\pm 1}$) and $w = 0$ (logarithmic on $\W_k$ for $k \neq 0$, regular on $\W_0$). For (iii), setting $u = z + \frac{5}{2}$ gives $H_A(z) = \alpha(u^2 - \frac{1}{4})e^{2\alpha u}$, whose unique critical point in $(-\frac{1}{2}, \frac{1}{2})$ is $u_* = t/(2\alpha)$ with value $H_{\min}(\alpha) = -\frac{t}{2\sqrt{t(t+2)}}e^t$, strictly decreasing in $t > 0$ from $0$ to $-\infty$ and hitting $-e^{-1}$ uniquely at \eqref{eq:qc-annih}. At $\alpha = \alpha_c$,
+\[
+  \W(H_A(z)) = -1 + \sqrt{e H_A''(z_c)}\,(z - z_c) + O((z-z_c)^2)
+\]
+is holomorphic at $z_c$, passing smoothly from $\W_0$ ($w > -1$) to $\W_{-1}$ ($w < -1$) until $H_A(-3) = 0$ hits the logarithmic branch point of $\W_{-1}$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Lambert-$\W$ pinch radii and branch-point annihilation jump for $A_{1,q}(2+x, 3+x)$ (Theorem~\ref{thm:rat-radius-closure}(iii)).}
+\label{tab:pinch-jump}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Rank $q$ & Pinch type & Nearest $z_*$ & Exact $R(q)$ (check) \\
+\midrule
+$0.25$ & Real pinch & $-2.006384$ & $2.006384$ (Rich.\ $2.008164$) \\
+$q_c = 0.472491$ & Annih.\ $\to \W_{-1}$ & $z_c$ rem.\ $\to -3$ & $3$ (mon.\ $|z|=2.95$: $3.3\times 10^{-46}$) \\
+$0.50$ & Conj.\ pair & $-2.2710 \pm 0.1551i$ & $2.276294$ (Cas.\ $2.275406$) \\
+$0.75$ & Conj.\ pair & $-2.2105 \pm 0.7881i$ & $2.346734$ (Cas.\ $2.346774$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Elliptic 5D analytic closure and critical-pinch radius law]\label{thm:ell-radius-closure}
+Let $E_\tau$ be smooth real ($\omega_1 > 0, e_1 > 0$), $q \in (0, 1)$, and $f, g \in \C\{x\}$ with $f(0), g(0) \in (0, 2\omega_1)$. Letting $r_\Lambda(h) := \inf\{|z| < R_h : h(z) \in \Lambda\}$ and $r_{\mathrm{crit}}^{\mathrm{ell}}(h) := \inf\{|z| < R_h : \wp(h(z))^s = -c_q^{-1}\}$,
+\[
+  R\bigl(A_{s,q;\,\tau}^{\mathrm{ell}}(f, g)\bigr) \ge \min\bigl(R_f, R_g, r_\Lambda(f), r_\Lambda(g), r_{\mathrm{crit}}^{\mathrm{ell}}(f), r_{\mathrm{crit}}^{\mathrm{ell}}(g), r_{\mathrm{branch}}^{\mathrm{ell}}(f, g; s, q, \tau)\bigr),
+\]
+where $r_{\mathrm{branch}}^{\mathrm{ell}}$ is the nearest pinch hitting $\Phi_{s,q;\,\tau}(u_*)$ ($\wp(u_*)^s = -c_q^{-1}$, plus $\Phi(0^+)$ in the compact $s < 0$ phase). At $s = 1$, $\Phi_{1,q;\,\tau}^{\mathrm{orig}}(u) = (1-q)u - q\zeta(u)$ is meromorphic with poles solely on $\Lambda$, so $r_{\mathrm{crit}}^{\mathrm{ell}}(f), r_{\mathrm{crit}}^{\mathrm{ell}}(g)$ drop out completely.
+\end{theorem}
+
+\begin{proof}
+Immediate from the analyticity domain of $\Phi_{s,q;\,\tau}$ and the holomorphic inverse function theorem for $\Phi_{s,q;\,\tau}^{-1}$ away from critical values $\Phi(u_*)$ ($\Phi'(u_*) = 0 \iff \wp(u_*)^s = -c_q^{-1}$). (Numerically, on $\tau = i, \omega_1 = 2, q = 0.5$, $A_{1,0.5;\,i}^{\mathrm{ell,orig}}(1+x, 1.5+x)$ has conjugate critical pinches at $|z_*| = 0.582984 < 1 = r_\Lambda(f)$, matching Casorati's estimator $0.583256$.)
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Unified comparison of infinite Taylor-series encodings on the 5D master space $\Mcal_5(\tau)$.}
+\label{tab:taylor-comparison}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.5cm}p{1.9cm}p{2.9cm}p{4.3cm}@{}}
+\toprule
+5D encoding & Slice $(s, r)$ & Target class & Exact inversion / convergence wall \\
+\midrule
+Rational $r_f(x)$ (Thm.~\ref{thm:rank-profile-bijection}) & $s=1$, Strip~$1$ & All $\R[[x]], \C\{x\}$ ($c_0 > 0$) & $1$-line quotient \eqref{eq:rf-quotient}; real poles $f_\pm$ on $\C\setminus(-\infty,0]$ \\
+Elliptic $r_f^{\mathrm{ell}}(x)$ (Thm.~\ref{thm:ell-rank-profile}) & Ell.\ $s=1$, Strip~$1$ & All $\C\{x\}$ ($c_0 \in (0, 2\omega_1)$) & $1$-line elliptic quotient; nearest $\Lambda$-hit or $D^{\mathrm{ell}}=0$ \\
+$\Psi^{(m)}_{1,q}$ series (Thm.~\ref{thm:two-tier-psi}) & $s=1$, fixed $q$ & Entire, type $\tau < \frac{1-q}{q}$ & Two-tier wall: inner $R_f>\rho$, outer diverges if non-entire \\
+Laplace--Borel (Thm.~\ref{thm:laplace-borel}) & $s=-1$, $q=\lambda/d$ & Exp.\ type / compl.\ monotone & $O(1/d)$ P\'olya--Borel; positive cone $=$ Stieltjes PSD \\
+Weierstrass folds (Thm.~\ref{thm:weierstrass-folds}) & $s=-1$, Strip~$1$ & Finite-order entire (incl.\ $\sigma$) & Infinite $\oplus_q$-fold; genus-$p$ zero convergence $\sum |r_k|^{-(p+1)}<\infty$ \\
+Shift operator $Q_f$ (Prop.~\ref{prop:inf-shift-op}) & $s=-1$, $b=-1$ & All $\C[[x]]$ / $\C\{x\}$ on $|x|<r$ & Bounded on $\ell^2$ after $r$-rescaling ($r < R_f$) \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -97,10 +97,16 @@ $\lociA \cap \lociB = \{(2,2)\}$; see Figure~\ref{fig:locus}.
 \end{theorem}
 
 \begin{proof}
-The criterion is $c_1 = d_1$, i.e.\ Proposition~\ref{prop:corner-loci}. For the strict
-inclusion, $(1.5,\,2.861835089\ldots) \in \corner$ with
-$\Ltan = \Rtan = -0.2965\ldots \neq 0$, so it lies on $\corner$ but not on $\lociA$, where
-$\Ltan = 0$.
+The criterion is $c_1 = d_1$, i.e.\ Proposition~\ref{prop:corner-loci}. Differentiating
+$\Ltan(a,b) = a^2b^2 - a^2b - ab^2$ and $\Rtan(a,b) = (b-1)\ln a - \ln b$ in $a$ gives
+$\partial_a(\Ltan - \Rtan)(2,2) = (2ab^2 - 2ab - b^2 - (b-1)/a)|_{(2,2)} = 4 - \tfrac12 =
+\tfrac72 \neq 0$, so $\nabla(\Ltan-\Rtan)(2,2) \neq 0$. For the strict inclusion, fix
+$a = \tfrac32$ and put $f(b) := \Ltan(\tfrac32,b) - \Rtan(\tfrac32,b)$. Then
+$f(2) = -\tfrac32 - \ln\tfrac34 = -\tfrac32 + \ln\tfrac43 < -\tfrac32 + \tfrac13 < 0$ (using
+$\ln(1+x) < x$ for $x>0$), whereas $f(3) = 0 - \ln\tfrac34 = \ln\tfrac43 > 0$. By the
+intermediate value theorem there exists $b_0 \in (2,3)$ with $(\tfrac32,b_0) \in \corner$;
+since the unique $b$ with $(\tfrac32,b) \in \lociA$ is $b = 3 \neq b_0$, we have
+$(\tfrac32,b_0) \in \corner \setminus \lociA$.
 \end{proof}
 
 \begin{remark}
@@ -133,24 +139,75 @@ So the corner is $C^2$ at exactly two points of $\Rpos^2$: $(2,2)$ and $(a_2,b_2
 marked points of Figure~\ref{fig:locus}.
 \end{theorem}
 
-\begin{proof}[Proof of the criterion]
+\begin{proof}
 Substituting $c_1 = d_1 = \Rtan$ into $c_2 = d_2$ from \eqref{eq:corner-coeffs} gives
 $\tfrac{\Rtan}{2ab}[2(ab-1)^2+\Rtan] = 0$. If $\Rtan = 0$ then $c_1 = 0$, i.e.\
 $(a,b)\in\lociA$, while $\Rtan = 0$ is $a^b = ab$, i.e.\ $(a,b)\in\lociB$; the intersection is
 $\{(2,2)\}$ by Lemma~\ref{lem:intersection}.
+
+For the second alternative, eliminating $\Rtan$ yields the algebraic condition
+$\Ltan = -2(ab-1)^2$, which collects in $b$ as the quadratic
+\[
+  Q_a(b) := a(3a-1)b^2 - a(a+4)b + 2 = 0 .
+\]
+Its discriminant is $\Delta(a) = (a^2+4a)^2 - 8a(3a-1) = a\,P(a)$ with
+$P(a) := a^3 + 8a^2 - 8a + 8 = a^3 + 8\bigl((a-\tfrac12)^2 + \tfrac34\bigr) \ge 6 > 0$ on
+$\Rpos$, so the two roots never meet. Rationalising the numerator of the minus root gives
+\[
+  b_-(a) = \frac{4}{a^2+4a+\sqrt{\Delta(a)}},
+\]
+which is positive and real-analytic on all of $\Rpos$, including at the degree drop
+$a = \tfrac13$, where $Q_{1/3}(b) = -\tfrac{13}{9}b + 2$ has unique root
+$b = \tfrac{18}{13} = b_-(\tfrac13)$. The other root
+$b_+(a) = \bigl(a^2+4a+\sqrt{\Delta(a)}\bigr)/\bigl(2a(3a-1)\bigr)$ is negative for
+$0 < a < \tfrac13$, undefined at $a = \tfrac13$, and positive and real-analytic on
+$(\tfrac13,\infty)$. Substituting $b = b_\pm(a)$ into $\Rtan + 2(ab-1)^2 = 0$ reduces the
+second alternative to the one-variable zeros of
+\[
+  g_\pm(a) := \bigl(b_\pm(a)-1\bigr)\ln a - \ln b_\pm(a) + 2\bigl(a\,b_\pm(a)-1\bigr)^2
+\]
+on $\Rpos$ resp.\ $(\tfrac13,\infty)$. Four explicit analytic tail bounds eliminate the
+unbounded and singular ends:
+\begin{enumerate}[label=\textup{(T\arabic*)},leftmargin=*]
+\item \emph{$g_- < 0$ on $(0,\tfrac18]$:} for $0<a\le\tfrac45$ one has $P(a)\le 8$ (since
+  $a^2+8a-8\le 0$), so $\sqrt{\Delta}\le 2\sqrt{2a}$ and
+  $b_-(a) \ge 4/(a^2+4a+2\sqrt{2a})$; on $(0,\tfrac18]$ this gives
+  $b_- \ge 4/(\tfrac1{64}+\tfrac12+1) = \tfrac{256}{97}$, whence
+  $(b_--1)\ln a \le -\tfrac{159}{97}\ln 8 < -3.40$ and
+  $-\ln b_- \le -\ln\tfrac{256}{97} < -0.97$. Meanwhile $P(a) \ge 8(1-a)$ gives
+  $b_-(a) \le \sqrt{2/(a(1-a))}$, so $ab_- \le \sqrt{2a/(1-a)} \le \sqrt{2/7} < 1$ and
+  $2(ab_--1)^2 < 2$; summing gives $g_-(a) < -2.37 < 0$.
+\item \emph{$g_- > 0$ on $[3,\infty)$:} since $\Delta(a) - a^4 = 8a(a^2-a+1) > 0$, we have
+  $\sqrt{\Delta} > a^2$ and $b_-(a) < 2/(a^2+2a) < 1$ for $a\ge 3$; hence
+  $(b_--1)\ln a > -\ln a$, $-\ln b_- > \ln((a^2+2a)/2) > \ln(a^2/2)$, and
+  $g_-(a) > \ln(a/2) \ge \ln\tfrac32 > 0$.
+\item \emph{$g_+ > 0$ on $(\tfrac13,\tfrac25]$:} dropping $\sqrt{\Delta}>0$ gives
+  $b_+(a) > (a+4)/(2(3a-1)) \ge 11$ on $(\tfrac13,\tfrac25]$; since $\ln a > -\ln 3$ and
+  $ab_+-1 > b_+/3-1 > 0$, we get $g_+(a) > \varphi(b_+(a))$ where
+  $\varphi(b) := 2(b/3-1)^2 - (b-1)\ln 3 - \ln b$. Since
+  $\varphi(11) = \tfrac{128}{9} - 10\ln 3 - \ln 11 > 0.83$ and
+  $\varphi'(b) = \tfrac49(b-3) - \ln 3 - 1/b > 2 > 0$ for $b\ge 11$, we have $g_+ > 0.8 > 0$.
+\item \emph{$g_+ > 0$ on $[6,\infty)$:} for $a\ge 6$, $Q_a(1) = (2a-1)(a-2) > 0$ and
+  $Q_a(\tfrac13) = 2 - \tfrac{13a}{9} < 0$, so $b_- < \tfrac13 < b_+ < 1$. Thus
+  $(b_+-1)\ln a > -\ln a$, $-\ln b_+ > 0$, and $ab_+ > a/3 \ge 2$, whence
+  $g_+(a) > 2(a/3-1)^2 - \ln a$, which equals $2-\ln 6 > 0.2 > 0$ at $a=6$ and has positive
+  derivative $\tfrac43(a/3-1) - 1/a$ for $a\ge 6$.
+\end{enumerate}
+The remaining compact intervals --- $[\tfrac25,6]$ for $g_+ > 0$, and $[\tfrac18,0.36]$,
+$[0.37,3]$ and the root window $[0.36,0.37]$ for $g_-$ --- are certified by ball arithmetic as
+summarised in Remark~\ref{rem:certificate}, yielding a unique zero $a_2 \in [0.36,0.37]$ of
+$g_-$ (and none of $g_+$) with the stated enclosure for $(a_2,b_2) = (a_2,b_-(a_2))$.
 \end{proof}
 
-\begin{remark}[The certificate]\label{rem:certificate}
-% Source: complex_rank.md Lem. 5.6c, Def. 5.6d, Lem. 5.6e, Prop. 5.6f, Thm. 5.6g.
-The second alternative reduces to one variable: $\Ltan = -2(ab-1)^2$ is the quadratic
-$a(3a-1)b^2-a(a+4)b+2 = 0$ in $b$, whose discriminant $a(a^3+8a^2-8a+8)$ is positive on
-$\Rpos$, so its two roots $b_\pm(a)$ never meet and are real-analytic where positive. The
-residual condition is
-$g_\pm(a) := \bigl(b_\pm(a)-1\bigr)\ln a-\ln b_\pm(a)+2\bigl(a\,b_\pm(a)-1\bigr)^2 = 0$, and
-four explicit tail bounds leave two compact middles. Those, and $g_-' > 0$ on the root window
-$[0.36,0.37]$, are certified in $77$ intervals of \texttt{arb} ball arithmetic at $256$ bits by
-\texttt{scratch/}\allowbreak\texttt{complex\_rank\_c2\_certificate.py}, which returns $34$
-certified digits of $a_2$ and $b_2$; we quote twelve.
+\begin{remark}[The ball-arithmetic certificate]\label{rem:certificate}
+% Source: complex_rank.md Prop. 5.6f, Thm. 5.6g.
+The four compact intervals left by \textup{(T1)}--\textup{(T4)} are certified in $77$
+intervals of \texttt{arb} ball arithmetic at $256$ bits by an accompanying verification script
+(available in the ancillary repository accompanying the paper): $g_+ > 0$ on $[\tfrac25,6]$
+($57$ intervals), $g_- < 0$ on $[\tfrac18,0.36]$ ($8$ intervals), $g_- > 0$ on $[0.37,3]$
+($12$ intervals), and on the root window $W := [0.36,0.37]$ the monotonicity bound
+$g_-'|_W \subseteq [4.47,5.53] > 0$ together with $g_-(0.36) < 0 < g_-(0.37)$. Bisecting $W$
+returns $34$ certified digits of $a_2$ and $b_2$, of which twelve are quoted above.
 \end{remark}
 
 % Source: complex_rank.md Thm. 5.6 (uses no numerical input).
@@ -180,8 +237,8 @@ constant.
 
 \begin{remark}[Reconciliation with the no-go theorem]
 % Source: complex_rank.md Cor. 5.10, Thm. 5.11, Cor. 5.12; rank_velocity.md Cor. 3.3. The
-% no-go theorem itself is CITED to paper 1 and is not reproved here.
-The no-go theorem of \cite{louderback2026a} says that a rank curve satisfying its hypothesis
+% no-go theorem itself is CITED to paper 2 and is not reproved here.
+The no-go theorem of \cite{louderback2026b} says that a rank curve satisfying its hypothesis
 and pointwise differentiable at $r = 2$ for every $(a,b)$ has tangent identically zero there.
 Construction A satisfies that hypothesis with $u = v = \ln-\mathrm{id}$, and $\Ltan,\Rtan$
 are not identically zero, so the theorem forces $\corner \neq \Rpos^2$, which
@@ -201,7 +258,9 @@ disagreeing. Nor is there an analytic bypass, since a function holomorphic near 
 restricting to both germs would force $c_n = d_n$ for all $n$ by the identity theorem,
 contradicting Theorem~\ref{thm:C3}. The rank axis is a chain of two analytic arcs, glued $C^0$
 always, $C^1$ exactly on $\corner$, $C^2$ at two points (computer-assisted) and $C^\omega$ only at $(2,2)$; and
-this is not an artefact of the clock, since $r = \kappa(q)$ with $\kappa'\neq0$ multiplies
-$\Ltan/\Rtan$ by the single constant $\kappa'(2^+)/\kappa'(2^-)$, the same for every $(a,b)$,
-while that ratio is $20.856\ldots$ at $(2,3)$ and $34.856\ldots$ at $(1.7,4.1)$.
+this is not an artefact of the clock, since a piecewise-$C^1$ reparametrisation
+$\tilde r = \kappa(r)$ of the rank variable with $\kappa(2)=2$ and $\kappa'(2^\pm)\neq 0$
+multiplies the ratio $\Ltan/\Rtan$ of the one-sided derivatives at $r=2$ by the single
+constant $\kappa'(2^+)/\kappa'(2^-)$, independent of $(a,b)$, whereas $\Ltan/\Rtan$ takes
+distinct values $20.856\ldots$ at $(2,3)$ and $34.856\ldots$ at $(1.7,4.1)$.
 \end{remark}

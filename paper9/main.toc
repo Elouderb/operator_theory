@@ -1,0 +1,31 @@
+\contentsline {section}{\tocsection {}{1}{Introduction}}{3}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{Position in the ten-paper program}}{3}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Theorem roadmap}}{4}{subsection.1.2}%
+\contentsline {subsection}{\tocsubsection {}{1.3}{Epistemic provenance and machine-checked Lean\nonbreakingspace 4 verification}}{7}{subsection.1.3}%
+\contentsline {section}{\tocsection {}{2}{Modular forms, cusp inflection, and Picard--Fuchs equations}}{7}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{Quasi-modular cusp locus and the Ramanujan inflection polynomial}}{8}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{Exact Picard--Fuchs ODEs on the $s = -1$ and $s = 0$ slices}}{10}{subsection.2.2}%
+\contentsline {subsection}{\tocsubsection {}{2.3}{Maass--Shimura differential geometry of the Legendre circle}}{13}{subsection.2.3}%
+\contentsline {subsection}{\tocsubsection {}{2.4}{Hecke correspondences and 2-torsion wall modular geometry}}{14}{subsection.2.4}%
+\contentsline {section}{\tocsection {}{3}{$p$-Adic formal groups, mod-$p$ reduction, and the unified elliptic thread}}{16}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{Rational $(s,q)$ formal group integrality across all integers $s$}}{16}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{Elliptic $(s,u,q)$ formal groups over $\mathbb {Z}_p$: $B = 0$ miracle and CM-matched slices}}{18}{subsection.3.2}%
+\contentsline {subsection}{\tocsubsection {}{3.3}{$p$-Adic Lambert $W_p$, ultrametric Construction\nonbreakingspace A, and mod-$p$ jet shadows}}{21}{subsection.3.3}%
+\contentsline {subsection}{\tocsubsection {}{3.4}{The unified elliptic thread: Chowla--Selberg $\leftrightarrow $ Gross--Koblitz, $j = 3456$, and mod-$p$ cusp forms}}{22}{subsection.3.4}%
+\contentsline {section}{\tocsection {}{4}{Krichever--Novikov Lie algebroids, finite-gap Lam\'e operators, and 5D differential constructions}}{27}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Elliptic Krichever--Novikov algebras and Virasoro central extensions}}{27}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{Exponential-family rank-$1$ curvature, 5D Lie algebroid, and CM conic-quotient classification}}{29}{subsection.4.2}%
+\contentsline {subsection}{\tocsubsection {}{4.3}{5D rank-dropping calculus, PDEs, $\mathfrak {sl}_2(\mathbb {R})$ Lax triple, and modular $q$-Burgers PDE}}{32}{subsection.4.3}%
+\contentsline {subsection}{\tocsubsection {}{4.4}{Finite-gap Lam\'e / Darboux--Treibich--Verdier Schr\"odinger operators}}{33}{subsection.4.4}%
+\contentsline {subsection}{\tocsubsection {}{4.5}{Strip-2 $b$-Poisson geometry and 5D vertical contact / Legendrian geometry on $\mathcal {M}_5(\tau )$}}{34}{subsection.4.5}%
+\contentsline {section}{\tocsection {}{5}{Complex directional infinities and boundary asymptotics on $\mathcal {M}_5(\tau )$}}{36}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{Radial compactification $S^1_\infty $ and the 5-region $(s,q)$ conjugate-infinity hierarchy}}{36}{subsection.5.1}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{Elliptic boundary faces of $\overline {\mathcal {M}}_5$: tropical $s \to \pm \infty $, antipodal $q \to \pm \infty $, and bounded $r \to +\infty $}}{39}{subsection.5.2}%
+\contentsline {section}{\tocsection {}{6}{Next-frontier $\pi ^\pi $ measures and elliptic Ax--Schanuel transcendence}}{41}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{Unconditional simultaneous Diophantine approximation measures for $\{\pi ^\pi , M_{q_1}(\pi ,\pi ), M_{q_2}(\pi ,\pi )\}$}}{41}{subsection.6.1}%
+\contentsline {subsection}{\tocsubsection {}{6.2}{Unconditional Elliptic Ax--Schanuel on $E^{\natural }$ ($s = 1$) and $J_{\tau ,p}$ ($s = -1$)}}{43}{subsection.6.2}%
+\contentsline {subsection}{\tocsubsection {}{6.3}{CM torsion Nesterenko bridges, universal transcendence of $a_0$, and $j(\tau _{\mathrm {cusp}})$}}{44}{subsection.6.3}%
+\contentsline {section}{\tocsection {}{7}{Machine-checked Lean\nonbreakingspace 4 ledger and open problems}}{47}{section.7}%
+\contentsline {subsection}{\tocsubsection {}{7.1}{Machine-checked Lean\nonbreakingspace 4 certificates in \texttt {EllipticModular5D.lean}}}{47}{subsection.7.1}%
+\contentsline {subsection}{\tocsubsection {}{7.2}{Consolidated open problems}}{47}{subsection.7.2}%
+\contentsline {section}{\tocsection {}{}{References}}{50}{section*.2}%

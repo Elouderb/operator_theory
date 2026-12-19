@@ -1,0 +1,162 @@
+\section{The complex unit \texorpdfstring{$n$}{n}-sphere hierarchy \texorpdfstring{$S^3 \subset S^5 \subset S^7 \subset S^9 \subset \C^5$}{S3 < S5 < S7 < S9 < C5}}\label{sec:complex-sphere}
+
+Sections~\ref{sec:complex-sphere}--\ref{sec:dual-numbers} constitute \textbf{Part~II} of this paper: lifting all five collapsed coordinates $(s, u, r, a, b)$ simultaneously into $\C^5$, its nested complex unit spheres, intrinsic 7D Tanaka--Webster CR/contact geometry, and dual, hyperdual, complex-dual, and generalized-complex $\Abb_\kappa$ algebras.
+
+\subsection{Nested sphere hierarchy, dual Hopf fibrations, and 7D CR/contact transversality}
+
+Equip $\C^5$ with coordinates $z = (s, u, r, a, b)$ (or shifted rank $q = r - 1$), standard Hermitian inner product $\langle z, w \rangle := \sum_{j=1}^{5} z_j\bar{w}_j$, Euclidean metric $g := \re\langle \cdot, \cdot \rangle$, complex structure $Jv := iv$, and symplectic form $\omega_{\mathrm{std}} := -\im\langle \cdot, \cdot \rangle = \frac{i}{2}\sum_{j=1}^5 dz_j \wedge d\bar{z}_j$. Each unit sphere $S^{2k-1} = \{\rho(z) := \sum_{j=1}^k |z_j|^2 - 1 = 0\} \subset \C^k$ ($k \in \{2, 3, 4, 5\}$) inherits the standard Sasakian contact $1$-form and Reeb vector field
+\begin{equation}\label{eq:std-sasakian}
+  \alpha_{\mathrm{std}} := \frac{i}{2}\sum_{j=1}^k (z_j\,d\bar{z}_j - \bar{z}_j\,dz_j), \qquad R_{\mathrm{Reeb}}(z) := iz,
+\end{equation}
+generating the complex Hopf fibration $S^1 \hookrightarrow S^{2k-1} \xrightarrow{\pi_{k-1}} \C\Pbb^{k-1}$ with strictly pseudoconvex CR distribution $H_z S^{2k-1} = \ker(\alpha_{\mathrm{std}}|_z) = \ker(\partial\rho|_z)$ and positive-definite Levi form $L_{S^{2k-1}}(v, v) = d\alpha_{\mathrm{std}}(v, Jv) = 2\|v\|^2 > 0$.
+
+Inside $\C^5_{(s, u, r, a, b)}$, the coordinate subspaces form the totally geodesic nested hierarchy
+\[
+  S^3_{(a,b)} \hookrightarrow S^5_{(u,a,b)} \hookrightarrow S^7_{(u,r,a,b)} \hookrightarrow S^9,
+  \qquad
+  S^3_{(s,r)} \hookrightarrow S^5_{(s,u,r)} \hookrightarrow S^9,
+\]
+with complex Hopf projection $\pi_H(z_1, z_2) = (2\re(z_1\bar{z}_2), 2\im(z_1\bar{z}_2), |z_1|^2 - |z_2|^2) \in S^2$ on $S^3$. On the $4$-input sphere $S^7_{(s,r,a,b)}$, identifying $\C^4 \cong \Hbb^2$ via parameter quaternion $q_{\mathrm{param}} := s + r\bj$ and operand quaternion $q_{\mathrm{op}} := a + b\bj$ yields a \textbf{dual Hopf structure}: both the complex Hopf fibration $S^1 \hookrightarrow S^7 \xrightarrow{\pi_3} \C\Pbb^3$ and the quaternionic Hopf fibration $S^3 \hookrightarrow S^7 \xrightarrow{\pi_\Hbb} \Hbb\Pbb^1 \cong S^4$,
+\begin{equation}\label{eq:quat-hopf}
+  \pi_{\Hbb}(s, r, a, b) = \bigl(2\,q_{\mathrm{param}}\,\bar{q}_{\mathrm{op}},\; (|s|^2 + |r|^2) - (|a|^2 + |b|^2)\bigr) \in \Hbb \oplus \R \cong \R^5,
+\end{equation}
+factoring through the Penrose twistor fibration $\C\Pbb^1 \hookrightarrow \C\Pbb^3 \to S^4$, whose polar coordinate $x_5 = (|s|^2 + |r|^2) - (|a|^2 + |b|^2)$ measures parameter--operand norm balance.
+
+On an open domain $\Om \subset \C^5$ where the Strip-1 generator $\Phi_{s, r-1}$ is single-valued holomorphic, define the complex $4$-fold $\Mfive^{\C} := \{z \in \Om : G_1(z) := \Phi_{s,r-1}(u) - \Phi_{s,r-1}(a) - \Phi_{s,r-1}(b) = 0\}$ and the holomorphic radial Euler operator $E_{\C} := \sum_{j=1}^{5} z_j\,\partial_{z_j} = \frac{1}{2}(R_{\mathrm{rad}} - i R_{\mathrm{Reeb}})$.
+
+\begin{theorem}[Cauchy--Schwarz transversality, 7D CR/contact structure, and induced Reeb vector field of $\Sigma_7 = \Mfive^{\C} \cap S^9$; \texttt{[PROVED]} + \texttt{[PROVED (computer-\allowbreak assisted)]} + \texttt{[NUMERICAL]}]\label{thm:cs-cr-transversality}
+Let $z \in \Sigma_7 := \Mfive^{\C} \cap S^9$ be a regular point ($\|\partial G_1(z)\| > 0$), and define $\vartheta(z) \in [0, \frac{\pi}{2}]$ by $\cos\vartheta(z) := |E_{\C} G_1(z)| / \|\partial G_1(z)\|$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Exact transversality criterion.} $\Mfive^{\C}$ intersects $S^9$ transversely at $z$ iff $\partial G_1(z) \wedge \partial\rho(z) \neq 0$, obeying the Lagrange identity on $S^9$
+  \begin{equation}\label{eq:cs-trans}
+    \|\partial G_1(z) \wedge \partial\rho(z)\|^2 = \|\partial G_1(z)\|^2 - |E_{\C} G_1(z)|^2 = \|\partial G_1(z)\|^2 \sin^2\vartheta(z) > 0.
+  \end{equation}
+  In particular, $E_{\C} G_1(z) = 0$ automatically guarantees transversality ($\sin\vartheta = 1$). On the open transverse locus $\Sigma_7^{\mathrm{tr}} := \{z \in \Sigma_7 : |E_{\C} G_1(z)| < \|\partial G_1(z)\|\}$, $\Sigma_7^{\mathrm{tr}}$ is a smooth real $7$-manifold.
+  \item \emph{Strictly pseudoconvex 7D CR/contact structure.} At every $z \in \Sigma_7^{\mathrm{tr}}$, $H_z\Sigma_7 := T_z\Sigma_7 \cap J(T_z\Sigma_7) = \ker(\partial G_1|_z) \cap \ker(\partial\rho|_z)$ has complex dimension $3$, and $\alpha_{\Sigma_7} := \iota^*\alpha_{\mathrm{std}}$ is a strictly pseudoconvex contact $1$-form ($\alpha_{\Sigma_7} \wedge (d\alpha_{\Sigma_7})^3 > 0$) with Levi form $L_{\Sigma_7}(v, v) = 2\|v\|^2 > 0$.
+  \item \emph{Induced tilted Reeb vector field $R_{\Sigma_7}$.} $E_{\C} G_1(z) \neq 0$ holds iff $\Sigma_7^{\mathrm{tr}}$ is transverse to $R_{\mathrm{Reeb}}$ iff $\pi_4|_{\Sigma_7^{\mathrm{tr}}} : \Sigma_7^{\mathrm{tr}} \to \C\Pbb^4$ is a local immersion. Across all of $\Sigma_7^{\mathrm{tr}}$, the unique Reeb vector field of $(\Sigma_7^{\mathrm{tr}}, \alpha_{\Sigma_7})$ is
+  \begin{equation}\label{eq:reeb-sigma7}
+    R_{\Sigma_7}(z) = \frac{i\,\|\partial G_1(z)\|^2}{\|\partial G_1(z)\|^2 - |E_{\C} G_1(z)|^2}\!\left(z - \frac{E_{\C} G_1(z)}{\|\partial G_1(z)\|^2}\,\overline{\partial G_1(z)}\right),
+  \end{equation}
+  with speed magnification $c_{\mathrm{Reeb}}(z) := \csc^2\vartheta(z) \ge 1$ ($R_{\Sigma_7} = R_{\mathrm{Reeb}}$ iff $E_{\C} G_1 = 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Writing $G_1 = U + iV$, a real relation $\lambda_1 dU + \lambda_2 dV + \lambda_3 d\rho = 0$ decomposes by bidegree into $c\,\partial G_1 + \lambda_3\partial\rho = 0$ ($c = \frac{1}{2}(\lambda_1 - i\lambda_2)$), which has a nontrivial solution iff $\partial G_1 \wedge \partial\rho = 0$; Lagrange's identity on $\|z\| = 1$ gives \eqref{eq:cs-trans}. (ii) Complex linearity of $T_z\Mfive^{\C}$ makes $H_z\Sigma_7 = \ker(\partial G_1) \cap \ker(\partial\rho)$ of complex dimension $5 - 2 = 3$, on which $d\alpha_{\Sigma_7}(v, Jv) = 2\|v\|^2 > 0$ is nondegenerate symplectic. (iii) Put $N := \overline{\partial G_1}$ so $\langle w, N \rangle = \partial G_1(w)$ and $\langle z, N \rangle = E_{\C} G_1$. Direct evaluation on \eqref{eq:reeb-sigma7} yields $\langle R_{\Sigma_7}, N \rangle = 0$ (tangency to $\Mfive^{\C}$), $\langle R_{\Sigma_7}, z \rangle = i$ (tangency to $S^9$ and $\alpha_{\mathrm{std}}(R_{\Sigma_7}) = 1$), and $i R_{\Sigma_7} \in \R z \oplus \C N = (T_z\Sigma_7)^{\perp_\R}$, giving $d\alpha_{\Sigma_7}(R_{\Sigma_7}, w) = -2\re\langle i R_{\Sigma_7}, w \rangle = 0$ for all $w \in T_z\Sigma_7$. Certified symbolically and at 45~dps (Reeb tangency residual $3.28 \times 10^{-47}$) in \code{verify\_complex\_sphere\_5d.py}.
+\end{proof}
+
+\begin{theorem}[Exact $U(1)$ symmetry-breaking classification and discrete $\mu_{|s|}$-lens slices; \texttt{[PROVED]} + \texttt{[NULL]} + \texttt{[NUMERICAL]}]\label{thm:u1-breaking}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Fiber $U(1)$ rotation $(u, a, b) \mapsto e^{i\theta}(u, a, b)$ on $S^5_{(u, a, b)}$ at fixed $(s, r = 1 + q)$.} $\Mcal_{s, r} \cap S^5_{(u, a, b)}$ is continuously $U(1)$-invariant (descending to a complex curve in $\C\Pbb^2$) \textbf{if and only if} either: (a) $q = 0$ ($u = a + b$, projective line $\C\Pbb^1$); (b) $s = 0$ in boundary-zero gauge ($u^{1-q} = a^{1-q} + b^{1-q}$, degree-$d$ Fermat curves for $1 - q = d \in \Z_{\ge 1}$); or (c) the exceptional canonical-gauge harmonic slice $(s, q) = (0, 2)$ ($u^{-1} = a^{-1} + b^{-1}$, smooth conic). For all other $(s, q)$, fiber $U(1)$-invariance is strictly broken (\texttt{[NULL]}).
+  \item \emph{Discrete $\mu_m$-lens slices.} At every negative integer $s = -m$ ($m \ge 2$) in boundary-zero gauge, $\Phi_{-m,q}^{(0)}(\zeta x) = \zeta\,\Phi_{-m,q}^{(0)}(x)$ for all $\zeta \in \mu_m$, so $A_{-m,q}^{(0)}$ descends to the lens space $L(m; 1, 1, 1) = S^5/\mu_m$ (e.g.\ $\R\Pbb^5$ at $s = -2$). For $s \in \Z_{>0}$, the logarithmic residue at $u = 0$ breaks even $\mu_s$.
+  \item \emph{Global 5D $U(1)$ breaking (\texttt{[NULL]}).} On origin-centered $S^9_{(s, u, r, a, b)}$, no open subset of $\Mfive^{\C}$ is globally $U(1)$-invariant; on shifted-rank $S^9_{(s, u, q, a, b)}$, the unique globally $U(1)$-invariant slice is $\{q = 0, u = a + b\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fiber $U(1)$-invariance requires $\Phi_{s,q}(\lambda u) = \kappa(\lambda)\Phi_{s,q}(u)$, so the ratio $\Phi'_{s,q}(\lambda u)/\Phi'_{s,q}(u)$ must be independent of $u$, forcing $\lambda^{-s} = 1$ for $s \neq 0, q \notin \{0, 1\}$. No continuous subgroup of $U(1)$ satisfies $\lambda^{-s} = 1$, while $s = -m \in \Z_{\le -2}$ preserves $\mu_m$. At $s = 0$, $\Phi_{0,q}(u) = \frac{u^{1-q}}{1-q} + K_q$ is homogeneous iff $K_q = 0$, holding in boundary-zero gauge and in canonical gauge iff $(1-q) - (1-q)^{-1} = 0 \iff q \in \{0, 2\}$. Part~(iii) follows from non-homogeneity of $r = 1 + q$ and $u^{-s}$ under global $e^{i\theta}$ scaling.
+\end{proof}
+
+\subsection{The silver-ratio transverse unknot \texorpdfstring{$\lociA^{\C} \cap S^3$}{L1C cap S3} and Construction A pinch ladder}
+
+\begin{theorem}[Silver-ratio threshold, parabolic-cylinder Hopf oval, and transverse-unknot classification of $\lociA^{\C} \cap S^3$; \texttt{[PROVED]} + \texttt{[PROVED (computer-assisted)]} + \texttt{[CITED]} + \texttt{[NUMERICAL]}]\label{thm:l1-unknot}
+Let $\gamma := \lociA^{\C} \cap S^3 = \{(a, b) \in S^3 : a + b = ab\}$ and let $D_{\lociA} := \lociA^{\C} \cap \overline{B^4}$ be its holomorphic filling.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Inverse silver-ratio threshold and Hopf coordinate.} Writing $a = \rho_1 e^{i\theta_1}$, $b = \rho_2 e^{i\theta_2}$ ($\rho_1^2 + \rho_2^2 = 1$), $P := \rho_1\rho_2$, and $\delta := \theta_1 - \theta_2$, we have $\cos\delta = \frac{P^2 - 1}{2P} \in [-1, -\frac{3}{4}]$ and
+  \begin{equation}\label{eq:silver-ratio}
+    P = |a||b| \in \Bigl[\sqrt{2} - 1,\; \frac{1}{2}\Bigr].
+  \end{equation}
+  In the affine conic coordinate $w := a - 1 = a/b = r e^{i\phi}$ ($a = 1 + w$, $b = 1 + w^{-1}$), $w$ coincides identically with the Hopf stereographic coordinate, with $|a|^2 = \frac{r^2}{1+r^2}$, $|b|^2 = \frac{1}{1+r^2}$, $t := r + r^{-1} = P^{-1} = -\cos\phi + \sqrt{\cos^2\phi + 1} \in [2, 1 + \sqrt{2}]$, and extremal radii $\rho_{\min} = \sqrt{\frac{1 - \sqrt{8\sqrt{2}-11}}{2}} \approx 0.468990$, $\rho_{\max} = \sqrt{\frac{1 + \sqrt{8\sqrt{2}-11}}{2}} \approx 0.883204$.
+  \item \emph{Parabolic-cylinder Hopf projection onto $S^2$.} $\pi_H : \gamma \to S^2$ is a bijection onto the single smooth simple closed curve $\bar{\gamma} \subset S^2$ cut out by the parabolic cylinder
+  \begin{equation}\label{eq:hopf-parabolic}
+  \begin{gathered}
+    4X + Z^2 = -3, \qquad Y^2 = \frac{7 - 22Z^2 - Z^4}{16}, \\
+    |Z| \le Z_{\max} := \sqrt{8\sqrt{2} - 11} \approx 0.560097,
+  \end{gathered}
+  \end{equation}
+  yielding a global real-analytic parameterization over $\psi \in \R/2\pi\Z$ via $Z(\psi) = Z_{\max}\sin\psi$.
+  \item \emph{Transverse unknot, maximal self-linking, and Hopf linking.} $\gamma$ is a single connected component intersecting $S^3$ globally transversely with $\min_{w \in \gamma}|\Delta_{\mathrm{tr}}(w)| = \frac{\sqrt{7}}{2} > 0$ (at $r = 1$). Because $D_{\lociA}$ is a smooth embedded holomorphic $2$-disk in $\overline{B^4}$, $\gamma = \partial D_{\lociA}$ is a globally positively transverse unknot ($\alpha_{\mathrm{std}}(\dot{\gamma}) \ge 0.740939 > 0$) achieving the maximal Bennequin--Rudolph self-linking number $\slk(\gamma) = -\chi(D_{\lociA}) = -1$ \cite{bennequin1983,rudolph1993} (\texttt{[CITED]}), with exact Hopf-fiber linking numbers
+  \begin{equation}\label{eq:hopf-linking}
+    \lk(\gamma, F_a) = +1, \qquad \lk(\gamma, F_b) = +1, \qquad \lk(\gamma, F_{a+b}) = +2.
+  \end{equation}
+  \item \emph{Exact arc length and Stokes contact action.}
+  \begin{align}
+    L(\gamma) &= \oint_\gamma \sqrt{1 + |w|^{-4}}\,|dw| = 7.208223892106326557648\ldots, \label{eq:l1-length} \\
+    \oint_\gamma \alpha_{\mathrm{std}} &= 2\Area_{\C^2}(D_{\lociA}) = 4\int_{\phi_0}^\pi t(\phi)\sqrt{t(\phi)^2 - 4}\,d\phi \nonumber \\
+    &= 6.934947015806810431809\ldots, \label{eq:l1-action}
+  \end{align}
+  where $\phi_0 = \arccos(-3/4)$ (Stokes equality verified to $2.52 \times 10^{-44}$ at 45~dps).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Taking $|a + b|^2 = |ab|^2$ on $\rho_1^2 + \rho_2^2 = 1$ gives $1 + 2P\cos\delta = P^2 \implies \cos\delta = \frac{P^2 - 1}{2P}$; since $P \le \frac{1}{2}$, $\cos\delta \in [-1, -\frac{3}{4}] \iff P \in [\sqrt{2}-1, \frac{1}{2}]$. Setting $w = a - 1$ gives $b = 1 + w^{-1}$, $a/b = w = re^{i\phi}$, and $|a|^2 + |b|^2 = 1 \iff t^2 + 2t\cos\phi - 1 = 0$, yielding $|a|^2 = r^2/(1+r^2)$ and $|b|^2 = 1/(1+r^2)$.
+
+(ii) Substituting into $\pi_H$ gives $X = \frac{2\cos\phi}{t} = -1 + t^{-2}$ and $Z^2 = 1 - 4t^{-2}$, eliminating $t^{-2}$ to yield $4X + Z^2 = -3$ and $Y^2 = 1 - X^2 - Z^2 = \frac{1}{16}(Z_{\max}^2 - Z^2)(Z^2 + 11 + 8\sqrt{2})$. Injectivity of $\pi_H|_\gamma$ holds since $a + b = e^{i\theta}ab \implies e^{i\theta} = 1$.
+
+(iii) For $G = ab - a - b$, $\Delta_{\mathrm{tr}}(w) = w^{-1} - w + |w|^{-2} - |w|^2$ achieves its minimum $|\Delta_{\mathrm{tr}}| = 2\sin\phi_0 = \frac{\sqrt{7}}{2}$ at $r = 1$. Since $D_{\lociA}$ encloses $w = -1$ and avoids $0, \infty$, it is a smooth holomorphic disk, giving $\slk(\gamma) = -1$ and winding numbers $\frac{1}{2\pi}\Delta\arg(1+w) = +1$, $\frac{1}{2\pi}\Delta\arg(\frac{1+w}{w}) = +1$, $\frac{1}{2\pi}\Delta\arg(\frac{(1+w)^2}{w}) = +2$.
+
+(iv) Stokes' theorem gives $\oint_\gamma \alpha_{\mathrm{std}} = \iint_{D_{\lociA}} 2\omega_{\mathrm{std}} = 2\Area_{\C^2}(D_{\lociA})$; inversion symmetry $w \mapsto w^{-1}$ of $D_{\lociA}$ equates $\iint r^{-3}\,dr\,d\phi = \iint r\,dr\,d\phi$, yielding \eqref{eq:l1-action}. Certified in \code{verify\_complex\_sphere\_5d.py}.
+\end{proof}
+
+\begin{theorem}[Construction~A Lambert-$\W$ pinch bifurcation ladder on $S^3$ and pinch-to-$\lociA^{\C}$ duality on $S^7$; \texttt{[PROVED]} + \texttt{[PROVED (computer-assisted)]} + \texttt{[NUMERICAL]}]\label{thm:pinch-ladder}
+For Construction~A ($s = 1$, $\alpha = \frac{1-q}{q} > 0$), let $H_A(\alpha; a, b) := \alpha ab e^{\alpha(a+b)}$, $K(a, b) := ab e^{-(a+b)}$, and $\Pcal_\alpha := \{(a, b) \in S^3 : H_A(\alpha; a, b) = -e^{-1}\}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Complex-sphere extremum of $|K|$.} On $S^3 \cap \Rpos^2$, $\max K = \frac{1}{2}e^{-\sqrt{2}} < e^{-2} < e^{-1}$, whereas on full $S^3$, $\max_{S^3}|K(a, b)| = \frac{1}{2}e^{\sqrt{2}} \approx 2.056625 > e^{-1}$ (uniquely at $(-\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}})$), so complex Lambert-$\W$ pinches pierce $S^3$.
+  \item \emph{Exact 3-stage pinch bifurcation ladder on $S^3$.} As $\alpha$ rises from $0$:
+  \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{Stage~1 (Symmetric birth on the Clifford torus $\Tbb_{\mathrm{Clif}} = \{|a|=|b|=\frac{1}{\sqrt{2}}\}$):} At $\alpha_{\mathrm{sym}} = 0.5552730106\ldots$ ($q_{\mathrm{sym}} \approx 0.642974$), $\Pcal_\alpha$ is born at the conjugate pair $a = b = \frac{1}{\sqrt{2}}e^{\pm i\theta_{\mathrm{sym}}}$ ($\theta_{\mathrm{sym}} \approx 1.204243$).
+    \item \emph{Stage~2 (First real-circle hit):} At $\alpha_{\mathrm{real}} = 0.6627434193\ldots$ ($q_{\mathrm{real}} \approx 0.601416$), $\Pcal_\alpha$ touches $S^1 \subset S^3$ tangentially at $(\pm\rho_1, \mp\rho_2)$ solving $\sqrt{\frac{t}{t+2}}e^t = e^{-1}$, $\alpha_{\mathrm{real}} = \sqrt{t(t+2)}$.
+    \item \emph{Stage~3 (Exact closed-form Clifford-torus detachment):} At
+    \begin{equation}\label{eq:clifford-detach}
+      \alpha_{\mathrm{Clifford}} = \frac{2}{e} = 0.7357588823\ldots \qquad \left(q_{\mathrm{Clifford}} = \frac{e}{e + 2} \approx 0.576117\right),
+    \end{equation}
+    $\Pcal_\alpha$ passes through $(\pm\frac{1}{\sqrt{2}}, \mp\frac{1}{\sqrt{2}}) \in \Tbb_{\mathrm{Clif}}$, and for every $\alpha \in (\frac{2}{e}, \frac{\pi}{\sqrt{2}})$ we have $\Pcal_\alpha \cap \Tbb_{\mathrm{Clif}} = \emptyset$ strictly!
+  \end{itemize}
+  \item \emph{Exact pinch-to-$\lociA^{\C}$ duality on $S^7_{(u, q, a, b)}$ and origin-centered $S^9$ pinch.} At every Construction~A pinch, $\W(H_A) = -1$ forces
+  \begin{equation}\label{eq:pinch-l1-dual}
+    u = -\frac{q}{1 - q} \iff u + q = uq \iff (u, q) \in \lociA^{\C},
+  \end{equation}
+  so the $3$-dimensional pinch locus $\Pcal_3 \subset S^7_{(u, q, a, b)}$ projects strictly into the exact holomorphic disk $D_{\lociA}$ of Theorem~\ref{thm:l1-unknot} (with real-$q$ domain $(-\rho_{\max}, +\rho_{\min})$). For $|s| < 1$, critical pinches pierce origin-centered $S^9$ directly (verified to $8.76 \times 10^{-47}$ at the $s = \frac{1}{2}$ cube-root fold).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $|K| = \rho_1\rho_2 e^{-(\rho_1\cos\theta_1 + \rho_2\cos\theta_2)} \le \frac{S^2 - 1}{2}e^S$ ($S = \rho_1 + \rho_2 \le \sqrt{2}$), maximized uniquely at $a = b = -\frac{1}{\sqrt{2}}$. (ii) Tangency $\partial H_A \wedge \partial\rho = 0$ is $\frac{|b|^2 - |a|^2}{ab} + \alpha(\bar{b} - \bar{a}) = 0$, giving Stages~1 and~2 directly on $a = b$ and $a > 0 > b$. On $\Tbb_{\mathrm{Clif}}$, write $a = \frac{1}{\sqrt{2}}e^{i(t_0 + d)}$, $b = \frac{1}{\sqrt{2}}e^{i(t_0 - d)}$ ($t_0 \in [0, \pi]$). For $\alpha \in (\frac{2}{e}, \frac{\pi}{\sqrt{2}})$, hitting $\arg H_A = \pi$ requires $\sqrt{2}\alpha\sin t_0\cos d = \pi - 2t_0$, which forces $\cos t_0\cos d \ge 0$ everywhere on $[0, \pi]$, hence $|H_A| = \frac{\alpha}{2}e^{\sqrt{2}\alpha\cos t_0\cos d} \ge \frac{\alpha}{2} > e^{-1}$, proving $\Pcal_\alpha \cap \Tbb_{\mathrm{Clif}} = \emptyset$ (with equality at $\alpha = \frac{2}{e}$ uniquely at $t_0 = \frac{\pi}{2}, d = \pm\frac{\pi}{2}$). (iii) Clearing denominators in $u = -\frac{q}{1-q}$ proves \eqref{eq:pinch-l1-dual}.
+\end{proof}
+
+\subsection{All-radius transversality of \texorpdfstring{$\Sigma_5^{(-1)}(R)$}{Sigma5(-1)(R)} and complex elliptic \texorpdfstring{$S^9$}{S9}}
+
+\begin{theorem}[All-radius AM--GM transversality $\Sigma_5^{(-1)}(R) \cong S^5$, weighted-$U(1)$ symmetry, and Milnor fibrations; \texttt{[PROVED]} + \texttt{[PROVED (computer-assisted)]} + \texttt{[CITED]} + \texttt{[NULL]}]\label{thm:sneg1-sphere}
+Let $\Vcal_{-1} := \{(u, q, a, b) \in \C^4 : F_{-1}(u, q, a, b) := u - a - b - qab = 0\}$ and $\Sigma_5^{(-1)}(R) := \Vcal_{-1} \cap S^7(R)$ ($R > 0$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Global smoothness and all-radius transversality.} $\Vcal_{-1}$ is globally smooth ($\partial_u F_{-1} \equiv 1$, Milnor number $\mu = 0$; \texttt{[NULL]} for any singularity of $\Vcal_{-1}$) and intersects $S^7(R)$ transversely for \textbf{every} $R > 0$. By Ehresmann's theorem (\texttt{[CITED]}), $\Sigma_5^{(-1)}(R) \cong S^5$ for all $R > 0$.
+  \item \emph{Weighted-$U(1)$ symmetry.} Standard Hopf $U(1)$ symmetry holds precisely on $\{qab = 0\} \cap \Sigma_5^{(-1)}$ ($E_{\C} F_{-1} = -2qab$), whereas the free isometric weighted-$U(1)$ action $\rho_{(1,-1,1,1)}(\theta) : (u, q, a, b) \mapsto (e^{i\theta}u, e^{-i\theta}q, e^{i\theta}a, e^{i\theta}b)$ preserves $\Sigma_5^{(-1)}(R)$ globally and induces a principal $S^1$-bundle $S^1 \hookrightarrow \Sigma_5^{(-1)}(R) \to \C\Pbb^2$.
+  \item \emph{Milnor fibrations.} The interaction cubic $\Delta u = qab$ on $S^5_{(q, a, b)}$ has smooth Milnor fiber $F_\theta \simeq T^2$ and order-$3$ geometric monodromy $z \mapsto e^{2\pi i/3}z$, while the stationary divisor $\partial_q u = ab = 0$ on $S^3_{(a, b)}$ is an $A_1$ node ($\mu = 1$) whose link is the positive Hopf link ($\lk = +1$) \cite{milnor1968}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Suppose $\partial F_{-1} \wedge \partial\rho = 0$ at some $z \in \Vcal_{-1} \cap S^7(R)$. Then there exists $\lambda \in \C^\times$ with $\bar{u} = \lambda$, $\bar{q} = -\lambda ab$, $\bar{a} = -\lambda(1 + qb)$, $\bar{b} = -\lambda(1 + qa)$. Multiplying by $u, q, a, b$ gives $|u|^2 = \lambda u$ ($|\lambda| = |u|$), $|q|^2 = -\lambda qab$ ($|q| = |u||a||b|$), $\lambda a = |q|^2 - |a|^2$, and $\lambda b = |q|^2 - |b|^2$. Multiplying $u = a + b + qab$ by $\lambda$ yields $|u|^2 = |q|^2 - |a|^2 - |b|^2$, whence $|q|^2 = |u|^2 + |a|^2 + |b|^2 = \frac{R^2}{2} > 0$, $\lambda a = |u|^2 + |b|^2 > 0$, and $\lambda b = |u|^2 + |a|^2 > 0$. Applying AM--GM:
+\[
+  |u||q| = |u|^2|a||b| = |\lambda a||\lambda b| = (|u|^2 + |b|^2)(|u|^2 + |a|^2) \ge (2|u||b|)(2|u||a|) = 4|u||q|,
+\]
+contradicting $|u||q| > 0$! Hence $\Vcal_{-1} \pitchfork S^7(R)$ for all $R > 0$, so $\|z\|^2|_{\Vcal_{-1}\setminus\{0\}}$ is a proper submersion and Ehresmann's theorem gives $\Sigma_5^{(-1)}(R) \cong S^5$. Parts~(ii)--(iii) follow by direct substitution and polar coordinates on $S^5 \setminus \{qab = 0\}$.
+\end{proof}
+
+\begin{theorem}[Complex elliptic $S^9$ systole trichotomy, Legendre-circle packing, and monodromy loops; \texttt{[PROVED]} + \texttt{[NUMERICAL]}]\label{thm:elliptic-s9}
+For a smooth elliptic lattice $\Lambda = 2\omega_1(\Z + \tau\Z)$ with systole $\lambda_1(\Lambda) := \min_{\omega \in \Lambda^\times}|\omega|$ and $s = 1$ origin-gauge constraint $G_1^{\mathrm{ell}} = (1 - q)(u - a - b) - q(\zeta(u;\tau) - \zeta(a;\tau) - \zeta(b;\tau)) = 0$ on $S^9$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Origin closure and systole trichotomy.} Along $\{a = 0\}$ ($b \notin \Lambda, q \neq 0$), $\Mfive^{\mathrm{ell}}(\tau)$ closes smoothly onto $\{u = a = 0\}$ via $u = a + \frac{\Phi(b)}{q}a^2 + (\frac{\Phi(b)}{q})^2 a^3 + O(a^4)$. For nonzero poles: (I) $\lambda_1 > 1$ is nonzero-pole-free on $S^9$; (II) $\lambda_1 = 1$ yields $3N_{\min}(\Lambda) \in \{6, 12, 18\}$ isolated boundary kissing poles; (III) $\lambda_1 < 1$ pierces $S^9$ in $3N_\Lambda(1)$ non-equatorial $7$-spheres $S^7(\sqrt{1 - |\omega|^2})$ (with double poles appearing at $\lambda_1 < 1/\sqrt{2}$).
+  \item \emph{Legendre-circle packing threshold ($\tau = i$).} On the lemniscate lattice $\tau = i$ ($\lambda_1 = 2\omega_1$), the Legendre circle $\Scal_\Lambda$ packs strictly inside $|q| < 1$ \textbf{if and only if}
+  \begin{equation}\label{eq:legendre-pack}
+    \lambda_1(\Lambda) < \sqrt{\frac{\pi}{2}} = 1.2533141373\ldots
+  \end{equation}
+  \item \emph{Residue, transposition, and sheet-doubling loops on $S^9$ and $S^7$.} Any small $S^9$-loop $\gamma_\omega$ around $\{u = \omega\}$ ($|\omega| < 1$) yields universal residue $\frac{1}{2\pi i}\oint_{\gamma_\omega} G_1^{\mathrm{ell}}\,du = -q$; any loop around a simple critical value $\Phi(u_*)$ ($\wp(u_*) = -\frac{1-q}{q}$, $\wp'(u_*) \neq 0$) executes an order-$2$ transposition $u_+ \leftrightarrow u_-$; and at any rational Legendre point $q_\omega = (1 + \eta(\omega)/\omega)^{-1} \in \Scal_\Lambda$ with $\frac{|\omega|^2}{4} + |q_\omega|^2 < 1$, both $\omega$-shifted sheets $(u, q_\omega, a, b)$ and $(u + \omega, q_\omega, a, b)$ coexist on $S^7$ along the bisector $\re(u\bar{\omega}) = -\frac{1}{2}|\omega|^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Expanding $\Phi(u) = \Phi(a) + \Phi(b)$ near $a = 0$ via $\Phi(z) = -\frac{q}{z} + (1 - q)z + O(z^3)$ gives $u^{-1} = a^{-1} - \Phi(b)/q + O(a^2)$, proving the smooth closure; the three systole thresholds follow from $\max_{S^9}|u| = 1$ and $\max_{S^9}\min(|u|, |a|) = 1/\sqrt{2}$. (ii) On $\tau = i$, $G_2^*(\Lambda) = 0$ and $R_\Lambda = \pi/\lambda_1^2$; rewriting $|\alpha| = R_\Lambda$ in $q = (1 + \alpha)^{-1}$ gives $|q|_{\max} = \frac{\lambda_1^2}{\pi - \lambda_1^2} < 1 \iff \lambda_1 < \sqrt{\pi/2}$. (iii) Follows from $\Res_{u=\omega}\zeta = 1$, quadratic branching $\Phi(u) - \Phi(u_*) \sim \frac{q}{2}\wp'(u_*)(u - u_*)^2$, and $\Pi_{q_\omega}(\omega) = 0$. All loops are verified to $10^{-47}$ in \code{verify\_complex\_sphere\_5d.py}.
+\end{proof}

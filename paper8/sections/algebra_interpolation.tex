@@ -1,0 +1,212 @@
+\section{Interpolating between algebraic systems (\texorpdfstring{$\Hbb \leadsto \Obb$}{H -> O})}\label{sec:algebra-interp}
+
+Just as the integer hyperoperations $+, \times, \wedge$ occupy isolated rungs separated by distributivity obstructions, the normed division algebras $\R, \C, \Hbb, \Obb$ occupy isolated dimensions $n \in \{1,2,4,8\}$ by the theorems of Hurwitz (1898) and Adams (1960) \cite{baez2002}. In this section we identify the carrier space $\Hbb \oplus \Hbb\ell \cong \R^8$ via the ordered basis $(e_0,\dots,e_7) = ((1,0),(\bi,0),(\bj,0),(\bk,0),(0,1),(0,\bi),(0,\bj),(0,\bk))$ with Euclidean norm $|(a,b)|^2 = |a|^2 + |b|^2$, write $[x,y,z]_\star := (x\star y)\star z - x\star(y\star z)$ for the associator of a product $\star$, and analyze how continuous deformations cross from $\Hbb$ to $\Obb$.
+
+\subsection{Cohomological rigidity and the Universal Bilinear Algebra Pencil Theorem}
+
+Even infinitesimally within their defining equational varieties, $\Hbb$ and $\Obb$ are completely rigid.
+
+\begin{theorem}[Cohomological rigidity of $\Hbb$ and $\Obb$]\label{thm:cohom-rigid}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item For the associative algebra $\Hbb$, the Hochschild $2$-cocycle space $Z^2_{\mathrm{Hoch}}(\Hbb,\Hbb)$ coincides identically with the $2$-coboundary space $B^2(\Hbb,\Hbb) = \{\delta f(x,y) = f(x)y + xf(y) - f(xy) : f \in \End_{\R}(\Hbb)\}$:
+    \[
+      \dim_{\R}\Der(\Hbb) = 3, \qquad
+      \dim_{\R} B^2(\Hbb,\Hbb) = \dim_{\R} Z^2_{\mathrm{Hoch}}(\Hbb,\Hbb) = 13
+      \implies H^2_{\mathrm{Hoch}}(\Hbb,\Hbb) = 0.
+    \]
+  \item For the alternative algebra $\Obb$, let $Z^2_{\mathrm{Alt}}(\Obb,\Obb) \subset \Hom_{\R}(\Obb^{\otimes 2}, \Obb)$ be the space of infinitesimal alternative deformations $\mu$ satisfying $\delta_{\mathrm{assoc}}\mu(x,y,z) + \delta_{\mathrm{assoc}}\mu(y,x,z) = 0$ and $\delta_{\mathrm{assoc}}\mu(z,x,y) + \delta_{\mathrm{assoc}}\mu(z,y,x) = 0$, where $\delta_{\mathrm{assoc}}\mu(x,y,z) := \mu(x,y)z + \mu(xy,z) - x\mu(y,z) - \mu(x,yz)$. Then (computer-assisted exact rank over $\Q$ and $\Fp$):
+    \[
+      \dim_{\R}\Der(\Obb) = 14, \qquad
+      \dim_{\R} B^2(\Obb,\Obb) = \dim_{\R} Z^2_{\mathrm{Alt}}(\Obb,\Obb) = 50
+      \implies H^2_{\mathrm{Alt}}(\Obb,\Obb) = 0.
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Classically, $\Hbb$ is central simple (separable) over $\R$, so $H^p_{\mathrm{Hoch}}(\Hbb,M) = 0$ for all $p \ge 1$. Independently, exact rational linear algebra over $\Q$ on the integer structure constants of $\Hbb$ yields $\operatorname{rank}_{\Q}(\delta : \Q^{16} \to \Q^{64}) = 13$ (giving $\dim\Der(\Hbb) = 16 - 13 = 3$) and $\operatorname{rank}_{\Q}(\delta_{\mathrm{assoc}} : \Q^{64} \to \Q^{256}) = 51$ (giving $\dim Z^2_{\mathrm{Hoch}}(\Hbb) = 64 - 51 = 13 = \dim B^2(\Hbb)$).
+
+(ii) Using the exact integer structure constants $C_{ijk} \in \{-1,0,1\}$ of $\Obb$ over $\Q$, exact rank computation (`SymPy` \texttt{DomainMatrix} over $\Q$) gives $\operatorname{rank}_{\Q}(\delta : \Q^{64} \to \Q^{512}) = 50$, whence $\dim_{\Q}\Der(\Obb) = 14$ and $\dim_{\Q} B^2(\Obb) = 50$. Direct exact substitution over $\Q$ verifies $B^2(\Obb) \subseteq Z^2_{\mathrm{Alt}}(\Obb)$, giving $\dim_{\Q} Z^2_{\mathrm{Alt}}(\Obb) \ge 50$ and hence $\operatorname{rank}_{\Q}(M_{\mathrm{Alt}}) \le 512 - 50 = 462$ for the integer constraint matrix $M_{\mathrm{Alt}}$ of $Z^2_{\mathrm{Alt}}(\Obb)$. Reducing $M_{\mathrm{Alt}}$ modulo the prime $p = 10^9 + 7$ gives exact rank $\operatorname{rank}_{\Fp}(M_{\mathrm{Alt}}) = 462$. Since reduction modulo $p$ cannot increase rank, $462 \le \operatorname{rank}_{\Q}(M_{\mathrm{Alt}}) \le 462$, forcing $\dim_{\Q} Z^2_{\mathrm{Alt}}(\Obb) = 50 = \dim_{\Q} B^2(\Obb)$ and $H^2_{\mathrm{Alt}}(\Obb,\Obb) = 0$ over $\Q$, $\R$, and $\C$.
+\end{proof}
+
+Theorem~\ref{thm:cohom-rigid} forces any continuous $\Hbb \leadsto \Obb$ interpolation into an $8\text{D}$ carrier relaxing at least one axiom: breaking alternativity in a bilinear pencil (Section~\ref{subsec:oct-pencil}), crossing a singular norm-degeneracy wall in the Cayley--Dickson $\gamma$-family (Section~\ref{subsec:cd-gamma}), or deforming the ambient monoidal category via a $U(1)$ $3$-cocycle (Section~\ref{subsec:am-cocycle}).
+
+For any two $k$-bilinear products $\star_0, \star_1$ on a vector space $V$ over a field $k$, define the \emph{bilinear algebra pencil} $x \star_q y := (1-q)(x\star_0 y) + q(x\star_1 y) = x\star_0 y + q\Delta(x,y)$ ($\Delta := \star_1 - \star_0$), its \emph{degeneracy locus} $\loci(\star_0,\star_1) := \ker\Delta = \{(x,y) \in V^2 : x\star_0 y = x\star_1 y\}$, and its \emph{mixed associator}
+\[
+  \Mcal(x,y,z) := (x\star_0 y)\star_1 z + (x\star_1 y)\star_0 z - x\star_0(y\star_1 z) - x\star_1(y\star_0 z).
+\]
+
+\begin{theorem}[Universal Bilinear Algebra Pencil Theorem]\label{thm:univ-pencil}
+For any two $k$-bilinear products $\star_0, \star_1$ on $V$ and any $q \in k$:\footnote{Parts~(i)--(iii) are machine-checked over $\R$ in Lean~4 in \lean{Hyperops.Groups.NonCommDegeneracy} (\lean{pencil\_unital}, \lean{pencil\_stationary\_iff}, \lean{pencil\_assoc\_quadratic}); see Table~\ref{tab:lean-all}.}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Unitality persistence)} If $1 \in V$ is a two-sided unit for $\star_0$ and $\star_1$, then $1$ is a two-sided unit for $\star_q$ for every $q \in k$.
+  \item \emph{(Stationary-set invariance)} For $(x,y) \in V^2$, $(x,y) \in \loci(\star_0,\star_1)$ iff $q \mapsto x\star_q y$ is constant on $k$ iff $x\star_{q_1} y = x\star_{q_2} y$ for some (equivalently all) distinct $q_1 \neq q_2$ in $k$.
+  \item \emph{(Quadratic associator identity)} For all $x,y,z \in V$,
+    \begin{equation}\label{eq:pencil-assoc}
+      [x,y,z]_q = (1-q)^2 [x,y,z]_0 + q^2 [x,y,z]_1 + q(1-q)\,\Mcal(x,y,z),
+    \end{equation}
+    where $[x,y,z]_\Delta = [x,y,z]_0 + [x,y,z]_1 - \Mcal(x,y,z)$.
+  \item \emph{(Interior dichotomy)} If $\star_0, \star_1$ are both associative (resp.\ alternative, flexible), then $[x,y,z]_q = q(1-q)\Mcal(x,y,z)$ (resp.\ $[x,x,y]_q = q(1-q)\Mcal(x,x,y)$, etc.): the identity holds at one interior $q_* \in k \setminus \{0,1\}$ iff it holds for all $q \in k$ iff $\Delta$ satisfies it.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $1\star_q x = (1-q)x + qx = x$ and symmetrically $x\star_q 1 = x$. (ii) $x\star_{q_2} y - x\star_{q_1} y = (q_2 - q_1)\Delta(x,y) = 0$ for $q_1 \neq q_2$ iff $\Delta(x,y) = 0$. (iii) Expanding $((1-q)(x\star_0 y) + q(x\star_1 y))\star_q z$ and subtracting $x\star_q((1-q)(y\star_0 z)+q(y\star_1 z))$ yields \eqref{eq:pencil-assoc}; expanding $\Delta = \star_1 - \star_0$ in $[x,y,z]_\Delta$ gives $[x,y,z]_0 + [x,y,z]_1 - \Mcal(x,y,z)$. (iv) Immediate from \eqref{eq:pencil-assoc} since $q_*(1-q_*) \neq 0$.
+\end{proof}
+
+\subsection{The dual-quaternion-to-octonion pencil and division-algebra phase transition at \texorpdfstring{$q = \frac{1}{2}$}{q = 1/2}}\label{subsec:oct-pencil}
+
+Interpolating linearly on $\Hbb \oplus \Hbb\ell$ from the associative dual quaternions $\star_0 = \Dbb \otimes_{\R} \Hbb$ ($(a,b)\star_0(c,d) = (ac,\,ad+bc)$) to the Hurwitz octonions $\star_1 = \Obb$ ($(a,b)\star_1(c,d) = (ac - \bar{d}b,\,da + b\bar{c})$) yields the bilinear pencil
+\begin{equation}\label{eq:oct-pencil}
+  (a,b)\star_q(c,d) = \Bigl(ac - q\bar{d}b,\;\; (1-q)(ad+bc) + q(da+b\bar{c})\Bigr),
+\end{equation}
+with velocity tensor $\Delta((a,b),(c,d)) = (-\bar{d}b,\;[d,a] - 2b\im(c))$.
+
+\begin{theorem}[Degeneracy locus, complete interior law-breaking, and Hurwitz defect of $\star_q$]\label{thm:oct-pencil-laws}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item The $q$-invariant agreement locus $\loci(\star_0,\star_1) \subset (\Hbb\oplus\Hbb\ell)^2 \cong \R^{16}$ is the union of two irreducible real algebraic varieties:
+    \[
+      \loci(\star_0,\star_1)
+      = \underbrace{\bigl\{((a,0),(c,d)) : [a,d] = 0\bigr\}}_{\loci_I,\ \dim = 10}
+      \;\cup\;
+      \underbrace{\bigl\{((a,b),(c,0)) : c \in \R\bigr\}}_{\loci_{II},\ \dim = 9},
+    \]
+    meeting in the $5$-dimensional locus $\{((a,0),(c,0)) : c \in \R\}$ and containing $\Hbb \times \Hbb$.
+  \item Over $\C$, left-alternativity, right-alternativity, flexibility, and third-power associativity break at every $q \in \C \setminus \{0,1\}$:
+    \begin{align*}
+      [(\bi,1),(\bi,1),(\bj,0)]_q &= \bigl(2q(q-1)\bj,\,0\bigr),\\
+      [(\bj,0),(\bi,1),(\bi,1)]_q &= \bigl(0,\,4q(q-1)\bk\bigr),\\
+      [(\bi,1+\bj),(\bi,1+\bj),(\bi,1+\bj)]_q &= \bigl(4q(q-1)(\bi+\bk),\,-4q(q-1)\bigr).
+    \end{align*}
+    Likewise, the Jordan identity for $x\circ_q y = \frac{1}{2}(x\star_q y + y\star_q x)$ and the Malcev identity for $[x,y]_q = x\star_q y - y\star_q x$ hold over $\C$ if and only if $q \in \{0,1\}$ (computer-assisted exact $\Q[q]$-GCD over integer witnesses).
+  \item The Hurwitz norm defect is $|x\star_q y|^2 - |x|^2|y|^2 = (1-q)^2|\Delta(x,y)|^2 - 2(1-q)\langle x\star_1 y, \Delta(x,y)\rangle$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $\Delta((a,b),(c,d)) = 0 \iff \bar{d}b = 0$ and $[d,a] = 2b\im(c)$. Since $\Hbb$ is a division ring, $\bar{d}b = 0$ forces $b = 0$ (giving $[d,a] = 0$, $\loci_I$ of dimension $4+4+2 = 10$) or $d = 0$ (giving $2b\im(c) = 0$, so $b = 0$ or $c \in \R$, $\loci_{II}$ of dimension $4+4+1 = 9$). (ii) Direct evaluation of \eqref{eq:oct-pencil} on the three explicit triples gives the three quadratic identities, proving failure for all $q \in \C \setminus \{0,1\}$; for Jordan and Malcev, $\star_0$ (associative) and $\star_1 = \Obb$ (alternative) satisfy both at $q \in \{0,1\}$, while exact polynomial GCD over $\Q[q]$ of defect coordinates on integer witnesses equals $q(q-1)$. (iii) Expand $|x\star_1 y - (1-q)\Delta(x,y)|^2$ using $|x\star_1 y|^2 = |x|^2|y|^2$.
+\end{proof}
+
+Despite total failure of alternativity, flexibility, and power-associativity on $q \notin \{0,1\}$, the pencil $\star_q$ undergoes a sharp division-algebra phase transition precisely at $q = \frac{1}{2}$.
+
+\begin{theorem}[Exact division-algebra phase transition at $q = \frac{1}{2}$]\label{thm:div-transition}
+For $x = (a,b) \in \Hbb \oplus \Hbb\ell$ and $q \in \R$ (or $\C$), let $L_x^{(q)} : y \mapsto x\star_q y$ be left multiplication in \eqref{eq:oct-pencil}, and decompose $a = a_0 + \im a$, $\im b = \im b_\parallel + \im b_\perp$ relative to $\im a$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Closed-form determinant, computer-assisted Schur complement)}
+    \begin{equation}\label{eq:det-Lq}
+      \det L_x^{(q)} = F_1(x;q)\,F_2(x;q)\,F_3(x;q),
+    \end{equation}
+    where $F_1(x;q) := |a|^2 + q|b|^2$, $F_2(x;q) := |a|^2 + q(2q-1)|b|^2$, and
+    \begin{align*}
+      F_3(x;q) &:= a_0^4 + a_0^2|\im a|^2\bigl((2q-1)^2+1\bigr) + |\im a|^4(2q-1)^2 + 2q(2q-1)a_0^2|b|^2 \\
+      &\quad + 2q(2q-1)^2|\im a|^2\bigl(|b|^2 - |\im b_\perp|^2\bigr)
+             + 2q(2q-1)\bigl(q^2+(q-1)^2\bigr)|\im a \times \im b|^2 \\
+      &\quad + q^2(2q-1)^2|b|^4.
+    \end{align*}
+  \item \emph{(7D hyperplane collapse at $q = \frac{1}{2}$)}\footnote{The explicit $q = \frac{1}{2}$ zero-divisor witness family $(\bi, r\bj) \star_{1/2} (-\frac{r}{2}\bi, \bj) = 0$ is certified in Lean~4 as \lean{Hyperops.Groups.NonCommDegeneracy.octPencil\_half\_zero\_divisor}; see Table~\ref{tab:lean-all}.} At $q = \frac{1}{2}$,
+    \[
+      \det L_x^{(1/2)} = \frac{1}{2}\,a_0^2\,|a|^4\bigl(2|a|^2 + |b|^2\bigr),
+    \]
+    which vanishes on the $7$-dimensional hyperplane $\re(a) = 0$, with explicit zero-divisor family $(\bi, r\bj)\star_{1/2}(-\frac{r}{2}\bi, \bj) = 0$ for every $r \in \R$.
+  \item \emph{(Exact division-algebra window)} For $q \in \R$, $(\R^8, \star_q)$ is a real division algebra (no nonzero zero divisors) if and only if $q \in (\frac{1}{2}, \infty)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Every $\varphi \in \Aut(\Hbb) \cong \mathrm{SO}(3)$ commutes with quaternionic conjugation, so $(a,b) \mapsto (\varphi(a),\varphi(b))$ is an orthogonal automorphism of both $\star_0$ and $\star_1$, hence of $\star_q$. By $\mathrm{SO}(3)$-invariance of $\det L_x^{(q)}$, we may rotate $x$ to $a = a_0 + a_1\bi$, $b = b_0 + b_1\bi + b_2\bj$. In $4\times 4$ blocks $L_x^{(q)} = \left(\begin{smallmatrix} A & B \\ C & D \end{smallmatrix}\right)$ with $A = L_a^{\Hbb}$ ($AA^T = |a|^2 I_4$, $\det A = |a|^4$), exact symbolic Schur-complement evaluation of $|a|^{-4}\det(|a|^2 D - C A^T B)$ (`SymPy`) yields $F_1 F_2 F_3$ identically for $a \neq 0$, and continuity (agreeing with $q^4(2q-1)^3|b|^8$ at $a = 0$) extends \eqref{eq:det-Lq} to all of $\R^8$.
+
+(ii) Setting $q = \frac{1}{2}$ ($2q-1 = 0$) reduces $F_1 = |a|^2 + \frac{1}{2}|b|^2$, $F_2 = |a|^2$, $F_3 = a_0^2|a|^2$. Direct calculation gives $(\bi,r\bj)\star_{1/2}(-\frac{r}{2}\bi,\bj) = (\frac{r}{2} - \frac{1}{2}(-\bj)(r\bj),\;\frac{1}{2}(\bi\bj+\bj\bi) + 0\cdot r\bj) = (0,0)$.
+
+(iii) A finite-dimensional real algebra is a division algebra iff $\det L_x^{(q)} \neq 0$ for all $x \neq 0$. If $q > \frac{1}{2}$, then $q > 0$, $2q-1 > 0$, and $q^2 + (q-1)^2 > 0$, so every term in $F_1, F_2, F_3$ is nonnegative while the pure terms $a_0^4 + (2q-1)^2|\im a|^4 + q^2(2q-1)^2|b|^4$ are strictly positive for $x \neq 0$, forcing $\det L_x^{(q)} > 0$. Conversely: at $q = 0$, $0\oplus\Hbb\ell$ consists of zero divisors; for $q < 0$, $F_1 = 0$ on the real cone $|a|^2 = |q||b|^2$; for $q \in (0,\frac{1}{2})$, setting $r := 1/\sqrt{q(1-2q)}$ gives $(1,r\bi)\star_q(qr\bk,\bj) = (qr\bk - q(-\bj)(r\bi),\;(1-q)(\bj + r\bi(qr\bk)) + q(\bj - qr\bi\bk)) = (0,0)$ directly on $F_2 = 0$; and at $q = \frac{1}{2}$, part~(ii) gives zero divisors.
+\end{proof}
+
+\subsection{The Cayley--Dickson \texorpdfstring{$\gamma$}{gamma}-family \texorpdfstring{$\Ocal_\gamma$}{O\_gamma} and derivation Lie algebra jump \texorpdfstring{$14 \to 15$}{14 -> 15}}\label{subsec:cd-gamma}
+
+Define the Cayley--Dickson $\gamma$-family $\Ocal_\gamma := (\Hbb \oplus \Hbb\ell, \cdot_\gamma)$ with $(a,b)\cdot_\gamma(c,d) := (ac + \gamma\bar{d}b,\,da + b\bar{c})$ and quadratic form $N_\gamma(a,b) := |a|^2 - \gamma|b|^2$.
+
+\begin{theorem}[Cayley--Dickson $\gamma$-family $\Ocal_\gamma$ and strict non-associativity at $\gamma = 0$]\label{thm:cd-gamma}
+For every $\gamma \in \R$ (and every $\gamma \in \C$ on $\Hbb_{\C}\oplus\Hbb_{\C}\ell$):
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item $N_\gamma(x\cdot_\gamma y) = N_\gamma(x)N_\gamma(y)$ identically. For $\gamma < 0$, $\Ocal_\gamma \cong \Obb$; for $\gamma > 0$, $\Ocal_\gamma \cong \Obb'$ (split-octonions); at $\gamma = 0$, $N_0(a,b) = |a|^2$ has nilpotent radical $I := 0 \oplus \Hbb\ell$ ($I\cdot_0 I = 0$).
+  \item The associator is given identically by
+    \begin{equation}\label{eq:cd-assoc}
+      [(a,b),(c,d),(e,f)]_\gamma
+      = \Bigl(\gamma\bigl([\bar{d}b,e] + [\bar{f}d,a] + [\bar{f}b,\bar{c}]\bigr),\;\;
+        f[a,c] - d[a,e] + b[c,e] + \gamma(f\bar{d}b - b\bar{d}f)\Bigr).
+    \end{equation}
+  \item $\Ocal_\gamma$ is alternative and flexible for every $\gamma$, yet unlike the associative $\gamma = 0$ wall of $\C \leadsto \Hbb$, $\Ocal_0$ remains strictly non-associative: $[(\bi,0),(\bj,0),(0,1)]_0 = (0, 2\bk) \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Using $\re(ac\bar{b}d) = \re(dac\bar{b})$, $|ac+\gamma\bar{d}b|^2 - \gamma|da+b\bar{c}|^2 = (|a|^2-\gamma|b|^2)(|c|^2-\gamma|d|^2)$; rescaling $(a,b) \mapsto (a,\sqrt{|\gamma|}b)$ gives $\Ocal_\gamma \cong \Obb$ ($\gamma < 0$) and $\Obb'$ ($\gamma > 0$). (ii) Expanding $(x\cdot_\gamma y)\cdot_\gamma z - x\cdot_\gamma(y\cdot_\gamma z)$ and using $[a,\bar{e}] = -[a,e]$, $[\bar{c},\bar{e}] = [c,e]$ yields \eqref{eq:cd-assoc}. (iii) Setting $(c,d) = (a,b)$ in \eqref{eq:cd-assoc} cancels every term since $\bar{b}b \in \R$ and $a + \bar{a} \in \R$; right-alternativity and flexibility follow symmetrically. At $\gamma = 0$, $[(a,0),(c,0),(0,f)]_0 = (0, f[a,c])$, giving $[(\bi,0),(\bj,0),(0,1)]_0 = (0,2\bk)$.
+\end{proof}
+
+\begin{theorem}[Derivation Lie algebra jump $14 \to 15$ and In\"on\"u--Wigner contraction at $\gamma = 0$]\label{thm:der-jump}
+For $\gamma < 0$, $\Der(\Ocal_\gamma) \cong \mathfrak{g}_2$ ($\dim 14$, Killing signature $(0,14,0)$); for $\gamma > 0$, $\Der(\Ocal_\gamma) \cong \mathfrak{g}_{2(2)}$ ($\dim 14$, Killing signature $(8,6,0)$). At the singular wall $\gamma = 0$, the derivation dimension jumps to $15$:
+\begin{equation}\label{eq:der-O0}
+  \Der(\Ocal_0) \cong \bigl(\mathfrak{so}(3)_{P'} \oplus \mathfrak{so}(3)_S \oplus \R\cdot E\bigr) \ltimes \R^8
+  \qquad \bigl(\dim = 15,\ \text{Killing signature } (1,6,8)\bigr),
+\end{equation}
+explicitly parameterized by $D(a,b) = ([p,a],\, R(a) + s_0 b + [p,b])$ with $p \in \im\Hbb$, $s_0 \in \Hbb$, and $R \in \mathcal{R}_8 := \{R \in \End_{\R}(\Hbb) : R(1) = 0,\ R(ac) = R(c)a + R(a)\bar{c}\}$ ($\dim = 8$, freely determined by $(R(\bi),R(\bj)) \in \Hbb^2$ via $R(\bk) = R(\bj)\bi - R(\bi)\bj$). The trace-free codimension-$1$ ideal $\mathfrak{so}(4) \ltimes \R^8$ ($\dim 14$) is the In\"on\"u--Wigner contraction of $\mathfrak{g}_2$, extended by the grading derivation $E(a,b) = (0,b)$.
+\end{theorem}
+
+\begin{proof}
+Write $D(a,b) = (P(a)+Q(b),\, R(a)+S(b))$ and impose $D(x\cdot_0 y) = D(x)\cdot_0 y + x\cdot_0 D(y)$ on the four blocks. On $(I,I)$: $d Q(b) + b\overline{Q(d)} = 0$; setting $d = 1$ gives $Q(b) = -b\overline{Q(1)}$, setting $b = 1$ gives $u := Q(1) \in \im\Hbb$ so $Q(b) = bu$, and substituting $b = 1, d = u$ gives $2u^2 = 0 \implies Q \equiv 0$. On $(\Hbb,\Hbb)$: $P \in \Der(\Hbb)$ forces $P(a) = [p,a]$ ($p \in \im\Hbb$), while $R(ac) = R(c)a + R(a)\bar{c}$ gives $R(1) = 0$ and on $\{\bi,\bj,\bk\}^2$ reduces to the cyclic equations $R(\bk) = R(\bj)\bi - R(\bi)\bj$, $R(\bi) = R(\bk)\bj - R(\bj)\bk$, $R(\bj) = R(\bi)\bk - R(\bk)\bi$, of which the last two follow identically from the first, proving $\dim\mathcal{R}_8 = 8$. On $(\Hbb,I)$ and $(I,\Hbb)$: $S(da) = S(d)a + d[p,a]$ gives $S(a) = s_0 a + [p,a]$ ($s_0 = S(1) \in \Hbb$), which solves the $(I,\Hbb)$ equation identically. Shifting to $P'_p(a,b) := ([p,a], -bp)$, $S_s(a,b) := (0, sb)$ ($s \in \im\Hbb$), $E(a,b) := (0,b)$, and $R(a,b) := (0, R(a))$ realizes the commuting Levi factors $\mathfrak{so}(3)_{P'} \oplus \mathfrak{so}(3)_S$ and the abelian radical $\mathcal{R}_8 \cong \R^8$ with $[E, R] = R$, giving $\Tr(\operatorname{ad}_E^2) = +8$ and Killing signature $(1,6,8)$.
+\end{proof}
+
+\subsection{Albuquerque--Majid \texorpdfstring{$U(1)$}{U(1)} 3-cocycle rotation and complex/hypercomplex parameters}\label{subsec:am-cocycle}
+
+Identify the octonion basis with $G := \Z_2^3 = \{0,1\}^3$ via $u = (u_1,u_2,u_3) \mapsto e_{u_1+2u_2+4u_3}$ (with $H := \Z_2^2 = \{(u_1,u_2,0)\}$), so $e_u e_v = (-1)^{\alpha(u,v)}e_{u+v}$ \cite{albuquerquemajid1999}.
+
+\begin{theorem}[Albuquerque--Majid $U(1)$ 3-cocycle rotation and midpoint phases]\label{thm:am-cocycle}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item The octonion sign exponent $\alpha : \Z_2^3 \times \Z_2^3 \to \{0,1\}$ is given identically by
+    \[
+      \alpha(u,v) \equiv \sum_{1 \le j \le i \le 3} u_i v_j + u_1 v_2 v_3 + u_2 v_1 v_3 + u_3 v_1 v_2 \pmod{2}.
+    \]
+  \item For every $t \in \R$, set $F_t(u,v) := e^{i\pi t\alpha(u,v)}$, $e_u \star_t e_v := F_t(u,v)e_{u+v}$ on $\C[\Z_2^3]$, and $\phi_t := dF_t = e^{i\pi t(d\alpha)}$. Then $e_0$ is a two-sided unit, the pentagon/$3$-cocycle equation $d\phi_t \equiv 1$ holds identically for all $t \in \R$ (verified on all $4096$ quadruples), and $(e_u\star_t e_v)\star_t e_w = \phi_t(u,v,w)\,e_u\star_t(e_v\star_t e_w)$, making $\C_{F_t}[\Z_2^3]$ an associative algebra in $\operatorname{Vec}_{\Z_2^3}^{\phi_t}$ interpolating $\C^8$ ($t = 0$) to $\C \otimes_{\R} \Obb$ ($t = 1$).
+  \item Because $H^2(\Z_2^2, U(1)) \cong \Z_2$ is discrete, no continuous family of genuine $2$-cocycles connects $F_0 \equiv 1$ to $F_1|_{\Z_2^2}$: every continuous path acquires nontrivial $3$-coboundary $\phi_t \neq 1$ for $t \in (0,1)$. At the midpoint $t = \frac{1}{2}$, $\phi_{1/2}(u,v,w) \in \{\pm 1, \pm i\}$ (multiplicities $302, 42, 84, 84$), $e_u \star_{1/2} e_u = i e_0$, and $e_u \star_{1/2} e_v = \pm i (e_v \star_{1/2} e_u)$ ($u \neq v \neq 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Follows by the $\Ftwo$-M\"obius transform on the $8 \times 8$ Cayley--Dickson sign matrix. (ii) Because $G = \Z_2^3$ is abelian, $d^2\alpha \equiv 0$ in $\Z$ identically, so $d\phi_t = d^2 F_t \equiv 1$, and $(e_u\star_t e_v)\star_t e_w = F_t(u,v)F_t(u+v,w)e_{u+v+w} = \phi_t(u,v,w)\,e_u\star_t(e_v\star_t e_w)$. (iii) Any $2$-cocycle $F \in Z^2(\Z_2^2, U(1))$ has alternating bicharacter $R(u,v) = F(u,v)/F(v,u)$ satisfying $R(u,v)^2 = R(2u,v) = 1$, hence $R(u,v) \in \{\pm 1\}$ is locally constant and cannot connect $+1$ to $-1$ continuously. At $t = \frac{1}{2}$, $\alpha(u,u) = 1$ ($u \neq 0$) and $\alpha(u,v) - \alpha(v,u) \in \{\pm 1\}$ ($u \neq v \neq 0$) yield $e_u\star_{1/2}e_u = i e_0$ and $R_{1/2}(u,v) = \pm i$, while exact enumeration of $d\alpha \in \{-2,-1,0,1,2\}$ over $512$ triples gives counts $(21,84,302,84,21)$, hence $\phi_{1/2}$ counts $(302,42,84,84)$ for $(+1,-1,+i,-i)$.
+\end{proof}
+
+Finally, we compare complex, internal hypercomplex, and external tensor interpolation parameters.
+
+\begin{theorem}[Complex Cayley--Dickson wall bypass with $\Z_2$ monodromy]\label{thm:complex-bypass}
+For every $\gamma \in \C^\times$ and $s \in \C^\times$ with $s^2 = -\gamma$, the map $\Psi_s(a,b) := (a, sb)$ is an isomorphism $\Ocal_\gamma^{\C} \xrightarrow{\sim} \C \otimes_{\R} \Obb$ (whereas $\Ocal_0^{\C} \not\cong \C\otimes\Obb$). Along $\gamma(\theta) = -e^{i\theta} \in \C^\times$, $\Ocal_{\gamma(\theta)}^{\C}$ connects $\C\otimes\Obb$ ($\theta = 0$) to $\C\otimes\Obb'$ ($\theta = \pi$) smoothly around $\gamma = 0$, and the full loop $\theta \in [0, 2\pi]$ via $s(\theta) = e^{i\theta/2}$ induces the nontrivial $\Z_2$ monodromy $(a,b) \mapsto (a, -b) \in G_2$.
+\end{theorem}
+
+\begin{proof}
+Since $s \in \C$ is central and fixed by the $\C$-linear conjugation $\overline{\lambda\otimes d} = \lambda\otimes\bar{d}$, $\Psi_s(a,b)\cdot_{-1}\Psi_s(c,d) = (ac - s^2\bar{d}b,\, s(da+b\bar{c})) = \Psi_s((a,b)\cdot_\gamma(c,d))$ when $s^2 = -\gamma$. As $\theta : 0 \to 2\pi$, $s(0) = +1$ and $s(2\pi) = -1$, yielding $\Psi_{-1}^{-1}\circ\Psi_{+1}(a,b) = (a,-b) \in \Aut(\Obb) = G_2$.
+\end{proof}
+
+\begin{theorem}[Quaternionic Cayley--Dickson rigidity vs.\ internal $\Obb$-parameterized pencils $\star_q^L$]\label{thm:oct-param-pencil}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Inserting $\gamma \in \Hbb$ directly into $(a,b)\cdot_\gamma(c,d) = (ac+\gamma\bar{d}b,\,da+b\bar{c})$ breaks left-alternativity iff $\gamma \notin \R$: $[(\bj,1),(\bj,1),(0,1)]_\gamma = ([\gamma,\bj],\, 2\im\gamma)$.
+  \item Conversely, for any two unital bilinear products $\star_0, \star_1$ on $\Obb$ sharing $1$ and any $q \in \Obb$, define $x\star_q^L y := (1-q)\cdot_{\Obb}(x\star_0 y) + q\cdot_{\Obb}(x\star_1 y)$ and $x\star_q^R y := (x\star_0 y)\cdot_{\Obb}(1-q) + (x\star_1 y)\cdot_{\Obb} q$. Then for every $q \in \Obb$, $1$ remains a two-sided unit, $\loci(\star_0,\star_1)$ remains exact ($x\star_{q_1}^L y = x\star_{q_2}^L y \iff (x,y) \in \loci(\star_0,\star_1)$ for $q_1 \neq q_2$), chirality equals $x\star_q^L y - x\star_q^R y = [q,\Delta(x,y)]_{\Obb}$, and non-real $q \in \Hbb, \Obb$ injects non-associativity (and breaks left-alternativity) even into compatible commutative-associative pencils: for $\star_0 = \mathbb{A}_4[\varepsilon]/(\varepsilon^2)$ and $\star_1 = \mathbb{A}_4[\varepsilon]/(\varepsilon^2+1)$ ($\mathbb{A}_4 = \R[u,v]/(u^2,v^2)$), $[(0,1),(0,1),(0,\bi)]_{q=\ell}^L = (0,-2\bi) \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $((\bj,1)\cdot_\gamma(\bj,1))\cdot_\gamma(0,1) = (0,-1+\gamma)$ while $(\bj,1)\cdot_\gamma((\bj,1)\cdot_\gamma(0,1)) = (\bj\gamma-\gamma\bj,\,-1+\bar{\gamma})$; subtracting gives $([\gamma,\bj], 2\im\gamma)$. (ii) Right distributivity of $\cdot_{\Obb}$ gives $1\star_q^L x = ((1-q)+q)\cdot_{\Obb} x = x$, and absence of zero divisors in $\Obb$ gives $(q_1-q_2)\cdot_{\Obb}\Delta(x,y) = 0 \iff \Delta(x,y) = 0$. For $\mathbb{A}_4[\varepsilon]$ at $q = \ell = (0,1)$, $\ell\cdot_{\Obb}(w,0) = (0,\bar{w})$ gives $(0,1)\star_\ell^L(0,1) = (0,-1)$ and $((0,1)\star_\ell^L(0,1))\star_\ell^L(0,\bi) = (0,-\bi)$, whereas $(0,1)\star_\ell^L((0,1)\star_\ell^L(0,\bi)) = (0,+\bi)$, difference $(0,-2\bi)$.
+\end{proof}
+
+\begin{proposition}[External tensor collapse (null boundary) vs.\ $\Hbb \otimes_{\R} \Obb$ and the Magic Square]\label{prop:external-null}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Single-parameter external collapse --- null boundary)} For a single parameter $q \in B \in \{\Hbb,\Obb\}$ acting on $1 \otimes A \subset B \otimes_{\R} A$, the subalgebra generated by $1\otimes A$ and $q\otimes 1$ lies inside $\R[q]\otimes_{\R} A \cong \C\otimes_{\R} A$, adding nothing beyond complexification.
+  \item \emph{(Non-alternativity of $\Hbb \otimes_{\R} \Obb$)} In contrast to $\C \otimes_{\R} \Obb$, the full tensor product $\Hbb \otimes_{\R} \Obb$ fails alternativity: for $X := \bi\otimes e_1 + \bj\otimes e_2$ and $Y := 1\otimes\ell$, $[X,X,Y]_{\Hbb\otimes\Obb} = 4(\bk\otimes\bk\ell) \neq 0$. Replacing $\Obb$ by $\Ocal_\gamma$ in the Freudenthal--Tits Magic Square $\Mcal(\mathbb{A}_1,\Ocal_\gamma)$ \cite{bartonsudbery2003} lifts Theorem~\ref{thm:der-jump} and Theorem~\ref{thm:complex-bypass} to continuous contractions of $\mathfrak{f}_4, \mathfrak{e}_6, \mathfrak{e}_7, \mathfrak{e}_8$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Every single element $q \in \Hbb$ or $\Obb$ generates an associative, commutative subalgebra $\R[q] \cong \R$ or $\C$. (ii) Direct expansion gives $X^2 = 2(1\otimes 1) + 2(\bk\otimes e_3)$, so $X^2 Y = 2(1\otimes\ell) + 2(\bk\otimes e_3\ell)$, while $X(XY) = 2(1\otimes\ell) + \bk\otimes(e_1(e_2\ell) - e_2(e_1\ell)) = 2(1\otimes\ell) - 2(\bk\otimes e_3\ell)$; subtracting yields $4(\bk\otimes\bk\ell)$.
+\end{proof}

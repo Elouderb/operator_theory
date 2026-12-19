@@ -1,0 +1,467 @@
+% Part II, Section 8.
+% Source: theorems/window_sharpness.md Secs. 1-5 (Lem. 2.2, Lem. 3.1, Thm. 3.3, Props. 3.4,
+% 3.5, Cor. 3.7, Prop. 4.1, Cor. 4.2, Cor. 5.1), with self-contained Rolle proof of the
+% Bernoulli zero counts and unconditional C^{k+1} / measure-class framing.
+\section{Sharp extremal windows over all periodic profiles}\label{sec:extremal}
+
+Proposition~\ref{prop:G} and Theorem~\ref{thm:hierB} each exhibit one periodic impostor
+profile, $w_{\varepsilon}(x) = \varepsilon(\cos 2\pi x - 1)$, with admissible window
+$0 < \varepsilon \le \varepsilon_{k}^{\max}(q) = (1-q)(2\pi)^{-(k+1)}$ and sup-norm
+oscillation $2\varepsilon_{k}^{\max}(q) = 2(1-q)(2\pi)^{-(k+1)}$. Those bounds are sharp
+for the cosine profile alone; here we solve the extremal problem over \emph{all}
+$1$-periodic profiles. The answer reduces to a one-sided periodic variational problem whose
+extremal is the Bernoulli monospline, giving exact sup-norm windows at every level $k \ge 1$
+and showing that the cosine achieves exactly $4/\pi^{2}$ of the sharp window at level~$1$
+(and approaches $1/2$ as $k \to \infty$), and exactly $1/2$ of the sharp fundamental
+harmonic amplitude at every level.
+
+\subsection{Admissible profiles and the reduction lemma}
+
+Fix $q \in (0,1)$ and $k \ge 1$, set $r := k+1 \ge 2$ and $A := 1-q > 0$, and recall
+$f_{k} = (1-q)\mathcal P_{k} + q\ell_{k}$ on $\Rpos$ with
+$f_{k}^{(k+1)}(x) = A + q\,\ell_{k}^{(k+1)}(x) > A$ (Lemma~\ref{lem:sign}). For a
+$1$-periodic defect $w$ on $\R$ with $w(1) = 0$ and $w \not\equiv 0$, write $F := f_{k}+w$.
+We consider three nested regularity classes of admissible profiles:
+\begin{itemize}[leftmargin=1.8em,topsep=2pt]
+  \item $\mathcal W_{k}(q;C^{k+1})$: $w \in C^{k+1}(\R)$ with $F$ $k$-convex on $\Rpos$,
+    equivalently $F^{(k+1)} \ge 0$ on $\Rpos$ (Definition~\ref{sec:def-pconvex});
+  \item $\mathcal W_{k}(q;W^{k+1,\infty})$: $w \in C^{k}(\R)$ with $w^{(k)}$ Lipschitz and
+    $F^{(k)}$ nondecreasing on $\Rpos$ (equivalently $F^{(k+1)} \ge 0$ a.e.\ on $\Rpos$);
+  \item $\mathcal W_{k}(q;\mathrm{BV}^{k})$: $w \in C^{k-1}(\R)$ with $w^{(k)}$ of locally
+    bounded variation on $\R$ (so its distributional derivative $\nu_{w} := d(w^{(k)})$ is a
+    $1$-periodic signed Borel measure) and $F^{(k-1)}$ convex on $\Rpos$, equivalently
+    \[
+      \mu_{F} := d(F^{(k)}) = \bigl[(1-q) + q\,\ell_{k}^{(k+1)}(x)\bigr]\,dx + \nu_{w} \ge 0
+    \]
+    as a Borel measure on $\Rpos$.
+\end{itemize}
+Clearly $\mathcal W_{k}(q;C^{k+1}) \subset \mathcal W_{k}(q;W^{k+1,\infty}) \subset
+\mathcal W_{k}(q;\mathrm{BV}^{k})$, and at $k = 1$ the condition ``$F^{(0)} = F$ convex''
+is literally $1$-convexity. For general $k \ge 1$, every $F$ with $F^{(k-1)}$ convex on
+$\Rpos$ is $k$-convex in the divided-difference sense of Definition~\ref{sec:def-pconvex}
+(by the Peano/Hermite--Genocchi representation of divided differences as positive averages
+of $(k-1)$-st derivatives). Identifying \emph{all} divided-difference $k$-convex functions on
+an open interval with $C^{k-1}$ functions whose $(k-1)$-st derivative is convex is
+Popoviciu's classical regularity theorem, which we do not re-prove or invoke: both the
+strict-supremum theorem in $C^{k+1}$ and $W^{k+1,\infty}$ and the attainment theorem in
+$\mathrm{BV}^{k}$ below are unconditional as stated.
+
+\begin{lemma}[Reduction Lemma]\label{lem:reduction}
+Let $q \in (0,1)$, $k \ge 1$, and $w \in C^{k-1}(\R)$ be $1$-periodic with
+$w^{(k)} \in \mathrm{BV}_{\mathrm{loc}}(\R)$ and distributional derivative
+$\nu_{w} = d(w^{(k)})$. Write $F := f_{k} + w$ and $\mu_{F} := d(F^{(k)})$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \textup{(Global sufficiency.)} If $\nu_{w} \ge -(1-q)\,dx$ on $[0,1)$, then
+    $\mu_{F} \ge q\,\ell_{k}^{(k+1)}(x)\,dx > 0$ on all of $\Rpos$, so $F^{(k-1)}$ is
+    strictly convex on $\Rpos$.
+  \item \textup{(Necessity from infinity.)} Conversely, if $\mu_{F} \ge 0$ on some open
+    half-line $(B,\infty)$ \textup{(}in particular on $\Rpos$\textup{)}, then
+    $\nu_{w} \ge -(1-q)\,dx$ on $[0,1)$.
+  \item Consequently,
+    \[
+      \mathcal W_{k}(q;\mathrm{BV}^{k})
+      = \bigl\{w \in \mathrm{BV}^{k} : w\text{ is $1$-periodic},\ w(1) = 0,\ w \not\equiv 0,\
+        \nu_{w} \ge -(1-q)\,dx\bigr\},
+    \]
+    and the eventual condition ``$\mu_{F} \ge 0$ on $(B,\infty)$'' defines the exact same
+    class. In $\mathcal W_{k}(q;C^{k+1})$ the criterion is simply
+    $\min_{\R} w^{(k+1)} \ge -(1-q)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Immediate from $\mu_{F} = [(1-q)+q\ell_{k}^{(k+1)}(x)]\,dx + \nu_{w}$ and
+$\ell_{k}^{(k+1)} > 0$ on $\Rpos$ (Lemma~\ref{lem:sign}).
+
+(2) Suppose $\mu_{F} \ge 0$ on $(B,\infty)$. Fix any Borel set $S \subseteq [0,1)$ and any
+integer $n > B$, and set $S_{n} := S + n \subset (B,\infty)$. By $1$-periodicity of
+$\nu_{w}$ and the strict monotonicity of $\ell_{k}^{(k+1)}$ (Lemma~\ref{lem:sign}),
+\begin{align*}
+  0 \le \mu_{F}(S_{n})
+  &= \int_{S_{n}}\bigl[(1-q)+q\,\ell_{k}^{(k+1)}(x)\bigr]\,dx + \nu_{w}(S) \\
+  &\le (1-q)|S| + q\,\ell_{k}^{(k+1)}(n)\,|S| + \nu_{w}(S) .
+\end{align*}
+Letting $n \to \infty$ and using $\ell_{k}^{(k+1)}(n) \sim 1/n \to 0$ (Lemma~\ref{lem:sign})
+yields $\nu_{w}(S) \ge -(1-q)|S|$ for every Borel $S \subseteq [0,1)$, i.e.\
+$\nu_{w} \ge -(1-q)\,dx$. Part~(3) combines (1) and (2).
+\end{proof}
+
+Because the admissibility criterion $\nu_{w} \ge -(1-q)\,dx$ depends only on $\nu_{w}$, the
+admissible class (without the normalization $w(1) = 0$) is invariant under
+$w \mapsto w(\cdot+\tau) - w(\tau)$. Translating so that an integer sits at
+$\operatorname{argmin} w$ shows that
+\[
+  \sup_{w \in \mathcal W_{k}(q;\mathcal R)} \|w\|_{\infty}
+  = \sup_{w \in \mathcal W_{k}(q;\mathcal R)} \osc_{\R} w
+\]
+for each $\mathcal R \in \{C^{k+1},W^{k+1,\infty},\mathrm{BV}^{k}\}$, where
+$\osc_{\R} w := \max w - \min w$. We also measure the fundamental harmonic amplitude
+$2|\widehat{w}(1)|$, where $\widehat{w}(n) := \int_{0}^{1}w(x)e^{-2\pi i n x}\,dx$ (so
+$2|\widehat{w_{\varepsilon}}(1)| = \varepsilon$ for the cosine impostor
+$w_{\varepsilon}(x) = \varepsilon(\cos 2\pi x - 1)$).
+
+\subsection{The periodic Green kernel and Bernoulli extrema}
+
+Let $B_{r}$ denote the $r$-th Bernoulli polynomial, defined by $B_{0} \equiv 1$,
+$B_{r}' = r B_{r-1}$, and $\int_{0}^{1}B_{r}(x)\,dx = 0$ for $r \ge 1$; write
+$\mathcal B_{r} := \osc_{[0,1]}B_{r} = \max_{[0,1]}B_{r} - \min_{[0,1]}B_{r}$. Periodicity
+of $w^{(k)}$ implies $\nu_{w}([0,1)) = 0$, so setting
+$\rho := \nu_{w} + A\,dx$ turns the admissibility constraint into the simplex condition
+$\rho \ge 0$, $\rho([0,1)) = A = 1-q$.
+
+\begin{lemma}[periodic Green kernel]\label{lem:green-kernel}
+For $r \ge 1$, set $K_{r}(s) := -B_{r}(\{s\})/r!$. Then
+$\widehat{K_{r}}(n) = (2\pi i n)^{-r}$ for $n \neq 0$ and $\widehat{K_{r}}(0) = 0$. If $\nu$
+is a $1$-periodic signed Borel measure with $\nu([0,1)) = 0$, then
+$w(x) := \int_{0}^{1}K_{r}(x-t)\,d\nu(t)$ is the unique $1$-periodic mean-zero solution of
+$w^{(r)} = \nu$ \textup{(}for $r \ge 2$, $w \in C^{r-2}$ with $w^{(r-1)} \in \mathrm{BV}$;
+for $r = 1$, $w \in \mathrm{BV}$ up to a.e.\ equality\textup{)}, and every solution differs
+from it by a constant.
+\end{lemma}
+
+\begin{proof}
+The classical Fourier expansion
+$B_{r}(\{s\}) = -r!\sum_{n \neq 0}(2\pi i n)^{-r}e^{2\pi i n s}$ (valid pointwise for
+$r \ge 2$ and in $L^{2}([0,1])$ for $r = 1$) gives $\widehat{K_{r}}(n) = (2\pi i n)^{-r}$
+($n \neq 0$) and $\widehat{K_{r}}(0) = 0$. Convolving with $\nu$ gives
+$\widehat{w}(n) = \widehat{K_{r}}(n)\widehat{\nu}(n) = (2\pi i n)^{-r}\widehat{\nu}(n)$ for
+$n \neq 0$ and $\widehat{w}(0) = 0$, which is equivalently $w^{(r)} = \nu$ in distributions
+with $\int_{0}^{1}w = 0$. Two solutions differ by a $1$-periodic distribution with
+vanishing $r$-th derivative, hence a constant.
+\end{proof}
+
+To identify the unique extremal profiles in Theorem~\ref{thm:sharp-window} without external
+citations, we prove the Bernoulli zero counts directly by induction and Rolle's theorem.
+
+\begin{lemma}[unique extrema of $B_{r}$ on the circle]\label{lem:bernoulli-extrema}
+For every integer $m \ge 1$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $B_{2m-1}$ vanishes on $[0,1]$ only at $\frac12$ \textup{(}$m = 1$\textup{)} or at
+    $0,\frac12,1$ \textup{(}$m \ge 2$\textup{)}, taking constant opposite signs on
+    $(0,\frac12)$ and $(\frac12,1)$;
+  \item $B_{2m}$ has exactly two zeros in $[0,1]$, symmetric about $\frac12$ and both
+    strictly in $(0,1)$.
+\end{enumerate}
+Consequently, for every $r \ge 2$, $B_{r}(\{\cdot\})$ \textup{(}and hence $K_{r}$\textup{)}
+attains its global maximum and its global minimum on $\R/\Z$ each at a unique point.
+\end{lemma}
+
+\begin{proof}
+Recall that $B_{n}(1) = B_{n}(0)$ for $n \ge 2$ (from $\int_{0}^{1}n B_{n-1} = 0$) and
+$B_{n}(1-x) = (-1)^{n}B_{n}(x)$ for all $n \ge 0$; for odd $n \ge 3$ these force
+$B_{n}(0) = B_{n}(\frac12) = B_{n}(1) = 0$. We induct on $m \ge 1$. For $m = 1$,
+$B_{1}(x) = x-\frac12$ has the unique zero $\frac12$ and changes sign there;
+$B_{2}(x) = x^{2}-x+\frac16$ satisfies $B_{2}(0) = B_{2}(1) = \frac16 > 0 > -\frac{1}{12} =
+B_{2}(\frac12)$ and $B_{2}' = 2B_{1}$, giving exactly two zeros in $(0,1)$, symmetric
+about $\frac12$. Assuming (ii) at $m$, suppose $B_{2m+1}$ had a zero $c \in (0,\frac12)$;
+by symmetry $1-c \in (\frac12,1)$ would also be a zero, giving five distinct zeros
+$0 < c < \frac12 < 1-c < 1$ in $[0,1]$, and Rolle's theorem would force at least four
+zeros of $B_{2m+1}' = (2m+1)B_{2m}$ in $(0,1)$, contradicting (ii). Since
+$B_{2m+1}'(\frac12) = (2m+1)B_{2m}(\frac12) \neq 0$, (i) holds at $m+1$. Assuming (i) at
+$m+1$, $B_{2m+2}' = (2m+2)B_{2m+1}$ has constant opposite signs on $(0,\frac12)$ and
+$(\frac12,1)$, so $B_{2m+2}$ is strictly monotone in opposite directions on $[0,\frac12]$
+and $[\frac12,1]$ with $B_{2m+2}(0) = B_{2m+2}(1)$ and $\int_{0}^{1}B_{2m+2} = 0$; hence
+$B_{2m+2}(0)$ and $B_{2m+2}(\frac12)$ have strictly opposite nonzero signs, giving exactly
+one zero in $(0,\frac12)$ and one in $(\frac12,1)$, which is (ii) at $m+1$.
+
+For the extrema on $\R/\Z$ ($r \ge 2$): if $r = 2m$ is even, $B_{r}' = r B_{r-1}$ vanishes
+in $(0,1)$ only at $\frac12$ with opposite signs on the two halves, so the unique global
+extrema on $\R/\Z$ are $x \equiv 0$ and $x \equiv \frac12$. If $r = 2m+1 \ge 3$ is odd,
+$B_{r}(\{\cdot\})$ is $C^{1}$ on $\R/\Z$ (as $B_{r}(1) = B_{r}(0)$ and
+$B_{r}'(1) = B_{r}'(0) \neq 0$), its derivative $r B_{2m}$ vanishes on $[0,1)$ at exactly
+two symmetric points $x_{1} < \frac12 < 1-x_{1}$, and $B_{r}(1-x) = -B_{r}(x)$ makes one
+the unique global maximum and the other the unique global minimum.
+\end{proof}
+
+\subsection{The sharp windows and smooth approximants}
+
+\begin{theorem}[sharp windows over all profiles]\label{thm:sharp-window}
+Let $q \in (0,1)$, $k \ge 1$, $r = k+1$, and write $\mathcal W_{k} :=
+\mathcal W_{k}(q;\mathrm{BV}^{k})$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \textup{(Sup norm.)}
+    \[
+      W_{k}(q) := \sup_{w \in \mathcal W_{k}}\|w\|_{\infty}
+      = \sup_{w \in \mathcal W_{k}}\osc_{\R} w
+      = (1-q)\,\frac{\mathcal B_{k+1}}{(k+1)!},
+    \]
+    attained uniquely \textup{(}up to $\Z$-translation and the choice of placing either
+    the maximum or the minimum at $\Z$\textup{)} by the \emph{Bernoulli monospline}
+    \[
+      w^{\star}(x) = -\frac{1-q}{(k+1)!}\Bigl[B_{k+1}\bigl(\{x-t_{0}\}\bigr)
+      - B_{k+1}\bigl(\{-t_{0}\}\bigr)\Bigr],
+    \]
+    where $\{-t_{0}\} \in \bigl\{\operatorname{argmin}_{[0,1)}K_{k+1},\,
+    \operatorname{argmax}_{[0,1)}K_{k+1}\bigr\}$. Between knots $w^{\star(k+1)} \equiv -(1-q)$,
+    and $w^{\star(k)}$ jumps upward by $1-q$ at each knot $t_{0}+\Z$.
+  \item \textup{(Fundamental amplitude.)}
+    \[
+      \widehat W_{k}(q) := \sup_{w \in \mathcal W_{k}} 2|\widehat{w}(1)|
+      = \frac{2(1-q)}{(2\pi)^{k+1}} = 2\,\varepsilon_{k}^{\max}(q),
+    \]
+    attained uniquely by the same Bernoulli monospline $w^{\star}$ \textup{(}for any
+    $t_{0} \in \R$\textup{)}.
+  \item \textup{(Derivative norm vs.\ total variation.)}
+    $\sup_{w \in \mathcal W_{k}(q;C^{k+1})}\|w^{(k+1)}\|_{\infty} = +\infty$, whereas in
+    $\mathcal W_{k}(q;\mathrm{BV}^{k})$ the total variation satisfies
+    $\sup_{w \in \mathcal W_{k}}|\nu_{w}|([0,1)) = 2(1-q)$, attained precisely when
+    $\rho = \nu_{w}+(1-q)\,dx$ is purely singular \textup{(}i.e.\ $w^{(k+1)} = -(1-q)$
+    a.e.\textup{)}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $A := 1-q$. By Lemma~\ref{lem:reduction}(3), $w \in \mathcal W_{k}$ satisfies
+$\rho := \nu_{w} + A\,dx \ge 0$ with $\rho([0,1)) = A$. Since $\int_{0}^{1}K_{r} = 0$,
+Lemma~\ref{lem:green-kernel} gives, up to an additive constant,
+\begin{equation}\label{eq:conv-rep}
+  w(x) = \int_{0}^{1}K_{r}(x-t)\,d\nu_{w}(t) = \int_{0}^{1}K_{r}(x-t)\,d\rho(t) .
+\end{equation}
+
+(a) For any $x,y \in \R$,
+\[
+  w(x) - w(y) = \int_{0}^{1}\bigl[K_{r}(x-t)-K_{r}(y-t)\bigr]\,d\rho(t)
+  \le (\osc K_{r})\,\rho([0,1)) = A\,\frac{\mathcal B_{r}}{r!},
+\]
+so $\|w\|_{\infty} \le \osc_{\R} w \le A\,\mathcal B_{r}/r!$. Conversely, $\rho = A\delta_{t_{0}}$
+gives $w^{\star} = A\,K_{r}(\cdot-t_{0}) + \mathrm{const} \in \mathcal W_{k}$ (with
+$\nu_{w^{\star}} = -A\,dx + A\delta_{t_{0}} \ge -A\,dx$), attaining
+$\osc_{\R} w^{\star} = A\,\mathcal B_{r}/r!$; choosing $\{-t_{0}\}$ to be the unique
+minimizer or maximizer of $K_{r}$ on $[0,1)$ sets $w^{\star}(1) = 0$ at an extremum and
+yields $\|w^{\star}\|_{\infty} = \osc_{\R} w^{\star}$. Equality in the integral bound
+forces the existence of $x,y$ such that $K_{r}(x-t) = \max K_{r}$ and
+$K_{r}(y-t) = \min K_{r}$ for $\rho$-a.e.\ $t$; by Lemma~\ref{lem:bernoulli-extrema},
+$\max K_{r}$ is attained at a single point on $\R/\Z$, forcing $\rho$ to be a single Dirac
+mass $A\delta_{t_{0}}$.
+
+(b) By \eqref{eq:conv-rep}, $\widehat{w}(1) = \widehat{K_{r}}(1)\widehat{\rho}(1)$ with
+$|\widehat{K_{r}}(1)| = (2\pi)^{-r}$ and
+$|\widehat{\rho}(1)| = \bigl|\int_{0}^{1}e^{-2\pi i t}\,d\rho(t)\bigr| \le \rho([0,1)) = A$,
+with equality if and only if $e^{-2\pi i t}$ is $\rho$-a.e.\ constant, i.e.\ if and only
+if $\rho$ is a single Dirac mass $A\delta_{t_{0}}$.
+
+(c) For $0 < \mu < 1$, define the $1$-periodic density $\nu_{\mu} := -A$ on $[\mu,1)$ and
+$\nu_{\mu} := A(1-\mu)/\mu$ on $[0,\mu)$; then $\nu_{\mu} \ge -A$,
+$\int_{0}^{1}\nu_{\mu} = 0$, and $\|\nu_{\mu}\|_{\infty} = A(1-\mu)/\mu \to \infty$ as
+$\mu \downarrow 0$, and mollifying $\nu_{\mu}$ within $(0,\mu)$ preserves admissibility in
+$C^{k+1}$ while keeping the sup norm unbounded. For the total variation, write
+$\rho = \rho_{\mathrm{ac}} + \rho_{\mathrm{s}}$ with masses $a + s = A$; then
+$|\nu_{w}|([0,1)) = \int_{0}^{1}|{-A}+\rho_{\mathrm{ac}}'|\,dx + s \le A + a + s = 2A$,
+with equality if and only if $\rho_{\mathrm{ac}} = 0$.
+\end{proof}
+
+\begin{proposition}[unconditional strict supremum in $C^{k+1}$]\label{prop:smooth-approx}
+For every $q \in (0,1)$ and $k \ge 1$,
+\[
+  \sup_{w \in \mathcal W_{k}(q;C^{k+1})}\|w\|_{\infty}
+  = \sup_{w \in \mathcal W_{k}(q;W^{k+1,\infty})}\|w\|_{\infty}
+  = (1-q)\,\frac{\mathcal B_{k+1}}{(k+1)!},
+\]
+and likewise $\sup_{w \in \mathcal W_{k}(q;C^{k+1})} 2|\widehat{w}(1)|
+= 2\varepsilon_{k}^{\max}(q)$. Neither supremum is attained in $C^{k+1}$ or
+$W^{k+1,\infty}$: every smooth admissible profile satisfies the strict inequalities
+$\|w\|_{\infty} < W_{k}(q)$ and $2|\widehat{w}(1)| < 2\varepsilon_{k}^{\max}(q)$.
+\end{proposition}
+
+\begin{proof}
+The upper bounds follow from Theorem~\ref{thm:sharp-window} (using only
+Definition~\ref{sec:def-pconvex} and Lemma~\ref{lem:reduction} on $C^{k+1}$ and
+$W^{k+1,\infty}$). For the lower bound, let $\rho_{\mu} := \frac{A}{\mu}\mathbf 1_{[0,\mu)}\,dx$
+(corresponding to $\nu_{\mu}$ from the proof of Theorem~\ref{thm:sharp-window}(c)), or a
+smooth nonnegative mollification supported in $(0,\mu)$ of total mass $A$. As
+$\mu \downarrow 0$, $\rho_{\mu} \to A\delta_{0}$ weakly; since $K_{r}$ ($r = k+1 \ge 2$) is
+continuous on $\R/\Z$, the convolutions $w_{\mu} = K_{r}*\rho_{\mu}$ (translated and
+shifted so $w_{\mu}(1) = 0$) converge uniformly to $w^{\star}$, while
+$|\widehat{\rho_{\mu}}(1)| \to A$. Strictness in $W^{k+1,\infty}$ (and $C^{k+1}$) holds
+because $\rho$ is absolutely continuous there and cannot be a Dirac mass.
+\end{proof}
+
+\subsection{Level \texorpdfstring{$k = 1$}{k = 1} from scratch: the periodic parabola}
+
+At level $1$ the kernel machinery disappears: an elementary chord bound yields the exact
+window $(1-q)/8$, and the cosine impostor of Proposition~\ref{prop:G} achieves $4/\pi^{2}$
+of it.
+
+\begin{proposition}[the sharp level-$1$ impostor]\label{prop:parabola}
+Let $q \in (0,1)$, $A := 1-q$, and let $w \colon \R \to \R$ be $1$-periodic with
+$w(1) = 0$, $w \not\equiv 0$, and $F := f_{q}+w$ convex on $\Rpos$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Then $w'' \ge -A$ in the sense of measures, and $\|w\|_{\infty} \le \osc_{\R} w
+    \le A/8 = (1-q)/8$.
+  \item Equality $\|w\|_{\infty} = (1-q)/8$ is attained, uniquely up to sign of the
+    placement at $\Z$, by the \emph{periodic parabola}
+    \[
+      w_{1}^{\star}(x) := -\frac{1-q}{2}\operatorname{dist}(x,\Z)^{2}
+      = -\frac{1-q}{2}\min\bigl(\{x\}^{2},(1-\{x\})^{2}\bigr),
+    \]
+    for which $\min w_{1}^{\star} = w_{1}^{\star}(\frac12) = -(1-q)/8$ and
+    $\mathfrak F_{w_{1}^{\star}} := \Phiq^{-1}[f_{q}(\cdot+1)+w_{1}^{\star}(\cdot+1)]$
+    satisfies \eqref{eq:R}, $(\mathrm N)$, $(\mathrm C_{1})$ globally on $(-1,\infty)$,
+    and $(\mathrm C_{0})$ on $[1,\infty)$, agrees with $\Fq$ at every integer $n \ge 0$,
+    and is neither eventually $2$-convex nor eventually $2$-concave.
+  \item Against the cosine impostor $\Gimp$ of Proposition~\ref{prop:G} at its endpoint
+    $\varepsilon = (1-q)/4\pi^{2}$, where $\|w_{\varepsilon}\|_{\infty} = (1-q)/(2\pi^{2})$,
+    the ratio is exactly
+    \[
+      \frac{\|w_{\varepsilon}\|_{\infty}}{\|w_{1}^{\star}\|_{\infty}}
+      = \frac{4}{\pi^{2}} = 0.4052847\ldots .
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Lemma~\ref{lem:reduction}(2) at $k = 1$ gives $w'' \ge -A$ in the sense of measures,
+meaning that $v(x) := w(x) + \frac{A}{2}x^{2}$ is convex on $\R$. For any $a \le x \le b$,
+the chord inequality $v(x) \le \frac{b-x}{b-a}v(a) + \frac{x-a}{b-a}v(b)$ rearranges, via
+$\frac{b-x}{b-a}a^{2} + \frac{x-a}{b-a}b^{2} - x^{2} = (x-a)(b-x)$, to
+\[
+  w(x) \le \frac{b-x}{b-a}w(a) + \frac{x-a}{b-a}w(b) + \frac{A}{2}(x-a)(b-x) .
+\]
+Let $m := \min w = w(x_{m})$ and $M := \max w = w(x_{M})$ with $x_{M} \in (x_{m},x_{m}+1)$.
+Applying the inequality on $[x_{m},x_{m}+1]$ (where $w(x_{m}) = w(x_{m}+1) = m$) at
+$x = x_{M}$ gives
+\[
+  M \le m + \frac{A}{2}(x_{M}-x_{m})(x_{m}+1-x_{M}) \le m + \frac{A}{8},
+\]
+since $t(1-t) \le \frac14$ on $[0,1]$. Hence $\|w\|_{\infty} \le \osc_{\R} w = M-m \le A/8$.
+
+(2) Equality forces $x_{M} = x_{m}+\frac12$ and $v$ affine on $[x_{m},x_{m}+1]$, so $w$
+is a downward parabola arc of curvature $-A$ between consecutive minima; normalizing
+$w(1) = 0$ with $w \le 0$ places the maximum at $\Z$ and the upward derivative jump of
+size $A$ at $\frac12+\Z$, giving $w_{1}^{\star}$ (placing the minimum at $\Z$ gives
+$w_{1}^{\star}(\cdot+\frac12) + A/8$, i.e.\ $\frac{A}{2}\{x\}(1-\{x\})$). Because
+$(w_{1}^{\star})'' = -A\,dx + A\sum_{n\in\Z}\delta_{n+1/2} \ge -A\,dx$,
+Lemma~\ref{lem:reduction}(1) gives global convexity of $F = f_{q}+w_{1}^{\star}$ on $\Rpos$;
+off $\frac12+\Z$, $|(w_{1}^{\star})'| \le A/2$, while for $x \ge 2$,
+$f_{q}'(x) \ge \frac32 A + q\psi(2) > A/2$, so $F$ is strictly increasing on $[2,\infty)$
+(i.e.\ $\mathfrak F_{w_{1}^{\star}}$ is strictly increasing on $[1,\infty)$,
+Remark~\ref{sec:rem-shift}). To see directly from Definition~\ref{sec:def-pconvex} that
+$F$ is neither $2$-convex nor $2$-concave on any open interval containing a half-integer
+$h = n+\frac12$: for $|t| < \frac12$ we have
+$w_{1}^{\star}(h+t) = -\frac{A}{8} + \frac{A}{2}|t| - \frac{A}{2}t^{2}$, and the third
+divided differences of $\phi(t) = |t|$ on $(-2\delta,-\delta,0,\delta)$ and
+$(-\delta,0,\delta,2\delta)$ are $+\frac{1}{3\delta^{2}}$ and $-\frac{1}{3\delta^{2}}$
+respectively, whereas the quadratic term has vanishing third divided difference and $f_{q}$
+is $C^{\infty}$ near $h$; thus the third divided differences of $F$ near $h$ equal
+$\pm\frac{A}{6\delta^{2}} + O(1)$, taking both signs as $\delta \downarrow 0$. Part~(3) is
+direct division.
+\end{proof}
+
+\subsection{Closed forms across levels and unrepairability for \texorpdfstring{$j < k$}{j < k}}
+
+\begin{corollary}[closed forms and cosine ratios]\label{cor:closed-forms}
+Let $q \in (0,1)$ and $k \ge 1$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item For every odd $k$ \textup{(}$r = k+1$ even\textup{)},
+    $\mathcal B_{r} = |B_{r}|(2-2^{1-r}) = 4\,r!\,\lambda(r)/(2\pi)^{r}$, where
+    $\lambda(r) := (1-2^{-r})\zeta(r) = \sum_{n\text{ odd}}n^{-r} > 1$, so
+    \[
+      \frac{W_{k}(q)}{1-q} = \frac{4\,\lambda(k+1)}{(2\pi)^{k+1}}, \qquad
+      \frac{2\varepsilon_{k}^{\max}(q)}{W_{k}(q)} = \frac{1}{2\lambda(k+1)} < \frac12 .
+    \]
+    In particular $W_{1}(q) = (1-q)/8$, $W_{3}(q) = (1-q)/384$, and
+    $W_{5}(q) = (1-q)/15360$, with cosine ratios $4/\pi^{2}$, $48/\pi^{4}$, and
+    $480/\pi^{6}$.
+  \item At $k = 2$, $B_{3}$ has extrema at $(3\mp\sqrt{3})/6$, giving
+    $\mathcal B_{3} = \sqrt{3}/18$, $W_{2}(q) = (1-q)\sqrt{3}/108$, and cosine ratio
+    $2\varepsilon_{2}^{\max}(q)/W_{2}(q) = 9\sqrt{3}/\pi^{3} = 0.5027517\ldots$.
+  \item As $k \to \infty$, $W_{k}(q)/(1-q) = \bigl(4/(2\pi)^{k+1}\bigr)(1+O(2^{-k}))$, so
+    the sup-norm ratio $2\varepsilon_{k}^{\max}(q)/W_{k}(q) \to \frac12$, whereas the
+    fundamental-amplitude ratio $\varepsilon_{k}^{\max}(q)/\widehat W_{k}(q)$ equals
+    $\frac12$ identically for every $k \ge 1$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) For even $r = k+1$, Lemma~\ref{lem:bernoulli-extrema} places the extrema of $B_{r}$ at
+$0$ and $\frac12$, and the Fourier series of Lemma~\ref{lem:green-kernel} yields
+$B_{r}(0) = (-1)^{r/2-1}\cdot 2\,r!\,\zeta(r)/(2\pi)^{r}$ and
+$B_{r}(\frac12) = (2^{1-r}-1)B_{r}(0)$, so
+$\mathcal B_{r} = |B_{r}(0)-B_{r}(\frac12)| = |B_{r}(0)|(2-2^{1-r})
+= 4\,r!\,(1-2^{-r})\zeta(r)/(2\pi)^{r} = 4\,r!\,\lambda(r)/(2\pi)^{r}$. Dividing
+$2\varepsilon_{k}^{\max}(q) = 2(1-q)/(2\pi)^{r}$ by $W_{k}(q)$ gives
+$1/(2\lambda(r)) < \frac12$. (2) $B_{3}(\frac12+u) = u^{3}-\frac14 u$ attains its extrema
+$\pm\frac{1}{12\sqrt{3}}$ at $u = \mp\frac{1}{2\sqrt{3}}$, giving $\mathcal B_{3} =
+\sqrt{3}/18$ and $W_{2}(q)/(1-q) = \mathcal B_{3}/6 = \sqrt{3}/108$. (3) From
+$K_{r}(s) = \frac{2}{(2\pi)^{r}}\sum_{n\ge 1}n^{-r}\cos(2\pi n s - r\pi/2)$ and
+$\sum_{n\ge 2}n^{-r} = O(2^{-r})$, we have $\osc K_{r} = \frac{4}{(2\pi)^{r}}(1+O(2^{-r}))$;
+the fundamental ratio is Theorem~\ref{thm:sharp-window}(b).
+\end{proof}
+
+Table~\ref{tab:windows} summarizes the cosine and sharp constants across the first five
+levels. Notice that the odd-$k$ ratios are strictly below $\frac12$ (proved in
+Corollary~\ref{cor:closed-forms}(1)), while numerically the even-$k$ ratios sit slightly
+above $\frac12$.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$k$ & cosine $2\varepsilon_{k}^{\max}/(1-q)$ & sharp $W_{k}/(1-q)$
+  & sup ratio & $\widehat W_{k}/(1-q)$ & fund.\ ratio \\
+\midrule
+$1$ & $1/(2\pi^{2}) \approx 0.050661$ & $1/8 = 0.125$ & $4/\pi^{2} \approx 0.405285$
+  & $2/(2\pi)^{2}$ & $1/2$ \\
+$2$ & $0.00806288$ & $\sqrt{3}/108 \approx 0.0160375$ & $9\sqrt{3}/\pi^{3} \approx 0.502752$
+  & $2/(2\pi)^{3}$ & $1/2$ \\
+$3$ & $0.00128325$ & $1/384 \approx 0.0026042$ & $48/\pi^{4} \approx 0.492767$
+  & $2/(2\pi)^{4}$ & $1/2$ \\
+$4$ & $0.000204235$ & $0.000407636$ & $0.501023$
+  & $2/(2\pi)^{5}$ & $1/2$ \\
+$5$ & $0.000032505$ & $1/15360 \approx 0.00006510$ & $480/\pi^{6} \approx 0.499278$
+  & $2/(2\pi)^{6}$ & $1/2$ \\
+\bottomrule
+\end{tabular}
+\caption{Cosine versus sharp extremal windows across levels $k = 1,\dots,5$ (all window
+columns normalized by $1-q$).}
+\label{tab:windows}
+\end{table}
+
+Finally, the simplex bound constrains every intermediate derivative of an admissible
+profile, upgrading the numerical non-globality observation for $j < k$ in
+Section~\ref{sec:hier} to an unrepairability theorem.
+
+\begin{corollary}[derivative bounds and unrepairability for $j < k$]\label{cor:unrepairable}
+Let $q \in (0,1)$ and $k \ge 1$. For every $w \in \mathcal W_{k}(q;\mathrm{BV}^{k})$ and
+every $0 \le j \le k$,
+\[
+  \osc w^{(j)} \le (1-q)\,\frac{\mathcal B_{k+1-j}}{(k+1-j)!},
+  \qquad\text{in particular}\quad \osc w^{(k)} \le 1-q \ \ (\mathcal B_{1} = 1),
+\]
+and for $1 \le j \le k$ also $\operatorname*{ess\,sup} w^{(j)} \le
+(1-q)\,\mathcal B_{k+1-j}/(k+1-j)!$. Consequently, at level $k = 2$, for every
+$q \in \bigl((2+\gamma)^{-1},1\bigr)$ \textup{(}for example $q = \frac12$, since
+$(2+\gamma)^{-1} \approx 0.3880$\textup{)}, \emph{no} profile
+$w \in \mathcal W_{2}(q;\mathrm{BV}^{2})$ can make $F = f_{2}+w$ globally convex on
+$\Rpos$: the failure of global $j$-convexity for $j < k$ in Theorem~\ref{thm:hierB} is
+intrinsic to $f_{k}$ and unrepairable over the entire admissible class.
+\end{corollary}
+
+\begin{proof}
+For $1 \le j \le k$, $w^{(j)}$ is the $1$-periodic mean-zero solution of
+$(w^{(j)})^{(k+1-j)} = \nu_{w}$, so Lemma~\ref{lem:green-kernel} gives
+$w^{(j)} = K_{k+1-j} * \rho$ (a.e.\ when $j = k$, where $K_{1}(s) = \frac12 - \{s\}$ has
+$\osc K_{1} = \mathcal B_{1} = 1$). The integral bound of Theorem~\ref{thm:sharp-window}(a)
+with $r$ replaced by $k+1-j$ gives $\osc w^{(j)} \le (1-q)\,\mathcal B_{k+1-j}/(k+1-j)!$,
+and since $\int_{0}^{1}w^{(j)} = 0$, $\operatorname*{ess\,inf} w^{(j)} \le 0$ whence
+$\operatorname*{ess\,sup} w^{(j)} \le \osc w^{(j)}$.
+
+At $k = 2$, any $w \in \mathcal W_{2}(q;\mathrm{BV}^{2})$ has $w'' \in \mathrm{BV}$
+(bounded, hence $dw' = w''\,dx$ has no singular part) with
+$\operatorname*{ess\,sup} w'' \le 1-q$. On the other hand, Remark~\ref{rem:invariant2}
+gives $\ell_{2}''(x) = \psi(x) + x\psi'(x) - 1$; using $\psi(x) = \psi(x+1)-1/x$ and
+$\psi'(x) = \psi'(x+1)+1/x^{2}$ cancels the $1/x$ poles to give
+\[
+  \ell_{2}''(x) = \psi(x+1) + x\psi'(x+1) - 1 \xrightarrow{\,x\to 0^{+}\,}
+  \psi(1) - 1 = -(1+\gamma) .
+\]
+Since $\mathcal P_{2}(x) = \binom{x+1}{3} = (x^{3}-x)/6$ has $\mathcal P_{2}''(x) = x$, we
+obtain $\lim_{x\to 0^{+}} f_{2}''(x) = -q(1+\gamma)$. Whenever $q > (2+\gamma)^{-1}$, we
+have $-q(1+\gamma) + (1-q) = 1 - (2+\gamma)q < 0$, so $F''(x) = f_{2}''(x) + w''(x)$ is
+strictly negative a.e.\ on a right neighbourhood of $0$ for every
+$w \in \mathcal W_{2}(q;\mathrm{BV}^{2})$ (for instance at $q = \frac12$ and $x = 0.1$,
+$f_{2}''(0.1) = -0.5902\ldots$ against $\operatorname*{ess\,sup} w'' \le \frac12$, giving
+$F'' \le -0.0902\ldots < 0$ a.e.\ near $0.1$). Hence $F$ is never globally convex on
+$\Rpos$.
+\end{proof}

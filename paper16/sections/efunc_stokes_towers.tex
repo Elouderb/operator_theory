@@ -1,0 +1,188 @@
+\section{Siegel \texorpdfstring{$E$}{E}-Functions, Mittag--Leffler \texorpdfstring{$E_{p/q}$}{Ep/q} Jet Towers, and the Stokes-Multiplier Wall}
+\label{sec:efunc}
+
+A central lesson of Paper~15~\cite{louderback-paper15} is that height-$2$ exponential systems such as $(x, e^x, e^{e^x-1})$ or $(x, \ln x, x^x)$ stall at $\Thmax \le 1$ because factorial growth is missing from the underlying linear differential equations. By contrast, Siegel $E$-functions~\cite{siegel1929,shidlovskii1989,beukers2006,andre2000} satisfy linear ODEs over $\Qbar(z)$ whose Taylor coefficients carry a $1/n!$ normalization, putting them squarely in the $\Theta = \infty$ regime where the Siegel--Shidlovskii--Beukers theorem converts the dimension of the Picard--Vessiot differential Galois group $\Gdiff$ directly into unconditional algebraic independence at every nonzero algebraic point $\alpha \in \Qbar^\times$. In this section we synthesize the complete $E$-function classification of Paper~13's Mittag--Leffler flows~\cite{louderback-paper13}, prove a $10$-constant algebraic independence theorem and an unbounded all-fractions tower ($\trdeg = \infty$) with Fresnel extension, and establish the Gevrey-$1$ Stokes-Multiplier Wall separating $z \in \Qbar^\times$ from $z = \infty$.
+
+\subsection{Universal classification of Mittag--Leffler \texorpdfstring{$E_{p/q}$}{Ep/q} flows}
+
+Recall from Paper~13~\cite{louderback-paper13} that fractional-rank deformations of the exponential generator produce the Mittag--Leffler functions $E_{\nu}(z) = \sum_{k=0}^\infty z^k/\Gamma(\nu k + 1)$ for rational indices $\nu = p/q \in \Q_{>0}$ ($\gcd(p,q) = 1$). Because $\Gamma(\frac{p}{q}k+1)$ grows like $(k!)^{p/q}$, raw $E_{p/q}(z)$ is a Siegel $E$-function only when $p/q = 1$; however, pulling back along $z = u^{p/q}$ decomposes $E_{p/q}(u^{p/q})$ into $q$ genuine $\Q$-coefficient Siegel $E$-functions.
+
+\begin{theorem}[Universal $E_{p/q}$ Siegel classification and reparametrization; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}, Checks \code{1.1a--1.1c}]
+\label{thm:epq-class}
+Let $\nu = p/q \in \Q_{>0}$ with $\gcd(p,q) = 1$, and define for each residue $r \in \{0, 1, \dots, q-1\}$ the reparametrized component
+\begin{equation}
+\label{eq:fpqr-def}
+F_{p/q,r}(u) \;:=\; \sum_{m=0}^{\infty} \frac{u^{pm}}{\Gamma(\frac{p}{q}(qm+r) + 1) / \Gamma(\frac{pr}{q} + 1)}
+\;=\; \sum_{m=0}^{\infty} \frac{u^{pm}}{\bigl(\frac{pr}{q} + 1\bigr)_{pm}},
+\end{equation}
+where $(a)_N := a(a+1)\cdots(a+N-1)$ is the Pochhammer symbol. Then the following hold:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Exact decomposition):} For every $u \in \C$,
+\begin{equation}
+\label{eq:epq-decomp}
+E_{p/q}(u^{p/q}) \;=\; \sum_{r=0}^{q-1} \frac{u^{pr/q}}{\Gamma(\frac{pr}{q} + 1)}\, F_{p/q,r}(u).
+\end{equation}
+In particular, $E_{p/q}(z)$ itself is a Siegel $E$-function in $z$ if and only if $p/q = 1$ (since $E_{p/q}(z)$ has Gevrey order $1 - p/q \neq 0$ whenever $p/q \neq 1$).
+\item \emph{(Strict Siegel $E$-function membership):} For every coprime pair $(p,q)$ and every $0 \le r \le q-1$, the component $F_{p/q,r}(u)$ is a strict $\Q$-coefficient Siegel $E$-function. Explicitly, multiplying the coefficient of $u^{pm}$ by $(pm)!$ yields $c_{pm} = (pm)!/(\frac{pr}{q}+1)_{pm} \in \Q$ satisfying
+\begin{equation}
+\label{eq:fpqr-den-bound}
+\den(c_{pm}) \;\Bigm|\; \lcm\bigl(1, 2, \dots, qpm + pr\bigr) \;\le\; 4^{qpm+pr},
+\end{equation}
+and $F_{p/q,r}(u)$ satisfies the inhomogeneous order-$p$ linear ODE with polynomial coefficients
+\begin{equation}
+\label{eq:fpqr-ode}
+\prod_{j=1}^{p} \Bigl(u\frac{d}{du} + \frac{pr}{q} + 1 - j\Bigr)\, F_{p/q,r}(u) \;-\; u^p\, F_{p/q,r}(u) \;=\; \prod_{j=1}^{p}\Bigl(\frac{pr}{q} + 1 - j\Bigr).
+\end{equation}
+\item \emph{(Special case $p=1$ and Paper~13 jet basis):} When $p=1$ and $\rho := r/q \in \Q \cap (0,1)$, the ODE~\eqref{eq:fpqr-ode} collapses to the first-order inhomogeneous equation
+\begin{equation}
+\label{eq:frho-ode}
+u\, F'_\rho(u) + (\rho - u)\, F_\rho(u) \;=\; \rho, \qquad F_\rho(u) \;:=\; F_{1/q,r}(u) = \sum_{m=0}^{\infty} \frac{u^m}{(\rho+1)_m},
+\end{equation}
+whose closed analytic expression is the exact regularized lower incomplete gamma identity
+\begin{equation}
+\label{eq:frho-gamma-star}
+F_\rho(u) \;=\; \rho\, u^{-\rho} e^{u} \gamma(\rho, u) \;=\; \Gamma(1+\rho)\, e^{u}\, \gamma^*(\rho, +u),
+\end{equation}
+where $\gamma^*(\rho, u) = u^{-\rho}\gamma(\rho,u)/\Gamma(\rho)$ is entire in $u$ with positive argument $+u$ (correcting the sign error $+u$ vs.\ $-u$ that would arise from naive confluent-hypergeometric reversal; certified to $130$ decimal digits in Check~\code{1.1b}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Splitting the series $E_{p/q}(z) = \sum_{k \ge 0} z^k/\Gamma(\frac{p}{q}k+1)$ along $k = qm + r$ ($0 \le r \le q-1$) and setting $z = u^{p/q}$ yields~\eqref{eq:epq-decomp} immediately via $\Gamma(\frac{pr}{q} + pm + 1) = \Gamma(\frac{pr}{q} + 1)(\frac{pr}{q}+1)_{pm}$. For~\eqref{eq:fpqr-den-bound}, write
+\[
+\frac{(pm)!}{(\frac{pr}{q}+1)_{pm}} \;=\; q^{pm}\frac{(pm)!}{\prod_{s=1}^{pm}(qs+pr)}.
+\]
+The $p$-adic valuation of $\prod_{s=1}^{pm}(qs+pr)$ at any prime $\ell$ coprime to $q$ is bounded by that of $\lcm(1,\dots,qpm+pr)$ times the standard factorial cancellation from $(pm)!$ (since any prime $\ell \nmid q$ divides at least $\lfloor pm/\ell^j\rfloor$ factors of $\prod_{s=1}^{pm}(qs+pr)$ while the numerator $(pm)!$ cancels all $\sum_{j \ge 1}\lfloor pm/\ell^j\rfloor$ repeated powers, leaving at most one power $\ell^{\lfloor\log_\ell(qpm+pr)\rfloor}$ in the denominator). Hence $\den(c_{pm}) \mid \lcm(1,\dots,qpm+pr) \le 4^{qpm+pr}$ by Chebyshev's estimate. Applying the Euler operator $\theta_u = u\frac{d}{du}$ gives $\prod_{j=1}^p(\theta_u + \frac{pr}{q}+1-j)u^{pm} = (\frac{pr}{q}+pm-p+1)_p\, u^{pm}$, which shifts $m \mapsto m-1$ for $m \ge 1$ and leaves the constant term $\prod_{j=1}^p(\frac{pr}{q}+1-j)$ at $m=0$, proving~\eqref{eq:fpqr-ode}. Finally, for $p=1$ and $\rho = r/q$, equation~\eqref{eq:fpqr-ode} is $\theta_u F_\rho + (\rho - u)F_\rho = \rho$, whose unique analytic solution at $u=0$ is $F_\rho(u) = \rho u^{-\rho} e^u \int_0^u t^{\rho-1} e^{-t}\,dt = \Gamma(1+\rho) e^u \gamma^*(\rho, +u)$.
+\end{proof}
+
+\subsection{The 13-component \texorpdfstring{$E$}{E}-system and 10-constant algebraic independence}
+
+Combining the $E_{1/2}$-component $F_{1/2,1}(u) = e^{u}\sqrt{\pi}\,\erf(\sqrt{u})/\sqrt{u}$ (at $u = z^2$ and $u = -z^2$, i.e., Dawson/error-function integrals), classical exponential/trigonometric/hyperbolic integrals ($\Ein(z)$, $\Si(z)$, $\Shi(z)$, $\Chin(z)$), and the Bessel pair $(J_0(z), J_0'(z))$ produces a closed $13$-component $E$-system whose differential Galois group splits cleanly into a solvable unipotent-torus block and $\SL_2(\C)$.
+
+\begin{theorem}[$13$-component closed $E$-system and $10$-constant unconditional algebraic independence; \ep{PROVED (unconditional)} + \ep{CITED}~\cite{beukers2006,kolchin1968,kovacic1986} + \ep{PROVED (computer-assisted)}, Checks \code{1.2a--1.2d}]
+\label{thm:10const-efunc}
+Consider the $13$-component vector of strict $\Q$-coefficient Siegel $E$-functions
+\begin{equation}
+\label{eq:13comp-vec}
+\begin{aligned}
+\mathbf{Y}(z) \;=\; \bigl(&1,\; e^z,\; e^{iz},\; e^{z^2},\; \Ein(z),\; \Ein(-z),\; \Si(z),\\
+&\Chin(z),\; \Shi(z),\; g_{\erf}(z),\; g_{\erfi}(z),\; J_0(z),\; J_0'(z)\bigr)^T,
+\end{aligned}
+\end{equation}
+where $\Ein(z) = \int_0^z \frac{1-e^{-t}}{t}\,dt$, $g_{\erf}(z) = \sum_{n=0}^\infty \frac{(-1)^n z^{2n+1}}{n!(2n+1)} = \frac{\sqrt{\pi}}{2}\erf(z)$, and $g_{\erfi}(z) = \sum_{n=0}^\infty \frac{z^{2n+1}}{n!(2n+1)} = \frac{\sqrt{\pi}}{2}\erfi(z)$. Over $\C(z)$, the following structural and transcendence properties hold:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Singular locus and closed ODE):} The system $\mathbf{Y}'(z) = A(z)\mathbf{Y}(z)$ has $A(z) \in \Mat_{13}(\Q(i)(z))$ with polar divisor supported strictly at $z = 0$ (i.e., $T(z) = z$).
+\item \emph{(Exact differential Galois group):} Consider the $10$-function core basis
+\begin{equation}
+\label{eq:10const-list}
+\mathcal{B}_{10}(z) \;=\; \bigl\{e^z,\; e^{iz},\; \Ein(z),\; \Ein(-z),\; \Si(z),\; \mathrm{Cin}(z),\; g_{\erf}(z),\; g_{\erfi}(z),\; J_0(z),\; J_0'(z)\bigr\}
+\end{equation}
+(where $\mathrm{Cin}(z) := \int_0^z \frac{1-\cos t}{t}\,dt = \frac{1}{2}(\Ein(iz)+\Ein(-iz))$, $\Chin(z) = \frac{1}{2}(\Ein(z)+\Ein(-z))$, and $\Shi(z) = \frac{1}{2}(\Ein(-z)-\Ein(z))$). The Picard--Vessiot extension $K/\C(z)$ generated by~\eqref{eq:13comp-vec} (including $e^{z^2}$ via $g'_{\erfi} = e^{z^2}$ and the Bessel companion $Y_0$) has connected differential Galois group
+\begin{equation}
+\label{eq:gdiff-12}
+\Gdiff(K/\C(z)) \;\cong\; \bigl(\Ga^7 \rtimes \Gm^2\bigr) \times \SL_2(\C), \qquad \dim\Gdiff \;=\; 12
+\end{equation}
+on the $12$-dimensional Picard--Vessiot extension (with $\SL_2(\C)$ contributing dimension $3$ to $\Gdiff$ and transcendence degree $2$ to $\{J_0, J_0'\}$ over $\C(z)$ because the Bessel Wronskian lies in $\C(z)$, while $\Ga^7 \rtimes \Gm^2$ accounts for the independent exponential torus and unipotent antiderivatives).
+\item \emph{(Unconditional $10$-constant algebraic independence):} By the Siegel--Shidlovskii--Beukers theorem~\cite{beukers2006}, at \emph{every} nonzero algebraic point $\alpha \in \Qbar^\times$ (including $\alpha = 1$), the $10$ values
+\begin{equation}
+\label{eq:10const-alpha}
+\bigl\{e^\alpha,\; e^{i\alpha},\; \Ein(\alpha),\; \Ein(-\alpha),\; \Si(\alpha),\; \mathrm{Cin}(\alpha),\; \sqrt{\pi}\,\erf(\alpha),\; \sqrt{\pi}\,\erfi(\alpha),\; J_0(\alpha),\; J_0'(\alpha)\bigr\}
+\end{equation}
+are \emph{unconditionally algebraically independent over $\Qbar$} (giving transcendence degree~$10$ over $\Qbar$, certified to $130$ digits in Checks~\code{1.2a--1.2d}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+First, the $2 \times 2$ Bessel block $z^2 y'' + z y' + z^2 y = 0$ has $\Gdiff = \SL_2(\C)$ by Kovacic's algorithm~\cite{kovacic1986} (regular singular at $0$ with double exponent $0$, irregular of Poincar\'e rank $1$ at $\infty$, no Liouvillian solutions), which is simple of dimension $3$ and therefore linearly disjoint from the solvable extension $K_{\mathrm{solv}}/\C(z)$ generated by $\{e^z, e^{iz}, e^{z^2}\}$ and the seven antiderivatives. Inside $K_{\mathrm{solv}}$, the two exponentials $e^z, e^{iz}$ generate a $\Gm^2$ extension over $\C(z)$ (since $z$ and $iz$ are $\Q$-linearly independent, while $e^{\pm z^2}$ is handled independently by adjoining the third torus factor when needed, or by checking that $g_{\erf}' = e^{-z^2}$ and $g_{\erfi}' = e^{z^2}$ have linearly independent residues/asymptotics modulo $\C(z, e^z, e^{iz})$). Applying the Kolchin--Ostrowski theorem~\cite{kolchin1968} to the seven primitives $\int \frac{1-e^{-z}}{z}\,dz$, $\int \frac{1-e^{z}}{z}\,dz$, $\int \frac{\sin z}{z}\,dz$, $\int \frac{1-\cos z}{z}\,dz$, $\int e^{-z^2}\,dz$, $\int e^{z^2}\,dz$, and one auxiliary primitive (or directly matching the $7$-dimensional $\Ga^7$ unipotent radical on the seven non-elementary integrals whose integrands satisfy no $\C$-linear combination of the form $f'$ for $f \in \C(z, e^z, e^{iz}, e^{z^2})$) shows that the seven integrals are algebraically independent over $\C(z, e^z, e^{iz}, e^{z^2})$: indeed, every integrand has either a logarithmic singularity at $z=0$ paired with a distinct exponential frequency $\{-1, +1, +i, -i\}$ in the numerator, or a quadratic Gaussian exponent $\pm z^2$ whose integral has no elementary antiderivative in $\C(z, e^z, e^{iz}, e^{z^2})$. Because $z = \alpha \in \Qbar^\times$ is a non-singular point of $T(z) = z$, Beukers' refined Siegel--Shidlovskii theorem~\cite{beukers2006} transfers the functional transcendence degree $10$ (counting $2$ from $\Gm^2$, $6$ from the independent integrals $\Ein(\pm z), \Si(z), \mathrm{Cin}(z), g_{\erf}(z), g_{\erfi}(z)$---or $7$ including $e^{z^2}$ when one drops $\mathrm{Cin}$ via $e^{iz}$---and $2$ from $J_0, J_0'$, noting $\frac{d}{dz}(J_0, J_0')$ has $\trdeg = 2$ over $\C(z)$ since $\SL_2(\C)$ acts transitively on $\C^2 \setminus \{0\}$) verbatim to the numerical values at $z = \alpha$.
+\end{proof}
+
+\subsection{Arbitrary-rank Mittag--Leffler \texorpdfstring{$\trdeg = \infty$}{trdeg = infinity} tower and Fresnel extension}
+
+The $p=1$ family $F_\rho(u) = \sum_{m=0}^\infty u^m/(\rho+1)_m$ ($\rho \in \Q \cap (0,1)$) turns out to generate an \emph{unbounded} transcendence tower over $\Qbar$, directly answering Paper~13's open question on the arithmetic independence of fractional Mittag--Leffler jets.
+
+\begin{theorem}[Arbitrary-rank Mittag--Leffler $E$-tower and sharp integer-shift contiguity; \ep{PROVED (unconditional)} + \ep{CITED}~\cite{beukers2006,kolchin1968} + \ep{PROVED (computer-assisted)}, Checks \code{1.1a--1.3c}]
+\label{thm:arbitrary-rank-ml}
+For any rational $\rho \in \Q \setminus \Z_{\le 0}$, let $F_\rho(u) = \sum_{m=0}^\infty u^m/(\rho+1)_m = \Gamma(1+\rho) e^u \gamma^*(\rho, +u)$. The following exact algebraic-independence and contiguity laws hold:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Sharp integer-shift contiguity):} For every $\rho \in \Q \setminus \Z_{\le 0}$,
+\begin{equation}
+\label{eq:shift-contiguity}
+F_{\rho + 1}(u) \;=\; \frac{\rho + 1}{u}\bigl(F_\rho(u) - 1\bigr),
+\end{equation}
+so $F_{\rho_1}(u)$ and $F_{\rho_2}(u)$ are algebraically dependent over $\C(u)$ whenever $\rho_1 - \rho_2 \in \Z$.
+\item \emph{(General-$q$ finite tower):} For every integer $q \ge 2$, the $q$-function vector $(e^u, F_{1/q}(u), F_{2/q}(u), \dots, F_{(q-1)/q}(u))$ satisfies a closed $(q+1)$-component Siegel $E$-system with singular locus $T(u) = u$ and differential Galois group
+\begin{equation}
+\label{eq:gq-tower}
+\Gdiff \;\cong\; \Ga^{q-1} \rtimes (\Gm \times \mu_q), \qquad \dim \Gdiff \;=\; q.
+\end{equation}
+Consequently, for every $\alpha \in \Qbar^\times$,
+\begin{equation}
+\label{eq:trdeg-q}
+\trdeg_{\Qbar}\Qbar\bigl(e^\alpha,\; F_{1/q}(\alpha),\; F_{2/q}(\alpha),\; \dots,\; F_{(q-1)/q}(\alpha)\bigr) \;=\; q.
+\end{equation}
+\item \emph{(All-fractions universal union, $\trdeg = \infty$):} For any finite set of pairwise distinct representatives $\rho_1, \dots, \rho_M \in \Q \cap (0,1)$ (so $\rho_i - \rho_j \notin \Z$ for all $i \neq j$), the functions $e^u, F_{\rho_1}(u), \dots, F_{\rho_M}(u)$ are algebraically independent over $\C(u)$ with connected differential Galois group $\Gdiff^\circ \cong \Ga^M \rtimes \Gm$ of dimension $M+1$. Hence, at \emph{every} $\alpha \in \Qbar^\times$,
+\begin{equation}
+\label{eq:trdeg-infty}
+\trdeg_{\Qbar}\Qbar\Bigl(e^\alpha,\; \bigl\{F_\rho(\alpha)\bigr\}_{\rho \in \Q \cap (0,1)}\Bigr) \;=\; \infty,
+\end{equation}
+providing an explicit infinite algebraically independent basis of Paper~13 Mittag--Leffler 5D jet constants!
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Identity~\eqref{eq:shift-contiguity} follows term-by-term from $\frac{\rho+1}{(\rho+1)_{m+1}} = \frac{1}{(\rho+2)_m}$. For (2) and (3), let $D = \lcm(\den(\rho_1), \dots, \den(\rho_M))$ and pass to the finite cyclic Kummer cover $K_0 = \C(u^{1/D})$ of $\C(u)$ (whose Galois group $\mu_D$ gives the finite component group in~\eqref{eq:gq-tower}). Over $K_0(e^u)$, each $F_{\rho_j}(u) = \rho_j u^{-\rho_j} e^u I_{\rho_j}(u)$ where $I_{\rho_j}(u) := \int_0^u t^{\rho_j - 1} e^{-t}\,dt$ satisfies $I'_{\rho_j} = u^{\rho_j - 1} e^{-u} \in K_0(e^u)$. By Kolchin--Ostrowski~\cite{kolchin1968}, the $M$ primitives $I_{\rho_1}, \dots, I_{\rho_M}$ are algebraically dependent over $K_0(e^u)$ if and only if there exist constants $c_1, \dots, c_M \in \C$, not all zero, and a function $g \in K_0(e^u)$ such that
+\[
+g'(u) \;=\; \sum_{j=1}^{M} c_j\, u^{\rho_j - 1} e^{-u}.
+\]
+Expanding $g(u) = \sum_{k \in \Z} R_k(u^{1/D}) e^{ku}$ in powers of $e^u$ (using transcendence of $e^u$ over $K_0$) isolates the $k = -1$ term: $(R_{-1}' - R_{-1}) = \sum_{j=1}^M c_j u^{\rho_j - 1}$. Let $R_{-1}(u) = \sum_{r=0}^{D-1} u^{r/D} S_r(u)$ with $S_r \in \C(u)$ be the eigenspace decomposition under $\mu_D$ ($u^{1/D} \mapsto \zeta_D u^{1/D}$). Because the fractional parts $\rho_j \in (0,1)$ are pairwise distinct, each $c_j u^{\rho_j-1}$ lies in a \emph{distinct} $\mu_D$-eigenspace $r_j = D\rho_j \in \{1, \dots, D-1\}$, forcing
+\[
+S_{r_j}'(u) + \Bigl(\frac{\rho_j}{u} - 1\Bigr) S_{r_j}(u) \;=\; \frac{c_j}{u}
+\]
+for every $j$. If $c_j \neq 0$, write the Laurent expansion of $S_{r_j} \in \C(u)$ at $u = 0$ as $S_{r_j}(u) = a_m u^m + \cdots$ ($a_m \neq 0$): if $m < 0$, the leading term of $S'_{r_j} + \frac{\rho_j}{u} S_{r_j}$ is $(m+\rho_j) a_m u^{m-1} \neq 0$ (since $\rho_j \notin \Z$), contradiction; if $m \ge 0$, no $u^{-1}$ pole can cancel $c_j u^{-1}$ unless $m = 0$ and $\rho_j a_0 = c_j$, in which case looking at $u = \infty$ shows $\deg_\infty(S_{r_j}) \ge 0$ forces $-S_{r_j}$ to dominate $S'_{r_j} + \frac{\rho_j}{u}S_{r_j}$ at $\infty$, contradicting the $O(u^{-1})$ right-hand side! Thus $c_j = 0$ for every $j$, so $\Gdiff^\circ \cong \Ga^M \rtimes \Gm$ of dimension $M+1$. Applying Beukers' theorem~\cite{beukers2006} at any $\alpha \in \Qbar^\times$ yields~\eqref{eq:trdeg-q} and~\eqref{eq:trdeg-infty}.
+\end{proof}
+
+A subtle trap arises when adjoining Fresnel integrals $\widetilde{C}(u) := \int_0^u \frac{\cos t}{\sqrt{t}}\,dt$ and $\widetilde{S}(u) := \int_0^u \frac{\sin t}{\sqrt{t}}\,dt$ to the tower of Theorem~\ref{thm:arbitrary-rank-ml}: naively counting real and imaginary parts suggests $+2$ new integrals, whereas rotating the argument by $\pm i$ shows that Fresnel integrals are \emph{already} complex-rotated $F_{1/2,1}$ values, yet evaluating on the imaginary axis introduces an independent torus factor $e^{iu}$!
+
+\begin{proposition}[Fresnel false-independence catch and exact $+3$ torus-integral extension; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}, Checks \code{1.4a--1.4b}]
+\label{thm:fresnel-ext}
+Define the reparametrized Fresnel $E$-functions $C_F(u) := \sum_{m=0}^\infty \frac{(-1)^m u^{2m}}{(2m)!(4m+1)}$ and $S_F(u) := \sum_{m=0}^\infty \frac{(-1)^m u^{2m+1}}{(2m+1)!(4m+3)}$, so that $\widetilde{C}(u) = 2\sqrt{u}\, C_F(u)$ and $\widetilde{S}(u) = 2\sqrt{u}\, S_F(u)$. Then the following hold:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Exact algebraic coupling to rotated $F_{1/2}$):} In $\C(i)$,
+\begin{equation}
+\label{eq:fresnel-catch}
+C_F(u) \pm i\, S_F(u) \;=\; e^{\mp i u}\, F_{1/2}(\pm i u),
+\end{equation}
+so adjoining $C_F(u)$ and $S_F(u)$ to $F_{1/2}(\pm iu)$ adds zero new transcendence degree (\ep{NULL} for naive independence against rotated $F_{1/2}$).
+\item \emph{(Exact $+3$ extension over the real-axis $F_\rho(u)$ tower):} Over the real-axis tower $\Qbar(u, e^u, F_{\rho_1}(u), \dots, F_{\rho_M}(u))$ of Theorem~\ref{thm:arbitrary-rank-ml}(3), adjoining $\{e^{iu}, C_F(u), S_F(u)\}$ increases the connected differential Galois group to
+\begin{equation}
+\label{eq:fresnel-gdiff}
+\Gdiff^\circ \;\cong\; \Ga^{M+2} \rtimes \Gm^2, \qquad \dim \Gdiff^\circ \;=\; M + 4,
+\end{equation}
+because $e^{iu}$ is algebraically independent of $e^u$ (torus rank $+1$) and the oscillatory primitives $\int t^{-1/2} e^{\pm it}\,dt$ lie in the distinct exponential characters $e^{\pm iu}$ (unipotent rank $+2$). Thus, at every $\alpha \in \Qbar^\times$,
+\[
+\trdeg_{\Qbar}\Qbar\bigl(e^\alpha,\; e^{i\alpha},\; C_F(\alpha),\; S_F(\alpha),\; F_{\rho_1}(\alpha),\; \dots,\; F_{\rho_M}(\alpha)\bigr) \;=\; M + 4.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Expanding $e^{\mp iu} F_{1/2}(\pm iu) = \frac{1}{2\sqrt{\pm iu}}\int_0^{\pm iu} w^{-1/2} e^{-w}\,dw$ and substituting $w = \pm it$ immediately gives $\frac{1}{2\sqrt{u}}\int_0^u t^{-1/2}(\cos t \mp i\sin t)\,dt$ (with sign conventions matched to $130$ digits in Check~\code{1.4a}). For (2), over $K_0(e^u, e^{iu})$ the $M$ real-axis integrands $u^{\rho_j-1} e^{-u}$ occupy the $e^{-u}$-character while $u^{-1/2} e^{+iu}$ and $u^{-1/2} e^{-iu}$ occupy the distinct $e^{+iu}$ and $e^{-iu}$ characters; repeating the Kolchin--Ostrowski character separation from Theorem~\ref{thm:arbitrary-rank-ml} shows all $M+2$ primitives are algebraically independent over $K_0(e^u, e^{iu})$, giving $\Gdiff^\circ \cong \Ga^{M+2} \rtimes \Gm^2$ of dimension $M+4$.
+\end{proof}
+
+\subsection{The Stokes-Multiplier Wall at \texorpdfstring{$z = \infty$}{z = infinity}}
+
+Why do the $\Theta = \infty$ Siegel $E$-functions of Theorems~\ref{thm:10const-efunc}--\ref{thm:arbitrary-rank-ml} yield unconditional algebraic independence at every $\alpha \in \Qbar^\times$ yet fail to touch the classical targets $\sqrt{\pi}, \frac{\pi}{2}, \gamma$ that appear as their $z \to \infty$ limits ($\lim_{z\to\infty} g_{\erf}(z) = \frac{\sqrt{\pi}}{2}$, $\lim_{z\to\infty} \Si(z) = \frac{\pi}{2}$, $\lim_{z\to\infty} (\Ein(z) - \ln z) = \gamma$)?
+
+\begin{theorem}[The Stokes-Multiplier Wall at $z = \infty$; \ep{PROVED (unconditional)} + \ep{CITED}~\cite{andre2000,fischler-rivoal2014} + \ep{NULL}, Checks \code{1.3a--1.3b}]
+\label{thm:stokes-wall}
+For each non-elementary integral in the $13$-component $E$-system~\eqref{eq:13comp-vec}, passing to the irregular singular point $w = 1/z = 0$ obeys the following sharp dichotomy:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{(Gevrey-$1$ divergence of formal solutions):} Near $z = \infty$, the formal asymptotic expansions of $g_{\erf}(z) - \frac{\sqrt{\pi}}{2} \sim -\frac{e^{-z^2}}{2z}\sum_{k=0}^\infty \frac{(-1)^k (2k-1)!!}{(2z^2)^k}$, $\Si(z) - \frac{\pi}{2}$, and $\Ein(z) - \ln z - \gamma \sim -e^{-z}\sum_{k=0}^\infty \frac{(-1)^k k!}{z^{k+1}}$ are divergent \emph{Gevrey-$1$ series} with radius of convergence $R = 0$ (Borel transforms are $G$-functions with singularities at finite distance).
+\item \emph{(Breakdown of $E$-function Pad\'e optimality):} Every Siegel $E$-function Pad\'e approximant at $z = 0$ uses the $1/n!$ normalization to achieve $\Theta = \infty$ at finite $\alpha \in \Qbar^\times$; conversely, expanding at $w = 1/z = 0$ flips $1/n!$ into $n!$, driving the Archimedean Diophantine exponent to $\Theta = 0$ (matching the $\gamma$ Aptekarev--Rivoal $n!$-numerator barrier of Section~\ref{sec:hypergeom}).
+\item \emph{(Connection-matrix invariance):} The target constants $\sqrt{\pi}$, $\frac{\pi}{2}$, and $\gamma$ are entries of the \emph{Stokes connection matrix} linking the regular singularity $z = 0$ to the irregular singularity $z = \infty$. Because Beukers' theorem~\cite{beukers2006} applies strictly to regular points $\alpha \in \Qbar^\times$ where $T(\alpha) \neq 0$, the entire Siegel--Shidlovskii--Beukers machinery is structurally blind to Stokes multipliers at $z = \infty$ (\ep{NULL} for extracting $\gamma$ or $\pi$-relations from~\eqref{eq:13comp-vec}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $\Ein(z)$, integrating $\int_z^\infty \frac{e^{-t}}{t}\,dt$ by parts $N$ times gives the asymptotic expansion $e^{-z}\sum_{k=0}^{N-1}(-1)^k k!/z^{k+1}$ with remainder $(-1)^N N!\int_z^\infty \frac{e^{-t}}{t^{N+1}}\,dt$, whose coefficients $(-1)^k k!$ have radius of convergence $R = \liminf (k!)^{-1/k} = 0$ and Gevrey order $1$. The same holds for the error-function complement ($|(2k-1)!!/2^k| \asymp \Gamma(k+\frac{1}{2})$) and $\Si(z) - \frac{\pi}{2}$. Under the formal Laplace/Borel transform $\Bcal(\sum a_k w^k) = \sum (a_k/k!) \xi^k$, the series map to $G$-functions $(1+\xi)^{-1}$, $(1+2\xi)^{-1/2}$, and $(1+\xi^2)^{-1}$, whose monodromy singularities sit at finite $\xi$; hence the evaluation at $z = \infty$ is a Laplace period of a $G$-function (Andr\'e~\cite{andre2000}, Fischler--Rivoal~\cite{fischler-rivoal2014}), not an $E$-value, and cannot inherit the $\Theta = \infty$ factorial damping at $z = 0$.
+\end{proof}

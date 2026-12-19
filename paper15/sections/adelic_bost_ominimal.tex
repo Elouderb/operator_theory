@@ -1,0 +1,160 @@
+% ============================================================================
+% Section 7 (Part II): Adelic Bost Slope, Mod-p p-Curvature, and O-Minimal Chasm
+% Source: theorems/adelic_bost_slope_transfer_5d.md (13/13 checks PASS)
+% ============================================================================
+
+\section{Adelic Bost Arakelov Slopes, Mod-\texorpdfstring{$p$}{p} \texorpdfstring{$p$}{p}-Curvature, and the O-Minimal Chasm}
+\label{sec:adelic-bost}
+
+Two natural global strategies promise to bypass the single-place Archimedean barriers of Sections~\ref{sec:height2-arch}--\ref{sec:entire-ode}: \textup{(i)} incorporating all finite $p$-adic places and mod-$p$ $p$-curvature geometry via Bost's Arakelov slope inequality \cite{bost2001,bost2013,bostchambertloir2009}, and \textup{(ii)} applying Pila--Wilkie and Binyamini--Novikov polylogarithmic o-minimal counting \cite{pilawilkie2006,binyamininovikov2019,binyamini2022} to $V_{c,\alpha} \cap \Gamma_{\exp}$. Here we execute a complete quantitative audit of both ($13/13$ verified checks), proving an exact new global $p$-adic LCM and enlarged-radius theorem for $G(w)$, exact closed-form mod-$p$ $p$-curvature laws across all five flagship height-$2$ ODEs, the Adelic Bost Equivalence Theorem, and the $1$-to-$0$ Galois-Orbit Chasm.
+
+\subsection{Bost Calibration, Exact Global \texorpdfstring{$p$}{p}-Adic LCM for \texorpdfstring{$G(w)$}{G(w)}, and Adelic Equivalence}
+\label{subsec:bost-lcm}
+
+\begin{theorem}[Bost finite-jet calibration on $(z, e^z)$ and multi-place $\arctan(\frac{9}{11})$ certificate; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:bost-calib}
+For Bost's Arakelov slope inequality \cite{bost2001,bost2013}, the following calibrations hold:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{($(z, e^z)$ finite-jet cancellation.)} Although $\sum_p \ln(1/R_p(e^z)) = \sum_p \frac{\ln p}{p-1} = \infty$, at any fixed Taylor jet order $k$ every prime $p > k$ contributes $\ln\|\phi_k\|_p = 0$, yielding $\sum_{p \le k} \ln\|\phi_k\|_p = \ln(k!)$. At $S$ integer points $z = 0, \dots, S-1$ with multiplicity $k$, Archimedean decay $-Sk\ln(Sk/D) + Sk$ cancels $+S(k\ln k - k)$ identically, leaving net Bost slope $-Sk\ln(S/D) \to -\infty$ ($\ThBost = \infty$).
+  \item \emph{(Simultaneous Archimedean $+$ $3$-adic Bost breakthrough on $\arctan(\frac{9}{11})$.)} For the even Legendre Pad\'e remainder $R_n^*(z) := A_n(z^2)\frac{\arctan z}{z} - B_n(z^2) = O(z^{4n})$, Machin points $z_0 = 1/q$ ($q = 5, 9, 239$) gain zero finite-place slope. By contrast, at $z_0 = \frac{9}{11} = \frac{3^2}{11}$ ($|9/11|_3 = 3^{-2} < 1$), Archimedean alone fails ($\Theta_\infty = 0.3009 < 1$) and $3$-adic alone fails ($\Theta_3 = 0.8931 < 1$), yet the simultaneous two-place Bost ratio crosses $1$:
+  \begin{equation}\label{eq:bost-9-11}
+    \ThBost^{\{\infty, 3\}}\!\left(\tfrac{9}{11}\right)
+    = \frac{-\ln(\sqrt{1 + \frac{81}{121}} - 1) + 4\ln 3}{\ln 22 + 1}
+    = 1.3750 > 1,
+  \end{equation}
+  unconditionally proving that no rational $u/v \in \Q$ can satisfy the \emph{global} identity $\arctan_\infty(\frac{9}{11}) = u/v = \arctan_3(\frac{9}{11})$ (and similarly $\ThBost^{\{\infty,3\}}(\frac{9}{10}) = 1.3659 > 1$). However, this boost applies strictly to global relations \cite{bombieri1981,andre1989}, not to a single-place Archimedean hypothesis.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact global $p$-adic LCM, enlarged convergence radius, and closed-form adelic gain for $G(w)$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:G-padic-lcm}
+Let $G(w) = (\frac{1+w}{1-w})^{\frac{1+w}{1-w}} = \sum_{n=0}^\infty g_n w^n$ and $F(t) = (1+t)^{1+t} = \sum_{n=0}^\infty a_n t^n$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Exact global LCM and peak valuations for all $n \ge 1$ and odd primes $p \ge 3$.)} Setting $k_p := \lfloor \frac{n}{p+1} \rfloor$,
+  \begin{equation}\label{eq:G-exact-lcm}
+  \begin{aligned}
+    D_n(G) &:= \lcm_{0 \le m \le n} \den(g_m) = \prod_{\substack{3 \le p \le n-1 \\ p\text{ prime}}} p^{\,k_p + v_p(k_p!)}, \\
+    v_p\bigl(g_{K(p+1)}\bigr) &= v_p\bigl(a_{K(p+1)}\bigr) = -\bigl(K + v_p(K!)\bigr)
+  \end{aligned}
+  \end{equation}
+  for every $n \ge 1$ and every $K \ge 1$ (verified $80/80$ on $D_n(G)$ and $71/71$ on peak valuations).
+  \item \emph{(Strict $p$-adic radius enlargement at every prime $p \ge 2$.)} For every odd prime $p \ge 3$ and at $p = 2$:
+  \begin{equation}\label{eq:G-enlarged-radius}
+  \begin{aligned}
+    R_2(G) &= 1 > R_2(e^z) = \tfrac{1}{2}, \\
+    R_p(G) &= R_p(F) = p^{-\frac{p}{p^2 - 1}} \;>\; p^{-\frac{1}{p-1}} = R_p(E) = R_p(e^z)
+  \end{aligned}
+  \end{equation}
+  (while $R_2(F) = 2^{-2/3}$, with the $p=2$-unique finite bump $v_2(a_5) = -2$ because $p^2 + 1 > 2(p+1)$ reverses only at $p=2$).
+  \item \emph{(Closed-form total adelic Bost gain.)} Summing the finite-place gain over all primes $p \ge 2$ yields the convergent constant
+  \begin{equation}\label{eq:G-adelic-gain}
+    \Delta_{\mathrm{Bost}}^{\mathrm{tot}}(G)
+    := \ln 2 + \sum_{p \ge 3} \left(\frac{1}{p-1} - \frac{p}{p^2-1}\right)\ln p
+    = \frac{2}{3}\ln 2 - \frac{\zeta'(2)}{\zeta(2)}
+    = 1.032059113468\ldots,
+  \end{equation}
+  so $\ln D_n(G) = n\ln n - (1 + \Delta_{\mathrm{Bost}}^{\mathrm{tot}}(G))n + o(n)$ retains leading factorial growth $\delta = 1, \beta = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $p = 2$, $G(w) \in \Z_{(2)}[[w]]$ gives $R_2(G) = 1$. For any odd prime $p \ge 3$, $t = \frac{2w}{1-w}$ is a $\Zp$-integral formal automorphism ($2 \in \Zp^\times$), so $\max_{m \le n}(-v_p(g_m)) = \max_{m \le n}(-v_p(a_m))$. Writing $F(t) = (1+t)\prod_{j \ge 1}\exp(\frac{(-1)^{j-1}}{j} t^{j+1}) = (1+t)\sum b_m t^m$, each partition $\sum_{j \ge 1} m_j(j+1) = m$ carries $p$-adic denominator exponent $C_p(\bm) = \sum_{j \ge 1}(m_j v_p(j) + v_p(m_j!))$. Set $k_j := \lfloor m_j/p\rfloor$ when $p \nmid j$, $k_p := m_p$ when $j = p$, and $k_j := s m_j$ when $v_p(j) = s \ge 1$ ($j > p$). For every odd prime $p \ge 3$ and $s \ge 2$, $p^s + 1 > s(p+1)$ strictly, so $\sum (p+1)k_j \le \sum m_j(j+1) = m$ (with strict inequality whenever any $j \neq p$ has $k_j \ge 1$). Superadditivity of $v_p(x!)$ gives $C_p(\bm) \le \sum (k_j + v_p(k_j!)) \le k_p(m) + v_p(k_p(m)!)$. At $m = K(p+1)$, only the unique pure term $m_p = K$ achieves equality, preventing cancellation and proving \eqref{eq:G-exact-lcm}. Taking $-\lim_{K\to\infty} v_p(g_{K(p+1)})/(K(p+1)) = \frac{p}{p^2-1}$ and summing $\sum_{p \ge 2}\frac{\ln p}{p^2-1} = -\frac{\zeta'(2)}{\zeta(2)}$ proves \eqref{eq:G-enlarged-radius}--\eqref{eq:G-adelic-gain}.
+\end{proof}
+
+\begin{theorem}[Adelic Bost Equivalence Theorem; \ep{PROVED (unconditional)} + \ep{NULL}]
+\label{thm:bost-equiv}
+For any $m$-variable autonomous polynomial ODE leaf $\Fcal$ over $\Q$ evaluated at a transcendental point ($w_1, w_\pi \notin \Qbar$) or under a single-place Archimedean contradiction hypothesis, the Product Formula identifies Bost's Arakelov kernel height $H_{\mathrm{Bost}}$ with Siegel's height $H \asymp M_0^{1+\delta}(\ln M_0)^\beta / D^m + D$, while no finite place contributes target decay. Hence Bost's full adelic slope ratio collapses identically to the $4$-Parameter / $3$-Branch Universal Barrier Law:
+\[
+  \ThBost^{\mathrm{adelic}}(\Fcal; P_1) \;=\; \Thmax(m, \dtr, \delta; r),
+\]
+preserving the exact sub-polynomial kills on E1b ($\frac{\ln\ln D}{\sqrt{\ln D}}$), M\"obius-E1 ($\frac{1}{\sqrt{\ln D}}$), and M\"obius-II ($\frac{2}{3}$).
+\end{theorem}
+
+\subsection{Exact Closed-Form Mod-\texorpdfstring{$p$}{p} \texorpdfstring{$p$}{p}-Curvature Laws Across All Five Height-2 ODEs}
+\label{subsec:p-curvature}
+
+\begin{theorem}[Closed-form mod-$p$ $p$-curvature across all five flagship height-$2$ ODEs; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:p-curvature}
+For every prime $p \ge 2$ (verified symbolically on $p \in \{2,3,5,7,11,13\}$):
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{(Systems E1a/E1b and polynomial Touchard.)} In $\Der_{\Fp}(\Fp[x,u,v])$,
+  \begin{equation}\label{eq:pcurv-e1}
+    D_2^p = D_2 + u^p v\,\partial_v,
+    \qquad
+    D_3^p = D_3 - \partial_x + u^p v\,\partial_v,
+  \end{equation}
+  giving $\psi_p \neq 0$ for all $p \ge 2$ and immediately implying the polynomial Touchard congruence $B_{n+p}(u) \equiv B_{n+1}(u) + u^p B_n(u) \pmod{p}$ \cite{touchard1933}.
+  \item \emph{(Self-power $\pi^\pi$ ODE.)} In $\Der_{\Fp}(\Fp[x,\ell,y])$,
+  \begin{equation}\label{eq:pcurv-self}
+    D_{\mathrm{self}}^p = D_{\mathrm{self}} - \partial_\ell + \bigl(x^p(\ell^p + 1) - x\bigr)y\,\partial_y
+    \qquad (\psi_p \neq 0 \;\forall p \ge 2).
+  \end{equation}
+  \item \emph{(Sharp $p=2$ vs.\ odd-$p$ M\"obius dichotomy.)} For both $\delta_w^{\mathrm{E1}}$ and $\delta_w^{\mathrm{II}}$:
+  \begin{itemize}
+    \item At $p = 2$, the $2$-curvature \emph{vanishes identically} ($\psi_2 \equiv 0$, the exact characteristic-$2$ mirror of $E(w), G(w) \in \Z_{(2)}[[w]]$):
+    \[
+      (\delta_w^{\mathrm{E1}})^2 = (1+w)^2 \delta_w^{\mathrm{E1}}, \qquad
+      (\delta_w^{\mathrm{II}})^2 = (1+w)^2 \delta_w^{\mathrm{II}} \pmod{2}.
+    \]
+    \item At every odd prime $p \ge 3$, $\psi_p \neq 0$ obeys the exact closed forms
+    \begin{align*}
+      (\delta_w^{\mathrm{E1}})^p &= \tfrac{1}{2}(1-w)^p \delta_w^{\mathrm{E1}} - 2(1-w)^p\partial_L + 2(1+w)^p E\,\partial_E, \\
+      (\delta_w^{\mathrm{II}})^p &= \tfrac{1}{2}(1-w)^p \delta_w^{\mathrm{II}} - 2(1-w)^p\partial_L \\
+      &\quad + 2\bigl((1+w)^p(L^p+1) - (1+w)(1-w)^{p-1}\bigr)G\,\partial_G.
+    \end{align*}
+  \end{itemize}
+  \item \emph{(System~E2a for $\pi^e$.)} In $\Der_{\Fp}(\Fp[x,\ell,u,w])$,
+  \begin{equation}\label{eq:pcurv-e2a}
+    D_{\mathrm{E2a}}^p = D_{\mathrm{E2a}} - \partial_\ell + x^p u\,\partial_u + \bigl(u^p(1+x^p\ell^p) + \ell u x^p - u\bigr)w\,\partial_w
+    \qquad (\psi_p \neq 0 \;\forall p \ge 2).
+  \end{equation}
+\end{enumerate}
+By Bost~\cite{bost2001} and Katz~\cite{katz1970}, $\psi_p \neq 0$ for all odd $p$ gives a purely characteristic-$p$ proof that none of these five foliations admits a generic algebraic leaf.
+\end{theorem}
+
+\begin{proof}
+Every formula follows from Hochschild's characteristic-$p$ identity $(A + f)^p(1) = f^p + A^{p-1}(f)$ \cite{hochschild1955}:
+(1) $A = u\partial_u$, $f = u \Rightarrow A^{p-1}(u) = u$; applying \eqref{eq:pcurv-e1} to $D_2^n(v) = B_n(u)v$ gives Touchard.
+(2) $A = x\partial_x + \partial_\ell$, $f = x(\ell+1) \Rightarrow A^{p-1}(f) = x(\ell+p) \equiv x\ell \pmod{p}$.
+(3) At $p=2$, $\delta_w \equiv (1+w)^3 \partial_w \Rightarrow \delta_w^2 \equiv (1+w)^2 \delta_w$. For odd $p$, setting $z = 1-w$ gives $q_w := \delta_w^p(w)/\delta_w(w) \in \Fp[z^p]$ of degree $\le 2p-2$, vanishing at $z=0$ and equal to $1$ at $z=2$, forcing $q_w = \frac{1}{2}(1-w)^p$; Jacobson's scaling law $(gD)^p - q_w(gD) = g^p(D^p - D)$ with $g = 2(1-w)$ then pulls back (1) and (2).
+(4) For $A = x\partial_x + \partial_\ell + xu\partial_u$ and $f = u(1+x\ell) = A(\ell u)$, the derivation $A^p$ gives $A^{p-1}(f) = A^p(\ell u) = \ell A^p(u) = \ell u(x + x^p) \pmod{p}$, yielding \eqref{eq:pcurv-e2a}.
+\end{proof}
+
+\subsection{Adelic Transfer Obstructions and the 1-to-0 O-Minimal Galois-Orbit Chasm}
+\label{subsec:transfer-ominimal}
+
+\begin{theorem}[$\Cp/\Cinf \to \C$ transfer obstructions and minimal axiom $\AxAdelic$; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL} + \ep{OPEN}]
+\label{thm:adelic-transfer}
+Unconditional $p$-adic and Carlitz transcendence results fail to transfer to $\C$ for three structural reasons:
+\textup{(i)} Heegner $\Lmsd(E_D,1) \in K_D \setminus \Q$ divides out $\Omega^+(E_D)$ first, capturing an algebraic Euler factor rather than $\pi$;
+\textup{(ii)} Fontaine's $p$-adic period $t_p \in \Bcris^+ \subset \BdR^+$ satisfies $\theta(t_p) = 0$ under $\theta : \BdR^+ \twoheadrightarrow \Cp$, and no comparison homomorphism $\BdR \to \C$ exists outside the common motivic Galois torsor \cite{fontaine1994,andre2004};
+\textup{(iii)} $e, \ln\pi, e^e, \pi^\pi, \pi^e$ escape classical/Anderson motives (confirmed in $\Cinf$, where Papanikolas already holds).
+Lifting $\ThBost^{\mathrm{adelic}} > 1$ therefore requires either an \ep{OPEN} global-relations transfer axiom $\AxAdelic^{(1)}$ or a sub-factorial clearing axiom $\AxAdelic^{(2)}$, the latter being \emph{unconditionally false} on the raw Taylor bundles of E1b, M\"obius-E1, and M\"obius-II by Theorem~\ref{thm:G-padic-lcm}.
+\end{theorem}
+
+\begin{theorem}[$\Q$-Pfaffian complexity, Binyamini--Novikov sparsity, and the $1$-to-$0$ Galois-Orbit Chasm; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]
+\label{thm:ominimal-chasm}
+Using the exact $\Q$-rational tangent chart $u(y) := \tan(y/4)$ ($du/dy = \frac{1}{4}(1+u^2)$, $y = \pi \iff u = 1 \in \Q$) on compact boxes:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item All four atypical loci $V_{c,\alpha} \cap \Gamma_{\exp}$ ($c \in \{e+\pi, e^e, \pi^\pi, \pi^e\}$) admit explicit $\Q$-Pfaffian chains with Gabrielov--Vorobjov $0$D bounds \cite{khovanskii1991,gabrielovvorobjov2004} in Table~\ref{tab:pfaffian-bounds}, and by Binyamini--Novikov~\cite{binyamininovikov2019,binyamini2022} the restricted graphs of $e^{e^x}$ and $x^x$ obey unconditional polylogarithmic counting $\#\{x \in [a,b] \cap \Qbar : [\Q(x,f(x)):\Q] \le d,\; H \le H_0\} \le C(a,b)(d\ln H_0)^{k(\ell)}$.
+  \item \emph{(The $1$-to-$0$ Galois-Orbit Chasm; \ep{NULL}.)} O-minimal point counting cannot prove $c \notin \Qbar$ (or even $c \notin \Q$) for any sporadic constant $c$: \textup{(a)} a rational relation ($d=1$) has Galois orbit size $1$, trivially compatible with $1 \le C(\ln H)^k$; \textup{(b)} for $d > 1$, Galois conjugates move $V_\alpha$ to disjoint fibers $V_{\sigma(\alpha)}$, whose union inflates either $\beta_{\mathrm{pf}}$ by $d$ or the Zariski closure to non-atypical $V_{\mathrm{alg}}$ (expected dim $0$), and $\Gal(\Qbar/\Q)$ does not commute with $\exp$; \textup{(c)} finiteness on compact boxes is already known from Ax~\cite{ax1971}, whereas passing from finite ($\le B_{\mathrm{GV}}$) to \emph{zero} requires arithmetic Diophantine repulsion.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Explicit restricted $\Q$-Pfaffian chains and Gabrielov--Vorobjov $0$D bounds (Theorem~\ref{thm:ominimal-chasm}).}
+\label{tab:pfaffian-bounds}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Atypical Locus & $\Q$-Pfaffian Chain $(f_1,\dots,f_\ell)$ & Format $(\ell, n_{\mathrm{var}}, \alpha_{\mathrm{pf}}, \beta_{\mathrm{pf}})$ & $B_{\mathrm{GV}}$ ($0$D Bound) \\
+\midrule
+$V_{e+\pi,\alpha} \cap \Gamma_{\exp}$ & $e^x,\; \tan(y/4)$ & $(2, 2, 2, 1)$ & $50$ \\
+$V_{e^e,\alpha} \cap \Gamma_{\exp}$ & $e^x,\; e^{e^x}$ & $(2, 1, 2, 1)$ & $18$ \\
+$V_{\pi^\pi,\alpha} \cap \Gamma_{\exp}$ & $1/y,\; \ln y,\; y^y,\; \tan(y/4)$ & $(4, 1, 2, 1)$ & $5{,}184$ \\
+$V_{\pi^e,\alpha} \cap \Gamma_{\exp}$ & $e^x,\; 1/y,\; \ln y,\; y^{e^x},\; \tan(y/4)$ & $(5, 2, 3, 1)$ & $17{,}210{,}368$ \\
+\bottomrule
+\end{tabular}
+\end{table}

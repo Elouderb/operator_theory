@@ -1,0 +1,543 @@
+\section{The elliptic pencil and split-nodal degeneration}\label{sec:elliptic}
+% Source: GROUPS_ELLIPTIC_FINDINGS.md Secs. 2, 3, 6;
+% Lean: EllipticChar.lean, EllipticStrip2.lean.
+
+In this section, $s \in \R$ denotes the elliptic pencil parameter and $\alpha := (1-s)/s$ for
+$s > 0$.
+
+\subsection{The elliptic pencil on the real identity branch}
+
+Let $\Lambda \subset \C$ be a lattice invariant under complex conjugation, with least positive
+real period $2\omega_1 > 0$, invariants $g_2, g_3 \in \R$, discriminant
+$\Delta := g_2^3 - 27g_3^2 \neq 0$, and $j$-invariant $j := 1728 g_2^3 / \Delta$. Let
+$\wp, \zeta, \sigma$ be the associated Weierstrass functions, so that $\zeta' = -\wp$ and
+$\wp'(u)^2 = f(\wp(u))$ where
+\begin{equation}\label{eq:wcubic}
+  f(x) := 4x^3 - g_2 x - g_3.
+\end{equation}
+On the real identity branch $I := (0, 2\omega_1)$, the function $\wp$ is smooth, symmetric
+about $\omega_1$ ($\wp(2\omega_1 - u) = \wp(u)$), strictly decreasing on $(0,\omega_1]$ and
+strictly increasing on $[\omega_1, 2\omega_1)$, with $\wp(u) \to +\infty$ as $u \to 0^+$ or
+$u \to (2\omega_1)^-$. Its unique minimum on $I$ is $\emin := \wp(\omega_1)$, which is the
+largest real root of $f(x) = 0$.
+
+The invariant $1$-form $du$ on $E = \C/\Lambda$ and the second-kind differential
+$-\zeta'(u)\,du = \wp(u)\,du$ span the space of differentials defining the universal vector
+extension $\Enat$. Blending them gives the \emph{elliptic pencil}
+\begin{equation}\label{eq:ell-pencil}
+  \Phis(u) := (1-s)u - s\zeta(u) \qquad (u \in I).
+\end{equation}
+At $s = 0$, $\Phi_0(u) = u$ induces ordinary addition $A_0(a,b) = a+b$ and scalar multiplication
+$M_0(a,t) = ta$ on the identity branch.
+
+% Source: GROUPS_ELLIPTIC_FINDINGS.md Sec. 2 (bijection threshold).
+\begin{proposition}[Bijection threshold]\label{prop:ell-bijection}
+Let $s > 0$ and $\alpha = (1-s)/s$. On $I = (0, 2\omega_1)$:
+\begin{enumerate}[label=(\roman*)]
+\item $\Phis'(u) > 0$ for all $u \in I$ if and only if $\alpha > -\emin$, in which case
+  $\Phis : I \xrightarrow{\sim} \R$ is a strictly increasing real-analytic diffeomorphism.
+\item At $\alpha = -\emin$, $\Phis$ remains a strictly increasing homeomorphism
+  $I \xrightarrow{\sim} \R$ with a single critical inflection point at $u = \omega_1$.
+\item For $\alpha < -\emin$, $\Phis$ fails to be injective on $I$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Differentiating \eqref{eq:ell-pencil} yields
+$\Phis'(u) = (1-s) + s\wp(u) = s(\alpha + \wp(u))$.
+As $u \to 0^+$, $\zeta(u) = u^{-1} + O(u^3)$, so $\Phis(u) = -s/u + O(1) \to -\infty$.
+Using the quasi-periodicity $\zeta(2\omega_1 - u) = 2\eta_1 - \zeta(u)$ (where
+$\eta_1 = \zeta(\omega_1) \in \R$), as $u \to 0^+$ we have
+$\Phis(2\omega_1 - u) = s/u + O(1) \to +\infty$. Thus $\Phis(I) = \R$ by continuity for every
+$s > 0$.
+
+Since $\wp(u) \ge \emin$ on $I$ with equality solely at $u = \omega_1$, we have $\Phis'(u) > 0$
+on all of $I$ if and only if $\alpha + \emin > 0$, proving (i). At $\alpha = -\emin$,
+$\Phis'(u) > 0$ for all $u \in I \setminus \{\omega_1\}$ and $\Phis'(\omega_1) = 0$, so
+$\Phis$ is strictly increasing and hence a homeomorphism onto $\R$; moreover
+$\Phis''(\omega_1) = s\wp'(\omega_1) = 0$ and $\Phis'''(\omega_1) = s\wp''(\omega_1) > 0$,
+giving (ii). For $\alpha < -\emin$, $\Phis'(\omega_1) = s(\alpha + \emin) < 0$, so $\Phis$
+decreases on a neighborhood of $\omega_1$ while tending to $\pm\infty$ at the endpoints,
+violating injectivity and proving (iii).
+\end{proof}
+
+For $s > 0$ with $\alpha > -\emin$, define the induced elliptic strip-1 and strip-2 operations
+\[
+  \As(a,b) := \Phis^{-1}\bigl(\Phis(a) + \Phis(b)\bigr), \qquad
+  \Ms(a,t) := \Phis^{-1}\bigl(t\,\Phis(a)\bigr)
+\]
+for $a,b \in I$ and $t \in \R$. The pencil machinery of \cite{louderback2026c} transfers
+verbatim.
+
+% Source: GROUPS_ELLIPTIC_FINDINGS.md Sec. 2 (pencil transfer).
+\begin{proposition}[Pencil transfer and stationary sets]\label{prop:ell-pencil}
+Let $s > 0$ with $\alpha > -\emin$.
+\begin{enumerate}[label=(\roman*)]
+\item For $a,b \in I$ with $a+b \in I$, $\As(a,b) = a+b$ if and only if
+  $\zeta(a+b) = \zeta(a) + \zeta(b)$, independent of $s$. Moreover,
+  \[
+    \partial_s \As(a,b) = \frac{\As(a,b) - (a+b)}{s\,\Phis'(\As(a,b))},
+  \]
+  and $\partial_s \As(a,b) = 0$ if and only if $\As(a,b) = a+b$, equivalently
+  $\zeta(a+b) = \zeta(a) + \zeta(b)$.
+\item For $a \in I$ and $t \in \R$ with $ta \in I$, $\Ms(a,t) = ta$ if and only if
+  $\zeta(ta) = t\zeta(a)$, independent of $s$; and $\partial_s \Ms(a,t) = 0$ if and only if
+  $\zeta(ta) = t\zeta(a)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $\Phis$ is injective, $\As(a,b) = a+b$ holds iff
+$(1-s)(a+b) - s(\zeta(a)+\zeta(b)) = \Phis(a)+\Phis(b) = \Phis(a+b) = (1-s)(a+b) - s\zeta(a+b)$,
+which for $s > 0$ is equivalent to $\zeta(a+b) = \zeta(a)+\zeta(b)$. Differentiating
+$\Phis(\As(a,b)) = \Phis(a) + \Phis(b)$ in $s$ yields
+\[
+  \Phis'(y)\,\partial_s y + \bigl(-y - \zeta(y)\bigr) = -(a+b) - \zeta(a) - \zeta(b),
+\]
+where $y = \As(a,b)$. Since $\Phis(y) = \Phis(a)+\Phis(b)$ gives
+$(1-s)(y - (a+b)) = s(\zeta(y) - \zeta(a) - \zeta(b))$, eliminating $\zeta(y) - \zeta(a) - \zeta(b)$
+yields
+\[
+  \Phis'(y)\,\partial_s y = \frac{1}{s}\bigl(y - (a+b)\bigr).
+\]
+Since $s > 0$ and $\Phis'(y) > 0$, $\partial_s y = 0$ iff $y = a+b$ iff
+$\zeta(a+b) = \zeta(a)+\zeta(b)$. The proof of (ii) is identical: differentiating
+$\Phis(z) = t\Phis(a)$ (with $z = \Ms(a,t)$) and eliminating $\zeta(z)$ gives
+$\Phis'(z)\,\partial_s z = s^{-1}(z - ta)$, which vanishes iff $z = ta$ iff
+$\zeta(ta) = t\zeta(a)$.
+\end{proof}
+
+\subsection{Elliptic degeneracy loci and the elliptic \texorpdfstring{$2+2 = 2\cdot 2 = 2^2$}{2+2 = 2*2 = 4} identity}
+
+Define the elliptic strip-1 and strip-2 degeneracy loci by
+\[
+  \lociAell := \{(a,b) \in I^2 : a+b \in I,\ \zeta(a+b) = \zeta(a)+\zeta(b)\},
+\]
+\[
+  \lociBell := \{(a,t) \in I \times \R : ta \in I,\ \zeta(ta) = t\zeta(a)\}.
+\]
+
+% Source: GROUPS_ELLIPTIC_FINDINGS.md Sec. 2 (Strip 1, Strip 2, elliptic 2+2=2*2=2^2).
+\begin{theorem}[Elliptic loci and existence chambers]\label{thm:ell-loci}
+For a smooth real Weierstrass curve \eqref{eq:wcubic} with real identity branch
+$I = (0,2\omega_1)$:
+\begin{enumerate}[label=(\roman*)]
+\item A pair $(a,b) \in I^2$ with $a+b \in I$ lies in $\lociAell$ if and only if either
+  $a \neq b$ and $\wp'(a) = \wp'(b)$ (horizontal chord), or $a = b \in (0,\omega_1)$ and
+  $\wp''(a) = 0$ (inflection point).
+\item The off-diagonal part of $\lociAell$ is nonempty if and only if
+  $\Delta < 0$, $g_2 > 0$, and $g_3 < 0$.
+\item The diagonal part $\{a \in (0,\omega_1) : \wp''(a) = 0\}$ is nonempty if and only if
+  $\Delta < 0$, $g_2 \ge 0$, and $g_3 < 0$ (equivalently, $g_3 < 0$ and $j \le 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $a, b \in I$ with $a \neq b$ and $a+b \in I$, we cannot have $\wp(a) = \wp(b)$, because
+$\wp$ is injective on $(0,\omega_1]$ and even about $\omega_1$, so $\wp(a) = \wp(b)$ with
+$a \neq b \in I$ forces $b = 2\omega_1 - a$, contradicting $a+b < 2\omega_1$. Hence the
+Weierstrass $\zeta$-addition formula applies with nonzero denominator:
+\begin{equation}\label{eq:zeta-add}
+  \zeta(a+b) - \zeta(a) - \zeta(b) = \frac{1}{2}\,\frac{\wp'(a) - \wp'(b)}{\wp(a) - \wp(b)}.
+\end{equation}
+Thus $(a,b) \in \lociAell$ with $a \neq b$ iff $\wp'(a) = \wp'(b)$. Taking the limit
+$b \to a$ in \eqref{eq:zeta-add} (for $a \in (0,\omega_1)$, where $2a \in I$ and $\wp'(a) < 0$)
+yields
+\begin{equation}\label{eq:zeta-dup}
+  \zeta(2a) - 2\zeta(a) = \frac{\wp''(a)}{2\wp'(a)},
+\end{equation}
+so $(a,a) \in \lociAell$ iff $\wp''(a) = 0$.
+
+(ii)--(iii) Differentiating $\wp'^2 = 4\wp^3 - g_2\wp - g_3$ gives $\wp'' = 6\wp^2 - g_2/2$.
+As $a$ ranges over $(0,\omega_1)$, $x = \wp(a)$ sweeps $(\emin, +\infty)$ bijectively, and
+$y = \wp'(a) = -\sqrt{f(x)}$ sweeps $(-\infty, 0)$. The derivative $f'(x) = 12x^2 - g_2$ has no
+real zeros when $g_2 < 0$, in which case $\wp'' > 0$ everywhere and $f$ is strictly increasing
+on $(\emin,\infty)$ (so neither diagonal nor off-diagonal solutions exist).
+
+Assume now $g_2 \ge 0$, and let $x_\pm := \pm\sqrt{g_2/12}$ be the roots of $f'(x) = 0$. If
+$\Delta > 0$, then $f$ has three distinct real roots $e_3 < e_2 < e_1 = \emin$; by Rolle's
+theorem, $x_- \in (e_3, e_2)$ and $x_+ \in (e_2, e_1)$, so $x_- < x_+ < \emin$, whence
+$f'(x) > 0$ on $(\emin,\infty)$ and again no solutions exist.
+
+Assume $\Delta < 0$ and $g_2 \ge 0$. Then $f$ has a unique real root $\emin$, so
+$x > \emin \iff f(x) > 0$, and $|g_3| > \sqrt{g_2^3/27}$. Evaluating $f$ at $x_\pm$ gives
+\[
+  f(x_\pm) = \mp \sqrt{\frac{g_2^3}{27}} - g_3.
+\]
+If $g_3 > 0$, then both $f(x_+) < 0$ and $f(x_-) < 0$, so $x_- \le x_+ < \emin$ and $f$ is
+strictly increasing on $(\emin,\infty)$: no solutions exist. If $g_3 < 0$, then
+$-g_3 > \sqrt{g_2^3/27}$ implies $f(x_+) > 0$ and $f(x_-) > 0$, so $\emin < x_- \le x_+$.
+Thus at least one root of $\wp''(a) = 0$ lies in $(0,\omega_1)$, proving (iii) (note that for
+$\Delta \neq 0$, $\Delta < 0$ and $g_2 \ge 0$ is equivalent to $j = 1728 g_2^3/\Delta \le 0$).
+Finally, an off-diagonal horizontal chord $\wp'(a) = \wp'(b)$ corresponds to two distinct
+points $x_1 \neq x_2$ in $(\emin,\infty)$ with $f(x_1) = f(x_2) > 0$. Since $f$ is cubic with
+$f(\emin) = 0$, this occurs iff $f$ is non-monotone on $(\emin,\infty)$, which holds iff
+$x_- < x_+$ (i.e., $g_2 > 0$) and $\emin < x_+$ (i.e., $\Delta < 0$ and $g_3 < 0$), proving
+(ii).
+\end{proof}
+
+\begin{corollary}[Elliptic $2+2 = 2\cdot 2 = 2^2$ identity]\label{cor:ell-twotwo}
+For every $a \in (0,\omega_1)$ with $\wp''(a) = 0$, the point $(a,a)$ lies on the diagonal of
+$\lociAell$ and $(a,2)$ lies on the $t=2$ slice of $\lociBell$. Consequently, for every $s > 0$
+with $\alpha > -\emin$,
+\[
+  \As(a,a) = \Ms(a,2) = 2a.
+\]
+Such a real meeting point exists if and only if $g_3 < 0$ and $j \le 0$. At $j = 0$
+($g_2 = 0$, $g_3 < 0$), it is unique and equals the real $3$-torsion point
+$a = \tfrac{2}{3}\omega_1$.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:zeta-dup}, $\wp''(a) = 0$ is equivalent to $\zeta(2a) = 2\zeta(a)$, which is
+simultaneously $(a,a) \in \lociAell$ and $(a,2) \in \lociBell$; Proposition~\ref{prop:ell-pencil}
+then gives $\As(a,a) = 2a = \Ms(a,2)$. Existence is Theorem~\ref{thm:ell-loci}(iii). At
+$g_2 = 0$, $g_3 < 0$, $\wp''(a) = 6\wp(a)^2 = 0$ forces $\wp(a) = 0$, uniquely determining
+$a \in (0,\omega_1)$. By the Weierstrass duplication formula,
+\[
+  \wp(2a) = \frac{1}{4}\left(\frac{\wp''(a)}{\wp'(a)}\right)^2 - 2\wp(a) = 0 = \wp(a).
+\]
+Since $a \in (0,\omega_1)$ and $2a \in (0,2\omega_1)$ with $2a \neq a$, evenness of $\wp$
+about $\omega_1$ forces $2a = 2\omega_1 - a$, hence $3a = 2\omega_1$.
+\end{proof}
+
+\begin{remark}
+Because $\lociAell$ requires $g_3 < 0$, the loci depend on the real quadratic twist (the sign
+of $g_3$) and not solely on the $j$-invariant. Numerically, on the rhombic family
+$\Lambda = \Z \cdot 2 + \Z \cdot (1 + iT)$ (where $\Delta < 0$), $\lociBell$ is nontrivial
+exactly for $T < 0.70946\ldots$, whereas $\lociAell$ requires $T < 1/\sqrt{3} \approx 0.57735$
+($g_2 > 0$); hence the $\lociBell$ chamber strictly contains the $\lociAell$ chamber.
+\end{remark}
+
+\subsection{Non-rigidity of (F1) alone: Vieta and trace identities}
+
+In analogy with Construction A \cite{louderback2026a}, let us call
+\begin{align*}
+  \mathrm{(F1)} &\qquad \Phi(a) + \Phi(b) = \Phi(a+b) \quad \text{for all } (a,b) \in \lociAell, \\
+  \mathrm{(F2)} &\qquad \Phi(ta) = t\,\Phi(a) \quad \text{for all } (a,t) \in \lociBell.
+\end{align*}
+Unlike the rational-logarithmic case where one might hope horizontal chords already pin down
+the pencil, (F1) alone admits an infinite-dimensional family of analytic solutions. The
+algebraic mechanism is a trace kernel on horizontal-chord fibres.\footnote{Certified in Lean~4
+in \lean{Hyperops.Groups.EllipticChar}; see Table~\ref{tab:lean}.}
+
+% Source: GROUPS_ELLIPTIC_FINDINGS.md Sec. 2; Lean: EllipticChar.lean.
+\begin{proposition}[Vieta and fibre trace kernel]\label{prop:vieta-trace}
+Let $f(x) = 4x^3 - g_2 x - g_3$, and let $x,y,z \in \R$ be pairwise distinct with
+$f(x) = f(y) = f(z)$.
+\begin{enumerate}[label=(\roman*)]
+\item $x + y + z = 0$, $xy + yz + zx = -g_2/4$, and $x^2 + y^2 + z^2 = g_2/2$.
+\item Defining the fibre trace $\Tr(h) := h(x) + h(y) + h(z)$, we have $\Tr(x) = 0$ and
+  $\Tr(x^2 - g_2/6) = 0$. Consequently, for any functions $q_1, q_2 : \R \to \R$,
+  \[
+    \Tr\bigl(x\,q_1(f(x)) + (x^2 - g_2/6)\,q_2(f(x))\bigr) = 0.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Subtracting $f(x) = f(y)$ gives $(x-y)(4(x^2+xy+y^2) - g_2) = 0$, so
+$4(x^2+xy+y^2) = g_2$ since $x \neq y$. Likewise $4(y^2+yz+z^2) = g_2$. Subtracting these two
+equations gives $4(x-z)(x+y+z) = 0$, whence $x+y+z = 0$ since $x \neq z$. Substituting
+$z = -x-y$ into $x^2+y^2+z^2 = 2(x^2+xy+y^2) = g_2/2$ yields the power sum, and
+$xy+yz+zx = \tfrac{1}{2}((x+y+z)^2 - (x^2+y^2+z^2)) = -g_2/4$.
+
+(ii) Clearly $\Tr(x) = x+y+z = 0$ and
+$\Tr(x^2 - g_2/6) = (x^2+y^2+z^2) - 3(g_2/6) = g_2/2 - g_2/2 = 0$. Since $f(x)=f(y)=f(z)$ is
+a common scalar on the fibre, $q_1(f)$ and $q_2(f)$ factor out of the trace.
+\end{proof}
+
+\begin{theorem}[Non-rigidity of elliptic (F1) alone]\label{thm:ell-f1-nonrigid}
+For arbitrary real-analytic functions $q_1, q_2 : \R \to \R$, the function
+\[
+  \Phi(u) := \wp'(u)\Bigl[\wp(u)\,q_1\bigl(\wp'(u)^2\bigr)
+             + \bigl(\wp(u)^2 - \tfrac{g_2}{6}\bigr)\,q_2\bigl(\wp'(u)^2\bigr)\Bigr]
+\]
+satisfies $\mathrm{(F1)}$ on all of $\lociAell$. In particular, $\mathrm{(F1)}$ alone does not
+characterize the pencil $\operatorname{span}\{u,\zeta(u)\}$, even among monotone bijective
+real-analytic generators.
+\end{theorem}
+
+\begin{proof}
+Since $\wp(2\omega_1 - u) = \wp(u)$ and $\wp'(2\omega_1 - u) = -\wp'(u)$, the function $\Phi$
+is odd about $\omega_1$: $\Phi(2\omega_1 - u) = -\Phi(u)$. Let $(a,b) \in \lociAell$, and set
+$c := 2\omega_1 - (a+b) \in I$, so $a + b + c = 2\omega_1$. By collinearity on the Weierstrass
+curve, the horizontal chord $\wp'(a) = \wp'(b) =: \gamma$ meets the curve at a third point with
+$\wp'(c) = \gamma$ as well, so $\wp(a), \wp(b), \wp(c)$ are the three roots (counted with
+multiplicity when $a = b$ and $\wp''(a) = 0$) of the cubic $4X^3 - g_2 X - (g_3 + \gamma^2) = 0$.
+In either case (by Proposition~\ref{prop:vieta-trace} when pairwise distinct, or directly by
+Vieta's formulas for a multiple root), $\wp(a)+\wp(b)+\wp(c) = 0$ and
+$\wp(a)^2+\wp(b)^2+\wp(c)^2 = g_2/2$, while $\wp'(a)^2 = \wp'(b)^2 = \wp'(c)^2 = \gamma^2$.
+Hence
+\[
+  \Phi(a) + \Phi(b) + \Phi(c)
+  = \gamma\Bigl[q_1(\gamma^2)\sum \wp + q_2(\gamma^2)\sum\bigl(\wp^2 - \tfrac{g_2}{6}\bigr)\Bigr]
+  = 0.
+\]
+Using $\Phi(a+b) = \Phi(2\omega_1 - c) = -\Phi(c)$ yields $\Phi(a) + \Phi(b) = \Phi(a+b)$.
+Finally, choosing $q_1, q_2$ with sufficiently small derivatives (e.g., compactly bounded
+perturbations added to $\Phis$ on a curve with $\Delta < 0, g_2 > 0, g_3 < 0$) preserves
+$\Phi' > 0$ on $I$, producing monotone bijective off-pencil solutions of (F1).
+\end{proof}
+
+\subsection{Meromorphic (F1)+(F2) rigidity}
+
+Once (F2) is adjoined to (F1), rigidity is restored in the meromorphic class. The proof in the
+working notebook analyzes corner expansions of the (F1) and (F2) identities near the lattice
+point $\mu = 1 + iT$ of the rhombic lattice $\Lambda = 2\Z + (1+iT)\Z$ ($0 < T < 1/\sqrt{3}$),
+and reduces the elimination of all higher Laurent terms to five elementary algebraic and
+inequality lemmas.\footnote{All five lemmas are certified in Lean~4 in
+\lean{Hyperops.Groups.EllipticStrip2}; see Table~\ref{tab:lean}.} We prove these five core
+lemmas in full first.
+
+% Source: GROUPS_ELLIPTIC_FINDINGS.md Sec. 6; Lean: EllipticStrip2.lean.
+\begin{lemma}[Corner-elimination cores]\label{lem:strip2-cores}
+Let $\omega \in \C$ satisfy $\omega^2 + \omega + 1 = 0$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{(Order count)} If $m \in \Z$ satisfies $m - 1 = 2m$, then $m = -1$.
+\item \emph{(Non-divisible cube-root factor)} For every $n \in \N$ with $6 \nmid n$,
+  $\omega^n \neq (1+\omega)^n$.
+\item \emph{(Next-order factor at $6 \mid n$)} For every $q \in \N$,
+  $\omega^{6q+1} - (1+\omega)^{6q+1} = -1$.
+\item \emph{(Eisenstein--Kronecker bracket)} For every integer $n \ge 1$ and every $T > 0$,
+  \[
+    1 + n - n\,\frac{\pi(1+T^2)}{2T} < 0.
+  \]
+\item \emph{(Real-ratio elimination)} If $g, g' \in \R$ and $X \in \C$ satisfy
+  $g' = -g X$ with $\operatorname{Im}(X) \neq 0$, then $g = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Immediate: $m - 1 = 2m \implies m = -1$.
+
+(ii) Note that $\omega^3 - 1 = (\omega-1)(\omega^2+\omega+1) = 0$, so $\omega^3 = 1$,
+$\omega \neq 0$, $1+\omega = -\omega^2$, and $(-\omega)^6 = (\omega^3)^2 = 1$. If
+$\omega^n = (1+\omega)^n = (-\omega^2)^n = (-\omega)^n \omega^n$, cancelling $\omega^n \neq 0$
+gives $(-\omega)^n = 1$. Writing $n = 6q + r$ with $r \in \{1,2,3,4,5\}$ gives
+$(-\omega)^r = 1$. Checking each residue:
+$r=1 \implies \omega = -1$ (contradicting $\omega^2+\omega+1=0$);
+$r=2 \implies \omega^2 = 1 \implies \omega = -2$ (contradiction);
+$r=3 \implies -1 = 1$;
+$r=4 \implies \omega = 1$ (contradiction);
+$r=5 \implies -\omega^2 = 1 \implies \omega = 0$ (contradiction).
+
+(iii) Since $\omega^3 = 1$ and $1+\omega = -\omega^2$,
+\[
+  \omega^{6q+1} - (1+\omega)^{6q+1}
+  = (\omega^3)^{2q}\omega - (-\omega^2)^{6q}(-\omega^2)
+  = \omega + (\omega^3)^{4q}\omega^2
+  = \omega + \omega^2 = -1.
+\]
+
+(iv) By $(T-1)^2 \ge 0$ we have $(1+T^2)/(2T) \ge 1$, and $\pi > 3$, so
+$\pi(1+T^2)/(2T) > 3$. Since $n \ge 1$,
+$1 + n - n\,\pi(1+T^2)/(2T) < 1 + n - 3n = 1 - 2n \le -1 < 0$.
+
+(v) Taking imaginary parts of $g' = -g X$ gives $0 = -g \operatorname{Im}(X)$; since
+$\operatorname{Im}(X) \neq 0$, we obtain $g = 0$.
+\end{proof}
+
+% Source: GROUPS_ELLIPTIC_FINDINGS.md Sec. 6 (elliptic_strip2_rigidity.md).
+\begin{theorem}[Meromorphic elliptic rigidity]\label{thm:ell-strip2-rigid}
+Let $\Lambda = 2\Z + (1+iT)\Z$ be a rhombic lattice with $0 < T < 1/\sqrt{3}$, and let
+$\Phi$ be real-analytic on $(0,2)$ and meromorphic on a neighborhood of the closed rectangle
+$[0,2] \times [0,2T]$. If $\Phi$ satisfies both $\mathrm{(F1)}$ and $\mathrm{(F2)}$, then
+there exist constants $\alpha, \beta \in \R$ such that
+\[
+  \Phi(u) = \alpha u + \beta \zeta(u).
+\]
+\end{theorem}
+
+% TODO: import full proof from external notebook (elliptic_strip2_rigidity.md: corner
+% continuation of the k = zeta/u fibre to c -> infinity with b_1 -> 0 and b_2 -> 1+iT,
+% Laurent-order determination via Lemma~\ref{lem:strip2-cores}(i), and inductive killing of
+% Laurent coefficients via Lemma~\ref{lem:strip2-cores}(ii)-(v)).
+\begin{remark}[Proof provenance and sharpness]\label{rem:ell-strip2-provenance}
+The complete complex-analytic corner continuation of the fibre $\{k(u) = k(v)\}$
+($k := \zeta/u$) to $c \to \infty$ (where $b_1 \to 0$ and $b_2 \to 1+iT$) and the ensuing
+Laurent induction reside in the external working notebook and are marked for import into this
+manuscript; Lemma~\ref{lem:strip2-cores} supplies the five elementary algebraic and inequality
+steps verified in Lean~4. Neither (F1) alone (Theorem~\ref{thm:ell-f1-nonrigid}) nor (F2) alone
+is rigid even among meromorphic generators: for (F2) alone,
+$\Phi(u) = \Phis(u) + \varepsilon u / (1 + k(u)^2)$ satisfies $\Phi(ta) = t\Phi(a)$ whenever
+$k(ta) = k(a)$, since $k(u) = \zeta(u)/u$ is constant on $\lociBell$-fibres. On the other hand,
+when $\Phi'$ is assumed elliptic, (F2) alone forces the pencil across the entire $\lociBell$
+chamber, including $1/\sqrt{3} \le T < 0.70946\ldots$ where $\lociAell = \emptyset$. Whether
+meromorphicity on $[0,2]\times[0,2T]$ can be relaxed to real-analyticity on $(0,2)$ alone is
+Open Problem~\ref{openp:elliptic-analytic}.
+\end{remark}
+
+\begin{remark}[Complex multiplication and the exponent ring]
+For an elliptic curve $E$ with endomorphism ring $\mathcal{O} = \operatorname{End}(E)$, the
+strip-2 scalar action $\Ms(a,t)$ at $s=0$ descends to $E$ for every $t \in \mathcal{O}$, whereas
+for $s > 0$ only $t \in \Z$ descends (since $\zeta$ is quasi-periodic rather than doubly
+periodic), except along the canonical CM eigenline $\alpha = G_2^*$.
+\end{remark}
+
+\subsection{Split-nodal degeneration to Lambert \texorpdfstring{$\W$}{W} and Construction A}
+
+To connect the elliptic pencil to Construction A, pass from $\Enat$ to the two-parameter
+Picard extension family
+\[
+  J_{\tau,p} := \Pic(E_\tau, O + P),
+\]
+an extension of $E_\tau$ by $\Gm$ parametrized by the modular parameter $\tau$ and a marked
+point $P$ (coordinate $p$). Its line-pullback generators have the form
+\begin{equation}\label{eq:picard-gen}
+  \Phi_{\tau,p,s}(u) = (1-s)u + \frac{s}{p}\ln\frac{\sigma(u-p)}{\sigma(u)} + c.
+\end{equation}
+As $p \to 0$, $\frac{1}{p}\ln\frac{\sigma(u-p)}{\sigma(u)} = -\frac{\sigma'(u)}{\sigma(u)} + O(p)
+= -\zeta(u) + O(p)$, recovering the universal vector extension $\Enat$ and the elliptic pencil
+\eqref{eq:ell-pencil}. At the opposite corner---the split-nodal degeneration where $E_\tau$
+degenerates to $(\mathbb{P}^1, [0]+[\infty])$ and the base point slides into the node---$J_{\tau,p}$
+degenerates to $\Ga \times \Gm$ and recovers Construction A.
+
+% Source: GROUPS_ELLIPTIC_FINDINGS.md Sec. 3 (identity_degeneration.md, moduli_family.md).
+\begin{proposition}[Split-nodal corner law and Lambert-$\W$ identity]\label{prop:nodal-corner}
+\mbox{}
+\begin{enumerate}[label=(\roman*)]
+\item In the split-nodal degeneration of \eqref{eq:picard-gen} with parameter
+  $\lambda > 0$, $\varepsilon := e^{-\lambda}$, and $\alpha := 2\lambda e^{-\lambda}$, the
+  limiting nodal generator takes the form
+  \begin{equation}\label{eq:nodal-law}
+    \Phi_{\mathrm{nodal}}(x) = \ln x + \frac{\alpha x}{1 - \varepsilon x}.
+  \end{equation}
+\item In the corner limit $\varepsilon \to 0$ at fixed $\alpha > 0$, \eqref{eq:nodal-law}
+  becomes the Construction A generator $\Phi_{\mathrm{corner}}(x) = \ln x + \alpha x$
+  (up to the factor $q = 1/(1+\alpha)$), whose unique positive zero (moving identity) is
+  $x_0 = e^{-\W(\alpha)}$. Setting $x' := x / x_0$ puts the corner generator in the normalized
+  form
+  \[
+    \Phi_{\mathrm{corner}}(x) = \ln x' + \alpha'(x' - 1), \qquad \alpha' = \W(\alpha).
+  \]
+\item Along the natural slice $\alpha(\lambda) = 2\lambda e^{-\lambda}$ ($\lambda > 0$), one
+  has $0 < \alpha \le 2/e$, corresponding to $q = 1/(1+\alpha) \ge (1 + 2/e)^{-1} \approx 0.5761$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+% TODO: import full proof from external notebook for part (i) (split-nodal theta/sigma
+% asymptotics yielding \eqref{eq:nodal-law} and first-order identity correction in
+% identity_degeneration.md / moduli_family.md).
+For (ii), setting $\varepsilon = 0$ in \eqref{eq:nodal-law} gives
+$\Phi_{\mathrm{corner}}(x) = \ln x + \alpha x$. For $x_0 = e^{-\W(\alpha)} > 0$, the defining
+equation $\W(\alpha)e^{\W(\alpha)} = \alpha$ gives $\alpha x_0 = \W(\alpha)$ and
+$\ln x_0 = -\W(\alpha)$, hence $\Phi_{\mathrm{corner}}(x_0) = 0$. Substituting $x = x_0 x'$
+gives
+\[
+  \ln x + \alpha x = (\ln x' + \ln x_0) + (\alpha x_0) x'
+  = \ln x' - \W(\alpha) + \W(\alpha) x'
+  = \ln x' + \W(\alpha)(x' - 1).
+\]
+For (iii), $\alpha'(\lambda) = 2(1-\lambda)e^{-\lambda}$ vanishes uniquely at $\lambda = 1$,
+giving $\max_{\lambda > 0} \alpha(\lambda) = 2/e$. Part~(i) (the full split-nodal asymptotic
+derivation from \eqref{eq:picard-gen} to \eqref{eq:nodal-law} and the convergence of the
+elliptic identity to $e^{-\W(\alpha)}$) is deferred for import from the external working
+notebook.
+\end{proof}
+
+\begin{remark}
+In the external notebook, the identity convergence to $e^{-\W(\alpha)}$ is checked numerically
+to $60$ digits, and the first-order correction away from the nodal limit adds a third term
+$\ln x + \alpha x - \beta/x$ with $\beta \approx 2\lambda e^{\lambda} Q$ (where $Q$ is the
+nome), suggesting an elliptic deformation of Lambert $\W$ (Open Problem~\ref{openp:elliptic-W}).
+Note also that the nodal limit does \emph{not} transport the characterization theorem of
+\cite{louderback2026a} directly from the elliptic curve: the elliptic loci stay compact on
+$(0,2\omega_1)$, so the asymptotic engine at $\infty$ and Laurent expansion at $x=1$ of
+\cite{louderback2026a} have no direct smooth elliptic analogue.
+\end{remark}
+
+\subsection{Pairwise Lie-infiniteness of the elliptic pencil}
+
+For each $s$ in the bijective region $\{0\} \cup \{s > 0 : (1-s)/s > -\emin\}$, the elliptic
+generator $\Phis(u) = (1-s)u - s\zeta(u)$ has derivative
+$D_s(u) := \Phis'(u) = (1-s) + s\wp(u) > 0$ on $I = (0, 2\omega_1)$ and induces the
+translation vector field
+\[
+  V_s^{\mathrm{ell}} := \frac{1}{D_s(u)}\,\partial_u = \frac{1}{(1-s) + s\wp(u)}\,\partial_u
+  \qquad (V_0^{\mathrm{ell}} = \partial_u).
+\]
+In Section~\ref{sec:lie} we show that Construction A admits exactly one finite-dimensional
+pairwise Lie algebra, namely $\operatorname{Lie}(V_0, V_1) = \affone$
+(Theorem~\ref{thm:lie-construction-a}). By contrast, the smooth elliptic pencil admits
+\emph{none}.
+
+% Source: theorems/lie_algebra_structure.md Sec. 8 (Theorem 8.1).
+\begin{theorem}[Elliptic pencil pairwise Lie-infiniteness]\label{thm:ell-lie-inf}
+\mbox{}
+\begin{enumerate}[label=(\roman*)]
+\item For any two parameters $s, s' \in \R$,
+  \begin{equation}\label{eq:ell-bracket}
+    \bigl[V_s^{\mathrm{ell}},\, V_{s'}^{\mathrm{ell}}\bigr]
+    = \frac{(s - s')\,\wp'(u)}{D_s(u)^2\, D_{s'}(u)^2}\,\partial_u
+    = \frac{(s - s')\,\wp'(u)}{\bigl((1-s) + s\wp(u)\bigr)^2
+      \bigl((1-s') + s'\wp(u)\bigr)^2}\,\partial_u.
+  \end{equation}
+\item For every distinct pair $s \neq s'$ in the bijective region
+  $\{0\} \cup \{s > 0 : (1-s)/s > -\emin\}$,
+  \[
+    \dim \operatorname{Lie}\bigl(V_s^{\mathrm{ell}},\, V_{s'}^{\mathrm{ell}}\bigr) = \infty.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $D_s' = s\wp'$, we have $(1/D_s)' = -s\wp'/D_s^2$. Hence the Lie bracket
+$[f\partial_u, g\partial_u] = (f g' - f' g)\partial_u$ evaluates to
+\[
+  \bigl[V_s^{\mathrm{ell}},\, V_{s'}^{\mathrm{ell}}\bigr]
+  = \frac{\wp'(s D_{s'} - s' D_s)}{D_s^2 D_{s'}^2}\,\partial_u
+  = \frac{\wp'\bigl(s(1-s') - s'(1-s)\bigr)}{D_s^2 D_{s'}^2}\,\partial_u
+  = \frac{(s - s')\,\wp'}{D_s^2 D_{s'}^2}\,\partial_u.
+\]
+
+(ii) Suppose first that one parameter is $0$; by symmetry take $s = 0$ and $s' > 0$, with
+$\alpha' = (1-s')/s'$. Because $\wp : \C/\Lambda \to \mathbb{P}^1(\C)$ is surjective, there
+exists $u_0 \in \C/\Lambda$ such that $\wp(u_0) = -\alpha'$, so $D_{s'}(u) = s'(\alpha' + \wp(u))$
+has a zero at $u_0$ of exact order $m \in \{1,2\}$ (depending on whether $\wp'(u_0) \neq 0$ or
+$\wp'(u_0) = 0$). Therefore $f(u) := 1/D_{s'}(u)$ has a pole of exact order $m$ at $u_0$, and the
+iterated brackets
+\[
+  (\operatorname{ad} V_0^{\mathrm{ell}})^k(V_{s'}^{\mathrm{ell}})
+  = (\operatorname{ad} \partial_u)^k\bigl(f(u)\partial_u\bigr)
+  = f^{(k)}(u)\,\partial_u \qquad (k \ge 0)
+\]
+have poles at $u_0$ of strictly increasing orders $m + k$ (equivalently, $f$ is not entire,
+violating Theorem~\ref{thm:schwarzian-criterion}). Thus the fields
+$\{f^{(k)}(u)\partial_u\}_{k \ge 0}$ are linearly independent on $I$ by analytic continuation.
+
+Suppose now that $s > 0$, $s' > 0$, and $s \neq s'$, so $\alpha := (1-s)/s \neq \alpha' := (1-s')/s'$.
+Choose $u_0 \in \C/\Lambda$ with $\wp(u_0) = -\alpha$, a zero of $D_s$ of exact order
+$m \in \{1,2\}$. Then $D_{s'}(u_0) = s'(\alpha' - \alpha) \neq 0$. Setting
+$\varepsilon := u - u_0$, we have $\wp(u) = -\alpha + c_m\varepsilon^m + O(\varepsilon^{m+1})$
+with $c_m \neq 0$, whence $\wp'(u) = m c_m \varepsilon^{m-1} + O(\varepsilon^m)$ and
+$V_s^{\mathrm{ell}} = (a_0\varepsilon^{-m} + O(\varepsilon^{-m+1}))\partial_\varepsilon$ with
+$a_0 = (s c_m)^{-1} \neq 0$. By \eqref{eq:ell-bracket}, $X_2 := [V_s^{\mathrm{ell}}, V_{s'}^{\mathrm{ell}}]$
+has a pole at $u_0$ of exact order $p_2 := 2m - (m - 1) = m + 1$. Define recursively
+$X_{k+1} := [V_s^{\mathrm{ell}}, X_k]$ for $k \ge 2$. Since
+\[
+  \bigl[a_0\varepsilon^{-m}\partial_\varepsilon,\, b\varepsilon^{-p}\partial_\varepsilon\bigr]
+  = (m - p) a_0 b\,\varepsilon^{-(p + m + 1)}\partial_\varepsilon
+\]
+whenever $b \neq 0$, induction shows that $X_k$ has a pole at $u_0$ of exact order
+$p_k = (k-1)(m+1)$, because at each step the leading coefficient factor is
+\[
+  m - p_k = m - (k-1)(m+1) = -(k-2)(m+1) - 1 \le -1 < 0 \qquad (k \ge 2).
+\]
+Since $p_k \to \infty$, the meromorphic extensions of $\{X_k\}_{k \ge 2}$ have pairwise distinct
+pole orders at $u_0$, so $\{X_k\}_{k \ge 2}$ are linearly independent on $I$.
+\end{proof}
+
+\begin{remark}[Split $\Ga \times \Gm$ versus non-split $\Enat$]\label{rem:ell-vs-ca-lie}
+Theorem~\ref{thm:ell-lie-inf} reflects the algebraic-group geometry behind the two pencils.
+Construction A lives inside the \emph{split} commutative group $\Ga \times \Gm$, which possesses
+two $1$-dimensional algebraic quotients ($q = 0$ and $q = 1$) whose pulled-back invariant
+$1$-forms $dx$ and $dx/x$ have no zeros on $\C^\times$, allowing their dual translation fields
+$\partial_x$ and $x\partial_x$ to close to the $2$-dimensional algebra $\affone$. The elliptic
+pencil lives inside the \emph{non-split} universal vector extension
+$0 \to \Ga \to \Enat \to E \to 0$, which possesses only \emph{one} $1$-dimensional algebraic
+quotient ($s = 0$, $\Enat \to E$). Every $s > 0$ introduces a zero of the meromorphic
+differential $\omega_s = (1-s)\,du + s\wp(u)\,du$ on $E$, hence a pole of $V_s^{\mathrm{ell}}$
+on $\C/\Lambda$, destroying all finite-dimensional pairwise Lie closures.
+\end{remark}

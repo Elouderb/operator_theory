@@ -1,0 +1,524 @@
+\section{Hypercomplex ranks, cross-algebra interactions, and Eisenstein/\texorpdfstring{$E_8$}{E8} arithmetic}\label{sec:hypercomplex}
+
+We now lift the Construction~A rank and carrier architecture from $\R$ and $\C$ across the five real algebras $\Acal_5 := \{\R, \Dbb, \C, \Hbb, \Obb\}$, where $\Dbb := \R[\varepsilon]/(\varepsilon^2)$ is the commutative algebra of dual numbers, $\Hbb$ Hamilton's quaternions, and $\Obb$ the octonions. For any real normed division algebra $\mathbb{A} \in \{\R, \C, \Hbb, \Obb\}$ of real dimension $d \in \{1,2,4,8\}$, write $x = x_0 + \bv \in \R \oplus \im\mathbb{A}$, conjugate $\bar{x} = x_0 - \bv$, norm $|x| = \sqrt{x\bar{x}}$, unit sphere $S^{d-1}$, pure imaginary unit sphere $S^{d-2} = \{\bn \in \im\mathbb{A} : |\bn| = 1\}$ ($d \ge 2$), and slit domain $\mathbb{A}_- := \mathbb{A} \setminus (-\infty, 0]$. On $\mathbb{A}_-$, polar decomposition $x = r e^{\theta\bn}$ ($r > 0$, $\theta \in [0,\pi)$, $\bn \in S^{d-2}$) defines the real-analytic principal logarithm $\ln x := \ln r + \theta\bn$, inverse to $\exp(w_0 + \bw) = e^{w_0}(\cos|\bw| + \frac{\sin|\bw|}{|\bw|}\bw)$ on $\{|\bw| < \pi\}$.
+
+\subsection{Dual numbers \texorpdfstring{$\Dbb$}{D}: free rank-1 modules and flat \texorpdfstring{$(s,q)$}{(s,q)} Lax curvature}
+
+Let $\Dbb_{>0} := \{x_0 + \varepsilon x_1 \in \Dbb : x_0 > 0\}$; every $C^1$ real function lifts canonically via the Weil tangent functor $f(x_0 + \varepsilon x_1) = f(x_0) + \varepsilon f'(x_0)x_1$, so $\ln(x_0 + \varepsilon x_1) = \ln x_0 + \varepsilon x_1/x_0$. Set $u(x_0) := \ln x_0 - x_0$.
+
+\begin{theorem}[Dual-rank $\Dbb$-module isomorphism and stationary jets]\label{thm:dual-module}
+Fix a dual rank $\mathbf{q} = q_0 + \varepsilon q_1 \in \Dbb$ with $q_0 \in (0,1]$ and $q_1 \in \R$, and set $\Phi_{\mathbf{q}}(\mathbf{x}) := (1 - \mathbf{q})\mathbf{x} + \mathbf{q}\ln\mathbf{x} = \Phi_{q_0}(x_0) + \varepsilon(\Phi'_{q_0}(x_0)x_1 + q_1 u(x_0))$ on $\Dbb_{>0}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Global diffeomorphism and free rank-$1$ $\Dbb$-module)} $\Phi_{\mathbf{q}} : \Dbb_{>0} \xrightarrow{\sim} \Dbb$ is a global real-analytic bijection with inverse
+    \[
+      \Phi_{\mathbf{q}}^{-1}(y_0 + \varepsilon y_1)
+      = x_0 + \varepsilon\,\frac{y_1 - q_1 u(x_0)}{\Phi'_{q_0}(x_0)},
+      \qquad x_0 := \Phi_{q_0}^{-1}(y_0).
+    \]
+    Consequently, $A_{\mathbf{q}}(\mathbf{a},\mathbf{b}) := \Phi_{\mathbf{q}}^{-1}(\Phi_{\mathbf{q}}(\mathbf{a}) + \Phi_{\mathbf{q}}(\mathbf{b}))$ and $M_{\mathbf{q}}(\mathbf{a},\mathbf{b}) := \Phi_{\mathbf{q}}^{-1}(\mathbf{b}\,\Phi_{\mathbf{q}}(\mathbf{a}))$ make $(\Dbb_{>0}, A_{\mathbf{q}}, M_{\mathbf{q}})$ a free rank-$1$ $\Dbb$-module isomorphic to $\Dbb$, with moving dual identity
+    \[
+      \mathbf{e}_{\mathbf{q}} := \Phi_{\mathbf{q}}^{-1}(0)
+      = e_{q_0} + \varepsilon q_1\,\frac{e_{q_0}^2}{q_0((1-q_0)e_{q_0}+q_0)}
+      = e_{q_0} + \varepsilon q_1\,\partial_q e_{q_0} \qquad (q_0 \in (0,1)).
+    \]
+  \item \emph{(Exact dual jets and locus characterization)} For real inputs $a, b \in \Rpos$ and $q_0 \in (0,1)$, writing $y_0 := A_{q_0}(a,b)$ and $z_0 := M_{q_0}(a,b)$,
+    \begin{align*}
+      A_{q_0 + \varepsilon q_1}(a,b) &= y_0 + \varepsilon q_1\,\frac{y_0 - (a+b)}{q_0\,\Phi'_{q_0}(y_0)} = A_{q_0}(a,b) + \varepsilon q_1\,\partial_q A_{q_0}(a,b),\\
+      M_{q_0 + \varepsilon q_1}(a,b) &= z_0 + \varepsilon q_1\,\frac{z_0 - ab}{q_0\,\Phi'_{q_0}(z_0)} = M_{q_0}(a,b) + \varepsilon q_1\,\partial_q M_{q_0}(a,b).
+    \end{align*}
+    For $q_1 \neq 0$, the dual part vanishes iff $(a,b) \in \lociA$ on Strip~1, respectively $(a,b) \in \lociB$ on Strip~2.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Expanding $(1-q_0-\varepsilon q_1)(x_0+\varepsilon x_1)+(q_0+\varepsilon q_1)(\ln x_0 + \varepsilon x_1/x_0)$ modulo $\varepsilon^2 = 0$ gives the formula for $\Phi_{\mathbf{q}}$. Since $\Phi_{q_0} : \Rpos \xrightarrow{\sim} \R$ is bijective with $\Phi'_{q_0} > 0$, solving $\Phi_{q_0}(x_0) = y_0$ and $\Phi'_{q_0}(x_0)x_1 + q_1 u(x_0) = y_1$ yields the global inverse, making $\Phi_{\mathbf{q}}$ an isomorphism onto the free rank-$1$ $\Dbb$-module $\Dbb$. At $y_0 = y_1 = 0$, $x_0 = e_{q_0}$ satisfies $(1-q_0)e_{q_0} + q_0\ln e_{q_0} = 0$, so $u(e_{q_0}) = \ln e_{q_0} - e_{q_0} = -e_{q_0}/q_0$, giving $-q_1 u(e_{q_0})/\Phi'_{q_0}(e_{q_0}) = q_1 e_{q_0}^2/(q_0((1-q_0)e_{q_0}+q_0)) = q_1\partial_q e_{q_0}$.
+
+(ii) Since $\Phi_{\mathbf{q}}(a) + \Phi_{\mathbf{q}}(b) = \Phi_{q_0}(y_0) + \varepsilon q_1(u(a)+u(b))$, applying $\Phi_{\mathbf{q}}^{-1}$ yields dual part $q_1(u(a)+u(b)-u(y_0))/\Phi'_{q_0}(y_0)$. From $\Phi_{q_0}(y_0) = \Phi_{q_0}(a)+\Phi_{q_0}(b)$ we obtain $q_0(\ln y_0 - \ln a - \ln b) = -(1-q_0)(y_0 - a - b)$, hence $u(a)+u(b)-u(y_0) = (y_0 - a - b)/q_0$. For $q_1 \neq 0$, this vanishes iff $y_0 = a+b \iff \Phi_{q_0}(a+b) = \Phi_{q_0}(a)+\Phi_{q_0}(b) \iff a+b = ab$. The Strip-2 formula and $\lociB$ characterization follow identically from $b\Phi_{\mathbf{q}}(a) = \Phi_{q_0}(z_0) + \varepsilon q_1 b u(a)$.
+\end{proof}
+
+\begin{theorem}[Dual lift of the $(s,q)$ surface, elliptic pencil, and flat Lax connection]\label{thm:dual-lax}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Dual elliptic pencil)} For a real lattice with $s_0 > 0$ and $(1-s_0)/s_0 > -\emin$, $\Phi_{s_0+\varepsilon s_1}^{\mathrm{ell}} : I + \varepsilon\R \xrightarrow{\sim} \Dbb$ induces a free rank-$1$ $\Dbb$-module whose real-input dual parts equal $\varepsilon s_1\frac{A_{s_0}^{\mathrm{ell}}(a,b)-(a+b)}{s_0 D_{s_0}(A_{s_0}^{\mathrm{ell}})}$ and $\varepsilon s_1\frac{M_{s_0}^{\mathrm{ell}}(a,t)-ta}{s_0 D_{s_0}(M_{s_0}^{\mathrm{ell}})}$, vanishing (for $s_1 \neq 0$) precisely on $\lociAell$ and $\lociBell$.
+  \item \emph{(Dual $(s,q)$ surface and $s = 0$ curvature)} On the rational $(s,q)$ surface $\Phisq'(x) = [(1-q)+qx^{-s}]^{1/s}$ ($A(s,q,x) := (1-q)+qx^{-s}$, $W_{s,q}(x) := qx^{-s}/A$),
+    \[
+      \partial_q\ln\Phisq'(x) = \frac{x^{-s}-1}{s A(s,q,x)}, \qquad
+      \partial_s\ln\Phisq'(x) = -\frac{\ln A(s,q,x) + s W_{s,q}(x)\ln x}{s^2},
+    \]
+    with smooth Box--Cox limits $\partial_q\ln\Phisq'(x)|_{s=0} = -\ln x$ and $\partial_s\ln\Phisq'(x)|_{s=0} = \frac{1}{2}q(1-q)(\ln x)^2$.
+  \item \emph{(Flat two-parameter Lax zero-curvature system)} For any $C^2$ family of generators $\Phi_\lambda$ with translation field $V_\lambda = (\Phi'_\lambda)^{-1}\partial_x$ and infinitesimal dual diffeomorphism $\psi_\varepsilon := \Phi_{\lambda_0}^{-1} \circ \Phi_{\lambda_0+\varepsilon\lambda_1} = \mathrm{id} + \varepsilon\lambda_1 Z_{\lambda_0}$ ($Z_{\lambda} := \frac{\partial_\lambda\Phi_\lambda}{\Phi'_\lambda}\partial_x$), dual pushforward yields the Lax equation $\partial_\lambda V_\lambda = [Z_\lambda, V_\lambda]$. On the $(s,q)$ surface, $Z^{(s)} := \frac{\partial_s\Phisq}{\Phisq'}\partial_x$ and $Z^{(q)} := \frac{\partial_q\Phisq}{\Phisq'}\partial_x$ obey the flat zero-curvature system
+    \begin{equation}\label{eq:flat-lax}
+      \partial_s V_{s,q} = [Z^{(s)}, V_{s,q}], \qquad
+      \partial_q V_{s,q} = [Z^{(q)}, V_{s,q}], \qquad
+      \partial_q Z^{(s)} - \partial_s Z^{(q)} + [Z^{(s)}, Z^{(q)}] = 0.
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Follows identically to Theorem~\ref{thm:dual-module} using $D_{s_0} = (\Phi_{s_0}^{\mathrm{ell}})' > 0$ and eliminating $\zeta(y_0)-\zeta(a)-\zeta(b)$ from $\Phi_{s_0}^{\mathrm{ell}}(y_0) = \Phi_{s_0}^{\mathrm{ell}}(a) + \Phi_{s_0}^{\mathrm{ell}}(b)$.
+
+(ii) Direct differentiation of $\ln\Phisq'(x) = s^{-1}\ln((1-q)+qe^{-s\ln x})$ gives both formulas; expanding the Bernoulli cumulant generating function $\ln((1-q)+qe^{-s\ln x}) = -qs\ln x + \frac{1}{2}q(1-q)s^2(\ln x)^2 + O(s^3)$ and dividing by $s$ yields the $s = 0$ limits.
+
+(iii) Modulo $\varepsilon^2$, $\psi_\varepsilon^{-1}(y) = y - \varepsilon\lambda_1 Z_{\lambda_0}(y)$. Pushing $V = v\partial_x$ forward along $\psi_\varepsilon^{-1}$ gives
+\[
+  (\psi_\varepsilon^{-1})_*(v\partial_x)\big|_y
+  = \bigl(v(y) + \varepsilon\lambda_1 Z_{\lambda_0}(y)v'(y)\bigr)\bigl(1 - \varepsilon\lambda_1 Z'_{\lambda_0}(y)\bigr)\partial_y
+  = V + \varepsilon\lambda_1[Z_{\lambda_0}, V].
+\]
+Applying this to $V_{\lambda_0} = (\Phi_{\lambda_0}^{-1})_*\partial_y$ gives $\partial_\lambda V_\lambda = [Z_\lambda, V_\lambda]$. Writing $u_s := \partial_s\Phisq$, $u_q := \partial_q\Phisq$, and $\Phi' := \Phisq'$, mixed-partial equality $u_{sq} = u_{qs}$ gives
+\[
+  \partial_q\!\left(\frac{u_s}{\Phi'}\right) - \partial_s\!\left(\frac{u_q}{\Phi'}\right)
+  = \frac{u_q u'_s - u_s u'_q}{(\Phi')^2},
+  \qquad
+  \left[\frac{u_s}{\Phi'}\partial_x,\,\frac{u_q}{\Phi'}\partial_x\right]
+  = \frac{u_s u'_q - u_q u'_s}{(\Phi')^2}\partial_x
+\]
+(the $\Phi''$ terms cancel identically), proving \eqref{eq:flat-lax}.
+\end{proof}
+
+\subsection{Quaternions \texorpdfstring{$\Hbb$}{H}, octonions \texorpdfstring{$\Obb$}{O}, Berry holonomy, and the \texorpdfstring{$S^4 \subset S^7$}{S4 in S7} threshold}
+
+Lifting the $U(1)$ midpoint twists of Paper~4 \cite[Prop.~5.5]{louderback-paper4} to $S^3 \subset \Hbb$ replaces the circle with $\mathrm{SU}(2)$ and creates a $2$-sphere of half-inverses.
+
+\begin{theorem}[Quaternionic $S^3$-twisted medial quasigroups and $S^2$ of half-inverses]\label{thm:quat-twist}
+For $\zeta \in \Hbb$, define $u \star_\zeta v := u + \zeta v$ and $T_\zeta(v) := \zeta v$ on $\Hbb$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item For every $\zeta \in \Hbb$, $\star_\zeta$ is medial: $(u\star_\zeta v)\star_\zeta(w\star_\zeta z) = (u\star_\zeta w)\star_\zeta(v\star_\zeta z)$; it is a quasigroup iff $\zeta \neq 0$, associative iff $\zeta \in \{0,1\}$, and commutative iff $\zeta = 1$.
+  \item $T_\zeta^2 = -\mathrm{id}_{\Hbb}$ iff $\zeta \in S^2 = \{\bn \in \im\Hbb : |\bn| = 1\}$. For any $\bn_1, \bn_2 \in S^2$ with $\bn_1 \cdot \bn_2 = \cos\theta$, $T_{\bn_1} \circ T_{\bn_2} = T_{-\cos\theta + \bn_1\times\bn_2}$; in particular, if $\bn_1 \perp \bn_2$, then $\bn_1\bn_2 = \bn_1 \times \bn_2 \in S^2$ is another half-inverse rather than $-1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $(u+\zeta v)+\zeta(w+\zeta z) = u + \zeta v + \zeta w + \zeta^2 z$ is symmetric in $v \leftrightarrow w$ using only additive commutativity, left-distributivity, and $\zeta(\zeta z) = \zeta^2 z$. Associativity defect is $(\zeta - \zeta^2)w$, vanishing identically iff $\zeta \in \{0,1\}$; commutativity at $(1,0)$ forces $\zeta = 1$. (ii) $\zeta^2 = -1 \iff \zeta_0^2 - |\bv|^2 = -1$ and $2\zeta_0\bv = 0 \iff \zeta \in S^2$; multiplying pure unit vectors gives $\bn_1\bn_2 = -\bn_1\cdot\bn_2 + \bn_1\times\bn_2$.
+\end{proof}
+
+\begin{theorem}[Exact $\mathrm{SU}(2)$ Berry holonomy on $S^2$]\label{thm:su2-berry}
+Let $(\bn_1, \bn_2, \bn_3)$ be a spherical triangle on $S^2$ with no antipodal adjacent vertices ($\bn_a\cdot\bn_b > -1$) and oriented solid angle $\Omega \in (-2\pi, 2\pi)$. For each edge $\bn_a \to \bn_b$ of geodesic length $\theta_{ab} = \arccos(\bn_a\cdot\bn_b) \in [0,\pi)$, let
+\[
+  g_{a\to b} := \exp\!\left(\frac{\theta_{ab}}{2}\,\frac{\bn_a \times \bn_b}{|\bn_a\times\bn_b|}\right)
+  = \frac{1 - \bn_b\bn_a}{\sqrt{2(1+\bn_a\cdot\bn_b)}} \in S^3
+\]
+be the minimal geodesic $\mathrm{SU}(2)$ transport satisfying $g_{a\to b}\bn_a g_{a\to b}^{-1} = \bn_b$. Then
+\begin{equation}\label{eq:su2-tri-id}
+  (1 - \bn_1\bn_3)(1 - \bn_3\bn_2)(1 - \bn_2\bn_1)
+  = 2\Bigl(1 + \bn_1\cdot\bn_2 + \bn_2\cdot\bn_3 + \bn_3\cdot\bn_1 + \det(\bn_1,\bn_2,\bn_3)\,\bn_1\Bigr),
+\end{equation}
+and the closed-loop holonomy is
+\begin{equation}\label{eq:su2-berry}
+  H_\Delta := g_{3\to 1}\,g_{2\to 3}\,g_{1\to 2}
+  = \exp\!\left(\frac{\Omega}{2}\,\bn_1\right)
+  = \cos\!\left(\frac{\Omega}{2}\right) + \sin\!\left(\frac{\Omega}{2}\right)\bn_1 \in S^3.
+\end{equation}
+In particular, transporting along a hemisphere ($\Omega = 2\pi$) gives $H_\Delta = -1$, converting $+ = \star_1$ into $- = \star_{-1}$ by pure geometric phase.
+\end{theorem}
+
+\begin{proof}
+With $\mathbf{m} := (\bn_a\times\bn_b)/\sin\theta_{ab} \in S^2$, $-\bn_b\bn_a = \cos\theta_{ab} + \mathbf{m}\sin\theta_{ab} = e^{\theta_{ab}\mathbf{m}}$, so $1 - \bn_b\bn_a = 2\cos(\theta_{ab}/2)e^{(\theta_{ab}/2)\mathbf{m}}$; dividing by $|1 - \bn_b\bn_a| = \sqrt{2(1+\bn_a\cdot\bn_b)}$ gives $g_{a\to b}$, and $g_{a\to b}\bn_a g_{a\to b}^{-1} = e^{\theta_{ab}\mathbf{m}}\bn_a = (-\bn_b\bn_a)\bn_a = \bn_b$. Expanding the left-hand side of \eqref{eq:su2-tri-id} using $\bn_k^2 = -1$ and $-\bn_a\bn_b - \bn_b\bn_a = 2(\bn_a\cdot\bn_b)$ yields
+\[
+  (1 - \bn_1\bn_3)(1 - \bn_3\bn_2)(1 - \bn_2\bn_1)
+  = 2 + 2(\bn_1\cdot\bn_3) + 2(\bn_1\cdot\bn_2) + \bigl(\bn_1(\bn_3\bn_2)\bn_1 - \bn_3\bn_2\bigr).
+\]
+Writing $q := \bn_3\bn_2 = q_0 + \bv$ ($q_0 = -\bn_2\cdot\bn_3$, $\bv = \bn_3\times\bn_2$), we have $\bn_1 q_0 \bn_1 = -q_0$ and $\bn_1\bv\bn_1 = \bv - 2(\bn_1\cdot\bv)\bn_1$, whence
+\[
+  \bn_1 q\bn_1 - q = -2q_0 - 2(\bn_1\cdot\bv)\bn_1 = 2(\bn_2\cdot\bn_3) + 2\det(\bn_1,\bn_2,\bn_3)\,\bn_1,
+\]
+proving \eqref{eq:su2-tri-id}. Dividing by $\sqrt{8(1+\bn_1\cdot\bn_2)(1+\bn_2\cdot\bn_3)(1+\bn_3\cdot\bn_1)}$ and applying the van Oosterom--Strackee spherical solid-angle formula $\tan(\Omega/2) = \frac{\det(\bn_1,\bn_2,\bn_3)}{1+\bn_1\cdot\bn_2+\bn_2\cdot\bn_3+\bn_3\cdot\bn_1}$ (matching signs of $\cos(\Omega/2)$ and $\sin(\Omega/2)$ since $|H_\Delta| = 1$) proves \eqref{eq:su2-berry}.
+\end{proof}
+
+\begin{theorem}[Real-rank quaternionic Construction~A: global diffeomorphism and Log-Euclidean BCH defect]\label{thm:quat-real-q}
+Fix real $q \in (0,1)$ with $\alq = (1-q)/q > 0$, and define $\Phiq(x) := (1-q)x + q\ln x$ on $\Hbb_-$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact 4D Jacobian)} For every $x = r e^{\theta\bn} \in \Hbb_-$ (putting $z := r e^{i\theta} \in \C_-$),
+    \begin{equation}\label{eq:quat-jac-real}
+      \det D\Phiq(x) = \bigl|\Phiq'(z)\bigr|^2 \left((1-q) + q\,\frac{\theta}{r\sin\theta}\right)^{\!2} > 0
+    \end{equation}
+    (with $\frac{\theta}{r\sin\theta} := \frac{1}{x_0}$ at $\theta = 0$).
+  \item \emph{(Global slit diffeomorphism)} Setting $\Sigma_q^{\Hbb} := \{w_0 + \bw \in \Hbb : |\bw| = q\pi,\ w_0 \le q(-1-\ln\alq)\}$, $\Phiq : \Hbb_- \xrightarrow{\sim} \Hbb \setminus \Sigma_q^{\Hbb}$ is a global real-analytic diffeomorphism, inducing a commutative, locally associative groupoid law $A_q^{\Hbb}(a,b) = \Phiq^{-1}(\Phiq(a)+\Phiq(b))$.
+  \item \emph{(Log-Euclidean endpoint $q = 1$)} At $q = 1$, $A_1^{\Hbb}(a,b) = \exp(\ln a + \ln b)$ satisfies $A_1^{\Hbb}(a,b) = ab$ if and only if $ab = ba$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Writing $\Phiq(x_0 + \bv) = U(x_0, y) + \frac{V(x_0,y)}{y}\bv$ with $y = |\bv|$ and $U + iV = \Phiq^{\C}(x_0 + iy)$, in an orthonormal basis $\{1, \bn, \mathbf{e}_2, \mathbf{e}_3\}$ ($\bn = \bv/y$ for $y > 0$) $D\Phiq(x)$ is block-diagonal: it acts as the $2\times 2$ holomorphic Jacobian of $\Phiq^{\C}$ on $\operatorname{span}\{1,\bn\}$ (determinant $|\Phiq'(z)|^2$) and as $(V/y)I_2$ on $\operatorname{span}\{\mathbf{e}_2,\mathbf{e}_3\}$ where $V/y = (1-q)+q\frac{\theta}{r\sin\theta} > 0$. Since $(1-q)+q/z = 0 \iff z = -q/(1-q) \notin \C_-$, \eqref{eq:quat-jac-real} is strictly positive on $\Hbb_-$.
+
+(ii) Fix $w = w_0 + \bw \in \Hbb$. If $\bw = 0$, any preimage has $\theta = 0$ ($x \in \Rpos$), where $\Phiq : \Rpos \xrightarrow{\sim} \R$ is bijective. If $\bw \neq 0$, write $\bw = q v\bn$ ($v = |\bw|/q > 0$, $\bn \in S^2$). Matching imaginary parts forces $\bn_x = \bn$ and $r(\theta) = \frac{v-\theta}{\alq\sin\theta} > 0$ for $\theta \in (0, \min(v,\pi))$. Along this curve, $g(\theta) := q^{-1}\re\Phiq(r(\theta)e^{\theta\bn}) = (v-\theta)\cot\theta + \ln\frac{v-\theta}{\alq\sin\theta}$ has derivative
+\[
+  g'(\theta) = -\frac{\bigl((v-\theta) + \sin\theta\cos\theta\bigr)^2 + \sin^4\theta}{\sin^2\theta\,(v-\theta)} < 0
+\]
+everywhere on $(0, \min(v,\pi))$, with $g(0^+) = +\infty$. For $v \neq \pi$, $g(\min(v,\pi)^-) = -\infty$, giving a unique preimage for every $w_0 \in \R$; for $v = \pi$, $g(\pi^-) = -1 - \ln\alq$, giving a unique preimage iff $w_0 > q(-1-\ln\alq)$. Thus $\Phiq : \Hbb_- \xrightarrow{\sim} \Hbb \setminus \Sigma_q^{\Hbb}$ is a bijection with $\det D\Phiq > 0$, hence a global real-analytic diffeomorphism.
+
+(iii) Cancelling $|a||b|$, $e^{\theta_a\bn_a + \theta_b\bn_b} = e^{\theta_a\bn_a}e^{\theta_b\bn_b}$ holds if $ab = ba$. Conversely, if $ab \neq ba$, then $\theta_a,\theta_b \in (0,\pi)$ and $\bn_a \times \bn_b \neq 0$; the imaginary part of $e^{\theta_a\bn_a+\theta_b\bn_b}$ lies in $\operatorname{span}\{\bn_a,\bn_b\}$, whereas $e^{\theta_a\bn_a}e^{\theta_b\bn_b}$ has nonzero orthogonal component $\sin\theta_a\sin\theta_b(\bn_a\times\bn_b) \neq 0$.
+\end{proof}
+
+Now promote the rank itself to a quaternion $q = q_0 + \mathbf{q}_I \in \Hbb$, defining $\Phi_q^L(x) := (1-q)x + q\ln x$ and $\Phi_q^R(x) := x(1-q) + (\ln x)q = \overline{\Phi_{\bar{q}}^L(\bar{x})}$.
+
+\begin{theorem}[Quaternionic rank $q \in \Hbb$: exact 4D Jacobian, universal $2{[q]}2 = 4$, and $\mathrm{PSL}_2(\Hbb)$ ceiling]\label{thm:quat-rank}
+Let $q = q_0 + \mathbf{q}_I \in \Hbb$ and $x = r e^{\theta\bn_x} \in \Hbb_-$, and set $c := \frac{\cos\theta}{r}$, $s := \frac{\sin\theta}{r}$, $\lambda := \frac{\theta}{r\sin\theta}$ ($c = \lambda = 1/x_0, s = 0$ at $\theta = 0$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact 4D Jacobian)} For every $q \in \Hbb$ and $x \in \Hbb_-$,
+    \begin{equation}\label{eq:quat-rank-jac}
+      \det D\Phi_q^L(x) = \det D\Phi_q^R(x) = R_1(q,x)^2 + R_2(q,x)^2 \ge 0,
+    \end{equation}
+    where
+    \begin{align*}
+      R_1(q,x) &:= |1-q|^2 + (q_0 - |q|^2)(c+\lambda) + (\mathbf{q}_I\cdot\bn_x)s + |q|^2 c\lambda,\\
+      R_2(q,x) &:= -(\mathbf{q}_I\cdot\bn_x)(\lambda - c) - (q_0 - |q|^2)s - |q|^2 s\lambda.
+    \end{align*}
+    At every $x_0 \in \Rpos$, $\det D\Phi_q^L(x_0) = |(1-q) + q/x_0|^4$, strictly positive for all $q \in \Hbb \setminus \{x_0/(x_0-1)\}$.
+  \item \emph{(Universal quaternionic $2[q]2 = 4$)} For every $q \in \Hbb \setminus \{4/3\}$, $\det D\Phi_q^L(4) = |1 - \frac{3}{4}q|^4 > 0$, and the locally inverted Strip-1 and Strip-2 operations satisfy $2[1+q]_L 2 = 2[2+q]_L 2 = 4$ (and identically for $\Phi_q^R$).
+  \item \emph{($s = -1$ slice in $\mathrm{Aff}_1(\Hbb) \subset \mathrm{PSL}_2(\Hbb) \cong \mathrm{SO}^+(5,1)$)} For $t \in \Hbb^\times$ and $(1-t)+te \neq 0$, $a \circ_{t,e}^{\Hbb} b := t^{-1}[((1-t)+ta)((1-t)+te)^{-1}((1-t)+tb) - (1-t)]$ is an associative, non-commutative group law on $\Hbb \setminus \{1 - t^{-1}\}$ satisfying $2 \circ_{t,e(t)}^{\Hbb} 2 = 4$ for $e(t) = 4t(1+3t)^{-1}$. By contrast, the naive homographic law $(u+v+buv)(1-cuv)^{-1}$ fails associativity on generic non-commuting quaternions whenever $c \neq 0$ (cubic defect $c(uvw - wuv)$), and $x \mapsto x^2$ does not lie in $\mathrm{PSL}_2(\Hbb)$ (rank-$2$ ceiling on $\Hbb\mathbb{P}^1 \cong S^4$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $q = 0$, $D\Phi_0^L = I_4$ and $R_1 = 1, R_2 = 0$. For $q \neq 0$, write $D\Phi_q^L(x) = L_q \circ (L_\alpha + D\ln(x))$ with $\alpha := q^{-1}(1-q) \in \Hbb$ and $\det L_q = |q|^4$. For $\theta \in (0,\pi)$, choose a right-handed orthonormal basis $(1,\bi',\bj',\bk')$ with $\bi' = \bn_x$ and $\alpha = \alpha_0 + \alpha_1\bi' + \alpha_\perp\bj'$ ($\alpha_\perp \ge 0$). In this basis, $T := L_\alpha + D\ln(x)$ has block form $\left(\begin{smallmatrix} P & Q \\ -Q & R \end{smallmatrix}\right)$ where $P = \left(\begin{smallmatrix} A & -B \\ B & A \end{smallmatrix}\right)$, $R = \left(\begin{smallmatrix} C & -\alpha_1 \\ \alpha_1 & C \end{smallmatrix}\right)$, $Q = -\alpha_\perp Z$ ($Z = \diag(1,-1)$), with $A = \alpha_0 + c$, $B = \alpha_1 - s$, $C = \alpha_0 + \lambda$. Using $Z R^T Z = R$ and Schur complements (for $R$ invertible, and by continuity everywhere),
+\[
+  \det(T) = (C^2+\alpha_1^2)\det\!\left(P + \frac{\alpha_\perp^2}{C^2+\alpha_1^2}R\right)
+  = \bigl|(A+iB)(C-i\alpha_1) + \alpha_\perp^2\bigr|^2.
+\]
+Multiplying inside the squared modulus by $|q|^2$ and substituting $|q|^2\alpha_0 = q_0 - |q|^2$, $|q|^2\alpha_1 = -\mathbf{q}_I\cdot\bn_x$, $|q|^2|\alpha|^2 = |1-q|^2$ yields $\det D\Phi_q^L(x) = |q|^4\det(T) = R_1^2 + R_2^2$. Conjugation duality $\Phi_q^R(x) = \overline{\Phi_{\bar{q}}^L(\bar{x})}$ preserves $\det$ since conjugation has determinant $-1$ on both domain and codomain.
+
+(ii) Since $2, 4 \in \Rpos \subset Z(\Hbb)$, $\Phi_q^L(2)+\Phi_q^L(2) = 2\Phi_q^L(2) = \Phi_q^L(4)$ for all $q \in \Hbb$; since $\det D\Phi_q^L(4) = |1-\frac{3}{4}q|^4 > 0$ for $q \neq 4/3$, the Inverse Function Theorem guarantees a unique local inverse mapping $\Phi_q^L(4) \mapsto 4$.
+
+(iii) Conjugating multiplication in $\Hbb^\times$ by $\psi_{t,e}(x) = ((1-t)+te)^{-1}((1-t)+tx) \in \mathrm{Aff}_1(\Hbb)$ yields $a \circ_{t,e}^{\Hbb} b$ with $2 \circ_{t,e(t)}^{\Hbb} 2 = 4$ by centrality of $2,4$. Expanding $F_{0,c}^{\Hbb}(u,v) = u + v + c(u+v)uv + O(|u,v|^5)$ yields $(u\star v)\star w - u\star(v\star w) = c(uvw - wuv) + O(4)$, nonzero for generic non-commuting triples. Finally, $x^2(cx+d) = ax+b$ on $\Rpos$ forces four real cubic polynomials to vanish identically, so $a = b = c = d = 0$.
+\end{proof}
+
+Over the octonions $\Obb = \Hbb \oplus \Hbb e_4$ (Cayley--Dickson product $(p,q)(r,s) = (pr - \bar{s}q,\, sp + q\bar{r})$), the associator $[x,y,z] := (xy)z - x(yz)$ is completely alternating and $Z(\Obb) = N(\Obb) = \R\cdot 1$.
+
+\begin{theorem}[Octonionic Artin threshold, Strip-1 associativity, and $S^7$-mediality]\label{thm:oct-strip1}
+Fix real $q \in (0,1)$ and set $\Phi_q^{\Obb}(x) := (1-q)x + q\ln x$ on $\Obb_-$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item $\Phi_q^{\Obb}$ has exact 8D Jacobian determinant $\det D\Phi_q^{\Obb}(x) = |\Phiq'(z)|^2((1-q)+q\frac{\theta}{r\sin\theta})^6 > 0$ and maps $\Obb_-$ globally diffeomorphically onto $\Obb \setminus \Sigma_q^{\Obb}$, where $\Sigma_q^{\Obb} := \{w_0 + \bw \in \Obb : |\bw| = q\pi,\ w_0 \le q(-1-\ln\alq)\}$.
+  \item For any two octonions $a, b \in \Obb_-$, $\Alg_{\R}(a,b) \hookrightarrow \Hbb$ is associative by Artin's theorem \cite{schafer1966,baez2002}, so single binary evaluations $A_q^{\Obb}(a,b)$ and $M_q^{\Obb}(a,b)$ stay inside $\Hbb$. Moreover, for any triple $a,b,c \in \Obb_-$ (even with $[a,b,c] \neq 0$), $A_q^{\Obb}$ remains associative and commutative wherever sums avoid $\Sigma_q^{\Obb}$, being conjugated to vector addition on $\R^8$.
+  \item For any fixed $\zeta \in \Obb$, $u \star_\zeta v := u + \zeta v$ remains medial, is associative iff $\zeta \in \{0,1\}$ (by left-alternativity $\zeta(\zeta z) = \zeta^2 z$), and has half-inverse locus $S^6 \subset \im\Obb$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Identical to Theorem~\ref{thm:quat-real-q}, with the $6$-dimensional transverse tangent space $T_{\bn} S^6$ carrying the eigenvalue $(1-q)+q\frac{\theta}{r\sin\theta} > 0$ with multiplicity~$6$. (ii) For any $x = r e^{\theta\bn} \in \Acal := \Alg_{\R}(a,b)$, $\bn \in \operatorname{span}_{\R}\{1,x\} \subseteq \Acal$, so $\Phi_q^{\Obb}$ and its inverse preserve $\Acal$; Strip-1 associativity follows from associativity of vector addition in $\Obb \cong \R^8$. (iii) $(u+\zeta v)+\zeta(w+\zeta z) = u + \zeta v + \zeta w + \zeta(\zeta z)$ is symmetric in $v \leftrightarrow w$, and $(u+\zeta v)+\zeta w = u+\zeta(v+\zeta w) \iff \zeta w = \zeta(\zeta w) = \zeta^2 w \iff \zeta \in \{0,1\}$.
+\end{proof}
+
+Octonionic non-associativity switches on sharply in Strip~2 and at octonionic rank $q \in \Obb$.
+
+\begin{theorem}[Octonionic Strip-2 defect = associator]\label{thm:oct-strip2}
+Fix real $q \in (0,1]$, let $a = r e^{\theta\bn_a} \in \Obb_-$, and let $b, c \in \Obb$ be exponents such that $b\Phi_q^{\Obb}(a)$, $c(b\Phi_q^{\Obb}(a))$, and $(cb)\Phi_q^{\Obb}(a)$ avoid $\Sigma_q^{\Obb}$. Setting $M_q^L(a,b) := (\Phi_q^{\Obb})^{-1}(b\,\Phi_q^{\Obb}(a))$,
+\begin{equation}\label{eq:oct-strip2-defect}
+  \Phi_q^{\Obb}\bigl(M_q^L(a, cb)\bigr) - \Phi_q^{\Obb}\bigl(M_q^L(M_q^L(a,b), c)\bigr)
+  = \bigl[c, b, \Phi_q^{\Obb}(a)\bigr]
+  = \left((1-q) + q\,\frac{\theta}{r\sin\theta}\right)[c,b,a].
+\end{equation}
+Hence $M_q^L(M_q^L(a,b),c) = M_q^L(a,cb)$ if and only if $[c,b,a] = 0$, independent of $q \in (0,1]$.
+\end{theorem}
+
+\begin{proof}
+Applying $\Phi_q^{\Obb}$ gives $(cb)\Phi_q^{\Obb}(a) - c(b\Phi_q^{\Obb}(a)) = [c,b,\Phi_q^{\Obb}(a)]$. Since $\Phi_q^{\Obb}(a) = ((1-q)a_0 + q\ln r) + ((1-q)+q\frac{\theta}{r\sin\theta})\bv_a$ and $\R = N(\Obb)$ drops out of the associator, $\R$-trilinearity yields \eqref{eq:oct-strip2-defect}. Strict positivity of $(1-q)+q\frac{\theta}{r\sin\theta}$ and injectivity of $\Phi_q^{\Obb}$ finish the proof.
+\end{proof}
+
+\begin{theorem}[Equatorial $4$-sphere $S^4 \subset S^7$ minimal activation threshold]\label{thm:s4-threshold}
+Let $S^4 := S^7 \cap (\R\cdot 1 \oplus W)$ be any equatorial $4$-sphere in $S^7$ through $1$, where $W \subset \im\Obb$ is a $4$-dimensional real subspace. For any orthogonal unit vectors $u, v \in W$, there exists a unit vector $w \in W$ orthogonal to $\operatorname{span}\{u, v, uv\}$ satisfying $[u,v,w] = 2(uv)w$ (norm $2$). Consequently, $[a,b,c] \neq 0$ for Lebesgue-almost every $(a,b,c) \in (S^4)^3$, and $\dim = 4$ is the exact minimal equatorial sphere dimension through $1$ activating octonionic non-associativity.
+\end{theorem}
+
+\begin{proof}
+$\Hcal_0 := \operatorname{span}_{\R}\{1,u,v,uv\} \cong \Hbb$ has $\dim\im\Hcal_0 = 3 < 4 = \dim W$, so $W \cap (\im\Hcal_0)^\perp$ contains a unit vector $w$. By Cayley--Dickson doubling $\Obb = \Hcal_0 \oplus \Hcal_0 w$, $(uv)w = (0, uv)$ and $u(vw) = (u,0)(0,v) = (0,vu) = (0,-uv)$, giving $[u,v,w] = (0,2uv) = 2(uv)w$ of norm $2$. Since $(a,b,c) \mapsto |[a,b,c]|^2$ is a non-identically-zero polynomial on the connected real-analytic manifold $(S^4)^3$, its zero locus has Lebesgue measure zero. Equatorial $S^3 = S^7 \cap \Hcal_0$ has $[a,b,c] \equiv 0$, proving minimality.
+\end{proof}
+
+\begin{theorem}[Octonionic rank $q \in \Obb$: exact 8D Jacobian and universal $2{[q]}2 = 4$]\label{thm:oct-rank}
+For any $q = q_0 + \mathbf{q}_I \in \Obb$ and $x = r e^{\theta\bn_x} \in \Obb_-$, with $R_1, R_2$ as in Theorem~\ref{thm:quat-rank} (using $\mathbf{q}_I\cdot\bn_x$ in $\im\Obb \cong \R^7$),
+\begin{equation}\label{eq:oct-rank-jac}
+  \det D\Phi_q^L(x) = \det D\Phi_q^R(x) = \bigl(R_1(q,x)^2 + R_2(q,x)^2\bigr)\,\bigl|(1-q) + \lambda q\bigr|^4 \ge 0,
+\end{equation}
+and at $x_0 \in \Rpos$, $\det D\Phi_q^L(x_0) = |(1-q) + q/x_0|^8$. Hence $2[1+q]_L 2 = 2[2+q]_L 2 = 4$ locally for every $q \in \Obb \setminus \{4/3\}$.
+\end{theorem}
+
+\begin{proof}
+By Artin's theorem, $\Alg_{\R}(q,x)$ lies in a quaternion subalgebra $\Hcal_0 \cong \Hbb \subset \Obb$. Decompose $\Obb = \Hcal_0 \oplus \Hcal_0^\perp$ orthogonally. Since $q \in \Hcal_0$ and $\langle qh_2, h_1\rangle = \langle h_2, \bar{q}h_1\rangle = 0$ for $h_1 \in \Hcal_0$, $h_2 \in \Hcal_0^\perp$, both $L_q$ and $L_{1-q}$ preserve $\Hcal_0$ and $\Hcal_0^\perp$, while $D\ln(x)|_{\Hcal_0^\perp} = \lambda\,\mathrm{id}_{\Hcal_0^\perp}$. Thus $D\Phi_q^L(x)$ is block-diagonal: on $\Hcal_0$ its determinant is $R_1^2 + R_2^2$ (Theorem~\ref{thm:quat-rank}(i)), and on $\Hcal_0^\perp \cong \R^4$ it acts as the orthogonal similitude $L_{(1-q)+\lambda q}$ of determinant $|(1-q)+\lambda q|^4$. Conjugation duality (det $(-1)^7 = -1$ on domain and codomain) gives $\det D\Phi_q^R = \det D\Phi_q^L$, and $2, 4 \in \R = Z(\Obb) = N(\Obb)$ with $\det D\Phi_q^L(4) = |1-\frac{3}{4}q|^8 > 0$ ($q \neq 4/3$) yield $2[1+q]_L 2 = 2[2+q]_L 2 = 4$.
+\end{proof}
+
+By contrast, lifting the elliptic pencil $(s,u)$ to a genuine $4$-dimensional quaternionic torus $\Hbb/\Lambda_4$ meets two sharp obstructions.
+
+\begin{theorem}[No-go for 4D slice-regular or Fueter-regular elliptic pencils containing $+$]\label{thm:quat-ell-nogo}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Let $\Lambda_4 \subset \Hbb \cong \R^4$ be any discrete lattice of rank~$4$. No non-constant slice-meromorphic function $f$ on $\Hbb$ can have a nonempty discrete $\Lambda_4$-invariant pole set (in particular, Weierstrass $\zeta$ and $\wp$ admit no slice-meromorphic $4$-periodic/quasi-periodic extension).
+  \item For the Cauchy--Fueter operator $\Dcal := \partial_{x_0} + \bi\partial_{x_1} + \bj\partial_{x_2} + \bk\partial_{x_3}$ on $\Hbb$, the identity generator $\Phi_0(u) = u$ satisfies $\Dcal(u) = 1 + \bi^2 + \bj^2 + \bk^2 = -2 \neq 0$, ruling out any Fueter-regular linear pencil $\Phis(u) = (1-s)u - s\zeta_{\Lambda_4}(u)$ for $s \neq 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) By the Representation Formula for slice-regular/slice-meromorphic functions \cite{gentilistruppa2013}, any pole $p = p_0 + \bv$ with $\bv \neq 0$ forces $f$ to be singular along the entire $2$-sphere $p_0 + |\bv|S^2$. Since $\Lambda_4$ has rank~$4$, $\Lambda_4 \not\subset \R$, so translating any pole $p \in P$ by a suitable $\lambda \in \Lambda_4$ yields a pole $p + \lambda \in P \setminus \R$ and hence an entire $2$-sphere of poles, contradicting discreteness of $P$. (ii) Direct computation gives $\Dcal(x_0 + x_1\bi + x_2\bj + x_3\bk) = 1 - 1 - 1 - 1 = -2 \neq 0$.
+\end{proof}
+
+\begin{remark}[Null boundary: $\mathrm{SO}(3)$-revolution of 2D elliptic $\zeta$]\label{rem:so3-null}
+Extending a 2D real-conjugate-invariant lattice $\Lambda_2 \subset \C$ axially defines a slice-meromorphic map $\Phis^{\mathrm{ell}}(u) = (1-s)u - s\zeta_{\Lambda_2}(u)$ off $\bigcup_{\lambda\in\Lambda_2}(\re\lambda + |\im\lambda|S^2)$, but it has no 4D lattice periodicity and is purely an $\mathrm{SO}(3)$-revolution of the 2D complex elliptic pencil.
+\end{remark}
+
+\subsection{The \texorpdfstring{$5 \times 5$}{5 x 5} cross-algebra matrix, 5D/13D non-commuting loci, and biquaternionic Jordan poles}
+
+Table~\ref{tab:cross-matrix} classifies all $25$ pairs $(R_{\mathrm{rank}}, A_{\mathrm{carrier}}) \in \Acal_5 \times \Acal_5$, separating external tensor products $R \otimes_{\R} A$ from internal embeddings $\max(R,A)$ inside the Cayley--Dickson chain $\R \subset \C \subset \Hbb \subset \Obb$.
+
+\begin{table}[t]
+\centering
+\caption{Complete $5 \times 5$ classification matrix of $(R_{\mathrm{rank}}, A_{\mathrm{carrier}})$ across $\{\R,\Dbb,\C,\Hbb,\Obb\}$.}
+\label{tab:cross-matrix}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.55cm}p{2.0cm}p{2.0cm}p{2.15cm}p{2.3cm}p{2.3cm}@{}}
+\toprule
+$R \backslash A$ & $\Rpos$ & $\Dbb_{>0}$ & $\C_-$ & $\Hbb_-$ & $\Obb_-$ \\
+\midrule
+$\R$ & Papers~1--2 ($\lociA,\lociB$) & Tangent lift $TA_q$ (Thm.~\ref{thm:dual-module}) & Pick / Wright $\omega$ & Slice-reg.\ 4D (Thm.~\ref{thm:quat-real-q}) & Slice-reg.\ 8D; Strip~2 $\propto [c,b,a]$ (Thm.~\ref{thm:oct-strip2}) \\
+$\Dbb$ & 1D rank jet (Thm.~\ref{thm:dual-module}) & Free $\Dbb$-module (Thm.~\ref{thm:dual-module}) & $\Dbb\otimes\C$; $\lociA^{\C}$ princ.\ (Thm.~\ref{thm:noncomm-locus}) & $\Dbb\otimes\Hbb$; 5D $\lociA{}_{,\mathrm{nc}}^{\Hbb}$ (Thm.~\ref{thm:noncomm-locus}) & $\Dbb\otimes\Obb$; 13D $\lociA{}_{,\mathrm{nc}}^{\Obb}$ (Thm.~\ref{thm:noncomm-locus}) \\
+$\C$ & Paper~3 ($W_k$, monodromy) & $\C[\varepsilon]/(\varepsilon^2)$; dual pole at $-c_q$ & Diagonal $\C$ (Paper~3) & Biquat.\ $M_2(\C)$: X-rays and Jordan $q_{\mathrm{Jord}}^\pm$ (Thms.~\ref{thm:biq-xray}--\ref{thm:biq-jordan}) & Bioct.\ $\C\otimes\Obb$: $Q_5$, $3$-idemp.\ assoc.\ (Thm.~\ref{thm:biq-jordan}) \\
+$\Hbb$ & $S^2$ Paper~3 collapse (Prop.~\ref{prop:vice-versa}) & $\Dbb\otimes\C_{\bn_q}$ collapse (Prop.~\ref{prop:vice-versa}) & Int.: $A_q^L \neq A_q^R$; Ext.: decoupled (Prop.~\ref{prop:vice-versa}) & Diag.\ $(\Hbb,\Hbb)$: $\det = R_1^2+R_2^2$ (Thm.~\ref{thm:quat-rank}) & Int.: Artin on $a$, $[q,a,b] \neq 0$ on pairs (Prop.~\ref{prop:vice-versa}) \\
+$\Obb$ & $S^6$ Paper~3 collapse (Prop.~\ref{prop:vice-versa}) & $\Dbb\otimes\C_{\bn_q}$ collapse (Prop.~\ref{prop:vice-versa}) & Int.: Artin $\to (\Hbb,\C)$; Ext.: decoupled & Int.: $[q,a,b]\neq 0$ on $\Hbb$ inputs (Prop.~\ref{prop:vice-versa}) & Diag.\ $(\Obb,\Obb)$: 8D Jac.\ (Thm.~\ref{thm:oct-rank}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We first resolve the dual-rank jets on $A \in \{\C, \Hbb, \Obb\}$ and discover an unexpectedly large non-commuting Strip-1 degeneracy manifold in $\Hbb^2$ and $\Obb^2$.
+
+\begin{theorem}[Dual-hypercomplex jets and the 5D/13D non-commuting degeneracy locus $\lociA{}_{,\mathrm{nc}}^A$]\label{thm:noncomm-locus}
+Let $A \in \{\C, \Hbb, \Obb\}$ of real dimension $d \in \{2,4,8\}$, and set $\lociA^A := \{(a,b) \in A_-^2 : a+b \in A_-,\ \ln(a+b) = \ln a + \ln b\}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Dual-rank jet on $\Dbb \otimes_{\R} A$)} For $q_0 \in (0,1]$ and $q_1 \in \R$, $D\Phi_{q_0}^A(x_0)$ is block-diagonal on $\C_{\bn} \oplus \C_{\bn}^\perp$ with exact inverse
+    \[
+      \bigl(D\Phi_{q_0}^A(x_0)\bigr)^{-1}[w]
+      = \left((1-q_0) + \frac{q_0}{x_0}\right)^{-1} w_\parallel
+        + \left((1-q_0) + q_0\frac{\theta}{r\sin\theta}\right)^{-1} w_\perp,
+    \]
+    yielding a global diffeomorphism $\Phi_{q_0+\varepsilon q_1}^A : A_- \oplus \varepsilon A \xrightarrow{\sim} (A \setminus \Sigma_{q_0}^A) \oplus \varepsilon A$ and exact jet
+    \[
+      A_{q_0+\varepsilon q_1}^A(a,b)
+      = y_0 + \varepsilon\frac{q_1}{q_0}\bigl(D\Phi_{q_0}^A(y_0)\bigr)^{-1}\bigl[y_0 - (a+b)\bigr]
+      = A_{q_0}^A(a,b) + \varepsilon q_1\,\partial_q A_{q_0}^A(a,b).
+    \]
+    For $q_1 \neq 0$, the dual part vanishes iff $(a,b) \in \lociA^A$.
+  \item \emph{(Automatic principal-branch property on $\C_-$)} Every $(a,b) \in \C_-^2$ with $(a-1)(b-1) = 1$ automatically satisfies $a+b \in \C_-$ and $|\arg a + \arg b| < \pi$; thus $\lociA^{\C} = \{(a,b) \in \C_-^2 : (a-1)(b-1) = 1\}$ ($\dim_{\R} = 2$).
+  \item \emph{(5D/13D non-commuting degeneracy manifold in $\Hbb^2$ and $\Obb^2$)}\footnote{The explicit $120^\circ$ Eisenstein-angle witness $a = \bi$, $b = -\frac{1}{2}\bi + \frac{\sqrt{3}}{2}\bj$ and its spherical cotangent identity are certified in Lean~4 in \lean{Hyperops.Groups.NonCommDegeneracy} (\lean{quat\_witness\_noncomm}, \lean{quat\_witness\_off\_hyperbola}, \lean{quat\_witness\_unit\_pure}, \lean{quat\_witness\_degeneracy}, \lean{quat\_cot\_witness}); see Table~\ref{tab:lean-all}.} For $A \in \{\Hbb, \Obb\}$, the algebraic equation $a+b = ab$ admits zero non-commuting solutions, whereas $\lociA^A = \lociA{}_{,\mathrm{comm}}^A \sqcup \lociA{}_{,\mathrm{nc}}^A$ splits into a $d$-dimensional commuting branch $\lociA{}_{,\mathrm{comm}}^A = \{(a, a/(a-1)) : a \in A_- \setminus (-\infty,1]\}$ and a $(2d-3)$-dimensional non-commuting manifold $\lociA{}_{,\mathrm{nc}}^A$ ($5\text{D}$ in $\Hbb^2$, $13\text{D}$ in $\Obb^2$), completely disjoint from $\{a+b = ab\}$ and parametrized bijectively by $(a,b) = (r_a e^{\theta_a\bn_a}, r_b e^{\theta_b\bn_b})$ with $\bn_a, \bn_b \in S^{d-2}$ linearly independent ($\bn_a\cdot\bn_b = \cos\phi \in (-1,1)$), $w := \sqrt{\theta_a^2 + \theta_b^2 + 2\theta_a\theta_b\cos\phi} \in (|\theta_a-\theta_b|, \min(\theta_a+\theta_b,\pi))$, and
+    \begin{equation}\label{eq:cot-law}
+      \theta_a\cot\theta_a + \theta_b\cot\theta_b = w\cot w,
+      \qquad r_a = \frac{\sinc(\theta_b)}{\sinc(w)},
+      \qquad r_b = \frac{\sinc(\theta_a)}{\sinc(w)}
+    \end{equation}
+    ($\sinc(t) := \frac{\sin t}{t}$). In particular, setting $\theta_a = \theta_b = w = \frac{\pi}{2}$ forces $\phi = \frac{2\pi}{3}$ ($120^\circ$) and $r_a = r_b = 1$, yielding the explicit Eisenstein-angle witness $a = \bi$, $b = -\frac{1}{2}\bi + \frac{\sqrt{3}}{2}\bj$, for which $A_q^A(a,b) = a + b$ for all $q \in (0,1]$ while $ab \neq ba$ and $a+b \neq ab$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) From Theorems~\ref{thm:quat-real-q} and~\ref{thm:oct-strip1}, $D\Phi_{q_0}^A(x_0)$ acts as $((1-q_0)+q_0 x_0^{-1})$ on $\C_{\bn}$ and $((1-q_0)+q_0\frac{\theta}{r\sin\theta})$ on $\C_{\bn}^\perp$, both invertible on $A_-$. The dual inversion and elimination of $u(a)+u(b)-u(y_0) = q_0^{-1}(y_0 - (a+b))$ proceed identically to Theorem~\ref{thm:dual-module}.
+
+(ii) If $a,b \in \C_-$ satisfy $a+b = ab$, then $b = a/(a-1)$. For $a \in \Rpos$, $b \in \C_-$ forces $a,b > 1$ and $\arg a = \arg b = 0$. For $\im a > 0$, $\arg a \in (0,\pi)$ and $\im(a-1) = \im a > 0$ with $\re(a-1) < \re a$ imply $\arg(a-1) \in (\arg a, \pi)$, so $\arg b = \arg a - \arg(a-1) \in (-\pi, 0)$ has opposite sign to $\arg a$, forcing $|\arg a + \arg b| = ||\arg a|-|\arg b|| < \pi$; conjugation covers $\im a < 0$. Hence $a+b = ab \in \C_-$ and $\ln(a+b) = \ln a + \ln b$.
+
+(iii) In $\Hbb$ or $\Obb$, $a+b = ab \iff b - 1 = (a-1)^{-1} \in \Alg_{\R}(a)$, forcing $ab = ba$; thus commuting solutions are precisely $\lociA{}_{,\mathrm{comm}}^A$ of dimension $d$. For a non-commuting pair $a = r_a e^{\theta_a\bn_a}$, $b = r_b e^{\theta_b\bn_b}$ ($\theta_a,\theta_b \in (0,\pi)$, $\bn_a \times \bn_b \neq 0$), set $\bw := \theta_a\bn_a + \theta_b\bn_b$, $w = |\bw| < \pi$. The equation $a + b = \exp(\ln a + \ln b)$ reads
+\[
+  (r_a\cos\theta_a + r_b\cos\theta_b) + (r_a\sin\theta_a)\bn_a + (r_b\sin\theta_b)\bn_b
+  = r_a r_b\left(\cos w + \frac{\sin w}{w}\theta_a\bn_a + \frac{\sin w}{w}\theta_b\bn_b\right).
+\]
+Both sides lie in $\operatorname{span}_{\R}\{1,\bn_a,\bn_b\}$; equating the three linearly independent coefficients gives $r_b = \sinc(\theta_a)/\sinc(w)$, $r_a = \sinc(\theta_b)/\sinc(w)$, and $\frac{\cos\theta_a}{r_b} + \frac{\cos\theta_b}{r_a} = \cos w$, which substitutes directly to \eqref{eq:cot-law}. Because $f(t) := t\cot t$ decreases strictly from $1$ to $-\infty$ on $(0,\pi)$, on the nonempty open $2\text{D}$ set $U := \{(\theta_a,\theta_b) \in (0,\pi)^2 : f(\theta_a)+f(\theta_b) < 1,\ f^{-1}(f(\theta_a)+f(\theta_b)) \in (|\theta_a-\theta_b|,\theta_a+\theta_b)\}$ (containing $(\pi/2,\pi/2)$), $w, r_a, r_b$, and $\cos\phi = (w^2-\theta_a^2-\theta_b^2)/(2\theta_a\theta_b) \in (-1,1)$ are uniquely and analytically determined. Choosing $\bn_a \in S^{d-2}$ ($d-2$ parameters), $\bn_b \in S^{d-2}$ at angle $\phi$ from $\bn_a$ ($d-3$ parameters), and $(\theta_a,\theta_b) \in U$ ($2$ parameters) gives $\dim_{\R}\lociA{}_{,\mathrm{nc}}^A = 2d - 3$. Setting $\theta_a = \theta_b = \pi/2$ yields $w = \pi/2$, $r_a = r_b = 1$, $\cos\phi = -\frac{1}{2}$, and the witness $a = \bi$, $b = -\frac{1}{2}\bi + \frac{\sqrt{3}}{2}\bj$.
+\end{proof}
+
+Next we analyze complex rank $q \in \C$ on $\Hbb$ and $\Obb$ inside the biquaternions $\C \otimes_{\R} \Hbb \cong M_2(\C)$ (via $\Psi(1) = I_2$, $\Psi(\bi) = -i\sigma_1$, $\Psi(\bj) = -i\sigma_2$, $\Psi(\bk) = -i\sigma_3$, with central $i \in \C$) and bioctonions $\C \otimes_{\R} \Obb$.
+
+\begin{theorem}[Biquaternionic idempotent splitting and doubled X-ray branch points]\label{thm:biq-xray}
+For $\bn \in S^2 \subset \im\Hbb$, set $e_\pm(\bn) := \frac{1 \mp i\bn}{2} \in \C \otimes_{\R} \Hbb$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item $e_\pm(\bn)^2 = e_\pm(\bn)$, $e_+(\bn)e_-(\bn) = 0$, $e_+(\bn)+e_-(\bn) = 1$, and $\bn e_\pm(\bn) = \pm i e_\pm(\bn)$. For every $x = r e^{\theta\bn} \in \Hbb_-$ ($z_\pm := r e^{\pm i\theta} \in \C_-$) and $q \in \C$,
+    \begin{equation}\label{eq:biq-split}
+      \Phiq(x) = \Phiq^{\C}(z_+)\,e_+(\bn) + \Phiq^{\C}(z_-)\,e_-(\bn) = S_q(x)\cdot 1 + V_q(x)\,\bn,
+    \end{equation}
+    where $S_q(x) := (1-q)r\cos\theta + q\ln r \in \C$ and $V_q(x) := (1-q)r\sin\theta + q\theta \in \C$.
+  \item If $a,b \in \Hbb_-$ commute (in a common slice $\C_{\bn}$), then $A_q^{\C\otimes\Hbb}(a,b) = A_q^{\C}(z_{a+},z_{b+})e_+(\bn) + A_q^{\C}(z_{a-},z_{b-})e_-(\bn)$. With $s_\pm := z_{a\pm}+z_{b\pm}$ and $p_\pm := z_{a\pm}z_{b\pm}$, the branch locus in $\C_q$ consists of two conjugate Lambert-$\W$ families
+    \[
+      q_k^+ = \frac{s_+}{s_+ + \W_k(-s_+/(e p_+))}, \qquad
+      q_k^- = \frac{s_-}{s_- + \W_k(-s_-/(e p_-))} = \overline{q_{-k}^+} \qquad (k \in \Z),
+    \]
+    accumulating at $q = 0$ along an X-cross of four rays $q_k^\pm \sim s_\pm/(2\pi i k)$ whenever $s_+ \notin \R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $i$ is central and $\bn^2 = -1$, $(i\bn)^2 = 1$, giving the idempotent relations and $x = z_+ e_+ + z_- e_-$, $\ln x = (\ln r + i\theta)e_+ + (\ln r - i\theta)e_-$, hence \eqref{eq:biq-split}. For commuting $a,b$, orthogonality of $e_\pm(\bn)$ decouples $\Phiq$ and $\Phiq^{-1}$ across the two channels; Paper~3's branch-point equation $\alq p_\pm e^{\alq s_\pm} = -1/e$ \cite{louderback-paper3} yields $q_k^\pm$ and the asymptotic $q_k^\pm \sim s_\pm/(2\pi i k)$ from $\W_k(\zeta) = 2\pi ik + O(\ln|k|)$.
+\end{proof}
+
+\begin{theorem}[Non-commuting biquaternions: Jordan-block singularities $q_{\mathrm{Jord}}^\pm$ and bioctonionic activation]\label{thm:biq-jordan}
+Let $a = r_a e^{\theta_a\bn_a}, b = r_b e^{\theta_b\bn_b} \in \Hbb_-$ with $\bn_a \times \bn_b \neq 0$ ($\bn_a\cdot\bn_b = \cos\phi \in (-1,1)$), $y_a := r_a\sin\theta_a$, $y_b := r_b\sin\theta_b$, $W(q) := \Phiq(a)+\Phiq(b) = S(q)\cdot 1 + \mathbf{V}(q)$, and $\Delta_{\mathrm{biq}}(q) := \mathbf{V}(q)\cdot_{\C}\mathbf{V}(q) = (V_q(a)+e^{i\phi}V_q(b))(V_q(a)+e^{-i\phi}V_q(b))$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Spectral inversion)} The eigenvalues of $\Psi(W(q)) \in M_2(\C)$ are $\lambda_\pm(q) = S(q) \pm i\sqrt{\Delta_{\mathrm{biq}}(q)}$. Wherever $\Delta_{\mathrm{biq}}(q) \neq 0$, for scalar inverse branches $f_\pm = (\Phiq^{\C})^{-1}_{k_\pm}$,
+    \begin{equation}\label{eq:biq-spec}
+      A_q^{\C\otimes\Hbb}(a,b) = \frac{f_+(\lambda_+)+f_-(\lambda_-)}{2}\,1 + \frac{f_+(\lambda_+)-f_-(\lambda_-)}{2i\sqrt{\Delta_{\mathrm{biq}}(q)}}\,\mathbf{V}(q).
+    \end{equation}
+  \item \emph{(Exact conjugate Jordan-block singularities)} Assume $\frac{\theta_a}{y_a} \neq \frac{\theta_b}{y_b}$ and $(y_a-\theta_a)+e^{\pm i\phi}(y_b-\theta_b) \neq 0$. Then $\Delta_{\mathrm{biq}}(q) = 0$ precisely at the non-real conjugate pair
+    \begin{equation}\label{eq:q-jord}
+      q_{\mathrm{Jord}}^\pm(a,b) = \frac{y_a + e^{\pm i\phi}y_b}{(y_a - \theta_a) + e^{\pm i\phi}(y_b - \theta_b)} \in \C \setminus \R,
+    \end{equation}
+    where $\mathbf{V}_0 := \mathbf{V}(q_{\mathrm{Jord}}^\pm) \neq \mathbf{0}$ satisfies $\mathbf{V}_0^2 = 0$, so $\Psi(W(q_{\mathrm{Jord}}^\pm)) = S_0 I_2 + N$ ($N^2 = 0$, $N \neq 0$) is a non-diagonalizable $2\times 2$ Jordan block.
+  \item \emph{(Sharp sheet dichotomy at $q_{\mathrm{Jord}}^\pm$)}
+    \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+      \item On any \emph{symmetric sheet} ($k_+ = k_-$, $f_+ = f_- = f$ holomorphic at $S_0$), $A_q^{\C\otimes\Hbb}(a,b)$ extends holomorphically across $q_{\mathrm{Jord}}^\pm$ into the complex dual-number subalgebra $\C[\mathbf{V}_0]/(\mathbf{V}_0^2) \cong \C \otimes_{\R} \Dbb$ via the non-diagonalizable Jordan output
+        \[
+          A_{q_{\mathrm{Jord}}^\pm}^{\C\otimes\Hbb}(a,b) = x_0\cdot 1 + \frac{1}{\Phi_{q_{\mathrm{Jord}}^\pm}^{\C\prime}(x_0)}\,\mathbf{V}_0,
+          \qquad x_0 := f(S_0).
+        \]
+      \item On every \emph{mixed sheet} ($k_+ \neq k_-$, $f_+(S_0) \neq f_-(S_0)$), $q_{\mathrm{Jord}}^\pm$ is an inverse-square-root branch pole
+        \[
+          A_q^{\C\otimes\Hbb}(a,b) = \frac{f_+(S_0) - f_-(S_0)}{2i\sqrt{\Delta'_{\mathrm{biq}}(q_{\mathrm{Jord}}^\pm)\,(q - q_{\mathrm{Jord}}^\pm)}}\,\mathbf{V}_0 + O(1),
+        \]
+        whose local monodromy swaps the eigenvalue sheets $(k_+, k_-) \leftrightarrow (k_-, k_+)$.
+    \end{itemize}
+  \item \emph{(Bioctonions $\C \otimes_{\R} \Obb$)} On pairs $(a,b) \in \Obb_-^2$, Artin's theorem transfers (i)--(iii) verbatim to the $G_2(\C)$-invariant null quadric $\{Q_{\C}(\mathbf{V}) = 0\} \subset \C^7$, and Strip~1 remains locally associative. Non-associativity activates in $3$-idempotent products $[e_+(\bn_a), e_+(\bn_b), e_+(\bn_c)] = \frac{i}{8}[\bn_a,\bn_b,\bn_c]$ (obstructing any matrix representation) and Strip~2 with defect $((1-q)+q\frac{\theta_a}{r_a\sin\theta_a})[c,b,a]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $(\Psi(W(q)) - S(q)I_2)^2 = (-i\mathbf{V}(q)\cdot\boldsymbol{\sigma})^2 = -\Delta_{\mathrm{biq}}(q)I_2$, giving eigenvalues $\lambda_\pm = S(q) \pm i\sqrt{\Delta_{\mathrm{biq}}(q)}$. For $\Delta_{\mathrm{biq}} \neq 0$, $\mathbf{N} := \mathbf{V}/\sqrt{\Delta_{\mathrm{biq}}}$ obeys $\mathbf{N}^2 = -1$, and $f_+(\lambda_+)e_+(\mathbf{N}) + f_-(\lambda_-)e_-(\mathbf{N})$ simplifies directly to \eqref{eq:biq-spec}.
+
+(ii) Solving $V_q(a) + e^{\pm i\phi}V_q(b) = 0$ with $V_q(x) = y_x + q(\theta_x - y_x)$ yields \eqref{eq:q-jord}. Linear independence of $\bn_a,\bn_b$ gives $\mathbf{V}(q) = \mathbf{0} \iff V_q(a) = V_q(b) = 0 \iff \theta_a/y_a = \theta_b/y_b$, excluded by hypothesis, while $\im q_{\mathrm{Jord}}^+ = \frac{\sin\phi(y_a\theta_b - y_b\theta_a)}{|(y_a-\theta_a)+e^{i\phi}(y_b-\theta_b)|^2} \neq 0$ ensures $q_{\mathrm{Jord}}^\pm \notin \R$. Since $\mathbf{V}_0^2 = -\Delta_{\mathrm{biq}}(q_{\mathrm{Jord}}^\pm) = 0$ with $\mathbf{V}_0 \neq 0$, $\Psi(W(q_{\mathrm{Jord}}^\pm))$ is a $2\times 2$ Jordan block.
+
+(iii) Put $\delta := i\sqrt{\Delta_{\mathrm{biq}}(q)}$. When $f_+ = f_- = f$ is holomorphic at $S_0$, $\frac{1}{2}(f(S_0+\delta)+f(S_0-\delta)) = f(S_0) + O(\delta^2)$ and $\frac{f(S_0+\delta)-f(S_0-\delta)}{2\delta} = f'(S_0) + O(\delta^2)$ are even in $\delta$, hence holomorphic in $\Delta_{\mathrm{biq}}(q)$ and in $q$, tending to $x_0 + f'(S_0)\mathbf{V}_0 = x_0 + (\Phi_q^{\C\prime}(x_0))^{-1}\mathbf{V}_0$. When $f_+(S_0) \neq f_-(S_0)$, simplicity of the roots $q_{\mathrm{Jord}}^+ \neq q_{\mathrm{Jord}}^-$ of quadratic $\Delta_{\mathrm{biq}}$ gives $\Delta'_{\mathrm{biq}}(q_{\mathrm{Jord}}^\pm) \neq 0$, producing the $(q-q_{\mathrm{Jord}}^\pm)^{-1/2}$ branch pole; looping around $q_{\mathrm{Jord}}^\pm$ negates $\sqrt{\Delta_{\mathrm{biq}}}$ and swaps $\lambda_+ \leftrightarrow \lambda_-$.
+
+(iv) Extending $\bv^2 = -|\bv|^2$ $\C$-bilinearly yields $\mathbf{V}^2 = -Q_{\C}(\mathbf{V})\cdot 1$ so $\C[1,\mathbf{V}]$ is associative; expanding $[1-i\bn_a,1-i\bn_b,1-i\bn_c]/8$ using $1 \in N(\C\otimes\Obb)$ gives $\frac{i}{8}[\bn_a,\bn_b,\bn_c]$; Strip~2 follows from Theorem~\ref{thm:oct-strip2}.
+\end{proof}
+
+\begin{proposition}[Slice collapse on $\Rpos, \Dbb_{>0}$ (null boundary) and internal vs.\ external dichotomy on $\C, \Hbb, \Obb$]\label{prop:vice-versa}
+Let $R \in \{\Hbb, \Obb\}$ ($\dim_{\R} = d \in \{4,8\}$) and $q = q_0 + \rho\bn_q \in R \setminus \R$ ($q_{\C} := q_0 + i\rho$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Null slice collapse on $\Rpos$ and $\Dbb_{>0}$)} For $a,b \in \Rpos \subset Z(R)$, $\Phi_q^L(a) = \Phi_q^R(a) \in \C_{\bn_q}$, and along $\C_{\bn_q}\setminus(-\infty,0]$ the Jacobian factors as $\det D\Phi_q^L(x) = |(1-q_{\C}) + q_{\C}/z|^2\,|1+(\lambda-1)q_{\C}|^{d-2}$ with strictly positive transverse factor $|1+(\lambda-1)q_{\C}| > 0$. Thus $(R,\Rpos)$ collapses to an $S^{d-2}$ of isomorphic copies of Paper~3, and $(R,\Dbb_{>0})$ collapses to $\Dbb\otimes\C_{\bn_q}$.
+  \item \emph{(Internal vs.\ external dichotomy on $\C$)} For internal $\C_{\bi} \subset \Hbb$ with $q \notin \C_{\bi}$ and $a = r e^{\theta\bi}$, $\Phi_q^L(a) - \Phi_q^R(a) = 2(\theta - r\sin\theta)(q_3\bj - q_2\bk) \neq 0$ ($r \neq \theta/\sin\theta$) breaks the slice. By contrast, internal $(\Obb, \C_{e_1})$ collapses on Strip~1 to $(\Hbb,\C)$ because $\Alg_{\R}(q,a,b) \subseteq \Alg_{\R}(q,e_1)$ is associative by Artin's theorem, while external $R \otimes_{\R} \C$ decouples permanently into $A_{q_+}^{\C}(a,b)e_+(\bn_q) + A_{q_-}^{\C}(a,b)e_-(\bn_q)$ ($q_\pm = q_0 \pm i\rho$) with no Jordan mixing.
+  \item \emph{(Internal $(\Hbb,\Obb)$ and $(\Obb,\Hbb)$)} In internal $(\Obb,\Hbb)$, choosing $q \in \Obb \setminus \Hbb$ with non-commuting $a,b \in \Hbb_-$ immediately activates $[q,a,b] \neq 0$ and drives outputs out of $\Hbb$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Setting $\bn_x = \bn_q$ in Theorems~\ref{thm:quat-rank}(i) and~\ref{thm:oct-rank} gives the factorization; since $\rho \neq 0$, $\im(1+(\lambda-1)q_{\C}) = (\lambda-1)\rho$ vanishes only at $\lambda = 1$, where the real part is $1 \neq 0$. (ii) Direct expansion of $[q,\ln a - a]$ gives the internal $(\Hbb,\C)$ defect; Artin's theorem gives internal $(\Obb,\C)$ collapse; centrality of $i \in \C$ in $R \otimes \C$ fixes the idempotents $e_\pm(\bn_q)$ across both inputs. (iii) Immediate from Theorem~\ref{thm:s4-threshold} since $\Hbb \oplus \R q$ spans a $5\text{D}$ subspace containing an equatorial $S^4$.
+\end{proof}
+
+\subsection{Eisenstein \texorpdfstring{$\Z[\omega]$}{Z[omega]}, the \texorpdfstring{$j=0$}{j=0} \texorpdfstring{$\Z_3$}{Z3}-action, \texorpdfstring{$s=-3$}{s=-3}, Hurwitz, and Coxeter--Octavian \texorpdfstring{$E_8$}{E8}}
+
+Let $\omega := e^{2\pi i/3} = -\frac{1}{2} + i\frac{\sqrt{3}}{2}$ ($\omega^2+\omega+1=0$) and $\zeta_6 := e^{i\pi/3} = -\omega^2 = 1+\omega$, so $\Z[\omega]^\times = \langle\zeta_6\rangle \cong C_6$. For real $q \in (0,1]$ and $\zeta \in \C^\times$, set $a \oplus_\zeta b := \Phiq^{-1}(\Phiq(a) + \zeta\Phiq(b))$ and $T_\zeta(a) := \Mq(a,\zeta)$.
+
+\begin{theorem}[Eisenstein triadic inverses and the $2/\sqrt{3}$ principal-strip gain]\label{thm:eis-triad}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Whenever all summands and partial sums avoid $\Sigma_q^{\C}$, the Eisenstein units $\omega, \omega^2$ satisfy the triadic cancellation and hexagonal identities
+    \[
+      \Aq\Bigl(a,\,\Aq\bigl(\Mq(a,\omega),\,\Mq(a,\omega^2)\bigr)\Bigr) = \eq,
+      \qquad a \oplus_\omega a = \Mq(a, \zeta_6),
+    \]
+    while $\zeta_6, \zeta_6^5$ are cube-root inverses of negation ($T_{\zeta_6}^3 = T_{-1}$, $T_{\zeta_6}^2 = T_\omega$).
+  \item For $a \in \Rpos$ and $q \in (0,1]$, the entire $C_6$-orbit $\{\zeta\Phiq(a) : \zeta \in \Z[\omega]^\times\}$ lies inside the unobstructed principal strip $\{|\im w| < q\pi\}$ if and only if
+    \begin{equation}\label{eq:eis-strip}
+      \bigl|\Phiq(a)\bigr| < \frac{2}{\sqrt{3}}\,q\pi \approx 1.154701\,q\pi,
+    \end{equation}
+    exceeding the Gaussian half-inverse strip bound $|\Phiq(a)| < q\pi$ by the exact factor $2/\sqrt{3}$ (yielding an upper real-input gain of $+62.58\%$ at $q = 1$: $e^{2\pi/\sqrt{3}} \approx 37.622$ versus $e^\pi \approx 23.141$). At the boundary $|\Phiq(a)| = \frac{2}{\sqrt{3}}q\pi$, the $C_6$-orbit hits $\Sigma_q^{\C}$ directly iff $q \ge (1 + e^{\pi/\sqrt{3}-1})^{-1} \approx 0.3071$ (versus $(1+e^{-1})^{-1} \approx 0.7311$ for Gaussian $\pm i$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Applying $\Phiq$ gives $(1 + \omega + \omega^2)\Phiq(a) = 0 = \Phiq(\eq)$ and $(1+\omega)\Phiq(a) = \zeta_6\Phiq(a)$; $\zeta_6^3 = -1$ and $\zeta_6^2 = \omega$ give the cube-root inverse laws. (ii) For real $\Phiq(a)$, $\max_{\zeta \in \Z[\omega]^\times}|\im(\zeta\Phiq(a))| = \frac{\sqrt{3}}{2}|\Phiq(a)|$, giving \eqref{eq:eis-strip}. At equality, $\pm\omega\Phiq(a)$ reaches $-\frac{q\pi}{\sqrt{3}} + iq\pi$, which lies on $\Sigma_q^{\C}$ iff $-\frac{q\pi}{\sqrt{3}} \le q(-1-\ln\alq) \iff \alq \le e^{\pi/\sqrt{3}-1} \iff q \ge (1+e^{\pi/\sqrt{3}-1})^{-1}$.
+\end{proof}
+
+\begin{theorem}[Eisenstein unit ranks and exclusion from $D(a,b)$]\label{thm:eis-ranks}
+Under $\alq(q) = (1-q)/q$, we have $\alq(\omega) = \omega^2 - 1$ ($|\alq|=\sqrt{3}$) and $\alq(-\omega) = \omega$, $\alq(-\omega^2) = \omega^2$ ($|\alq|=1$). For every $(a,b) \in \lociA$ ($C = a+b = ab \ge 4$), Paper~3's principal-branch domain $D(a,b) = \{q \in \C : C\alq(q) \in \mathcal{R}_0\}$ \cite{louderback-paper3} satisfies
+\[
+  D(a,b) \cap \Z[\omega] = D(a,b) \cap \Z[i] = \{1\}.
+\]
+In particular, all four non-real Eisenstein units lie outside $D(2,2)$ (where $2[1+q]2 = 4$ sits on $\W_{\mp 1}$ rather than $\W_0$).
+\end{theorem}
+
+\begin{proof}
+Since $\omega^{-1} = \omega^2$ and $\omega^2 + \omega + 1 = 0$, $\alq(\omega) = \omega^2 - 1$ and $\alq(-\omega) = -\omega^2 - 1 = \omega$. By \cite{louderback-paper3}, $D(a,b)$ is contained in the open disc $|q - \frac{C}{2(C-1)}| < \frac{C}{2(C-1)}$ and meets $\R$ in $(0, \frac{C}{C-1})$. Because $C \ge 4$, $\frac{C}{C-1} \le \frac{4}{3} < 2$, so every $q \in D(a,b)$ has $|\im q| < \frac{2}{3}$. Every non-real element of $\Z[\omega]$ has $|\im| \ge \frac{\sqrt{3}}{2} > \frac{2}{3}$ (and of $\Z[i]$ has $|\im| \ge 1 > \frac{2}{3}$), while $(0, \frac{C}{C-1}) \cap \Z = \{1\}$.
+\end{proof}
+
+\begin{theorem}[Eisenstein rank-rational group $G_q^{\Q(\omega)}$ and Lindemann--Weierstrass splitting]\label{thm:eis-rational}
+For $q \in \C \setminus \{0,1\}$ ($\alq = (1-q)/q$), let $G_q^{\Q(\omega)} := \langle\Phiq(\Q(\omega)^\times \cap \C_-)\rangle_{\Z}$ and $L_{\Q(\omega)} := \langle\operatorname{Log}(\Q(\omega)^\times \cap \C_-)\rangle_{\Z}$. Then unconditionally
+\[
+  G_q^{\Q(\omega)} = (1-q)\Q(\omega) + q L_{\Q(\omega)},
+  \qquad L_{\Q(\omega)} = \frac{i\pi}{3}\Z \oplus \bigoplus_{\pi \in \mathcal{P}_{\Z[\omega]}} \Z\operatorname{Log}\pi \cong \Z^{(\aleph_0)},
+\]
+where $\mathcal{P}_{\Z[\omega]}$ represents the associate classes of Eisenstein primes in $\C_-$. This sum is direct ($G_q^{\Q(\omega)} \cong \Q^2 \oplus \Z^{(\aleph_0)}$) if and only if $\alq \notin \Q(\omega)^\times\cdot L_{\Q(\omega)}$; in particular, by the Lindemann--Weierstrass theorem \cite{lindemann1882}, the sum is strictly direct for every algebraic rank $q \in \Qbar \setminus \{0,1\}$.
+\end{theorem}
+
+\begin{proof}
+For every $r \in \Q(\omega)^\times \cap \C_-$, $2r \in \C_-$ and $\Phiq(r) + \Phiq(2) - \Phiq(2r) = (1-q)(2-r)$, so $(1-q)r = 2\Phiq(1) - (\Phiq(r)+\Phiq(2)-\Phiq(2r)) \in G_q^{\Q(\omega)}$; negating gives $(1-q)\Q(\omega) \subseteq G_q^{\Q(\omega)}$, and subtracting gives $q L_{\Q(\omega)} \subseteq G_q^{\Q(\omega)}$. Unique factorization in the PID $\Z[\omega]$ with $\operatorname{Log}(\zeta_6) = i\pi/3$ proves $L_{\Q(\omega)} \cong \Z^{(\aleph_0)}$ unconditionally (exponentiating any vanishing integer linear combination forces all exponents to vanish). A nontrivial intersection $(1-q)\Q(\omega) \cap q L_{\Q(\omega)} \neq \{0\}$ is equivalent to $\alq\beta = \ell \in L_{\Q(\omega)}\setminus\{0\}$ for some $\beta \in \Q(\omega)^\times$; for $q \in \Qbar\setminus\{0,1\}$, $\gamma := \alq\beta \in \Qbar^\times$ would have $e^\gamma = e^\ell \in \Q(\omega)^\times \subset \Qbar^\times$, contradicting Lindemann--Weierstrass.
+\end{proof}
+
+\begin{theorem}[Exact $\Z_3$-action on the complexified $j = 0$ elliptic pencil]\label{thm:j0-z3}
+Let $\Lambda \subset \C$ be any $\omega$-invariant lattice ($\omega\Lambda = \Lambda$, so $g_2 = 0$, $j = 0$; e.g., the rhombic boundary lattice $\Lambda_{1/\sqrt{3}} = \frac{2i}{\sqrt{3}}\Z[\omega]$), and let $\Phi_s^{\mathrm{ell}}(u) = (1-s)u - s\zeta(u)$ ($s \in \widehat{\C}$, $\alpha(s) = (1-s)/s$). Define the order-$3$ M\"obius map $\tau_\omega(s) := \frac{\omega s}{1+(\omega-1)s}$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item $\alpha(\tau_\omega(s)) = \omega^2\alpha(s)$, $\tau_\omega^3 = \mathrm{id}$, the fixed points of $\tau_\omega$ are precisely $s = 0$ and $s = 1$, and
+    \begin{equation}\label{eq:j0-z3}
+      \Phi_s^{\mathrm{ell}}(\omega u) = \omega\bigl(1 + (\omega - 1)s\bigr)\,\Phi_{\tau_\omega(s)}^{\mathrm{ell}}(u)
+      \qquad \bigl(s \neq (1-\omega)^{-1},\ u \notin \Lambda\bigr).
+    \end{equation}
+  \item Rotation $T_\omega(u) := \omega u$ conjugates the locally defined elliptic operations and translation fields across the $\Z_3$-orbit: $\omega A_{\tau_\omega(s)}^{\mathrm{ell}}(a,b) = A_s^{\mathrm{ell}}(\omega a,\omega b)$, $\omega M_{\tau_\omega(s)}^{\mathrm{ell}}(a,t) = M_s^{\mathrm{ell}}(\omega a, t)$, and $(T_\omega)_* V_{\tau_\omega(s)}^{\mathrm{ell}} = \omega(1+(\omega-1)s)V_s^{\mathrm{ell}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Re-indexing $\lambda \mapsto \omega\lambda$ in the Weierstrass series gives $\wp(\omega u) = \omega^{-2}\wp(u) = \omega\wp(u)$ and $\zeta(\omega u) = \omega^{-1}\zeta(u) = \omega^2\zeta(u)$. Hence
+\[
+  \Phi_s^{\mathrm{ell}}(\omega u) = \omega(1-s)u - \omega^2 s\zeta(u)
+  = \omega\bigl(1+(\omega-1)s\bigr)\left(\frac{1-s}{1+(\omega-1)s}u - \frac{\omega s}{1+(\omega-1)s}\zeta(u)\right),
+\]
+proving \eqref{eq:j0-z3} with $\alpha(\tau_\omega(s)) = \frac{1-s}{\omega s} = \omega^2\alpha(s)$. Part~(ii) follows immediately by applying $\Phi_s^{\mathrm{ell}}$ and differentiating \eqref{eq:j0-z3}.
+\end{proof}
+
+\begin{theorem}[Exact Kummer descent and $\Zp$-integrality at $s = -3$ (Theorem~F)]\label{thm:s-minus-3}
+Fix $s = -3$, an odd prime $p \neq 3$, and $q \in \Zp$ with $1 - q \in \Zp^\times$ and $p \nmid q$. Under the strict $\Zp$-coordinate change $v := x((1-q)+qx^3)^{-1/3}$, the $s = -3$ differential descends to
+\[
+  \Phi'_{-3,q}(x)\,dx = \frac{dx}{\bigl((1-q)+qx^3\bigr)^{1/3}} = \frac{dv}{1 - qv^3},
+  \qquad \ell_v(v) := \int_0^v \frac{du}{1 - qu^3} = \sum_{k=0}^\infty \frac{q^k}{3k+1}v^{3k+1},
+\]
+splitting over $\Q(\omega, q^{1/3})$ via $\frac{1}{1-u^3} = \frac{1}{3}(\frac{1}{1-u} + \frac{1}{1-\omega u} + \frac{1}{1-\omega^2 u})$. The formal group law $F_v(X,Y) := \ell_v^{-1}(\ell_v(X)+\ell_v(Y))$ is $\Zp$-integral if and only if $p$ splits in $\Z[\omega]$, i.e., $p \equiv 1 \pmod 3$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item If $p \equiv 1 \pmod 3$, then $\ell_v(v) - \frac{q^{(p-1)/3}}{p}\ell_v^{(\sigma)}(v^p) \in \Zp[q][[v]]$ (Frobenius $\sigma(q) = q^p$), so $F_v \in \Zp[[X,Y]]$ has height~$1$ with Frobenius unit root $q^{(p-1)/3} \in \Zp^\times$.
+  \item If $p \equiv 2 \pmod 3$, the coefficient $c_{p,p}$ of $X^p Y^p$ in $F_v(X,Y)$ satisfies $v_p(c_{p,p}) = -1$, so $F_v \notin \Zp[[X,Y]]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $1 - qv^3 = \frac{1-q}{(1-q)+qx^3}$ and $\frac{dv}{dx} = \frac{1-q}{((1-q)+qx^3)^{4/3}}$, dividing yields $\frac{dv}{1-qv^3} = \Phi'_{-3,q}(x)\,dx$. Write $\ell_v(v) = \sum_{m \equiv 1 \pmod 3} \frac{q^{(m-1)/3}}{m}v^m$.
+
+(i) For $p \equiv 1 \pmod 3$, $m \equiv 1 \pmod 3$ satisfies $p \mid m$ iff $m = p(3j+1)$ ($j \ge 0$), in which case $(m-1)/3 = pj + (p-1)/3$. Every $p$-divisible term cancels identically in $\ell_v(v) - \frac{q^{(p-1)/3}}{p}\ell_v^{(\sigma)}(v^p) \in \Zp[q][[v]]$, so Hazewinkel's Functional Equation Lemma \cite[Thm.~10.2.1]{hazewinkel1978} proves $F_v \in \Zp[q][[X,Y]]$ of height~$1$ with unit root $q^{(p-1)/3}$.
+
+(ii) For $p \equiv 2 \pmod 3$, the least $m \equiv 1 \pmod 3$ divisible by $p$ is $m = 2p$, so every coefficient of $\ell_v(v)$ of degree $< 2p$ lies in $\Zp$ while the degree-$2p$ term is $\frac{q^{(2p-1)/3}}{2p}v^{2p}$. If $F_v \in \Zp[[X,Y]]$, equate the $X^p Y^p$ coefficients of $\ell_v(F_v(X,Y)) = \ell_v(X) + \ell_v(Y)$ (zero on the RHS): all terms $\frac{q^k}{3k+1}F_v^{3k+1}$ with $3k+1 < 2p$ have $\Zp$-integral coefficients, whereas at $3k+1 = 2p$ ($F_v = X + Y + O(2)$) the $X^p Y^p$ term is $\frac{q^{(2p-1)/3}}{2p}\binom{2p}{p}$. By Lucas's theorem, $\binom{2p}{p} \equiv \binom{2}{1}\binom{0}{0} = 2 \pmod p$, so $\frac{1}{2p}\binom{2p}{p} \equiv \frac{1}{p} \pmod{\Zp}$ has $p$-adic valuation $-1$, forcing $v_p(c_{p,p}) = -1$, a contradiction.
+\end{proof}
+
+\begin{remark}[Null boundary: Fermat cubic positive-triple exclusion]\label{rem:fermat-null}
+Although Theorem~\ref{thm:s-minus-3} connects $s = -3$ to Eisenstein splitting $p \equiv 1 \pmod 3$, the unit root $q^{(p-1)/3}$ is a Kummer character rather than a Fermat-cubic Jacobi sum; furthermore, on the equal-sum-equal-product curve $Y^2 + sXY + pY = X^3$, the $j = 0$ Fermat-cubic fiber $s^3 = 24p$ misses $\Rpos^3$ completely by AM--GM $(x+y+z)^3 \ge 27xyz > 24xyz$ (certified in \lean{Hyperops.Groups.FermatLink.no\_pos\_triple\_fermat\_fibre}), so there is no Fermat's Last Theorem $n = 3$ crossover.
+\end{remark}
+
+Finally, embedding $\Z[\omega]$ into the maximal discrete arithmetic rings of $\Hbb$ and $\Obb$ yields discrete hypercomplex triadic laws and an explicit discrete Strip-2 associator witness.
+
+\begin{theorem}[Hurwitz quaternions $\Hcal$ and $2T$ Eisenstein subrings]\label{thm:hurwitz}
+In the Hurwitz ring $\Hcal := \{a+b\bi+c\bj+d\bk \in \Hbb : a,b,c,d \in \Z \text{ or } \Z+\frac{1}{2}\}$, the $24$-element unit group $\Hcal^\times \cong 2T \cong \mathrm{SL}_2(\mathbb{F}_3)$ contains $8$ order-$3$ units $\Ucal_3(\Hcal) = \{\frac{-1+\epsilon_1\bi+\epsilon_2\bj+\epsilon_3\bk}{2} : \epsilon_k \in \{\pm 1\}\}$, forming $4$ conjugate Eisenstein subrings aligned with the cube diagonals $\bn_{\boldsymbol{\epsilon}} = (\epsilon_1\bi+\epsilon_2\bj+\epsilon_3\bk)/\sqrt{3}$. Composing $\omega_1 = \frac{-1+\bi+\bj+\bk}{2}$ and $\omega_2 = \frac{-1+\bi-\bj-\bk}{2}$ yields a Gaussian half-inverse $\omega_1\omega_2^2 = -\bj$, $\langle\Ucal_3(\Hcal)\rangle = \Hcal^\times$, and the $\mathrm{SU}(2)$ Berry holonomy (Theorem~\ref{thm:su2-berry}) around any tetrahedral face $(\bn_1,\bn_2,\bn_3)$ (solid angle $\Omega = \pm\pi$) is $H_\Delta = \pm\bn_1 \in S^2$.
+\end{theorem}
+
+\begin{proof}
+Every $\omega_{\boldsymbol{\epsilon}} \in \Ucal_3(\Hcal)$ has $\re = -\frac{1}{2}$ and norm $1$, so $\omega_{\boldsymbol{\epsilon}}^2 + \omega_{\boldsymbol{\epsilon}} + 1 = 0$ and $\omega_{\boldsymbol{\epsilon}}^3 = 1$. Direct multiplication gives $\omega_2^2 = \frac{-1-\bi+\bj+\bk}{2}$ and $\omega_1\omega_2^2 = -\bj$; such products generate $Q_8 = \{\pm 1,\pm\bi,\pm\bj,\pm\bk\}$ and hence all of $2T$. Since $\bn_a\cdot\bn_b = -\frac{1}{3}$ for distinct tetrahedral axes, $1 + \sum \bn_a\cdot\bn_b = 0$ in \eqref{eq:su2-tri-id}, giving $\cos(\Omega/2) = 0$ and $H_\Delta = \pm\bn_1$.
+\end{proof}
+
+\begin{theorem}[Coxeter--Octavian $E_8$ integers $\Ocal_1$ and discrete Strip-2 associator defect]\label{thm:coxeter-e8}
+Applying the transposition $0 \leftrightarrow 1$ to the $7$ associative index quadruples $(0,a,b,c)$ of the Cayley--Dickson octonion basis (correcting Kirmse's non-closed set \cite{coxeter1946,conwaysmith2003}) yields the multiplicatively closed Coxeter--Octavian $E_8$ integer ring $\Ocal_1 \subset \Obb$, whose unit Moufang loop $\Ocal_1^\times$ of order $240$ decomposes into $1$ unit of order~$1$, $1$ of order~$2$, $126$ pure-imaginary units of order~$4$ ($63$ Gaussian subrings, $E_7$ roots), $56$ units of order~$3$ ($\Ucal_3(\Ocal_1)$, forming $28$ conjugate Eisenstein subrings), and $56$ units of order~$6$.\footnote{Exact closure of all $240 \times 240 = 57{,}600$ unit products and order counts are verified by exhaustive exact computation in \texttt{scratch/verify\_cross\_algebra\_eisenstein.py}.} Moreover, the three order-$3$ Eisenstein units
+\[
+  \omega_a := \frac{-1 - e_1 - e_2 - e_3}{2}, \qquad
+  \omega_b := \frac{-1 + e_1 - e_2 - e_3}{2}, \qquad
+  \omega_c := \frac{-1 - e_1 - e_4 - e_5}{2} \in \Ucal_3(\Ocal_1)
+\]
+have nonzero Octavian unit associator $[\omega_c, \omega_b, \omega_a] = -e_6 \in \Ocal_1^\times$, breaking the Strip-2 deformed power law directly on discrete Eisenstein cube roots of unity for every $q \in (0,1]$:
+\begin{align}\label{eq:e8-strip2}
+  &\Phi_q^{\Obb}\bigl(M_q^L(\omega_a, \omega_c\omega_b)\bigr) - \Phi_q^{\Obb}\bigl(M_q^L(M_q^L(\omega_a, \omega_b), \omega_c)\bigr) \nonumber\\
+  &\qquad = -\left((1-q) + q\,\frac{4\pi}{3\sqrt{3}}\right)e_6 \neq 0.
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Because the quadruples $\{0,1,2,3\}$ and $\{0,1,4,5\}$ are fixed by $0 \leftrightarrow 1$, $\omega_a, \omega_b, \omega_c \in \Ucal_3(\Ocal_1)$. Using $1 \in N(\Obb)$, alternating trilinearity, and $\im\omega_b - \im\omega_a = e_1$,
+\begin{align*}
+  [\omega_c,\omega_b,\omega_a]
+  &= \frac{1}{8}[-e_1-e_4-e_5,\, 2e_1,\, -e_1-e_2-e_3] \\
+  &= \frac{1}{4}\bigl([e_4,e_1,e_2] + [e_4,e_1,e_3] + [e_5,e_1,e_2] + [e_5,e_1,e_3]\bigr).
+\end{align*}
+In the Cayley--Dickson table ($(p,q)(r,s) = (pr-\bar{s}q,\,sp+q\bar{r})$), $[e_4,e_1,e_2] = 2e_7$, $[e_4,e_1,e_3] = -2e_6$, $[e_5,e_1,e_2] = -2e_6$, and $[e_5,e_1,e_3] = -2e_7$, whose sum divided by $4$ equals $-e_6$. Since $\omega_a$ has $r = 1$, $\theta = \frac{2\pi}{3}$, and $\sin\theta = \frac{\sqrt{3}}{2}$, $\frac{\theta}{r\sin\theta} = \frac{4\pi}{3\sqrt{3}}$, and Theorem~\ref{thm:oct-strip2} yields \eqref{eq:e8-strip2}.
+\end{proof}

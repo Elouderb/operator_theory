@@ -1,0 +1,135 @@
+\section{Iterated calculus on Boolean circuits, threshold gates, and the Bonami--Beckner M\"obius rank flow}\label{sec:iterated-boolean}
+
+We now apply higher-order iterated differentiation $D^m$, iterated integration $I^m$, and Construction~A's $\Psi^{(m)}_{1,q_0}$ tower to Boolean circuits and the Schaefer fold $F_{n,q}(x)$. For $C : \{0, 1\}^n \to \{0, 1\}$, write $\bar{N}_k(C) := N_k(C)/\binom{n}{k}$, discrete partial derivatives $(\Delta_i C)(x) := C(x^{i\to 1}) - C(x^{i\to 0})$, subcube M\"obius differences $\Delta_S C := (\prod_{i\in S}\Delta_i)C$, and $t$-biased orthonormal Fourier coefficients $\widehat{C}^{(t)}(S) := \E_{x\sim\Bern(t)^{\otimes n}}[C(x)\prod_{i\in S}\frac{x_i - t}{\sqrt{t(1-t)}}]$. Throughout Subsection~\ref{subsec:bonami-beckner}, $\rho \in [-1, 1]$ (extended to $\C$) denotes the Bonami--Beckner noise correlation parameter.
+
+\subsection{Triple \texorpdfstring{$D^m p_C$}{Dm pC} influence law, universal self-dual curvature, and the Shapley--Shubik Hankel sandwich}
+
+\begin{theorem}[Triple $D^m p_C(t)$ identity and universal self-dual 5D curvature invariant; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NUMERICAL}]\label{thm:higher-rm-curvature}
+Let $C : \{0, 1\}^n \to \{0, 1\}$ and $D := \frac{d}{dt}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact triple identity for $D^m p_C(t)$.)} For every $0 \le m \le n$ and $t \in \C$ ($t \notin \{0, 1\}$ in the third equality),
+  \begin{equation}\label{eq:triple-Dm-pC}
+    \begin{aligned}
+      D^m p_C(t) &= m!\sum_{|S|=m} \E[\Delta_S C(x)] = \frac{m!}{(t(1-t))^{m/2}}\sum_{|S|=m}\widehat{C}^{(t)}(S) \\
+      &= \frac{n!}{(n-m)!}\sum_{k=0}^{n-m}\binom{n-m}{k} t^k(1-t)^{n-m-k}\Delta^m \bar{N}_k(C),
+    \end{aligned}
+  \end{equation}
+  where $\Delta^m \bar{N}_k(C) := \sum_{j=0}^m (-1)^{m-j}\binom{m}{j}\bar{N}_{k+j}(C)$. At $m = 1$ for monotone $C$, this recovers Russo--Margulis \cite{margulis1974,russo1981}; at $t = 0$, $D^m p_C(0) = m!\sum_{|S|=m}\Delta_S C(0^n)$.
+  \item \emph{(Critical Fa\`a di Bruno derivatives of $r_C(t)$ at $r_C(t_c) = 1$.)} When $C(0^n) = 0$ ($c_0 = 1$) and $p_C(t_c) = \frac{1}{2}$ ($f_C(t_c) = \frac{3}{2}$), expanding $R_1(\frac{3}{2} + u) = 1 - \frac{u}{\ln 3} - \frac{u^2}{3(\ln 3)^2} - \frac{2\ln 3 + 1}{9(\ln 3)^3}u^3 + O(u^4)$ gives
+  \begin{align*}
+    r_C'(t_c) &= -\frac{1}{\ln 3} D^1 p_C(t_c), \\
+    r_C''(t_c) &= -\frac{1}{\ln 3} D^2 p_C(t_c) - \frac{2}{3(\ln 3)^2}\bigl(D^1 p_C(t_c)\bigr)^2, \\
+    r_C'''(t_c) &= -\frac{1}{\ln 3} D^3 p_C(t_c) - \frac{2}{(\ln 3)^2} D^1 p_C(t_c) D^2 p_C(t_c) \\
+    &\qquad - \frac{2(2\ln 3 + 1)}{3(\ln 3)^3}\bigl(D^1 p_C(t_c)\bigr)^3.
+  \end{align*}
+  \item \emph{(Universal self-dual 5D curvature invariant.)} For \textbf{every} self-dual Boolean circuit $C$ ($C(\mathbf{1} - x) = 1 - C(x)$) with $C(0^n) = 0$ and $I^{(1/2)}(C) \neq 0$, we have $t_c = \frac{1}{2}$, $D^{2j} p_C(\frac{1}{2}) = 0$ for all $j \ge 1$, and
+  \begin{equation}\label{eq:univ-curv}
+    r_C''\!\left(\tfrac{1}{2}\right) = -\frac{2}{3(\ln 3)^2}\bigl(I^{(1/2)}(C)\bigr)^2, \qquad \frac{r_C''(\frac{1}{2})}{(r_C'(\frac{1}{2}))^2} \equiv -\frac{2}{3},
+  \end{equation}
+  an exact rational invariant independent of both $C$ and $n$.
+  For $\Maj_{2k+1}$ ($n = 2k+1$), $D^3 p_{\Maj_n}(\frac{1}{2}) = -4(n-1)I^{(1/2)}(\Maj_n)$ yields
+  \[
+    r_{\Maj_n}'''\!\left(\tfrac{1}{2}\right) \sim \sqrt{\frac{2}{\pi}}\left[\frac{4}{\ln 3} - \frac{4(2\ln 3 + 1)}{3\pi(\ln 3)^3}\right] n^{3/2} > 0.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The multilinear extension $P_C(t_1,\dots,t_n) = \E_{x_i\sim\Bern(t_i)}[C(x)]$ satisfies $\partial_{t_i}^2 P_C \equiv 0$ and $\partial_{t_S} P_C = \E[\Delta_S C]$, so $D^m p_C(t) = (\sum \partial_{t_i})^m P_C(t,\dots,t) = m!\sum_{|S|=m}\E[\Delta_S C]$. Inducting on $m$ via $k\binom{n}{k} = n\binom{n-1}{k-1}$ yields the Bernstein difference sum, and Fubini on $\E_{x_i}[\phi_i^{(t)}(x_i)g(x_i)] = \sqrt{t(1-t)}\Delta_i g$ gives $\widehat{C}^{(t)}(S) = (t(1-t))^{|S|/2}\E[\Delta_S C]$, proving \eqref{eq:triple-Dm-pC}.
+
+(ii)--(iii) Direct Taylor expansion of $R_1(\frac{3}{2}+u) = 1 - \frac{u}{\ln 3 + \ln(1+\frac{2}{3}u) - u}$ and Fa\`a di Bruno give the critical derivatives. Self-duality forces $p_C(1-t) + p_C(t) \equiv 1$, killing $D^{2j} p_C(\frac{1}{2})$ for all $j \ge 1$ and yielding \eqref{eq:univ-curv} identically (verified symbolically across $\Maj_{3,5,7,9}$, iterated $\Maj_9$, and asymmetric weighted self-dual games, and to $10^{-50}$ against 64-point Cauchy integrals on non-self-dual $\AND_3, \OR_3$).
+\end{proof}
+
+\begin{theorem}[Shapley--Shubik Beta-moment tower and $s = -1$ Hausdorff Hankel PSD sandwich; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]\label{thm:shapley-hankel}
+For any $C : \{0, 1\}^n \to \{0, 1\}$ and $m \ge 1$, let $I^m[p_C](1) := \frac{1}{(m-1)!}\int_0^1 (1-t)^{m-1} p_C(t)\,dt$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Beta-moment tower and Shapley--Shubik conservation; \ep{CITED} \cite{shapleyshubik1954}.)}
+  \begin{equation}\label{eq:Im-pC}
+    I^m[p_C](1) = \frac{n!}{(n+m)!}\sum_{k=0}^n \binom{n-k+m-1}{m-1}\bar{N}_k(C),
+  \end{equation}
+  with $\lim_{m\to\infty} m!\,I^m[p_C](1) = C(0^n)$, and $(I^1[p_C](1), \dots, I^{n+1}[p_C](1))$ determines $\{N_k(C)\}$ bijectively. For monotone $C$ with $C(0^n) = 0, C(1^n) = 1$, $I^1[\Inf_i^{(\cdot)}(C)](1) = \phi_i^{\mathrm{SS}}(C)$ is the exact Shapley--Shubik power index \cite{shapleyshubik1954} ($\sum_i \phi_i^{\mathrm{SS}} = 1$), and for every $m \ge 2$,
+  \[
+    \sum_{i=1}^n I^m\bigl[\Inf_i^{(\cdot)}(C)\bigr](1) = I^{m-1}[p_C](1).
+  \]
+  Explicitly,
+  \begin{align*}
+    I^m[p_{\AND_n}](1) &= \frac{n!}{(n+m)!}, \qquad I^m[p_{\OR_n}](1) = \frac{n}{m!(n+m)}, \\
+    I^1[p_{\Imp_n}](1) &= 2^{-(n+1)}\sum_{j=1}^{n+1}\frac{2^j}{j}, \\
+    I^m[p_{\Maj_{2k+1}}](1) &= \frac{(2k+1)!}{(2k+1+m)!}\binom{k+m}{m}, \\
+    I^m[p_{\Parity_n}](1) &= \frac{1}{2m!} - \frac{1}{2^{m+1}(m-1)!}\sum_{r=0}^{m-1}\binom{m-1}{r}\frac{1+(-1)^{n+r}}{n+r+1}.
+  \end{align*}
+  \item \emph{(Universal Markov--Hausdorff Hilbert sandwich vs.\ direct Box--Cox \ep{NULL} failure.)} Putting $\mu_r(C) := r!\,I^{r+1}[p_C](1) = \int_0^1 u^r p_C(1-u)\,du$, the measure $p_C(1-u)\,du$ places $(\mu_0(C), \dots, \mu_d(C))$ unconditionally inside the $s = -1$ truncated Hausdorff Hankel PSD cone \cite{kreinnudelman1977,louderback-paper10} for every Boolean function $C$, obeying the exact Hilbert-matrix sandwich
+  \begin{equation}\label{eq:hilbert-sandwich}
+    \mathbf{0} \;\preceq\; H_0^{(r)}(C) := \bigl(\mu_{i+j}(C)\bigr)_{0 \le i,j \le r} \;\preceq\; \Hcal_r := \left(\frac{1}{i+j+1}\right)_{0 \le i,j \le r} \qquad (\forall r \ge 0),
+  \end{equation}
+  with $\Hcal_r - H_0^{(r)}(C) = H_0^{(r)}(\neg C) \succeq 0$. By contrast, $p_C(t)$ itself fails direct Box--Cox PSD membership generically: $p_{\OR_2}(t) = 1 - (t-1)^2$ has $(m_0, m_1, m_2) = (1, 0, -1)$ and $\det H_0 = -1 < 0$ \ep{NULL}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Integrating $t^k(1-t)^{n-k+m-1}$ yields $\Bfun(k+1, n-k+m)$ and proves \eqref{eq:Im-pC}; integrating $\Inf_i^{(t)}(C)$ on $[0, 1]$ gives the permutation average $\phi_i^{\mathrm{SS}}(C)$, and integration by parts on $(1-t)^{m-1}p_C'(t)$ yields $\sum_i I^m[\Inf_i](1) = I^{m-1}[p_C](1)$ when $p_C(0) = 0$. The canonical closed forms follow from the hockey-stick identity and $u = 1 - t$ substitution. (ii) For every $v \in \R^{r+1}$, $v^\top H_0^{(r)}(C) v = \int_0^1 (\sum v_i u^i)^2 p_C(1-u)\,du \ge 0$ and $0 \le p_C(1-u) \le 1$ proves \eqref{eq:hilbert-sandwich}; direct calculation on $p_{\OR_2}$ yields $\det H_0 = -1$.
+\end{proof}
+
+\subsection{Threshold gates from \texorpdfstring{$\partial_q^m F_{n,q}$}{dm/dqm F(n,q)}, Stirling--M\"obius duality, and the Bonami--Beckner M\"obius rank flow}\label{subsec:bonami-beckner}
+
+\begin{theorem}[Boolean threshold gates from iterated $q$-derivatives of $F_{n,q}(x)$; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{thm:schaefer-threshold}
+For every $n \ge 1$ and $0 \le m \le n - 1$, the Schaefer fold $F_{n,q}(x) = \sum_{k=1}^n q^{k-1}e_k(x)$ obeys $\partial_q^m F_{n,q}(x) = m!\sum_{k=m+1}^n \binom{k-1}{m} q^{k-1-m} e_k(x)$, specializing on $\{0, 1\}^n$ ($w = |x|$) to:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{At $q = 0$:} $\partial_q^m F_{n,q}(x)|_{q=0} = m!\,e_{m+1}(x) = m!\binom{w}{m+1}$ (spanning all symmetric Boolean functions);
+  \item \emph{At $q = -1$ (exact threshold-gate generating function):}
+  \begin{equation}\label{eq:threshold-gen}
+    \frac{1}{m!}\partial_q^m F_{n,q}(x)\Big|_{q=-1} \equiv \Thr_{m+1}^n(x) := \ind[|x| \ge m + 1] \qquad (\forall x \in \{0, 1\}^n),
+  \end{equation}
+  recovering $\OR_n$ ($m=0$), $\AND_n$ ($m=n-1$), and exact $\Maj_{2k+1}(x) \equiv \frac{1}{k!}\partial_q^k F_{2k+1,q}(x)|_{q=-1}$;
+  \item \emph{At $q = -2$:} $\frac{1}{m!}\partial_q^m F_{n,q}(x)|_{q=-2} = 2^{-(m+1)}\bigl[1 - (-1)^w \sum_{r=0}^m (-2)^r \binom{w}{r}\bigr]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On $\{0, 1\}^n$ with $w = |x|$, $F_{n,q}(x) = \frac{(1+q)^w - 1}{q} = \sum_{m=0}^{w-1}(1+q)^m = \sum_{m=0}^{n-1}\ind[w \ge m+1](1+q)^m$; extracting $m![(1+q)^m]$ proves \eqref{eq:threshold-gen} in one line. Setting $q = -2 + \delta$ and extracting $[\delta^m]$ from $(1 - (-1)^w(1-\delta)^w)/(2-\delta)$ proves (iii).
+\end{proof}
+
+\begin{theorem}[Stirling-1 $\leftrightarrow$ Boolean-lattice M\"obius duality in $\Psi^{(m)}_{1,q_0}$; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{thm:stirling-mobius}
+For every $q_0 \in [0, 1)$ ($\rho_0 := \frac{q_0}{1-q_0}$) and every $C : \{0, 1\}^n \to \{0, 1\}$, $p_C(t) = C(0^n) + \sum_{m=0}^{n-1} \beta_m(q_0; p_C)\Psi^{(m)}_{1,q_0}(t)$ with
+\begin{equation}\label{eq:stirling-mobius}
+  \beta_m(q_0; p_C) = \frac{1}{(1-q_0)^m}\sum_{k=m+1}^n (-1)^{k-1-m} k|s(k, k-m)|\rho_0^{k-1-m}\sum_{|S|=k} \Delta_S C(0^n).
+\end{equation}
+In particular, for all $q_0 \in (0, 1)$, $\beta_m(q_0; p_C)$ has zero cancellation and strict sign alternation: $(-1)^m$ for $\OR_n$ and $\Parity_n$, and $(-1)^{k+m}$ for $\Maj_{2k+1}$:
+\[
+  \beta_m(q_0; p_{\Maj_{2k+1}}) = \frac{(-1)^{k+m}}{(1-q_0)^m}\sum_{r=r_0}^{2k+1} r\binom{2k+1}{r}\binom{r-1}{k}|s(r, r-m)|\rho_0^{r-1-m},
+\]
+where $r_0 := \max(k, m) + 1$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:higher-rm-curvature}(i), $[t^k]p_C(t) = \sum_{|S|=k}\Delta_S C(0^n)$; substituting into Paper~10's unsigned Stirling-1 inversion \cite{louderback-paper10} proves \eqref{eq:stirling-mobius}. For $\Maj_{2k+1}$, $[t^r]p_{\Maj_{2k+1}} = (-1)^{r-k-1}\binom{2k+1}{r}\binom{r-1}{k}$, whose sign combines with $(-1)^{r-1-m}$ to yield $(-1)^{k+m}$ independently of $r$.
+\end{proof}
+
+We now state our flagship theorem on Boolean noise dynamics: the Bonami--Beckner noise semigroup $(T_\rho f)(x) := \E_{x' \sim N_\rho(x)}[f(x')]$ acts on the $s = -1$ Schaefer family as an exact 1-parameter M\"obius group flow on the hyperoperation rank $q$.
+
+\begin{theorem}[Flagship: exact Bonami--Beckner M\"obius rank flow on $s = -1$; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{thm:bonami-beckner-flow}
+Let $n \ge 1$ and $(q, \rho) \in \C^2$ with $\Lambda(\rho, q) := 1 + \frac{q(1-\rho)}{2} \neq 0$, and define the noise-renormalized M\"obius rank
+\begin{equation}\label{eq:bb-mobius}
+  \tilde{q}(\rho, q) := \frac{2\rho q}{2 + q(1 - \rho)} = \frac{\rho q}{\Lambda(\rho, q)}.
+\end{equation}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact closure under $T_\rho$.)} Identically on $\{0, 1\}^n$ (and as multilinear polynomials),
+  \begin{equation}\label{eq:bb-closure}
+    T_\rho\bigl[F_{n,q}\bigr](x) = \frac{\Lambda(\rho, q)^n - 1}{q} + \rho\,\Lambda(\rho, q)^{n-1} F_{n, \tilde{q}(\rho, q)}(x).
+  \end{equation}
+  \item \emph{(Semigroup law, Cayley linearization, and logistic heat-flow ODE.)} We have $\tilde{q}(\rho_1, \tilde{q}(\rho_2, q)) \equiv \tilde{q}(\rho_1\rho_2, q)$. Under the Schaefer Cayley coordinate $\xi(q) := \frac{q}{2+q} \in \C\Pbb^1$, the flow linearizes to $\xi(\tilde{q}(\rho, q)) \equiv \rho\,\xi(q)$. Setting $\rho = e^{-\tau}$ ($\tau \ge 0$), $\tilde{q}(\tau) := \tilde{q}(e^{-\tau}, q)$ solves the exact autonomous logistic heat-flow ODE
+  \begin{equation}\label{eq:bb-ode}
+    \frac{d\tilde{q}}{d\tau} = -\frac{\tilde{q}(\tilde{q} + 2)}{2}.
+  \end{equation}
+  \item \emph{(Phase portrait, fixed points, $\OR$ decay, $\AND$ collapse, and bit-flip duality.)} The exact fixed points of \eqref{eq:bb-ode} are $q = 0$ (addition, globally attracting as $\tau \to +\infty$) and $q = -2$ ($\Parity_n$, repelling: $T_\rho[\Parity_n] = \frac{1-\rho^n}{2} + \rho^n\Parity_n$). Under noise $\rho \in [0, 1]$, $\OR_n$ ($q = -1$) flows smoothly toward addition via $\tilde{q}(\rho, -1) = -\frac{2\rho}{1+\rho} \in [-1, 0]$. For $q < -2$, the finite-noise pole $\rho_* = 1 + 2/q \in (0, 1)$ collapses $T_{\rho_*}[F_{n,q}](x) = -q^{-1} + q^{n-1}\rho_*^n \AND_n(x)$ onto pure $\AND_n$. At $\rho = -1$ (bit-flip), $\tilde{q}(-1, q) = -\frac{q}{1+q}$ is an exact M\"obius involution.
+  \item \emph{(Spectral-center flow and noise stability.)} Under $T_\rho$, the Fourier spectral center $\pspec(q) = \frac{\xi(q)^2}{1+\xi(q)^2}$ and noise stability $\Stab_\rho(F_{n,q}) := \E[F_{n,q}\cdot T_\rho F_{n,q}]$ obey
+  \begin{align*}
+    \pspec\bigl(\tilde{q}(\rho, q)\bigr) &= \frac{\rho^2 \pspec(q)}{(1 - \pspec(q)) + \rho^2 \pspec(q)}, \\
+    \Stab_\rho(F_{n,q}) &= \left(\frac{(1+q/2)^n - 1}{q}\right)^2 + \frac{((1+q/2)^2 + \rho(q/2)^2)^n - (1+q/2)^{2n}}{q^2}.
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Conditional independence gives $T_\rho[1 + qx_i] = 1 + q(\frac{1-\rho}{2} + \rho x_i) = \Lambda(\rho, q)(1 + \tilde{q}x_i)$; taking the product over $i = 1, \dots, n$, subtracting $1$, and dividing by $q$ (using $\Lambda\tilde{q} = \rho q$) proves \eqref{eq:bb-closure}. (ii) Direct substitution gives $\xi(\tilde{q}) = \frac{2\rho q}{2(2+q(1-\rho)) + 2\rho q} = \rho\xi(q)$, yielding the semigroup law immediately; differentiating $\xi(\tilde{q}(\tau)) = e^{-\tau}\xi(q)$ with $\xi'(u) = \frac{2}{(2+u)^2}$ proves \eqref{eq:bb-ode}. Parts~(iii)--(iv) follow by direct specialization and Parseval's identity on \eqref{eq:schaefer-fourier} (every identity verified symbolically in \texttt{verify\_\allowbreak iterated\_\allowbreak combinatorics\_\allowbreak boolean\_\allowbreak 5d.py}).
+\end{proof}

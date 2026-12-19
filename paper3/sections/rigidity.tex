@@ -1,12 +1,92 @@
 \section{What the locus does not determine}\label{sec:rigidity}
-% Source inventory for this section (kept from the phase-1 stub): stationary_rigidity.md,
-% esp. Sec. 3.2 (Thm. 3.3 and Rem. 3.3', 3.4), Sec. 4 (Cor. 4.5), Sec. 5 (the honest
-% verdict) and Sec. 6 (Thm. 6.1, Thm. 6.2, Thm. 6.2'). This section is a LIMITATION.
+% Source inventory for this section: stationary_rigidity.md Secs. 1-3, Sec. 5 and Sec. 6
+% (Thms. 1.1, 1.5, 2.1, Lem. 2.3, Thm. 2.4, Thm. 3.3, Thm. 6.2'). This section is a LIMITATION.
 
 Theorem~\ref{thm:pencil1} says that for a pencil $\Zt = \Agr(A)$ holds automatically. Read
 in the other direction: the hypothesis ``the stationary set is exactly $\lociA$, for every
-$t$'' --- call it (R) --- carries no information about a family already known to be a pencil,
-and one may ask whether it can detect pencil-ness. It cannot, and the failure is explicit.
+$t\in(0,1)$'' --- call it (R) --- carries no information about a family already known to be a
+pencil, and one may ask whether it can detect pencil-ness. It cannot, and the failure is
+explicit.
+
+\subsection{The Cauchy-defect criterion}
+
+Consider a \emph{path} $(\Phi_t)_{t\in[0,1]}$ of $C^2$ strictly increasing generators on
+$\Rpos$, $C^1$ in $t$ for each $x$ with $u_t := \partial_t\Phi_t \in C^2(\Rpos)$ and
+$\partial_t\Phi_t' = u_t'$, such that $\Phi_0 = \mathrm{id}$, $\Phi_1 = \ln$, and
+$\Phi_t(\Rpos) = \R$ for every $t\in(0,1]$ (while $\Phi_0(\Rpos) = \Rpos$). Writing
+$A_t(a,b) := \Phi_t^{-1}(\Phi_t(a)+\Phi_t(b))$, the $C^1$ implicit function theorem (exactly
+as for \eqref{eq:V}) gives
+\[
+  \partial_t A_t(a,b) = \frac{u_t(a)+u_t(b)-u_t(y)}{\Phi_t'(y)},
+  \qquad y := A_t(a,b),
+\]
+for every $t\in(0,1)$. Preservation of $\lociA$ by $A_t$ is equivalent to the linear
+functional equation
+\begin{equation*}
+  \Phi(a) + \Phi\Bigl(\frac{a}{a-1}\Bigr) = \Phi\Bigl(\frac{a^2}{a-1}\Bigr)
+  \qquad (a > 1) \tag{F1}
+\end{equation*}
+for $\Phi = \Phi_t$; differentiating in $t$ shows that $u_t$ also satisfies (F1), so
+$\lociA \subseteq \Zt := \{\partial_tA_t = 0\}$ holds automatically for every
+$\lociA$-preserving path. The reverse inclusion is governed by the following criterion.
+
+% Source: stationary_rigidity.md Thms. 1.5, 2.1, Lem. 2.3 and Thm. 2.4.
+\begin{lemma}[Cauchy-defect reduction and exactness criterion]\label{lem:rigidity-crit}
+Let $(\Phi_t)_{t\in[0,1]}$ be an $\lociA$-preserving path as above. Fix $t\in(0,1)$ and set
+$w_t := u_t\circ\Phi_t^{-1} : \R\to\R$, $F_t(s,\sigma) := w_t(s)+w_t(\sigma)-w_t(s+\sigma)$,
+$\omega_t := u_t'/\Phi_t'$, and $\mathcal{W}_t := u_t'\Phi_t'' - u_t''\Phi_t'$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item For all $(a,b)\in\Rpos^2$,
+  $\partial_t A_t(a,b) = F_t\bigl(\Phi_t(a),\Phi_t(b)\bigr)/\Phi_t'(A_t(a,b))$, so
+  $\Zt = (\Phi_t\times\Phi_t)^{-1}\bigl(\{F_t = 0\}\bigr)$; moreover
+  $w_t''\bigl(\Phi_t(x)\bigr) = -\mathcal{W}_t(x)/\bigl(\Phi_t'(x)\bigr)^3$.
+\item Suppose $\mathcal{W}_t > 0$ on $\Rpos$ (so $w_t$ is strictly concave), $w_t(0) < 0$, and
+  $\Phi_t(1) > 0$. Writing
+  $\kappa_+ := \lim_{s\to+\infty}w_t'(s) = \lim_{x\to\infty}\omega_t(x) \in [-\infty,\infty)$
+  and $\kappa_- := \lim_{s\to-\infty}w_t'(s) = \lim_{x\to0^+}\omega_t(x) \in (-\infty,\infty]$,
+  one has $\Zt = \lociA$ if and only if
+  \begin{align*}
+    \textup{(E}\infty\textup{)}\qquad & u_t(1) = \kappa_+\,\Phi_t(1), \\
+    \textup{(E0)}\qquad & \kappa_- < \infty \ \text{ and }\
+    \lim_{x\to0^+}\bigl[u_t(x) - \kappa_-\Phi_t(x)\bigr] \le 0 .
+  \end{align*}
+\item If $\Phi$ is a $C^1$ solution of \textup{(F1)} on $(1,\infty)$, continuous at $1$, with
+  $\lim_{x\to\infty}\Phi'(x) = \lambda \in \R$, then $\Phi(1) = \lambda$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Setting $s := \Phi_t(a)$ and $\sigma := \Phi_t(b)$ gives $A_t(a,b) = \Phi_t^{-1}(s+\sigma)$
+and $u_t = w_t\circ\Phi_t$, so $u_t(a)+u_t(b)-u_t(A_t(a,b)) = F_t(s,\sigma)$. Differentiating
+$w_t' = \omega_t\circ\Phi_t^{-1}$ yields
+$w_t''(\Phi_t(x)) = \omega_t'(x)/\Phi_t'(x) = -\mathcal{W}_t(x)/(\Phi_t'(x))^3$.
+
+(2) Put $E_\pm(\sigma) := w_t(\sigma) - \kappa_\pm\sigma$ (with the convention
+$E_+\equiv+\infty$ on $\sigma>0$ if $\kappa_+=-\infty$, and $E_-\equiv+\infty$ on $\sigma<0$
+if $\kappa_-=+\infty$). Since $\kappa_+ < w_t' < \kappa_-$ everywhere, $E_+$ is strictly
+increasing and $E_-$ is strictly decreasing on $\R$, with $E_\pm(0) = w_t(0) < 0$. For fixed
+$\sigma>0$, $h(s) := F_t(s,\sigma)$ satisfies $h'(s) = w_t'(s)-w_t'(s+\sigma) > 0$, and by the
+mean value theorem $w_t(s+\sigma)-w_t(s) = \sigma\,w_t'(\xi_s)$ with $\xi_s\to\pm\infty$ as
+$s\to\pm\infty$, so $h(s)\to E_\pm(\sigma)$ as $s\to\pm\infty$. Because
+$E_-(\sigma) < E_-(0) < 0$, $h$ has a (unique) zero iff $E_+(\sigma) > 0$. Symmetrically, for
+$\sigma < 0$, $h$ decreases strictly from $E_-(\sigma)$ to $E_+(\sigma) < E_+(0) < 0$ and has
+a (unique) zero iff $E_-(\sigma) > 0$; for $\sigma = 0$, $F_t(s,0) = w_t(0) \neq 0$.
+
+Now $\Gamma_t := (\Phi_t\times\Phi_t)(\lociA) = \{(\Phi_t(b/(b-1)),\Phi_t(b)) : b>1\}$ is a
+graph over $\sigma\in(\Phi_t(1),\infty)$ contained in $\{F_t=0\}$. As $\Phi_t(1)>0$, each
+slice $\sigma>\Phi_t(1)$ has at most one zero, which must be the $\Gamma_t$ point, so
+$E_+(\sigma) > 0$ on $(\Phi_t(1),\infty)$. Therefore $\{F_t=0\} = \Gamma_t$ iff
+$E_+(\sigma) \le 0$ for all $\sigma\in(0,\Phi_t(1)]$ (equivalently $E_+(\Phi_t(1)) = 0$, i.e.\
+$u_t(1) = \kappa_+\Phi_t(1)$) and $E_-(\sigma)\le 0$ for all $\sigma < 0$ (equivalently
+$\kappa_- < \infty$ and $\lim_{\sigma\to-\infty}E_-(\sigma)\le 0$, i.e.\
+$\lim_{x\to0^+}[u_t(x)-\kappa_-\Phi_t(x)]\le 0$).
+
+(3) For $a>1$ set $b := a/(a-1)$, so $ab = b+a$. Then (F1) reads
+$\Phi(a) = \Phi(b+a)-\Phi(b) = a\,\Phi'(\xi_a)$ for some $\xi_a\in(b,b+a)$. Letting $a\to1^+$
+sends $b\to\infty$ and hence $\xi_a\to\infty$, giving $\Phi(1) = \lim_{a\to1^+}\Phi(a) = \lambda$.
+\end{proof}
+
+\subsection{Non-pencil counterexamples}
 
 % Source: stationary_rigidity.md Thm. 3.3 (with its constants).
 \begin{theorem}[The locus data do not force the pencil]\label{thm:rigidity-false}
@@ -28,41 +108,93 @@ Hence (R) does not imply $\Phi_t \in \operatorname{span}\{x,\ln x\}$, and does n
 $A_t$ is Construction A under any reparametrisation.
 \end{theorem}
 
-The construction, not merely the conclusion, carries the point. The family is Construction A
-plus a compactly supported bump, weighted so that the perturbation vanishes at both ends.
-Since $\Theta$ vanishes on an interval and no non-zero element of
-$\operatorname{span}\{x,\ln x\}$ does, $\Phi_t$ is not a pencil; since $\Theta$ vanishes near
-$0$ and on $[1,\infty)$, the two end conditions that make the stationary set exact hold on
-the nose, the pulled-back end functions being
+\begin{proof}
+Fix $t\in(0,1)$ and write $\Phi_q(x) := (1-t)x+t\ln x$, $u(x) := \ln x - x$,
+$\lambda := \lambda(t)$, and $\mu := \lambda'(t) = \varepsilon(1-2t)$, so
+$|\lambda|\le\varepsilon/4$ and $|\mu|\le\varepsilon$. All of $\Theta,\Theta',\Theta''$ vanish
+outside $K := [0.2,0.8]$.
+
+\emph{Generator, loci, and non-pencil.} Off $K$, $\Phi_t' = (1-t)+t/x > 0$; on $K$,
+$(1-t)+t/x \ge (1-t)+t/0.8 > 1$ while $|\lambda\Theta'| \le \tfrac{\varepsilon}{4}\|\Theta'\|_\infty < \tfrac14$,
+so $\Phi_t' > 0$ on $\Rpos$. Since $\Theta\equiv 0$ near $0$ and $\infty$, $\Phi_t(\Rpos)=\R$
+for $t\in(0,1]$, while $\Phi_0=\mathrm{id}$ and $\Phi_1=\ln$. On $\lociA$ one has
+$a,b,ab > 1$, and on $\lociB\setminus\{b=1\}$ one likewise has $a,ab > 1$ (while $M_t(a,1)=a$
+for every generator); since $\Theta\equiv 0$ on $[1,\infty)$, $A_t$ preserves $\lociA$ and
+$M_t$ preserves $\lociB$ for every $t$. Because $\Theta\not\equiv0$ vanishes on $(1,\infty)$
+while no non-zero element of $\operatorname{span}\{x,\ln x\}$ does,
+$\Phi_t\notin\operatorname{span}\{x,\ln x\}$ for $t\in(0,1)$.
+
+\emph{Strict concavity.} Expanding $\mathcal{W}_t = u_t'\Phi_t'' - u_t''\Phi_t'$ with
+$\Phi_t = \Phi_q + \lambda\Theta$ and $u_t = u + \mu\Theta$ (the $\lambda\mu$ terms cancel
+identically) yields
+\[
+  \mathcal{W}_t = \frac{1}{x^2} + \lambda\bigl(u'\Theta'' - u''\Theta'\bigr)
+  + \mu\bigl(\Theta'\Phi_q'' - \Theta''\Phi_q'\bigr) .
+\]
+Off $K$ this equals $x^{-2} > 0$. On $K = [0.2,0.8]$, $x^{-2} \ge 25/16$, while
+$|u'| = |1/x-1| \le 4$, $|u''| = x^{-2} \le 25$, $\Phi_q' = (1-t)+t/x \le 5$, and
+$|\Phi_q''| = t/x^2 \le 25$; hence the perturbation has magnitude at most
+\[
+  \frac{\varepsilon}{4}\bigl(4\|\Theta''\|_\infty + 25\|\Theta'\|_\infty\bigr)
+  + \varepsilon\bigl(25\|\Theta'\|_\infty + 5\|\Theta''\|_\infty\bigr)
+  = \varepsilon\Bigl(6\|\Theta''\|_\infty + \frac{125}{4}\|\Theta'\|_\infty\Bigr)
+  < \frac{25}{16},
+\]
+so $\mathcal{W}_t > 0$ on all of $\Rpos$.
+
+\emph{Sign of $w_t(0)$ and the two end conditions.} Since $\Theta$ vanishes at $0.2$ and
+$0.8$, every $x\in K$ is within distance $0.3$ of an endpoint, so
+$|\Theta(x)| \le 0.3\|\Theta'\|_\infty$ and
+$u_t(x) = \ln x - x + \mu\Theta(x) \le -1 + 0.3\,\varepsilon\|\Theta'\|_\infty < -0.7 < 0$ on
+all of $\Rpos$; in particular $w_t(0) < 0$. Because $\Theta\equiv 0$ on $[1,\infty)$, we have
+$\Phi_t(1) = 1-t > 0$, $u_t(1) = -1$, and
+$\kappa_+ = \lim_{x\to\infty}(1/x-1)/((1-t)+t/x) = -1/(1-t)$, so
+$\kappa_+\Phi_t(1) = -1 = u_t(1)$, verifying (E$\infty$). Because $\Theta\equiv 0$ on
+$(0,0.2]$, we have $\kappa_- = \lim_{x\to0^+}(1/x-1)/((1-t)+t/x) = 1/t < \infty$, and with
+$\mu - \lambda/t = \varepsilon(1-2t) - \varepsilon(1-t) = -\varepsilon t < 0$,
+\[
+  u_t(x) - \kappa_-\Phi_t(x) = -\frac{x}{t} - \varepsilon t\,\Theta(x) \le -\frac{x}{t} < 0,
+\]
+whose limit as $x\to0^+$ is $0 \le 0$, verifying (E0). Lemma~\ref{lem:rigidity-crit}(2) now
+gives $\Zt = \lociA$.
+\end{proof}
+
+The pulled-back end functions of this family are
 $G_+(x) = \frac{\ln x}{1-t}+\varepsilon(1-t)\Theta(x)$ and
-$G_-(x) = -\frac{x}{t}-\varepsilon t\,\Theta(x)$. The bound on $\varepsilon$ keeps the
-Wronskian $u_t'\Phi_t''-u_t''\Phi_t'$ positive, with three orders of magnitude to spare in
-both end conditions, so no slice can be pushed back across zero. The same end conditions
-govern both strips, so the family is a counterexample on strip 2 simultaneously.
+$G_-(x) = -\frac{x}{t}-\varepsilon t\,\Theta(x)$, so no slice can be pushed back across zero.
+On the second strip, the velocity numerator pulls back to the homogeneity defect
+$b\,w_t(s)-w_t(bs)$, which under strict concavity reduces to the very same end conditions
+(E$\infty$) and (E0); hence the same family is simultaneously a counterexample on strip 2.
 
 % Source: stationary_rigidity.md Thm. 6.2' (which closes that file's open point (O1));
 % Thm. 6.2 is the same statement on [1,infty)^2.
 \begin{theorem}[The counterexample need not be a bump]\label{thm:rigidity-B}
-Fix a locus-preserving perturbation $\Theta(x) = D(1-2/x)$ with
-$D \in C^\infty(\overline{\mathbb D})$, so that $\Theta$ is real-analytic on $(1,\infty)$,
-is $C^\infty$ on $[1,\infty)$, and satisfies $|\Theta'| \le C_1x^{-2}$,
-$|\Theta''| \le C_2x^{-3}$ there with $C_1, C_2$ finite. Let $\Psi \in C^\infty(\R)$ be a
-Whitney--Seeley extension of $\Theta|_{[1,\infty)}$ with all derivatives bounded, let
-$\chi \in C^\infty$ vanish on $(-\infty,\tfrac12]$ and equal $1$ on $[\tfrac34,\infty)$, and put
+Let $\mathbb{D} := \{z\in\C : |z|<1\}$, and fix a non-zero $\lociA$-preserving perturbation
+$\Theta(x) := D(1-2/x)$ on $[1,\infty)$ with $D$ holomorphic on $\mathbb{D}$ and $C^\infty$ on
+$\overline{\mathbb{D}}$ \textup{(}such $D$ exist by the half-plane analytic counterexample
+construction of \cite{louderback2026a}\textup{)}. Then $\Theta$ is real-analytic on
+$(1,\infty)$, is $C^\infty$ on $[1,\infty)$, and satisfies $|\Theta'(x)| \le C_1 x^{-2}$ and
+$|\Theta''(x)| \le C_2 x^{-3}$ on $[1,\infty)$ with
+$C_1 := 2\|D'\|_{\overline{\mathbb{D}}}$ and
+$C_2 := 4\|D''\|_{\overline{\mathbb{D}}}+4\|D'\|_{\overline{\mathbb{D}}}$. Let
+$\Psi \in C^\infty(\R)$ be a Whitney--Seeley extension of $\Theta|_{[1,\infty)}$, let
+$\chi \in C^\infty(\R)$ vanish on $(-\infty,\tfrac12]$ and equal $1$ on $[\tfrac34,\infty)$,
+and put
 \[
   \Theta_\star := \chi\cdot\Psi, \qquad\text{so}\qquad \Theta_\star \equiv 0
-  \text{ on } (0,\tfrac12], \qquad \Theta_\star|_{[1,\infty)} = \Theta ,
+  \text{ on } (0,\tfrac12], \qquad \Theta_\star|_{[1,\infty)} = \Theta .
 \]
-the additive constant being normalised to $0$. Write $M_j := \|\Theta_\star^{(j)}\|_\infty$,
-which are finite, and fix
+Write $M_j := \|\Theta_\star^{(j)}\|_\infty$ ($j=0,1,2$), which are finite and strictly
+positive, and fix
 \[
   0 < \varepsilon < \varepsilon_\star := \min\Bigl\{\frac{1}{M_0},\
-  \bigl(\tfrac94M_2+5M_1\bigr)^{-1},\ \frac{4}{5(C_1+C_2)}\Bigr\} .
+  \bigl(\tfrac94 M_2 + 5 M_1\bigr)^{-1},\ \frac{4}{5(C_1+C_2)}\Bigr\} .
 \]
 Then the family
 $\Phi_t(x) := (1-t)x+t\ln x+\lambda(t)\Theta_\star(x)$ with $\lambda(t) = \varepsilon\,t(1-t)$,
-now defined for every $t \in [0,1]$, consists of strictly increasing generators onto $\R$ with
-$\Phi_0 = \mathrm{id}$ and $\Phi_1 = \ln$, is real-analytic on $(1,\infty)$, satisfies
+defined for every $t \in [0,1]$, consists of strictly increasing $C^\infty$ generators on
+$\Rpos$ --- onto $\R$ for $t \in (0,1]$, while $\Phi_0 = \mathrm{id}$ has image $\Rpos$ ---
+with $\Phi_0 = \mathrm{id}$ and $\Phi_1 = \ln$, is real-analytic on $(1,\infty)$, satisfies
 $\Theta_\star \notin \operatorname{span}\{x,\ln x\}$ --- so $\Phi_t$ is not a pencil --- and
 \[
   \Zt = \lociA \quad\text{exactly, for every } t \in (0,1) ,
@@ -70,15 +202,59 @@ $\Theta_\star \notin \operatorname{span}\{x,\ln x\}$ --- so $\Phi_t$ is not a pe
 on all of $\Rpos^2$.
 \end{theorem}
 
+\begin{proof}
+Since $z = 1-2/x$ maps $(1,\infty)$ real-analytically into $(-1,1)\subset\mathbb{D}$ and
+$dz/dx = 2/x^2$, the chain rule gives $\Theta'(x) = 2x^{-2}D'(z)$ and
+$\Theta''(x) = 4x^{-4}D''(z) - 4x^{-3}D'(z)$, establishing the bounds $C_1,C_2$ and the
+finiteness of $M_0,M_1,M_2$ (as $[\tfrac12,1]$ is compact and $\Theta$ and its derivatives
+decay at $\infty$). Because $|\Theta'(x)| \le C_1 x^{-2} \to 0$ as $x\to\infty$ and $\Theta$
+solves (F1), Lemma~\ref{lem:rigidity-crit}(3) gives $\Theta(1) = 0$; since $\Theta\not\equiv0$,
+$\Theta$ is non-constant, so $M_0,M_1,C_1,C_2 > 0$ and $\varepsilon_\star > 0$. Moreover
+$\Theta_\star|_{[1,\infty)} = \Theta$ is bounded on $[1,\infty)$ and non-zero, whereas every
+non-zero element of $\operatorname{span}\{x,\ln x\}$ is unbounded there, so
+$\Theta_\star\notin\operatorname{span}\{x,\ln x\}$. Since (F1) evaluates only at points $>1$,
+$\Theta_\star$ solves (F1) and $\Phi_t$ preserves $\lociA$ for every $t$.
+
+Fix $t\in(0,1)$ and write $\Phi_q(x) := (1-t)x+t\ln x$, $u(x) := \ln x - x$,
+$\lambda := \lambda(t)$, $\mu := \lambda'(t)$, so $|\lambda|\le\varepsilon/4$ and
+$|\mu|\le\varepsilon$. Split $\Rpos = (0,\tfrac12]\cup[\tfrac12,1]\cup[1,\infty)$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \emph{Generator:} on $(0,\tfrac12]$, $\Theta_\star'=0$ and $\Phi_t' = (1-t)+t/x > 0$. On
+  $[\tfrac12,1]$, $(1-t)+t/x \ge 1$ while
+  $|\lambda\Theta_\star'| \le \tfrac{\varepsilon}{4}M_1 < \tfrac{1}{20} < 1$. On $[1,\infty)$,
+  $(1-t)+t/x = ((1-t)x^2+tx)/x^2 \ge x^{-2}$ while
+  $|\lambda\Theta'| \le \tfrac{\varepsilon}{4}C_1 x^{-2} < \tfrac15 x^{-2}$. Thus $\Phi_t'>0$
+  on $\Rpos$. Since $\Theta_\star\equiv0$ on $(0,\tfrac12]$ and is bounded on $\Rpos$,
+  $\Phi_t(\Rpos) = \R$ for $t\in(0,1]$, while $\Phi_0 = \mathrm{id}$ has image $\Rpos$.
+\item \emph{Strict concavity ($\mathcal{W}_t > 0$):} expand
+  $\mathcal{W}_t = x^{-2} + \lambda(u'\Theta_\star''-u''\Theta_\star')
+  + \mu(\Theta_\star'\Phi_q''-\Theta_\star''\Phi_q')$. On $(0,\tfrac12]$,
+  $\mathcal{W}_t = x^{-2} > 0$. On $[\tfrac12,1]$, $x^{-2} \ge 1$ while $|u'|\le1$,
+  $|u''|\le 4$, $\Phi_q'\le 2$, and $|\Phi_q''|\le 4$, so the perturbation is at most
+  $\tfrac{\varepsilon}{4}(M_2+4M_1) + \varepsilon(4M_1+2M_2) = \varepsilon(\tfrac94 M_2+5M_1) < 1$.
+  On $[1,\infty)$, $|u'|,|u''|,\Phi_q',|\Phi_q''|\le 1$, so the perturbation is at most
+  $\tfrac54\varepsilon(|\Theta'|+|\Theta''|) \le \tfrac54\varepsilon(C_1+C_2)x^{-2} < x^{-2}$.
+  Hence $\mathcal{W}_t > 0$ on all of $\Rpos$.
+\item \emph{Sign of $w_t(0)$:} $u_t(x) = \ln x - x + \mu\Theta_\star(x) \le -1 + \varepsilon M_0 < 0$
+  everywhere, so $w_t(0) < 0$.
+\item \emph{\textup{(E$\infty$)} and \textup{(E0)}:} since $\Theta_\star'(x)=O(x^{-2})\to0$ as
+  $x\to\infty$ and $\Theta_\star(1)=\Theta(1)=0$, we have $\Phi_t(1) = 1-t > 0$, $u_t(1) = -1$,
+  and $\kappa_+ = \lim_{x\to\infty} u_t'/\Phi_t' = -1/(1-t)$, giving
+  $\kappa_+\Phi_t(1) = -1 = u_t(1)$. Since $\Theta_\star\equiv0$ on $(0,\tfrac12]$, we have
+  $\kappa_- = 1/t < \infty$ and $u_t(x)-\kappa_-\Phi_t(x) = -x/t \to 0 \le 0$ as $x\to0^+$.
+\end{enumerate}
+By Lemma~\ref{lem:rigidity-crit}(2), $\Zt = \lociA$ on all of $\Rpos^2$.
+\end{proof}
+
 % Source: stationary_rigidity.md Sec. 5 (the honest verdict) and Cor. 4.5.
 The verdict is narrow and should be stated as such: (R) replaces neither the smoothness
-hypothesis of the first reading of the characterization problem nor the half-plane hypothesis
-of the second, and the two exactness hypotheses, on strip 1 and on strip 2, carry the same
-information about the pair $(\Phi_t,u_t)$ once both loci are preserved, so widening the data
-from one strip to two does not help. What does characterize is the pair of loci together with
-analyticity: Theorem~4 of \cite{louderback2026a} states that a generator real-analytic on a
-neighbourhood of $[1,\infty)$ and satisfying both locus equations is $Ax+B\ln x$
-\emph{on $[1,\infty)$}, the conclusion on all of $\Rpos$ requiring analyticity there. That
-theorem, cited and not reproved here, is the one that selects Construction A, and
-Section~\ref{sec:pencil} should be read as an explanation of the phenomenon rather than as a
-substitute for it.
+hypothesis of the first reading of the characterization problem nor the half-plane analyticity
+hypothesis of the second, and the two exactness hypotheses, on strip 1 and on strip 2, carry
+the same information about the pair $(\Phi_t,u_t)$ once both loci are preserved, so widening
+the data from one strip to two does not help. What does characterize is the pair of loci
+together with analyticity: the characterization theorem of \cite{louderback2026a} states that
+a generator real-analytic on a neighbourhood of $[1,\infty)$ and satisfying both locus
+equations is $Ax+B\ln x$ \emph{on $[1,\infty)$}, the conclusion on all of $\Rpos$ requiring
+analyticity there. That theorem, cited and not reproved here, is the one that selects
+Construction A, and Section~\ref{sec:pencil} should be read as an explanation of the
+phenomenon rather than as a substitute for it.

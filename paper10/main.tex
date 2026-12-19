@@ -1,0 +1,178 @@
+% !TEX program = pdflatex
+% !TEX encoding = UTF-8
+%
+% Paper 10: Measured Growth, Iterative Calculus, Polynomial and Taylor
+% Encodings, and Quintic Galois Geometry on the 5D Master Space
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; do not redefine in section files) ----------
+% -- inherited from Papers 1-9 (house style) --
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Rnn}{\mathbb{R}_{\ge 0}}
+\newcommand{\Phiq}{\Phi_q}
+\newcommand{\Aq}{A_q}
+\newcommand{\Mq}{M_q}
+\newcommand{\Tq}{T_q}
+\newcommand{\alq}{\alpha}
+\newcommand{\W}{W}
+\newcommand{\Om}{\Omega}
+\newcommand{\eq}{e_q}
+\newcommand{\iq}{\iota_q}
+\newcommand{\lociA}{\mathcal{L}_1}
+\newcommand{\lociB}{\mathcal{L}_2}
+\newcommand{\loci}{\mathcal{L}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Enat}{E^{\natural}}
+\newcommand{\lociAell}{\mathcal{L}_1^{\mathrm{ell}}}
+\newcommand{\lociBell}{\mathcal{L}_2^{\mathrm{ell}}}
+\newcommand{\Phis}{\Phi_s}
+\newcommand{\Phisq}{\Phi_{s,q}}
+\newcommand{\As}{A_s}
+\newcommand{\Ms}{M_s}
+\newcommand{\emin}{e_{\min}}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+\newcommand{\affone}{\mathfrak{aff}(1)}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Pic}{\operatorname{Pic}^0}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\Dbb}{\mathbb{D}}
+\newcommand{\Hbb}{\mathbb{H}}
+\newcommand{\Obb}{\mathbb{O}}
+\newcommand{\Sbb}{\mathbb{S}}
+\newcommand{\Ftwo}{\mathbb{F}_2}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Ucal}{\mathcal{U}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\SPD}{\mathrm{SPD}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alg}{\operatorname{Alg}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\sinhc}{\operatorname{sinhc}}
+\newcommand{\lse}{\operatorname{lse}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\Bern}{\mathrm{Bern}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\bi}{\mathbf{i}}
+\newcommand{\bj}{\mathbf{j}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bw}{\mathbf{w}}
+
+% -- new in Paper 10 --
+\newcommand{\Jbb}{\mathbb{J}}
+\newcommand{\Fbb}{\mathbb{F}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Ffrak}{\mathfrak{F}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\BR}{\operatorname{BR}}
+\newcommand{\slog}{\operatorname{slog}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\CR}{\operatorname{CR}}
+\newcommand{\Mon}{\operatorname{Mon}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Fold}{\operatorname{Fold}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FSym}{\mathrm{FSym}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\begin{document}
+
+\title[Measured growth, iterative calculus, encodings, and quintic geometry]{Measured Growth, Iterative Calculus, Polynomial and Taylor Encodings, and Quintic Galois Geometry on the 5D Master Space}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+% MSC 2020:
+% Primary 39B22 (functional equations for real functions);
+% Secondary 33B15 (Gamma, beta, polygamma functions), 33E05 (elliptic functions and integrals),
+% 30B10 (power series), 44A60 (moment problems), 12F10 (separable extensions, Galois theory),
+% 11F03 (modular and automorphic functions), 68V20 (formalization of mathematics in theorem provers).
+\subjclass[2020]{Primary 39B22; Secondary 33B15, 33E05, 30B10, 44A60, 12F10, 11F03, 68V20}
+\keywords{5D elliptic master space, measured growth, Gamma function, Barnes $G$-function, Kneser super-logarithm, iterative calculus, higher potential tower, reciprocal Stirling numbers, Bernoulli cumulants, Stolarsky means, polynomial encoding, Hausdorff moment cone, truncated jet algebras, Taylor series, exponential type, Lambert-$W$ branch annihilation, Bring radical, $T_5$-Hecke operator, icosahedral group, Lean 4}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/intro}
+\input{sections/measured_growth}
+\input{sections/iterative_calculus}
+\input{sections/polynomial_encoding}
+\input{sections/taylor_encoding}
+\input{sections/quintic_galois}
+\input{sections/formal_open}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

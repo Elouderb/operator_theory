@@ -1,0 +1,141 @@
+\section{Model-Theoretic Independence of Disjunction Selection Over \texorpdfstring{$\Tclasstot + \SfourE$}{T\_class\textasciicircum tot + S4E}}\label{sec:model-indep}
+
+Papers~5, 11, and Section~\ref{sec:pi-pi-jets-groups} establish multiple unconditional transcendence disjunctions $S = \{a_1, \dots, a_m\}$ ($\exists j,\, a_j \notin \Qbar$). We now prove rigorously that \emph{no deduction from the entire classical exponential-field theory $\Tclasstot$---and even $\Tclasstot + \SfourE$---can ever decide which element of any of these disjunctions is irrational or transcendental}, while pinpointing $3$-point Schanuel ($\Sch_3$) as the exact threshold that eliminates all flipping models simultaneously. Every finite model and symmetry below is certified symbolically in \code{verify\_disjunction\_}\allowbreak\code{independence\_models\_5d.py} ($14/14$ models and $5/5$ exchange symmetries passing $100\%$, Table~\ref{tab:verif-scripts}).
+
+\subsection{Formal theory \texorpdfstring{$\Tclass$}{T\_class}, Master UFD Criterion, and Total Free Extension}
+
+\begin{definition}[Pointed partial exponential fields and $\Tclass$]\label{def:tclass}
+A \emph{pointed partial exponential field} $\Kcal = (K, +, \cdot, 0, 1; D_E, E; \pi_K, \gamma_4, \gamma_3)$ satisfies \textup{(S0)} if: (1)~$K$ is an algebraically closed field of characteristic~$0$ containing $\Qbar$; (2)~$D_E \subset K$ is a $\Q$-vector subspace and $E : (D_E, +) \to (K^\times, \cdot)$ is a group homomorphism; (3)~$\pi_K \in K \setminus \Qbar$ with $i\pi_K \in D_E$, $E(i\pi_K) = -1$, and $\ker(E) = 2\pi_K i \Z$; (4)~$\gamma_4, \gamma_3 \in K$ with $1, \pi_K, \pi_K\sqrt{3} \in D_E$. Put $\Lcal_K := \{z \in D_E : E(z) \in \Qbar^\times\}$ and $\Ltilde_K := \Qbar + \Qbar \cdot \Lcal_K$.
+
+The formal theory $\Tclass$ consists of \textup{(S0)} together with six axiom schemas \textup{(A1)--(A6)}:
+\begin{enumerate}[label=\textup{(A\arabic*)},leftmargin=2.4em,itemsep=1pt,topsep=2pt]
+  \item \textbf{Lindemann--Weierstrass \cite{lindemann1882,weierstrass1885}:} For $\Q$-independent $\alpha_1, \dots, \alpha_n \in \Qbar \cap D_E$, $E(\alpha_1), \dots, E(\alpha_n)$ are algebraically independent over $\Qbar$.
+  \item \textbf{Baker \cite{baker1966} (subsumes Gelfond--Schneider \cite{gelfond1934}):} Every $\Q$-independent subset $\{\ell_1, \dots, \ell_n\} \subset \Lcal_K$ makes $\{1, \ell_1, \dots, \ell_n\}$ linearly independent over $\Qbar$.
+  \item \textbf{Classical Six Exponentials \cite{lang1966,ramachandra1968}:} For $\Q$-independent $x_1, x_2, x_3 \in K$ and $\Q$-independent $y_1, y_2 \in K$ with $x_i y_j \in D_E$, at least one $x_i y_j \notin \Lcal_K$.
+  \item \textbf{Roy Strong Six Exponentials \cite{roy1992}:} Every $M \in \mathrm{Mat}_{2 \times 3}(\Ltilde_K)$ with $\Qbar$-independent rows and columns has $\rank_K(M) = 2$.
+  \item \textbf{Nesterenko ($E_1, E_0$) \cite{nesterenko1996}:} The two Nesterenko triples have full transcendence degree:
+  \[
+    \trdeg_\Q \Q\bigl(\pi_K, E(\pi_K), \gamma_4\bigr) = 3 \qquad \text{and} \qquad
+    \trdeg_\Q \Q\bigl(\pi_K, E(\pi_K\sqrt{3}), \gamma_3\bigr) = 3.
+  \]
+  \item \textbf{Algebraic logarithms:} All benchmark primes (and in $\Tclass^{\mathrm{alg}}$, every $\alpha \in \Qbar^\times$) lie in $\operatorname{Im}(E)$ with $\Q$-independent prime logs $\ell_p \in \Lcal_K$.
+\end{enumerate}
+We also track \textup{(\SfourE)} (every $2 \times 2$ matrix over $\Ltilde_K$ with $\Qbar$-independent rows and columns has rank~$2$) and \textup{($\Sch_k$)} (every $\Q$-independent $(z_1, \dots, z_k) \in D_E^k$ has Kirby--Zilber predimension $\delta(z_1, \dots, z_k) := \trdeg_\Q \Q(\bz, E(\bz)) - k \ge 0$). When $D_E = K$ and $\operatorname{Im}(E) = K^\times$, we write $\Tclasstot$.
+\end{definition}
+
+\begin{lemma}[Master UFD Ratio-Intersection Criterion; \ep{PROVED (unconditional)}]\label{lem:ufd-s6e}
+Let $\Kcal$ satisfy \textup{(S0)}.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item $\Kcal \models \textup{(A4)}$ iff $\max_{\eta \in K \setminus \Qbar} \dim_{\Qbar}(\Ltilde_K \cap \eta^{-1}\Ltilde_K) \le 2$; and $\Kcal \models \SfourE$ iff this maximum is $\le 1$.
+  \item If $\Kcal \models \textup{(A2)} \land \textup{(A4)}$, then $\Kcal \models \textup{(A3)}$ globally on $K$.
+  \item Let $T_1, \dots, T_m$ be algebraically independent over $\Qbar$, $K = \overline{\Q(T_1, \dots, T_m)}$, and $V \subset \Qbar[T_1, \dots, T_m]$ be a monomial-spanned subspace:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item \emph{Type~I (Linear):} $V = \spann_{\Qbar}\{1, T_1, \dots, T_r\} \implies \max_{\eta \notin \Qbar} \dim_{\Qbar}(V \cap \eta^{-1}V) = 1$ (both \textup{(A4)} and \textup{\SfourE} hold globally).
+    \item \emph{Type~II (Bilinear):} $V = \spann_{\Qbar}\{1, T_1, T_2, T_1 T_2, T_3, \dots, T_r\} \implies \max = 2$ (\textup{(A4)} holds globally; \textup{\SfourE} fails on $\{1, T_2\} \times \{1, T_1\}$).
+    \item \emph{Type~III (Quadratic):} $V = \spann_{\Qbar}\{1, T_1, T_1^2, T_2, \dots, T_r\} \implies \max = 2$ (\textup{(A4)} holds globally; \textup{\SfourE} fails on $\{1, T_1\} \times \{1, T_1\}$).
+  \end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) A nonzero $2 \times 3$ matrix $M$ over $\Ltilde_K$ has rank~$1$ iff $M = y x^{\mathsf{T}}$; row $\Qbar$-independence means $\eta := y_2/y_1 \in K \setminus \Qbar$, and column $\Qbar$-independence means $v_j = y_1 x_j \in \Ltilde_K \cap \eta^{-1}\Ltilde_K$ are $\Qbar$-independent (machine-checked in Lean~4 as \lean{matrix2x3\_rank\_one\_iff\_ratio} and \lean{matrix2x2\_rank\_one\_iff\_ratio}).
+(ii) Under (A2), $\Q$-independence of $x_1, x_2, x_3$ and $y_1, y_2$ with $x_i y_j \in \Lcal_K$ forces $\Qbar$-independence of both tuples (any $\Qbar$-relation yields a nontrivial $\Qbar$-relation among $\Q$-independent elements of $\Lcal_K$), contradicting (A4).
+(iii) Write $\eta = A/B$ in lowest terms in the UFD $R = \Qbar[T_1, \dots, T_r]$ (not both constant). Any $v \in V \cap \eta^{-1}V$ obeys $B \mid v$ and $A(v/B) \in V$. In Type~I, elements of $V$ have degree $\le 1$, so two non-proportional $v_1, v_2$ are coprime and $v_1 w_2 = v_2 w_1$ forces $\eta \in \Qbar$, contradiction. In Type~II, every $v \in V$ has total degree $\le 2$ with unique degree-$2$ monomial $T_1 T_2$; if $\deg B = 0$, $A v \in V$ forces $\dim \le 2$ (attained only when $A \in \Qbar + \Qbar T_1$ or $\Qbar + \Qbar T_2$); if $\deg B \ge 2$, $v \in \Qbar B$ ($\dim \le 1$); if $\deg B = 1$, $v = B q \in V$ forces $\dim \le 2$ (attained only when $B \in \Qbar + \Qbar T_1$ or $\Qbar + \Qbar T_2$). Type~III is identical with $T_1^2$ replacing $T_1 T_2$.
+\end{proof}
+
+\begin{theorem}[Total Surjective Free Exponential Extension Theorem; \ep{PROVED (unconditional)} + \ep{CITED} \cite{zilber2005,kirby2009}]\label{thm:total-ext}
+Let $\Kcal_0 = (K_0, D_0, E_0; \pi_K, \gamma_4, \gamma_3)$ be any Stage-$0$ model with $K_0 = \overline{\Q(S_0)}$ ($S_0$ finite), $\ker(E_0) = 2\pi_K i \Z$, $\Qbar \cap D_0 = \Q \cdot 1$, $E_0(1) \notin \Qbar$, satisfying \textup{(A1)--(A6)} with $\Ltilde_{K_0}$ of Type~I, II, or~III in Lemma~\ref{lem:ufd-s6e}(iii). Then $\Kcal_0$ embeds into a \emph{total, surjective} algebraically closed exponential field $\Kcal^{\mathrm{tot}} = (K^{\mathrm{tot}}, E^{\mathrm{tot}}; \pi_K, \gamma_4, \gamma_3)$ of cardinality $2^{\aleph_0}$---hence $(K^{\mathrm{tot}}, +, \cdot) \cong (\C, +, \cdot)$ as fields---with $\ker(E^{\mathrm{tot}}) = 2\pi_K i \Z$, $\Lcal_{K^{\mathrm{tot}}} = \Lcal_{K_0}^{\mathrm{alg}}$, and $\Kcal^{\mathrm{tot}} \models \Tclasstot$ globally (and $\Kcal^{\mathrm{tot}} \models \SfourE$ globally whenever $\Ltilde_{K_0}$ is Type~I). By soundness, any sentence refuted in one such model and satisfied in another is formally independent of $\Tclasstot$ (resp.\ $\Tclasstot + \SfourE$).
+\end{theorem}
+
+\begin{proof}
+\emph{Step~0 (Algebraic-log enrichment):} Extend the finite prime-log basis in $\Kcal_0$ to a $\Q$-basis of $(\Qbar^\times / \mu_\infty) \otimes_\Z \Q$ by adjoining fresh algebraically independent transcendentals $\{\ell_\alpha\}$ (with $E_0^{\mathrm{alg}}(r\ell_\alpha) = g_\alpha^r$) plus $2^{\aleph_0}$ unused transcendentals $\{s_\beta\}$. This preserves $\ker$, $\Qbar \cap D_0^{\mathrm{alg}} = \Q \cdot 1$, (A2), and the exact Type~I/II/III bound of Lemma~\ref{lem:ufd-s6e}(iii).
+
+\emph{Step~1 (Alternating $\omega$-chain, cf.\ \cite{kirby2009}):} On even steps $n = 2m \to 2m + 1$ (totality), choose a $\Q$-complement $W_n$ of $D_n$ in $K_n$ (at $n = 0$ matching $\Qbar \cap W_0$), adjoin fresh transcendentals $\{t_\iota\}$ for a $\Q$-basis $\{b_\iota\}$ of $W_n$, and set $E_{n+1}(r b_\iota) := t_\iota^r$. Algebraic independence of $\{t_\iota\}$ over $K_n$ guarantees $\ker(E_{n+1}) = \ker(E_n)$ and $\Lcal_{K_{n+1}} = \Lcal_{K_n}$; at $n = 0$, $E_1$ maps a $\Q$-basis $\{1\} \cup \{\beta_\iota\}$ of $\Qbar$ to algebraically independent elements $\{E_0(1)\} \cup \{t_\iota\}$, so full-rank logarithmic Jacobians enforce (A1) globally on all of $\Qbar$. On odd steps $n = 2m + 1 \to 2m + 2$ (surjectivity), $\operatorname{Im}(E_n)$ is divisible and contains $\mu_\infty$, so $K_n^\times / \operatorname{Im}(E_n)$ is a $\Q$-vector space; adjoining fresh transcendentals $\{x_\kappa\}$ for coset representatives $\{c_\kappa\}$ with $E_{n+1}(r x_\kappa) := c_\kappa^r$ achieves $K_n^\times \subset \operatorname{Im}(E_{n+1})$ while preserving $\ker$ and $\Lcal$.
+
+\emph{Step~2 (Directed union):} Take $K^{\mathrm{tot}} = \bigcup_{n \ge 0} K_n$, $E^{\mathrm{tot}} = \bigcup_{n \ge 0} E_n$. Then $K^{\mathrm{tot}}$ is algebraically closed of characteristic~$0$ and cardinality $2^{\aleph_0}$ (isomorphic to $\C$ by Steinitz's theorem), $E^{\mathrm{tot}}$ is total and surjective with $\Lcal_{K^{\mathrm{tot}}} = \Lcal_{K_0}^{\mathrm{alg}}$, and any $\eta \in K^{\mathrm{tot}} \setminus \Qbar$ with $\Ltilde_{K^{\mathrm{tot}}} \cap \eta^{-1}\Ltilde_{K^{\mathrm{tot}}} \neq \{0\}$ automatically lies in $K_0^{\mathrm{alg}}$, where Lemma~\ref{lem:ufd-s6e}(iii) bounds the intersection dimension by $\le 2$ (resp.\ $\le 1$). Thus (A1)--(A6) (and $\SfourE$ for Type~I) hold globally.
+\end{proof}
+
+\begin{remark}[Honest ZFC scope boundary \ep{NULL}/\ep{OPEN}]\label{rem:zfc-boundary}
+Theorem~\ref{thm:total-ext} proves unconditional independence over $\Tclasstot$ (and $\Tclasstot + \SfourE$), \emph{not} over full ZFC! Four properties of standard $(\C, \exp)$ are absent from $(K^{\mathrm{tot}}, E^{\mathrm{tot}})$: Euclidean continuity/holomorphicity \ep{NULL}, Schanuel's Conjecture \ep{OPEN}, Zilber existential closedness \cite{zilber2005}, and analytic series definitions of $e, \pi$. What our theorem definitively establishes is that any ZFC proof breaking any of our disjunctions \emph{must} invoke a genuinely new analytic or Diophantine principle strictly beyond the logical closure of Lindemann--Weierstrass, Gelfond--Schneider, Baker, Six Exponentials, Roy Strong Six, Strong Four Exponentials, and Nesterenko ($E_1, E_0$).
+\end{remark}
+
+\subsection{Explicit flipping models for all four disjunction benchmarks (14 models)}
+
+Throughout, write $\pi := \pi_K$, $u_1 := E(\pi)$, $u_2 := E(\pi\sqrt{3})$, $u_3 := E(\pi^2)$, $e_K := E(1)$, and $\lambda := \ln\pi_K$ ($E(\lambda) = \pi$). Core $E$-values are always $E(1) = e_K$, $E(i\pi) = -1$, $E(\pi) = u_1$, $E(\pi\sqrt{3}) = u_2$, $E(\ell_p) = p$.
+
+\begin{theorem}[Benchmarks 1 and 2: $\{e + \pi, e\pi\}$ and $\{\pi^\pi, \pi^{i\pi}\}$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:bm1-epi}\label{thm:bm2-pipi}
+\mbox{}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Models $\Mcal_1, \Mcal_2 \models \Tclass + \SfourE$ for $\{e + \pi, e\pi\}$:} Let $K_0$ be the algebraic closure of $\Q(\pi, \allowbreak \gamma_4, \allowbreak \gamma_3, \allowbreak u_1, \allowbreak u_2, \allowbreak \ell_2, \allowbreak \ell_3)$ with $D_E = \spann_\Q\{1, i\pi, \pi, \pi\sqrt{3}, \ell_2, \ell_3\}$. Setting $E(1) := 5 - \pi$ ($\Mcal_1$) makes $e + \pi = 5 \in \Q$ ($e\pi \notin \Qbar$), while $E(1) := 8/\pi$ ($\Mcal_2$) makes $e\pi = 8 \in \Q$ ($e + \pi \notin \Qbar$). Both have Type~I $\Ltilde_K$ and predimension deficit $\delta(\{1, i\pi\}) = -1$ ($k_{\min} = 2$).
+  \item \textbf{Models $\Acal_1, \Acal_2 \models \Tclass + \SfourE$ for $\{\pi^\pi, \pi^{i\pi}\}$:} Let $K_0$ be the algebraic closure of $\Q(\pi, \allowbreak e_K, \allowbreak \gamma_4, \allowbreak \gamma_3, \allowbreak u_1, \allowbreak u_2, \allowbreak \ell_2, \allowbreak \ell_3, \allowbreak \ell_{37}, \allowbreak t_1)$. Setting $\lambda := \ell_{37}/\pi$ with $E(\lambda) = \pi$, $E(i\ell_{37}) = t_1$ ($\Acal_1$) makes $\pi^\pi = 37 \in \Q$ ($\pi^{i\pi} = t_1 \notin \Qbar$), while $\lambda := -i\ell_2/\pi$ with $E(-i\ell_2) = t_1$ ($\Acal_2$) makes $\pi^{i\pi} = 2 \in \Q$ ($\pi^\pi = t_1 \notin \Qbar$). Both have Type~I $\Ltilde_K$ and $\delta_{\min} = -1$ at $k_{\min} = 3$ ($\{i\pi, \lambda, \ell_{37}\}$ resp.\ $\{i\pi, \lambda, \ell_2\}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Benchmark 3: $\{\pi^\pi, L_4^{L_4}, L_3^{L_3}\}$ and pair-flip sharpness; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:bm3-dirichlet}
+With $L_4 = \frac{\pi}{4}$, $L_3 = \frac{\pi}{3\sqrt{3}}$, $\theta_1 = \pi\lambda$, $\theta_4 = \frac{1}{4}\theta_1 - \frac{1}{2}\pi\ell_2$, and $\theta_3 = \frac{1}{3\sqrt{3}}\theta_1 - \frac{1}{2\sqrt{3}}\pi\ell_3$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Three single-flip models $\Bcal_1, \Bcal_2, \Bcal_3 \models \Tclass + \SfourE$:} Let $K_0$ be the algebraic closure of $\Q(\pi, \allowbreak e_K, \allowbreak \gamma_4, \allowbreak \gamma_3, \allowbreak u_1, \allowbreak u_2, \allowbreak \ell_2, \allowbreak \ell_3, \allowbreak \ell_5, \allowbreak \ell_7, \allowbreak \ell_{37}, \allowbreak t_1, \allowbreak t_2, \allowbreak t_3)$ ($\dim_\Q D_E = 13$). Setting $\lambda := \ell_{37}/\pi$ ($\Bcal_1$: $\pi^\pi = 37$), $\lambda := 2\ell_2 + 4\ell_5/\pi$ ($\Bcal_2$: $L_4^{L_4} = 5$), or $\lambda := \frac{3}{2}\ell_3 + 3\sqrt{3}\ell_7/\pi$ ($\Bcal_3$: $L_3^{L_3} = 7$), with independent transcendental images $t_1, t_2, t_3$ on the remaining basis elements, gives Type~I $\Ltilde_K$, full $\Tclass + \SfourE$, and $\delta_{\min} = -1$ at $k_{\min} = 3$.
+  \item \textbf{Pair-flip sharpness model $\Bcal_{12} \models \Tclass$:} Let $K_0$ be the algebraic closure of $\Q(\pi, \allowbreak e_K, \allowbreak \gamma_4, \allowbreak \gamma_3, \allowbreak u_1, \allowbreak u_2, \allowbreak \ell_2, \allowbreak \ell_3, \allowbreak \ell_7, \allowbreak \ell_{37}, \allowbreak t_2, \allowbreak t_3)$, and set $\lambda := \ell_{37}/\pi$ and $\ell_5 := \frac{1}{4}\ell_{37} - \frac{1}{2}\pi\ell_2$. Then \emph{both} $\pi^\pi = 37 \in \Q$ and $L_4^{L_4} = 5 \in \Q$ hold simultaneously (while $L_3^{L_3} = t_2 \notin \Qbar$). Here $\Ltilde_K = \spann_{\Qbar}\{1, \pi, \ell_2, \pi\ell_2, \ell_3, \ell_7, \ell_{37}\}$ is \emph{Type~II (Bilinear)}, so $\Bcal_{12} \models \Tclass$ globally while violating $\SfourE$ on $\{1, \ell_2\} \times \{1, \pi\}$, with $\delta = -2$ on $\{i\pi, \lambda, \ell_2, \ell_{37}, \ell_5\}$ ($k_{\min} = 3$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Benchmark 4: 5D rank-profile and Strip-2 disjunctions; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:bm4-5d}
+For $\{r_{\pi^\pi}(2, \frac{1}{2}), r_{\pi^\pi}(3, \frac{1}{3})\}$ and $\{\pi^\pi, M_{1,1/2}(\pi, \pi), M_{1,1/3}(\pi, \pi)\}$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{5D rank-profile models $\Ccal_1, \Ccal_2 \models \Tclass + \SfourE$:} Let $K_0$ be the algebraic closure of $\Q(\pi, \allowbreak \lambda, \allowbreak e_K, \allowbreak \gamma_4, \allowbreak \gamma_3, \allowbreak u_1, \allowbreak u_2, \allowbreak \ell_2, \allowbreak \ell_3)$ with $D_E = \spann_\Q\{1, \allowbreak i\pi, \allowbreak \pi, \allowbreak \pi\sqrt{3}, \allowbreak \ell_2, \allowbreak \ell_3, \allowbreak \lambda, \allowbreak \pi\lambda\}$. Setting $E(\pi\lambda) := \frac{5}{2} - \pi\lambda$ ($\Ccal_1$) makes $r_{\pi^\pi}(2, \frac{1}{2}) = \frac{3}{2} \in \Q$, while $E(\pi\lambda) := \frac{10}{3} - \pi\lambda$ ($\Ccal_2$) makes $r_{\pi^\pi}(3, \frac{1}{3}) = \frac{3}{2} \in \Q$. Both are Type~I with $\delta_{\min} = -1$ at $k_{\min} = 3$ ($\{i\pi, \lambda, \pi\lambda\}$).
+  \item \textbf{Strip-2 single-flip models $\Dcal_0, \Dcal_1, \Dcal_2 \models \Tclass + \SfourE$:} Encoding $y_1 E(y_1) = E(\pi^2)\pi^\pi$ and $y_2 E(2 y_2) = E(2\pi^2)\pi^\pi$ inside Stage~$0$ via $\lambda := \ell_{37}/\pi$ ($\Dcal_0$: $\pi^\pi = 37$), $\lambda := (20 + 2\ell_2 + \ell_5 - \pi^2)/\pi$ ($\Dcal_1$: $M_{1,1/2}(\pi, \pi) = 20$), and $\lambda := (40 + 2\ell_2 + \ell_5 - 2\pi^2)/\pi$ ($\Dcal_2$: $M_{1,1/3}(\pi, \pi) = 20$) yields three Type~I models with $\delta_{\min} = -1$ at $k_{\min} = 3$ ($\{i\pi, \lambda, 2\ell_2 + \ell_5\}$ in $\Dcal_1, \Dcal_2$).
+  \item \textbf{Strip-2 pair-flip sharpness model $\Dcal_{12} \models \Tclass$:} Let $K_0$ be the algebraic closure of $\Q(\pi, \allowbreak e_K, \allowbreak \gamma_4, \allowbreak \gamma_3, \allowbreak u_1, \allowbreak u_2, \allowbreak \ell_2, \allowbreak \ell_5)$, and define $\ell_3 := \pi^2 - 10 + 2\ell_2$ and $\lambda := (20 + 2\ell_2 + \ell_5 - \pi^2)/\pi$. Then \emph{both} $M_{1,1/2}(\pi, \pi) = 20$ and $M_{1,1/3}(\pi, \pi) = 15$ are rational simultaneously ($\pi^\pi = \frac{80}{3} e_K^{10} \notin \Qbar$). Here $\Ltilde_K = \spann_{\Qbar}\{1, \pi, \pi^2, \ell_2, \ell_5\}$ is \emph{Type~III (Quadratic)}, so $\Dcal_{12} \models \Tclass$ globally while violating $\SfourE$ on $\{1, \pi\} \times \{1, \pi\}$, with $\delta = -2$ on $\{i\pi, \lambda, \ell_2, \ell_3, \ell_5\}$ ($k_{\min} = 3$ on $\{i\pi, \ell_2, \ell_3\}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of Theorems~\ref{thm:bm1-epi}--\ref{thm:bm4-5d}]
+In every one of the $14$ models, the transcendental exponentials form a Jacobian-full-rank algebraically independent tuple over $\Qbar$, forcing $\ker(E) = 2\pi i\Z$, (A1) LW, (A5) Nesterenko, and (A6) prime logs; the $\Qbar$-independence of $\{1\} \cup \Lcal_K$-basis holds directly (with unique degree-$2$ monomials $\pi\ell_2$ in $\Bcal_{12}$ and $\pi^2$ in $\Dcal_{12}$), certifying (A2) Baker; Lemma~\ref{lem:ufd-s6e}(i)--(iii) certifies (A4), (A3), and $\SfourE$ (for all $12$ Type~I models); and Theorem~\ref{thm:total-ext} lifts each Stage-$0$ model to a total surjective model over $\C$. Exhaustive symbolic Jacobian, rank, ratio-intersection ($30$--$146$ pairwise ratios), and subset-predimension checks pass $100\%$ in \code{verify\_disjunction\_}\allowbreak\code{independence\_models\_5d.py}.
+\end{proof}
+
+\subsection{Automorphism blindness and the Three-Tier Independence-Breaking Dichotomy}
+
+\begin{theorem}[Automorphism blindness and Three-Tier Dichotomy; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:auto-blindness}\label{thm:three-tier-dichotomy}
+\mbox{}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Automorphism blindness:} Each disjunction's single-flip models are conjugate under an explicit algebraic symmetry preserving $\Ltilde_K$ and all $\Tclass$-invariants: swapping $e_K + \pi \leftrightarrow e_K \pi$ ($\Mcal_1 \leftrightarrow \Mcal_2$); phase twist $\tau(\lambda) = -i\lambda$ ($\Acal_1 \leftrightarrow \Acal_2$); affine log translations $T_4(\lambda) = \lambda - 2\ell_2$ and $T_3(\lambda) = \lambda - \frac{3}{2}\ell_3$ ($\Bcal_1 \leftrightarrow \Bcal_2 \leftrightarrow \Bcal_3$); rational homothety $\pi\lambda \mapsto \frac{4}{3}\pi\lambda$ ($\Ccal_1 \leftrightarrow \Ccal_2$); and the 2-parameter family $\Dcal(\alpha, y_0)$ ($\Dcal_1 \leftrightarrow \Dcal_2$).
+  \item \textbf{Three-Tier Independence-Breaking Dichotomy:} Across all five disjunctions (summarized in Table~\ref{tab:14-models}):
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item \emph{Tier~1 ($\Tclasstot$):} Permits $\delta \in \{-1, -2\}$; neither element selection nor shrinking either 3-term disjunction to 2 terms is provable (witnessed by all $14$ models, including $\Bcal_{12}$ and $\Dcal_{12}$).
+    \item \emph{Tier~2 ($\Tclasstot + \SfourE$):} Eliminates the Type~II/III pair-flips $\Bcal_{12}, \Dcal_{12}$ ($\delta = -2$), yet all $12$ single-flip models survive, so element selection remains \emph{provably impossible} even assuming Strong Four Exponentials!
+    \item \emph{Tier~3 ($\Tclasstot + \Sch_3$):} Adjoining $3$-point Schanuel ($\delta \ge 0$ on all $\Q$-independent tuples of size $k \le 3$) kills \emph{all $14$ flipping models simultaneously} (already at $k_{\min} = 2$ for $\Mcal_{1,2}$ and $k_{\min} = 3$ for all $12$ $\pi^\pi$/Dirichlet/5D models; formalized in Lean~4 as \lean{sch3\_rules\_out\_deficit}) and forces every single element of all five disjunctions to be transcendental.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Direct symbolic verification of each exchange map.
+(ii) Tiers~1 and~2 follow from Theorems~\ref{thm:total-ext}--\ref{thm:bm4-5d}. For Tier~3, $\Sch_3$ gives: on $\{1, i\pi\}$, $\trdeg_\Q \Q(e, \pi) = 2$; on $\{i\pi, \ln\pi, \pi\ln\pi\}$ (and with $i\pi\ln\pi$, $L_4\ln L_4$, $L_3\ln L_3$), $\trdeg \ge 3$ forces transcendence of $\pi^\pi, \pi^{i\pi}, L_4^{L_4}, L_3^{L_3}$ and of $r_{\pi^\pi}(2, \frac{1}{2}), r_{\pi^\pi}(3, \frac{1}{3})$; and if $y = M_{1,q}(\pi, \pi) \in \Qbar_{>0}$ for any $q \in (0, 1) \cap \Qbar$, then $\ln\pi \in \Qbar(\pi, \ln y)$, making the $\Q$-independent 3-tuple $\{i\pi, \ln\pi, \ln y\}$ generate a field of transcendence degree $\le 2$, contradicting $\Sch_3$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Master census of all $14$ symbolically verified flipping models (\ep{PROVED (computer-assisted)}, $14/14$ PASS).}
+\label{tab:14-models}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}l@{\;\;}l@{\;\;}l@{\;\;}c@{\;\;}c@{\;\;}c@{\;\;}c@{\;\;}c@{}}
+\toprule
+Mod. & Benchmark & Flipped rational value(s) & $\dim/\trdeg$ & Type & $\Tclass$ & $\SfourE$ & $(\delta, k)$ \\
+\midrule
+$\Mcal_1$ & $\{e+\pi, e\pi\}$ & $e + \pi = 5$ & $6/7$ & I & PASS & YES & $(-1, 2)$ \\
+$\Mcal_2$ & $\{e+\pi, e\pi\}$ & $e\pi = 8$ & $6/7$ & I & PASS & YES & $(-1, 2)$ \\
+$\Acal_1$ & $\{\pi^\pi, \pi^{i\pi}\}$ & $\pi^\pi = 37$ & $9/10$ & I & PASS & YES & $(-1, 3)$ \\
+$\Acal_2$ & $\{\pi^\pi, \pi^{i\pi}\}$ & $\pi^{i\pi} = 2$ & $9/10$ & I & PASS & YES & $(-1, 3)$ \\
+$\Bcal_1$ & $\{\pi^\pi, L_4^{L_4}, L_3^{L_3}\}$ & $\pi^\pi = 37$ & $13/14$ & I & PASS & YES & $(-1, 3)$ \\
+$\Bcal_2$ & $\{\pi^\pi, L_4^{L_4}, L_3^{L_3}\}$ & $L_4^{L_4} = 5$ & $13/14$ & I & PASS & YES & $(-1, 3)$ \\
+$\Bcal_3$ & $\{\pi^\pi, L_4^{L_4}, L_3^{L_3}\}$ & $L_3^{L_3} = 7$ & $13/14$ & I & PASS & YES & $(-1, 3)$ \\
+$\Bcal_{12}$ & $\{\pi^\pi, L_4^{L_4}, L_3^{L_3}\}$ (pair) & $\pi^\pi = 37 \land L_4^{L_4} = 5$ & $12/12$ & II & PASS & NO & $(-2, 3)$ \\
+$\Ccal_1$ & $\{r_{\pi^\pi}(2,\frac{1}{2}), r_{\pi^\pi}(3,\frac{1}{3})\}$ & $r_{\pi^\pi}(2, \frac{1}{2}) = \frac{3}{2}$ & $8/9$ & I & PASS & YES & $(-1, 3)$ \\
+$\Ccal_2$ & $\{r_{\pi^\pi}(2,\frac{1}{2}), r_{\pi^\pi}(3,\frac{1}{3})\}$ & $r_{\pi^\pi}(3, \frac{1}{3}) = \frac{3}{2}$ & $8/9$ & I & PASS & YES & $(-1, 3)$ \\
+$\Dcal_0$ & $\{\pi^\pi, M_{1,1/2}, M_{1,1/3}\}$ & $\pi^\pi = 37$ & $11/12$ & I & PASS & YES & $(-1, 3)$ \\
+$\Dcal_1$ & $\{\pi^\pi, M_{1,1/2}, M_{1,1/3}\}$ & $M_{1,1/2}(\pi, \pi) = 20$ & $10/11$ & I & PASS & YES & $(-1, 3)$ \\
+$\Dcal_2$ & $\{\pi^\pi, M_{1,1/2}, M_{1,1/3}\}$ & $M_{1,1/3}(\pi, \pi) = 20$ & $10/11$ & I & PASS & YES & $(-1, 3)$ \\
+$\Dcal_{12}$ & $\{\pi^\pi, M_{1,1/2}, M_{1,1/3}\}$ (pair) & $M_{1,1/2} = 20 \land M_{1,1/3} = 15$ & $8/8$ & III & PASS & NO & $(-2, 3)$ \\
+\bottomrule
+\end{tabular}
+\end{table}

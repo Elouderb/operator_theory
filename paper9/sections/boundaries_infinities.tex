@@ -1,0 +1,186 @@
+\section{Complex directional infinities and boundary asymptotics on \texorpdfstring{$\Mfive(\tau)$}{M5(tau)}}\label{sec:boundaries}
+
+We now map the boundary compactification $\overline{\Mcal}_5$ of the collapsed 5D master space $\Mfive(\tau) = \{(s, u, r, a, b)\}$ (and its 6D modular lift $\Msixmod \to \Mcal_{1,1}$), analyzing first the radial circle at infinity $S^1_\infty$ in the complex rational carrier $(a, b)$ and second the asymptotic elliptic boundary faces $s \to \pm\infty$, $q = \{r\} \to \pm\infty$, and $r \to \pm\infty$ along fixed-phase sequences $r_n = n + q_0$.
+
+\subsection{Radial compactification \texorpdfstring{$S^1_\infty$}{S1\_infty} and the 5-region \texorpdfstring{$(s,q)$}{(s,q)} conjugate-infinity hierarchy}
+
+On the principal slit plane $\C_- := \C \setminus (-\infty, 0]$ with principal logarithm $\Log z = \ln|z| + i\arg z$ ($\arg z \in (-\pi, \pi)$), Construction~A's generator $\Phi_q(z) = (1-q)z + q\Log z$ ($q \in (0,1)$, $\alq = (1-q)/q$, $c_q = q/(1-q)$, $L_c := \Phi_q(c)/(1-q)$) is a biholomorphism $\C_- \xrightarrow{\sim} \C \setminus \Sigma_q$, where $\Sigma_q := \{\im w = \pm q\pi,\; \re w \le q(-1-\ln\alq)\}$.
+
+\begin{lemma}[Exact Wright-$\omega$ / Lambert-$\W$ sheet partition; {\rm [PROVED]}]\label{lem:wright-sheets}
+Let $\omega : \C \setminus ((-\infty, -1] \pm i\pi) \to \C_-$ be the inverse of $W \mapsto W + \Log W$ on $\C_-$. For every $w \in \C \setminus \Sigma_q$ with $\im w \notin q(2\Z+1)\pi$, setting $t := w/q + \ln\alq$, the continuous analytic inverse $\Phi_q^{-1}(w) = \alq^{-1}\omega(t)$ satisfies
+\begin{equation}\label{eq:wright-sheet}
+  \Phi_q^{-1}(w) = \frac{1}{\alq}\,\W_{k(t)}\bigl(\alq e^{w/q}\bigr), \qquad k(t) := \left\lfloor \frac{\im w + q\pi}{2\pi q} \right\rfloor.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The inter-sheet boundary between $\W_k(\C)$ and $\W_{k\pm 1}(\C)$ is $\xi = -\eta\cot\eta$ ($\eta \in (2k\pi, (2k+1)\pi)$ for $k \ge 0$, symmetrically for $k \le -1$), along which $\cot\theta = -\cot\eta$ forces $\im(W + \Log W) = \eta + \theta = (2k \pm 1)\pi$. Hence $W \in \W_k(\C)$ iff $\im t \in ((2k-1)\pi, (2k+1)\pi)$, proving~\eqref{eq:wright-sheet}.
+\end{proof}
+
+Lemma~\ref{lem:wright-sheets} cleanly separates continuous analytic continuation $A_q^{\mathrm{cont}}(z_1, z_2) := \Phi_q^{-1}(\Phi_q(z_1)+\Phi_q(z_2))$ (matched sheet $\W_{k(t)}$) from blind principal-sheet evaluation $A_q^{(0)}(z_1, z_2) := \alq^{-1}\W_0(\alq z_1 z_2 e^{\alq(z_1+z_2)})$ (and similarly $M_q^{\mathrm{cont}}$ vs.\ $M_q^{(0)}$).
+
+\begin{theorem}[Four cardinal rays on $S^1_\infty$ under Construction~A; {\rm [PROVED]}, {\rm [NUMERICAL]} to 15--25 digits]\label{thm:cardinal-rays}
+Fix $q \in (0,1)$ and $c \in \C_-$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Universal Laurent law off $\theta = \pi$):} Along every ray $z_1 = R e^{i\theta}$ with $\theta \in (-\pi, \pi)$ ($R \to +\infty$)---including $+\infty + ib$ and $a \pm iR$---the $\ln R$ drifts cancel identically and
+  \begin{equation}\label{eq:laurent-ray}
+    A_q^{\mathrm{cont}}(z_1, c) = z_1 + L_c - \frac{c_q L_c}{z_1} + \frac{c_q L_c(2c_q + L_c)}{2 z_1^2} + O(z_1^{-3}).
+  \end{equation}
+  \item \emph{(Imaginary rays $a \pm iR$):} $A_q^{\mathrm{cont}}(a + iR, c)$ climbs Lambert sheets $\W_{k(R)}$ with exact asymptotic period $\Delta R = \frac{2\pi q}{1-q}$, whereas $A_q^{(0)}(a + iR, c)$ collapses to a logarithmic real staircase $c_q(\ln R - \ln\ln R + O(1))$ plus a periodic imaginary sawtooth jumping by $-i\frac{2\pi q}{1-q}(1 + O(1/\ln R))$ every $\Delta R$.
+  \item \emph{(Negative real ray $-R + ib$, $b \neq 0$, $\sigma := \sgn(b)$, $S(b,c) := (1-q)b + \im\Phi_q(c)$):} On the principal sheet, $A_q^{(0)}(-R+ib, c) = (-R+ib)c e^{\alq(-R+ib+c)}(1 + O(Re^{-\alq R})) \to 0$ exponentially ($-\infty \leftrightarrow 0$ duality). On the continuous sheet, $A_q^{\mathrm{cont}}(-R+ib, c) = -R + ib + L_c + O(R^{-1}) \to -\infty$ if $\sigma S(b,c) > 0$, whereas for $-2\pi q < \sigma S(b,c) \le 0$ (including the exact threshold $S(b,c) = 0$, pushed inside $|\im w| < q\pi$ by the $-qb/R$ term) $A_q^{\mathrm{cont}}$ switches onto $\W_0$ and collapses exponentially to $0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Writing $y = z_1 + \Delta$ in $\Phi_q(y) = \Phi_q(z_1) + \Phi_q(c)$ yields $\Delta + c_q\Log(1 + \Delta/z_1) = L_c$; recursive expansion in $1/z_1$ proves~\eqref{eq:laurent-ray}.
+(ii) $\im t = \alq R + \frac{\pi}{2} + \alq\im c + \arg c + O(R^{-1})$ increments $k(R)$ by $+1$ per $\Delta R = 2\pi/\alq = \frac{2\pi q}{1-q}$; substituting $|\zeta| \sim \alq|c|e^{\alq(a+\re c)}R$ into $\W_0(\zeta) = \Log\zeta - \Log\Log\zeta + O(\frac{\ln\ln|\zeta|}{\ln|\zeta|})$ gives the sawtooth law.
+(iii) Along $z_1 = -R+ib$, $\zeta = \alq(-R+ib)ce^{\alq(-R+ib+c)} \to 0$ gives the $W_0$ decay, while $\im t = \sigma\pi + S(b,c)/q - b/R + O(R^{-2})$ places $t$ inside $(-\pi, \pi)$ iff $-2\pi q < \sigma S(b,c) \le 0$ by Lemma~\ref{lem:wright-sheets}.
+\end{proof}
+
+\begin{theorem}[Balanced vs.\ unbalanced conjugate-infinity logarithmic law; {\rm [PROVED]}]\label{thm:conjugate-log}
+Fix $q \in (0,1)$, $a, c \in \R$, and $b_1, b_2 > 0$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Balanced $b_1 = b_2 = b$, $L := \ln(bR)$):} For large $R$, $A_q^{\mathrm{cont}}$ and $A_q^{(0)}$ coincide identically (zero sheet ambiguity), with
+  \begin{multline}\label{eq:conj-balanced}
+    A_q(a+ibR, c-ibR) = 2c_q L - c_q\ln(2c_q L) + (a+c) \\
+    + c_q\frac{\ln(2c_q L) - \alq(a+c)}{2L} + O\!\left(\frac{(\ln L)^2}{L^2}\right) + i\,\frac{c_q(c-a)}{bR}\bigl(1 + O(L^{-1})\bigr).
+  \end{multline}
+  \item \emph{(Unbalanced $b_1 \neq b_2$):} The linear imaginary mismatch halves the real $\ln R$ coefficient and adds an exact phase lag:
+  \begin{multline}\label{eq:conj-unbalanced}
+    A_q^{\mathrm{cont}}(a+ib_1 R, c-ib_2 R) = i(b_1-b_2)R + c_q\ln R + (a+c) \\
+    + c_q\ln\frac{b_1 b_2}{|b_1-b_2|} - i\frac{\pi c_q}{2}\sgn(b_1-b_2) + O\!\left(\frac{\ln R}{R}\right).
+  \end{multline}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Adding $\Log(a+ib_1 R) + \Log(c-ib_2 R)$ cancels $\pm i\pi/2$ and gives $t = i\alq(b_1-b_2)R + 2\ln R + \alq(a+c) + \ln(\alq b_1 b_2) + iR^{-1}(\frac{c}{b_2} - \frac{a}{b_1}) + O(R^{-2})$. Substituting into $\omega(t) = t - \Log t + \frac{\Log t}{t} + O((\frac{\ln|t|}{|t|})^2)$ and dividing by $\alq$ yields~\eqref{eq:conj-balanced} for $b_1 = b_2$ and~\eqref{eq:conj-unbalanced} for $b_1 \neq b_2$.
+\end{proof}
+
+Extending from $s = 1$ across the entire rational $(s,q)$ generator surface $\Phi_{s,q}(z) = \int_1^z ((1-q)+qt^{-s})^{1/s}\,dt + C_0$ reveals a 5-region scaling hierarchy with a discontinuous jump at $s = 0^-$:
+
+\begin{theorem}[5-region $(s,q)$ conjugate-infinity hierarchy and $s = 0^-$ exponent jump; {\rm [PROVED]}, {\rm [NUMERICAL]} across 7 slices]\label{thm:five-region-sq}
+Fix $q \in (0,1)$, $a, c \in \R$, and any real gauge constant $C_0$. As $R \to +\infty$, $A_{s,q}(a+iR, c-iR)$ is asymptotically real and positive with growth exponent $\gamma(s) := \lim_{R\to\infty}\frac{\ln A_{s,q}(a+iR, c-iR)}{\ln R}$ partitioned into five sharp regimes:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{Region~1 ($s > 1$, $\gamma(s) = 0$):} Bounded constant limit $A_\infty := \Phi_{s,q}^{-1}((1-q)^{1/s}(a+c) + 2\kappa(s,q))$ with $O(R^{1-s})$ approach (accelerating to $O(R^{-s})$ at even integers $s$).
+  \item \emph{Region~2 ($s = 1$, $\gamma(1) = 0^+$):} Critical logarithmic law $A_{1,q} = \frac{2q}{1-q}\ln R - \frac{q}{1-q}\ln(\frac{2q}{1-q}\ln R) + a + c + \frac{2C_0}{1-q} + O(\frac{\ln\ln R}{\ln R})$.
+  \item \emph{Region~3 ($0 < s < 1$, $\gamma(s) = 1 - s$):} Gauge-independent sublinear power law
+  \[
+    A_{s,q}(a+iR, c-iR) = \frac{2q\sin(\pi s/2)}{(1-q)s(1-s)}\,R^{1-s}\bigl(1 + O(R^{-\min(s, s(1-s))})\bigr).
+  \]
+  \item \emph{Region~4 ($s = 0$, $\gamma(0) = 1$):} Linear scaling with $K_q := 2\sin\frac{\pi q}{2}$ and Box--Cox $O(R^q)$ shift:
+  \[
+    A_{0,q}(a+iR, c-iR) = K_q^{\frac{1}{1-q}} R + \frac{(1-q)C_0 - 1}{1-q} K_q^{\frac{q}{1-q}} R^q + O(1).
+  \]
+  \item \emph{Region~5 ($s = -r < 0$, $\gamma(s) = 2$ --- discontinuous jump $1 \to 2$ at $s = 0^-$):} Universal quadratic growth for every $r > 0$,
+  \begin{align}\label{eq:region5-quad}
+    A_{-r,q}(a+iR, c-iR) &= C_{-r,q}\,R^2\bigl(1 + O(R^{-\min(1,r)})\bigr), \nonumber\\
+    C_{-r,q} &:= \exp\!\left(q^{1/r} C_0 - \frac{1}{r}\int_0^{\alq}\frac{1-(1+u)^{-1/r}}{u}\,du\right),
+  \end{align}
+  with Box--Cox gauge ($C_0 = 0$) closed forms $C_{-1/2,q}^{\mathrm{BC}} = q^2 e^{-2(1-q)}$, $C_{-1,q}^{\mathrm{BC}} = q$, and $C_{-2,q}^{\mathrm{BC}} = \frac{2\sqrt{q}}{1+\sqrt{q}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $s > 0$, $\Phi'_{s,q}(z) = (1-q)^{1/s}(1 + \frac{c_q}{s}z^{-s} + O(z^{-2s}))$ integrates to $(1-q)^{1/s}z + \kappa - \frac{(1-q)^{1/s}c_q}{s(s-1)}z^{1-s} + O(z^{1-2s})$ for $s > 1$ (giving~(i)) and $(1-q)^{1/s}(z + \frac{c_q}{s(1-s)}z^{1-s}) + \dots$ for $0 < s < 1$, where $z_1^{1-s}+z_2^{1-s} = 2\sin(\frac{\pi s}{2})R^{1-s} + O(R^{-s})$ gives~(iii). Region~2 is Theorem~\ref{thm:conjugate-log}(i); Region~4 is direct binomial expansion of $(z_1^{1-q} + z_2^{1-q} + (1-q)C_0 - 1)^{1/(1-q)}$. For $s = -r < 0$, $\Phi'_{-r,q}(z) = q^{-1/r} z^{-1}(1 + \alq z^{-r})^{-1/r}$ integrates to $q^{-1/r}\Log z + \mu(r,q) + O(z^{-r})$ with $q^{1/r}(\mu - C_0) = -\frac{1}{r}\int_0^{\alq}\frac{1-(1+u)^{-1/r}}{u}\,du$; summing at $a+iR, c-iR$ yields $2q^{-1/r}\ln R + 2\mu(r,q)$, whose inverse is $e^{q^{1/r}\mu(r,q)} R^2(1 + O(R^{-\min(1,r)}))$, proving~\eqref{eq:region5-quad} and the elementary closed forms at $r \in \{\frac{1}{2}, 1, 2\}$.
+\end{proof}
+
+\begin{theorem}[Strip-2 complex infinities and critical periodic-orbit rank $q_* = \frac{e}{e+1}$; {\rm [PROVED]}]\label{thm:strip2-complex-inf}
+Fix $q \in (0,1)$, $a \in \Rpos \setminus \{e_q\}$, and $b \in \R \setminus \{0\}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Slot~1, $M_q(a+iR, b)$):} $M_q^{\mathrm{cont}}(a+iR, b) = ibR + c_q(b-1)\ln R + ab - c_q\ln|b| + i\frac{\pi c_q}{2}(b - \sgn b) + O(\frac{\ln R}{R})$, whereas on the principal sheet $M_q^{(0)}(a+iR, b) = e^{\alq ab} R^{-|b|} e^{i(\alq b R + \frac{\pi b}{2})}(1 + O(R^{-\min(1,|b|)})) \to 0$ algebraically for $b < 0$.
+  \item \emph{(Slot~2, $M_q(a, iR)$):} $R \mapsto M_q^{(0)}(a, iR) = \alq^{-1}\W_0(\alq e^{iR\Phi_q(a)/q})$ is strictly periodic with period $\Delta R = \frac{2\pi q}{|\Phi_q(a)|}$, undergoing a sharp geometric transition at $q_* := \frac{e}{e+1}$ ($\alq = 1/e$): smooth closed loop for $q > q_*$, square-root cusp corner at $-e$ for $q = q_*$, and jump-discontinuous orbit for $q < q_*$. Meanwhile $M_q^{\mathrm{cont}}(a, iR) = i\frac{\Phi_q(a)}{1-q}R - c_q\ln(\frac{|\Phi_q(a)|R}{1-q}) - i\frac{\pi c_q}{2}\sgn\Phi_q(a) + O(\frac{\ln R}{R})$ climbs sheets periodically while drifting into the left half-plane.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Immediate from $\omega(t) = t - \Log t + O(\frac{\ln|t|}{|t|})$ for $t = i\alq b R + b\ln R + \alq ab + \ln\alq + i\frac{\pi b}{2} + O(R^{-1})$ in~(i) and $t = \ln\alq + i R\Phi_q(a)/q$ in~(ii), noting that $|\zeta| = \alq$ intersects the branch point $\zeta = -1/e$ ($\W_0(-1/e) = -1$) iff $\alq = 1/e \iff q = \frac{e}{e+1}$.
+\end{proof}
+
+\subsection{Elliptic boundary faces of \texorpdfstring{$\overline{\Mcal}_5$}{M5-bar}: tropical \texorpdfstring{$s \to \pm\infty$}{s -> +-infty}, antipodal \texorpdfstring{$q \to \pm\infty$}{q -> +-infty}, and bounded \texorpdfstring{$r \to +\infty$}{r -> +infty}}
+
+Fix a real lattice $\Lambda$ with $e_1 = \wp(\omega_1;\tau) > 0$ and $q \in (0, 1)$, $m_q := \min(q, 1-q)$.
+
+\begin{theorem}[Tropical elliptic collapse as $s \to \pm\infty$, $\Theta(1/|s|)$ rate, and dilogarithm corner layer; {\rm [PROVED]} + {\rm [NULL]}, {\rm [NUMERICAL]} to 36 digits]\label{thm:tropical-elliptic}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Globally on $I = (0, 2\omega_1)$, $m_q^{1/s}\max(1,\wp) \le \Phi'_{s,q;\tau} \le \max(1,\wp)$ ($s > 0$) and $\min(1,\wp) \le \Phi'_{s,q;\tau} \le m_q^{-1/|s|}\min(1,\wp)$ ($s < 0$), so $\Phi'_{s,q;\tau} \uparrow \max(1,\wp)$ uniformly on compacta of $I$ ($s \to +\infty$) and $\Phi'_{s,q;\tau} \downarrow \min(1,\wp)$ uniformly on $[0, 2\omega_1]$ ($s \to -\infty$), independent of $q$.
+  \item In Regime~I ($e_1 \ge 1$), $\Phi_{+\infty;\tau}^{\mathrm{ctr}}(u) = -(\zeta(u)-\eta_1)$ and $\widetilde{\Phi}_{-\infty;\tau}(u) = u$. In Regime~II ($0 < e_1 < 1$, unique $u_1 \in (0,\omega_1)$ with $\wp(u_1) = 1$), both limits are $C^1$ piecewise-analytic gluing $-\zeta$ and $u$ across $u_1, 2\omega_1 - u_1$, with exact compact $\Sbb^1$ circumference $2L_{-\infty}(\tau) = 2u_1 + 2(\zeta(u_1;\tau) - \eta_1)$.
+  \item \emph{(Correction {\rm [NULL]} for exponential convergence; Fermi--Dirac dilogarithm corner):} Because $q^{1/s} = 1 + \frac{\ln q}{s} + O(s^{-2})$, bulk convergence is strictly $\Theta(1/|s|)$ (never exponential away from $u_1$):
+  \begin{multline*}
+    2L_{-r,q;\tau} - 2L_{-\infty}(\tau) = \frac{2}{r}\bigl(-u_1\ln(1-q) - (\zeta(u_1)-\eta_1)\ln q\bigr) \\
+    + O(r^{-2}) \qquad (r = -s \to +\infty).
+  \end{multline*}
+  In the stretched variable $\xi = s(u - u_1)$, $\Phi''_{s,q;\tau}(u_1 + \xi/s) = \frac{q e^{\wp'(u_1)\xi}}{(1-q)+q e^{\wp'(u_1)\xi}}\wp'(u_1) + O(s^{-1})$ forms a Fermi--Dirac step, and subtracting the bulk asymptote $\Phi'^{\mathrm{bulk}}_{s,q} := q^{1/s}\wp\mathbf{1}_{\{\wp>1\}} + (1-q)^{1/s}\mathbf{1}_{\{\wp<1\}}$ isolates an exponentially localized corner bump of quantized dilogarithm area
+  \begin{equation}\label{eq:dilog-bump}
+    \int_{u_1-\delta}^{u_1+\delta}\bigl(\Phi'_{s,q;\tau}(u) - \Phi'^{\mathrm{bulk}}_{s,q;\tau}(u)\bigr)\,du = \frac{\frac{\pi^2}{6} + \frac{1}{2}(\ln c_q)^2}{|\wp'(u_1)|\,s^2} + O(s^{-3}) \qquad (s \to +\infty).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(i)--(ii) follow from $m_q^{1/s}\max(1,w) \le ((1-q)+qw^s)^{1/s} \le \max(1,w)$ ($s > 0$) and piecewise integration via $\zeta' = -\wp$. For~(iii), Dominated Convergence yields the $\Theta(1/|s|)$ bulk rate, and $\wp(u_1+\xi/s)^s \to e^{\wp'(u_1)\xi}$ gives the Fermi--Dirac layer. Setting $x = s(\wp(u)-1) \approx -s|\wp'(u_1)|(u-u_1)$, the residual integrates to $(|\wp'(u_1)|s^2)^{-1}(\int_{-\infty}^0 \ln(1+c_q e^x)\,dx + \int_0^\infty \ln(1+c_q^{-1}e^{-x})\,dx) = (-\Li_2(-c_q) - \Li_2(-c_q^{-1}))/(|\wp'(u_1)|s^2)$, yielding~\eqref{eq:dilog-bump} by Euler's dilogarithm inversion identity.
+\end{proof}
+
+\begin{theorem}[Antipodal rank boundary $q \to \pm\infty$ and survival of $\lociA$; {\rm [PROVED]}]\label{thm:antipodal-q}
+Because $A_{\kappa\Phi} = A_\Phi$ for all $\kappa \in \R^\times$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item At rational $s = 1$, $q \to \pm\infty$ glues to a single $\R\Pbb^1$ antipode $\Phi_\infty^{\mathrm{rat}}(x) = -x + \ln x$ with fold wall $x = 1$, defining two global associative semigroups $A_\infty^-(a,b) = -\W_0(-abe^{-(a+b)})$ on $(0,1)$ and $A_\infty^+(a,b) = -\W_{-1}(-abe^{-(a+b)})$ on $(1,\infty)$. Since $\lociA \subset (1,\infty)^2$, all of $\lociA$---including $2[\infty]2 = 4$---survives identically on $A_\infty^+$.
+  \item On elliptic $E_\tau$, $\Phi_{1,\infty;\tau}^{\mathrm{ell}}(u) = -u - \zeta(u)$ ($\Phi' = \wp - 1$) stays a global homeomorphism in Regime~I ($e_1 \ge 1$) and develops fold walls at $\wp = 1$ in Regime~II; at $s = -1$, $\widehat{\Phi}'_{-1,\infty} = \frac{\wp}{\wp-1}$ stays smooth in the compact $\Sbb^1$-phase in Regime~I and develops simple poles at $u_1, 2\omega_1 - u_1$ in Regime~II; for general $s \neq 0$, Regime~II develops Puiseux singularities $|u - u_1|^{1/s}$ at $\wp = 1$, while $s = 0$ has an essential exponential singularity.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Divide $\Phi_q$ by $q$ (or $|q|^{1/s}$); on $\lociA$ ($a+b = ab > 1$), $\Phi_\infty^{\mathrm{rat}}(ab) = -ab + \ln(ab) = \Phi_\infty^{\mathrm{rat}}(a) + \Phi_\infty^{\mathrm{rat}}(b)$ lands on the upper branch $-\W_{-1}$, giving $A_\infty^+(a,b) = ab$. Part~(ii) follows immediately from $\wp(u) - 1 = \wp'(u_1)(u - u_1) + O((u-u_1)^2)$.
+\end{proof}
+
+In classical arithmetic and rational Construction~A, any fixed-phase ladder $r_n = n + q_0 \to +\infty$ explodes to $+\infty$ for every base $a > 2$. On $\Mfive(\tau)$ for any smooth elliptic curve, boundedness of $I = (0, 2\omega_1)$ reverses this completely:
+
+\begin{theorem}[Universal boundedness of elliptic $r \to +\infty$ ladders along $r_n = n + q_0$; {\rm [PROVED]}, {\rm [NUMERICAL]} to 36 digits]\label{thm:ell-r-bounded}
+Let $\Lambda$ have $e_1 > 0$, $\omega_1 > \frac{1}{2}$, fix $(s, q_0)$ in the non-compact $\R$-phase with gauge $C$, and let $a \in (\max(1, e_C), 2\omega_1)$ be an orientation-preserving base. Let $\{L_n : [0,\infty) \to I\}_{n\ge 0}$ be any strictly increasing real-height Abel/Goodstein ladder along the fixed-phase sequence $r_n = n + q_0$ ($L_0(x) = \Phi_C^{-1}(x\Phi_C(a))$, $L_n(0) = 1$, $L_n(1) = a$, $L_{n+1}(y+1) = L_n(L_{n+1}(y))$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Every rung $L_n$ stays strictly inside $[1, U(a)) \Subset (0, 2\omega_1)$, where $U(a) := \Phi_C^{-1}(2\omega_1\Phi_C(a)) < 2\omega_1$, for \emph{all} $n \ge 0$ and \emph{all} $a \in (\max(1,e_C), 2\omega_1)$---even for $a \ge 2$ (when $\omega_1 > 1$) and on Paper~8's bistable upper branch $x_3(a)$.
+  \item The least fixed points $p^{(n)}(a) := \lim_{k\to\infty} L_n^{\circ k}(1) \in (a, 2\omega_1)$ form a strictly decreasing convergent ceiling tower: $2\omega_1 > U(a) \ge p^{(0)}(a) > p^{(1)}(a) > \cdots \downarrow p^{(\infty)}(a) \ge a > 1$.
+  \item For $a \in (2, 2\omega_1)$, $n \mapsto L_n(2)$ is strictly increasing yet squeezed strictly below $p^{(n)}(a)$:
+  \begin{equation}\label{eq:ell-squeeze}
+    a < L_0(2) < L_1(2) < \cdots \uparrow c_\infty(a) \le p^{(\infty)}(a) < \cdots < p^{(1)}(a) < p^{(0)}(a) < U(a) < 2\omega_1,
+  \end{equation}
+  and $L_{n+1}$ crosses $L_n$ at some $y_n^* \in (2, p^{(n+1)}(a))$ for every $n \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $\Phi_C : (0,2\omega_1) \xrightarrow{\sim} \R$ is strictly increasing, $L_0([0, 2\omega_1]) = [e_C, U(a)] \Subset (0,2\omega_1)$, so induction via $L_{n+1}(y) = L_n(L_{n+1}(y-1))$ keeps all rungs below $U(a) < 2\omega_1$. (ii) Since $L_n(1) = a > 1$ and $L_n$ is bounded by $2\omega_1$, $L_n^{\circ k}(1) \uparrow p^{(n)}(a)$, giving $L_{n+1}([0,\infty)) = [1, p^{(n)}(a))$; hence its fixed point $p^{(n+1)}(a)$ satisfies $p^{(n+1)}(a) < p^{(n)}(a)$. (iii) From $L_{n+1}(2) = L_n(a)$ and $2 < a < p^{(n)}(a)$, monotonicity gives $L_n(2) < L_{n+1}(2)$ and $L_n(2) < L_n(p^{(n)}(a)) = p^{(n)}(a)$, proving~\eqref{eq:ell-squeeze}. Since $L_{n+1}(2) > L_n(2)$ whereas $L_{n+1}(p^{(n+1)}) = p^{(n+1)} < L_n(p^{(n+1)})$, the Intermediate Value Theorem produces $y_n^* \in (2, p^{(n+1)})$ with $L_{n+1}(y_n^*) = L_n(y_n^*)$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Complete $+\infty$ vs.\ $-\infty$ rank asymmetry across operational phases of $\Mfive(\tau)$.}
+\label{tab:rank-asymmetry}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{2.9cm}p{4.3cm}p{4.3cm}@{}}
+\toprule
+Phase & $r \to +\infty$ boundary ($r_n = n + q_0$) & $r \to -\infty$ boundary \\
+\midrule
+Rational ($\omega_1 = \infty$) & Explosion at $a = 2$: capped $\min(b+1,a)$ on $[1,2]$ vs.\ $+\infty$ for $a > 2$ & Base-$c$ trichotomy: $\max(a,b)$, $\max(a,b,e)$, or $\max(a,b,p_2(c))$ \\
+Elliptic $\R$-phase ($s > 0$) & Universally bounded inside $(0,2\omega_1)$ even for $a > 2$; ceilings $p^{(n)} \downarrow p^{(\infty)}$ & Transported base-$c$ trichotomy $\max(a,b,\Phi^{-1}(p_2(c)))$ \\
+Elliptic $\Sbb^1$-phase ($s < 0$) & Attracting $x_2(a)$ ($a < a_{\mathrm{wrap}}$); degree-$d$ / $\beta$-maps ($a \ge a_{\mathrm{wrap}}$) & Topologically obstructed/empty without puncturing $E_\tau(\R)^\circ$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Boundary polytope $\overline{\Mcal}_5$ and codimension-$2$ corner commutativity audit; {\rm [PROVED]}]\label{prop:corner-audit}
+Compactifying $\Mfive(\tau)$ (and $\Msixmod$) yields nine codimension-$1$ faces ($\Fcal_{s=\pm\infty}$, $\Fcal_{q=0,1}$, $\Fcal_{q=\infty}$, $\Fcal_{r=\pm\infty}$, $\Fcal_{u=0,2\omega_1}$, $\Fcal_{a,b\in S^1_\infty}$, and $\Fcal_{\tau=i\infty}$). Among the ten principal codimension-$2$ corners, $(s\to\pm\infty)\cap(\tau\to i\infty)$ commutes unconditionally (by Moore--Osgood uniform convergence), $(q\to +\infty)\cap(q\to -\infty)$ glues projectively at $s = \pm 1$, $(s\to\pm\infty)\cap(q\to 1^-/0^+)$ and $(s\to +\infty)\cap(q\to +\infty)$ commute in Regime~I ($e_1 \ge 1$) and fail in Regime~II, while seven sharp corner anomalies fail to commute:
+(1)~$(s\to +\infty)\cap(q\to 0^+)$ ($\max(1,\wp) \neq 1$);
+(2)~$(s\to 0^\pm)\cap(R\to\infty)$ in $A_{s,q}(a+iR, c-iR)$ (amplitude mismatch at $0^+$, exponent jump $1 \to 2$ at $0^-$);
+(3)~$(s\to +\infty)\cap(q\to +\infty)$ in Regime~II;
+(4)~$(r\to +\infty)\cap(\omega_1\to\infty)$ for $a > 2$ (bounded elliptic squeeze vs.\ rational explosion);
+(5)~$(r\to -\infty)\cap(s\to 0^-)$ ($q < \frac{1}{2}$, smooth floor vs.\ $\Sbb^1$ obstruction);
+(6)~$(b_1\to b_2)\cap(R\to\infty)$ (doubling of the $\ln R$ coefficient);
+(7)~$(a\to e_q)\cap(R\to\infty)$ in $M_q(a, iR)$ (stationary $e_q$ vs.\ linear divergence).
+\end{proposition}
+
+\begin{proof}
+Each item is an immediate comparison of the exact iterated limits established in Theorems~\ref{thm:cardinal-rays}--\ref{thm:ell-r-bounded} together with Paper~7's nodal limits and Paper~8's negative-rank theorems; for $(s\to\pm\infty)\cap(\tau\to i\infty)$, uniform convergence on compacta justifies interchanging the limits by Moore--Osgood.
+\end{proof}

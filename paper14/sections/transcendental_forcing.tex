@@ -1,0 +1,228 @@
+\section{General Transcendental Operations and the Global 2-vs-3-vs-4 Collapsed-Line Law}\label{sec:trans-forcing}
+
+When $(a, b) \in \Qbar_{>0}^2 \setminus \loci_\nu$ are algebraic, Hermite--Lindemann \cite{lindemann1882} unconditionally forces every interior algebraic rank $q \in (0, 1) \cap \Qbar$ to produce a transcendental output on Construction~A \cite{louderback-paper13}. In this section we establish the sharp boundary between avoidable algebraicity and unconditionally forced transcendence when $(a, b) \in \Tbb_{>0}^2$ are arbitrary transcendental numbers, resolving single-rank avoidance, two-rank structural anatomy, the flagship global 2-vs-3-vs-4 collapsed-line sharpness theorem, three-tier $s$-axis conservation, dual-channel leakage, $\C/\Hbb$ conjugate cancellation, and the universal $(a, b)$-free fold-partner law. All symbolic identities and $75$-dps evaluations in this section are independently certified in \code{verify\_transcendental\_}\allowbreak\code{operations\_forcing\_5d.py} (Table~\ref{tab:verif-scripts}), and the core calculus/algebraic engines are machine-checked in Lean~4 (Section~\ref{sec:formal-open}).
+
+\subsection{One-rank avoidance versus two-rank Baker/HL structural anatomy}
+
+Let $\Lcal := \{\lambda \in \C : e^\lambda \in \Qbar^\times\}$ and $\Ltilde := \Qbar + \Qbar \cdot \Lcal$.
+
+\begin{theorem}[1-rank avoidance and 2-rank Baker/HL structural forcing; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{NUMERICAL}]\label{thm:one-two-rank}
+Consider Strip~$1$ of Construction~A ($s = +1$, $r = 1 + q$, $\alpha(r) = \frac{1-q}{q} = \frac{2-r}{r-1}$).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{1-rank avoidance \ep{NULL} for single-rank forcing:}
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em,itemsep=1pt]
+    \item \emph{(Variable rank)} For every $(a, b) \in \Tbb_{>0}^2 \setminus \lociA$ and every $u \in \Qbar_{>0}$ strictly between $a + b$ and $ab$, the unique interior rank $r_* = R_{a,b}(u) \in (1, 2)$ satisfies $A_{1, r_* - 1}(a, b) = u \in \Qbar$; more generally, every $u \in \Qbar_{>0} \setminus \{f_-(a, b), f_+(a, b)\}$ is attained at $r_* = R_{a,b}(u) \in \R$ (for instance, at $(\pi, e^\pi)$, $u = 40$ is attained at $r_* = 1.9582650017753335\ldots \in (1, 2)$).
+    \item \emph{(Fixed rational rank)} For any $q \in (0, 1) \cap \Qbar$ ($\alpha = \frac{1-q}{q} > 0$) and any $u \in \Qbar_{>0}$, the bijection $a \mapsto b_q(a; u) = \alpha^{-1} W_0(\alpha \frac{u}{a} e^{\alpha(u-a)})$ on $(0, u)$ produces an uncountable continuum of pairs $(a, b) \in \Tbb_{>0}^2$ with $A_{1,q}(a, b) = u$. Moreover, for any $\gamma \in \Qbar \setminus \{0, \alpha\}$ with $0 < \alpha^{-1} W_0(\alpha e^\gamma) < u$, setting
+    \[
+      a := \frac{1}{\alpha} W_0(\alpha e^\gamma), \qquad b := \frac{1}{\alpha} W_0\bigl(\alpha u e^{\alpha u - \gamma}\bigr)
+    \]
+    yields \emph{both} $a \in \Tbb_{>0}$ and $b \in \Tbb_{>0}$ unconditionally by Hermite--Lindemann \cite{lindemann1882} with $A_{1,q}(a, b) = u$. At $q = \frac{1}{2}$ ($\alpha = 1$), $u = 5$, $\gamma = 2$, this gives the explicit unconditional witness
+    \begin{equation}\label{eq:one-rank-witness}
+    \begin{aligned}
+      a &= W_0(e^2) = 1.5571455989976114\ldots \in \Tbb, \\
+      b &= W_0(5 e^3) = 3.3889251161906278\ldots \in \Tbb, \qquad
+      A_{1,1/2}(a, b) = 5.
+    \end{aligned}
+    \end{equation}
+    (Similarly, at $a = \pi$, $b = W_0(\frac{5}{\pi} e^{5-\pi}) = 1.7585983010905336\ldots$ solves $A_{1,1/2}(\pi, b) = 5$, with $b \in \Tbb$ \ep{PROVED (conditional)} under Schanuel's Conjecture.)
+  \end{enumerate}
+  \item \textbf{2-rank structural forcing \ep{PROVED (unconditional)}:} If $(a, b) \in \Rpos^2 \setminus \lociA$ attains algebraic outputs $u_1, u_2 \in \Qbar_{>0}$ at two distinct collapsed algebraic ranks $r_1, r_2 \in \Qbar \setminus \{1, 2\}$ ($\alpha_j = \frac{2-r_j}{r_j-1} \in \Qbar^\times$), then $u_1 \neq u_2$ and $(a, b)$ is rigidly forced to satisfy
+  \begin{equation}\label{eq:two-rank-anatomy}
+  \begin{aligned}
+    a + b &= \frac{\alpha_1 u_1 - \alpha_2 u_2 + \ln(u_1/u_2)}{\alpha_1 - \alpha_2} \in \Ltilde \cap \Tbb, \\
+    ab &= \left(\frac{u_2^{\alpha_1}}{u_1^{\alpha_2}}\right)^{\frac{1}{\alpha_1 - \alpha_2}} \exp\!\left(\frac{\alpha_1 \alpha_2 (u_2 - u_1)}{\alpha_1 - \alpha_2}\right) \in \Tbb.
+  \end{aligned}
+  \end{equation}
+  In particular, at least one of $a, b$ is unconditionally transcendental (using Hermite--Lindemann \cite{lindemann1882} alone for $\alpha_1, \alpha_2 \in \Q^\times$ and Baker \cite{baker1966} for general $\alpha_1, \alpha_2 \in \Qbar^\times$), while for rational $q_1, q_2$ both $a, b \in \Tbb$ with $\trdeg_\Q \Q(a, b) = 2$ under Schanuel's Conjecture \ep{PROVED (conditional)}.
+  \item \textbf{Explicit 2-rank witnesses in both Regimes~I and~II \ep{NUMERICAL}:} At $(q_1, q_2) = (\frac{1}{2}, \frac{1}{3})$ ($\alpha_1 = 1, \alpha_2 = 2$), solving $t^2 - P t + V = 0$ realizes rational targets in Regime~II ($u = (5, 6)$, $P = 7 + \ln\frac{6}{5}$, $V = \frac{25}{6}e^{-2}$, $(a, b) \approx (0.07938932757463, 7.10293222921933)$) and in Regime~I ($u = (10, \frac{49}{5})$, $P = \frac{48}{5} - \ln\frac{50}{49}$, $V = \frac{500}{49}e^{2/5}$, $(a, b) \approx (2.01133282097698, 7.56846447170550)$), verified to $2.21 \times 10^{-75}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Continuity and strict monotonicity of $q \mapsto A_{1,q}(a, b)$ give variable-rank avoidance. For the fixed-rank witness, $a = \alpha^{-1} W_0(\alpha e^\gamma)$ solves $\alpha a + \ln a = \gamma \iff e^{\gamma - \alpha a} = a$; if $a \in \Qbar_{>0}$, Hermite--Lindemann \cite{lindemann1882} forces $\gamma - \alpha a = 0$ and $a = 1$, contradicting $\gamma \neq \alpha$. Likewise, $b = \alpha^{-1} W_0(\alpha u e^{\alpha u - \gamma})$ solves $e^{\alpha(u - b) - \gamma} = b/u$, contradicting Hermite--Lindemann unless $b = u$ and $\gamma = 0$. Summing gives $\alpha(a + b) + \ln(ab) = \alpha u + \ln u$.
+
+(ii) Solving the linear system $\alpha_j P + Q = \alpha_j u_j + \ln u_j$ ($j = 1, 2$) yields \eqref{eq:two-rank-anatomy} (machine-checked in Lean~4 as \lean{two\_rank\_elim\_sum} and \lean{two\_rank\_elim\_prod}). If $u_1 = u_2$, then $(\alpha_1 - \alpha_2)P = (\alpha_1 - \alpha_2)u_1$ forces $P = u_1 = e^Q = V$, contradicting $(a, b) \notin \lociA$. Hence $\ln(u_1/u_2) \in \Tbb$ by Hermite--Lindemann, forcing $a + b \in \Ltilde \cap \Tbb$. If $V = ab \in \Qbar_{>0}$, then
+\[
+  \frac{\alpha_1\alpha_2(u_2 - u_1)}{\alpha_1 - \alpha_2} + \frac{\alpha_1}{\alpha_1 - \alpha_2}\ln u_2 - \frac{\alpha_2}{\alpha_1 - \alpha_2}\ln u_1 - \ln V = 0
+\]
+has nonzero algebraic constant term $\gamma := \frac{\alpha_1\alpha_2(u_2 - u_1)}{\alpha_1 - \alpha_2} \in \Qbar^\times$, contradicting Baker's inhomogeneous theorem \cite{baker1966,baker1975} (and Hermite--Lindemann directly when $\alpha_1, \alpha_2 \in \Q^\times$). Under Schanuel's Conjecture for rational $\alpha_1, \alpha_2$, $(\gamma, \ln(u_1/u_2))$ is $\Q$-linearly independent, forcing $\trdeg_\Q \Q(\ln(u_1/u_2), e^\gamma) = 2$, so $\trdeg_\Q \Q(a, b) = \trdeg_\Q \Q(a + b, ab) = 2$. (iii) follows by direct substitution.
+\end{proof}
+
+\subsection{Flagship Global 2-vs-3-vs-4 Collapsed-Line Sharpness Theorem}
+
+In Paper~5 \cite{louderback-paper5}, it was proved that on the closed interior strip $q \in [0, 1]$ ($\alpha \in [0, \infty]$), at most two algebraic ranks can yield algebraic outputs off $\loci_\nu$. Extending to the \emph{entire} collapsed rank line $r \in \R$ (permitting $\alpha < 0$, including the Regime-I overhang $r > \nu + 1$ and lower-strip ranks $r < \nu$) triggers a sharp geometric phase transition: the bound jumps from $2$ to $3$---achieved even on a single connected overhang branch---while $4$ distinct algebraic collapsed ranks is unconditionally impossible.
+
+For Strip~$\nu \in \{1, 2\}$ and $(a, b) \in \Rpos^2 \setminus \loci_\nu$, define the global collapsed algebraic-output set
+\begin{equation}\label{eq:R-alg-def}
+  \Rcal_{\mathrm{alg}}^{(\nu)}(a, b) := \bigl\{(r, u) \in \Qbar \times \Qbar_{>0} : (r = \nu,\, u = P_\nu) \text{ or } (r \neq \nu,\, R_{a,b}^{(\nu)}(u) = r)\bigr\}.
+\end{equation}
+
+\begin{theorem}[Global 2-vs-3-vs-4 Collapsed-Line Algebraicity Law; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{NUMERICAL}]\label{thm:global-234}
+Fix Strip~$\nu \in \{1, 2\}$ and any positive real pair $(a, b) \in \Rpos^2 \setminus \loci_\nu$ (algebraic or arbitrary transcendental).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Unique algebraic output per rank:} Every $r \in \Qbar$ occurs at most once in $\Rcal_{\mathrm{alg}}^{(\nu)}(a, b)$ (by Hermite--Lindemann \cite{lindemann1882} alone).
+  \item \textbf{Sharp interior and mixed exclusion bound $= 2$:} On $[\nu, \nu + 1]$, $|\Rcal_{\mathrm{alg}}^{(\nu)}(a, b) \cap ([\nu, \nu + 1] \times \Qbar_{>0})| \le 2$ (sharp). Moreover, if $\Rcal_{\mathrm{alg}}^{(\nu)}(a, b)$ contains even \emph{one} point $(r_0, u_0)$ with $r_0 \in [\nu, \nu + 1]$ (in particular if $P_\nu \in \Qbar$ or $V_\nu \in \Qbar$), then $|\Rcal_{\mathrm{alg}}^{(\nu)}(a, b)| \le 2$ globally on all of $\R$.
+  \item \textbf{Sharp global collapsed-line bound $= 3$ and unconditional 4-rank impossibility \ep{NULL}:} Across the entire collapsed rank line $r \in \R$,
+  \begin{equation}\label{eq:global-bound-3}
+    \bigl|\Rcal_{\mathrm{alg}}^{(\nu)}(a, b)\bigr| \le 3 \qquad \bigl(\forall (a, b) \in \Rpos^2 \setminus \loci_\nu,\; \nu \in \{1, 2\}\bigr),
+  \end{equation}
+  unconditionally via Baker \cite{baker1966} for algebraic ranks $r_j \in \Qbar$ (and Hermite--Lindemann \cite{lindemann1882} alone for rational ranks $r_j \in \Q$). Equality $|\Rcal_{\mathrm{alg}}^{(\nu)}(a, b)| = 3$ requires all three ranks to lie outside $[\nu, \nu + 1]$ ($\alpha_j < 0$) and $(u_j, \alpha_j)$ to lie on the unique 1-inflection-point curve $u_j = S_0 - K/\alpha_j$ with $S_0 < 0, K > 0$.
+  \item \textbf{Exact sharpness of bound~$3$ via universal $\ln 3$-cancellation:} For any $\varepsilon, \lambda \in \Q_{>0}$ with $\theta := \lambda\varepsilon \in (0, \ln 3)$, setting
+  \begin{equation}\label{eq:ln3-family}
+    P := \frac{\ln 3 - \theta}{\varepsilon} > 0, \qquad
+    V := 9\lambda e^{-4\theta} > 0, \qquad
+    (u_1, u_2, u_3) := \Bigl(\frac{\lambda}{3},\, \lambda,\, 3\lambda\Bigr) \in \Q_{>0}^3
+  \end{equation}
+  cancels $\ln 3$ identically from $R_{a,b}^{(\nu)}(u_j)$, yielding three exact rational collapsed ranks
+  \[
+    R_{a,b}^{(\nu)}(u_1) = \nu + \frac{1}{1 - 3\varepsilon}, \qquad
+    R_{a,b}^{(\nu)}(u_2) = \nu + \frac{1}{1 - 2\varepsilon}, \qquad
+    R_{a,b}^{(\nu)}(u_3) = \nu + \frac{1}{1 - \varepsilon},
+  \]
+  with $\alpha_j = -(4 - j)\varepsilon$ straddling the unique inflection point $\alpha_{\mathrm{infl}} = -2\varepsilon = \alpha_2$. This realizes $|\Rcal_{\mathrm{alg}}^{(\nu)}| = 3$ with positive integers in all four geometries of Table~\ref{tab:three-rank-witnesses} (certified to $0$--$3.87 \times 10^{-75}$), including Witness~B where $u = (350, 1050, 3150)$ all lie strictly on the single connected Regime-I overhang branch $(y_{\mathrm{fold}}^+, \infty)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Four exact 3-rank sharpness witnesses realizing $|\Rcal_{\mathrm{alg}}^{(\nu)}(a, b)| = 3$ via \eqref{eq:ln3-family} (\ep{PROVED (computer-assisted)} + \ep{NUMERICAL}, $75$ dps, residuals $\le 3.87 \times 10^{-75}$).}
+\label{tab:three-rank-witnesses}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}l@{\;\;}l@{\;\;}c@{\;\;}l@{\;\;}l@{}}
+\toprule
+Wit. & Strip / Reg. & $(\varepsilon, \lambda)$ & $(u_1, u_2, u_3)$ and $(r_1, r_2, r_3)$ & Certified $(a, b)$ (10 digits) \\
+\midrule
+A & S1, Reg.~I & $(\frac{1}{10}, 3)$ & $(1, 3, 9)$; $(\frac{17}{7}, \frac{9}{4}, \frac{19}{9})$ & $(1.198012970,\; 6.788109917)$ \\
+B & S1, Reg.~I$^\dagger$ & $(\frac{1}{1000}, 1050)$ & $(350, 1050, 3150)$; $(\frac{1997}{997}, \frac{1000}{499}, \frac{1999}{999})$ & $(3.114625950,\; 45.49766272)$ \\
+C & S1, Reg.~II & $(\frac{1}{10}, \frac{3}{100})$ & $(\frac{1}{100}, \frac{3}{100}, \frac{9}{100})$; $(\frac{17}{7}, \frac{9}{4}, \frac{19}{9})$ & $(0.024404155,\; 10.93171873)$ \\
+D & Strip~2 & $(\frac{1}{10}, 3)$ & $(1, 3, 9)$; $(\frac{24}{7}, \frac{13}{4}, \frac{28}{9})$ & $(1.471237720,\; 5.428166217)$ \\
+\bottomrule
+\end{tabular}
+\smallskip
+\par\noindent\scriptsize $^\dagger$In Witness~B, $y_{\mathrm{fold}}^+ = 332.861477\ldots < 350$, placing all three integer outputs strictly on the single connected overhang $W_{-1}$-branch.
+\end{table}
+
+\begin{proof}
+Write $(P, Q, V) := (P_\nu, Q_\nu, V_\nu)$ ($P, V > 0$, $P \neq V$).
+(i) If $u_1 \neq u_2 \in \Qbar_{>0}$ share $\alpha \in \Qbar^\times$, subtracting $\alpha u_j + \ln u_j = \alpha P + Q$ yields $e^{\alpha(u_1 - u_2)} = u_2/u_1 \in \Qbar^\times$, contradicting Hermite--Lindemann \cite{lindemann1882}.
+
+(ii)--(iii) First, exclude endpoints $r \in \{\nu, \nu + 1\}$ in any 3-point configuration: if $P \in \Qbar$ and two other points $(r_1, u_1), (r_2, u_2)$ occur, then $\alpha_2(P - u_2) - \alpha_1(P - u_1) = \ln(u_2/u_1) \neq 0$ contradicts Hermite--Lindemann; if $V \in \Qbar$ ($\alpha_0 = 0$) and $\alpha_1 \neq \alpha_2 \in \Qbar^\times$, eliminating $(P, Q)$ gives $\alpha_1\alpha_2(u_2 - u_1) + (\alpha_2 - \alpha_1)\ln V - \alpha_2\ln u_1 + \alpha_1\ln u_2 = 0$, contradicting Baker \cite{baker1966} since $u_1 \neq u_2$.
+
+Now suppose $(r_j, u_j) \in \Rcal_{\mathrm{alg}}^{(\nu)}(a, b)$ for $j = 1, 2, 3$ with distinct $\alpha_1 < \alpha_2 < \alpha_3$ in $\Qbar^\times$. Multiplying $\alpha_j u_j + \ln u_j = \alpha_j P + Q$ by $(\alpha_3 - \alpha_2), (\alpha_1 - \alpha_3), (\alpha_2 - \alpha_1)$ and summing cancels $(P, Q)$ identically:
+\begin{equation}\label{eq:three-point-elim}
+  \Delta_g(\alpha_1, \alpha_2, \alpha_3) + (\alpha_3 - \alpha_2)\ln u_1 + (\alpha_1 - \alpha_3)\ln u_2 + (\alpha_2 - \alpha_1)\ln u_3 = 0,
+\end{equation}
+where $\Delta_g(\alpha_1, \alpha_2, \alpha_3) := \det\bigl(\begin{smallmatrix}1&1&1\\\alpha_1&\alpha_2&\alpha_3\\\alpha_1 u_1&\alpha_2 u_2&\alpha_3 u_3\end{smallmatrix}\bigr) \in \Qbar$. By Baker \cite{baker1966} (or Hermite--Lindemann upon clearing denominators and exponentiating when $\alpha_j \in \Q^\times$), both $\Delta_g = 0$ and the logarithmic form vanish identically. Collinearity of $(\alpha_j, \alpha_j u_j)$ and of $(\alpha_j, \ln u_j)$ yields unique $(S_0, K) \in \Qbar^2$ ($K \neq 0$ since $P \neq V$) and $(m, c) \in \R^2$ such that
+\begin{equation}\label{eq:collinearity-eq}
+  u_j = S_0 - \frac{K}{\alpha_j} \qquad \text{and} \qquad \ln u_j = m\alpha_j + c \qquad (j = 1, 2, 3),
+\end{equation}
+with $P = S_0 + m > 0$ and $Q = c - K$. Define $f(\alpha) := \ln(S_0 - K/\alpha)$ on $\Dcal_{S_0, K} := \{\alpha \in \R^\times : S_0 - K/\alpha > 0\}$ and $h(\alpha) := f(\alpha) - (m\alpha + c)$. Differentiating yields
+\[
+  f'(\alpha) = \frac{K}{\alpha(S_0\alpha - K)}, \qquad
+  f''(\alpha) = -\frac{K(2 S_0\alpha - K)}{\alpha^2(S_0\alpha - K)^2}.
+\]
+We exhaust all five sign cases of $(S_0, K) \in \R \times \R^\times$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,topsep=2pt]
+  \item \emph{Case~1 ($S_0 = 0$):} $\Dcal$ is a single open half-line where $f''(\alpha) = \alpha^{-2} > 0$, so $h$ has $\le 2$ roots.
+  \item \emph{Case~2 ($S_0 > 0, K < 0$):} $\Dcal = I_- \cup I_+ = (-\infty, -|K|/S_0) \cup (0, \infty)$ with $f' < 0$ globally, $f(I_-) = (-\infty, \ln S_0)$ ($f'' < 0$), and $f(I_+) = (\ln S_0, \infty)$ ($f'' > 0$). If $m > 0$, $h' < 0$ on both components ($\le 1 + 1 = 2$ roots); if $m \le 0$, the non-increasing line $m\alpha + c$ meets at most one component, on which $f''$ has constant sign ($\le 2$ roots).
+  \item \emph{Case~3 ($S_0 > 0, K > 0$):} $\Dcal = (-\infty, 0) \cup (K/S_0, \infty)$ with $f' > 0$ globally, $f(I_-) = (\ln S_0, \infty)$ ($f'' > 0$), $f(I_+) = (-\infty, \ln S_0)$ ($f'' < 0$); symmetrically $\le 2$ roots.
+  \item \emph{Case~4 ($S_0 < 0, K < 0$):} $\Dcal = (0, |K|/|S_0|)$ has $f' < 0$, forcing secant slope $m < 0$ and $P = S_0 + m < 0$, contradicting $P > 0$.
+  \item \emph{Case~5 ($S_0 < 0, K > 0$):} $\Dcal = (-K/|S_0|, 0) \subset (-\infty, 0)$ lies strictly in $\alpha < 0$, immediately proving the Stronger Mixed Exclusion of (ii)! On $\Dcal$, $f''(\alpha) = 0$ has the \emph{unique} root $\alpha_{\mathrm{infl}} = K/(2S_0) \in \Dcal$ ($f'' < 0$ left of $\alpha_{\mathrm{infl}}$, $f'' > 0$ right). If a fourth point $(r_4, u_4) \in \Rcal_{\mathrm{alg}}^{(\nu)}(a, b)$ existed, applying \eqref{eq:collinearity-eq} to $(\alpha_1, \alpha_2, \alpha_4)$ recovers the exact same $(S_0, K, m, c)$ (uniquely determined by $\alpha_1, \alpha_2$), giving $4$ distinct roots of $h$ in $\Dcal$. By Rolle's theorem applied twice, $h'' = f''$ would vanish at $\ge 2$ points in $\Dcal$, a contradiction (machine-checked in Lean~4 as \lean{fLog\_not\_four\_collinear\_case5}).
+\end{itemize}
+(iv) Direct substitution of \eqref{eq:ln3-family} with $S_0 = -\lambda$, $K = 4\lambda\varepsilon$, $\alpha_j = -(4 - j)\varepsilon$ cancels $\ln 3$ identically (machine-checked in Lean~4 as \lean{three\_rank\_parametric\_witness} and \lean{three\_rank\_witness\_1\_3\_9}). For Witness~B ($\theta = 1.05$, $\varepsilon = 10^{-3}$), $-\alpha_1 u_1 = 1.05 > 1$ puts $u_1 = 350 > (-\alpha_1)^{-1} = 333.\overline{3} > y_{\mathrm{fold}}^+ = 332.861477\ldots$, placing all three integers on the single $W_{-1}$-overhang branch. For Strip~2 (Witness~D), $Q_2/P_2 \approx 0.26243 < e^{-1}$ yields real positive $a = e^{-W_0(-Q_2/P_2)}$, $b = P_2/a$.
+\end{proof}
+
+\subsection{Three-tier \texorpdfstring{$s$}{s}-axis conservation, dual leakage, and \texorpdfstring{$\C/\Hbb$}{C/H} conjugate cancellation}
+
+Define the 5D transcendence degree profile $d_{\mathrm{tr}}(s, u, r, a, b) := \trdeg_\Q \Q(s, u, r, a, b)$. By Nesterenko \cite{nesterenko1996}, the pair $(a, b) = (\pi, e^\pi)$ unconditionally realizes $\trdeg_\Q \Q(a, b) = 2$.
+
+\begin{theorem}[Three-tier $s$-axis conservation and creation; \ep{PROVED (unconditional)} + \ep{PROVED (conditional)} + \ep{NUMERICAL}]\label{thm:s-tier-trdeg}
+Let $(a, b) \in \Tbb_{>0}^2$ satisfy $\trdeg_\Q \Q(a, b) = 2$ (e.g.\ $(\pi, e^\pi)$ unconditionally via \cite{nesterenko1996}). On Strip~$1$ ($r = 1 + q$):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Tier~1 ($s = -1$, polynomial slice $u = a + b + qab$ or Box--Cox $u = a + b - 1 + q(a - 1)(b - 1)$) \ep{PROVED (unconditional)}:} For every $q \in \Qbar$, $u \in \Tbb$ and $d_{\mathrm{tr}} = 2$; conversely, for every $u \in \Qbar$, the inverse rank $q \in \Tbb$ and $d_{\mathrm{tr}} = 2$ (exact conservation). At $(\pi, e^\pi)$, both $A_{-1,q}^{(0)}(\pi, e^\pi)$ and $q_*(u)$ are algebraically independent of $\Gamma(1/4)$.
+  \item \textbf{Tier~2 ($s = 0$, power-mean slice $u^{1-q} = a^{1-q} + b^{1-q} - c_q$):} For rational $q \in \Q \setminus \{1\}$, $u \in \Tbb$ and $d_{\mathrm{tr}} = 2$ \ep{PROVED (unconditional)}. At irrational $q = 1 - \sqrt{2}$, algebraic input $(2, 2)$ jumps $0 \to 1$ unconditionally ($2^{1 + 1/\sqrt{2}} \in \Tbb$ via Gelfond--Schneider \cite{gelfond1934,schneider1934}), while at $(e, \pi)$ Schanuel's Conjecture yields an exact $+1$ jump $d_{\mathrm{tr}}(0, (e^{\sqrt{2}} + \pi^{\sqrt{2}})^{1/\sqrt{2}}, 2 - \sqrt{2}, e, \pi) = 3$ \ep{PROVED (conditional)}.
+  \item \textbf{Tier~3 ($s = +1$, Construction~A):} At $(\pi, e^\pi)$, $\pi$ cancels identically from $D_{\pi, e^\pi}(u) = e^\pi - u + \ln(u/\pi)$, and for \emph{every} $a > 0$, setting $u = a$ at $(a, e^\pi)$ produces the $a$-independent Nesterenko-transcendental rank \ep{PROVED (unconditional)}
+  \begin{equation}\label{eq:nesterenko-rank-a-indep}
+    R_{a, e^\pi}(a) = 2 + \frac{\pi}{e^\pi - \pi} = 2.15708670174452099603\ldots \in \Tbb
+  \end{equation}
+  (algebraically independent of $\Gamma(1/4)$ by \cite{nesterenko1996}). (and $d_{\mathrm{tr}}(+1, u, R_{\pi, e^\pi}(u), \pi, e^\pi) = \trdeg_\Q \Q(\pi, e^\pi, \ln\pi) = 3$ under Schanuel; mirrored unconditionally functionally over $\C(x, y)$ by Ax \cite{ax1971}: $\trdeg_\C \C(x, y, R_{x,y}(u)) = 3$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Both $s = -1$ defining relations are nontrivial polynomials in $\Qbar[X, Y]$ for every $(q, u) \in \Qbar^2$, preventing collapse and keeping $u, q \in \Qbar(a, b)$.
+(ii) For $1 - q = m/n \in \Q^\times$, $u$ is algebraic over $\Q(a, b)$ and $u \in \Qbar_{>0}$ gives a nontrivial polynomial relation in $(a^{1/n}, b^{1/n})$. For $(e, \pi)$ at $q = 1 - \sqrt{2}$ under Schanuel, $(1, i\pi, \ln\pi, \sqrt{2}, \sqrt{2}\ln\pi)$ is $\Q$-independent (since $\ln\pi \notin \Qbar$), giving $\trdeg(e, \pi, \ln\pi, e^{\sqrt{2}}, \pi^{\sqrt{2}}) = 5$; any nontrivial $\Q$-relation involving $\ln u$ and $\sqrt{2}\ln u$ equates $e^{\sqrt{2}} + \pi^{\sqrt{2}}$ to a single fractional monomial in four algebraically independent numbers, impossible by Newton polytopes \cite{louderback-paper5}, so Schanuel on all $7$ exponents forces $d_{\mathrm{tr}} = 3$.
+(iii) Substituting $u = a$ into $D_{a, e^\pi}(u) = (a + e^\pi - u) + \ln(u/(ae^\pi))$ yields $D_{a, e^\pi}(a) = e^\pi - \pi$, giving \eqref{eq:nesterenko-rank-a-indep}. Under Schanuel, $(i\pi, \pi, \ln\pi)$ is $\Q$-independent (else $\pi$ is algebraic over $\Q(e^\pi)$, contradicting \cite{nesterenko1996}), so $\trdeg_\Q \Q(\pi, e^\pi, R_{\pi, e^\pi}(u)) = \trdeg_\Q \Q(\pi, e^\pi, \ln\pi) = 3$; functionally, $\partial_x \ln(xy) = x^{-1}$ gives $\trdeg_\C \C(x, y, \ln(xy)) = 3$ by Ax \cite{ax1971}.
+\end{proof}
+
+Even when 1-rank avoidance (Theorem~\ref{thm:one-two-rank}(i)) tunes $u = A_{1, q_*}(a, b) \in \Q$ using a transcendental rank $q_* \in \Tbb$, transcendence leaks unconditionally into the dual tangent channels of $\Dbb_{\varepsilon_1} \times \Dbb_{\varepsilon_2}$:
+
+\begin{theorem}[Dual-channel leakage wall, Hessian sharpness, and $\C/\Hbb$ conjugate cancellation; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NUMERICAL}]\label{thm:dual-leakage}
+On Construction~A ($s = +1$, Strip~$1$, $q \in (0, 1)$), lifting $(a, b) \in \Rpos^2$ to $(a + \varepsilon_1, b + \varepsilon_2) \in \Dbb_{\varepsilon_1} \times \Dbb_{\varepsilon_2}$ yields $A_{1,q}(a + \varepsilon_1, b + \varepsilon_2) = u + (\partial_a u)\varepsilon_1 + (\partial_b u)\varepsilon_2 + (\partial_a\partial_b u)\varepsilon_1\varepsilon_2 \in \Dbb^{\otimes 2}$ with logarithm-free channels $\partial_a u = \frac{u((1-q)a + q)}{a((1-q)u + q)}$, $\partial_b u = \frac{u((1-q)b + q)}{b((1-q)u + q)}$, and $\partial_a\partial_b u = \frac{q}{u((1-q)u + q)}(\partial_a u)(\partial_b u)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Individual-channel M\"obius forcing:} Solving for $a, b$ gives
+  \[
+    a = \frac{qu}{((1-q)u + q)\partial_a u - (1-q)u}, \qquad
+    b = \frac{qu}{((1-q)u + q)\partial_b u - (1-q)u}.
+  \]
+  Hence whenever $u, q \in \Qbar_{>0}$, $\partial_a u \in \Tbb \iff a \in \Tbb$ and $\partial_b u \in \Tbb \iff b \in \Tbb$ unconditionally (for instance, at $(W_0(e^2), W_0(5e^3))$, $q = \frac{1}{2}$, $u = 5$, both $\partial_a u$ and $\partial_b u$ are unconditionally transcendental).
+  \item \textbf{$u$-free tangent ratio and $q$-free leakage wall:} Assume $\trdeg_\Q \Q(a, b) = 2$. Then for every $q \in (0, 1) \cap \Qbar$ (regardless of $u$), $\frac{\partial_a u}{\partial_b u} = \frac{b((1-q)a + q)}{a((1-q)b + q)} \in \Tbb$ unconditionally. Eliminating $q$ yields the exact rank-independent identity
+  \begin{equation}\label{eq:qfree-leakage}
+    (\partial_a u - \partial_b u)\, ab - u(\partial_a u - 1)\, a + u(\partial_b u - 1)\, b = 0,
+  \end{equation}
+  proving that for \emph{every} rank $q \in (0, 1)$ (algebraic or transcendental, including the tuned rank $q_* \in \Tbb$ making $u \in \Q$), at least one of $\{u, \partial_a u, \partial_b u\}$ is unconditionally transcendental! (On $s = -1$, eliminating $q$ yields $a(\partial_a u - 1) = b(\partial_b u - 1)$.)
+  \item \textbf{Hessian contrast:} For $\trdeg_\Q \Q(a, b) = 2$ and $u, q \in \Qbar$, $\partial_a\partial_b u \in \Tbb$ unconditionally; for dependent $(a, b)$, primal $+$ Hessian rationality is avoidable (at $q = \frac{1}{2}$, $(a_{\mathrm{hess}}, b_{\mathrm{hess}}) \approx (0.376533126925, 5.504151422919)$ yields $u = 5$ and $\partial_a\partial_b u = \frac{1}{10}$ simultaneously, residuals $< 10^{-54}$).
+  \item \textbf{$\C/\Hbb$ conjugate cancellation:} At $a = \pi + ie^\pi$, $b = \pi - ie^\pi \in \C$, $\arg(a) + \arg(b) = 0$ incurs zero branch jump while $a + b = 2\pi$ and $ab = \pi^2 + e^{2\pi}$ are real positive and algebraically independent by \cite{nesterenko1996}, so $A_{-1,q}^{(0)}(a, b) \in \Rpos \cap \Tbb$ for all $q \in \Qbar$ and $A_{1,q}(a, b) \in \Rpos$ obeys Theorem~\ref{thm:global-234}. In $\Hbb$, the commuting conjugate pair $a = \pi + e^\pi\bi + \Gamma(1/4)\bj$, $b = \bar{a}$ gives $a + \bar{a} = 2\pi$, $a\bar{a} = \pi^2 + e^{2\pi} + \Gamma(1/4)^2$ with $A_{-1,q}^{(0)}(a, \bar{a}) \in \Rpos \cap \Tbb$, whereas non-commuting $(\pi + e^\pi\bi, \pi + \Gamma(1/4)\bj)$ produces an unconditionally transcendental $\bk$-channel commutator defect $q[a, b] = 2q e^\pi\Gamma(1/4)\bk$ independent of $\pi$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)--(ii) The algebraic inversions, $u$-free ratio, and $q$-free identity \eqref{eq:qfree-leakage} are elementary field manipulations (machine-checked in Lean~4 in \lean{ModuloPrimes5D.lean} as \lean{dualChannel\_mobius\_}\allowbreak\lean{inversion}, \lean{dualChannel\_}\allowbreak\lean{ratio\_u\_free}, \lean{dualChannel\_}\allowbreak\lean{qFree\_leakage}, and \lean{dualChannel\_sNegOne\_}\allowbreak\lean{qFree\_leakage}). If $\frac{\partial_a u}{\partial_b u} = \lambda \in \Qbar$, then $(1-\lambda)(1-q)ab + qb - \lambda qa = 0$ is nontrivial for all $\lambda$, contradicting $\trdeg(a, b) = 2$. In \eqref{eq:qfree-leakage}, if $u, \partial_a u, \partial_b u \in \Qbar$, all coefficients vanish simultaneously iff $\partial_a u = \partial_b u = 1$, forcing $a = u = b$, contradicting $\trdeg(a, b) = 2$. (iii) $((1-q)^2 - C)ab + q(1-q)(a + b) + q^2 = 0$ has nonzero constant term $q^2 > 0$. (iv) follows directly from Nesterenko's $\trdeg_\Q \Q(\pi, e^\pi, \Gamma(1/4)) = 3$ \cite{nesterenko1996}.
+\end{proof}
+
+\subsection{Universal \texorpdfstring{$(a, b)$}{(a, b)}-free fold-partner theorem, exact \texorpdfstring{$(e, e)$}{(e, e)} landmark, and 5-pair census}
+
+\begin{theorem}[Universal $(a, b)$-free HL fold-partner law and exact $(e, e)$ lower fold; \ep{PROVED (unconditional)} + \ep{PROVED (conditional)} + \ep{NUMERICAL}]\label{thm:ab-free-fold}
+Let $(a, b) \in \Rpos^2$ be any Regime-I pair ($a + b < ab$), and let $y > y_{\mathrm{fold}}^+(a, b)$ have Strip-$1$ collapse rank $r_{\mathrm{eff}} := R_{a,b}(y) \in (2, r_{\max}(a, b))$ and conjugate partner $y^* := \Sigma_{a,b}(y) \in (ab, y_{\mathrm{fold}}^+(a, b))$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Universal $(a, b)$-free identity and 3-term HL disjunction \ep{PROVED (unconditional)}:} Eliminating $(a, b)$ yields
+  \begin{equation}\label{eq:ab-free-fold}
+    \frac{y}{y^*} = \exp\!\left(\frac{r_{\mathrm{eff}} - 2}{r_{\mathrm{eff}} - 1}(y - y^*)\right) > 1.
+  \end{equation}
+  By Hermite--Lindemann \cite{lindemann1882} alone, at least one of $\{y, y^*, r_{\mathrm{eff}}\}$ is unconditionally transcendental (and whenever $y \in \Qbar_{> y_{\mathrm{fold}}^+}$, at least one of $\{y^*, r_{\mathrm{eff}}\}$ is unconditionally transcendental).
+  \item \textbf{Forcing when $y = e^\pi$ at $(e, \pi)$ \ep{PROVED (conditional)}:} Substituting $y = e^\pi > y_{\mathrm{fold}}^+(e, \pi)$ into \eqref{eq:ab-free-fold} gives $\alpha_{\mathrm{eff}} e^\pi - \pi + \ln y^* = \alpha_{\mathrm{eff}} y^*$ ($\alpha_{\mathrm{eff}} = \frac{r_{\mathrm{eff}}-2}{r_{\mathrm{eff}}-1}$); under Schanuel's Conjecture, at least one of $\{y^*, r_{\mathrm{eff}}\}$ is transcendental (unconditionally \ep{OPEN}).
+  \item \textbf{Exact closed-form $(e, e)$ lower fold \ep{PROVED (unconditional)}:} At $(a, b) = (e, e)$, $W_{-1}(-2e^{-2}) = -2$ evaluates in exact closed form to
+  \begin{equation}\label{eq:ee-lower-fold}
+    y_{\mathrm{fold}}^-(e, e) = e \in \Tbb, \qquad
+    r_{\min}(e, e) = 2 + \frac{1}{e - 1} = 2.581976706869326424\ldots \in \Tbb.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Both $y$ and $y^*$ satisfy $-\alpha_{\mathrm{eff}} w + \ln w = -\alpha_{\mathrm{eff}}(a + b) + \ln(ab)$; subtracting yields \eqref{eq:ab-free-fold} (machine-checked in Lean~4 as \lean{conjugate\_pair\_AB\_free}). Since $y > y^*$ and $r_{\mathrm{eff}} > 2$, $\alpha_{\mathrm{eff}}(y - y^*) > 0$; if $y, y^*, r_{\mathrm{eff}} \in \Qbar$, this contradicts Hermite--Lindemann \cite{lindemann1882}.
+(ii) If $y^*, r_{\mathrm{eff}} \in \Qbar$, then $(i\pi, \pi, \ln y^*)$ is $\Q$-independent (else $e^\pi \in \Qbar$, contradicting \cite{gelfond1934}), so Schanuel gives $\trdeg_\Q \Q(\pi, e^\pi, \ln y^*) = 3$, contradicting the linear relation.
+(iii) $h_{e,e}(e) = \frac{2e}{e} - 1 + \ln(e/e^2) = 0$ with $e < 2e$ gives $y_{\mathrm{fold}}^-(e, e) = e$ and $r_{\min}(e, e) = 2 + (e - 1)^{-1}$ (machine-checked in Lean~4 as \lean{h\_fold\_e\_e} and \lean{R\_strip\_e\_e}).
+\end{proof}
+
+Table~\ref{tab:five-pair-census} summarizes our $75$-dps collapse census across five canonical transcendental pairs (all Regime-I pairs obey \eqref{eq:ab-free-fold} to residuals $\le 1.24 \times 10^{-65}$, while $(\ln 2, \pi)$ sits in unfolded Regime~II with zero folds and $h_{\min} = \ln((\ln 2 + \pi)/(\pi\ln 2)) = 0.565884627\ldots > 0$).
+
+\begin{table}[t]
+\centering
+\caption{Certified Strip-1 collapse census across five canonical transcendental pairs (\ep{NUMERICAL}, $75$ dps, residuals $\le 1.24 \times 10^{-65}$).}
+\label{tab:five-pair-census}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}l@{\;\;}l@{\;\;}l@{\;\;}l@{\;\;}l@{}}
+\toprule
+Pair $(a, b)$ & Regime & $y_{\mathrm{fold}}^+$ & $r_{\max}$ & Sample probe $y \mapsto (r_{\mathrm{eff}},\, y^*)$ \\
+\midrule
+$(e, e)$ & Reg.~I & $13.37816981263142$ & $2.08078738740355$ & $e^e \mapsto (2.079814264405,\; 12.024480226660)$ \\
+$(e, \pi)$ & Reg.~I & $16.14922213729708$ & $2.06600998988179$ & $e^\pi \mapsto (2.061217483363,\; 12.592836203319)$ \\
+$(\pi, e^\pi)$ & Reg.~I & $169.1816593010038$ & $2.00594595156307$ & $200 \mapsto (2.005859648585,\; 146.130332138706)$ \\
+$(\Gamma(\frac{1}{4}), \pi)$ & Reg.~I & $23.09893170852305$ & $2.04525105616822$ & $50 \mapsto (2.035428638171,\; 15.199902903810)$ \\
+$(\ln 2, \pi)$ & Reg.~II & (unfolded, $0$ folds) & $h_{\min} = 0.56588463$ & $\pi^{\ln 2} \mapsto r_{\mathrm{eff}} = 1.990695626288$ (no partner) \\
+\bottomrule
+\end{tabular}
+\end{table}

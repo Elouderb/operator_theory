@@ -1,0 +1,89 @@
+\section{Formal verification ledger and open problems}\label{sec:formal-open}
+
+\subsection{Machine-checked Lean~4 certificates}
+
+Forty-two core theorems from Sections~\ref{sec:rank-minus-one} and~\ref{sec:integration} are machine-checked in Lean~4 \cite{lean4} against Mathlib \cite{mathlib2020} across two dedicated modules, \lean{Hyperops.Groups.RankMinusOne} ($11$ exported theorems) and \lean{Hyperops.Groups.StolarskyPsi} ($31$ exported theorems). Every cited declaration is \lean{sorry}-free and audited via \lean{\#print axioms} to depend exclusively on Lean's three standard axioms (\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}), with zero custom axioms.
+
+Tables~\ref{tab:lean-rankm1} and~\ref{tab:lean-stolarsky} record the exact declaration-by-declaration correspondence. We maintain a clear scope boundary: the complex-analytic continuation arguments, elliptic Weierstrass function theory, Lie-algebraic classifications, and Liouville non-elementarity proofs of Sections~\ref{sec:sqr-complex}--\ref{sec:integration} are proved analytically in the text (with exact symbolic identities verified in \texttt{SymPy} where marked in Theorems~\ref{thm:ell-boxcox} and~\ref{thm:ell-lie-global}), while the discrete/real-analytic negative-rank limit core and the complete Stolarsky, $\Psi$/$\Omega$-potential, inverse-rank, and Kullback--Leibler integration core are machine-checked in Lean~4.
+
+\begin{table}[ht]
+\centering
+\caption{Machine-checked Lean~4 theorems in \lean{Hyperops.Groups.RankMinusOne} ($11$ theorems, all \lean{sorry}-free, standard axioms only).}
+\label{tab:lean-rankm1}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.42\textwidth} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth} @{}}
+\toprule
+Lean~4 declaration & Paper reference & Certified mathematical content \\
+\midrule
+\lean{goodstein\_below\_zero\_collapse} & Prop.~\ref{prop:goodstein-collapse} & Goodstein descent from $b+1$ collapses to $b+2$ on $\im(H_0)$ \\
+\lean{zer\_no\_goodstein\_pred} & Prop.~\ref{prop:zer-no-goodstein}(i) & Rubtsov--Romerio zeration admits no Goodstein predecessor \\
+\lean{opNeg\_comm} & Thm.~\ref{thm:rank-minus-one-struct}(i) & Commutativity of $a\,[-n]_c\,b$ \\
+\lean{opNeg\_assoc} & Thm.~\ref{thm:rank-minus-one-struct}(i) & Associativity of $a\,[-n]_c\,b$ on $\R$ for $c > 1$ \\
+\lean{opNeg\_one\_diag} & Thm.~\ref{thm:rank-minus-one-struct}(iii), Prop.~\ref{prop:general-base-domain}(ii) & Diagonal formula $a\,[-1]_c\,a = \log_c(c^a + \log_c 2)$ \\
+\lean{opNeg\_one\_gt\_inf} & Thm.~\ref{thm:rank-minus-one-struct}(ii), Prop.~\ref{prop:general-base-domain}(ii) & Strict bound $\log_c\log_c 2 < a\,[-1]_c\,b$ (no identity) \\
+\lean{opNeg\_sqrt2\_two\_two} & Thm.~\ref{thm:rank-minus-one-struct}(iii) & $2\,[-n]\,2 = 4$ in base $\sqrt{2}$ for all $n \in \N$ \\
+\lean{opNeg\_one\_two\_two\_iff\_sqrt2} & Prop.~\ref{prop:general-base-domain}(iii) & Among $c > 1$, $2\,[-1]_c\,2 = 4 \iff c = \sqrt{2}$ \\
+\lean{resonant\_doubling\_iff\_sqrt2} & Cor.~\ref{cor:sqrt2-dynamical}(i) & Fixed points $c^{p_j} = p_j$ with $p_2 = 2p_1$ force $c = \sqrt{2}$ \\
+\lean{tendsto\_opNeg\_sqrt2} & Thm.~\ref{thm:bottom-limit-sqrt2}(i) & Global bottom limit $\lim_{n\to\infty} a\,[-n]\,b = \max(a,b,4)$ \\
+\lean{tendsto\_opNeg\_gt\_eta} & Thm.~\ref{thm:general-base-trichotomy}(i) & Floor-free limit $\lim_{n\to\infty} a\,[-n]_c\,b = \max(a,b)$ ($c > e^{1/e}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Machine-checked Lean~4 theorems in \lean{Hyperops.Groups.StolarskyPsi} ($31$ theorems, all \lean{sorry}-free, standard axioms only).}
+\label{tab:lean-stolarsky}
+\renewcommand{\arraystretch}{1.12}
+\small
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.44\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth} @{}}
+\toprule
+Lean~4 declaration & Paper reference & Certified mathematical content \\
+\midrule
+\lean{integral\_powerMeanDeriv\_eq\_stolarsky} & Thm.~\ref{thm:stolarsky-duality}(i) & $\int_0^1 F_{s,q}(w)\,dq = E_{s+1,s}(1,w)$ ($s \neq 0, -1$) \\
+\lean{integral\_powerMeanDeriv\_zero} & Thm.~\ref{thm:stolarsky-duality}(i) & Boundary rank integral at $s = 0$: $(w-1)/\ln w$ \\
+\lean{integral\_powerMeanDeriv\_neg\_one} & Thm.~\ref{thm:stolarsky-duality}(i) & Boundary rank integral at $s = -1$: $w\ln w/(w-1)$ \\
+\lean{stolarsky\_reflection} & Thm.~\ref{thm:stolarsky-duality}(ii) & Reflection duality $\overline{F}_s(w)\,\overline{F}_{-1-s}(w) = w$ \\
+\lean{stolarsky\_reflection\_zero\_neg\_one} & Thm.~\ref{thm:stolarsky-duality}(ii) & Boundary reflection between $s = 0$ and $s = -1$ \\
+\lean{stolarsky\_one}, \lean{stolarsky\_one\_eq\_powerMeanDeriv} & Thm.~\ref{thm:stolarsky-duality}(iii) & Triad $s = +1$: $\overline{F}_1(w) = (1+w)/2 = F_{1,1/2}(w)$ \\
+\lean{stolarsky\_neg\_half}, \lean{stolarsky\_neg\_half\_eq\_rpow} & Thm.~\ref{thm:stolarsky-duality}(iii) & Triad $s = -\frac12$: $\overline{F}_{-1/2}(w) = \sqrt{w} = w^{1/2}$ \\
+\lean{stolarsky\_neg\_two}, \lean{stolarsky\_neg\_two\_eq\_powerMeanDeriv} & Thm.~\ref{thm:stolarsky-duality}(iii) & Triad $s = -2$: $\overline{F}_{-2}(w) = \frac{2w}{w+1} = F_{-1,1/2}(w)$ \\
+\lean{hasDerivAt\_Psi1}, \lean{hasDerivAt\_Omega1} & Thms.~\ref{thm:psi-rat}, \ref{thm:omega-4corner} & Exact derivatives $\Psi_1' = y\Phi_q'$ and $\Omega_1' = \Psi_1\Phi_q'$ \\
+\lean{continuousAt\_lambertW}, \lean{hasDerivAt\_lambertW} & Thm.~\ref{thm:psi-rat}(i) & Continuity and derivative $\W'(z) = \W(z)/(z(\W(z)+1))$ \\
+\lean{hasDerivAt\_M\_right}, \lean{hasDerivAt\_A\_right}, \lean{hasDerivAt\_M\_left} & Thm.~\ref{thm:psi-rat}(i) & Exact partial derivatives of $\Aq$ and $\Mq$ \\
+\lean{integral\_M\_eq\_Psi1}, \lean{integral\_M\_mul\_}$\Phi$\lean{\_eq\_Psi1} & Thm.~\ref{thm:psi-rat}(i) & Flagship Strip-$2$ $\Psi_1$-potential FTC (incl.\ $\Phiq(a)=0$) \\
+\lean{integral\_A\_weighted\_eq\_Psi1} & Thm.~\ref{thm:psi-rat}(i) & Weighted Strip-$1$ $\Psi_1$-potential FTC \\
+\lean{M\_zero}, \lean{integral\_M\_unit\_square\_inner} & Thm.~\ref{thm:psi-rat}(iii) & $M_q(a,0) = \eq$ and inner unit-square $\Psi_1$-reduction \\
+\lean{integral\_A\_double\_eq\_Omega1}, \lean{integral\_M\_double\_eq\_Omega1} & Thm.~\ref{thm:omega-4corner} & 4-corner double $\Omega_1$-potential theorems (Strips~1--2) \\
+\lean{q\_of\_A}, \lean{q\_of\_M} & Thm.~\ref{thm:inv-rank-rat}(i) & Elementary inverse-rank reduction off $\lociA, \lociB$ \\
+\lean{klBern\_nonneg} & Thm.~\ref{thm:s-mono-kl}(i) & Gibbs's inequality $D_{\mathrm{KL}}(\mathrm{Bern}(p)\parallel\mathrm{Bern}(q)) \ge 0$ \\
+\lean{hasDerivAt\_log\_powerMeanDeriv\_s}, \lean{hasDerivAt\_powerMeanDeriv\_s} & Thm.~\ref{thm:s-mono-kl}(i) & Exact KL $\partial_s \ln F_{s,q}$ and $\partial_s F_{s,q}$ sensitivity laws \\
+\lean{powerMeanDeriv\_s\_deriv\_nonneg} & Thm.~\ref{thm:s-mono-kl}(i) & Non-negativity of $\partial_s F_{s,q}(w) \ge 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Consolidated open problems}
+
+We conclude by collecting the principal open problems revealed across Sections~\ref{sec:rank-minus-one}--\ref{sec:integration}.
+
+\begin{openproblem}[Boundary analyticity in Strip~$-1 \to 0$ characterization]\label{openp:strip-m1-boundary}
+In Theorem~\ref{thm:strip-m1-0}(iii), does real-analyticity of $\Psi$ on $\R$ alone --- equivalently, real-analyticity of $\Phi = \Psi \circ E^{\circ(-2)}$ merely on $(1,\infty)$, without assuming an analytic extension across $u = 1$ --- already force $\Phi \in \operatorname{span}\{u, \ln u\}$ when both $\lociA$ and $\lociB$ are preserved?
+\end{openproblem}
+
+\begin{openproblem}[Reachability, natural-boundary status, and genus-$3$ $s = 2$ explosion]\label{openp:reachability-explosion}
+In Theorem~\ref{thm:legendre-circle} (at $s = 1$) and Theorems~\ref{thm:3period-explosion}--\ref{thm:s-half-2-explosion} (at $s = -1$ and $s = \frac12$), determine which sheets of the branch-point lattices are reachable by Weierstrass analytic continuation from the principal germ on $q \in (0,1)$: does every point of $\mathcal{S}_\Lambda$ carry reachable branch points of $\mathbf{A}_{a,b}^{\mathrm{ell}}$ off $\lociAell$, and does the reachable branch set of $\mathbf{A}_{-1,a,b}^{\mathrm{ell}}$ remain dense in $\Chat_q$? At $s = 2$ (where $d_{\mathrm{per}}(2) = 4$), prove via the rank-$4$ Picard--Fuchs ODE of $C_{2,q;\tau}$ that no nonzero real combination of the four Prym periods is constant in $q$, upgrading the $s = 2$ 2D explosion to an unconditional theorem for all $E_\tau$.
+\end{openproblem}
+
+\begin{openproblem}[Elliptic Lie algebra $\mathfrak{g}_{-1;\tau}$ and extended $s \neq 0$ classification]\label{openp:ell-lie-open}
+In Theorem~\ref{thm:ell-lie-global}, does $\mathfrak{g}_{-1;\tau} = \operatorname{Lie}(\partial_u, \wp(u)^{-1}\partial_u)$ have finite codimension inside the Krichever--Novikov algebra $\mathcal{E}_0(\tau)$ of elliptic fields with poles solely at $\wp^{-1}(0)$? Moreover, outside $[0,1]^2$ for $s \neq 0$, do any additional finite-dimensional pairwise Lie closures occur (for instance at the rotated-square point $s = 2$, $q = \frac{4}{4+|g_2|}$ of Theorem~\ref{thm:ell-mero-rigid}(ii))?
+\end{openproblem}
+
+\begin{openproblem}[Transcendence of the definite means $\mathcal{F}(u,v)$ and $\mathcal{F}_\tau^{\mathrm{ell}}(y_0,y_1)$ and arithmetic of strip volumes]\label{openp:transcendence-means}
+Theorem~\ref{thm:liouville-nonelem} settles non-elementarity of the \emph{indefinite} inverse-rank integrals in $y$ and $q$. Is the \emph{definite} two-variable mean $(u,v) \mapsto \mathcal{F}(u,v)$ non-elementary in $(u,v)$, and does $\int \frac{y-y_0}{(y-y_0)+\zeta(y)-\zeta(y_1)}\,dy$ lie outside $\Elem(\wp,\zeta,\sigma)$? Furthermore, do the 3D Construction~A unit-square volumes $\int_0^1 V_A(1,q)\,dq \approx 0.4988054141$ and $\int_0^1 V_M(1,q)\,dq \approx 0.5060212765$, or the elliptic $\Omega$-residual $\int_0^{\omega_1}(\zeta(u;\tau)^2 - u^{-2})\,du$ at CM curves $j \in \{0, 1728\}$, admit closed forms in classical constants?
+\end{openproblem}
+
+\begin{openproblem}[Exact crossover hypersurfaces and Picard--Fuchs equations]\label{openp:crossovers-pf}
+Determine the exact $s$-crossover curves $\partial_s I^{\mathrm{can}}(s,q) = 0$ (numerically near $q \approx 0.48$ in the rational Sophomore's Dream) and $\partial_s A^{\mathrm{ctr}}_{s,q;\tau}(a,b) = 0$ in Regime~II ($0 < e_1 < 1$), as well as the global topology of the $C^1$ corner-free surface $\{L_s(a,b) = R_s(a,b)\}$ on both the rational and $\Xi$-glued elliptic surfaces. Finally, derive the explicit Picard--Fuchs differential equation satisfied by the $s = -1$ third-kind period $\Pi_A(-1, q; \tau)$ of Theorem~\ref{thm:ell-s-neg1}(iv) across the $2$-torsion walls $q_2, q_3$, and compute the closed-cycle homology periods $\oint_\gamma A_{1,q}(a,b)\,dq$ on the Riemann surface $\mathcal{R}_{a,b}$.
+\end{openproblem}

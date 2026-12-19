@@ -1,0 +1,174 @@
+\section{Continuous \texorpdfstring{$\det_n \leadsto \perm_n$}{det n ~> perm n} deformation, \texorpdfstring{$n = 3$}{n = 3} Eisenstein DFT revival, and the four-barrier complexity audit}\label{sec:det-perm}
+
+Throughout this section, let $X = (X_{ij})_{1 \le i,j \le n}$ be commuting indeterminates over $\C$, set the sign-interpolation weight $\alpha(q) := 2q - 1$ ($q \in \C$, mapping $q = 0, \frac{1}{2}, 1$ to $\alpha = -1, 0, +1$), and let $E_n(X) := \sum_{\sigma \in A_n} \prod_i X_{i,\sigma(i)}$ and $O_n(X) := \sum_{\sigma \in S_n \setminus A_n} \prod_i X_{i,\sigma(i)}$. We continuously deform $\det_n = E_n - O_n$ ($q = 0$) into $\perm_n = E_n + O_n$ ($q = 1$) along two canonical families:
+\begin{align*}
+  P_n^{(q)}(X) &:= \sum_{\sigma \in S_n} \alpha(q)^{\inv(\sigma)} \prod_{i=1}^n X_{i,\sigma(i)}, \\
+  D_n^{(q)}(X) &:= E_n(X) + \alpha(q) O_n(X) = (1 - q)\det_n(X) + q\,\perm_n(X),
+\end{align*}
+where $P_n^{(1/2)}(X) = \prod_{i=1}^n X_{ii}$ and $D_n^{(1/2)}(X) = E_n(X)$. For homogeneous $f \in \C[X]_n$, let $\dc(f)$ denote its determinantal complexity, $\gLR(f) \subset \gl_n \oplus \gl_n$ its left--right infinitesimal stabilizer (containing $\Ktriv = \{(cI_n, -cI_n)\}$), and $\gfull(f) \subset \gl_{n^2}$ its full infinitesimal stabilizer.
+
+\subsection{\texorpdfstring{$q$}{q}-Exterior algebra, isolated \texorpdfstring{$\det_n$}{det n} symmetry spike, and the \texorpdfstring{$n = 3$}{n = 3} Eisenstein DFT revival}
+
+Define the $q$-deformed exterior algebra $\Lambda_{\alpha(q)}(\C^n)$ as the unital associative algebra on $e_1, \dots, e_n$ with relations $e_i \wedge_q e_i = 0$ and $e_j \wedge_q e_i = \alpha(q) e_i \wedge_q e_j$ ($i < j$).
+
+\begin{theorem}[$q$-Exterior algebra, $q$-Jordan--Wigner ABP, $s = -1$ fold, and Gaussian-elimination obstruction; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{thm:q-exterior}
+For every $n \ge 2$ and every $q \in \C$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item $\Lambda_{\alpha(q)}(\C^n)$ is a flat $2^n$-dimensional PBW deformation (including $\alpha = 0$) with basis $\{e_I : I \subseteq [n]\}$.
+  \item Setting $\sigma_+ := \bigl(\begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix}\bigr)$ and $Z_\alpha := \bigl(\begin{smallmatrix} 1 & 0 \\ 0 & \alpha \end{smallmatrix}\bigr)$, the matrices $E_k := I_2^{\otimes(k-1)} \otimes \sigma_+ \otimes Z_\alpha^{\otimes(n-k)} \in M_{2^n}(\C[q])$ give a faithful representation $\rho_q : \Lambda_{\alpha(q)}(\C^n) \hookrightarrow M_{2^n}(\C)$ for all $q \in \C$.
+  \item With $U_i := \sum_{j=1}^n X_{ij} E_j$, for every $\lambda \in \C^\times$, $\bigl[A_{-1,\lambda}^{\mathrm{zero}}(U_1, \dots, U_n)\bigr]_{1, 2^n} = \lambda^{n-1}[\prod_{i=1}^n U_i]_{1, 2^n} = \lambda^{n-1} P_n^{(q)}(X)$.
+  \item \emph{(Gaussian-elimination obstruction \ep{NULL}.)} For $1 \le i < j \le n$, $(e_i + e_j) \wedge_q (e_i + e_j) = 2q\, e_i \wedge_q e_j$; hence $\Lambda_{\alpha(q)}(\C^n)$ is $\GL_n$-invariant (permitting Gaussian elimination) iff $q = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Bergman's Diamond Lemma resolves all four overlap ambiguities ($e_k e_j e_i$, $e_j^2 e_i$, $e_j e_i^2$, $e_i^3$) identically for every $\alpha \in \C$. (ii) Since $\sigma_+^2 = 0$, $Z_\alpha\sigma_+ = \sigma_+$, and $\sigma_+ Z_\alpha = \alpha\sigma_+$, $E_k$ satisfies the relations; on $|0\cdots 0\rangle$, row~$1$ of $E_{i_1}\cdots E_{i_k}$ has a unique $+1$ at binary column $1 + \sum 2^{n-i_r}$ independently of $\alpha$, proving faithfulness. (iii) Bubble-sorting indices pulls out $\alpha^{\inv(\sigma)}$ and annihilates repeated columns via $e_a^2 = 0$; Hamming-weight grading selects $\lambda^n U_1\cdots U_n$ in $1 + \lambda A_{-1,\lambda}^{\mathrm{zero}}(U_1,\dots,U_n) = \prod(I + \lambda U_i)$. (iv) Direct expansion gives $(e_i + e_j)^2 = (1 + \alpha)e_i e_j = 2q\,e_i e_j$.
+\end{proof}
+
+\begin{theorem}[Isolated $\det_n$ LR-symmetry spike, $n = 3$ Eisenstein DFT revival, and generalized P\'olya obstruction; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]\label{thm:lie-eisenstein}
+The infinitesimal Lie stabilizers of $P_n^{(q)}$ and $D_n^{(q)}$ obey the following global classification across $\C$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Universal isolated $\det_n$ spike for all $n \ge 2$.)} For every $n \ge 2$ and every $q \in \C$,
+  \begin{equation}\label{eq:gLR-spike}
+    \dim_\C \gLR\bigl(P_n^{(q)}\bigr) = \dim_\C \gLR\bigl(D_n^{(q)}\bigr) = \begin{cases} 2n^2 - 1, & q = 0 \;\;(\det_n), \\ 2n - 1, & q \in \C \setminus \{0\} \;\;(\text{diagonal tori only}). \end{cases}
+  \end{equation}
+  \item \emph{($n = 2$ universality.)} For all $q \in \C$, $\dc(P_2^{(q)}) = 2$ with $\dim\gfull(P_2^{(q)}) = 6$ ($q \neq \frac{1}{2}$) and $9$ ($q = \frac{1}{2}$).
+  \item \emph{(Complete complex $n = 3$ classification \ep{PROVED (computer-assisted)}.)} Certified across all $q \in \C$ by exact $77 \times 77$ minor determinants over $\Q(q)$ ($4096 q^{12}(2q-1)^{133}$ for $P_3^{(q)}$ and $4096 q^{12}(2q-1)^{23}(4q^2-6q+3)^{12}$ for $D_3^{(q)}$):
+  \[
+    \dim_\C \gfull(P_3^{(q)}) = \begin{cases} 16, & q = 0, \\ 56, & q = \frac{1}{2}, \\ 4, & \text{else}; \end{cases}
+    \qquad
+    \dim_\C \gfull(D_3^{(q)}) = \begin{cases} 16, & q \in \bigl\{0,\; \frac{3 \pm i\sqrt{3}}{4}\bigr\}, \\ 6, & q = \frac{1}{2}\;\;(E_3), \\ 4, & \text{else}. \end{cases}
+  \]
+  \item \emph{(The $n = 3$ Eisenstein DFT revival and $n \ge 4$ generalized P\'olya no-go \ep{NULL}.)} Let $\omega := e^{2\pi i/3}$ and $(\Omega_3)_{ij} := \omega^{(i-1)(j-1)}$ ($1 \le i,j \le 3$). At the conjugate Eisenstein points $q_\pm := \frac{3 \pm i\sqrt{3}}{4}$ ($\alpha(q_\pm)^3 = -1$), Hadamard entrywise scaling revives $\det_3$ identically:
+  \begin{equation}\label{eq:eisenstein-revival}
+    \det_3(\Omega_3 \circ X) = \omega^2 D_3^{(q_+)}(X), \qquad \det_3(\Omega_3^{-1} \circ X) = \omega D_3^{(q_-)}(X),
+  \end{equation}
+  giving $\dc(D_3^{(q_\pm)}) = 3$ and $\dim\gfull(D_3^{(q_\pm)}) = 16$ (while $\dim\gLR = 5$). Conversely, for \textbf{every $n \ge 4$} and every $q \in \C \setminus \{0\}$, there exists \textbf{no} $C \in (\C^\times)^{n\times n}$ and $\lambda \in \C^\times$ with $D_n^{(q)}(X) = \lambda\det_n(C \circ X)$ \ep{NULL} (generalizing P\'olya \cite{polya1913}; cf.\ \cite{frobenius1897,marcusmay1962}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $(A, B) \in \gLR(f)$ ($f = \sum c_\sigma \prod X_{i,\sigma(i)}$), extracting the non-permutation monomial $M_{a\to b;\sigma} = \frac{X_{b,\sigma(a)}}{X_{a,\sigma(a)}}\prod X_{i,\sigma(i)}$ ($a \neq b$) annihilates $(XB)\cdot f$ and yields $A_{a,b}(c_\sigma + c_{\sigma\circ(a\,b)}) = 0$ (and symmetrically $B_{c,d}(c_\sigma + c_{(c\,d)\circ\sigma}) = 0$). For $D_n^{(q)}$, $c_\sigma + c_{\sigma\circ(a\,b)} = 2q$, forcing $A_{a,b} = B_{c,d} = 0$ iff $q \neq 0$. For $P_n^{(q)}$ ($q \neq 0, \frac{1}{2}$), picking $\sigma$ with $\sigma(a) = 1, \sigma(b) = 2$ and $\sigma(k) \ge 3$ ($k \notin \{a,b\}$) gives $\inv(\sigma\circ(a\,b)) = \inv(\sigma) + 1$, so $c_\sigma + c_{\sigma\circ(a\,b)} = 2q\,\alpha^{\inv(\sigma)} \neq 0$; at $q = \frac{1}{2}$, $\sigma = \mathrm{id}$ gives $1 + 0 = 1 \neq 0$. Thus only diagonal tori with $\Tr(A + B) = 0$ survive off $q = 0$, proving \eqref{eq:gLR-spike}.
+
+(ii)--(iii) Exact symbolic LU minor factorization over $\Q(q)$ and exact ranks over $\Q$ and $\Q(\sqrt{-3})$ in \texttt{verify\_\allowbreak det\_\allowbreak perm\_\allowbreak deformation\_\allowbreak 5d.py}.
+
+(iv) At $n = 3$, $\sum_{i=1}^3 (i-1)(\sigma(i)-1) \equiv 2 \pmod 3$ for $\sigma \in A_3$ and $\equiv 1 \pmod 3$ for odd $\sigma$, giving $\det_3(\Omega_3 \circ X) = \omega^2 E_3 - \omega O_3 = \omega^2(E_3 - \omega^2 O_3) = \omega^2 D_3^{(q_+)}$ since $-\omega^2 = \alpha(q_+)$. For $n \ge 4$, if $D_n^{(q)}(X) = \lambda\det_n(C \circ X)$, any $2 \times 2$ block $\{i_1, i_2\} \times \{j_1, j_2\}$ has a complementary $(n-2)\times(n-2)$ block admitting both an even bijection $\pi_+$ and an odd bijection $\pi_-$. Transposing $(i_1, i_2)$ on $\pi_+$ versus $\pi_-$ forces the $2 \times 2$ cross-ratio $\kappa$ to satisfy $\kappa = -\alpha$ and $\kappa = -\alpha^{-1}$, so $\alpha^2 = 1$; $\alpha = -1$ is $q = 0$, while $\alpha = +1$ ($\kappa = -1$) hits P\'olya's $3 \times 3$ parity contradiction on $\{1,2,3\}^2$ \cite{polya1913}.
+\end{proof}
+
+\subsection{Universal Mignon--Ressayre Hessians, Grenet matrices, and exponential monotone ABP lower bounds}
+
+Recall Mignon--Ressayre's Hessian bound \cite{mignonressayre2004}: for any zero $f(X_0) = 0$, $\rank H_f(X_0) \le 2\dc(f)$ (since at a rank-$(m-1)$ matrix $A' = \diag(1,\dots,1,0)$, the quadratic part of $\det_m(A'+Z)$ is a sum of $m$ hyperbolic pairs of rank $2m$).
+
+\begin{theorem}[Closed-form $n = 3$ Hessian identities, explicit $7 \times 7$ Grenet matrices, and $n = 4$ rank doubling; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{CITED}]\label{thm:hessian-grenet}
+Determinantal complexity and partial-derivative/Nisan ranks along $P_n^{(q)}$ and $D_n^{(q)}$ satisfy:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Zero-spurious-root $9 \times 9$ Mignon--Ressayre Hessians.)} At $X_{\mathrm{MR}}^{(P_3)}(q) := -(\alpha + \alpha^2 + 1)E_{11} + J_3$ and $X_{\mathrm{MR}} := -3E_{11} + J_3$ ($J_3$ the all-ones matrix), $P_3^{(q)}(X_{\mathrm{MR}}^{(P_3)}) \equiv 0$, $D_3^{(q)}(X_{\mathrm{MR}}) \equiv 0$, and identically over $\Q(q)$:
+  \begin{equation}\label{eq:mr-hessian}
+    \det H_{P_3^{(q)}}\!\bigl(X_{\mathrm{MR}}^{(P_3)}(q)\bigr) = -8(\alpha + 1)^4 \alpha^{13},
+    \qquad
+    \det H_{D_3^{(q)}}(X_{\mathrm{MR}}) = -16(\alpha^3 + 1)^3.
+  \end{equation}
+  \item \emph{(Explicit $7 \times 7$ Grenet determinantal matrices; cf.\ \cite{grenet2011}.)} For every $q \in \C$,
+  \begin{align*}
+    P_3^{(q)}(X) &= \det\!\begin{pmatrix}
+      X_{11} & X_{12} & X_{13} & 0 & 0 & 0 & 0 \\
+      -1 & 0 & 0 & X_{22} & X_{23} & 0 & 0 \\
+      0 & -1 & 0 & \alpha X_{21} & 0 & X_{23} & 0 \\
+      0 & 0 & -1 & 0 & \alpha X_{21} & \alpha X_{22} & 0 \\
+      0 & 0 & 0 & -1 & 0 & 0 & X_{33} \\
+      0 & 0 & 0 & 0 & -1 & 0 & \alpha X_{32} \\
+      0 & 0 & 0 & 0 & 0 & -1 & \alpha^2 X_{31}
+    \end{pmatrix}, \\[4pt]
+    D_3^{(q)}(X) &= \det\!\begin{pmatrix}
+      X_{11} & X_{12} & X_{13} & 0 & 0 & 0 & 0 \\
+      -1 & 0 & 0 & X_{22} & \alpha X_{23} & 0 & 0 \\
+      0 & -1 & 0 & \alpha X_{21} & 0 & X_{23} & 0 \\
+      0 & 0 & -1 & 0 & X_{21} & \alpha X_{22} & 0 \\
+      0 & 0 & 0 & -1 & 0 & 0 & X_{33} \\
+      0 & 0 & 0 & 0 & -1 & 0 & X_{32} \\
+      0 & 0 & 0 & 0 & 0 & -1 & X_{31}
+    \end{pmatrix}.
+  \end{align*}
+  Hence $5 \le \dc(P_3^{(q)}) \le 7$ for all $q \in \C \setminus \{0, \frac{1}{2}\}$ and $5 \le \dc(D_3^{(q)}) \le 7$ for all $q \in \C \setminus \{0, \frac{3\pm i\sqrt{3}}{4}\}$ (with $\dc(\perm_3) = 7$ \cite{alperbogartvelasco2017}).
+  \item \emph{($n = 4$ rank doubling.)} At $n = 4$, Mignon--Ressayre Hessian rank jumps from $8$ ($\det_4$) to $16$ ($\dc \ge 8$) off $\{0, \frac{1}{2}\}$ (for $P_4$) and off $0$ (for $D_4$). While $\dim\partial^2 P_4^{(q)}$ jumps $36 \to 40$ on $\alpha^2 \neq 1$, for $D_4^{(q)}$ both $\dim\partial^2 D_4^{(q)}$ ($36 \to 72$) and Nisan's row-partition rank $R_2(D_4^{(q)})$ ($6 \to 12$, \cite{nisan1991}) exactly double for all $q \in \C \setminus \{0, 1\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(i)--(ii) are verified symbolically over $\Q(q)$ and $\Q[X,q]$ in \texttt{verify\_\allowbreak det\_\allowbreak perm\_\allowbreak deformation\_\allowbreak 5d.py}; because \eqref{eq:mr-hessian} has no spurious roots outside $\{0, \frac{1}{2}\}$ (for $P_3$) and the Eisenstein triad (for $D_3$), $\rank H = 9$ forces $\dc \ge \lceil 9/2 \rceil = 5$ everywhere on the complement. For (iii), in $D_4^{(q)} = E_4 + \alpha O_4$, each $2$-subset block of Nisan's communication matrix $M_2$ has $2 \times 2$ determinant $1 - \alpha^2 = 4q(1-q) \neq 0$ for $q \notin \{0, 1\}$, doubling $R_2$ from $\binom{4}{2} = 6$ to $12$ and $\dim\partial^2$ from $36$ to $72$.
+\end{proof}
+
+\begin{theorem}[$q = \frac{1}{2}$ monotonicity threshold, Hausdorff Hankel separation, and monotone ABP bounds; \ep{PROVED} + \ep{CITED}]\label{thm:monotone-abp}
+On the positive orthant $X \in \Rnn^{n \times n}$, the midpoint $q = \frac{1}{2}$ triggers the following exact phase transition:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item Every monomial coefficient of $P_n^{(q)}$ (resp.\ $D_n^{(q)}$) is nonnegative iff $q \ge \frac{1}{2}$ (paralleling Paper~8's $q = \frac{1}{2}$ $\Hbb \leadsto \Obb$ division-algebra threshold \cite{louderback-paper8}).
+  \item \emph{(Hausdorff Hankel PSD separation.)} Along the positive ray $X_{\mathrm{ray}}(x) = (x-1)I_n + J_n$, $\det_n(X_{\mathrm{ray}}(x)) = n(x-1)^{n-1} + (x-1)^n$ has normalized moment vector $(0,\dots,0,1,1)$ violating Hausdorff Hankel PSD for every $n \ge 2$ ($\det\bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 1 \end{smallmatrix}\bigr) = -1 < 0$), whereas positive mixtures $\sum w_j \perm_n(((1-q_j)+q_j x)J_n)$ lie strictly inside the Hausdorff PSD cone.
+  \item \emph{(Unconditional exponential monotone ABP lower bounds; sharpening \cite{jerrumsnir1982}.)} Every homogeneous monotone ABP (nonnegative linear edge labels) satisfies:
+  \begin{equation}\label{eq:mabp-bounds}
+    \begin{aligned}
+      \operatorname{size}_{\mathrm{mABP}}\bigl(P_n^{(q)}\bigr),\; \operatorname{size}_{\mathrm{mABP}}\bigl(D_n^{(q)}\bigr) &\ge 2^n \qquad \bigl(\forall q \in (\tfrac{1}{2}, 1]\bigr), \\
+      \operatorname{size}_{\mathrm{mABP}}(E_n) &\ge 2^{n+1} - 2n - 2 \qquad (n \ge 4),
+    \end{aligned}
+  \end{equation}
+  where $2^n$ is sharp to the exact vertex for $P_n^{(q)}$ via Theorem~\ref{thm:q-exterior}, whereas $P_n^{(1/2)}$ drops to size $n+1$ and the alternating permanent $E_n = D_n^{(1/2)}$ is strictly harder in monotone ABPs than $\perm_n$ for all $n \ge 4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(i)--(ii) follow directly from $\alpha = 2q-1 \ge 0$ and the eigenvalues of $(x-1)I_n + J_n$. For (iii), at layer $k \in \{1,\dots,n-1\}$ of a monotone ABP computing $f$, nonnegativity prevents cancellation, so any active vertex $v$ decomposes monomials passing through it as $L_v \cdot R_v \subseteq \supp(f) \subseteq S_n$. Fixing one $m_2 \in R_v$ fixes the complementary row/column sets $(I, J)$ of size $k$ for all $m_1 \in L_v$, so $|L_v| \le k!$ and $|R_v| \le (n-k)!$. When $q \in (\frac{1}{2}, 1]$, $|\supp(f)| = n!$ forces width $w_k \ge n!/(k!(n-k)!) = \binom{n}{k}$, summing to $2^n$. For $E_n$ ($\supp(E_n) = A_n$, size $n!/2$) at $2 \le k \le n-2$, parity conservation $\sgn(\tau_1)\sgn(\tau_2)\varepsilon(I,J) = +1$ restricts both $L_v$ and $R_v$ to a single parity, giving $|L_v||R_v| \le \frac{1}{4}k!(n-k)! \implies w_k \ge 2\binom{n}{k}$; summing with $w_0 = w_n = 1$ and $w_1, w_{n-1} \ge n$ yields $2^{n+1} - 2n - 2$.
+\end{proof}
+
+\subsection{The Four-Barrier Complexity Audit and three barrier-free regimes}
+
+To maintain complete epistemic honesty regarding $\Pcls$ vs.\ $\NP$ and $\VP$ vs.\ $\VNP$, we audit every invariant developed across Papers~10 and~12 against the four established barriers of complexity theory.
+
+\begin{theorem}[Four-Barrier Complexity Audit of 5D invariants; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]\label{thm:four-barriers}
+Auditing the 5D framework against the four established complexity barriers yields the following sharp classification:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Relativization \cite{bakergillsolovay1975} $\implies$ \ep{NULL} for the measured-growth ruler.)} Arguments resting solely on growth-rate separation via $\Rcal(f)$ relativize identically to every oracle $O$ (including $O = \mathrm{TQBF}$ where $\Pcls^O = \NP^O$) and cannot separate $\Pcls$ from $\NP$.
+  \item \emph{(Natural Proofs \cite{razborovrudich1997,grochowkumarsakssaraf2017,forbesshpilkavolk2018}: sharp dichotomy.)} Partial-derivative rank $\dim\partial^k f$, Nisan rank $R_k$, Mignon--Ressayre Hessian rank, and truncated Hausdorff Hankel rank are Constructive and Zariski-open (Large), while $\Psi^{(m)}_{1,q}$ $\qmax \equiv 1$ on all polynomials fails Usefulness \ep{NULL}. By contrast, \textbf{$\dim\gfull(f) > 0$ provably evades Largeness} for all $n \ge 3$: $\{\dim\gfull \ge 1\}$ is Zariski-closed of measure zero in $\Sym^n(\C^{n^2})$, witnessed explicitly at $n = 3$ by the rational cubic
+  \[
+    f_{\mathrm{gen}}(X) := \sum_{k=1}^9 k v_k^3 + \sum_{k=1}^9 p_k v_k v_{k+1} v_{k+2} + 23 v_1 v_4 v_7 + 29 v_2 v_5 v_8 + 31 v_3 v_6 v_9
+  \]
+  (primes $p_1,\dots,p_9 = 1, 2, 3, 5, 7, 11, 13, 17, 19$, cyclic indices), which satisfies $\dim_\C \gfull(f_{\mathrm{gen}}) = 0$ over $\Q$ \ep{PROVED (computer-assisted)}.
+  \item \emph{(Algebrization \cite{aaronsonwigderson2009} $\implies$ \ep{NULL} for pure arithmetization.)} Universal polynomial/jet encodings E1--E4 act as faithful low-degree arithmetizations and therefore algebrize unless coupled to non-algebrizing circuit-internal structure.
+  \item \emph{(GCT occurrence barrier \cite{burgisserikenmeyerpanova2019} $\implies$ \ep{NULL} for pure occurrence.)} Although $\dim\gfull > 0$ evades Natural Proofs' Largeness, Mulmuley--Sohoni occurrence obstructions cannot separate $\bdc(\perm_n)$ from $m \ge n^{25}$ \cite{burgisserikenmeyerpanova2019}; representation-theoretic separation requires strict multiplicity inequalities \ep{OPEN}.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the Four-Barrier Complexity Audit across all 5D framework invariants \ep{PROVED} + \ep{CITED} + \ep{NULL}.}\label{tab:barrier-audit}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+5D Invariant / Tool & Relativ. & Natural Proofs & Algebriz. & GCT Occur. \\
+\midrule
+3-Tier Growth Ruler $\Rcal$ & \ep{NULL} & N/A & \ep{NULL} & N/A \\
+Encodings E1--E4, $\qmax$ & \ep{NULL} & \ep{NULL} ($\qmax\equiv 1$) & \ep{NULL} & N/A \\
+Hausdorff Hankel PSD & N/A & \ep{NULL} ($\VP$); Free (mABP) & N/A & N/A \\
+PD, Nisan $R_k$, Hessian $H_f$ & N/A & \ep{NULL} (Constr.+Large) & N/A & N/A \\
+Lie stabilizer $\dim\gfull > 0$ & Evades & \textbf{Evades Largeness} & Evades & \ep{NULL} (\ep{OPEN}) \\
+$s=-1$ gates ($q=-1,-2$) & Evades & \textbf{Barrier-free} ($\ACz[p]$) & Evades & N/A \\
+$S_5/A_5$ monodromy \cite{louderback-paper10} & Evades & \textbf{Evades Largeness} & Evades & N/A \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Three barrier-free regimes of unconditional lower bounds in 5D; \ep{PROVED} + \ep{CITED}]\label{thm:barrier-free}
+Inside $\Mfive$, three sharp regimes completely evade the barriers of Theorem~\ref{thm:four-barriers} and deliver unconditional lower bounds:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Monotone ABPs and positive Hankel cone.)} Because monotone classes contain no pseudorandom functions, Theorem~\ref{thm:monotone-abp} yields unconditional exponential separations $\ge 2^n$ (and $\ge 2^{n+1}-2n-2$ for $E_n$) against $O(n^3)$ for non-monotone $\det_n$.
+  \item \emph{(Bounded-depth $\ACz[p]$ via $s = -1$ gates; \ep{CITED} \cite{razborov1987,smolensky1987}.)} On $\{0,1\}^n$,
+  \[
+    A_{-1,-2}^{\mathrm{zero}}(u_1,\dots,u_n) = \Parity_n(u) = \sum_{k=1}^n (-2)^{k-1}e_k(u)
+  \]
+  undergoes a characteristic-$2$ degree phase transition: $\deg_{\Ftwo} = 1$ (since $q = -2 \equiv 0 \pmod 2$) versus $\deg_{\Fp} = n$ for every odd prime $p \ge 3$ (verified exhaustively in \texttt{verify\_\allowbreak det\_\allowbreak perm\_\allowbreak deformation\_\allowbreak 5d.py}). Combined with Smolensky's polynomial-approximation theorem \cite{smolensky1987}, this yields $\Parity \notin \ACz[3]$ unconditionally.
+  \item \emph{(Solvable radical-elementary impossibility \cite{louderback-paper10,khovanskii2014}.)} Paper~10's Bring-radical theorem $\BR(z) \notin \Ecal_{\mathrm{rad}}$ succeeds unconditionally because solvability of global monodromy is preserved under arbitrary composition of radical-elementary operations, whereas Lie-stabilizer dimension $\dim\gfull$ is \emph{not} preserved under affine projections $X \mapsto A_0 + L_1(X)$ of larger size $m > n$---explaining crisply why $\BR(z) \notin \Ecal_{\mathrm{rad}}$ is proved while $\VP \neq \VNP$ remains open.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) is Theorem~\ref{thm:monotone-abp}(iii). For (ii), $(-2)^{n-1}$ vanishes in $\Ftwo$ for $n \ge 2$ yet is nonzero in $\Fp$ for every odd prime $p \ge 3$, establishing the exact $\Fp$-degree jump before invoking \cite{smolensky1987}. Part~(iii) contrasts Paper~10's monodromy-solvability closure \cite{louderback-paper10} with Theorem~\ref{thm:lie-eisenstein} and Theorem~\ref{thm:four-barriers}.
+\end{proof}

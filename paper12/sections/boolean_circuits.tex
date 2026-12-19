@@ -1,0 +1,166 @@
+\section{5D Boolean algebra, formula-to-nilpotent-rank compilation, and reliability rank profiles}\label{sec:boolean-circuits}
+
+We now begin Part~II by embedding discrete Boolean logic, Algebraic Branching Programs (ABPs), directed acyclic graphs (DAGs), and $k$-SAT formulas natively into $\Mfive$. Throughout this section, on $s = -1$ we use $u \oplus_q v := A_{-1,q}^{\mathrm{zero}}(u,v) = u + v + quv$ and $A_{-1,p}^{\mathrm{BC}}(u,v) = (1-p)(u+v-1) + puv$, while in Subsection~\ref{subsec:sat-profiles} $\alpha = m/n$ denotes SAT clause density.
+
+\subsection{Exact \texorpdfstring{$s = -1$}{s = -1} Boolean gates, De Morgan/Sugeno--Weber duality, Schaefer Fourier flow, and tropical limits}
+
+\begin{theorem}[Exact Boolean gates, De Morgan gauge-exchange involution, and Sugeno--Weber t-norm bridge; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:boolean-demorgan}
+Let $\neg u := 1 - u$ be affine Boolean negation on $\C$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Exact Boolean dictionary on $\{0, 1\}^2$.)} Without rounding or approximation, $u \oplus_{-1} v = u + v - uv$ is exact $\OR$ ($s = -1, q = -1$); $u \oplus_{-2} v = u + v - 2uv$ is exact $\XOR$ ($s = -1, q = -2$, via the group isomorphism $u \mapsto (-1)^u$); $u \oplus_0 v = u + v$ is integer addition ($q = 0$); $u v = A_{s,1}^{\mathrm{can}}(u,v)$ is exact $\AND$ ($r = 2$); and $(u \to v) = (\neg u) \oplus_{-1} v$, $\NAND(u,v) = (\neg u) \oplus_{-1} (\neg v)$, $\NOR = \neg\OR$, $\XNOR = \neg\XOR$.
+  \item \emph{(Exact De Morgan gauge-exchange involution and non-closure \ep{NULL}.)} For all $q, u, v \in \C$ and all $n \ge 2$,
+  \begin{equation}\label{eq:demorgan-bc}
+    u \otimes_q v := \neg\bigl((\neg u) \oplus_q (\neg v)\bigr) = (1 + q)(u + v - 1) - quv \equiv A_{-1, -q}^{\mathrm{BC}}(u, v),
+  \end{equation}
+  and $\neg\bigl(\bigoplus_{i=1}^n{}_{\!(-1,q)}^{\mathrm{zero}}(\neg x_i)\bigr) \equiv A_{-1,-q}^{\mathrm{BC}}(x_1, \dots, x_n)$. There exists no $(q, q') \in \C^2$ with $u \otimes_q v \equiv u \oplus_{q'} v$ \ep{NULL}; instead De Morgan conjugation exchanges zero-centered gauge (neutral element $0$) and Box--Cox gauge (neutral element $1$) with sign flip $q \mapsto -q$ ($\OR \leftrightarrow \AND$, $\XOR \leftrightarrow \XNOR$, $+\leftrightarrow$ \L ukasiewicz $u+v-1$).
+  \item \emph{(Sugeno--Weber t-norm bridge to \lean{TNorm.lean}.)} Setting $p := -q \in [0, 1)$ and $\lambda := c_p := \frac{p}{1-p} \in [0, \infty)$, the bounded convex generator $g_{-1,p}(x) := -\Phi_{-1,p}^{\mathrm{BC}}(x) = -\frac{1}{p}\ln((1-p)+px)$ on $[0, 1]$ generates the nilpotent Archimedean Sugeno--Weber t-norm
+  \begin{equation}\label{eq:sugeno-weber}
+    T_{-1,p}^{\mathrm{SW}}(x, y) := \max\bigl(A_{-1,p}^{\mathrm{BC}}(x, y), 0\bigr) = \max\!\left(\frac{x + y - 1 + c_p xy}{1 + c_p},\; 0\right) \qquad (x, y \in [0, 1]),
+  \end{equation}
+  mirroring Paper~8's strict Construction-A ($s = +1$) t-norm in \lean{TNorm.lean} \cite{louderback-paper8} via the identical defect ratio $c_p = \frac{p}{1-p}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Direct evaluation on $\{0, 1\}^2$ gives $(1, 1) \mapsto 2 + q$, yielding $\OR$, $\XOR$, and $+$ at $q = -1, -2, 0$. (ii) Expanding $1 - [(1-u)+(1-v)+q(1-u)(1-v)]$ directly gives \eqref{eq:demorgan-bc}, and substituting $x_i \mapsto 1 - x_i$ in $q^{-1}(\prod (1+qu_i) - 1)$ yields the $n$-ary identity; equating $u \otimes_q v$ to $u + v + q'uv$ forces both $1+q = 0$ and $1+q = 1$, impossible. (iii) On $[0, 1]$, $g'_{-1,p} < 0 < g''_{-1,p}$ with $g_{-1,p}(1) = 0$ and $g_{-1,p}(0) < \infty$, so Ling's representation theorem yields the nilpotent t-norm \eqref{eq:sugeno-weber}.
+\end{proof}
+
+\begin{theorem}[Continuous Schaefer $q$-deformation and exact binomial Fourier flow; \ep{PROVED} + \ep{PROVED (computer-assisted)} + \ep{CITED}]\label{thm:schaefer-fourier}
+For $n \ge 1$ and $q \in \C$, define the $n$-ary $s = -1$ fold $F_{n,q}(x_1,\dots,x_n) := q^{-1}(\prod_{i=1}^n (1 + qx_i) - 1) = \sum_{k=1}^n q^{k-1} e_k(x)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Mod-2 Schaefer dichotomy; \ep{CITED} \cite{schaefer1978}.)} For $q \in \Z$ and $x \in \{0,1\}^n$, $F_{n,q}(x) \equiv \Parity_n(x) \pmod 2$ for even $q$ (affine, $\oplus\mathrm{L} \subseteq \Pcls$) and $F_{n,q}(x) \equiv \OR_n(x) \pmod 2$ for odd $q$ (universal with $\neg$, 3-SAT $\NP$-complete).
+  \item \emph{(Hamming collapse and $[0, 1]$-invariance on $[-2, -1]$.)} For $x \in \{0, 1\}^n$ of weight $w = |x|$, $F_{n,q}(x) = M_{-1,q}^{\mathrm{zero}}(1, w) = ((1+q)^w - 1)/q \in [0, 1]$ for all $q \in [-2, -1]$, connecting $\Parity_n$ ($q = -2$) continuously to $\OR_n$ ($q = -1$).
+  \item \emph{(Exact Fourier spectrum.)} In the basis $\chi_S(y) = \prod_{i\in S} y_i$ ($y_i = 1 - 2x_i \in \{\pm 1\}$),
+  \begin{equation}\label{eq:schaefer-fourier}
+    \widehat{F_{n,q}}(\emptyset) = \frac{(1 + q/2)^n - 1}{q}, \qquad \widehat{F_{n,q}}(S) = \frac{1}{q}\left(1 + \frac{q}{2}\right)^{n-|S|}\left(-\frac{q}{2}\right)^{|S|} \quad (S \neq \emptyset).
+  \end{equation}
+  For $q \in [-2, -1]$, the non-constant degree-$k$ Fourier weight $W_k(F_{n,q}) = \sum_{|S|=k} \widehat{F_{n,q}}(S)^2$ follows a rescaled $\mathrm{Bin}(n, \pspec(q))$ profile with spectral center
+  \[
+    \pspec(q) := \frac{q^2}{q^2 + (2 + q)^2} \in \left[\tfrac{1}{2}, 1\right],
+  \]
+  sweeping smoothly from maximal binomial dispersion at $\OR_n$ ($\pspec(-1) = \frac{1}{2}$) to complete spectral collapse at $\Parity_n$ ($\pspec(-2) = 1$, annihilating all $2^n - 2$ intermediate modes).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Reducing $\sum_{k=1}^n q^{k-1}e_k(x) \bmod 2$ leaves $e_1$ for even $q$ and $\prod(1+x_i) - 1 = \OR_n$ for odd $q$. (ii) On $\{0,1\}^n$, $\prod(1+qx_i) = (1+q)^w$; writing $q = -(1+\theta)$ with $\theta \in [0, 1]$ gives $\frac{1 - (-\theta)^w}{1 + \theta} \in [0, 1]$. (iii) Substituting $x_i = (1-y_i)/2$ gives $1 + qx_i = (1+q/2) - (q/2)y_i$; expanding the product gives \eqref{eq:schaefer-fourier}, and squaring/summing over $\binom{n}{k}$ subsets yields $\pspec(q)$.
+\end{proof}
+
+\begin{theorem}[Three tropical Boolean limits and the {$2[r]2 = 4$} floor obstruction; \ep{PROVED} + \ep{NUMERICAL} + \ep{NULL}]\label{thm:tropical-limits}
+At the tropical boundaries of $\Mfive$, Boolean $\OR$ and $\AND$ emerge without polynomial degree blowup as follows:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Box--Cox $s = 0$ power-mean limit.)} $A_{0, 1-p}^{(0)}(a, b) = (a^p + b^p)^{1/p}$ converges to $\max(a, b)$ ($\OR$) as $p \to +\infty$ and $\min(a, b)$ ($\AND$) as $p \to -\infty$, eliminating polynomial degree blowup.
+  \item \emph{(Rational $s \to \pm\infty$ limits.)} For fixed $q \in (0, 1)$, $\lim_{s \to +\infty}\Phi'_{s,q}(x) = \max(1, x^{-1})$ and $\lim_{s \to -\infty}\Phi'_{s,q}(x) = \min(1, x^{-1})$, inducing $A_{+\infty}^{\mathrm{BC}}(a,b) = ab$ on $(0, 1]^2$ and $A_{-\infty}^{\mathrm{BC}}(a,b) = a + b - 1$ on $\{a+b \ge 1\}$.
+  \item \emph{(Bennett rank $-\infty$ limit and floor-$4$ \ep{NULL} obstruction.)} By Paper~7 \cite{louderback-paper7}, $a[-\infty]_c b = \max(a, b)$ globally for supercritical $c > e^{1/e}$ (exact $\OR$ on $\{0, 1\}^2$), whereas at the $2[r]2 = 4$ base $c = \sqrt{2} < e^{1/e}$, $a[-\infty]_{\sqrt{2}} b = \max(a, b, 4)$ collapses $\{0, 1\}^2 \mapsto \{4\}$ \ep{NULL}, restored identically upon shifting truth values to $\{4, 5\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct elementary limit estimates for $(a^p + b^p)^{1/p}$ and $((1-q)+qx^{-s})^{1/s}$ prove (i)--(ii); (iii) follows directly from Paper~7's Bennett bottom-limit theorem \cite{louderback-paper7}.
+\end{proof}
+
+\subsection{Exact compilation of ABPs, DAGs, and Boolean formulas into nilpotent matrix-rank}
+
+Let $G = (V, E, w)$ be a weighted DAG on vertices $1, \dots, m$ in topological order with source $1$, sink $m$, affine edge weights $w_{i,j}(x) \in \R[x_1,\dots,x_n]$ ($i < j$), strictly upper-triangular nilpotent adjacency matrix $N_G(x)$, and path-sum $P_G(x) := \sum_{\gamma : 1 \to m} \prod_{e \in \gamma} w_e(x)$.
+
+\begin{theorem}[DAG, ABP, and Boolean-formula compilation into $M_{-1, Q_C}^{\mathrm{zero}}$; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{thm:dag-abp-compiler}
+For commuting $[Q, A] = 0$ with $Q$ or $A$ nilpotent, recall $M_{-1,Q}^{\mathrm{zero}}(A, d) = \sum_{k=1}^d \binom{d}{k} Q^{k-1} A^k$ and $M_{-1,Q}^{\mathrm{zero}}(A, -1) = \sum_{k=1}^\infty (-1)^k Q^{k-1} A^k$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Layered ABP compilation.)} For any layered ABP $C$ of depth $d \ge 1$ and $m$ vertices with $Q_C(x) = N_C(x)$ ($N_C^{d+1} = 0$),
+  \begin{equation}\label{eq:abp-compile}
+    \begin{aligned}
+      P_C(x) &= \bigl[M_{-1, Q_C(x)}^{\mathrm{zero}}(I_m, d + 1)\bigr]_{1,m} = \bigl[M_{-1, 1}^{\mathrm{zero}}(N_C(x), d)\bigr]_{1,m} \\
+      &= \bigl[M_{-1, J_d \otimes I_m}^{\mathrm{zero}}(I_d \otimes N_C(x), d)\bigr]_{1, dm}.
+    \end{aligned}
+  \end{equation}
+  \item \emph{(Unlayered DAG compilation at $b = -1$: zero layering overhead.)} For any unlayered weighted DAG $G$ on $m \ge 2$ vertices ($Q_G(x) = N_G(x)$, $Q_G^{d+1} = 0$),
+  \begin{equation}\label{eq:dag-compile}
+    \bigl[M_{-1, Q_G(x)}^{\mathrm{zero}}(-I_m, -1)\bigr]_{1,m} = \bigl[(I_m - Q_G(x))^{-1}\bigr]_{1,m} = \sum_{k=1}^d \bigl[Q_G(x)^k\bigr]_{1,m} = P_G(x).
+  \end{equation}
+  \item \emph{(Exact $(S + 1) \times (S + 1)$ Boolean-formula compiler with zero negation overhead.)} Every Boolean formula $F(x_1,\dots,x_n)$ over $\{\wedge, \vee, \neg\}$ with $S \ge 1$ literal leaves compiles inductively into a strictly upper-triangular nilpotent matrix $Q_F(x)$ of dimension $m(F) \le S + 1$ satisfying $\bigl[M_{-1, Q_F(x)}^{\mathrm{zero}}(-I_m, -1)\bigr]_{1,m} = F(x)$ for every $x \in \{0, 1\}^n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Block-superdiagonality of $N_C$ forces $[N_C^k]_{1,m} = 0$ for $k \neq d$ and $[N_C^d]_{1,m} = P_C(x)$, giving all three identities in \eqref{eq:abp-compile} (with $[J_d \otimes I_m, I_d \otimes N_C] = 0$). (ii) At $A = -I_m$, $M_{-1,Q_G}^{\mathrm{zero}}(-I_m, -1) = \sum_{k=0}^d Q_G^k = (I_m - Q_G)^{-1}$, whose $(1, m)$-entry ($1 \neq m$) is $\sum_{k=1}^d [Q_G^k]_{1,m} = P_G(x)$. (iii) Induct on formula structure maintaining in-degree-$0$ source $1$ and out-degree-$0$ sink $m$: a single literal $\ell \in \{x_i, 1-x_i\}$ uses $m = 2$; negation $\neg F$ negates all outgoing edges of source $1$ and adds $+1$ to edge $(1, m)$, shifting the path-sum to $1 - P_{G_F}$ with zero extra vertices; conjunction $F_1 \wedge F_2$ series-concatenates sink $m_1$ with source $1$ ($m_1 + m_2 - 1 \le S_1 + S_2 + 1$ vertices); disjunction uses $F_1 \vee F_2 = \neg(\neg F_1 \wedge \neg F_2)$.
+\end{proof}
+
+\begin{theorem}[Canonical dimensions and sharp $\Maj_{2k+1}$ Myhill--Nerode lower bound; \ep{PROVED} + \ep{PROVED (computer-assisted)}]\label{thm:canonical-dims}
+Under \eqref{eq:dag-compile}, $\AND_n$, $\OR_n$, and $\Parity_n$ compile into dimension $n + 1$; an $m$-clause $k$-CNF compiles into $\le mk + 1$ (e.g.\ $3m + 1$ for 3-SAT); an implication chain $\bigwedge_{i=1}^{k-1}(x_i \to x_{i+1})$ compiles into $2k - 1$; and $\Maj_{2k+1}$ ($n = 2k+1$) compiles into a $(k+1)^2 + 1$ diamond DAG (versus linear dimension $n$ over $\Q$ via Method~A on $w = \sum x_i$). Moreover, every read-once oblivious branching program (ROBP) computing $\Maj_{2k+1}$ requires at least $(k+1)(k+2) = \frac{(n+1)(n+3)}{4} = \Theta(n^2)$ live vertices.
+\end{theorem}
+
+\begin{proof}
+All upper bounds follow from Theorem~\ref{thm:dag-abp-compiler} (verified symbolically across all $2^n$ inputs for $\Parity_4$, $\Maj_{3,5}$, 4-var implication chain, Horn-SAT, 4-clause 3-SAT, $\AND_4$, $\OR_4$, and 3-DNF in \texttt{verify\_\allowbreak boolean\_\allowbreak circuits\_\allowbreak 5d.py}). For the ROBP lower bound, after reading $i$ variables ($1 \le i \le 2k$), any two partial Hamming weights $\max(0, i-k) \le a < b \le \min(i, k+1)$ are distinguished by setting remaining weight $k+1-b$; summing layer lower bounds $1 + \sum_{i=1}^k(i+1) + \sum_{i=k+1}^{2k}(2k+2-i) + 1$ yields $(k+1)(k+2)$.
+\end{proof}
+
+\begin{remark}[\ep{PROVED}]
+Compiling an $m$-clause 3-SAT formula into a $(3m+1)\times(3m+1)$ matrix $Q_\Phi(x)$ does not place $\NP$ in $\Pcls$: evaluating $[(I - Q_\Phi(x))^{-1}]_{1,3m+1}$ checks a \emph{single} assignment $x \in \{0,1\}^n$ in $\mathrm{DET} \subseteq \Pcls$, whereas deciding 3-SAT asks whether an assignment $x$ exists making that entry nonzero (cf.\ Valiant's $\VBP$ \cite{valiant1979}).
+\end{remark}
+
+\subsection{5D reliability rank profiles, Russo--Margulis velocity, and the \texorpdfstring{$S_n$}{Sn}-histogram obstruction}\label{subsec:sat-profiles}
+
+For any $C : \{0, 1\}^n \to \{0, 1\}$, let $N_k(C) := \#\{x \in \{0,1\}^n : |x| = k, C(x) = 1\}$, $p_C(t) := \E_{x \sim \Bern(t)^{\otimes n}}[C(x)] = \sum_{k=0}^n N_k(C) t^k(1-t)^{n-k}$, $Z_C(z) := \sum_{k=0}^n N_k(C) z^k$, and $f_C(t) := 1 + p_C(t) \in [1, 2]$ ($c_0 := f_C(0) \in \{1, 2\}$). Applying Paper~10's Construction-A rank profile \cite{louderback-paper10} at universal base $(\frac{1}{2}, c_0)$ defines
+\begin{equation}\label{eq:rC-def}
+  r_C(t) := R_{1/2, c_0}\bigl(f_C(t)\bigr) = 1 + \frac{\frac{1}{2} + c_0 - f_C(t)}{\frac{1}{2} + c_0 - f_C(t) + \ln(2f_C(t)/c_0)}.
+\end{equation}
+
+\begin{theorem}[Global regularity of $r_C(t)$ and exact Russo--Margulis critical rank velocity; \ep{PROVED} + \ep{CITED} + \ep{NUMERICAL}]\label{thm:rank-russo-margulis}
+For every Boolean function $C : \{0, 1\}^n \to \{0, 1\}$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \emph{(Global real-analyticity on $[0, 1]$.)} For both $c_0 \in \{1, 2\}$, $0 < f_-(\frac{1}{2}, c_0) < 1 \le f_C(t) \le 2 < f_+(\frac{1}{2}, c_0)$ ($f_- \approx 0.1266, 0.0898$; $f_+ \approx 3.4239, 3.8474$), so $r_C(t)$ is real-analytic on a neighborhood of $[0, 1]$.
+  \item \emph{(Phase-boundary crossing and Russo--Margulis law; \ep{CITED} \cite{margulis1974,russo1981}.)} On $[1, 2]$, $\kappa(y; c_0) := -R'_{1/2,c_0}(y) > 0$ strictly, so $r_C'(t) = -\kappa(f_C(t); c_0)p_C'(t)$. For every nontrivial monotone circuit $C$ ($c_0 = 1$, $C(1^n) = 1$), $r_C(t)$ decreases strictly from $1 + \frac{1}{1+2\ln 2} \approx 1.4191$ to $1 - \frac{1}{4\ln 2 - 1} \approx 0.4359$, crossing the exact addition rung $r_C(t_c) = 1$ at the critical threshold $p_C(t_c) = \frac{1}{2}$ (separating subcritical $\W_0$ from supercritical $\W_{-1}$) with exact rank velocity
+  \begin{equation}\label{eq:rm-velocity}
+    r_C'(t_c) = -\frac{1}{\ln 3}\,I^{(t_c)}(C), \qquad |r_C'(t_c)| = \frac{1}{\ln 3}\sum_{i=1}^n \Inf_i^{(t_c)}(C).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $K(\frac{1}{2}, c_0) \le \frac{1}{2}e^{-3/2} < 2e^{-2} = g(2) < g(1)$, we have $f_- < 1 < 2 < f_+$. (ii) By Theorem~\ref{thm:spos-global}(i), $\frac{1}{2} + c_0 > \frac{c_0}{2}$ ensures $\kappa(y; c_0) > 0$. At $c_0 = 1, y = \frac{3}{2}$, $D(\frac{3}{2}) = h(\frac{3}{2}) = \ln 3$, so $\kappa(\frac{3}{2}; 1) = 1/\ln 3$; combining with the Russo--Margulis identity $p_C'(t) = I^{(t)}(C)$ \cite{margulis1974,russo1981} proves \eqref{eq:rm-velocity}.
+\end{proof}
+
+\begin{theorem}[Exact complex pinch radii for canonical circuits; \ep{PROVED} + \ep{NUMERICAL}]\label{thm:pinch-radii}
+Let $R_{r_C}$ be the principal-sheet convergence radius of $r_C(t)$ at $t = 0$ and $R_Z$ the modulus of the nearest nonzero root of $Z_C(z)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item For $\Parity_n$ ($n \ge 2$): $R_Z = \tan(\pi/n)$ ($n \ge 3$), $r_{\Parity_n}$ has an order-$(n-1)$ flat critical point at $t = \frac{1}{2}$, and the exact pinch radius is attained at the negative real $f_-$ pole:
+  \[
+    R_{r_{\Parity_n}} = \frac{(3 - 2f_-(\frac{1}{2}, 1))^{1/n} - 1}{2} = \frac{\ln(3 - 2f_-(\frac{1}{2}, 1))}{2n} + O(n^{-2}) \approx \frac{0.505204}{n}.
+  \]
+  \item For $\Maj_{2k+1}$: solving $p_{\Maj_{2k+1}}(t) = f_-(\frac{1}{2}, 1) - 1 < 0$ near $t = 0$ yields a negative real nearest pinch when $k$ is even ($n = 5, 9, \dots$) and a complex-conjugate nearest pinch pair when $k$ is odd ($n = 3, 7, \dots$).
+  \item For $\Imp_n = \bigwedge_{i=1}^{n-1}(x_i \to x_{i+1})$: $Z_{\Imp_n}(z) = \frac{z^{n+1}-1}{z-1}$ ($R_Z \equiv 1$), $p_{\Imp_n}(t) = \frac{(1-t)^{n+1} - t^{n+1}}{1 - 2t}$ ($c_0 = 2$), $R_{r_{\Imp_n}} = \Theta(1/n)$, and $|r'_{\Imp_n}(t_c)| = \Theta(n)$ at $t_c \sim \frac{\ln 2}{n}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Solving $f_{\Parity_n}(t) = \frac{3 - (1-2t)^n}{2} = w$ for $w \in \{0, f_-, f_+\}$ identifies $w = f_-$ as the strictly closest root; $(1+z)^n = (1-z)^n$ gives $z_k = i\tan(k\pi/n)$. Parts~(ii)--(iii) follow from $p_{\Maj_{2k+1}}(t) = \binom{2k+1}{k+1}t^{k+1} + O(t^{k+2})$ and geometric summation of $N_k(\Imp_n) \equiv 1$.
+\end{proof}
+
+\begin{theorem}[$S_n$-histogram invariance obstruction \ep{NULL}; \ep{PROVED} + \ep{NULL} + \ep{NUMERICAL}]\label{thm:sn-obstruction}
+Because $p_C(t)$ and $Z_C(z)$ depend exclusively on the $n + 1$ weight counts $\{N_k(C)\}_{k=0}^n$, the entire curve $r_C(t)$, its pinch radius $R_{r_C}$, its Lee--Yang zero radius $R_Z$, and $|r_C'(t_c)|$ are invariant under arbitrary weight-preserving permutations of $\{0, 1\}^n$. Consequently, no univariate invariant of $r_C(t)$ alone can separate $\Pcls$ from $\NP$ \ep{NULL}.
+\end{theorem}
+
+\begin{proof}
+Immediate from the definitions of $p_C(t)$, $Z_C(z)$, and \eqref{eq:rC-def}: permuting bitstrings within each Hamming slice $\{|x| = k\}$ leaves $\{N_k(C)\}$---and hence $r_C(t)$---completely unchanged while altering circuit and clause structure arbitrarily.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Ensemble medians ($30$ random trials per cell, $n = 10$) comparing tractable 2-SAT and 3-Horn-SAT against $\NP$-complete 3-SAT across clause densities $\alpha = m/n$, confirming Theorem~\ref{thm:sn-obstruction} \ep{NUMERICAL}.}\label{tab:sat-ensembles}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$\alpha$ & 2-SAT ($R_{r_C}$ / $\max|r'|$) & 3-Horn ($R_{r_C}$ / $\max|r'|$) & 3-SAT ($R_{r_C}$ / $\max|r'|$) & $R_Z$ & sat \\
+\midrule
+$1.00$ & $0.482$ / $0.176$ & $0.391$ / $1.024$ & $0.337$ / $1.988$ & $0.373$ & $30/30$ \\
+$2.00$ & $0.573$ / $0.028$ & $0.274$ / $1.303$ & $0.383$ / $0.838$ & $0.563$ & $30/30$ \\
+$3.00$ & $0.320$ / $0.424$ & $0.231$ / $1.506$ & $0.449$ / $0.089$ & $0.681$ & $30/30$ \\
+$4.26$ & --- ($0/30$) & $0.212$ / $1.646$ & $0.524$ / $0.017$ & $1.000$ & $21/30$ \\
+$6.00$ & --- ($0/30$) & $0.182$ / $1.776$ & $0.573$ / $0.011$ & $1.000$ & $7/30$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[\ep{NUMERICAL}]
+As $\alpha \to 4.26$, solution sparsity in 3-SAT drives $p_C(t) \ll 1$, pushing $R_{r_C}$ \emph{up} ($0.3374 \to 0.5241$) and $\max|r_C'|$ \emph{down} ($1.9875 \to 0.0165$), while 3-Horn-SAT stays anchored at $0^n$ ($c_0 = 2$) and moves in the exact opposite direction ($R_{r_C}: 0.3914 \to 0.1815$, $\max|r_C'|: 1.0239 \to 1.7764$). Indeed, tractable $\Parity_{10}$ ($R_{r_C} = 0.0532$) sits nearly ten times closer to $t = 0$ than critical 3-SAT ($0.5241$).
+\end{remark}

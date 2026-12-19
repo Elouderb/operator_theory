@@ -82,10 +82,11 @@ The restriction $\Phi|_{(0,1]}$ is unconstrained.
 \begin{proof}
 Parametrise the branch $b>1$ of $\lociB$ by $b=e^{\mu}$, $\mu>0$, and set $y=\ln a$,
 $Y=\ln(ab)$. From $(b-1)\ln a=\ln b$ one gets $y=\mu/(e^{\mu}-1)$, $Y=y+\mu$ and
-$b=e^{\mu}=1+\mu/y=Y/y$. Here $y<1<Y$: the function $\mu\mapsto\mu e^{\mu}-e^{\mu}+1$
-vanishes at $\mu=0$ and has derivative $\mu e^{\mu}>0$, so $\mu e^{\mu}>e^{\mu}-1$ for
-$\mu>0$, which is $y=\mu/(e^{\mu}-1)<1$, and then $Y=y+\mu>1$ follows from
-$Y/y=e^{\mu}>1$. Thus $0<y<1<Y$, and \eqref{eq:F2} reads
+$b=e^{\mu}=1+\mu/y=Y/y$. Here $y<1<Y$: for $\mu>0$, the function $\mu\mapsto e^{\mu}-1-\mu$
+vanishes at $0$ and has derivative $e^{\mu}-1>0$, so $e^{\mu}-1>\mu$, which gives
+$y=\mu/(e^{\mu}-1)<1$; likewise $\mu\mapsto\mu e^{\mu}-e^{\mu}+1$ vanishes at $0$ and has
+derivative $\mu e^{\mu}>0$, so $\mu e^{\mu}>e^{\mu}-1$, which gives
+$Y=y+\mu=\mu e^{\mu}/(e^{\mu}-1)>1$. Thus $0<y<1<Y$, and \eqref{eq:F2} reads
 $\Phi(e^{Y})=\frac{Y}{y}\Phi(e^{y})$, that is, with $\chi(y):=\Phi(e^{y})/y$, simply
 $\chi(y)=\chi(Y)$. Now put $v(y)=e^{y}/y$ on $(0,\infty)$. Then $v(Y)=v(y)$ iff $e^{Y-y}=Y/y$, iff
 $e^{\mu}=1+\mu/y$, iff $y(e^{\mu}-1)=\mu$, which is exactly the relation linking $y$ and
@@ -127,11 +128,13 @@ Preservation holds by Theorem~\ref{thm:strip2} with $h(v)=v-1/v$. Writing $\sigm
 and $f'(\sigma)=2e^{-2\sigma}(\sigma^{2}-3\sigma+1)$ vanishes at
 $\sigma=\frac{3\pm\sqrt5}{2}$, the smaller root $\sigma_{\ast}=\frac{3-\sqrt5}{2}$ being
 the global maximum of $f$ and the larger a local minimum, with
-$f(\sigma_{\ast})=0.2878994915\ldots$; hence $\Phi'\ge0.7121>0$, and $\Phi\to\mp\infty$ at
-$0^{+}$ and $\infty$. For the family, $\Phi_{t}'(x)=(1-t)+t/x-t(1-t)f(\ln x)\ge(1-t)+t/x>0$
-wherever $f(\ln x)\le0$, i.e.\ for $x\le1$ or $x\ge e^{2}$; and for $1<x<e^{2}$, using
-$1/x>e^{-2}$ and $f\le0.2879$, $\Phi_{t}'\ge1-1.15256\,t+0.2879\,t^{2}$, a quadratic with
-vertex at $t=2.002>1$ and minimum $0.1353>0$ on $[0,1]$.
+$f(\sigma_{\ast})=0.2878994915\ldots<0.29$; hence $\Phi'\ge0.71>0$, and $\Phi\to\mp\infty$ at
+$0^{+}$ and $\infty$. For the family, since $f(\ln x)\le0.29$ everywhere and $t\in[0,1]$,
+\[
+  \Phi_{t}'(x)=(1-t)+\frac{t}{x}-t(1-t)f(\ln x)\ge(1-t)(1-0.29\,t)+\frac{t}{x}
+  \ge0.71\,(1-t)+\frac{t}{x}>0
+\]
+for all $x>0$ and all $t\in[0,1]$.
 \end{proof}
 
 So the second strip alone is far from enough, and the failure is not a regularity
@@ -198,7 +201,7 @@ $w=(\ln x)/x$, $s=\ln x$,
   \Phi(x)=s\,G(w)=\sum_{k\ge-1}h_{k}\,(\ln x)^{k+1}x^{-k},
   \qquad h_{-1}=\Phi(1),
 \end{equation}
-valid whenever $(\ln x)/x<r$, hence for all $x\ge X_{0}$ and for all $x$ near $1$. This is
+valid whenever $|(\ln x)/x|<r$, hence for all $x\ge X_{0}$ and for all $x$ near $1$. This is
 the transport: analyticity at the single point $x=1$ reaches $x=\infty$ because the level
 sets of $x/\ln x$ pair a neighbourhood of $1$ with a neighbourhood of $\infty$.
 
@@ -230,12 +233,22 @@ $\widetilde\Phi(b)=O\bigl((b-1)^{K+1}\bigr)=O\bigl(x^{-(K+1)}\bigr)$ as $x\to\in
         +O\!\bigl(\sigma^{K+2}u^{-(K+2)}\bigr),
   \end{aligned}
 \]
-the $k$-th term being $O(\sigma^{k+1}u^{-(k+1)})$ uniformly.
-(c) Since $c-a=b\in(1,2]$, the interval $[a,c]$ lies in $[x,x+2]$, on which
-$\sigma=s+O(1/x)$ and $u^{-(K+1)}=x^{-(K+1)}\bigl(1+O(1/x)\bigr)$. Hence
+the tail being bounded for $u\ge X_{1}$ chosen with $(\ln u)/u\le\rho/2$ by
 \[
-  \widetilde\Phi(c)-\widetilde\Phi(a)=\int_{a}^{c}\widetilde\Phi'(u)\,du
-  =h_{K}\,s^{K}\bigl[(K+1)-Ks\bigr]x^{-(K+1)}+O\!\bigl(s^{K+2}x^{-(K+2)}\bigr).
+  \sum_{k\ge K+1}|h_{k}|\,\sigma^{k}\bigl(k\sigma+k+1\bigr)u^{-(k+1)}
+  \le\frac{C}{u}\sum_{k\ge K+1}\bigl(k\sigma+k+1\bigr)\Bigl(\frac{\sigma}{\rho u}\Bigr)^{k}
+  =O\!\bigl(\sigma^{K+2}u^{-(K+2)}\bigr).
+\]
+(c) Since $c-a=b=x/(x-1)=1+1/(x-1)=1+O(1/x)$, the interval $[a,c]$ has length $1+O(1/x)$ and lies
+in $[x,x+2]$ for $x\ge2$, on which $\sigma=s+O(1/x)$ and $u^{-(K+1)}=x^{-(K+1)}\bigl(1+O(1/x)\bigr)$.
+Hence
+\[
+  \begin{aligned}
+    \widetilde\Phi(c)-\widetilde\Phi(a)
+      &=\int_{a}^{c}\widetilde\Phi'(u)\,du
+       =b\Bigl(h_{K}\,s^{K}\bigl[(K+1)-Ks\bigr]x^{-(K+1)}+O\!\bigl(s^{K+2}x^{-(K+2)}\bigr)\Bigr)\\
+      &=h_{K}\,s^{K}\bigl[(K+1)-Ks\bigr]x^{-(K+1)}+O\!\bigl(s^{K+2}x^{-(K+2)}\bigr).
+  \end{aligned}
 \]
 Now substitute into \eqref{eq:F1} and normalise: multiply the resulting identity
 $\widetilde\Phi(a)+\widetilde\Phi(b)-\widetilde\Phi(c)=0$ by $x^{K+1}/s^{K+1}$. This gives
@@ -499,13 +512,15 @@ $c_{1}=1$, $c_{3}=0$ force $A=-\tfrac14$, $B=\tfrac32$, whence $c_{5}=-\tfrac15\
 \end{proof}
 
 \begin{remark}
-Summing \eqref{eq:coeff} over $m$, using the column sums $\sum_{m}K_{m,j}=1$ and
-$\sum_{m\le n}\binom{n}{m}2^{-n}=1$, gives $D(-1)=0$, i.e.\ $\Phi(1)=0$: this is
-\eqref{eq:F1} in the limit $a\to1^{+}$, forced for every solution continuous up to the
-boundary. There is no conflict with Theorem~\ref{thm:cinf-fails}(i): analyticity does tie
-the values on $(0,4)$ to those on $[4,\infty)$, and the content here is that the resulting
-infinitely many conditions are nevertheless solvable, with half of a function's worth of
-freedom left over.
+Whenever $(c_{n})\in\ell^{1}$ (in particular for every finitely supported odd datum by part (iii)),
+summing \eqref{eq:coeff} over $m\ge0$ --- justified by Fubini's theorem using the column sums
+$\sum_{m\le n}\binom{n}{m}2^{-n}=1$ --- gives $\sum_{n\ge0}c_{n}=2\sum_{m\ge0}c_{2m}$, i.e.\
+$D(-1)=\sum_{n\ge0}(-1)^{n}c_{n}=0$. More generally, for any solution $D$ continuous on
+$\overline\disc$, letting $z\to-1$ in \eqref{eq:disc} gives $D(-1)+D(1)=D(1)$, hence $D(-1)=0$
+(equivalently $\Phi(1)=0$). There is no conflict with Theorem~\ref{thm:cinf-fails}(i): analyticity
+does tie the values on $(0,4)$ to those on $[4,\infty)$, and the content here is that the resulting
+infinitely many conditions are nevertheless solvable, with half of a function's worth of freedom
+left over.
 \end{remark}
 
 \begin{remark}\label{sec:char-rem-family}
@@ -521,37 +536,47 @@ $\Phi_{0}=\mathrm{id}$ and $\Phi_{1}=\ln$, each preserving $\lociA$, and none in
 $\operatorname{span}\{x,\ln x\}$ for $t\in(0,1)$.
 \end{remark}
 
-% theorems/characterization.md Prop. 2.5 (proved modulo one numerical input).
+% theorems/characterization.md Prop. 2.5 (split into conditional proposition + numerical remark).
 \begin{proposition}\label{prop:singular-at-one}
-Assume the numerical input that the Neumann coefficients $(c_{n})$ of $D$ for
-$\Phi_{\star}$ decay subexponentially, so that $D$ has radius of convergence exactly $1$;
-this is the one non-rigorous ingredient below, and it has been checked for $\Phi_{\star}$
-only. Then $D$ is singular at $z=+1$ and at $z=-1$; equivalently $\Phi_{\star}$ of
-Theorem~\ref{thm:analytic-fails}(iv) is not real-analytic at $x=1$, and neither is
-$\Phi_{t}$ of Remark~\ref{sec:char-rem-family} for $t\in(0,1)$. Unconditionally, every
-member with non-negative finitely supported odd data satisfies the dichotomy that its $D$
-is analytic at $z=+1$ if and only if it is analytic at $z=-1$.
+Let $\Phi\in\mathcal A_{b}$ have non-negative finitely supported odd data $(c_{1},c_{3},\dots)$,
+and write $D(z)=\Phi\bigl(2/(1-z)\bigr)=\sum_{n\ge0}c_{n}z^{n}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item Unconditionally, $c_{n}\ge0$ for all $n\ge0$, and $D$ is analytic at $z=+1$ if and only
+    if $D$ is analytic at $z=-1$.
+  \item If in addition $D$ has radius of convergence exactly $1$ (i.e.\
+    $\limsup_{n\to\infty}c_{n}^{1/n}=1$), then $D$ is singular at both $z=+1$ and $z=-1$;
+    equivalently $\Phi$ is not real-analytic at $x=1$. In particular, if the radius of
+    convergence of $D$ for $\Phi_{\star}$ is $1$, then neither $\Phi_{\star}$ of
+    Theorem~\ref{thm:analytic-fails}(iv) nor $\Phi_{t}$ of Remark~\ref{sec:char-rem-family}
+    for $t\in(0,1)$ is real-analytic at $x=1$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
-All coefficients satisfy $c_{n}\ge0$, by the Neumann iteration in the proof of
-Theorem~\ref{thm:analytic-fails}(iv). The radius of convergence of $D$ is at least $1$
-because the coefficients are bounded. That it is exactly $1$ is the numerical input
-assumed in the statement: the computed coefficients decay subexponentially,
-$\log c_{n}\approx a-b\sqrt n$, with $b$ stable across windows. A $60$-digit least-squares
-fit gives $a=-1.08$, $b=2.485$ on the window $n\in[200,418]$ and $a=-1.90$, $b=2.442$ on
-$n\in[200,1400]$; a rate of that form has $\limsup_{n}|c_{n}|^{1/n}=1$, which is the
-assertion. By the non-negativity just recalled the computation of
-$(c_{n})$ involves no cancellation, so it is well conditioned in relative error, but it is
-a numerical input nonetheless: a proof would require a saddle-point analysis of the
-Neumann series for $(2I-K)^{-1}$, which we have not carried out. Granting it, $z=+1$ is singular by the Pringsheim--Vivanti
-theorem \cite{pringsheim}, a power series with non-negative coefficients being singular at
-the positive real point of its circle of convergence. Finally the odd part of $D$ is the
-single term $c_{1}z=z$, so $D(z)-z$ is even and $D$ is analytic at $z_{0}$ if and only if
-it is analytic at $-z_{0}$; hence $z=-1$, which corresponds to $x=1$, is singular too. For
-non-negative finitely supported odd data the odd part is a polynomial, so the same parity
-argument gives the stated dichotomy, and it needs no numerical input.
+(i) Since the odd datum $y\ge0$ has finite support and $K\ge0$ entrywise, the right-hand side
+$r\ge0$ and the Neumann iteration $x\leftarrow\frac{1}{2}(Kx+r)$ started at $0$ yields
+$c_{2j}=x_{j}\ge0$ for all $j\ge0$, so $c_{n}\ge0$ for all $n$. Because the odd part of $D$ is a
+polynomial $P(z)$, the function $D(z)-P(z)$ is even, whence $D$ is analytic at $z_{0}$ if and only
+if it is analytic at $-z_{0}$; taking $z_{0}=1$ gives the stated dichotomy.
+
+(ii) Since $c_{n}\ge0$ for all $n$ and the radius of convergence of $D$ is $1$, the
+Pringsheim--Vivanti theorem \cite{pringsheim} implies that $D$ is singular at $z=+1$. By part (i),
+$D$ is also singular at $z=-1$, which corresponds under $x=2/(1-z)$ to $x=1$. For $\Phi_{t}$ of
+Remark~\ref{sec:char-rem-family}, $(1-t)x+t\ln x$ is real-analytic at $x=1$, so $\Phi_{t}$ fails to
+be real-analytic at $x=1$ whenever $\Phi_{\star}$ does and $\lambda(t)\neq0$.
 \end{proof}
+
+\begin{remark}[Numerical evidence for $\Phi_{\star}$]\label{rem:singular-numerics}
+For $\Phi_{\star}$ of Theorem~\ref{thm:analytic-fails}(iv), $60$-digit evaluation of the
+Neumann iteration indicates that the coefficients $(c_{n})$ decay subexponentially,
+$\log c_{n}\approx a-b\sqrt n$, with $b$ stable across windows: a least-squares fit gives
+$a=-1.08$, $b=2.485$ on $n\in[200,418]$ and $a=-1.90$, $b=2.442$ on $n\in[200,1400]$. Because
+$c_{n}\ge0$, the Neumann iteration involves no cancellation and is well conditioned in relative
+error; a subexponential decay rate implies $\limsup_{n\to\infty}c_{n}^{1/n}=1$, placing
+$\Phi_{\star}$ under Proposition~\ref{prop:singular-at-one}(ii). Proving rigorously that the radius
+of convergence equals $1$ would require a saddle-point analysis of $(2I-K)^{-1}$, which we have not
+carried out.
+\end{remark}
 
 Proposition~\ref{prop:singular-at-one} says that the counterexamples of
 Theorem~\ref{thm:analytic-fails} are singular exactly at $x=1$, the one point that
