@@ -1,192 +1,120 @@
-# Continuous hyperoperation / recursive arithmetic
+# Continuous Hyperoperations & the 5D Master Space
 
-Research project on treating hyperoperation rank as a continuous variable, centred on
-**Construction A**: Φ_q(x) = (1−q)x + q ln x, A_q = Φ_q⁻¹(Φ_q(a)+Φ_q(b)), M_q = Φ_q⁻¹(bΦ_q(a)).
+Research program treating hyperoperation rank as a continuous variable — originating in **Construction A**
+$$\Phi_q(x) = (1 - q)x + q\ln x, \qquad A_q(a,b) = \Phi_q^{-1}\!\bigl(\Phi_q(a) + \Phi_q(b)\bigr), \qquad M_q(a,b) = \Phi_q^{-1}\!\bigl(b\,\Phi_q(a)\bigr),$$
+and unifying rank interpolation, elliptic pencils, hypercomplex/operator ranks, universal polynomial & Taylor encodings, algebraic/Boolean circuit complexity, and transcendence theory inside the **collapsed 5D Master Space** $\mathcal{M}_5(\tau) = (s, u, r, a, b)$.
 
-The repository contains three manuscripts, their theorem write-ups, numerical verification
-suites, and a Lean 4 + Mathlib formalization of the core results. The formalization has no
-`sorry` and no `axiom` declarations.
+### At a Glance
 
-## Papers
+- **16 compiled LaTeX manuscripts** (`744` pages total, zero build errors): [`paper/`](paper/) through [`paper16/`](paper16/).
+- **137 Markdown documents** in [`theorems/`](theorems/) (`116` theorem monographs + `21` adversarial `*_REFEREE.md` reports), including **14 post-Paper-16 frontier monographs**.
+- **78 `sorry`-free Lean 4 + Mathlib (`v4.34.0-rc2`) modules** in [`lean/Hyperops/`](lean/Hyperops/) (`0` `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only).
+- **26 core test suites** in [`tests/`](tests/) (`tests/run_all.py`) plus **297 verification & research scripts** in [`scratch/`](scratch/).
 
-| | Title | Source |
-|---|---|---|
-| Paper 1 | *A Lambert-W deformation of adjacent hyperoperations: characterization by degeneracy preservation and a no-go theorem for rank flows* | `paper/` |
-| Paper 2 | *A deformed factorial between the triangular numbers and the Gamma function: a second-order Bohr–Mollerup theorem* | `paper2/` |
-| Paper 3 | *Rank as a variable: the degeneracy locus of a deformed arithmetic as base locus, stationary set, smoothness locus and monodromy locus* | `paper3/` |
+---
 
-Each paper directory has `main.tex`, `sections/`, `figures/`, `refs.bib`, a `NOTATION.md`
-editing contract, and referee reports in `reviews/`. `RESULTS.md` maps every numbered
-result to its theorem file, its Lean declaration (if any), and the paper it appears in.
+## Manuscripts (Papers 1–16 — 744 Pages Total)
 
-## Quick start
+| Paper | Pages | Title | Source |
+|---|---:|---|---|
+| **Paper 1** | 45 | *A Lambert-$W$ deformation of the hyperoperation ladder: characterization by degeneracy preservation and strips from rank $0$ to pentation* | `paper/` |
+| **Paper 2** | 49 | *Selection, wobbles, and obstructions in Construction A: rank flows, the deformed factorial hierarchy, and sharp extremal windows* | `paper2/` |
+| **Paper 3** | 28 | *Rank as a variable: one degeneracy locus, five descriptions* | `paper3/` |
+| **Paper 4** | 46 | *Ambient structures and calculus of a deformed arithmetic: the elliptic pencil, the $(s,q)$ generator surface, and rank-dropping differentiation* | `paper4/` |
+| **Paper 5** | 50 | *Functional and Numeric Transcendence of Iterated Lambert Functions, Construction A, and the $\pi$-Tower* | `paper5_transcendence/` |
+| **Paper 6** | 49 | *Higher-Order Calculus of Tetration, Pentation, and the Iterated Sophomore's Dream* | `paper6/` |
+| **Paper 7** | 55 | *Below Rank Zero and Multi-Parameter Hyperoperation Geometry: $(s, q, r)$, the Elliptic $(s, u, q)$ Surface, and Integration* | `paper7/` |
+| **Paper 8** | 68 | *The 5D Elliptic Master Space and Non-Commutative, Hypercomplex, and Operator Ranks* | `paper8/` |
+| **Paper 9** | 51 | *Elliptic, Modular, $p$-Adic, Differential, and Transcendence Structures on the 5D Master Space* | `paper9/` |
+| **Paper 10** | 52 | *Measured Growth, Iterative Calculus, Polynomial and Taylor Encodings, and Quintic Galois Geometry on the 5D Master Space* | `paper10/` |
+| **Paper 11** | 47 | *Arithmetic, Primes, $\pi^\pi$ Transcendence, and Complex-Dual 7D CR Geometry on the 5D Master Space* | `paper11/` |
+| **Paper 12** | 41 | *Universal Function Encodings, Boolean Circuits, Iterated Combinatorial Growth, and Algebraic Complexity on the 5D Master Space* | `paper12/` |
+| **Paper 13** | 37 | *Higher-Order 5D and 7D Jet Self-Encodings, Operator Collapse Dynamics, and Heterogeneous Coordinate Systems on the 5D Master Space* | `paper13/` |
+| **Paper 14** | 43 | *Transcendence Forcing, Model-Theoretic Disjunction Independence, Archimedean Zero-Estimate Barriers, and Modular/$p$-Adic $\pi^\pi$ Theory on the 5D Master Space* | `paper14/` |
+| **Paper 15** | 44 | *Schanuel Hierarchies, Universal Archimedean Zero-Estimate Barriers, Adelic $p$-Curvature, and the Three-World Transcendence Rosetta Stone on the 5D Master Space* | `paper15/` |
+| **Paper 16** | 39 | *Unconditional Transcendence, Polylogarithm Rodrigues Engines, Modular and Elliptic 5D Peaks, and Hypergeometric Period Groups on the 5D Master Space* | `paper16/` |
+
+Each paper directory contains `main.tex`, `main.pdf` (`build/main.pdf` in `paper5_transcendence/`), and bibliography/section sources (`paper/`–`paper3/` also include `NOTATION.md` contracts and `reviews/`).
+
+---
+
+## Post-Paper-16 Frontier Monographs (14 Active Tracks)
+
+Following Paper 16, fourteen script-verified frontier monographs in [`theorems/`](theorems/) extend the 5D Master Space along two major axes (preserving strict epistemic separation between unconditional theorems and open problems such as $\mathrm{P}\neq\mathrm{NP}$, $G\notin\mathbb{Q}$, $\gamma\notin\mathbb{Q}$, and $\pi^\pi\notin\overline{\mathbb{Q}}$):
+
+### 1. Algebraic & Boolean Complexity ($\mathrm{VP}$ vs. $\mathrm{VNP}$, $\mathrm{P}$ vs. $\mathrm{NP}$, `TC⁰`, `5D-MCSP`)
+- `vp_vnp_det_perm_5d_jets.md` — All-$n$ $\mathfrak{gl}_{n^2}$ stabilizer collapse, permanent Hessian determinant, Dual Eisenstein $\mathrm{perm}_3$-Revival Triad, and Strip-1 Phase-Sign Theorem.
+- `gct_multiplicity_border_rank_5d.md` — Non-commutative $\mathrm{ABP}_{\mathrm{nc}}$ law, Quaternionic Pólya Breakdown ($-\det_3^{\mathrm{nc}}(Q_3\circ X)=\mathrm{perm}_3(X)$), $n=4$ Bi-Koszul border-rank separation, and GCT/BIP audit.
+- `depth4_shifted_partials_5d_chasm.md` — Sturmfels global minimum law on the $\det/\mathrm{perm}$ pencil, shifted Laplace-syzygy law, and LST constant-depth lower bounds on 5D $\mathrm{IMM}$.
+- `p_vs_np_5d_barriers_williams.md` — Exact 5D Curvature–Fourier–Heat identity, Natural Proofs audit showing `5D-MCSP` evades Natural Proofs, and Williams `ACC⁰-SAT` / `TC⁰` barrier analysis.
+- `mvct1_tc0_thr_sat_5d.md` — Exact arbitrary-real-weight `#SAT` algorithm beating $2^n/n^{\omega(1)}$ up to $m = o(n/\log n)$, idempotent-tail jet-ring FFT, and top-threshold rank explosion.
+- `mcsp_5d_hardness_magnification.md` — Exact `5D-DeM` circuit-size identities on $\mathcal{B}_3$, nilpotent-ABP law, unconditional $\mathrm{AC}^0$ lower bounds, and exact Nečiporuk/CHOPRS locality audit.
+- `boolean_etg_replay_tc0_5d.md` — Russo–Margulis LTF contraction, literal-absorption wire contraction, exact `#SAT` up to $W = n^{3/2-\varepsilon}$, and the Golden-Ratio Crossing Law $\lambda > \varphi^2$.
+- `mvct3_nonlocal_mcsp_replay_5d.md` — Six-paradigm locality audit, $(2-o(1))N$ white-box bipolarity lower bound, planar/treewidth lower bounds, and the **Communication-Sparsity Ceiling** sealing single-cut wire-replay on `Gap-5D-MCSP`.
+
+### 2. Transcendence Theory (Catalan's $G$, Euler–Mascheroni $\gamma$, $\pi^\pi$, $e+\pi$, & General 5D Forcing)
+- `tensor_price_matching_catalan_gamma_5d.md` — Tensor-Additivity vs. Strassen-Subrank dichotomy, 2D Radon $\zeta(2)$-elimination for $\gamma$, and $2$-adic SNF lifting / Minkowski floor for Catalan's $G$.
+- `pi_pi_tier2_routes_and_5d_transcendence.md` — Unconditional $p$-adic elliptic transcendence, pure-$\Gamma_3$ $\zeta(3)$-isolator, $A_5$-invariant Klein Belyi pullback measures, and exact $\pi^\pi$ tensor-subrank threshold $\sigma > 3r + 2$.
+- `catalan_g_3fold_snf_fusion_5d.md` — $v_2(D)\equiv 0$ kink optimum ($\Theta = 0.9943$), exact odd-prime cancellation ($\frac{\pi}{2}-\ln 2$) + $4\times 4$ $2$-adic SNF/LLL crossing $\Theta = 1.1334 > 1$ on $\{1,G,\pi,\ln 2\}$, **new pure-$G$ $\{1,G\}$ record `0.5868`** via 3-fold half-integer reflection, and $k=15$ Rivoal–Zudilin recovery.
+- `euler_gamma_kernel_escape_and_borel_5d.md` — Exact Quotient-Determinant Conservation sealing CVP/quotient escapes, $\phi(u)=u^m$ kernel uniqueness, unconditional infinite-rank $\gamma$-shift theorem, and unconditional Gompertz disjunction.
+- `pi_pi_epi_5d_tensor_bridge.md` — Strict concavity proof giving Hermite–Lindemann-only 3-point curve theorems & explicit $\kappa=1$ effective measures, two new 2-term miracles ($\{e\pi, e[2+q]\pi\}$ and $\{e[1+q_1]e, e[1+q_2]e\}$), and exact SSYT/Schur tensor conservation.
+- `general_5d_transcendence_forcing_theory.md` — **Universal Rational $s$-Axis Theorem** ($A_{s,q}^{\mathrm{BC}}(a,b)\in\overline{\mathbb{Q}} \iff s\in\{-2,-1,0\}$, including the exact relativistic $s=-2$ $\operatorname{arsinh}$-addition law), exact Strip-1 `2`-vs-`3`-vs-`4` ceiling, Canonical vs. Log-Chart Strip-2 dichotomy, and Elliptic $\mathcal{M}_5(\tau)$ Wüstholz ceiling.
+
+---
+
+## Quick Start
 
 ```bash
-# Lean (needs elan; the toolchain is pinned in lean/lean-toolchain)
+# Lean 4 formalization (requires elan; toolchain pinned in lean/lean-toolchain)
 cd lean && lake exe cache get && lake build
 
-# Numerical checks (Python 3)
+# Check a single Lean module
+cd lean && lake env lean Hyperops/Groups/Paper16Unconditional5D.lean
+
+# Python verification suites (Python 3)
 python3 -m venv .venv && .venv/bin/pip install mpmath sympy numpy scipy matplotlib
 .venv/bin/python tests/run_all.py --fast
 ```
 
-## Source of truth
+Individual post-Paper-16 verification scripts live in `scratch/verify_*.py` and run standalone (e.g., `python scratch/verify_catalan_g_3fold_snf_fusion_5d.py`).
 
-- **Definitions and notation** → `theorems/DEFINITIONS.md`. Every symbol used across the
-  theorem files (Φ_q, α, κ, e_q, A_q, M_q, the two loci, the third strip, 𝔉_q and 𝔉^{[k]},
-  the super-root path, the no-go kernels, the wobble conventions), the notation
-  translation table between the theorem files and the two papers, and the
-  provenance-label legend.
-- **Provenance and status of every result** → `RESULTS.md`. One table per theme: statement,
-  file and label, status label, Lean declaration if any, which paper it appears in.
-- **Open problems** → `OPEN.md`. The deduplicated open-problem list across all files, each
-  with its source file(s) and what would close it, plus a "known dead ends" section.
-- The **checkpoint** (`continuous_hyperoperation_framework_checkpoint.md`) is the
-  *historical living note*. It is still the narrative record of how the framework was
-  built, but its provenance table is **frozen as of the 2026-08-25 revision** and may lag
-  the theorem files. Where the checkpoint and a theorem file disagree, the theorem file
-  wins; where the checkpoint and `RESULTS.md` disagree about a label, `RESULTS.md` wins.
+---
 
-## Layout
+## Lean 4 Formalization (`lean/Hyperops/`, 78 Modules, 0 `sorry`)
 
-| Path | What |
+Package `Hyperops` on Mathlib `v4.34.0-rc2` (root module `lean/Hyperops.lean`, detailed scope notes in `lean/STATUS.md` and `lean/README.md`).
+
+- **Core Construction A & Characterization (`14` modules):** `Basic`, `Degeneracy`, `NoGo`, `RankFlow`, `Wobble`, `LambertW`, `ConstructionA`, `DeformedFactorial`, `Inverse`, and the unconditional Theorem 4 chain in `Char/{Interfaces,Strip2,Transport,Residual,Main}.lean`.
+- **Algebraic, Elliptic, Rank-Calculus & Hypercomplex Extensions (`Hyperops/Groups/`, `53` modules):** Transport, quandles, $\operatorname{Hom}(\mathbb{G}_m, \mathbb{G}_a)$, dequantized $\boxplus$ monoids, elliptic Vieta & strip-2 rigidity (`EllipticChar`, `EllipticStrip2`, `EllipticModular5D`), higher strips (`Strip34`, `Strip45`, `Pentation`, `RankMinusOne`, `RankZero`, `RankInfinity`), rank calculus, Weyl ordering/phases, non-commutative/quantum/Hilbert/Minkowski ranks, 5D collapse (`Collapse5D`, `OperatorCollapse5D`), polynomial/Taylor/quintic geometry (`TaylorPoly5D`, `Quintic5D`), Boolean complexity (`BooleanComplexity5D`), and modulo/prime structure (`ModuloPrimes5D`).
+- **Frontier Transcendence & Papers 14–16 Capstone (`Hyperops/Groups/`, `11` modules):** `Transcendence`, `PiTower`, `PiTowerTwoPoint`, `SchanuelRoute`, `GSRoute`, `PadicIntegrality`, `TranscendenceModels5D`, plus the three Papers 15–16 flagship modules imported directly into `Hyperops.lean` (**210 public theorems**):
+  - `FrontierTranscendence5D.lean` (77 thms) — Universal 4-Parameter Barrier Law, AM–GM duality, Supergolden Ratio ceiling, strict $\mathrm{Sch}_2/\mathrm{Sch}_3/\mathrm{Sch}_4$, Carlitz dichotomy.
+  - `Paper15AdelicBarriers5D.lean` (69 thms) — Enlarged $p$-adic radius & global LCM law, general characteristic-$p$ Hochschild–Jacobson identity, universal $p$-curvature, Touchard congruences, Sondow $\gamma$ ceiling, Bost synergy, Loophole A benchmarks.
+  - `Paper16Unconditional5D.lean` (64 thms) — Polylogarithm Rodrigues positivity, $\mu(\mathrm{Ti}_2)$ Vieta proof, Klein icosahedral syzygy, Rogers–Ramanujan $S$-duality, Bring–Jerrard non-integrality, $2$-adic $E_i$ inflection proof, Barnes $G$ quarter-ratio, Catalan $S_5$ $v_2$-identity.
+
+---
+
+## Repository Layout
+
+| Path | Contents |
 |---|---|
-| `README.md` | This file. |
-| `RESULTS.md` | Index of every numbered result: statement · file & label · status label · Lean declaration · paper. |
-| `OPEN.md` | Consolidated open problems by theme, with "what would close it", plus known dead ends. |
-| `theorems/DEFINITIONS.md` | Canonical definitions, the L₂ convention, the notation translation table, the provenance-label legend. |
-| `continuous_hyperoperation_framework_checkpoint.md` | The research checkpoint (Aug 2026). Historical living note; provenance table frozen 2026-08-25. |
-| `review_2026-08-25.md` | Independent review of the checkpoint: verification results, critiques, next steps. |
-| `verify_construction_A.py` | Numerical verification of every boxed formula in Construction A (mpmath, 30 digits). |
-| `theorems/` | 21 theorem/proof write-ups (table below) plus 12 `*_REFEREE.md` adversarial reports. |
-| `research/` | Feasibility memos and prior-art reports that gate new theorem work: `feasibility_complex_rank.md`, `feasibility_factorial.md`, `feasibility_third_strip.md`, `feasibility_parabolic.md` (beyond $a_+(q)$: GO on $r(q,a)<1$), `prior_art_round2.md`, `figures/`. |
-| `literature/` | `citation_verification.md` (sources verified at publisher/arXiv level, with a patch list) and `deformed_arithmetic_prior_art.md`. |
-| `lean/` | Lean 4 + Mathlib formalization, package `Hyperops` (file list below). Status and per-file scope notes: `lean/STATUS.md`. Toolchain/PATH: `lean/README.md`. |
-| `tests/` | 18 `test_*.py` files (17 standalone numerical suites + `test_reading_c_numerics2.py`, a helper module driven by `test_reading_c_numerics.py`) and the runner `tests/run_all.py`. `scratch_referee_*.py` are referee scratch checks, not part of the suite. |
-| `paper/` | Paper 1 (Construction A: two-strip characterization + no-go). amsart/pdfLaTeX; `main.tex`, `sections/`, `figures/`, `refs.bib`, `NOTATION.md` (editing contract), `make_arxiv.sh`, referee reports in `reviews/`. |
-| `paper2/` | Paper 2 (the deformed factorial 𝔉_q: order-2 Bohr–Mollerup note). Same infrastructure; `NOTATION.md` is the editing contract. |
-| `paper3/` | Paper 3 (rank as a variable: the degeneracy locus four ways). Same infrastructure. |
-| `GROUPS_ELLIPTIC_FINDINGS.md` | Exploratory follow-up: Construction A in group terms, an elliptic analogue of the pencil, Lambert W as an elliptic limit; Lean in `lean/Hyperops/Groups/`. |
-| `scratch/` | Exploratory scripts and scan output from the characterization / entire-solution work. Some theorem files and referee reports cite them; they are not part of the test suite. |
-| `archive/` | Dated pre-revision snapshots (e.g. `checkpoint_2026-08-25_pre-revision.md`). Never edited; read-only history. |
-| `.venv/` | Local Python environment for the tests (not tracked; create it as in Quick start). |
+| `README.md` | Project overview and navigation (this file). |
+| `paper/` – `paper16/` | All 16 compiled LaTeX manuscripts (`paper5_transcendence/` is Paper 5). |
+| `theorems/` | 116 theorem monographs, `DEFINITIONS.md` (canonical notation & provenance legend), and 21 `*_REFEREE.md` adversarial reports. |
+| `lean/` | Lean 4 + Mathlib `Hyperops` formalization (78 `.lean` modules, `0` `sorry`). |
+| `tests/` | 26 `test_*.py` core numerical test suites and `tests/run_all.py` runner (`--fast` skips >3 min mpmath suites). |
+| `scratch/` | 297 standalone verification scripts (`verify_*.py`) and exploratory computation scripts backing Papers 4–16 and the post-Paper-16 frontier monographs. |
+| `RESULTS.md`, `OPEN.md` | Structured result index and consolidated open-problem tracker (covers Papers 1–3 foundations; newer papers carry per-manuscript and per-monograph provenance tables). |
+| `research/`, `literature/` | Feasibility memos, prior-art surveys, and publisher/arXiv citation verification logs. |
+| `GROUPS_ELLIPTIC_FINDINGS.md` | Early bridge note connecting Construction A to group transport and the elliptic pencil. |
+| `continuous_hyperoperation_framework_checkpoint.md`, `archive/` | Historical Aug 2026 narrative checkpoint and read-only archival snapshots. |
 
-### `theorems/` — one line per file
+---
 
-Each file opens with a pointer line to `theorems/DEFINITIONS.md` stating which L₂
-convention it uses. Files marked † have an adversarial referee report beside them
-(`<name>_REFEREE.md`, 12 in total).
+## Conventions & Epistemic Provenance
 
-| File | What it proves |
-|---|---|
-| `characterization.md` | One strip does not suffice under C^∞ or half-plane analyticity; **two strips characterize Construction A** (Theorem 4). |
-| `no_go.md` | Stationary multiplication and the **no-go theorem for rank flows** (tangent kernels L_u, R_v; Theorem 1, Theorem 2). |
-| `wobble_selection.md` | Which axioms kill the 1-periodic wobble in the second-strip continuation (Lemma 1.1, Theorem A, Theorem D.3). |
-| `rank_velocity.md` † | Closed forms for the rank velocity on the two strips; the degeneracy loci are exactly the stationary sets of the rank flow. |
-| `stationary_rigidity.md` † | Whether "stationary set = L₁ for every t" alone forces the linear pencil (rigidity, and its failure modes). |
-| `deformed_factorial.md` | The deformed factorial 𝔉_q: a **higher-order Bohr–Mollerup theorem**, and why order one fails. |
-| `deformed_hierarchy.md` † | The hierarchy 𝔉^{[k]}_q: at level k, order k fails and order k+1 selects. |
-| `inverse_structure.md` † | Inverse structure and negative rank in Construction A; the transcendence ladder ℰ(W). |
-| `self_root.md` † | Self-roots a[r]a = n across the strips; the multiplicative-strip special function; 2 is the unique universal self-root of 4. |
-| `super_root_path.md` † | The super-root path sroot_h for real height h ∈ (0,∞], its endpoints, and non-monotone transcendence. |
-| `third_superroot_transcendence.md` † | Transcendence of the third super-root: W₂ against ℰ, the Liouvillian class, ℰ(W). |
-| `third_strip.md` | The attracting-regime third strip: Koenigs selection and the endpoints in q (regimes A/B/C, the exact h-domain). |
-| `third_strip_order.md` † | The third strip in its natural coordinates: **no finite selecting order**. |
-| `base_monotonicity.md` † | Base-monotonicity of the Koenigs third strip: the translation-family reduction of open point (O1). |
-| `complex_rank.md` † | Complex rank on the first two strips: branch points, the principal domain D(a,b), the monodromy dichotomy, corner-free points. |
-| `characterization_entire.md` † | Entire solutions of the one-strip degeneracy equation (Theorem C and companions to `characterization.md` §7). |
-| `characterization_entire_round2.md` † | Entire solutions, round 2: the sharpened classification after referee round 1. |
-| `reading_c_part1.md` | Reading C, part 1: the difference cocycle and what the analyticity hypothesis actually buys. |
-| `reading_c.md` | Reading C, core theory: the parabolic point, the even/odd reduction, and what analyticity at z = −1 forces. |
-| `reading_c_round2.md` | Reading C, round 2: the repelling side, the Stokes obstruction, and what the ray hypothesis buys. |
-| `reading_c_numerics.md` | Reading C — the numerical evidence behind the above (scripts `tests/test_reading_c_numerics*.py`). |
-| `pencil.md` † | The pencil theorem: for any pencil of generators the stationary set equals the endpoint agreement set at every $t$; a pencil can never wobble; inversion covariance. |
-| `window_sharpness.md` † | Sharpness of the selection windows in the hierarchy: Bernoulli-monospline extremals, cosine profile = $4/\pi^2$ of the true supremum. |
-| `tetration_derivatives.md` † | Height/base derivatives of the third strip, and the **fourth strip** (deformed pentation) $T^{(4)}_q$ as the Koenigs iterate of the height map. |
-| `tower_integrals.md` † | $\int x\uparrow\uparrow n\,dx$ is non-elementary for every $n\ge2$; convergent series for $\int_0^1 x^{x^x}dx$; the deformed sophomore's dream. |
-| `W2_in_EW.md` † | **$W_2\notin\mathcal E(W)$, unconditionally** (Thm. 3.3): the third super-root lies in no $W$-elementary tower; $\ell(3)\ge2$; the Rosenlicht fold-in route refuted. |
-| `higher_strip_locus.md` † | The locus story one rank up: third-strip sign law $\operatorname{sign}(T_q-a^h)$ for all heights, $\mathcal L_3\cap$window trivial, stationary set $=\mathcal L_3$ at integer heights, $\mathcal L_4$ located; new classical corollary $a\uparrow\uparrow h$ vs $a^h$. |
-| `pentation_concavity.md` † | Pentation is **not** concave in the height: $T^{(4)}$ is a sigmoid $\mathbb R\to(p_0,p_1)$ with one inflection; the Koenigs function of a concave map is concave. |
-| `base_monotonicity_region.md` | Base-monotonicity of the third strip as a **region**: Taylor-model certificate $D\ge0.7$ on $q\in[0.3,0.96]$, $L\in[1.02,1.85]$ (η² scaling achieved); **not yet refereed**. |
-
-### `lean/` — files
-
-Package `Hyperops`, Mathlib `v4.34.0-rc2`; root module `lean/Hyperops.lean`.
-Counts, informal sources and axiom status per file: **`lean/STATUS.md`** (summary table at
-the top, authoritative per-file sections below it).
-
-| File | Formalizes |
-|---|---|
-| `Hyperops/Basic.lean` | Package stub. |
-| `Hyperops/Degeneracy.lean` | Endpoint degeneracy (checkpoint §22.1), the 2[r]2 = 4 invariant. |
-| `Hyperops/NoGo.lean` | `theorems/no_go.md` §2–§3: the tangent kernels and Theorem 1. |
-| `Hyperops/RankFlow.lean` | `theorems/no_go.md` §5: the rank-flow no-go (Theorem 2). |
-| `Hyperops/Wobble.lean` | `theorems/wobble_selection.md` §1, §4. |
-| `Hyperops/Char/Interfaces.lean` | Shared interfaces for the Theorem 4 chain. |
-| `Hyperops/Char/Strip2.lean` | `theorems/characterization.md` §5 (Theorem 3 mechanism). |
-| `Hyperops/Char/Transport.lean` | The transport step of the Theorem 4 chain. |
-| `Hyperops/Char/Residual.lean` | Lemma R (`residual_ne_zero`), the last open link of Theorem 4. |
-| `Hyperops/Char/Main.lean` | `Hyperops.Char.theorem4`, unconditional. |
-| `Hyperops/LambertW.lean` | The Lambert W principal branch on [0,∞). |
-| `Hyperops/ConstructionA.lean` | Construction A closed forms (checkpoint §17–§21, §29, §37). |
-| `Hyperops/DeformedFactorial.lean` | `theorems/deformed_factorial.md` §0–§5. |
-| `Hyperops/Inverse.lean` | `theorems/inverse_structure.md` core. |
-| `Hyperops/Groups/*.lean` | Seven files for `GROUPS_ELLIPTIC_FINDINGS.md`: transport of structure, the quandle path, Hom(G_m, G_a), the dequantized ⊞ monoid and its semimodule, the elliptic Vieta identities, strip-2 rigidity lemmas. |
-
-## Running checks
-
-Every numerical suite in `tests/` is run by one script:
-
-```bash
-.venv/bin/python tests/run_all.py            # all suites, sequentially
-.venv/bin/python tests/run_all.py --fast     # skip the suites over 3 minutes
-.venv/bin/python tests/run_all.py --only wobble --only no_go
-```
-
-It executes each `tests/test_*.py` as a subprocess with `.venv/bin/python` from the
-repository root, prints one aligned line per suite (name · PASS/FAIL · wall seconds · the
-suite's own final summary line), then a totals line. **Exit code 1** if any suite fails or
-times out (per-suite ceiling: 30 minutes). A suite passes iff it exits 0; the suites
-themselves print `n/m test groups passed.` and return 1 when a group fails.
-`test_reading_c_numerics2.py` is listed as `MODULE`, not run: it is a helper imported by
-`test_reading_c_numerics.py` and is exercised there.
-
-A full run is roughly 36 minutes of wall clock — a handful of the mpmath suites dominate
-it; `--fast` skips exactly those (the `SLOW` set at the top of `tests/run_all.py`, which
-records the measured times) and finishes in about 8 minutes.
-
-Single suite, or the standalone formula check:
-
-```bash
-.venv/bin/python tests/test_no_go.py
-.venv/bin/python verify_construction_A.py
-```
-
-Recreate the environment if needed:
-
-```bash
-python3 -m venv .venv && .venv/bin/pip install mpmath sympy numpy scipy matplotlib
-```
-
-The Lean side is built separately (`PATH=~/.elan/bin`, then `lake build` in `lean/`, or
-`lake env lean Hyperops/<File>.lean` for one file); see `lean/README.md`.
-
-## Conventions
-
-- Rank: H₁ = +, H₂ = ×, H₃ = ^, H₄ = tetration. Strips: A_q ↔ rank 1+q, M_q ↔ rank 2+q,
-  T_q ↔ rank 3+q.
-- Provenance labels ([PROVED], [NUMERICAL], [CITED], [CITED-unverified], [OPEN],
-  [PROVED (computer-assisted)], and the older [KNOWN] / [REDISCOVERED] /
-  [POTENTIALLY NOVEL] of checkpoint §1) — the legend now lives in
-  `theorems/DEFINITIONS.md`; keep using them, and record the label in `RESULTS.md`.
-- **The L₂ convention.** Two different second-strip loci are in use: `L₂^full` = {(a,b) :
-  a^b = ab, a,b > 0} (both branches) and `L₂⁺` = the b > 1 half used by
-  `characterization.md`'s parametrization; each theorem file states which one it means in
-  its pointer line, and `theorems/DEFINITIONS.md` defines both.
-- Do not edit the checkpoint casually — propose edits in `theorems/` or `literature/`
-  first, then integrate; the checkpoint's provenance table is frozen (see *Source of
-  truth* above).
+- **Rank & Strips:** $H_1 = +$, $H_2 = \times$, $H_3 = \text{pow}$, $H_4 = \text{tetration}$. Construction A strips: $A_q \leftrightarrow \text{rank } 1+q$, $M_q \leftrightarrow \text{rank } 2+q$, $T_q \leftrightarrow \text{rank } 3+q$. In the collapsed 5D Master Space $\mathcal{M}_5(\tau) = (s, u, r, a, b)$, $s$ is the shift/metric parameter, $u$ is the elliptic modulus parameter, $r$ is continuous rank, and $(a,b)$ are operands.
+- **Strict Epistemic Tagging:** Every claim across monographs and papers carries an explicit provenance tag — `[PROVED (unconditional)]`, `[PROVED (conditional)]`, `[PROVED (computer-assisted)]`, `[CITED]`, `[NUMERICAL]`, `[NULL]` (proved barrier/obstruction), or `[OPEN]`. See `theorems/DEFINITIONS.md` for canonical symbol conventions (including `L₂^full` vs. `L₂⁺`).
 
 ## License
 
-This project, including the manuscripts, the Lean formalization and the Python code, is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE).
+This project — including the manuscripts, the Lean 4 formalization, and the Python code — is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE).
