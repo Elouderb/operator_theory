@@ -1,0 +1,304 @@
+\section{Universal Rational \texorpdfstring{$s$}{s}-Axis Forcing and Relativistic \texorpdfstring{$s = -2$}{s = -2} Lorentz \texorpdfstring{$\SO^+(1,1)$}{SO+(1,1)} Geometry}
+\label{sec:s-axis}
+
+Along the curvature $s$-axis of the 5D Master Space $\Mfive = (s, u, r, a, b)$~\cite{louderback-paper9,louderback-paper13}, the Box--Cox ($\gamma = 0$) Strip-1 generator and binary addition operation at interior rank $r = 1 + q$ ($q \in (0,1)$) are given by
+\begin{equation}
+\label{eq:bc-generator}
+\Phi_{s,q}^{\mathrm{BC}}(x) := \int_1^x \bigl((1-q) + q t^{-s}\bigr)^{1/s}\,dt \quad (s \neq 0),
+\qquad
+\Phi_{0,q}^{\mathrm{BC}}(x) := \frac{x^{1-q} - 1}{1 - q},
+\end{equation}
+with Strip-1 binary law, Strip-2 scalar multiplication, and discrete Strip-3 tetration tower
+\begin{equation}
+\label{eq:bc-ops}
+A_{s,q}^{\mathrm{BC}}(a,b) := (\Phi_{s,q}^{\mathrm{BC}})^{-1}\!\bigl(\Phi_{s,q}^{\mathrm{BC}}(a) + \Phi_{s,q}^{\mathrm{BC}}(b)\bigr),
+\quad
+M_{s,q}^{\mathrm{BC}}(a,b) := (\Phi_{s,q}^{\mathrm{BC}})^{-1}\!\bigl(b\,\Phi_{s,q}^{\mathrm{BC}}(a)\bigr),
+\end{equation}
+and $T_{s,q}^{(1)}(a) := a$, $T_{s,q}^{(n+1)}(a) := M_{s,q}^{\mathrm{BC}}(a, T_{s,q}^{(n)}(a))$. Since $\Phi_{s,q}^{\mathrm{BC}}(1) = 0$, $e_{\mathrm{id}} = 1$ is the universal Box--Cox Strip-1 identity element, and $\loci_{\mathrm{BC}} := \{a = 1\} \cup \{b = 1\}$ is the stationary identity locus.
+
+\subsection{The Universal Rational \texorpdfstring{$s$}{s}-Axis Transcendence Forcing Theorem}
+
+The first flagship theorem of Paper~18 completely classifies algebraic closure along the entire rational curvature axis $s \in \Q$, uncovering the previously overlooked relativistic algebraic slice $s = -2$ alongside the classical power-mean ($s = 0$) and bilinear ($s = -1$) slices.
+
+\begin{theorem}[Universal Rational $s$-Axis Transcendence Forcing and Exact $3$-Point Algebraic Locus; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:s-axis-forcing}
+Let $q \in (0, 1) \cap \Qbar$ and $(a, b) \in (\Qbar_{>0} \setminus \{1\})^2$ be such that $u := A_{s,q}^{\mathrm{BC}}(a, b) > 0$ exists. The Box--Cox curvature family satisfies the following four laws.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Chebyshev universal elementarity and rational reduction:} For every rational $s = a_s/b_s \in \Q \setminus \{0\}$ ($b_s \ge 1$, $\gcd(|a_s|, b_s) = 1$), the binomial differential $t^0((1-q) + q t^{-s})^{1/s}\,dt$ has third Chebyshev index~\cite{chebyshev1853} $\frac{0+1}{-s} + \frac{1}{s} \equiv 0 \in \Z$, hence is always elementary. Putting $w(t) := ((1-q)t^s + q)^{1/s}$ and $z(t) := w(t)^{1/b_s} = ((1-q)t^s + q)^{1/a_s}$ yields
+\begin{equation}
+\label{eq:cheb-reduction}
+\Phi_{s,q}^{\mathrm{BC}}(x) \;=\; \bigl(w(x) - 1\bigr) + q b_s \int_1^{z(x)} \frac{z^{b_s - 1}}{z^{a_s} - q}\,dz \;=\; \int_1^{z(x)} \frac{b_s z^{b_s + a_s - 1}}{z^{a_s} - q}\,dz.
+\end{equation}
+\item \emph{Complete rational $s$-axis forcing law:} For every rational $q \in (0,1) \cap \Q$ and $(a, b) \in (\Qbar_{>0} \setminus \{1\})^2$,
+\begin{equation}
+\label{eq:s-axis-iff}
+A_{s,q}^{\mathrm{BC}}(a, b) \in \Qbar \quad\Longleftrightarrow\quad s \in \{-2,\; -1,\; 0\}.
+\end{equation}
+For irrational algebraic $q \in (\Qbar \setminus \Q) \cap (0, 1)$, transcendence still holds unconditionally for every $s \in \Q \setminus \{-2,-1,0\}$, while algebraic closure persists unconditionally on $s \in \{-2, -1\}$ and breaks on $s = 0$ (where $y^{1-q} - a^{1-q} - b^{1-q} = -1$ exits $\Qbar$ under Schanuel's Conjecture, and unconditionally whenever $y = a^r$ with $r \in \Q$ by Gelfond--Schneider~\cite{gelfond1934,schneider1934}). On the canonical $\gamma = 1$ slice, adding $1 - q$ introduces $e^{q(1-q)}$ at $s = -1$ and $e^{\sqrt{q}(1-q)}$ at $s = -2$, eliminating both by Hermite--Lindemann~\cite{hermite1873,lindemann1882} and leaving $s = 0$ unique.
+\item \emph{Global strict Bernoulli-KL monotonicity:} For every $a, b > 1$ and $q \in (0, 1)$, $s \mapsto A_{s,q}^{\mathrm{BC}}(a, b)$ is strictly decreasing across all of $\R$, sweeping monotonically from $ab$ ($s \to -\infty$) down to $a + b - 1$ ($s \to +\infty$). In the mixed chamber $(a-1)(b-1) < 0$, the direction reverses ($ab < a + b - 1$, strictly increasing in $s$).
+\item \emph{Transcendence-degree stratification on $\{-2, -1, 0\}$:} For fixed $q \in (0, 1) \cap \Q$, the algebraic-hit count $N_{\{-2,-1,0\}}^{\mathrm{BC}}(a,b;q)$ equals $3$ when $\trdeg_\Q\Q(a,b) = 0$, is $\le 1$ (sharp $= 1$, e.g.\ $a = \pi$, $b = \frac{11-\pi}{\pi+1}$ hitting $5$ at $s = -1$) when $\trdeg_\Q\Q(a,b) = 1$, and equals $0$ when $\trdeg_\Q\Q(a,b) = 2$ (e.g.\ $(\pi, e^\pi)$ by Nesterenko~\cite{nesterenko1996}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Substituting $t^s = (w^s - q)/(1-q)$ gives $dt/t = w^{s-1}\,dw/(w^s - q)$, whence $\Phi'_{s,q}(t)\,dt = w\,dt/t = \frac{w^s}{w^s - q}\,dw$; setting $w = z^{b_s}$ gives~\eqref{eq:cheb-reduction}.
+
+(2) Algebraic closure at $s \in \{-2,-1,0\}$ follows from the explicit formulas $A_{0,q}^{\mathrm{BC}}(a,b) = (a^{1-q} + b^{1-q} - 1)^{1/(1-q)}$, $A_{-1,q}^{\mathrm{BC}}(a,b) = (1-q)(a+b-1) + qab$, and Theorem~\ref{thm:s2-lorentz} below. Conversely, let $s = a_s/b_s \in \Q \setminus \{-2,-1,0\}$ and suppose $u = A_{s,q}^{\mathrm{BC}}(a,b) \in \Qbar_{>0}$. In all three sign configurations of $(a-1, b-1)$, the relation $\int_1^u \Phi' = \int_1^a \Phi' + \int_1^b \Phi'$ rearranges to $\int_{I_L} \Phi' = \int_{I_R} \Phi'$ over two strictly ordered disjoint intervals $I_L < I_R$ of equal positive $\Phi'$-mass. Hence for any strictly monotone weight $\rho(z)$ on the $z$-range, $\int_{z(I_L)} \rho\,\Phi'\,dt \neq \int_{z(I_R)} \rho\,\Phi'\,dt$ (\emph{Universal Stochastic Dominance}).
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item \emph{Case~A ($s > 0$, $a_s \ge 1, b_s \ge 1$):} Polynomial division splits~\eqref{eq:cheb-reduction} as $P'_{\mathrm{alg}}(z) + L'_s(z)$ with $P'_{\mathrm{alg}}(z) > 0$ nondecreasing and $L'_s(z) = \frac{q b_s z^{r_s}}{z^{a_s}-q} > 0$ ($r_s = (b_s - 1)\bmod a_s \le a_s - 1$) strictly decreasing on $z > q^{1/a_s}$. Thus $\rho = L'_s/(P'_{\mathrm{alg}} + L'_s)$ is strictly decreasing, forcing $\Delta_{\mathrm{alg}} = -\Delta_{\mathrm{log}} \neq 0$, an inhomogeneous $\Qbar$-linear form in logarithms of algebraic numbers $\ln(z - q^{1/a_s}\zeta_{a_s}^j)$ with $\Delta_{\mathrm{alg}} \in \Qbar^\times$, contradicting Baker's Theorem~\cite{baker1966}.
+\item \emph{Case~B ($s \in (-1,0)$, $a_s = -k$, $1 \le k < b_s$):} Writing $b_s - 1 = mk + r_s$ ($m \ge 1$) gives $\frac{b_s z^{b_s - 1}}{1 - q z^k} = \frac{b_s z^{r_s}}{q^m(1 - q z^k)} - b_s\sum_{j=0}^{m-1} q^{j-m} z^{r_s + jk} =: L'_s + P'_{\mathrm{alg}}$ on $z \in (0, q^{-1/k})$. The ratio $\rho(z) = q^{-m} z^{-mk}$ is strictly decreasing, again forcing $\Delta_{\mathrm{alg}} \neq 0$ and contradicting Baker~\cite{baker1966}.
+\item \emph{Case~C ($s < -1$, $s \neq -2$: $a_s = -k$, $1 \le b_s < k$, $\gcd(k,b_s)=1$, $k \neq 2b_s$):} Rescaling $\tilde{z} := q^{1/k} z \in (0,1)$, the integral $\int \frac{b_s \tilde{z}^{b_s - 1}}{1 - \tilde{z}^k}\,d\tilde{z}$ splits into real modulus logarithms and an argument sum $A_{k,b_s}(\tilde{z})$ whose derivative satisfies the exact identity
+\begin{equation}
+\label{eq:arg-ratio}
+A'_{k,b_s}(\tilde{z}) = \frac{b_s}{2}\,\frac{\tilde{z}^{b_s - 1} - \tilde{z}^{k - 1 - b_s}}{1 - \tilde{z}^k}
+\quad\Longrightarrow\quad
+\rho_{k,b_s}(\tilde{z}) := \frac{A'_{k,b_s}(\tilde{z})}{b_s \tilde{z}^{b_s - 1}/(1 - \tilde{z}^k)} = \frac{1 - \tilde{z}^{k - 2b_s}}{2}.
+\end{equation}
+Because $k \neq 2b_s$, $\rho_{k,b_s}(\tilde{z})$ is strictly monotone on $(0,1)$, so Stochastic Dominance forces $\Delta A_{k,b_s} \neq 0$. Yet $\Delta\Phi = 0$ is a homogeneous $\Qbar$-linear relation between real logarithms $\ln\alpha_j \in \R$ and purely imaginary logarithms $\ln\beta_j \in i\R$ ($\beta_j \in \Qbar^\times \cap S^1$). Since $\R \cap i\R = \{0\}$, a $\Q$-basis splits disjointly into real and imaginary parts, so Baker's Theorem~\cite{baker1966} forces $\Delta A_{k,b_s} = 0$, a contradiction. (At $s = -3, -4$, only two logarithms appear and Gelfond--Schneider~\cite{gelfond1934} alone suffices.)
+\end{itemize}
+(3) By the Bernoulli-KL identity of Paper~13~\cite{louderback-paper13}, the derivative
+$\partial_s \ln \Phi'_{s,q}(t) = s^{-2}\Dkl(\mathrm{Bern}(p_{s,q}(t)) \| \mathrm{Bern}(q))$
+is strictly increasing on $(1, \infty)$ for all $s \in \R$; Stochastic Dominance on $[1, \min(a,b)]$ vs.\ $[\max(a,b), u]$ forces $\partial_s A_{s,q}^{\mathrm{BC}} < 0$. (4) follows directly from Theorem~\ref{thm:2d-collapse}.
+\end{proof}
+
+\subsection{Relativistic \texorpdfstring{$s = -2$}{s = -2} Lorentz \texorpdfstring{$\SO^+(1,1)$}{SO+(1,1)} group law, Strip-2 dichotomy, and the Pell--NSW sub-semigroup}
+
+At $s = -2$, the integrand $((1-q) + q t^2)^{-1/2}$ is globally real-analytic and strictly positive on all of $\R$. Set $\kappa := \sqrt{\frac{q}{1-q}}$, $R_x := \sqrt{(1-q) + q x^2} > 0$, and define the Lorentz rapidity, light-cone coordinate, relativistic velocity, and $\SO^+(1,1)$ boost matrix:
+\begin{equation}
+\label{eq:lorentz-coords}
+\begin{aligned}
+\eta_q(x) &:= \arsinh(\kappa x) - \arsinh(\kappa),
+&
+\lambda_q(x) &:= e^{\eta_q(x)} = \frac{\sqrt{q}\,x + R_x}{1 + \sqrt{q}}, \\
+v_q(x) &:= \frac{\lambda_q(x)^2 - 1}{\lambda_q(x)^2 + 1},
+&
+B_q(x) &:= \begin{pmatrix}\cosh\eta_q(x) & \sinh\eta_q(x) \\ \sinh\eta_q(x) & \cosh\eta_q(x)\end{pmatrix} \in \SO^+(1,1).
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Global Relativistic $s = -2$ Lorentz $\SO^+(1,1)$ Group Law, Radical Formula, and Hyperbola Level Curves; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:s2-lorentz}
+For every $q \in (0, 1)$, the pair $(\R, A_{-2,q}^{\mathrm{BC}})$ is a global $1$D real algebraic Abelian Lie group on all of $\R$ (formalized in Lean~4 by \lean{lam\_rel\_A\_rel}, \lean{v\_rel\_A\_rel}, \lean{lorentz\_boost\_mul}, \lean{A\_rel\_hyperbola}, \lean{A\_rel\_diag\_biquadratic}, and \lean{A\_rel\_M\_rel\_half}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Global Lie group isomorphisms:} The maps $\lambda_q : (\R, A_{-2,q}^{\mathrm{BC}}) \xrightarrow{\sim} (\Rpos, \times)$, $B_q : (\R, A_{-2,q}^{\mathrm{BC}}) \xrightarrow{\sim} \SO^+(1,1)$, and $v_q : (\R, A_{-2,q}^{\mathrm{BC}}) \xrightarrow{\sim} ((-1,1), \oplus_{\mathrm{Ein}})$ are global real-analytic algebraic-radical group isomorphisms with inverse $x(\lambda) = \frac{(1+\sqrt{q})\lambda - (1-\sqrt{q})\lambda^{-1}}{2\sqrt{q}}$, realizing $A_{-2,q}^{\mathrm{BC}}$ as $1$D Einstein relativistic velocity addition:
+\begin{equation}
+\label{eq:lorentz-iso}
+\begin{aligned}
+\lambda_q\bigl(A_{-2,q}^{\mathrm{BC}}(a,b)\bigr) &= \lambda_q(a)\lambda_q(b),
+\qquad
+B_q\bigl(A_{-2,q}^{\mathrm{BC}}(a,b)\bigr) = B_q(a)B_q(b), \\
+v_q\bigl(A_{-2,q}^{\mathrm{BC}}(a,b)\bigr) &= \frac{v_q(a) + v_q(b)}{1 + v_q(a)v_q(b)}.
+\end{aligned}
+\end{equation}
+\item \emph{Closed-form radical law and global inverse (rational in $q$, free of $\sqrt{q}$):} For all $(a,b) \in \R^2$,
+\begin{equation}
+\label{eq:s2-radical}
+A_{-2,q}^{\mathrm{BC}}(a,b) = \frac{a R_b + b R_a - R_a R_b - qab}{1 - q},
+\qquad
+a^{\ominus_{-2}} = \frac{2 R_a - (1+q)a}{1 - q},
+\end{equation}
+smoothly interpolating $\lim_{q \to 0^+} A_{-2,q}^{\mathrm{BC}}(a,b) = a + b - 1$ to $\lim_{q \to 1^-} A_{-2,q}^{\mathrm{BC}}(a,b) = ab$ on $\Rpos^2$, with exact landmark (\lean{A\_rel\_half\_two\_three})
+\[
+A_{-2, 1/2}^{\mathrm{BC}}(2,3) = -6 - 5\sqrt{2} + 4\sqrt{5} + 3\sqrt{10} = 5.36003707863882153762\ldots \in \Qbar.
+\]
+\item \emph{Degree-$2$ symmetric hyperbola level curves:} For every $u \in \R \setminus \{-1\}$, the level curve $A_{-2,q}^{\mathrm{BC}}(a,b) = u$ is the single irreducible symmetric hyperbola
+\begin{equation}
+\label{eq:s2-hyperbola}
+a^2 + 2 C_q(u)\,ab + b^2 = D_q(u),
+\quad
+C_q(u) := \frac{R_u + qu}{1-q} > 1,
+\quad
+D_q(u) := \frac{(u + R_u)^2}{1-q}
+\end{equation}
+(where $C_q(u) > 1$ holds for every $u > -1$).
+\item \emph{Diagonal biquadratic and Strip-2 square root:} Setting $a = b = x$ and $y = A_{-2,q}^{\mathrm{BC}}(x,x)$ gives the exact biquadratic $4q x^4 + 4(1 - q(y+1))x^2 - (1-q)(y+1)^2 = 0$, with closed-form Strip-2 square-root inverse
+\begin{equation}
+\label{eq:s2-sqrt}
+M_{-2,q}^{\mathrm{BC}}\!\left(y, \tfrac{1}{2}\right) = \sqrt{\frac{q(y+1) - 1 + R_y}{2q}} \qquad (y \ge -1).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $(R_x + \sqrt{q}\,x)(R_x - \sqrt{q}\,x) = 1 - q = (1+\sqrt{q})(1-\sqrt{q})$, we have $\lambda_q(x)^{-1} = \frac{R_x - \sqrt{q}\,x}{1-\sqrt{q}}$. Direct algebraic expansion of $x(\lambda_q(a)\lambda_q(b))$ and $x(\lambda_q(a)^{-1})$ cancels $\sqrt{q}$ identically and yields~\eqref{eq:lorentz-iso}--\eqref{eq:s2-radical}. Putting $s := e^{\arsinh(\kappa a)}$ and $\Theta := \arsinh(\kappa u) + \arsinh(\kappa)$ gives $s = \kappa(e^\Theta a + b)/\sinh\Theta$ and $s^{-1} = \kappa(e^{-\Theta} a + b)/\sinh\Theta$; multiplying $s\cdot s^{-1} = 1$ yields~\eqref{eq:s2-hyperbola}. Setting $a = b = x$ in~\eqref{eq:s2-radical}, isolating $2x R_x$, squaring, and dividing by $1 - q > 0$ yields the biquadratic with $x^2$-discriminant $16 R_y^2$, proving~\eqref{eq:s2-sqrt}. Every identity is also kernel-checked in Lean~4 (\code{Paper18Transcendence5D.lean}).
+\end{proof}
+
+\begin{theorem}[$s = -2$ Strip-2 Chebyshev--Lucas vs.\ Gelfond--Schneider Dichotomy, Strip-3 Tetration, and Pell--NSW Sub-Semigroup; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:s2-strip2-strip3}
+Let $q \in (0,1)$ and $a, b \in \R$. The higher strips of $s = -2$ satisfy the following sharp arithmetic dichotomy (with \lean{M\_rel\_nat\_chebyshev\_recurrence}, \lean{A\_rel\_pellNSW}, \lean{M\_rel\_nat\_pellNSW}, and \lean{pellNSW\_seven\_tetration} formalized in Lean~4).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Chebyshev--Lucas Strip-2 law:} For all $a, b \in \R$,
+\[
+M_{-2,q}^{\mathrm{BC}}(a,b) = \frac{(1+\sqrt{q})\lambda_q(a)^b - (1-\sqrt{q})\lambda_q(a)^{-b}}{2\sqrt{q}}.
+\]
+For every $n \in \Z_{\ge 1}$, $M_{-2,q}^{\mathrm{BC}}(a, n) = T_n(\gamma_q(a)) + \frac{w_q(a)}{\sqrt{q}} U_{n-1}(\gamma_q(a)) \in \Q(q, a, R_a)$ (free of $\sqrt{q}$), where $\gamma_q(a) = \frac{R_a - qa}{1-q}$ and $\frac{w_q(a)}{\sqrt{q}} = \frac{a - R_a}{1-q}$.
+\item \emph{Exact Strip-2 Gelfond--Schneider dichotomy:} For every $a \in \Qbar \setminus \{1\}$, $q \in (0,1) \cap \Qbar$, and $b \in \Qbar$,
+\begin{equation}
+\label{eq:s2-gs-dichotomy}
+M_{-2,q}^{\mathrm{BC}}(a, b) \in \Qbar \quad\Longleftrightarrow\quad b \in \Q.
+\end{equation}
+In particular, $M_{-2,1/2}^{\mathrm{BC}}(2, \sqrt{2}) = 2.57997943470485993630\ldots \in \Tbb$ unconditionally.
+\item \emph{Strip-3 height-3 tetration transcendence vs.\ the Pell--NSW integer sub-semigroup \ep{NULL}:} For every $a \in \Q_{>1}$, $q \in (0,1) \cap \Q$, and $n \ge 2$, $M_{-2,q}^{\mathrm{BC}}(a, n) \in \Q \iff (1-q) + q a^2 \in (\Q^\times)^2$. Consequently:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item Whenever $(1-q) + q a^2 \notin (\Q^\times)^2$ for $a \in \Z_{\ge 2}$, height-2 tetration $T_{-2,q}^{(2)}(a) \in \Qbar \setminus \Q$ is a quadratic irrational and height-3 relativistic tetration $T_{-2,q}^{(3)}(a)$ is unconditionally transcendental by Gelfond--Schneider~\cite{gelfond1934} (e.g.\ $T_{-2,1/2}^{(2)}(2) = -9 + 4\sqrt{10} \implies T_{-2,1/2}^{(3)}(2) = 9.36654941532787\ldots \in \Tbb$).
+\item At $q = \frac{1}{2}$, $(1 + a^2)/2 = r^2$ is the negative Pell equation $a^2 - 2 r^2 = -1$, whose positive solutions are the Newman--Shanks--Williams (NSW) Pell integers $\{a_k\}_{k \ge 0} = \{1, 7, 41, 239, 1393, 8119, 47321, 275807, \dots\}$ ($a_{k+1} = 6 a_k - a_{k-1}$). Because $\lambda_{1/2}(a_k) = (1+\sqrt{2})^{2k}$ identically, $\{a_k\}$ forms an exact integral sub-semigroup across all three hyperoperation strips:
+\begin{equation}
+\label{eq:pell-nsw}
+A_{-2,1/2}^{\mathrm{BC}}(a_j, a_k) = a_{j+k},
+\qquad
+M_{-2,1/2}^{\mathrm{BC}}(a_k, n) = a_{nk},
+\qquad
+T_{-2,1/2}^{(m)}(a_k) \in \Z \;\;(\forall m \ge 1),
+\end{equation}
+with certified landmark $T_{-2,1/2}^{(2)}(7) = M_{-2,1/2}^{\mathrm{BC}}(7,7) = a_7 = 275807 \in \Z$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Immediate from $\lambda_q(M_{-2,q}^{\mathrm{BC}}(a,b)) = \lambda_q(a)^b$ and $\cosh(n\eta) = T_n(\cosh\eta)$, $\sinh(n\eta) = \sinh(\eta) U_{n-1}(\cosh\eta)$.
+(2) Putting $Y = M_{-2,q}^{\mathrm{BC}}(a,b)$ and $Z = \lambda_q(a)^b > 0$ gives $(1+\sqrt{q})Z^2 - 2\sqrt{q}\,Y Z - (1-\sqrt{q}) = 0$, so $Y \in \Qbar \iff Z \in \Qbar$. Since $a \neq 1 \iff \lambda_q(a) \in \Qbar_{>0} \setminus \{1\}$, Gelfond--Schneider~\cite{gelfond1934,schneider1934} yields~\eqref{eq:s2-gs-dichotomy}.
+(3) Write $M_{-2,q}^{\mathrm{BC}}(a, n) = c_0 + c_1 R_a$ with $c_0, c_1 \in \Q$. Algebraically negating $R_a \mapsto -R_a$ maps $\lambda = \lambda_q(a) > 1$ to $\sigma(\lambda) = -\frac{1-\sqrt{q}}{1+\sqrt{q}}\lambda^{-1}$. For every $a > 1$ and $n \ge 2$,
+\begin{align*}
+\bigl|\sigma(M_{-2,q}^{\mathrm{BC}}(a,n))\bigr|
+&= \frac{(1+\sqrt{q})\bigl(\frac{1+\sqrt{q}}{1-\sqrt{q}}\bigr)^{n-1}\lambda^n - (1-\sqrt{q})\bigl(\frac{1-\sqrt{q}}{1+\sqrt{q}}\bigr)^{n-1}\lambda^{-n}}{2\sqrt{q}} \\
+&> M_{-2,q}^{\mathrm{BC}}(a,n) > 0,
+\end{align*}
+because $\frac{1+\sqrt{q}}{1-\sqrt{q}} > 1$ and $n - 1 \ge 1$. Thus $c_1 \neq 0$, proving the rationality criterion. For the NSW sequence, $a_k + r_k\sqrt{2} = (1+\sqrt{2})^{2k+1}$ gives $\lambda_{1/2}(a_k) = (1+\sqrt{2})^{2k}$, proving~\eqref{eq:pell-nsw}.
+\end{proof}
+
+Table~\ref{tab:3-slice-atlas} compares all three algebraic slices $s \in \{0, -1, -2\}$ side by side.
+
+\begin{table}[ht]
+\centering
+\caption{Side-by-side comparison of the three Box--Cox algebraic curvature slices $s \in \{0, -1, -2\}$.}
+\label{tab:3-slice-atlas}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Property & $s = 0$ (Power-Mean / $\Ga$) & $s = -1$ (Bilinear / $\Gm$) & $s = -2$ (Relativistic / $\SO^+(1,1)$) \\
+\midrule
+Generator $\Phi_{s,q}^{\mathrm{BC}}(x)$ & $(x^{1-q}-1)/(1-q)$ & $\frac{1}{q}\ln((1-q)+qx)$ & $\frac{1}{\sqrt{q}}(\arsinh(\kappa x)-\arsinh(\kappa))$ \\
+Strip 1 $A_{s,q}^{\mathrm{BC}}(a,b)$ & $(a^{1-q}+b^{1-q}-1)^{1/(1-q)}$ & $(1-q)(a+b-1)+qab$ & $(a R_b + b R_a - R_a R_b - qab)/(1-q)$ \\
+Domain \& Group & Semigroup on $a^{1-q}+b^{1-q}>1$ & $\Gm$ on $x > 1 - 1/q$ & Global Lie group $\SO^+(1,1)$ on all $\R$ \\
+Irrational alg.\ $q$ & Breaks $\Qbar$-closure \ep{OPEN} & Stays in $\Qbar$ & Stays in $\Qbar$ \\
+Strip-2 irrat.\ alg.\ $b$ ($q\in\Q$) & Always algebraic $\in \Qbar$ & Unconditionally $\Tbb$ (GS) & Unconditionally $\Tbb$ (GS) \\
+Integer tetration $T_{s,1/2}^{(n)}(2)$ & Always algebraic $\forall n$ & $T^{(4)}(2) \in \Tbb$ (GS) & $T^{(3)}(2) \in \Tbb$ (except Pell--NSW $\subset\Z$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Zero-exception 2D \texorpdfstring{$(s, r)$}{(s, r)} algebraic collapse, infinite 2-term miracles, and effective measures}
+
+Define the infinite 2D algebraic curvature grid (with endpoints on $s = -1$) and the infinite 2D transcendental curvature grid:
+\begin{equation}
+\label{eq:2d-grids}
+\begin{aligned}
+\Galg &:= \bigl(\{-2,-1\} \times ((0,1)\cap\Qbar)\bigr) \cup \bigl(\{0\} \times ((0,1)\cap\Q)\bigr), \\
+\Galgbar &:= \Galg \cup \{(-1,0),(-1,1)\},
+\end{aligned}
+\end{equation}
+and $\Gtr := (\Q \setminus \{-2,-1,0\}) \times ((0,1) \cap \Qbar)$.
+
+\begin{theorem}[Zero-Exception 2D $(s, r)$ Algebraic Collapse and Cross-Grid Universal Forcing; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:2d-collapse}
+Let $(a, b) \in (\Rpos \setminus \{1\})^2$ be completely arbitrary (zero transcendence or algebraicity assumptions on $a, b$). The following hold (all six elimination pairs certified in Lean~4 by \lean{collapse\_sm1\_two\_ranks}, \lean{collapse\_sm2\_two\_ranks}, \lean{collapse\_sm1\_sm2}, \lean{collapse\_s0\_sm1\_half}, \lean{collapse\_s0\_sm2\_half}, and \lean{collapse\_s0\_sm1\_harmonic}).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Zero-exception $2$-point collapse:} If any two distinct points $(s_1, q_1) \neq (s_2, q_2) \in \Galgbar$ satisfy $A_{s_1,q_1}^{\mathrm{BC}}(a,b) \in \Qbar$ and $A_{s_2,q_2}^{\mathrm{BC}}(a,b) \in \Qbar$ (with $a^{1-q} + b^{1-q} > 1$ whenever $s = 0$), then both $a \in \Qbar$ and $b \in \Qbar$ unconditionally.
+\item \emph{Global stratification on $\Galgbar$:} The algebraic-hit count $N_{\Galgbar}^{\mathrm{BC}}(a,b)$ equals $\infty$ when $\trdeg_\Q\Q(a,b) = 0$, is $\le 1$ (sharp $= 1$) when $\trdeg_\Q\Q(a,b) = 1$, and equals $0$ when $\trdeg_\Q\Q(a,b) = 2$ (e.g.\ $(\pi, e^\pi)$ via Nesterenko~\cite{nesterenko1996}).
+\item \emph{2D Cross-Grid Universal Forcing Law:} For every $(a,b) \in (\Rpos \setminus \{1\})^2$, any two distinct $(s_1,q_1) \neq (s_2,q_2) \in \Galgbar$, and any $(s_3,q_3) \in \Gtr$, at least one of $\{A_{s_1,q_1}^{\mathrm{BC}}(a,b),\; A_{s_2,q_2}^{\mathrm{BC}}(a,b),\; A_{s_3,q_3}^{\mathrm{BC}}(a,b)\}$ is unconditionally transcendental.
+\item \emph{Combined grid ceilings:} For any transcendental $(a,b) \in (\Rpos \setminus \{1\})^2 \setminus \Qbar^2$, the total algebraic hits on $\Galgbar \cup (\{1\} \times ((0,1)\cap\Qbar))$ is $\le 3$ in general, $\le 2$ for $(\pi,\pi)$ and $\trdeg(a,b) = 2$ (e.g.\ $(\pi, e^\pi)$), and $\le 1$ for $(e, e)$ (via Box--Cox Case~III-log slope $\sup y'(u) = 2 - \ln(2e - 1) < 2$, \lean{ee\_boxcox\_slope\_bound}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We check all six pair types in $\Galgbar$:
+(i)~$(-1,-1)$: $S' + q_i P' = u_i - 1$ ($S' = a+b-2, P' = (a-1)(b-1)$) solves uniquely for $P' = (u_1 - u_2)/(q_1 - q_2) \in \Qbar$ and $S' \in \Qbar$.
+(ii)~$(-2,-2)$: by Theorem~\ref{thm:s2-lorentz}(3), $a^2 + b^2 + 2 C_i ab = D_i$ with $C_i > 1$ and $D_i = (C_i^2 - 1)/\kappa_i^2$; if $C_1 = C_2$ then $D_1 \neq D_2$ since $q_1 \neq q_2$, contradiction, so $C_1 \neq C_2$ yields $ab, a^2+b^2 \in \Qbar$.
+(iii)~$(0,0)$: writing $1 - q_i = m_i/D$ ($1 \le m_1 < m_2 < D$) and $X = a^{1/D}, Y = b^{1/D}$ gives two irreducible Fermat curves $X^{m_1} + Y^{m_1} = c_1$ and $X^{m_2} + Y^{m_2} = c_2$ of distinct degrees, intersecting in $\le m_1 m_2$ algebraic points by B\'ezout's theorem.
+(iv)~$(-1,-2)$, (v)~$(-1,0)$, and (vi)~$(-2,0)$: the projective points at infinity of the three curve families are pairwise disjoint: $[1:0:0], [0:1:0]$ (or $[1:-1:0]$ at $q = 0$) for $s = -1$; $[1 : -e^{\pm\Theta} : 0]$ with $e^{\pm\Theta} \neq 1$ for $s = -2$; and unit-circle slopes $|Y/X| = 1$ of degree $m < D$ for $s = 0$. Hence every intersection is $0$-dimensional over $\Qbar$, forcing $a, b \in \Qbar$. Parts~(2)--(4) follow immediately from Theorem~\ref{thm:s-axis-forcing} and Theorem~\ref{thm:strip1-4case-signed}.
+\end{proof}
+
+\begin{theorem}[Global KL Jacobian Positivity, Sharp $2$-Hit Witnesses, and Sigmoid Geometry; \ep{PROVED (unconditional)} + \ep{NULL} + \ep{NUMERICAL}]
+\label{thm:kl-jacobian-sigmoid}
+Let $q \in (0,1)$. The 2D curvature flow satisfies the following geometric laws.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Global KL Jacobian positivity:} For every $s_1 < s_2 \in \R$ and every $(a,b)$ in $\{1 < a < b\}$,
+\begin{equation}
+\label{eq:kl-jacobian}
+\det\frac{\partial(A_{s_1,q}^{\mathrm{BC}}, A_{s_2,q}^{\mathrm{BC}})}{\partial(a,b)}
+= \frac{\Phi'_{s_1,q}(a)\Phi'_{s_2,q}(b)}{\Phi'_{s_1,q}(u_1)\Phi'_{s_2,q}(u_2)}
+\left(1 - \frac{\Phi'_{s_2,q}(a)/\Phi'_{s_1,q}(a)}{\Phi'_{s_2,q}(b)/\Phi'_{s_1,q}(b)}\right) > 0,
+\end{equation}
+making $(a,b) \mapsto (A_{s_1,q}^{\mathrm{BC}}, A_{s_2,q}^{\mathrm{BC}})$ a local diffeomorphism everywhere on $\{1 < a < b\}$.
+\item \emph{Sharp $2$-hit ceiling on $\{-2,-1,0,s_*\}$:} For every $s_* \in \Q \setminus \{-2,-1,0\}$, every transcendental pair hits $\Qbar$ at $\le 2$ points of $\{-2,-1,0,s_*\}$, and $2$ is sharp even strictly inside $\Q \setminus \{-2,-1,0\}$: at $q = \frac{1}{2}$, $(a,b) = (1.42620561\ldots, 4.35653726\ldots)$ hits exact integers $(6, 5)$ at $(s_1, s_2) = (-4, +1)$ (certified to $1.14 \times 10^{-138}$).
+\item \emph{Global $s$-axis convexity/concavity refutation \ep{NULL}:} Because $s \mapsto A_{s,q}^{\mathrm{BC}}(a,b)$ ($a,b > 1$) decreases smoothly between two finite asymptotes $ab$ and $a+b-1$, neither $y(s)$ nor $\ln y(s)$ is globally convex or concave on $\R$; numerically on $(e,\pi)$ at $q = \frac{1}{2}$, $y(s)$ has a unique sigmoid inflection point $s_{\mathrm{infl}}(e,\pi;\frac{1}{2}) = -0.796876\ldots$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\partial_s \ln \Phi'_{s,q}(t) = \frac{1}{s^2}\Dkl(\mathrm{Bern}(p_{s,q}(t)) \| \mathrm{Bern}(q))$ is strictly increasing on $(1,\infty)$, integrating over $s \in [s_1, s_2]$ shows $\Phi'_{s_2,q}(t)/\Phi'_{s_1,q}(t)$ is strictly increasing on $(1,\infty)$, forcing the parenthesis in~\eqref{eq:kl-jacobian} strictly positive for $1 < a < b$. Parts~(2)--(3) follow from Theorem~\ref{thm:2d-collapse} and the finite horizontal asymptotes as $s \to \pm\infty$.
+\end{proof}
+
+\begin{theorem}[Infinite $2$-Term Miracles, Individual Diagonal/Nesterenko Transcendence, and Six-Exponentials Strip-2 Triples; \ep{PROVED (unconditional)} + \ep{CITED}]
+\label{thm:2d-miracles-sixexp}
+The following unconditional transcendence families hold across $\Galgbar$ and Strip~2.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Infinite $2$-parameter $2$-term miracles:} For any $(a,b)$ with $\trdeg_\Q\Q(a,b) \ge 1$---unconditionally including $(e,\pi)$, $(\gamma,\pi)$, $(G,\pi)$, $(e,\gamma)$, and $(e,G)$ with zero irrationality assumptions on $\gamma$ or $G$---and any two distinct $(s_1,q_1) \neq (s_2,q_2) \in \Galgbar$, at least one of $\{A_{s_1,q_1}^{\mathrm{BC}}(a,b),\; A_{s_2,q_2}^{\mathrm{BC}}(a,b)\}$ is unconditionally transcendental (generalizing Schneider's $\{e+\pi, e\pi\}$ theorem). Moreover, if any single point of $\Galgbar$ at $(\gamma,\pi)$ (resp.\ $(G,\pi)$) were algebraic, then $\gamma$ (resp.\ $G$) would be transcendental and algebraically dependent on $\pi$.
+\item \emph{Individual unconditional transcendence:} For every $(s,q) \in \Galgbar$, $A_{s,q}^{\mathrm{BC}}(\pi, e^\pi) \in \Tbb$ (by Nesterenko~\cite{nesterenko1996}), and $A_{s,q}^{\mathrm{BC}}(x, x) \in \Tbb$ for every $x \in \Tbb_{>0}$ (e.g.\ $x \in \{e, \pi, e^\pi, \ln 2, \Gamma(\frac{1}{4})\}$).
+\item \emph{Six-Exponentials Strip-2 triples:} For every irrational $b \in \R \setminus \Q$ (e.g.\ $b \in \{e, \pi, e^\pi, \zeta(3)\}$), at least one of $\{M_{-2,1/2}^{\mathrm{BC}}(2,b),\; M_{-2,1/2}^{\mathrm{BC}}(3,b),\; M_{-2,1/2}^{\mathrm{BC}}(4,b)\}$, at least one of $\{M_{-2,1/2}^{\mathrm{BC}}(2,b),\; M_{-2,1/3}^{\mathrm{BC}}(2,b),\; M_{-2,1/4}^{\mathrm{BC}}(2,b)\}$, and at least one of $\{M_{-1,1/2}^{\mathrm{BC}}(2,b),\; M_{-1,1/3}^{\mathrm{BC}}(2,b),\; M_{-1,1/4}^{\mathrm{BC}}(2,b)\}$ is unconditionally transcendental.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(1)--(2) follow directly from Theorem~\ref{thm:2d-collapse}(2) and Theorem~\ref{thm:s2-lorentz}(4). For~(3), $\lambda_{1/2}(2), \lambda_{1/2}(3), \lambda_{1/2}(4)$ introduce the disjoint quadratic radicals $\sqrt{5}, \sqrt{10}, \sqrt{17}$ over $\Q(\sqrt{2})$, and $\lambda_{1/2}(2), \lambda_{1/3}(2), \lambda_{1/4}(2)$ introduce disjoint $\sqrt{5}, \sqrt{7}$ over $\Q(\sqrt{2},\sqrt{3},\sqrt{6})$; applying Galois involutions forces multiplicative independence of each triple, and the Six Exponentials Theorem~\cite{lang1966,ramachandra1968} applied to $\{1, b\}$ and $\{\ln\lambda_1, \ln\lambda_2, \ln\lambda_3\}$ concludes the proof.
+\end{proof}
+
+\begin{theorem}[Effective Separation Measures on $s = -2$ and $s = -4$; \ep{PROVED (unconditional)} + \ep{CITED}]
+\label{thm:s2-effective-bounds}
+The following explicit effective separation bounds hold unconditionally.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Polynomial irrationality measure for $A_{-2,q}^{\mathrm{BC}}(e,e)$:} For rational $q = m/d \in (0,1)$, clearing denominators in Theorem~\ref{thm:s2-lorentz}(4) gives $Q_{p,r}(T) := 4 m r^2 T^2 + 4 r(d r - m(p+r)) T - (d-m)(p+r)^2 \in \Z[T]$ satisfying $Q_{p,r}(x^2) = r^2(y_* - p/r)[(d-m)(y_* + p/r + 2) + 4 m x^2]$ with $H(Q_{p,r}) \le C_q r^2$. Applying Mahler~\cite{mahler1932} and Baker~\cite{baker1965} ($D = 2$ for $e^2$) yields, for every $\varepsilon > 0$ and all $p/r \in \Q$,
+\begin{equation}
+\label{eq:s2-ee-measure}
+\left|A_{-2,q}^{\mathrm{BC}}(e,e) - \frac{p}{r}\right| > c_{q,\varepsilon}\, r^{-6 - \varepsilon},
+\end{equation}
+while Waldschmidt~\cite[Ch.~15]{waldschmidt2000} gives $\bigl|A_{-2,q}^{\mathrm{BC}}(\pi,\pi) - \frac{p}{r}\bigr| > \exp(-C_{q,\pi}(\ln r + 2)\ln(\ln r + 2))$.
+\item \emph{MVT $2$-logarithm separation for $s = -2$ Strip~2:} For $a \in \Qbar \setminus \{1\}$, $q \in (0,1) \cap \Qbar$, $b \in \Qbar \setminus \Q$, and $\alpha \in \Qbar$,
+\[
+\bigl|\alpha - M_{-2,q}^{\mathrm{BC}}(a,b)\bigr| \ge \sqrt{\frac{1-q}{q}}\,\bigl|\ln\lambda_q(\alpha) - b\ln\lambda_q(a)\bigr|,
+\]
+bounded effectively from below by Waldschmidt~\cite{waldschmidt1993,waldschmidt2000} and Laurent--Mignotte--Nesterenko~\cite{lmn1995}.
+\item \emph{Homogeneous Baker--W\"ustholz separation on $s = -4$:} Using the exact closed form $\Phi_{-4,q}^{\mathrm{BC}}(x) = \frac{1}{2q^{1/4}}(\artanh z_q(x) + \arctan z_q(x) - \artanh q^{1/4} - \arctan q^{1/4})$ with $z_q(x) = q^{1/4} x ((1-q) + q x^4)^{-1/4}$, Baker--W\"ustholz~\cite{baker-wustholz1993} ($n = 2$) gives
+\[
+\bigl|\alpha - A_{-4,1/2}^{\mathrm{BC}}(2,3)\bigr| \ge \frac{1}{2M}\exp\bigl(-864(32 d)^4 \ln(4d)\, h'(\alpha_1) h'(\alpha_2)\bigr)
+\]
+for every $\alpha \in \Qbar_{>0}$ (with $A_{-4,1/2}^{\mathrm{BC}}(2,3) = 5.7382627839465566372\ldots \notin \Qbar$).
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:2d-sq-atlas} records our $140$-dps certified 2D $(s, q)$-atlas slice at $q = \frac{1}{2}$ (part of a $90$-entry certification across $q \in \{\frac{1}{4}, \frac{1}{2}, \frac{3}{4}\}$ with maximum relative residual $4.20 \times 10^{-134}$).
+
+\begin{table}[ht]
+\centering
+\caption{Certified $140$-dps 2D $(s, q)$-atlas at $q = \frac{1}{2}$ (20 of $130+$ exact digits shown; \ep{NUMERICAL} + \ep{PROVED (unconditional)}).}
+\label{tab:2d-sq-atlas}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Pair $(a,b)$ & $s = -4$ & $s = -2$ ($\SO^+(1,1)$) & $s = -1$ ($\Gm$) & $s = 0$ ($\Ga$) & $s = +1$ (Box--Cox) & $\Galgbar$ Status \\
+\midrule
+$(e,\pi)$ & \code{8.1445359465862544090} & \code{7.4535287068637194123} & \code{6.6998043523612027696} & \code{5.8620889694821058546} & \code{5.3310551794381162575} & $\le 1$ hit (all pairs $\in\Tbb$) \\
+$(\pi,\pi)$ & \code{9.4082288862088502451} & \code{8.5563465515047893856} & \code{7.5763948541344725479} & \code{6.4765552107371088447} & \code{5.8126145932000935065} & $0$ hits (all $\in\Tbb$) \\
+$(e,e)$ & \code{7.0505452433001175098} & \code{6.4906472883920618905} & \code{5.9128098779243703490} & \code{5.2782422310356683540} & \code{4.8562890754018473519} & $0$ hits ($\le 1$ on $s=1$) \\
+$(\gamma,\pi)$ & \code{2.1271547455910805947} & \code{2.2010906739697737677} & \code{2.2660924054414647993} & \code{2.3476397719915867235} & \code{2.4272428909462991090} & $\le 1$ hit (inc.\ in $s$) \\
+$(G,\pi)$ & \code{2.9223639741725401324} & \code{2.9471786969512802196} & \code{2.9675745146875867026} & \code{2.9912213239610620562} & \code{3.0119304417114051395} & $\le 1$ hit (inc.\ in $s$) \\
+$(\pi, e^\pi)$ & \code{69.256437677232361543} & \code{61.738996354822179617} & \code{48.990457630243932386} & \code{31.169121139799164130} & \code{26.299074092839716358} & $0$ hits (all $\in\Tbb$, Nest.) \\
+\bottomrule
+\end{tabular}}
+\end{table}

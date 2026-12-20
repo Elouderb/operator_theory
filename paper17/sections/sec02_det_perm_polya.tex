@@ -1,0 +1,295 @@
+\section{5D \texorpdfstring{$\det_n/\perm_n$}{det/perm} Pencils, Stabilizer Collapse, Dual Eisenstein Revival, and Quaternionic P\'olya Breakdown}
+\label{sec:det-perm}
+
+Let $X = (X_{ij})_{1 \le i,j \le n}$ be an $n \times n$ matrix of commuting indeterminates over $\C$ ($N := n^2$), and let $\inv(\sigma) := |\{(i,j) : 1 \le i < j \le n,\; \sigma(i) > \sigma(j)\}|$ be the Coxeter inversion number of $\sigma \in S_n$. Inside the $s = -1$ polynomial slice of $\Mfive$~\cite{louderback-paper12}, two canonical $1$-parameter deformations interpolate between $\det_n$ and $\perm_n$:
+\begin{align}
+P_q(X) &:= \sum_{\sigma \in S_n} q^{\inv(\sigma)} \prod_{i=1}^n X_{i,\sigma(i)} \qquad (q \in \C), \label{eq:def-Pq}\\
+L_t(X) &:= (1-t)\det_n(X) + t\perm_n(X) = E_n(X) + \alpha\, O_n(X) \qquad (\alpha := 2t - 1), \label{eq:def-Lt}
+\end{align}
+where $E_n(X) := \sum_{\sigma \in A_n}\prod_{i=1}^n X_{i,\sigma(i)}$ and $O_n(X) := \sum_{\sigma \in S_n \setminus A_n}\prod_{i=1}^n X_{i,\sigma(i)}$. Under Paper~12's coordinate $\tilde{q} = t$ and $\alpha(\tilde{q}) = 2t - 1$, $P_{-1} = L_0 = \det_n$, $P_{+1} = L_1 = \perm_n$, $P_0 = \prod_{i=1}^n X_{ii}$, and $L_{1/2} = E_n$ (formalized in \lean{pencil2LNC_eq_hecke2PNC}, \lean{hecke3P_endpoints}, and \lean{pencil3L_eq_parity}). Via the $q$-deformed exterior algebra $\Lambda_q(\C^n)$ ($e_i^2 = 0$, $e_j e_i = q e_i e_j$ for $i < j$) and its $2^n \times 2^n$ $q$-Jordan--Wigner matrices $U_i = \sum_j X_{ij} E_j$, the zero-centered Strip-1 fold realizes $[A_{-1,\lambda}^{\mathrm{zero}}(U_1,\dots,U_n)]_{1,2^n} = \lambda^{n-1} P_q(X)$ identically~\cite{louderback-paper12}.
+
+\subsection{All-\texorpdfstring{$n$}{n} full \texorpdfstring{$\gl_{n^2}(\C)$}{gl(n2,C)} stabilizer collapse}
+
+For any homogeneous $f \in \Sym^n(\C^{n^2})$, $\gl_{n^2}(\C)$ acts by derivations $(A \cdot f)(X) := \sum_{i,j,k,\ell} A_{(i,j),(k,\ell)} X_{k,\ell}\partial_{X_{ij}} f$. We track both the exact annihilator $\gfrak_n(f) := \{A \in \gl_{n^2}(\C) : A\cdot f \equiv 0\}$ and the projective stabilizer $\gfrak_n^{\mathrm{proj}}(f) := \{A : A\cdot f \in \C f\} = \gfrak_n(f) \oplus \C I_{n^2}$, so $\dim \gfrak_n^{\mathrm{proj}}(f) = \dim \gfrak_n(f) + 1$. Paper~12 determined the left--right stabilizer $\gfrak_{\mathrm{LR}}$ for all $n$ and the full $\gl_{n^2}$ stabilizer only for $n \le 3$. We now resolve the full $\gl_{n^2}(\C)$ stabilizer for all $n \ge 3$.
+
+\begin{theorem}[All-$n$ full $\gl_{n^2}(\C)$ stabilizer collapse and orbit-dimension law; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:stab-collapse}
+Let $n \ge 3$ and let $P_q, L_t \in \Sym^n(\C^{n^2})$ be given by \eqref{eq:def-Pq}--\eqref{eq:def-Lt}. The following hold (certified over $\Q$ and $\Fbb_{32029}$ across all $256$ columns of $\gl_{16}$ at $n = 4$ in Table~\ref{tab:stab-certified}, and formalized in \lean{stabDim_jump_eq} and \lean{stabJump_gt_stabDimPerm}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Universal skew-entry annihilation:} If $f(X) = \sum_{\sigma \in S_n} c_\sigma \prod_{i=1}^n X_{i,\sigma(i)}$ has $c_\sigma \neq 0$ for all $\sigma \in S_n$, then every $M \in \gfrak_n(f)$ obeys $M_{(a,b),(c,d)} = 0$ whenever $a \neq c$ and $b \neq d$, and for all $a \neq r$, $b \neq d$, and $\sigma \in S_n$ with $\sigma(a) = b$, $\sigma(r) = d$,
+\begin{align}
+M_{(a,b),(a,d)}\, c_\sigma + M_{(r,b),(r,d)}\, c_{(b\,d)\circ \sigma} &= 0, \label{eq:stab-pairing-1}\\
+M_{(a,b),(r,b)}\, c_\sigma + M_{(a,d),(r,d)}\, c_{\sigma\circ (a\,r)} &= 0. \label{eq:stab-pairing-2}
+\end{align}
+\item \emph{Exact stabilizer of $P_q$ for all $n \ge 3$:}
+\begin{equation}
+\label{eq:stab-Pq}
+\dim_{\C}\gfrak_n(P_q) = \begin{cases}
+2n^2 - 2, & q = -1 \;\;(\det_n:\; \slalg_n \oplus \slalg_n),\\
+n^4 - n^3 + n - 1, & q = 0 \;\;(\prod_{i=1}^n X_{ii}),\\
+2n - 2, & \forall\, q \in \C \setminus \{-1, 0\} \;\;(\text{diagonal torus } \tfrak_{2n-2}).
+\end{cases}
+\end{equation}
+Thus $\det_n$ is an isolated symmetry spike of exact codimension $2n(n-1) > 2n - 2$ across $\C \setminus \{0\}$, with no revivals at any root of unity.
+\item \emph{Exact stabilizer of $L_t$ for all $n \ge 3$:} At $n = 3$ ($\alpha = 2t - 1$), $\dim\gfrak_3(L_t) = 16$ on the Eisenstein triad $\alpha^3 = -1$, $6$ at $t = \frac{1}{2}$ ($E_3$), and $4$ elsewhere. For every $n \ge 4$ and every $t \in \C$,
+\begin{equation}
+\label{eq:stab-Lt}
+\dim_{\C}\gfrak_n(L_t) = \begin{cases}
+2n^2 - 2, & t = 0 \;\;(\det_n),\\
+2n - 2, & \forall\, t \in \C \setminus \{0\} \;\;(\text{including } t = \tfrac{1}{2},\; E_n).
+\end{cases}
+\end{equation}
+\item \emph{Affine orbit-dimension jump:} For all $n \ge 3$ and $q \in \C \setminus \{-1,0\}$, $\dim(\GL_{n^2}\cdot P_q) = n^4 - 2n + 2$ jumps discontinuously by $+2n(n-1)$ above $\dim(\GL_{n^2}\cdot\det_n) = n^4 - 2n^2 + 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For $a \neq c, b \neq d$, pick $\sigma \in S_n$ with $\sigma(a) = b, \sigma(c) = d$ and extract the coefficient of $m := X_{cd}^2 \prod_{i \neq a,c} X_{i,\sigma(i)}$ in $M \cdot f = 0$. The unique row/column degrees $0$ at $(a,b)$ and $2$ at $(c,d)$ force $(a',b') = (a,b)$, $(c',d') = (c,d)$, and $\tau = \sigma$, giving $M_{(a,b),(c,d)} c_\sigma = 0$. Extracting $m' := X_{ad} X_{rd} \prod_{i \neq a,r} X_{i,\sigma(i)}$ isolates $a' \in \{a,r\}$ and yields \eqref{eq:stab-pairing-1}, and transposing rows and columns yields \eqref{eq:stab-pairing-2}.
+
+(2) For $q = -1$, classical Frobenius--Lie theory~\cite{frobenius1897} \ep{CITED} gives $\slalg_n \oplus \slalg_n$ ($\dim = 2n^2 - 2$); for $q = 0$, the $n^2 - n$ absent off-diagonal variables contribute $n^2(n^2 - n)$ null columns plus the $(n-1)$-dimensional diagonal torus. For $q \in \C \setminus \{-1,0\}$, fix $1 \le b < d \le n$ and write $M(a) := M_{(a,b),(a,d)}$. Evaluating \eqref{eq:stab-pairing-1} on $(1,2)$ and $(2,3)$ yields $M(1) + q M(2) = 0$ and $M(2) + q M(3) = 0$, so $M(1) = q^2 M(3)$. On $(1,3)$, choosing $\sigma(2) \notin [b,d]$ (if $\{b,d\} \neq \{1,n\}$) gives $\Delta\inv = 1$, hence $q(q+1)M(3) = 0$; if $\{b,d\} = \{1,n\}$, $\sigma(2) \in (1,n)$ gives $\Delta\inv = 3$, hence $q^2(q+1)M(3) = 0$. Since $q \notin \{0,-1\}$, $M(1) = M(2) = M(3) = 0$, and $M(r) = 0$ follows inductively for all $r \ge 4$. Reciprocal signs handle $b > d$, transpose symmetry $P_q(X^T) = P_q(X)$ kills same-column entries, and diagonal invariance $\sum_i \lambda_{i,\sigma(i)} = 0$ ($\forall \sigma \in S_n$) forces $\lambda_{ij} = u_i + v_j$ with $\sum_i u_i + \sum_j v_j = 0$, leaving $\tfrak_{2n-2}$.
+
+(3) At $n = 3$, cycling $(1,2), (2,3), (3,1)$ in \eqref{eq:stab-pairing-1} yields $(1 + \alpha^3)M(1) = 0$, isolating $\alpha^3 = -1$. For $n \ge 4$ and $t \notin \{0, \frac{1}{2}\}$, $n - 2 \ge 2$ remaining rows admit both an even and an odd completion, giving $M(a) + \alpha M(r) = 0$ and $\alpha M(a) + M(r) = 0$ ($\det = 1 - \alpha^2$); for $\alpha \neq \pm 1$ this kills $M(a)$ directly, and for $\alpha = +1$ ($\perm_n$) three distinct rows give $M(a) = -M(r) = M(s) = -M(a) \implies M(a) = 0$. At $t = \frac{1}{2}$ ($E_n$, $n \ge 4$), $n - 2 \ge 2$ provides an even $\sigma \in A_n$ through any pair $(a,b),(c,d)$ killing skew entries, and through $(a,b),(r,d)$ with $(b\,d)\circ\sigma \notin A_n$ killing same-row/column entries. Normalizing diagonal shifts so $\lambda_{1,j} = \lambda_{i,1} = 0$ and setting $C := \sum_{m=5}^n \lambda_{mm}$, evaluating $\sum \lambda_{i,\sigma(i)} = 0$ on $(1\,2\,3)$, $(1\,3\,2)$, $(1\,4)(2\,3)$, and $\mathrm{id}$ yields $\lambda_{23} + \lambda_{44} + C = 0$, $\lambda_{32} + \lambda_{44} + C = 0$, $\lambda_{23} + \lambda_{32} + C = 0$, and $\lambda_{22} + \lambda_{33} + \lambda_{44} + C = 0$, forcing $C = 0$ and $\lambda_{ij} = 0$ for all $i,j \ge 2$ by $S_{n-1}$-symmetry. (4) follows from $\dim(\GL_{n^2}\cdot f) = n^4 - \dim\gfrak_n(f)$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact certified full $\gl_{n^2}$ stabilizer dimensions ($\dim\gfrak_n$ / projective) and affine orbit dimensions across $n = 2, 3, 4$ (\code{verify\_vp\_vnp\_det\_perm\_5d\_jets.py} Checks~\#01--\#04).}
+\label{tab:stab-certified}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Family \& Parameter} & $n = 2$ & $n = 3$ & $n = 4$ & $\dim(\GL_{n^2}\cdot f)$ ($n=2,3,4$) \\
+\midrule
+$\det_n$ ($q = -1$, $t = 0$) & $6 / 7$ & $16 / 17$ & $30 / 31$ & $10,\; 65,\; 226$ \\
+$\perm_n$ ($q = +1$, $t = 1$) & $6 / 7$ & $4 / 5$ & $6 / 7$ & $10,\; 77,\; 250$ \\
+$P_q$ at $q = 0$ ($\prod X_{ii}$) & $9 / 10$ & $56 / 57$ & $195 / 196$ & $7,\; 25,\; 61$ \\
+$P_q$ at $q \in \{2, i, \omega, e^{i\pi/3}\}$ & $6 / 7$ & $4 / 5$ & $6 / 7$ & $10,\; 77,\; 250$ \\
+$L_t$ at $t = \frac{1}{2}$ ($E_n$, $\alpha = 0$) & $9 / 10$ & $6 / 7$ & $6 / 7$ & $7,\; 75,\; 250$ \\
+$L_t$ at $\alpha = e^{\pm i\pi/3}$ (Eisenstein) & $6 / 7$ & $16 / 17$ & $6 / 7$ & $10,\; 65,\; 250$ \\
+$L_t$ at $t \in \{2, \frac{1+i}{2}, \frac{1-i\sqrt{3}}{4}\}$ & $6 / 7$ & $4 / 5$ & $6 / 7$ & $10,\; 77,\; 250$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Permanent Hessian determinant and instantaneous determinantal complexity jump}
+
+By Mignon--Ressayre~\cite{mignon-ressayre2004} \ep{CITED}, for any $m \times m$ matrix $A$ with $\det_m(A) = 0$, the Hessian $H_{\det_m}(A)$ has rank $2m$ if $\rank(A) = m - 1$, $4$ if $\rank(A) = m - 2$, and $0$ if $\rank(A) \le m - 3$. Consequently, $\dc(f) \ge \lceil \rank H_f(X_0)/2 \rceil$ at any zero $X_0$ of $f$.
+
+\begin{theorem}[Closed-form all-$n$ permanent Hessian determinant and instantaneous $\dc(L_t)$ jump; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:mr-hessian}
+Let $X_{\mathrm{MR}} := J_n - n E_{11} \in M_n(\Z)$ ($X_{11} = 1 - n$, all other entries $1$). Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{All-$n \ge 3$ closed form:} $\perm_n(X_{\mathrm{MR}}) = 0$ and the $n^2 \times n^2$ Hessian determinant equals
+\begin{equation}
+\label{eq:mr-closed-form}
+\det H_{\perm_n}(X_{\mathrm{MR}}) = (-1)^n\, 2^{(n-2)^2} \bigl((n-3)!\bigr)^{(n-2)^2} \bigl((n-2)!\bigr)^{2(n-2)} \bigl((n-1)!\bigr)^{2n} \neq 0
+\end{equation}
+(explicitly $-128$ at $n = 3$, $+429{,}981{,}696$ at $n = 4$, and at $n = 5$ equal to $-775{,}460{,}786{,}620{,}486{,}819{,}774{,}464$).
+\item \emph{All-$n \ge 5$ instantaneous $L_t$ collapse:} Because $\rank(X_{\mathrm{MR}}) = 2 \le n - 3$ for every $n \ge 5$, $H_{\det_n}(X_{\mathrm{MR}}) \equiv 0$, whence $H_{L_t}(X_{\mathrm{MR}}) = t\, H_{\perm_n}(X_{\mathrm{MR}})$ and
+\begin{equation}
+\label{eq:dc-Lt-lb}
+\max_{L_t(X) = 0} \rank H_{L_t}(X) = n^2 \implies \dc(L_t) \ge \left\lceil \frac{n^2}{2} \right\rceil \qquad (\forall\, n \ge 5,\; \forall\, t \in \C \setminus \{0\}).
+\end{equation}
+\item \emph{Complete $n = 3, 4$ universal certificates:} At $n = 3$, with $X_0^{(P_3)}(q) := J_3 - (1+q+q^2)E_{11}$,
+\begin{align}
+\det H_{P_3(q)}\bigl(X_0^{(P_3)}(q)\bigr) &= -8(q+1)^4 q^{13}, \label{eq:hessian-n3-P}\\
+\det H_{L_3(t)}(X_{\mathrm{MR}}) &= -128\,t^3(4t^2 - 6t + 3)^3 = -16(\alpha^3 + 1)^3 \label{eq:hessian-n3-L}
+\end{align}
+(factorization formalized in \lean{hessianDetL3_t_factorization}), certifying $\dc \ge 5$ for all $q \notin \{-1,0\}$ and all $\alpha^3 \neq -1$. At $n = 4$, pairing $X_{\mathrm{MR}}$ (giving $12^8 t^{12}(5t-6)^2(7t-6)^2$ for $L_4$) and $X_0^{(P_4)}(q)$ with secondary zero witnesses certifies $\max\rank H = 16 \implies \dc \ge 8$ for every $t \in \C \setminus \{0\}$ (extending \eqref{eq:dc-Lt-lb} unconditionally to all $n \ge 4$) and every $q \in \C \setminus \{-1,0\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $m := n - 1 \ge 2$, $a := (n-2)!$, and $b := -2(n-3)!$. Under $S_m \times S_m$ acting on $\{2,\dots,n\}$, decompose $M_n(\C) = \C \oplus \C^m \oplus \C^m \oplus (\C^m \otimes \C^m)$ with $\C^m = \ind \oplus V_{m-1}$ ($\dim V_{m-1} = n - 2$). Direct minor evaluation shows $H_{\perm_n}(X_{\mathrm{MR}})$ acts as: scalar $b$ on $V_{m-1} \otimes V_{m-1}$ ($\dim (n-2)^2$); $2(n-2)$ copies of $M_2 = a\begin{psmallmatrix} 0 & -(n-1)\\ -1 & 2\end{psmallmatrix}$ ($\det M_2 = -(n-2)!(n-1)!$) on $(\ind \otimes V_{m-1}) \oplus (V_{m-1} \otimes \ind)$; scalar $-(n-1)!$ on the antisymmetric trivial line; and a $3 \times 3$ block $M_3$ with $\det M_3 = -((n-1)!)^3$ on the symmetric trivial $3$-space. Multiplying the four block determinants yields \eqref{eq:mr-closed-form}. For $n \ge 5$, $\rank(X_{\mathrm{MR}}) = 2 \le n - 3$ forces all $(n-2)\times(n-2)$ minors of $X_{\mathrm{MR}}$ to vanish, giving $H_{L_t}(X_{\mathrm{MR}}) = t\,H_{\perm_n}(X_{\mathrm{MR}})$. Part~(3) is certified symbolically over $\Q(q)$ and $\Q(t)$ in \code{verify\_vp\_vnp\_det\_perm\_5d\_jets.py} (Checks~\#05--\#06).
+\end{proof}
+
+\begin{remark}[Paper~13 $k$-jet prolongation and singular-locus codimension jump; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{rem:jet-sing}
+Pulling Paper~13's $k$-jet prolongation~\cite{louderback-paper13} onto $V_q := \{P_q = 0\} \subset \Abb^{n^2}$, the order-$2$ Fa\`a di Bruno obstruction $\Bcal_2(z; v) = v^T H_{P_q}(z) v$ restricted to $T_z V_q$ satisfies the Euler cone identity $\nabla f(z)^T H_f(z)^{-1}\nabla f(z) = \frac{n}{n-1}f(z) = 0$, proving that the projective dual defect collapses from $(n-1)^2 - 1$ at $\det_n$ to $0$ on $P_q$ ($q \notin \{-1,0\}$) and $L_t$ ($n \ge 4, t \neq 0$), and reproducing $\dc(f) \ge \frac{1}{2}\rank(\Bcal_2|_{T_z}) + 1 = n^2/2$ as a pure $2$-jet curvature obstruction. At $n = 3$, cross-ratio syzygies and exact \code{grevlex} Hilbert series prove that $\codim_{\Abb^9}\Sing(V_q)$ jumps from $4$ ($\deg 6$, Segre $\Pbb^2 \times \Pbb^2$, $H(s) = (1+4s+s^2)/(1-s)^5$) to $6$ ($\deg 24$, $15$ components: $6$ planes plus $9$ quadrics, $H(s) = (1+6s+12s^2+6s^3-3s^4+3s^5-s^6)/(1-s)^3$; $\deg 27$, $H(s) = (1+2s)^3/(1-s)^3$ for $E_3$), ruling out all \emph{homogeneous} determinantal representations $\det_m(L_1(X))$ of any size $m$ by von zur Gathen~\cite{vonzurgathen1987} \ep{CITED} (so every Grenet-type representation~\cite{grenet2011} requires nonzero constant part $A_0 \neq 0$) and confirming irreducibility of $J^1 V_q$ via Musta\c{t}\u{a}~\cite{mustata2001} \ep{CITED}.
+\end{remark}
+
+\subsection{Dual Eisenstein \texorpdfstring{$\perm_3$}{perm3}-Revival Triad and Strip-1 Phase-Sign Theorem}
+
+Viewing a $3 \times 3$ matrix polynomial $f(X) = \sum_{i,j,k} T_{ijk} X_{1i} X_{2j} X_{3k}$ as a $3 \times 3 \times 3$ tensor $T$, the Landsberg--Ottaviani~\cite{landsberg-ottaviani2013} \ep{CITED} $9 \times 9$ Koszul flattening $T^{\wedge 1} : \Lambda^1(\C^3)\otimes \C^3 \to \Lambda^2(\C^3) \otimes (\C^3)^*$ obeys $\brk_\otimes(T) \ge \lceil \rank(T^{\wedge 1})/2 \rceil$. Whenever a slice combination $A = \sum_i c_i A_i$ is invertible, Schur complement elimination gives $\rank(T^{\wedge 1}) = 6 + \rank([A^{-1}A_2, A^{-1}A_3])$ (Strassen's commutator equations~\cite{strassen1983} \ep{CITED}); for $\det_3$, every slice combination is skew-symmetric and singular ($\det(\sum c_i A_i) \equiv 0$), geometrically explaining why the polynomial Koszul extension $T^{\wedge 1}$ is strictly needed.
+
+\begin{theorem}[Dual Eisenstein $\perm_3$-Revival Triad and $180^\circ$ Koszul--Hessian mirror duality; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:koszul-eisenstein}
+Let $\omega := e^{2\pi i/3}$ ($\omega^2 + \omega + 1 = 0$) and let $(\Omega_3)_{ij} := \omega^{(i-1)(j-1)}$ be the $3 \times 3$ DFT phase matrix. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Tight rank-$4$ / rank-$5$ decompositions:} Glynn's $4$-term identity certifies $\rk_\otimes(\perm_3) \le 4$ and symmetric Waring rank $\rk_S(\perm_3) \le 16$ (exact by Teitler~\cite{teitler2015} \ep{CITED}), while the pure-$\{-1,0,+1\}$ $5$-term identity (\lean{glynn_perm3_identity}, \lean{det3_rank5_identity})
+\begin{align}
+\det_3(X) &= (X_{11}+X_{13})(X_{21}+X_{22})X_{33} + X_{12}X_{23}(X_{31}+X_{32}) \notag\\
+&\quad - (X_{11}+X_{12})(X_{21}+X_{23})X_{32} - X_{13}X_{22}(X_{31}+X_{33}) \notag\\
+&\quad - (X_{11}+X_{12}+X_{13})X_{21}(X_{33}-X_{32}) \label{eq:det3-rank5}
+\end{align}
+certifies $\rk_\otimes(\det_3) \le 5$ over $\Q$ (matching Derksen~\cite{derksen2016} and Krishna--Makam~\cite{krishna-makam2018} \ep{CITED}).
+\item \emph{Exact Koszul flattening determinants:} With $\alpha = 2t - 1$ (\lean{koszulDetL3_t_factorization}),
+\begin{align}
+\det\bigl(T_{P_3(q)}^{\wedge 1}\bigr) &= -q^{13}(q - 1), \label{eq:koszul-n3-P}\\
+\det\bigl(T_{L_3(t)}^{\wedge 1}\bigr) &= -2(t-1)(2t-1)^3(4t^2-2t+1) = -\alpha^3(\alpha^3 - 1). \label{eq:koszul-n3-L}
+\end{align}
+Hence $\brk_\otimes(\det_3) = \rk_\otimes(\det_3) = 5 > 4 = \brk_\otimes(\perm_3) = \rk_\otimes(\perm_3) > 3 = \brk_\otimes(E_3)$ (a strict Step-2 Koszul gap where ordinary Step-1 flattening ties at $3 = 3$).
+\item \emph{Dual Eisenstein $\perm_3$-Revival Triad and $180^\circ$ mirror duality:} Hadamard scaling by $\Omega_3$ revives $\perm_3$ on the dual Eisenstein locus $\alpha^3 = +1$ (\lean{dual_eisenstein_perm3_revival}, \lean{dual_eisenstein_mirror_duality}):
+\begin{align}
+\perm_3(\Omega_3 \circ X) &= \omega^2\bigl(E_3(X) + \omega^2 O_3(X)\bigr), \label{eq:dual-eisenstein-1}\\
+\perm_3(\Omega_3^{-1} \circ X) &= \omega\bigl(E_3(X) + \omega O_3(X)\bigr). \label{eq:dual-eisenstein-2}
+\end{align}
+Thus along $L_3(t)$, determinantal complexity ($\det H_{L_3} = -16(\alpha^3 + 1)^3$) and $3$-tensor border rank ($\det T_{L_3}^{\wedge 1} = -\alpha^3(\alpha^3 - 1)$) are exact $180^\circ$ mirror duals: at $\alpha^3 = -1$, $\dc = 3$ (easy) and $\brk_\otimes = 5$ (hard); at $\alpha^3 = +1$, $\brk_\otimes = 4$ (easy) and $\dc = 7$ (hard).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\sum_{i=1}^3 (i-1)(\sigma(i)-1) \equiv 2 \pmod 3$ for $\sigma \in A_3$ and $\equiv 1 \pmod 3$ for $\sigma \notin A_3$, $\perm_3(\Omega_3 \circ X) = \omega^2 E_3 + \omega O_3 = \omega^2(E_3 + \omega^2 O_3)$. Equations \eqref{eq:det3-rank5}--\eqref{eq:dual-eisenstein-2} and the mirror evaluations ($\det H_{L_3}(\omega) = -128$, $\det T^{\wedge 1}_{L_3}(-\omega) = -2$) are verified symbolically and in Lean~4.
+\end{proof}
+
+\begin{theorem}[Universal $n \ge 3$ Strip-1 Phase-Sign and Marcus--Minc linear impossibility theorem; \ep{PROVED (unconditional)} + \ep{CITED}]
+\label{thm:strip1-polya}
+Let $n \ge 3$ and let $R$ be any commutative integral domain with $2 \neq 0$ (in particular $R = \C$). Then (formalized at $n = 3$ in \lean{polya_3x3_commutative_impossibility} and \lean{strip1_phase_sign_hecke3P}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{P\'olya (1913)~\cite{polya1913} \ep{CITED} over every commutative domain:} There exist no $c \neq 0$ and $\Omega \in R^{n \times n}$ with $\det_n(\Omega \circ X) = c\perm_n(X)$ for all $X$.
+\item \emph{Strip-1 Phase-Sign classification:} For non-vanishing phases $\Omega \in (\C^\times)^{n\times n}$ and $c \neq 0$, $\det_n(\Omega \circ X) = c P_q(X)$ holds if and only if $q = -1$ (for every $n \ge 3$); for $L_t(X)$ ($n \ge 4$), $\det_n(\Omega \circ X) = c L_t(X)$ holds if and only if $t = 0$.
+\item \emph{Continuous Marcus--Minc~\cite{marcus-minc1961} \ep{CITED} linear upgrade:} No linear map $T \in \End(\C^{n\times n})$ satisfies $P_q(X) = \det_n(T(X))$ for any $n \ge 3, q \notin \{-1,0\}$, or $L_t(X) = \det_n(T(X))$ for any $n \ge 4, t \neq 0$ (or $n = 3, \alpha^3 \neq -1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Restricting to $X = Y \oplus I_{n-3}$ ($Y \in M_3$) reduces to $n = 3$. Multiplying the three even and three odd permutation equations yields $\prod_{i,j}\widetilde{\Omega}_{ij} = \tilde{c}^3 q^4$ and $-\prod_{i,j}\widetilde{\Omega}_{ij} = \tilde{c}^3 q^5$, forcing $\tilde{c}^3 q^4(q + 1) = 0 \implies q = -1$ (and $2\tilde{c}^3 = 0$ at $q = +1$). For $L_t$ ($n \ge 4$), combining $\alpha^3 = -1$ with the $2 \times 2$ cross-ratio parity equation $\alpha^2 = 1$ forces $\alpha = -1$. Part~(3) follows immediately from Theorem~\ref{thm:stab-collapse}, because $\dim\partial^{=1} f = n^2$ forces $T \in \GL_{n^2}(\C)$, contradicting $\dim\gfrak_n(f) < 2n^2 - 2$.
+\end{proof}
+
+\subsection{Quaternionic P\'olya Breakdown, \texorpdfstring{$S^3$}{S3}-geodesic pencil, and \texorpdfstring{$\ABP_{\mathrm{nc}}$}{ABPnc} Interior Doubling}
+
+Passing from commuting entries in $\C$ to Paper~8's Hamilton quaternions $\Hbb \hookrightarrow M_2(\C)$~\cite{louderback-paper8} completely shatters P\'olya's 1913 obstruction and reveals why commutativity is the exact algebraic switch separating $\det_n$ from $\perm_n$. Define the row-ordered non-commutative matrix polynomials
+\begin{align}
+P_q^{\mathrm{nc}}(X) &:= \sum_{\sigma \in S_n} q^{\inv(\sigma)} X_{1,\sigma(1)}\cdots X_{n,\sigma(n)}, \label{eq:nc-def-P}\\
+L_t^{\mathrm{nc}}(X) &:= (1-t)\det_n^{\mathrm{nc}}(X) + t\perm_n^{\mathrm{nc}}(X). \label{eq:nc-def-L}
+\end{align}
+
+\begin{theorem}[Quaternionic P\'olya Breakdown and $S^3$-geodesic half-inverse pencil; \ep{PROVED (unconditional)} + \ep{CITED}]
+\label{thm:quat-polya}
+Let $R$ be any commutative ring and let $\Hbb_R$ be Hamilton's quaternion algebra over $R$ with standard imaginary units $\bi, \bj, \bk$. Let $Q_3 := \ind \cdot (\bi, \bj, \bk) \in \Hbb_R^{3 \times 3}$ be the rank-$1$ matrix with constant rows $(\bi, \bj, \bk)$, and for $\theta \in \R$ let $Q_3(\theta) := \ind \cdot (e^{\theta\bi}, e^{\theta\bj}, e^{\theta\bk}) \in (S^3)^{3 \times 3}$ be Paper~8's $S^3$-geodesic half-inverse twist~\cite{louderback-paper8}. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Quaternionic P\'olya Breakdown (\lean{quaternionic_polya_breakdown}, constructive on \code{[propext, Quot.sound]}):} For every $3 \times 3$ scalar matrix $X \in M_3(R)$, with zero imaginary part,
+\begin{equation}
+\label{eq:quat-polya}
+-\det_3^{\mathrm{nc}}\bigl(Q_3 \circ X\bigr) \;=\; \perm_3(X) \cdot 1_{\Hbb_R}.
+\end{equation}
+\item \emph{$S^3$-geodesic pencil = exact linear pencil (\lean{quaternionic_geodesic_pencil_re}):} For every $\theta \in \R$ and $X \in M_3(\R)$,
+\begin{equation}
+\label{eq:quat-geodesic}
+\re\,\det_3^{\mathrm{nc}}\bigl(Q_3(\theta) \circ X\bigr) \;=\; \cos^3\theta\,\det_3(X) - \sin^3\theta\,\perm_3(X).
+\end{equation}
+\item \emph{All-$n$ Clifford lift and commutator-ideal collapse:} For every $n \ge 1$, taking mutually anticommuting generators $\gamma_1,\dots,\gamma_n \in \Cl_{0,n} \hookrightarrow M_{2^{\lfloor n/2\rfloor}}(\C)$ and $Q_n := \ind\cdot(\gamma_1,\dots,\gamma_n)$ gives $\det_n^{\mathrm{nc}}(Q_n \circ X) = \perm_n(X)\cdot(\gamma_1\cdots\gamma_n)$ identically. While evaluating $\det_n^{\mathrm{nc}}$ even over $M_2(\C) \cong \Hbb \otimes_{\R}\C$ is $\VNP$-hard (Arvind--Srinivasan~\cite{arvind-srinivasan2010}, Hrube\v{s}--Wigderson--Yehudayoff~\cite{hrubes-wigderson-yehudayoff2010} \ep{CITED}), quotienting $\C\langle X_{ij}\rangle$ by the commutator ideal $I_{\mathrm{comm}} = \langle [X_{ab}, X_{cd}]\rangle$ enables clow-sequence cancellation, collapsing $\ABP(\det_n)$ from $2^n$ to $O(n^3)$ while leaving $\perm_n$ uncanceled.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+With $c := \cos\theta$, $s := \sin\theta$, direct quaternion multiplication gives $(c + s\bi)(c + s\bj)(c + s\bk) = (c^3 - s^3) + (c^2 s + c s^2)(\bi + \bj + \bk)$ for all three even $\sigma \in A_3$, and $(c^3 + s^3) + (c^2 s - c s^2)(\bi + \bj + \bk)$ for all three odd $\sigma \notin A_3$. Weighting by $\sgn(\sigma)$ gives real part $(c^3 - s^3)E_3 - (c^3 + s^3)O_3 = c^3\det_3 - s^3\perm_3$; at $\theta = \frac{\pi}{2}$ ($c = 0, s = 1$), the imaginary part vanishes identically, yielding \eqref{eq:quat-polya}. Part~(3) follows from $\gamma_{\sigma(1)}\cdots\gamma_{\sigma(n)} = \sgn(\sigma)\gamma_1\cdots\gamma_n$.
+\end{proof}
+
+\begin{theorem}[Exact $\ABP_{\mathrm{nc}}$ size of $P_q^{\mathrm{nc}}$ and All-$n$ Interior Doubling for $L_t^{\mathrm{nc}}$; \ep{PROVED (unconditional)} + \ep{CITED}]
+\label{thm:abp-nc}
+By Nisan's Theorem~\cite{nisan1991} \ep{CITED}, the minimum vertex count $\ABP_{\mathrm{nc}}(f) = \sum_{k=0}^n R_k(f)$ ($R_k := \rank M_k(f)$) obeys the following exact all-$n$ laws (formalized in \lean{abpNC_small_values}, \lean{abpNC_pos}, \lean{abpNC_recurrence}, \lean{abpNC_gt_two_pow}, and \lean{abpNC_eq_double_sum_choose}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item For every $n \ge 2$ and $q \in \C^\times$, $R_k(P_q^{\mathrm{nc}}) = \binom{n}{k}$, so $\ABP_{\mathrm{nc}}(P_q^{\mathrm{nc}}) = 2^n$ (collapsing to $n + 1$ at $q = 0$).
+\item \emph{All-$n$ Interior Doubling Theorem:} For every $n \ge 3$ and $t \in \C$, $R_k(L_t^{\mathrm{nc}}) = 2\binom{n}{k}$ for all $2 \le k \le n - 2$ whenever $t \notin \{0,1\}$, and $\binom{n}{k}$ otherwise. Thus
+\begin{equation}
+\label{eq:abp-nc-doubling}
+\ABP_{\mathrm{nc}}\bigl(L_t^{\mathrm{nc}}\bigr) = \begin{cases}
+2^n, & t \in \{0, 1\} \;\;(\det_n^{\mathrm{nc}},\, \perm_n^{\mathrm{nc}}),\\
+2^{n+1} - 2n - 2, & \forall\, t \in \C \setminus \{0, 1\} \;\;(\text{including } E_n^{\mathrm{nc}}).
+\end{cases}
+\end{equation}
+For every $n \ge 4$, $2^n < 2^{n+1} - 2n - 2$ ($22$ vs.\ $16$ at $n = 4$; $52$ vs.\ $32$ at $n = 5$): both endpoints $\det_n^{\mathrm{nc}}$ and $\perm_n^{\mathrm{nc}}$ are isolated complexity minima on $L_t^{\mathrm{nc}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each layer matrix $M_k$ decomposes into $\binom{n}{k}$ disjoint blocks $B_S$ indexed by $k$-subsets $S \in \binom{[n]}{k}$. For $P_q^{\mathrm{nc}}$, additive Coxeter splitting $\inv(\alpha\sqcup\beta) = \inv(\alpha) + \inv(\beta) + \mathrm{cross}(S,\bar{S})$ makes every $B_S$ rank $1$, giving $\sum_k \binom{n}{k} = 2^n$. For $L_t^{\mathrm{nc}}$ at $2 \le k \le n - 2$, both $S$ and $\bar{S}$ have size $\ge 2$, splitting into nonempty even/odd classes whose $2 \times 2$ parity quotient $\begin{psmallmatrix} 1 & \alpha \\ \alpha & 1\end{psmallmatrix}$ (up to row swap) has determinant $\pm(1 - \alpha^2) = \pm 4t(1 - t)$, which is nonzero iff $t \notin \{0,1\}$. Summing $2\binom{n}{k}$ on interior layers and $\binom{n}{k}$ on $k \in \{0,1,n-1,n\}$ gives $2^{n+1} - 2n - 2$.
+\end{proof}
+
+\subsection{The \texorpdfstring{$n = 4$}{n=4} Square Bi-Koszul Young Flattening, Golden-Ratio Resonance, and GCT/BIP/EGOW Barrier Audit}
+
+At $n = 4$, ordinary mode-$(2,2)$ flattenings tie $\det_4$ and $\perm_4$ at $[6,6,6]$. To break the tie in $4$-tensor border rank, we introduce the $96 \times 96$ \emph{Square Bi-Koszul Young Flattening} $T^{\wedge 1,\wedge 2} : \Lambda^1(A)\otimes \Lambda^2(C)\otimes B^* \to \Lambda^2(A)\otimes \Lambda^3(C)\otimes D$, which has exact rank-$1$ divisor $\binom{3}{1}\binom{3}{2} = 9$, giving $\brk_\otimes(T) \ge \lceil \rank(T^{\wedge 1,\wedge 2})/9 \rceil$.
+
+\begin{theorem}[$n = 4$ Bi-Koszul border-rank separation and golden-ratio resonance; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:bikoszul-n4}
+Consider the $n = 4$ matrix $4$-tensors $\det_4, \perm_4, P_4(q), L_4(\alpha) = E_4 + \alpha O_4$ (certified in \code{verify\_gct\_multiplicity\_border\_rank\_5d.py} Checks~\#08--\#11 and formalized in \lean{goldenRatio_sq}, \lean{one_lt_goldenRatio}, \lean{biKoszulDet4_endpoints}, \lean{biKoszulDet4_dual_eisenstein_vanish}, \lean{biKoszul_golden_resonance_iff}, and \lean{biKoszulDet4_golden_vanish}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Strict $n = 4$ border-rank separation:} $\rank(T_{\perm_4}^{\wedge 1,\wedge 2}) = 70$ (matching Glynn's $8$-term identity), $\rank(T_{\det_4}^{\wedge 1,\wedge 2}) = \rank(T_{P_4(2)}^{\wedge 1,\wedge 2}) = 96$, and mode-$(2,2)$ rank equals $12$ on $E_4$ and $L_4(2)$, certifying
+\begin{align}
+\brk_\otimes(\perm_4) = \rk_\otimes(\perm_4) = 8 &\;<\; 11 \le \brk_\otimes(\det_4),\,\brk_\otimes(P_4(2)) \notag\\
+&\;<\; 12 \le \brk_\otimes(E_4),\,\brk_\otimes(L_4(2)). \label{eq:n4-brk-chain}
+\end{align}
+\item \emph{Exact $\Z[\alpha]$ determinant and golden-ratio resonance:} Certified by Cauchy--Hadamard bound $4^{48} < 7.93 \times 10^{28}$ and $5$-prime Chinese Remainder Theorem ($\frac{1}{2}\prod_{j=1}^5 p_j > 5 \times 10^{44}$),
+\begin{equation}
+\label{eq:bikoszul-det}
+\det\bigl(T_{L_4(\alpha)}^{\wedge 1,\wedge 2}\bigr) = \alpha^{12}(\alpha - 1)^{32}(\alpha^2 + \alpha + 1)^{14}(\alpha^2 + 3\alpha + 1)^6 \in \Z[\alpha].
+\end{equation}
+Its complete complex rank-drop spectrum has four orbits: $\alpha = 1$ ($\perm_4$, rank $70$), $\alpha = \omega, \omega^2$ (Dual Eisenstein echo, rank $82$), $\alpha = 0$ ($E_4$, rank $84$), and the \emph{golden-ratio resonance} $\alpha = -\phiG^{\pm 2} = \frac{-3 \pm \sqrt{5}}{2}$ (solving $\alpha^2 + 3\alpha + 1 = 0$, rank $90$), with full rank $96$ everywhere else (at $\det_4$, $\det = 2^{32}$).
+\item \emph{Symmetric Koszul Young flattening:} On $\Sym^4(\C^{16})$, the $2176 \times 1920$ symmetric Koszul map $\Psi_f$ (rank-$1$ divisor $15$) improves catalecticant bounds from $36 \to 38$ on $\det_4, \perm_4$ and $40 \to 42$ on $P_4(2)$, while still tying $\det_4$ and $\perm_4$ at $560 = 560$.
+\end{enumerate}
+\end{theorem}
+
+Finally, we audit the Geometric Complexity Theory (GCT)~\cite{burgisser-ikenmeyer2011,bip2019} and rank-method barriers on our 5D deformations. Let $\sk(\lambda;\mu) := \langle [\lambda], \Sym^2([\mu])\rangle$ and $\ak(\lambda;\mu) := \langle [\lambda], \Lambda^2([\mu])\rangle$ be the symmetric/antisymmetric Kronecker coefficients, and $a_\mu(n[d]) := \langle s_n \circ s_d, s_\mu\rangle$ the plethysm coefficient.
+
+\begin{theorem}[GCT open-orbit vs.\ orbit-closure audit, BIP padding flip, and EGOW ceiling; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]
+\label{thm:gct-egow-audit}
+Let $n \ge 3$ and consider the coordinate rings of $\GL_{n^2}\cdot f$ and $\overline{\GL_{n^2}\cdot f}$ inside $\Sym^d(\Sym^n(\C^{n^2})^*)$ (Table~\ref{tab:gct-mult}). Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact open-orbit multiplicity formulas and jumps at $n = 3$:} By algebraic Peter--Weyl and Marcus--May~\cite{marcus-may1962} \ep{CITED} combined with Theorem~\ref{thm:stab-collapse}, $\mult_{S_\lambda^*}(\C[\GL_{n^2}\cdot\det_n]_d) = \sk(\lambda; (d^n))$, while $\mult_{S_\lambda^*}(\C[\GL_{n^2}\cdot\perm_n]_d)$ sums $\sk(\lambda;\mu)\binom{a_\mu+1}{2} + \ak(\lambda;\mu)\binom{a_\mu}{2}$ and $g(\lambda,\mu,\nu)a_\mu a_\nu$, and $G_{P_3(q)} = T_4 \rtimes (\Z_2^{\mathrm{trans}}\times \Z_2^{\mathrm{rev}})$ yields the Klein-$4$ plethysm formula. At $n = 3$, this produces exact Hilbert-function jumps $165 = 165 < 1{,}620$ ($d = 1$) and $16{,}215 < 108{,}975 < 1{,}708{,}452$ ($d = 2$) across $\det_3 < \perm_3 < P_3(q)$, while in the orbit closure $\C[\overline{\GL_9\cdot f}]_d$ all three coincide for $d \le 4$ because $\ell(\lambda) \le 4$ in $s_d[s_3]$ and smooth cubic surfaces in $\Pbb^3$ are determinantal~\cite{beauville2000} \ep{CITED} (first $5$-row modules enter at $d = 5$).
+\item \emph{Unpadded asymptotic Hilbert gap vs.\ BIP padding flip (\lean{bip_padding_dimension_flip}):} Unpadded, Hilbert--Serre gives an asymptotic degree-growth ratio
+\[
+\frac{\dim\C[\overline{\GL_{n^2}\cdot P_q}]_d}{\dim\C[\overline{\GL_{n^2}\cdot \det_n}]_d} \;\sim\; C_{n,q}\, d^{2n(n-1)} \qquad (\forall\, q \notin \{-1,0\}).
+\]
+Yet for padded $\ell^{m-n}\perm_n$ at every $n \ge 3$ and $m \ge n + 2$, the dimension reverses:
+\begin{equation}
+\label{eq:bip-flip}
+\dim\overline{\GL_{m^2}\cdot(\ell^{m-n}\perm_n)} \le m^2 n^2 + m^2 < m^4 - 2m^2 + 2 = \dim\overline{\GL_{m^2}\cdot\det_m}.
+\end{equation}
+By B\"urgisser--Ikenmeyer--Panova~\cite{bip2019} \ep{CITED}, pure occurrence obstructions ($0$ vs.\ $> 0$) do not exist for $m \ge n^{25}$ \ep{NULL}, even though $\dim\gfrak_n(f) > 0$ evades Algebraic Natural Proofs~\cite{gkks2017,fsv2018} \ep{CITED}.
+\item \emph{EGOW~\cite{egow2018} \ep{CITED} linear-rank barrier \ep{NULL}:} Every linear matrix-rank method $\mu(f) = \rank(L(f))$ (Hessians, $2$-jet $\Bcal_2$, Koszul flattenings $T^{\wedge 1}$, $T^{\wedge 1,\wedge 2}$, $\Psi_f$, and shifted partials) is unconditionally capped at $O_d(n^{\lfloor d/2\rfloor})$ ($6n$ for $3$-tensors; $\lceil n^2/2\rceil$ for Hessians) and hits Algebraic Natural Proofs.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified $n = 3$ open-orbit GCT multiplicities $\mult_{S_\lambda^*}(\C[\GL_9\cdot f]_d)$ across $\det_3 < \perm_3 < P_3(q)$ (\code{verify\_gct\_multiplicity\_border\_rank\_5d.py} Checks~\#01, \#03).}
+\label{tab:gct-mult}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}clrrrrr@{}}
+\toprule
+$d$ & \textbf{Partition $\lambda \vdash 3d$} & $a_\lambda(d[3])$ & $g(\lambda,(d^3),(d^3))$ & $\det_3$ ($\sk$) & $\perm_3$ & $P_3(q)$ \\
+\midrule
+$2$ & $(6)$ & $1$ & $1$ & $1$ & $3$ & $12$ \\
+$2$ & $(4,2)$ & $1$ & $1$ & $1$ & $5$ & $43$ \\
+$2$ & $(5,1)$ & $0$ & $0$ & $0$ & $1$ & $24$ \\
+$2$ & $(3,2,1)$ & $0$ & $0$ & $0$ & $2$ & $46$ \\
+$3$ & $(7,2)$ & $1$ & $1$ & $1$ & $15$ & $187$ \\
+$3$ & $(5,2,2)$ & $1$ & $2$ & $2$ & $28$ & $358$ \\
+$4$ & $(8,2,2)$ & $1$ & $2$ & $2$ & $118$ & $>118$ \\
+$4$ & $(5,4,2,1)$ & $1$ & $3$ & $2$ & $292$ & $>292$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified $n = 3, 4$ algebraic complexity invariants along $P_q$ and $L_t$ (\S\ref{sec:det-perm}).}
+\label{tab:sec2-summary}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Polynomial} & $\dim\gfrak_3$ & $\dim\gfrak_4$ & $\max\rank H_4$ & $\ABP_{\mathrm{nc}}(4)$ & $\rank T_4^{\wedge 1,\wedge 2}$ & $\brk_\otimes(n=4)$ \\
+\midrule
+$\det_n$ ($q = -1$, $t = 0$) & $16$ & $30$ & $8$ & $16$ & $96$ & $[11, 12]$ \\
+$\perm_n$ ($q = +1$, $t = 1$) & $4$ & $6$ & $16$ & $16$ & $70$ & $8$ (exact) \\
+$P_n(2)$ (generic Hecke) & $4$ & $6$ & $16$ & $16$ & $96$ & $[11, 24]$ \\
+$E_n = L_n(1/2)$ & $6$ & $6$ & $16$ & $22$ & $84$ & $12$ (exact) \\
+$L_n(2)$ (generic pencil) & $4$ & $6$ & $16$ & $22$ & $96$ & $[12, 20]$ \\
+$P_n(0) = \prod X_{ii}$ & $56$ & $195$ & $0$ & $5$ & $9$ & $1$ (exact) \\
+\bottomrule
+\end{tabular}
+\end{table}

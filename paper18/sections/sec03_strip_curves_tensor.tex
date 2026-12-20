@@ -1,0 +1,264 @@
+\section{Strip-1/Strip-2 Concavity, HL-Only Effective Curves, Tier-2 Routes (2.1--2.4), and Tensor-Subrank Conservation}
+\label{sec:strip-tensor}
+
+\subsection{Five-line strict curvature law, \texorpdfstring{$0/1/1/2$}{0/1/1/2} vs.\ signed-real \texorpdfstring{$3$}{3}-hit resolution, and Dual Strip~2}
+
+On Construction~A ($s = +1$, $\gamma = 1$) Strip~$\nu \in \{1, 2\}$, put $u := \frac{q}{1-q} \in (0, \infty)$ ($q = \frac{u}{1+u}$). With invariants $(S, P) := (a+b, ab)$ on Strip~1 and $(S_2, P_2) := (ab, a^b)$ on Canonical Strip~2, the continuous curve $y(u) = a[\nu + q]b$ solves the linear-in-$u$ implicit equation
+\begin{equation}
+\label{eq:strip-implicit}
+y(u) + u \ln y(u) = S + u \ln P \qquad \Longleftrightarrow \qquad y(u) = u\, W_0\!\left(\frac{P}{u}\,e^{S/u}\right).
+\end{equation}
+
+\begin{lemma}[Five-Line Universal Strip-1/Strip-2 Strict Curvature Law; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{lem:strip1-curvature}
+For every $S \in \R$ and $P > 0$ with $S \neq P$, the unique positive solution $y(u)$ of~\eqref{eq:strip-implicit} on $(0, \infty)$ is $C^\omega$, strictly monotone, and satisfies (formalized in Lean~4 by \lean{strip1\_first\_deriv}, \lean{strip1\_second\_deriv}, \lean{strip1\_strict\_concave}, \lean{strip1\_strict\_convex}, and \lean{strip1\_signed\_inflection\_sign})
+\begin{equation}
+\label{eq:strip1-curvature}
+y'(u) = \frac{y(y - S)}{u(u + y)} = \frac{y(\ln P - \ln y)}{u + y},
+\qquad
+y''(u) = -\frac{y\,(y - S)\,(y + S + 2u)}{u\,(u + y)^3}.
+\end{equation}
+Consequently, $y''(u)$ obeys a sharp sign dichotomy across $S = 0$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item If $S \ge 0$, then $y + S + 2u > 0$ everywhere on $(0,\infty)$, so $y''(u) < 0$ globally in Regime~I ($0 \le S < P$, strictly concave) and $y''(u) > 0$ globally in Regime~II ($S > P > 0$, strictly convex).
+\item If $S < 0 < P$ (covering $\R_{<0}^2$), then $y(u) - S > 0$ and $\frac{d}{du}(y + S + 2u) = y' + 2 > 2$, so $y(u)$ has a unique inflection point $u_{\mathrm{infl}} \in (0, \infty)$ solving $y(u_{\mathrm{infl}}) + 2 u_{\mathrm{infl}} = |S|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Differentiating~\eqref{eq:strip-implicit} gives $y'(y + u) = y(\ln P - \ln y)$. Differentiating once more gives $y''(y+u) = y'((\ln P - \ln y) - y' - 2) = y'\bigl(\frac{u(\ln P - \ln y)}{y+u} - 2\bigr)$. Substituting $u(\ln P - \ln y) = y - S$ yields $y''(u) = -\frac{y'(u)(y + S + 2u)}{(y+u)^2} = -\frac{y(y-S)(y+S+2u)}{u(u+y)^3}$. Both sign assertions follow immediately.
+\end{proof}
+
+\begin{theorem}[Exact Strip-1 $0/1/1/2$ Law, Case~III-log Sharpening, and Signed-Real $3$-Hit Resolution; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:strip1-4case-signed}
+Let $N_{\mathrm{int}}^{(1)}(S, P)$ (resp.\ $\overline{N}_{\mathrm{int}}^{(1)}(S, P)$) count interior rational ranks $u \in \Q_{>0}$ (resp.\ algebraic ranks $u \in \Qbar_{>0}$) with $y(u) \in \Qbar_{>0}$. Outside the stationary locus $\lociA = \{S = P\}$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact $0/1/1/2$ stratification on $\Rpos^2 \setminus \lociA$ ($S > 0$):}
+$N_{\mathrm{int}}^{(1)} = \overline{N}_{\mathrm{int}}^{(1)} = 0$ in Case~I ($S, P \in \Qbar$, via Hermite--Lindemann~\cite{lindemann1882}); $\le 1$ (sharp $= 1$) in Case~IIa ($S \in \Qbar, P \notin \Qbar$, witness $S = 5, P = 4e^{-1}, y(\frac{1}{2}) = 4$) and Case~IIb ($S \notin \Qbar, P \in \Qbar$, witness $P = 1, S = 2 + \ln 2, y(\frac{1}{2}) = 2$); $\le 1$ in Case~III-log ($\ln P \in \Qbar_{>0}, S \ge 1$, giving $N_{\mathrm{int}}^{(1)}(e, e) \le 1$ unconditionally since $\sup y' = 1 - \ln 2 < 2$, \lean{ee\_canonical\_slope\_bound}); and $\le 2$ (sharp $= 2$ in both regimes, e.g.\ $u = (1, \frac{1}{2}), y = (5, 6)$) in general Case~III ($S, P \notin \Qbar$).
+\item \emph{Signed-real $3$-hit jump and $4$-hit impossibility ($S < 0 < P$):} For every $(S, P) \in (-\infty, 0) \times (0, \infty)$,
+\begin{equation}
+\label{eq:signed-real-3}
+N_{\mathrm{int}}^{(1)}(S, P) \le \overline{N}_{\mathrm{int}}^{(1)}(S, P) \le 3,
+\qquad
+\text{with $4$ unconditionally impossible \ep{NULL}.}
+\end{equation}
+Sharpness $= 3$ is attained strictly inside $\R_{<0}^2$ by $(u_j, y_j) \in \{(6,1), (8,2), (12,4)\}$ ($q \in \{\frac{6}{7}, \frac{8}{9}, \frac{12}{13}\}$, $S = -2 - 24\ln 2$, $P = 16 e^{1/2}$, $S^2 - 4P = 241.76\ldots > 0$, $u_{\mathrm{infl}} = 8.252580\ldots \in (8,12)$, certified in Lean~4 by \lean{signed\_real\_three\_hit\_witness} and \lean{signed\_real\_three\_hit\_inflection\_flip}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any three hits $0 < u_1 < u_2 < u_3$, multiplying~\eqref{eq:strip-implicit} by $(c_1, c_2, c_3) = (u_3 - u_2, -(u_3 - u_1), u_2 - u_1)$ eliminates $(S, \ln P)$ to give
+\[
+\bigl(c_1 y_1 + c_2 y_2 + c_3 y_3\bigr) + \bigl(c_1 u_1 \ln y_1 + c_2 u_2 \ln y_2 + c_3 u_3 \ln y_3\bigr) = 0.
+\]
+By Baker~\cite{baker1966} (and Hermite--Lindemann~\cite{lindemann1882} alone when $u_j \in \Q_{>0}$), $c_1 y_1 + c_2 y_2 + c_3 y_3 = 0$, forcing collinearity of $(u_j, y_j)$ on the graph of $y$. By Rolle's theorem twice, $y''$ vanishes at least once in $(u_1, u_3)$, contradicting Lemma~\ref{lem:strip1-curvature}(1) when $S \ge 0$. When $S < 0$, four hits force all four points onto one line, hence $\ge 2$ zeros of $y''$, contradicting Lemma~\ref{lem:strip1-curvature}(2). Cases~I, IIa, IIb, and III-log follow similarly by eliminating $P$ or $S$ across one or two points (in Case~III-log, $y > 1 \implies y'(u) < \ln P$, so $(y_2 - y_1) - (u_2 - u_1)\ln P \neq 0$ by the Mean Value Theorem).
+\end{proof}
+
+\begin{theorem}[Dual Strip-2 Counting Law: Canonical Construction-A vs.\ Log-Chart Strip~2; \ep{PROVED (unconditional)} + \ep{NULL}]
+\label{thm:strip2-dual}
+Compare Canonical Construction-A Strip~2 ($y + u\ln y = ab + u\ln(a^b)$ on $\Rpos^2$) with Log-Chart Strip~2 ($\ln y + u\ln\ln y = \ln(ab) + u\ln(b\ln a)$ on $\{a > 1, b > 0, ab > 1\}$).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Canonical Strip~2:} Lemma~\ref{lem:strip1-curvature} and Theorem~\ref{thm:strip1-4case-signed}(1) transport verbatim across all of $\Rpos^2 \setminus \lociB$ (including the $a < 1$ chamber and Paper~13's 4th Pole-Free S-Wave Phase $b(a - \ln a) < 1$ containing $(e, \gamma)$ and $(G, \gamma)$). Moreover, for every algebraic pair $(a, b) \in \Qbar_{>0}^2 \setminus \lociB$---even for irrational algebraic $b \in \Qbar \setminus \Q$ where $a^b \notin \Qbar$ by Gelfond--Schneider---$N_{\mathrm{int}}^{(2,\mathrm{can})}(a,b) = \overline{N}_{\mathrm{int}}^{(2,\mathrm{can})}(a,b) = 0$ unconditionally (via Baker~\cite{baker1966} on $(y - ab) + u\ln y - (ub)\ln a = 0$).
+\item \emph{Log-Chart Strip~2 dichotomy:} In $z = \ln y \in \Qbar$, the exact $0/1/1/2$ ceiling holds. In output space $y \in \Qbar_{>1}$, however, there is \emph{no} uniform bound \ep{NULL}: for every $N \ge 4$, $(a, b) = (2, 2^N)$ hits exact integers $y(q_m) = 2^{2^m}$ at all $N - 1 - \lfloor\log_2(N+1)\rfloor$ interior rational ranks $q_m = \frac{2^m - N - 1}{2^m - m - 1}$ ($\lceil\log_2(N+2)\rceil \le m \le N - 1$). Yet for every \emph{fixed} $(a,b) \in \Qbar_{>1}^2 \setminus \lociB$, the hit set $\{q \in \Q \cap (0,1) : \widetilde{M}_{1,q}(a,b) \in \Qbar_{>1}\}$ is finite and effectively computable (and empty at $(2,3)$ and whenever $a, b \in \Ocal_K^\times$ are algebraic units).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For fixed $(a,b) \in \Qbar_{>1}^2 \setminus \lociB$ and $y = \widetilde{M}_{1,q}(a,b) \in \Qbar_{>1}$ at $u \in \Q_{>0}$, rearranging gives $\beta := \frac{\ln y}{\ln a} = b(ab/y)^{1/u} \in \Qbar_{>0}$, so $y = a^\beta \in \Qbar_{>1}$ forces $\beta \in \Q_{>0}$ by Gelfond--Schneider~\cite{gelfond1934}. Moreover $\beta$ lies in the bounded interval $(I_1, I_2)$ between $1 + \frac{\ln b}{\ln a}$ and $b$ and satisfies $\beta^u = b^{u+1} a^{1-\beta}$. Considering $\rank_\Z\langle \operatorname{div}(a), \operatorname{div}(b)\rangle \in \{0, 1, 2\}$ in $K = \Q(a,b)$: rank~$0$ gives $\beta = 1, u = -1 < 0$; rank~$1$ restricts $\beta$ to a discrete cyclic subgroup $\langle c_0 \rangle \cap (I_1, I_2)$; rank~$2$ yields a non-singular $2 \times 2$ integer system in $(u, 1-\beta)$ whose Cramer determinant grows at most linearly in $\max(|k_1|, |k_2|)$ ($k_i = v_{p_i}(\beta)$), whereas $\den(\beta) \ge \min(1, I_2^{-1}) 2^{\max(|k_1|,|k_2|)}$ grows exponentially, effectively bounding $(k_1, k_2)$ and $\beta$.
+\end{proof}
+
+\subsection{Two new \texorpdfstring{$2$}{2}-term curve miracles and zero-black-box \texorpdfstring{$\kappa = 1$}{kappa = 1} Hermite--Pad\'e measures}
+
+Specializing Lemma~\ref{lem:strip1-curvature} to $(e, \pi)$, $(\pi, e)$, $(\pi, \pi)$, and $(e, e)$ yields HL-only $3$-point curves (with universal pure-integer law $\exp(3y_2 - 2y_1 - y_3) = y_1 y_3^2/y_2^3$ at $q = (\frac{1}{3}, \frac{1}{2}, \frac{2}{3})$, \lean{strip1\_pure\_integer\_three\_point\_law}), two brand-new $2$-term miracles, and self-contained $\kappa = 1$ ($O(Q\ln Q)$) Hermite--Pad\'e simultaneous measures.
+
+\begin{theorem}[Two New $2$-Term Curve Miracles and Certified $\kappa = 1$ Hermite--Pad\'e / Waldschmidt Measures; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:strip12-miracles-kappa1}
+The following unconditional curve disjunctions and explicit Diophantine measures hold.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{New $2$-term Strip-2 $(e,\pi)$ miracle:} Because $Q_2(e,\pi) = \pi\ln e = \pi = -i\ln(-1)$, at most one algebraic rank $q \in \Qbar \cap [0,1]$ gives $e[2+q]\pi \in \Qbar$. Thus for every $q, q_1 \neq q_2 \in \Qbar \cap (0,1)$, at least one of $\{e\pi, e[2+q]\pi\}$ and at least one of $\{e[2+q_1]\pi, e[2+q_2]\pi\}$ is unconditionally transcendental by Baker~\cite{baker1966}.
+\item \emph{New $2$-term Strip-1 $(e,e)$ miracle:} For any $q_1 \neq q_2 \in \Q \cap (0,1)$ (via Hermite--Lindemann alone; and all $q_1 \neq q_2 \in \Qbar \cap (0,1)$ via Baker), at least one of $\{e[1+q_1]e, e[1+q_2]e\}$ is unconditionally transcendental.
+\item \emph{Zero-black-box $\kappa = 1$ Hermite--Pad\'e rational measures:} For every flagship triple $(y_0, y_1, y_2)$ in Table~\ref{tab:kappa1-measures}, for all integers $Q \ge 2$ and all rationals $p_j/q_j$ ($1 \le q_j \le Q$),
+\begin{equation}
+\label{eq:kappa1-measure}
+\max_{0 \le j \le 2}\left|y_j - \frac{p_j}{Q}\right| > \exp(-C_{\mathrm{com}} Q \ln Q),
+\qquad
+\max_{0 \le j \le 2}\left|y_j - \frac{p_j}{q_j}\right| > \exp(-C_{\mathrm{ind}} Q^{\kappa_{\mathrm{ind}}} \ln Q),
+\end{equation}
+certified by diagonal Hermite--Pad\'e approximants $A_k(w) - B_k(w)e^w = (-1)^{k+1} I_k(w)$ over $2 \le Q \le 600$ plus an exact analytic tail for $Q > 600$.
+\item \emph{Waldschmidt polynomial measures:} For all nonzero $P_j \in \Z[X]$ of degree $\le D$ and height $\le H$ ($\widetilde{h} = \ln H + \frac{1}{2}\ln(D+1)$), Waldschmidt~\cite{waldschmidt1993,waldschmidt2000} plus the zero-multiplicity-loss bridge gives $D^9 \widetilde{h}(\widetilde{h}+\ln D)\ln(e D\widetilde{h})$ on triples \textup{T1--T5}, sharpening to $D^6 \widetilde{h}(\widetilde{h}+\ln D)^2\ln(e D\widetilde{h})$ on the $2$-term Strip-2 $(e,\pi)$ pairs $\{e\pi, e[\frac{5}{2}]\pi\}$ and $\{e[\frac{5}{2}]\pi, e[\frac{8}{3}]\pi\}$ via $h(-1) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Certified zero-black-box Hermite--Pad\'e measure constants ($Q \ge 2$; $Q \ge 10$; asymptotic $C_\infty$) across five flagship 5D Strip-1 and Strip-2 triples (\ep{PROVED (computer-assisted)}).}
+\label{tab:kappa1-measures}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Flagship 5D Curve Triple & Exponential Identity $e^w = \beta$ & Common Denom ($\kappa = 1$) & Indep.\ Denoms ($\kappa_{\mathrm{ind}}$) \\
+\midrule
+\textbf{T1:} $\{e+\pi,\; e[\frac{3}{2}]\pi,\; e[\frac{5}{3}]\pi\}$ & $\exp((2y_1 - y_2 - P_1)/2) = y_2/y_1$ & $(19;\; 3;\; 0.0130)$ & $\kappa=3$: $(8;\; 1;\; 0.0390)$ \\
+\textbf{T2:} $\{e\pi,\; e[\frac{3}{2}]\pi,\; e[\frac{5}{3}]\pi\}$ & $\exp(y_2 - y_1) = (e\pi) y_1/y_2^2$ & $(34;\; 5;\; 0.1770)$ & $\kappa=2$: $(24;\; 2;\; 0.3540)$ \\
+\textbf{T3:} $\{e[\frac{4}{3}]\pi,\; e[\frac{3}{2}]\pi,\; e[\frac{5}{3}]\pi\}$ & $\exp(3y_2 - 2y_1 - y_3) = y_1 y_3^2/y_2^3$ & $(42;\; 6;\; 0.0116)$ & $\kappa=3$: $(18;\; 1;\; 0.0348)$ \\
+\textbf{T4:} $\{\pi^e,\; \pi[\frac{5}{2}]e,\; \pi[\frac{8}{3}]e\}$ & $\exp(y_2 - y_1) = \pi^e y_1/y_2^2$ & $(52;\; 8;\; 1.4569)$ & $\kappa=2$: $(37;\; 5;\; 2.9137)$ \\
+\textbf{T5:} $\{\pi^\pi,\; \pi[\frac{5}{2}]\pi,\; \pi[\frac{8}{3}]\pi\}$ & $\exp(y_2 - y_1) = \pi^\pi y_1/y_2^2$ & $(59;\; 10;\; 2.8662)$ & $\kappa=2$: $(45;\; 8;\; 5.7325)$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Resolution of all four Paper~16 Tier-2 open routes (2.1--2.4)}
+
+We now settle all four Tier-2 routes left open at the end of Paper~16~\cite{louderback-paper16} (Open Problems~3 and~4, plus Sophomore's Dream Pad\'e).
+
+\begin{theorem}[Route~2.1: Unconditional $p$-Adic Elliptic Formal-Group Transcendence on $E_1$, $E_0$, and $\widehat{F}_{-2,q;E_1}, \widehat{F}_{-3,q;E_0}$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{OPEN}]
+\label{thm:padic-elliptic-tier2}
+Let $E \in \{E_1 : Y^2 = X^3 - X,\; E_0 : Y^2 = X^3 - 1\}$ with CM field $K_E \in \{\Q(i), \Q(\omega)\}$, let $p \ge 5$ be any ordinary good prime ($p \equiv 1 \pmod 4$ for $E_1$; $p \equiv 1 \pmod 3$ for $E_0$), and let $D_p := \{u \in \Cp : v_p(u) > \frac{1}{p-1}\}$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Pole-free $p$-adic 5D Elliptic Strip Peak:} For every $u \in \Qbar \cap D_p \setminus \{0\}$, $v_p(\wp_p(u)) = -2v_p(u) < 0$ (zero poles on $D_p \setminus \{0\}$) and $R_{\mathrm{ell},p}(u) := 1 + \frac{1}{1 - \wp_p(u)} \notin \Qbar$ unconditionally by Bertrand~\cite{bertrand1977}.
+\item \emph{Minimal-degree witnesses and $p$-adic elliptic self-operations:} Setting formal coordinate $z_0 = p$ yields explicit non-torsion algebraic witnesses $P_1(p) \in E_1(\Q(\sqrt{1+4p^4})) \cap \Ehat_1(p\Zp)$ (quadratic) and $P_0(p) \in E_0(\Q(w_0)) \cap \Ehat_0(p\Zp)$ (cubic, $w_0^3 + w_0 - p^3 = 0$), which are strictly torsion-free by Lutz~\cite{lutz1937,silverman2009}. Hence $\log_{\Ehat,p}(P(p)) \notin \Qbar$ unconditionally~\cite{bertrand1977}, and for every $\alpha \in \Qbar \setminus K_E$ with $\alpha\log_{\Ehat,p}(P(p)) \in D_p$---explicitly $\alpha_p = \sqrt{1+p} \in (1+p\Zp) \setminus K_E \subset \Qp^\times$---both $[P(p)]_{\Ehat}^{(\alpha)} := \exp_{\Ehat}(\alpha\log_{\Ehat,p}(P(p))) \notin \Qbar$ and $R_{\mathrm{ell},p}(\alpha\log_{\Ehat,p}(P(p))) \notin \Qbar$ unconditionally by Bertrand~\cite{bertrand1978} and Bertrand--Flicker~\cite{bertrand-flicker1980} (certified mod $p^{60}$ for $p \in \{5,13,17\}$ on $E_1$ and $p \in \{7,13,19\}$ on $E_0$; see Table~\ref{tab:padic-elliptic-witnesses}).
+\item \emph{Paper~9 deformed formal groups:} At $c_q \in p\Zp$, $\widehat{F}_{-2,q;E_1} \cong_{\Zp} \Ehat_1$ and $\widehat{F}_{-3,q;E_0} \cong_{\Zp} \Ehat_0$; at $c_q = +1$, the involution $\tau(u,V) = (-u^{-1}, u^{-3} V)$ on $H_1 : V^2 = u(1-u^4)$ splits $\Jac(H_1) \sim E_+ \times E_-$ over $\Q(\sqrt{2})$ into two CM curves ($j = 8000$). Individual $1$D eigenprojection transcendence for generic $c_q \in \Qbar \cap \Zp \setminus \{0\}$ remains \ep{OPEN}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Route~2.2: Barnes Triple-Gamma $\Gamma_3(p/q)$ Elimination Lattice and Pure-$\Gamma_3$ $\zeta(3)$-Isolator; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NUMERICAL}]
+\label{thm:barnes-gamma3}
+Let $\Gamma_3(z)$ denote Barnes's triple gamma function ($\Gamma_3(z+1) = \Gamma_3(z)/G(z)$, $\Gamma_3(1)=1$), satisfying $\ln\Gamma_3(z) = \frac{1}{2}(\zeta'(-2) - \zeta'(-2,z)) + \frac{3-2z}{2}\ln G(z) + \frac{(z-1)^2}{2}\ln\Gamma(z)$ ($\zeta'(-2) = -\frac{\zeta(3)}{4\pi^2}$). All identities below are certified to $\le 7.35 \times 10^{-140}$ at $140$ dps:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Pure-$\Gamma_3$ $\zeta(3)$-isolator (free of $\pi, e, A, \GCat$) and pure-$\Gamma_3$ $\pi$-isolator:}
+\begin{equation}
+\label{eq:gamma3-isolator}
+\Gamma_3\!\left(\tfrac{1}{2}\right)\Gamma_3\!\left(\tfrac{3}{2}\right)^6\Gamma_3\!\left(\tfrac{5}{2}\right) = \exp\!\left(-\frac{7\zeta(3)}{4\pi^2}\right),
+\qquad
+\frac{\Gamma_3(1/2)\,\Gamma_3(5/2)}{\Gamma_3(3/2)^2} = \pi^{-1/2} \notin \Qbar.
+\end{equation}
+Hence at least one of $\{\Gamma_3(\frac{1}{2}), \Gamma_3(\frac{3}{2}), \Gamma_3(\frac{5}{2})\}$ is unconditionally transcendental, and by Hermite--Lindemann~\cite{lindemann1882} (with $\zeta(3) > 0$, $\zeta(3) \notin \Q$~\cite{apery1979}), at least one of $\{\frac{\zeta(3)}{\pi^2},\; \Gamma_3(\frac{1}{2})\Gamma_3(\frac{3}{2})^6\Gamma_3(\frac{5}{2})\}$ is unconditionally transcendental.
+\item \emph{Nesterenko rank-$3$ elimination ratios (free of $e, A, \GCat, \zeta(3), L'(-2,\chi)$):}
+\begin{equation}
+\label{eq:gamma3-nesterenko}
+\frac{\Gamma_3(\frac{1}{4})\Gamma_3(\frac{3}{4})G(\frac{1}{2})^{5/4}}{\Gamma_3(\frac{1}{2})^{5/4}G(\frac{1}{4})^{5/4}G(\frac{3}{4})^{3/4}}
+= 2^{1/64}\pi^{-3/64}\Gamma\!\left(\tfrac{1}{4}\right)^{1/4} \notin \overline{\Q(\pi, e^\pi)},
+\end{equation}
+and $\frac{\Gamma_3(\frac{1}{3})\Gamma_3(\frac{2}{3})G(\frac{1}{2})^{104/63}}{\Gamma_3(\frac{1}{2})^{104/63}G(\frac{1}{3})^{7/6}G(\frac{2}{3})^{5/6}} = 2^{1/18}3^{-1/36}\pi^{-1/21}\Gamma(\frac{1}{3})^{1/6} \notin \overline{\Q(\pi, e^{\pi\sqrt{3}})}$ by Nesterenko~\cite{nesterenko1996}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Route~2.3: Exact $A_5$ Klein Belyi Pullback Measures with Zero Degree Blowup; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:klein-belyi-measures}
+Let $\Bico(R) = H(R)^3 / f(R)^5$ be Klein's degree-$60$ icosahedral Belyi map~\cite{louderback-paper10,louderback-paper16} ($j(q) = \Bico(R(q))$ for Rogers--Ramanujan $R(q)$), and let $\phi = \frac{1+\sqrt{5}}{2}$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact $A_5$ $S$-duality invariance and height amplification:} Identically over $\Z[\phi][R]$, $\Bico(\frac{1-\phi R}{\phi+R}) \equiv \Bico(R)$ (so $j(e^{-4\pi^2}) = j(e^{-1}) = \Bico(R(e^{-1}))$ without adjoining $\sqrt{5}$). Moreover $\|H^3\|_1 = 474{,}882{,}360$ ($\ln\|H^3\|_1 < 20$), $\|f^5\|_1 = 302{,}633$, and $\Res_R(H, f) = 5^{50}$, so for every $\beta \in \Qbar$ with $f(\beta) \neq 0$, $[\Q(\alpha_1, \Bico(\beta)) : \Q] \le [\Q(\alpha_1, \beta) : \Q]$ (zero degree blowup) and $h(\Bico(\beta)) \le 60 h(\beta) + 20$.
+\item \emph{Certified effective pullback measures:} For any effective simultaneous measure $\max(|q - \gamma_1|, |j(q) - \gamma_2|) > \exp(-C(q)\Phi_{q,j}(d,h))$~\cite{bdgp1996,barre1997,philippon1998,philippon1999,nesterenko-philippon2001}, every $(\alpha_1, \beta) \in \Qbar^2$ of joint degree $d$ and height $h = \max(1, h(\alpha_1), h(\beta))$ satisfies (at $180$ dps, pole gap $\phi^{-1} - R(e^{-1}) = 5.1445 \times 10^{-4}$):
+\begin{align}
+\max\bigl(|\pi^\pi - \alpha_1|,\; |R(\pi^{-\pi}) - \beta|\bigr) &> \min\Bigl(10^{-3},\; \frac{e^{-C(\pi^{-\pi})\Phi_{\pi^{-\pi},j}(d, 60h+20)}}{2.3522 \times 10^6}\Bigr), \label{eq:belyi-pipi} \\
+\max\bigl(|e^{\pi^2} - \alpha_1|,\; |R(e^{-1}) - \beta|\bigr) &> \min\Bigl(10^{-5},\; \frac{e^{-C(e^{-4\pi^2})\Phi_{e^{-4\pi^2},j}(d, 60h+20)}}{1.6025 \times 10^{21}}\Bigr). \label{eq:belyi-epi2}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Certified $60$-digit $p$-adic elliptic transcendence witnesses on CM curves $E_1$ ($j=1728$) and $E_0$ ($j=0$) (lowest $8$ base-$p$ digits shown; verified exact mod $p^{60}$, \ep{PROVED (computer-assisted)}).}
+\label{tab:padic-elliptic-witnesses}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Curve \& Prime & $\log_{\Ehat,p}(P(p)) \notin \Qbar$ ($\bmod\,p^8$) & $R_{\mathrm{ell},p}(p) \notin \Qbar$ ($\bmod\,p^8$) & $[P(p)]_{\Ehat}^{(\sqrt{1+p})} \notin \Qbar$ ($\bmod\,p^8$) \\
+\midrule
+$E_1$, $p = 5$ & \code{[0, 1, 0, 0, 3, 4, 4, 4]} & \code{[1, 0, 4, 4, 3, 0, 4, 1]} & \code{[0, 1, 3, 0, 4, 1, 1, 1]} \\
+$E_1$, $p = 13$ & \code{[0, 1, 0, 0, 0, 10, 7, 2]} & \code{[1, 0, 12, 12, 11, 12, 6, 2]} & \code{[0, 1, 7, 1, 4, 3, 11, 0]} \\
+$E_1$, $p = 17$ & \code{[0, 1, 0, 0, 0, 3, 10, 13]} & \code{[1, 0, 16, 16, 15, 16, 5, 3]} & \code{[0, 1, 9, 10, 9, 16, 6, 16]} \\
+$E_0$, $p = 7$ & \code{[0, 1, 0, 0, 0, 0, 4, 6]} & \code{[1, 0, 6, 6, 5, 6, 5, 0]} & \code{[0, 1, 4, 2, 1, 3, 2, 6]} \\
+$E_0$, $p = 13$ & \code{[0, 1, 0, 0, 0, 0, 0, 7]} & \code{[1, 0, 12, 12, 11, 12, 11, 12]} & \code{[0, 1, 7, 1, 4, 3, 5, 10]} \\
+$E_0$, $p = 19$ & \code{[0, 1, 0, 0, 0, 0, 0, 5]} & \code{[1, 0, 18, 18, 17, 18, 17, 18]} & \code{[0, 1, 10, 16, 17, 6, 3, 15]} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{theorem}[Route~2.4: Sophomore's Dream $S_\pm$ Non-Holonomic Moment-Escape and Cubic Pad\'e Wall; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:sophomore-pade-wall}
+For Sophomore's Dream $S_+ = \int_0^1 x^{-x}\,dx = \sum_{n \ge 1} n^{-n}$ and $S_- = \int_0^1 x^x\,dx = \sum_{n \ge 1} (-1)^{n-1} n^{-n}$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Non-holonomic moment-escape:} Each integer polynomial $P_n(x) = \sum_{k=0}^n c_k x^k \in \Z[x]$ obeys
+\[
+\int_0^1 P_n(x) x^{-x}\,dx = \sum_{r=1}^\infty \frac{P_n(r)}{r^r} - N_+(P_n),
+\qquad
+N_+(P_n) := \sum_{r=1}^n \sum_{k=r}^n c_k r^{k-r} \in \Z
+\]
+(and identically for $S_-$), mixing $n + 1$ distinct height-$2$ moments.
+\item \emph{$O(n^{-4})$ endpoint singularity wall and cubic Pad\'e explosion \ep{NULL}:} Because $x^{\mp x} = 1 \mp x\ln x + O(x^2\ln^2 x)$ has a logarithmic branch point at $x = 0$, shifted Legendre integrals decay only as $\mp\frac{(-1)^n}{(n-1)n(n+1)(n+2)}$ ($n \le 16$). Exact \code{Fraction} diagonal Pad\'e approximants $[n/n]_{S_\pm}(1)$ ($n = 1..9$) suffer cubic denominator explosion $\ln q_n \asymp 1.37 n^3$ against $O(n\ln n)$ decay, collapsing $\Theta_n^{\mathrm{Pad\acute{e}}}(S_\pm) \asymp \frac{\ln n}{n^2} \to 0$ ($\Theta_+(9) = 0.0660$, $\Theta_-(9) = 0.0667$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exact SSYT box-filtration, Schur/plethysm conservation, and the tensor-subrank threshold}
+
+In Paper~15~\cite{louderback-paper15}, univariate M\"obius-II $G(w) = (\frac{1+w}{1-w})^{\frac{1+w}{1-w}}$ sits at factorial clearing $\delta = 1$ and target transcendence degree $\dtr = 2$ under $\pi^\pi \in \Qbar$. Does replacing Kronecker multi-jet tensors $V_D^{\otimes k}$ by Schur functors $\mathbb{S}_\lambda(V_D)$ ($\Sym^k, \Lambda^k, \mathbb{S}_{(2,1)}, \dots$) or iterated plethysms $\mathbb{S}_\mu(\mathbb{S}_\nu(V_D))$ break the Kronecker barrier?
+
+\begin{theorem}[Exact SSYT Box-Filtration Rank and Schur/Plethysm Tensor Conservation Law; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]
+\label{thm:ssyt-schur-conservation}
+Let $V_D \subset \Q[[w]]$ be any $N$-dimensional $1$D jet-normal space ($\ord_{w=0}(e_i) = i$ for $0 \le i \le N-1$), and let $\Phi_M^{(k)} : V_D^{\otimes k} \to J^M_k := \Q[w_1,\dots,w_k]/(w_1,\dots,w_k)^M$ be the $S_k$-equivariant total-order-$M$ jet map.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact SSYT box-filtration rank:} Under Schur--Weyl duality~\cite{weyl1939,fulton-harris1991}, $\Phi_M^{(k)} = \bigoplus_{\lambda \vdash k} (\Phi_{M,\lambda}^{(k)} \otimes \mathrm{id}_{S^\lambda})$, and for every $k \ge 1$, $\lambda \vdash k$, and $M \ge 1$,
+\begin{equation}
+\label{eq:ssyt-rank}
+\rank_\Q\bigl(\Phi_{M,\lambda}^{(k)}\bigr) = \Bigl|\Bigl\{T \in \SSYT\bigl(\lambda, \{0,\dots,N-1\}\bigr) : \sum_{\square \in \lambda} T(\square) < M\Bigr\}\Bigr|,
+\end{equation}
+verified $42/42$ exact over $\Q$ on both M\"obius-II $(w, L, G)$ and mixed $(E,G)$ $(1, e^{2z}, 6\arcsin z)$ across $\Sym^2, \Lambda^2, \Sym^3, \Lambda^3, \mathbb{S}_{(2,1)}$. For $M \le N$, $\rank_\Q(\Phi_{M,\lambda}^{(k)}) = \dim J^M_{k,\lambda}$ identically (zero hidden syzygies).
+\item \emph{Schur/plethysm conservation \ep{NULL}:} For every Schur functor $\mathbb{S}_\lambda$ and every iterated plethysm $F$ of degree $k$, the representation factor $f^\lambda/k!$ (resp.\ $c_F = \sum m_\lambda(F) f^\lambda/k!$) cancels identically between $\dim F(V_D)$ and $\dim J^M_{k,F}$, and the entire optimal Siegel regime $M^* = D^{(3k+1)/(k+1)} \ll D^3$ lies strictly in $M \ll N$. Hence (\lean{thetaMaxKron\_lt\_one})
+\begin{equation}
+\label{eq:schur-conservation}
+\Delta\sigma = 0,
+\qquad
+\Thmax^{\mathbb{S}_\lambda}(k) = \Thmax^{\mathrm{pleth}}(k) = \Thmax^{\mathrm{Kron}}(k) = \frac{3k+1}{3(k+1)} < 1 \quad (\forall k \ge 1),
+\end{equation}
+while quotienting by the diagonal ideal $I_{\mathrm{diag}}$ collapses $\Thmax^{\mathrm{Kron}}(k)$ identically to $\frac{2}{3}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Tensor-Subrank Threshold, 5D Strip PDEs, and Multi-Constant Coupling Penalty; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:compressed-jet-pde}
+The following exact multi-jet and coupled-PDE barriers govern $\pi^\pi$ and $e + \pi$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact tensor-subrank threshold:} Any subspace $W_D \subset V_D^{\otimes k}$ with $\dim W_D \asymp D^\alpha$ and $\dim \Phi_M^{(k)}(W_D) \asymp M^\beta$ obeys $\Thmax(W_D) = \frac{\alpha+1}{(\beta+\delta)(\dtr+1)}$ ($\delta > 0$) or $\frac{\alpha}{\beta(\dtr+1)}$ ($\delta = 0$). On M\"obius-II ($\delta = 1, \dtr = 2$), crossing $\Theta > 1$ holds if and only if (\lean{tensor\_subrank\_threshold\_mobius})
+\begin{equation}
+\label{eq:subrank-threshold}
+\alpha > 3\beta + 2 \quad \bigl(\text{for } r\text{-variable jets: } \sigma > 3r + 2\bigr),
+\end{equation}
+requiring a genuine non-diagonal multi-jet differential ideal $\Ical \supsetneq I_{\mathrm{diag}}$ with $\Delta\alpha < 3\Delta\beta - 2$.
+\item \emph{Frobenius-integrable 5D Strip-1/Strip-2 PDEs and coupling penalty \ep{NULL}:} Both $Y_1(q,a,b) = a[1+q]b$ (logarithm-free rational PDE: $\partial_a Y_1 = \frac{Y_1((1-q)a+q)}{a((1-q)Y_1+q)}$, $\partial_q Y_1 = \frac{Y_1(Y_1 - a - b)}{q((1-q)Y_1+q)}$) and $Y_2(q,a,b) = a[2+q]b$ satisfy closed Frobenius-integrable PDEs at $\delta = 1$ ($v_3(D_{30}(Y_1)) = 14 = v_3(30!)$). Adjoining $k > 0$ coupled functions/constants sends $(m, \dtr) \mapsto (m+k, \dtr+k)$ and strictly decreases $\Thmax$ whenever $\dtr < m$ (\lean{multiConstant\_coupling\_penalty}):
+\begin{equation}
+\label{eq:coupling-penalty}
+\frac{\partial}{\partial k}\Thmax(m+k, \dtr+k, 1; r) = \frac{\dtr - m}{(r+1)(\dtr + k + 1)^2} < 0.
+\end{equation}
+Across all $14$ coupled 5D PDE LPs on $\{e+\pi, e\pi, e^\pi, \pi^\pi, e^e\}$ anchored by Nesterenko's $\trdeg(\pi, e^\pi) = 2$ floor (and all coupled $S$-dual $(\pi^{-\pi}, e^{-4\pi/\ln\pi})$ $2$-tensors, capped at $\frac{4}{7}$ and $\frac{7}{12}$), $\Thmax \le \frac{8}{9}$ (or $1^-$ $\ln D$-killed; see Table~\ref{tab:ssyt-pde-audit}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Selected exact \code{Fraction} SSYT box-filtration ranks ($42/42$ exact matches over $\Q$) and coupled 5D PDE HiGHS Dinkelbach LP verdicts on $\{e+\pi, e\pi, e^\pi, \pi^\pi, e^e\}$ (\ep{PROVED (computer-assisted)} + \ep{NULL}).}
+\label{tab:ssyt-pde-audit}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+System / Coupled 5D PDE Model & $(N, M)$ or $(m, r, \delta)$ & Functor / $\dtr$ & Target Dim & Exact Rank / $\Thmax$ & Verdict \\
+\midrule
+M\"obius-II $(w,L,G)$, $D=2$ & $(10, 10)$ sub-box & $\Sym^2 / \Lambda^2$ & $30 / 25$ & $\mathbf{30 / 25}$ & Full rank ($=\dim J^M_{2,\lambda}$) \\
+M\"obius-II $(w,L,G)$, $D=2$ & $(10, 14)$ oversat. & $\Sym^2 / \Lambda^2$ & $56 / 49$ & $\mathbf{46 / 39}$ & Exact SSYT eq.~\eqref{eq:ssyt-rank} \\
+Mixed $(E,G)$ poly, $D=2$ & $(10, 15)$ oversat. & $\Sym^2 / \Lambda^2$ & $64 / 56$ & $\mathbf{49 / 41}$ & Exact SSYT eq.~\eqref{eq:ssyt-rank} \\
+M\"obius-II \& Mixed, $D=1$ & $(4, 7)$ oversat. & $\Sym^3 / \Lambda^3 / \mathbb{S}_{(2,1)}$ & $23 / 7 / 27$ & $\mathbf{16 / 4 / 17}$ & Exact SSYT eq.~\eqref{eq:ssyt-rank} \\
+\midrule
+P1: Strip-1 PDE $(q,a,b,Y_1)$ & $(4, 3, 1)$ & $\dtr = 1$ ($e+\pi\in\Qbar$) & --- & $\mathbf{5/8 = 0.6250}$ & \ep{NULL} ($r = 3$ kills) \\
+P2: Strip-2 PDE $(q,a,b,L_a,Y_2)$ & $(5, 3, 1)$ & $\dtr = 2$ (Nesterenko) & --- & $\mathbf{1/2 = 0.5000}$ & \ep{NULL} ($r = 3$ kills) \\
+P4a/b: Fixed-$q=1$ 2-var Surface & $(8, 2, 1)$ & $\dtr = 6 / 3$ & --- & $\mathbf{3/7}$ / $\mathbf{3/4}$ & \ep{NULL} (penalty~\eqref{eq:coupling-penalty}) \\
+P4c/d: 7/8-fn Surface (+ oracle $\ln\pi$) & $(7/8, 2, 1)$ & $\dtr = 2$ (Nesterenko) & --- & $\mathbf{8/9}$ / $\mathbf{1^-}$ & \ep{NULL} ($\ln D$-killed) \\
+P5a/b: 1D $\alpha$-Line $b = \alpha - a$ & $(3/4, 1, 1)$ & $\dtr = 2 / 3$ & --- & $\mathbf{2/3}$ / $\mathbf{5/8}$ & \ep{NULL} (Nesterenko floor) \\
+\bottomrule
+\end{tabular}}
+\end{table}

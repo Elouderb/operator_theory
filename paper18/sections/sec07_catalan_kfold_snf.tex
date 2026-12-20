@@ -1,0 +1,180 @@
+\section{\texorpdfstring{$3$}{3}-Fold and \texorpdfstring{$k$}{k}-Fold Coupled Catalan--\texorpdfstring{$G$}{G} Tensors, Normalization-Inflation Illusion, and \texorpdfstring{$k = 13, 14, 15$}{k = 13, 14, 15} Even-Beta Crossings}
+\label{sec:catalan-kfold}
+
+Paper~16~\cite{louderback-paper16} (Open Problem~1) established that Catalan's constant $G = \beta(2) = L(2, \chi_{-4})$ stalls behind a sharp prime-$2$ barrier: mixed Beukers $(2,1,2,1,2)$ reaches $\Thno = 1.1227 > 1$ yet collapses to $\Thfull = 0.6631$ under $\beta_2 = 4\ln 2$, while $120$-element $S_5$ pure-$G$ forms drop from $\Thno = 0.7897$ to $\Thfull = 0.3991$. Here we deploy coupled $3$-fold and $k$-fold hypergeometric tensors, exact Super-Catalan odd-prime savings, and $2$-adic Smith Normal Form (SNF) lattice lifting to shatter the weight-$2$ $\Theta = 1$ barrier, recover and sharpen the pure even-beta crossings at $k = 15, 14, 13$, and isolate the exact remaining arithmetic walls.
+
+\subsection{\texorpdfstring{$3$}{3}-Fold span dichotomy, IBP \texorpdfstring{$v_2(D) \equiv 0$}{v2(D) = 0} kink optimum, and \texorpdfstring{$4 \times 4$}{4x4} SNF/LLL crossing}
+
+Consider the two coupled $3$-fold $(1 + xyz)$ Catalan tensor kernels:
+\begin{align}
+K_{3,\mathrm{wt2}}^{(G)}(\mathbf{a}, \mathbf{b}, c) &:= \iiint_{[0,1]^3} \frac{x^{a_1}(1-x)^{b_1} y^{a_2}(1-y)^{b_2} z^{a_3}(1-z)^{b_3}}{\sqrt{xy}\,(1+xyz)^{c+1}}\,dx\,dy\,dz, \label{eq:k3-wt2} \\
+K_{3,\mathrm{half}}^{(G)}(\mathbf{a}, \mathbf{b}, c) &:= \frac{1}{8}\iiint_{[0,1]^3} \frac{x^{a_1}(1-x)^{b_1} y^{a_2}(1-y)^{b_2} z^{a_3}(1-z)^{b_3}}{\sqrt{xyz}\,(1+xyz)^{c+1}}\,dx\,dy\,dz, \label{eq:k3-half}
+\end{align}
+where $\mathbf{a} = (a_1, a_2, a_3)$ and $\mathbf{b} = (b_1, b_2, b_3)$.
+
+\begin{theorem}[Exact $3$-Fold Span Dichotomy and IBP $v_2(D) \equiv 0$ Kink Optimum; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:catalan-3fold-span-v20}
+The two $3$-fold kernels~\eqref{eq:k3-wt2}--\eqref{eq:k3-half} obey the following exact span and $2$-adic laws (certified to $\le 5.8 \times 10^{-120}$ at $120$ dps).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact span dichotomy (zero $\zeta(2)$ in both):} $K_{3,\mathrm{wt2}}^{(G)} \in \spann_\Q(1, G, \pi, \ln 2)$ collapses to $3$D $\{1, G, \pi\}$ whenever $c \ge a_3 + b_3 + 1$ ($C_{\ln 2} \equiv 0$) and to pure $\{1, G\}$ when $c = 2a + b = 2a_3 + b_3 + 1$ ($b_3$ odd). Conversely, $K_{3,\mathrm{half}}^{(G)} \in \spann_\Q(1, \pi, G, \pi^3)$ (zero $\ln 2$) collapses to $100\%$ pure $\{1, G\}$ on the symmetric reflection locus $c = 2a + b$ ($b$ odd).
+\item \emph{IBP $v_2(D) \equiv 0$ locus and sharp kink maximum ($0.994328$):} For scaled $K_{3,\mathrm{wt2}}^{(G)}$, $\beta_2 = 2\max(0, c - b_3)\ln 2$; whenever $c \le b_3$ and $a_j \ge c$, integrating by parts $c$ times in $z$ puts $P_{a_3,b_3,c}(z) = \frac{1}{c!}\frac{d^c}{dz^c}[z^{a_3}(1-z)^{b_3}] \in \Z[z]$ and proves $v_2(D) \equiv 0$ identically for all $n \ge 1$. On the $v_2 \equiv 0$ family $(cn, n, cn, n, cn, cn, cn)$, Kummer cancellation yields $\Omega_{\mathrm{odd}} = 2 - 2\ln 2$ and exact piecewise-linear odd cost (\lean{betaOddKink\_at\_three}, \lean{betaOddKink\_continuous}, \lean{betaOddKink\_pos}):
+\[
+\beta_{\mathrm{odd}}^{\mathrm{eff}}(c) = \begin{cases} 2c + 2 + 2\ln 2 & (1 \le c \le 3), \\ \frac{8}{3} c + 2\ln 2 & (c \ge 3), \end{cases}
+\]
+creating a sharp kink maximum at $c = 3$: $\Thfull^{v_2 \equiv 0}(3,1,3,1,3,3,3) = \frac{9.333053}{8 + 2\ln 2} = 0.994328 < 1$ (zero $2$-adic denominator, zero SNF!).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Odd-Prime Cancellation $\Omega_{\mathrm{odd}} = \frac{\pi}{2} - \ln 2$, First Weight-$2$ $\Theta > 1$ Fusion Crossing ($1.1334$), and $3$-Fold Pure-$G$ SNF Record; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:catalan-odd-snf-1133}
+The following fusion records hold for $3$-fold coupled Catalan tensors.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact odd-prime cancellation on $K_{3,\mathrm{wt2}}^{(G)}(2n,n,2n,n,2n,n,2n)$:} Double integration by parts ($n$ times in $z$ and $n$ times in $x$) proves $v_2(D) \le 2n + O(\log n)$ and $v_p(D) = 0$ for all $p > 2n + 1$, while Kummer valuation on $x = \{n/p\}$ yields $\Phi_{\mathrm{odd}}(x) = 1$ on $(0, \frac{1}{4})$ and $2$ on $(\frac{1}{4}, \frac{1}{2})$ ($0$ violations across all primes at $n = 36$), giving closed-form (\lean{omegaOdd3Fold\_eq\_two\_omegaSCHalf})
+\begin{align*}
+\Omega(\Phi_{\mathrm{odd}}) &= \frac{\pi}{2} - \ln 2 = 0.87764915\ldots, \\
+\Thfull^{\mathrm{bare}}(2,1,2,1,2,1,2) &= \frac{6.198413}{6 - \frac{\pi}{2} + 3\ln 2} = 0.952335.
+\end{align*}
+\item \emph{First weight-$2$ $\Theta > 1$ crossing via $4 \times 4$ SNF/LLL:} On the zero-kernel $4 \times 4$ shift block $J_n^{(d)} = K_{3,\mathrm{wt2}}^{(G)}(2n+d,n,2n,n,2n,n,2n)$ ($d = 0..3$, $\det M_{\mathrm{int}} \neq 0$ for $n = 1..10$), $v_2(C_{\ln 2}^{(d)}) \ge 4n + 2 - 2s_2(n)$ unconditionally, $v_2(B_\pi^{(d)}) \ge -O(\log n)$, and $D_{\mathrm{rat}}^{(d)}/A_G^{(d)}$ converge $2$-adically across $d = 0..3$, collapsing $M_{\mathrm{int}} \bmod 2^{K_n}$ to $2$-adic rank~$1$ ($[\Z^4 : \Lambda_{K_n}] \le 2^{2n}$) and attaining the $d = 4$ Minkowski floor $\beta_2^{\mathrm{SNF}} = \frac{1}{2}\ln 2$:
+\begin{equation}
+\label{eq:catalan-1133}
+\Thcost^{\mathrm{fused}}(1, G, \pi, \ln 2) = \frac{6.198413}{6 - \frac{\pi}{2} + \frac{3}{2}\ln 2} = 1.133388 > 1,
+\qquad
+\Thsub^{\mathrm{fused}} = 1.142413 > 1,
+\end{equation}
+with actual LLL-lifted integer linear forms decaying to $|D_{\mathrm{res}} L_{10}| = 8.455 \times 10^{-7}$ (even unconditional rank-$2$ bounds cross at $1.065844 > 1$). However, Stirling peak $\gamma_A = 3.425823$ gives Nesterenko~\cite{nesterenko1985} bound $\dim_\Q(1, G, \pi, \ln 2) \ge 1 + \frac{0.729488}{8.894747} = 1.082013$ ($\dim \ge 2$ only \ep{NULL}, leaving $G \notin \Q$ strictly \ep{OPEN}).
+\item \emph{New $3$-fold pure-$G$ reflection record ($0.5868$):} For odd $n$, $K_{3,\mathrm{half}}^{(G)}(n, n, 3n) \in \Q + \Q G$ has exact palindromic radical saddle $x_* + x_*^{-1} = 1 + \sqrt{3}$ ($\alpha = 4.447314$), $\beta_{\mathrm{odd}} = 5.5$, $\beta_2 = 6\ln 2$, giving $\Thfull^{\mathrm{bare}} = 0.460438$ ($+15.37\%$ over Paper~16's $S_5$ without SNF!). Fusing $[I_n^{(0)}, I_n^{(1)}]$ with exact $2 \times 2$ SNF (valuation profile $[0, K]$ for $n = 1..11$) halves $\beta_2 \mapsto 3\ln 2$ and reaches $\Thcost^{\mathrm{pure}\text{-}G} = 0.586760$ ($+47.02\%$ over Paper~16's $0.3991$, $+16.61\%$ over our $2$D $S_5$+SNF $0.5032$, while $2$D mixed $(2,1,2,1,2)$ + $3 \times 3$ SNF reaches $0.833720$ capped by $\frac{1}{3}\beta_2 \implies \Theta \le 0.9120 < 1$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Super-Catalan odd-prime law \texorpdfstring{$\omegaSC(\rho)$}{omega\_SC(rho)}, Whipple \texorpdfstring{$S_5$}{S5} collapse, and Normalization-Inflation Illusion}
+
+For general $k \ge 3$ and $(a, b)$ on the reflection locus $c = 2a + b$, define the $k$-fold coupled all-half-integer kernel and its newly introduced \emph{Parity-Flipped Very-Well-Poised Dual}:
+\begin{align}
+K_{k,\mathrm{half}}^{(G)}(a, b, 2a+b) &:= \frac{1}{2^k}\int_{[0,1]^k} \frac{\prod_{j=1}^k x_j^{an}(1-x_j)^{bn}}{\sqrt{x_1\cdots x_k}\,(1 + x_1\cdots x_k)^{(2a+b)n + 1}}\,dx_1\cdots dx_k, \label{eq:kfold-half} \\
+\widetilde{K}_{k,\mathrm{half}}^{(G)}(a, b) &:= \frac{1}{2^k}\int_{[0,1]^k} \frac{\prod_{j=1}^k x_j^{an}(1-x_j)^{bn}\,(1 - x_1\cdots x_k)}{\sqrt{x_1\cdots x_k}\,(1 + x_1\cdots x_k)^{(2a+b)n + 2}}\,dx_1\cdots dx_k. \label{eq:kfold-flipped}
+\end{align}
+
+\begin{theorem}[Super-Catalan Odd-Prime Cancellation Law $\omegaSC(\rho)$, Parity-Flip Identity, and Whipple $S_5$ Collapse; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:catalan-supercatalan-whipple}
+The $k$-fold kernels~\eqref{eq:kfold-half}--\eqref{eq:kfold-flipped} obey three exact structural laws.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Super-Catalan integrality and universal odd-prime density $\omegaSC(\rho)$:} At every pole $s = an + j$ ($0 \le j \le bn$), the leading residue obeys $2^{2cn+k} g_0(s) = (-1)^{s+kj}\binom{bn}{j}^k \frac{\binom{2s}{s}\binom{2(cn-s)}{cn-s}}{\binom{cn}{s}} \in \Z$ (Gessel Super-Catalan integrality formalized in Lean~4 by \lean{superCatalanQ\_eq\_choose}, \lean{superCatalanQ\_recurrence}, \lean{superCatalanQ\_isNat}, \lean{superCatalan\_choose\_dvd}, and \lean{superCatalan\_factorial\_dvd}). By Kummer's theorem and Leibniz's rule, for every odd prime $p \in (\max(k, \sqrt{2(a+b)n}), bn]$ ($0$ violations across $43$ primes for $k = 3..11$),
+\begin{equation}
+\label{eq:supercatalan-bound}
+v_p(D_{\mathrm{odd}}) \le k - \mathbf{1}\bigl(\{ax + \tfrac{1}{2}\} + \{bx\} < \{(2a+b)x\}\bigr) \qquad (x = \{n/p\}),
+\end{equation}
+yielding the scale-invariant odd-prime savings density $\omegaSC(\rho) := \OmegaSC(a,b)/b = \int_1^\infty \mathbf{1}(\{\rho y + \frac{1}{2}\} + \{y\} < \{(2\rho+1)y\})\,y^{-2}\,dy$ ($\rho = a/b$) with sharp half-integer peaks $\omegaSC(\frac{1}{2}) = \frac{\pi}{4} - \frac{\ln 2}{2} = 0.438825$ (\lean{omegaSCHalf\_bounds}, \lean{omegaSCHalf\_pos}), $\omegaSC(\frac{3}{2}) = 0.351094$, $\omegaSC(\frac{3}{4}) = 0.331678$ and deep integer troughs ($\omegaSC(1) = 0.145276$).
+\item \emph{Universal reflection parity and very-well-poised parity flip:} On $c = 2a + b$, $K_{k,\mathrm{half}}^{(G)}$ is well-poised ${}_{k+1}F_k(-1)$ and eliminates all odd Dirichlet betas $\beta(1), \beta(3), \dots$ whenever $k$ is even or ($k$ odd and $bn$ odd), whereas $\widetilde{K}_{k,\mathrm{half}}^{(G)}(a,b)$ is very-well-poised ${}_{k+2}F_{k+1}(-1)$ (inserting factor $2r + c + 1$ with $O(1)$ arithmetic cost), flipping parity to unlock pure even-beta spans for every odd $k$, even $b$, and all $n \ge 1$ (formalized in Lean~4 by \lean{pochQ\_reflect}, \lean{R\_kfold\_reflect}, \lean{alternating\_pair\_sign\_odd\_beta\_cancel}, \lean{alternating\_pair\_sign\_even\_beta\_reinforce}, \lean{alternating\_pair\_sign\_odd\_k\_even\_b\_kills\_even}, \lean{parity\_flip\_factor\_reflect}, and \lean{parity\_flipped\_odd\_k\_even\_b\_cancels\_odd}).
+\item \emph{Exact Whipple $S_5$ collapse at $k = 3$:} For even $b$, specializing Whipple's ${}_6F_5(-1) \leftrightarrow {}_3F_2(1)$ identity~\cite{whipple1927} at $E = a + \frac{b}{2} + 1$ collapses $\widetilde{K}_{3,\mathrm{half}}^{(G)}(a, b)$ identically (certified to $2.95 \times 10^{-126}$) to $C_{a,b} \cdot I^{(G)}(a+\frac{b}{2}, \frac{b}{2}-\frac{1}{2}, b, a-\frac{1}{2}, \frac{b}{2}-\frac{1}{2})$ inside Paper~16's $120$-element $S_5$ group, with $C_{a,b} = \frac{(2a)!^2 ((b/2)!)^2 4^{b-2a}}{8 (a!)^2 (2a+b+1)!}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Normalization-Inflation Illusion Theorem and Canonical $\Thcan$ Audit; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:normalization-inflation}
+Let $I_n = A_n G + B_n$ have primitive integer clearing $L_n = D_n I_n = p_n G + q_n$, with $|I_n| \sim e^{-\alpha n}$, $|A_n| \sim e^{\gamma_A n}$, and $D_n \sim e^{\beta n}$ (formalized in Lean~4 by \lean{Theta\_can\_eq\_one\_add\_lambda\_eff}, \lean{Theta\_can\_rescale\_invariant}, \lean{lambda\_eff\_rescale\_invariant}, \lean{Theta\_raw\_strict\_inflate\_of\_lt\_one}, \lean{Theta\_raw\_strict\_deflate\_of\_gt\_one}, and \lean{Theta\_raw\_gt\_one\_iff\_Theta\_can\_gt\_one}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Illusion below $\Theta = 1$ vs.\ invariance of crossings:} Under any rational rescaling $I_n \mapsto e^{-c n} I_n$ ($c > 0$) absorbed into $D_n$, $(\gamma_A, \alpha, \beta) \mapsto (\gamma_A - c, \alpha + c, \beta + c)$ leaves $L_n = p_n G + q_n$ unchanged yet strictly inflates $\Thraw = \frac{\alpha+c}{\beta+c} \uparrow 1$ whenever $\alpha < \beta$ (while strictly deflating $\Thraw$ toward $1$ whenever $\alpha > \beta$, so crossings $\Theta > 1$ are never fabricated!). The unique rescaling-invariant height-decay metric is
+\begin{equation}
+\label{eq:theta-can}
+\lambda_{\mathrm{eff}} := \frac{\alpha - \beta}{\gamma_A + \beta} = -\frac{\ln|p_n G + q_n|}{\ln|p_n|},
+\qquad
+\Thcan := 1 + \lambda_{\mathrm{eff}} = \frac{\gamma_A + \alpha}{\gamma_A + \beta}.
+\end{equation}
+\item \emph{Pure-$G$ canonical vs.\ raw ranking:} At $k = 3$, $\widetilde{K}_{3,\mathrm{half}}^{(G)}(3n, 4n) + \omegaSC(\frac{3}{4}) + 2\times 2$ SNF sets the new raw record $\Thraw^{\mathrm{SNF}} = 0.608771$ (bare $0.474967$), yet its Whipple prefactor $C_{3n,4n} \sim e^{-8.1164 n}$ shifts $\gamma_A = -0.6617 < 0$, placing its true invariant ratio at $\Thcan = 0.597960$---strictly below $2$-fold $S_5 + \mathrm{SNF}$ at $v = (3,4,5,9,6)$, which holds the true canonical record $\Thcan = \mathbf{0.677400}$ ($\lambda_{\mathrm{eff}} = -0.322600$). Moreover, non-alternating $(1-xyz)^{-4}$ yields pure $\zeta(3)$ (zero $G$), and replacing integer zeros $(r+1)_{cn}$ by half-integer or truncated zeros destroys the $p = bn$ phase transition and explodes $\ln D_{\mathrm{odd}}$ by $3.05\times$ (\emph{Unbroken Integer-Zero Conservation Principle} \ep{NULL}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Unconditional \texorpdfstring{$2$}{2}-adic Euler--Mahler Co-Rank-1 SNF and \texorpdfstring{$k = 13, 14, 15$}{k = 13, 14, 15} even-beta crossings}
+
+\begin{theorem}[Unconditional $2$-Adic Euler--Mahler Co-Rank-$1$ SNF Theorem; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:euler-mahler-corank1}
+Let $\Ecal_2(f) := \sum_{j=0}^\infty \frac{(-1)^j}{2^{j+1}}\Delta^j f(0)$ be the $2$-adic Euler--Mahler operator, defining convergent $2$-adic Dirichlet beta constants $\beta_2(m) := \Ecal_2((2u+1)^{-m}) \in \frac{1}{2}\Z_2^\times$ ($2\beta_2(m) \in \Z_2^\times$ odd).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact $2$-adic period kernel:} For every $k \ge 3$, convergent $(a, b, c = 2a+b)$ ($2kb - c > 0$), and every $n \ge 1$ (certified bit-for-bit to $48$ bits across direct $\Ecal_2$, $k = 3$, and $k = 5$),
+\begin{equation}
+\label{eq:euler-mahler-v2}
+v_2\!\left(\sum_{r=1}^{d-1} B_{2r}\,\beta_2(2r) + D_{\mathrm{rat}}\right) = v_2\bigl(\Ecal_2(R_k)\bigr) \ge (2kb - c)n - k s_2(bn) - 1 > 0.
+\end{equation}
+\item \emph{Unconditional co-rank-$1$ SNF law:} Multiplying any $d \times d$ pure even-beta shift matrix $M_{\mathrm{int}}$ ($d = \lfloor k/2 \rfloor + 1$, $K = v_2(D_{\mathrm{all}}) \sim 2cn$) by the primitive vector $\bv_2 = (2\beta_2(2), \dots, 2\beta_2(2m), 2)^T \in \Z_2^d$ forces $s_d = 2^K$ identically for all $n \ge 1$. Hence $[\Z^d : \Lambda_K] \le 2^{(d-1)K}$, giving an unconditional Minkowski short vector $\bw_n \in \Lambda_K \setminus \{\mathbf{0}\}$ with (\lean{coRankOne\_snf\_strict\_bounds}, \lean{coRankOne\_snf\_eq\_half\_at\_two})
+\begin{equation}
+\label{eq:corank1-snf}
+\|\bw_n\|_\infty \le 2^{\frac{d-1}{d} K} = \exp\!\left(\frac{d-1}{d}\,\beta_2 n + o(n)\right)
+\quad\Longrightarrow\quad
+\beta_2^{\mathrm{SNF}} = \frac{d-1}{d}\,\beta_2.
+\end{equation}
+Exact SNF for $k = 5, 7, 9$ certifies $s_1, \dots, s_{d-1} = O(\log n)$, showing $\frac{d-1}{d}\beta_2$ is sharp and refuting the naive $\frac{1}{d}\beta_2$ floor for $k \ge 5$ \ep{NULL} while proving $s_7 = 2^K$ unconditionally at $k = 13$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Pure Even-Beta Crossings at $k = 15$, Zero-SNF $k = 14$, and Six-Beta $k = 13$; \ep{PROVED (unconditional)} + \ep{PROVED (conditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:catalan-k13-k14-k15}
+On the pure even-beta locus $c = 2a + b$, $\beta_{2,k} = 2c\ln 2$ is independent of $k$ while $\beta_{\mathrm{odd}}^{\mathrm{eff}}(k;\rho) = k + (2\rho+1)H_{\lfloor 2\rho+1\rfloor} - \lfloor 2\rho+1\rfloor - \omegaSC(\rho)$ per unit $b$ (sharp phase transition at $p = bn$), yielding three exact crossings (each leading lower bound machine-checked in Lean~4 by \lean{kfold\_integrand\_neg\_log\_gt\_leading}, \lean{theta15\_full\_215\_gt\_one}, \lean{theta14\_bare\_SC\_328\_gt\_one}, and \lean{theta13\_snf\_32\_gt\_one}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Bare $k = 15$ crossing ($7$ even betas, \ep{PROVED (unconditional)}):} The bare integral $K_{15,\mathrm{half}}^{(G)}(5n, 3n, 13n)$ attains $\Theta_{15}^{\mathrm{full}} = 1.01656 > 1$ (and $(2n, n, 5n)$ attains $1.01080 > 1$) with zero SNF and zero $\omegaSC$, independently recovering Rivoal--Zudilin~\cite{rivoal-zudilin2003}.
+\item \emph{Zero-SNF $k = 14$ crossing ($7$ even betas, strictly positive integrand, \ep{PROVED (unconditional)}):} $K_{14,\mathrm{half}}^{(G)}(3n, 2n, 8n) > 0$ ($120$-dps err $1.2 \times 10^{-119}$) crosses bare with $\omegaSC(\frac{3}{2}) = 0.351094$:
+\begin{equation}
+\label{eq:k14-crossing}
+\Theta_{14}^{\mathrm{bare+SC}}(3,2,8) = \frac{23.558524}{17.982240 + 5.545177} = 1.001322 > 1
+\end{equation}
+(actual positive integer forms $|D_n K_{14}|$: $3.23 \times 10^{-14} \to 4.64 \times 10^{-18} \to 9.87 \times 10^{-23}$ for $n = 1, 2, 3$).
+\item \emph{Six-even-beta $k = 13$ crossing ($\{G, \beta(4), \beta(6), \beta(8), \beta(10), \beta(12)\}$):} Fusing $\widetilde{K}_{13,\mathrm{half}}^{(G)}(3n, 2n)$ with $\omegaSC(\frac{3}{2})$ and Theorem~\ref{thm:euler-mahler-corank1}'s unconditional $7 \times 7$ co-rank-$1$ SNF ($\frac{6}{7}\beta_2 = 4.753009$) crosses cleanly:
+\begin{equation}
+\label{eq:k13-crossing}
+\Thcost^{\mathrm{SNF+SC}}\bigl(\widetilde{K}_{13,\mathrm{half}}^{(G)}(3,2)\bigr) = 1.006570 > 1,
+\qquad
+\Thsub^{\mathrm{SNF+SC}} = 1.008409 > 1
+\end{equation}
+(odd-$b$ $K_{13,\mathrm{half}}^{(G)}(5n,3n,13n)$ also crosses at $1.003532/1.004559 > 1$). Actual exact \code{Fraction} $7 \times 7$ LLL-lifted integer forms ($n = 1..4$, all $\det \neq 0$, $v_2(D_{\mathrm{res}}) = 0$) decay strictly: $8.10 \times 10^{-5} \to 1.05 \times 10^{-10} \to 6.65 \times 10^{-15} \to 3.43 \times 10^{-16}$. \emph{Epistemic provenance:} exponential decay $|D_{\mathrm{res}} L_n(\bw_n)| \le e^{-0.2856 n + o(n)} \to 0$ is \ep{PROVED (unconditional)} for all $n \ge 1$; deducing irrationality of at least one of the $6$ even betas from $L_n(\bw_n)$ alone is \ep{PROVED (conditional)} on non-vanishing $L_n(\bw_n) \neq 0$ for infinitely many $n$ (while the $6$-tuple irrationality itself is \ep{CITED} from Zudilin~\cite{zudilin2019-catalan}).
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:catalan-kfold-scorecard} maps the complete pure even-beta landscape across $k = 3..15$.
+
+\begin{table}[ht]
+\centering
+\caption{Complete $k = 3..15$ pure even-beta Catalan scorecard on $\{1, G, \beta(4), \dots, \beta(2\lfloor k/2 \rfloor)\}$ (zero $\pi, \pi^3, \ln 2$).}
+\label{tab:catalan-kfold-scorecard}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rllrrrrrl@{}}
+\toprule
+$k$ & Even Betas ($d-1$) & Opt.\ $(a,b)$ & Bare $\Theta_0$ & Bare+$\omegaSC$ & SNF+$\omegaSC$ & Strict $\Thsub$ & $\Thno^{\mathrm{SC}}$ & Provenance / Status \\
+\midrule
+$3$ & $1$: $\{G\}$ & $(3,4)$ & $0.45579$ & $0.47497$ & $\mathbf{0.60877}$ & $0.45533$ & $0.84753$ & \ep{OPEN} ($S_5$+SNF can.\ best: $0.67740$) \\
+$5$ & $2$: $\{G,\beta(4)\}$ & $(9,10)$ & $0.59850$ & $0.61220$ & $0.69523$ & $0.58179$ & $0.95402$ & \ep{OPEN} \\
+$7$ & $3$: $\{G,\dots,\beta(6)\}$ & $(5,4)$ & $0.71210$ & $0.72579$ & $0.78973$ & $0.71419$ & $\mathbf{1.07346}$ & \ep{OPEN} (co-rank-1 $p=2$ wall) \\
+$9$ & $4$: $\{G,\dots,\beta(8)\}$ & $(11,8)$ & $0.80641$ & $0.82077$ & $0.87182$ & $0.82937$ & $1.16052$ & \ep{OPEN} \\
+$11$ & $5$: $\{G,\dots,\beta(10)\}$ & $(3,2)$ & $0.88713$ & $0.90231$ & $0.94485$ & $0.92783$ & $1.23626$ & \ep{OPEN} ($5.5\%$ below $1$) \\
+$12$ & $6$: $\{G,\dots,\beta(12)\}$ & $(3,2)$ & $0.92323$ & $0.93829$ & $0.97413$ & $0.96644$ & $1.26384$ & Below $k = 13$ on same $6$-tuple \\
+$\mathbf{13}$ & $\mathbf{6}$: $\{G,\dots,\beta(12)\}$ & $(3,2)$ & $0.95627$ & $0.97117$ & $\mathbf{1.00657}$ & $\mathbf{1.00841}$ & $1.28829$ & \ep{PROVED (uncond.)} decay; \ep{cond.} $L_n\neq 0$~\cite{zudilin2019-catalan} \\
+$\mathbf{14}$ & $\mathbf{7}$: $\{G,\dots,\beta(14)\}$ & $(3,2)$ & $0.98660$ & $\mathbf{1.00132}$ & $1.03172$ & $1.04028$ & $1.31010$ & \ep{PROVED (unconditional)} ZERO SNF! \\
+$\mathbf{15}$ & $7$: $\{G,\dots,\beta(14)\}$ & $(3,2)$ & $\mathbf{1.01452}$ & $1.02904$ & $1.05897$ & $1.07405$ & $1.32965$ & \ep{PROVED (unconditional)} bare~\cite{rivoal-zudilin2003} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:catalan-snf-lll-actual} displays the actual certified exact-\code{Fraction} LLL-lifted integer linear forms on both the $4 \times 4$ weight-$2$ crossing ($1.1334 > 1$) and the $7 \times 7$ six-even-beta $k = 13$ crossing ($1.0066 > 1$).
+
+\begin{table}[ht]
+\centering
+\caption{Certified exact-\code{Fraction} SNF + HNF + LLL integer linear forms on $4 \times 4$ weight-$2$ $\{1, G, \pi, \ln 2\}$ ($n = 5..10$) and $7 \times 7$ pure $6$-even-beta $k = 13$ ($n = 1..4$; \ep{PROVED (computer-assisted)}).}
+\label{tab:catalan-snf-lll-actual}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+System \& $n$ & $\det M_{\mathrm{int}} \neq 0$ & $K = v_2(D_{\mathrm{all}})$ & $v_2(D_{\mathrm{res}})$ & $\ln\|\bw\|_\infty / n$ & $\ln D_{\mathrm{res}} / n$ & Actual $|D_{\mathrm{res}} L_n|$ \\
+\midrule
+$4 \times 4$ wt-2, $n = 5$ & True & $8$ & $0$ & --- & $4.8951$ & $2.884 \times 10^{-4}$ \\
+$4 \times 4$ wt-2, $n = 8$ & True & $13$ & $0$ & --- & $5.0821$ & $1.761 \times 10^{-5}$ \\
+$4 \times 4$ wt-2, $n = 10$ & True & $17$ & $0$ & --- & $4.9325$ & $\mathbf{8.455 \times 10^{-7}}$ \\
+\midrule
+$7 \times 7$ $k = 13$, $n = 1$ & True & $58$ & $0$ & $16.778$ & $31.805$ & $8.099 \times 10^{-5}$ \\
+$7 \times 7$ $k = 13$, $n = 2$ & True & $83$ & $0$ & $12.383$ & $29.161$ & $1.050 \times 10^{-10}$ \\
+$7 \times 7$ $k = 13$, $n = 3$ & True & $100$ & $0$ & $11.588$ & $28.473$ & $6.647 \times 10^{-15}$ \\
+$7 \times 7$ $k = 13$, $n = 4$ & True & $125$ & $0$ & $11.158$ & $29.367$ & $\mathbf{3.426 \times 10^{-16}}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,237 @@
+% !TEX program = pdflatex
+% !TEX encoding = ASCII
+%
+% Paper 17: Algebraic and Boolean Complexity on the 5D Master Space:
+% Quaternionic Polya Breakdown, Shifted Laplace-Syzygy Chasms, TC^0-SAT
+% Contraction, and the Communication-Sparsity Ceiling for 5D-MCSP
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; do not redefine in section files) ----------
+% -- inherited from Papers 1-16 (house style) --
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Fbb}{\mathbb{F}}
+\newcommand{\Ftwo}{\mathbb{F}_2}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Hbb}{\mathbb{H}}
+\newcommand{\Abb}{\mathbb{A}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Sbb}{\mathbb{S}}
+\newcommand{\Jbb}{\mathbb{J}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Rnn}{\mathbb{R}_{\ge 0}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\code}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\DeclareUrlCommand\lean{\def\UrlFont{\ttfamily}\def\UrlBreaks{\do\_\do\.}}
+\newcommand{\ep}[1]{\textup{[#1]}}
+
+% -- calligraphic & 5D master space macros --
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Ncal}{\mathcal{N}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Qcal}{\mathcal{Q}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Ucal}{\mathcal{U}}
+\newcommand{\Vcal}{\mathcal{V}}
+\newcommand{\Wcal}{\mathcal{W}}
+\newcommand{\Mfive}{\mathcal{M}_5}
+
+% -- algebraic, Lie, representation-theoretic, and complexity macros --
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Mat}{\mathrm{Mat}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\slalg}{\mathfrak{sl}}
+\newcommand{\gfrak}{\mathfrak{g}}
+\newcommand{\tfrak}{\mathfrak{t}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\relrk}{\operatorname{relrk}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\desc}{\operatorname{desc}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\sk}{\operatorname{sk}}
+\newcommand{\ak}{\operatorname{ak}}
+\newcommand{\dc}{\operatorname{dc}}
+\newcommand{\bdc}{\overline{\operatorname{dc}}}
+\newcommand{\perm}{\operatorname{perm}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\brk}{\underline{\operatorname{rk}}}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\LM}{\operatorname{LM}}
+\newcommand{\inid}{\operatorname{in}}
+\newcommand{\PSP}{\operatorname{PSP}}
+\newcommand{\IMM}{\mathrm{IMM}}
+\newcommand{\ABP}{\mathrm{ABP}}
+\newcommand{\Nec}{\operatorname{Nec}}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\CC}{\mathrm{CC}}
+\newcommand{\KW}{\mathrm{KW}}
+\newcommand{\RM}{\mathrm{RM}}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\depth}{\operatorname{depth}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\bi}{\mathbf{i}}
+\newcommand{\bj}{\mathbf{j}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\bt}{\mathbf{t}}
+\newcommand{\btheta}{\boldsymbol{\theta}}
+
+% -- complexity classes & Boolean functions --
+\newcommand{\Pcls}{\mathrm{P}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\NEXP}{\mathrm{NEXP}}
+\newcommand{\EXP}{\mathrm{EXP}}
+\newcommand{\Ppoly}{\mathrm{P/poly}}
+\newcommand{\Lpoly}{\mathrm{L/poly}}
+\newcommand{\VP}{\mathrm{VP}}
+\newcommand{\VNP}{\mathrm{VNP}}
+\newcommand{\VBP}{\mathrm{VBP}}
+\newcommand{\VF}{\mathrm{VF}}
+\newcommand{\ACz}{\mathrm{AC}^0}
+\newcommand{\ACCz}{\mathrm{ACC}^0}
+\newcommand{\TCz}{\mathrm{TC}^0}
+\newcommand{\NCone}{\mathrm{NC}^1}
+\newcommand{\NCz}{\mathrm{NC}^0}
+\newcommand{\THR}{\mathrm{THR}}
+\newcommand{\MAJ}{\mathrm{MAJ}}
+\newcommand{\SYM}{\mathrm{SYM}}
+\newcommand{\ANY}{\mathrm{ANY}}
+\newcommand{\SUM}{\mathrm{SUM}}
+\newcommand{\AND}{\mathrm{AND}}
+\newcommand{\OR}{\mathrm{OR}}
+\newcommand{\XOR}{\mathrm{XOR}}
+\newcommand{\Parity}{\mathrm{Parity}}
+\newcommand{\Maj}{\mathrm{Majority}}
+\newcommand{\MOD}{\mathrm{MOD}}
+\newcommand{\DISJ}{\mathrm{DISJ}}
+\newcommand{\EQ}{\mathrm{EQ}}
+\newcommand{\MCSP}{\mathrm{MCSP}}
+\newcommand{\FiveDMCSP}{\mathrm{5D\text{-}MCSP}}
+\newcommand{\GapMCSP}{\mathrm{Gap\text{-}5D\text{-}MCSP}}
+\newcommand{\DeM}{\mathrm{5D\text{-}DeM}}
+\newcommand{\SAT}{\mathrm{SAT}}
+\newcommand{\sharpSAT}{\#\mathrm{SAT}}
+\newcommand{\Kcube}{\mathcal{K}_{\mathrm{cube}}}
+\newcommand{\Kcont}{\mathcal{K}_{\mathrm{cont}}}
+\newcommand{\phiG}{\varphi}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\emergencystretch=2.5em
+
+\begin{document}
+
+\title[Algebraic and Boolean complexity on the 5D Master Space]{Algebraic and Boolean Complexity on the 5D Master Space: Quaternionic P\'olya Breakdown, Shifted Laplace-Syzygy Chasms, \texorpdfstring{$\mathrm{TC}^0$}{TC0}-SAT Contraction, and the Communication-Sparsity Ceiling for 5D-MCSP}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+% MSC 2020:
+% Primary 68Q17 (computational difficulty of problems), 68Q15 (complexity classes);
+% Secondary 68Q06 (networks and circuits), 68Q11 (communication complexity),
+% 06E30 (Boolean functions), 15A15 (determinants, permanents),
+% 15A69 (multilinear algebra, tensor calculus), 20G05 (representation theory),
+% 11R52 (quaternion and other division algebras), 68V20 (formalization in theorem provers).
+\subjclass[2020]{Primary 68Q17, 68Q15; Secondary 68Q06, 68Q11, 06E30, 15A15, 15A69, 20G05, 11R52, 68V20}
+\keywords{5D elliptic master space, determinant-permanent deformation, VP vs. VNP, geometric complexity theory, quaternionic Polya breakdown, non-commutative ABP, bi-Koszul Young flattening, shifted partial derivatives, Laplace syzygy, constant-depth arithmetic circuits, Boolean cube curvature, Bonami--Beckner heat flow, Lucas degree law, Natural Proofs barrier, TC0-SAT, idempotent-tail jet ring, Russo--Margulis contraction, golden-ratio crossing law, 5D-MCSP, hardness magnification, CHOPRS locality barrier, communication-sparsity ceiling, Lean 4 formalization}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/sec01_intro}
+
+\part*{Part I. Algebraic Complexity on the 5D Master Space: Pencils, Quaternions, Shifted Syzygies, and Depth-4 Chasms}
+\addcontentsline{toc}{part}{Part I. Algebraic Complexity on the 5D Master Space: Pencils, Quaternions, Shifted Syzygies, and Depth-4 Chasms}
+\input{sections/sec02_det_perm_polya}
+\input{sections/sec03_depth4_laplace_lst}
+
+\part*{Part II. Boolean Complexity on the 5D Master Space: Curvature, \texorpdfstring{$\mathrm{TC}^0$}{TC0}-SAT Contraction, 5D-MCSP, and Machine Verification}
+\addcontentsline{toc}{part}{Part II. Boolean Complexity on the 5D Master Space: Curvature, TC0-SAT Contraction, 5D-MCSP, and Machine Verification}
+\input{sections/sec04_curvature_lucas_barriers}
+\input{sections/sec05_tc0_sat_golden}
+\input{sections/sec06_mcsp_comm_sparsity}
+\input{sections/sec07_lean_verification}
+\input{sections/sec08_open_roadmap}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,139 @@
+\section{Euler--Mascheroni \texorpdfstring{$\gamma$}{gamma} Barriers, 2D Radon \texorpdfstring{$\zeta(2)$}{zeta(2)}-Elimination, and Unconditional Borel/\texorpdfstring{$\Ein(k)$}{Ein(k)} Transcendence}
+\label{sec:gamma-borel}
+
+\subsection{Tensor-additivity vs.\ Strassen-subrank dichotomy and 2D Radon \texorpdfstring{$\zeta(2)$}{zeta(2)}-elimination}
+
+Consider a $k$-tensor array of rational linear forms $T_{\bi} = \sum_{\mu=0}^m A_{\bi}^{(\mu)} \theta_\mu$ indexed by lattice points $\bi \in N\Delta \cap \Z_{\ge 0}^k$ with Archimedean decay $\alpha(\bu)$ and local prime-price costs $\beta_\ell(\bu)$ ($\beta_{\mathrm{tot}} = \beta_2 + \beta_{\mathrm{odd}}$). By Charnes--Cooper LP duality over modes $\{\bu_r\}_{r=1}^R$, $\Theta_{\mathrm{tensor}}(\Delta) = \min\{\Theta \ge 0 : \alpha_r \le \Theta \beta_r\;\forall r\}$ serves as an exact dual price-matching certificate.
+
+\begin{theorem}[Tensor-Additivity vs.\ Strassen-Subrank Dichotomy and Certified $\zeta(2)$ Benchmark; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]
+\label{thm:tensor-additivity-dichotomy}
+The following sharp dichotomy governs tensorized Diophantine approximation.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Rank-$1$ Kronecker conservation \ep{NULL}:} For any separable Kronecker product $T_{i_1,\dots,i_k} = \prod_{j=1}^k I_{i_j}^{(j)}$ of scalar engines with rates $(\alpha_j, \beta_j)$ (formalized in Lean~4 by \lean{tensor\_kronecker\_conservation}), $\Theta_{\mathrm{Kron}}(\bu) = \frac{\sum u_j \alpha_j}{\sum u_j \beta_j} \le \max_j \Theta_j$ yields strictly zero gain. Surpassing $\max_j \Theta_j$ requires at least one of: \textbf{(M1)}~coupled-kernel super-additive decay, \textbf{(M2)}~shared-prime sub-additive LCM or SNF lattice lifting, or \textbf{(M3)}~Strassen border-rank/subrank compression~\cite{strassen1986} of the ambient evaluation tensor.
+\item \emph{Certified $\zeta(2)$ escalation:} On $\zeta(2)$, $1$D Legendre fails with $\Theta_{\mathrm{1D}} = \Theta_{\mathrm{Kron}} = 0$, symmetric coupled $2$-tensor Beukers~\cite{beukers1979} (\textbf{M1}) crosses at $\frac{5\ln\phi}{2} = 1.203030 > 1$, and $S_5$ convex-hull LP price-matching~\cite{rhin-viola1996} (\textbf{M1}+\textbf{M2}, $v = (2,3,4,5,6)$) lifts $\Theta$ by $+33.93\%$ to $1.611171 > 1$ (LP duality gap $2.22 \times 10^{-16}$).
+\end{enumerate}
+\end{theorem}
+
+In Paper~16~\cite{louderback-paper16}, $1$D Sondow--Siegel forms for $\gamma$ stalled at $\ln\psi_\gamma = 0.433085\ldots$ because adjoining $(-\ln u) Q_n(u)$ injected $\zeta(2)$ and squared denominators $d_N \to d_N^2$. Lifting into Sondow's $2$D integral~\cite{sondow2005} eliminates $\zeta(2)$ identically.
+
+\begin{theorem}[Exact 2D Radon $\zeta(2)$-Elimination and Universal $k$-Tensor Radon Collapse; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:radon-2d-zeta2}
+Let $P(x, y) = \sum_{0 \le a, b \le D} c_{a,b} x^a y^b \in \Q[x, y]$ satisfy $P(1,1) = 0$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact 2D $\zeta(2)$-free identity:} Setting $u = xy$ reduces Sondow's double integral to (formalized in Lean~4 by \lean{radon\_2d\_offdiag\_geom\_sum}, \lean{radon\_2d\_offdiag\_quotient}, and \lean{radon\_2d\_gamma\_coeff\_conservation})
+\begin{equation}
+\label{eq:radon-2d}
+\begin{aligned}
+I[P] &:= \iint_{[0,1]^2} \frac{P(x,y)}{(1-xy)(-\ln(xy))}\,dx\,dy
+= \int_0^1 \left[\frac{A(u)}{1-u} + \frac{B(u)}{-\ln u}\right]du \\
+&= A(1)\gamma - \sum_{r=0}^D c_{r,r} H_r - \sum_{k=0}^{D-1} \tilde{c}_k \ln(k+1),
+\end{aligned}
+\end{equation}
+where $A(u) = \sum c_{r,r} u^r$ and $\tilde{c}_k = \sum_{r \le k < s} \frac{c_{r,s}+c_{s,r}}{s-r}$. Thus $\zeta(2)$ vanishes identically and the rational denominator drops from $d_D^2$ to first power $d_D$. Every pair $(A, B) \in \Z[u]^2$ with $A(1) + B(1) = 0$ is realized directly by $P(x, y) = A(xy) + x B(xy)$ (certified to $3.81 \times 10^{-116}$ at $115$ dps).
+\item \emph{Universal $k$-tensor Radon collapse \ep{NULL}:} In $k$-fold Sondow integrals ($k \ge 3$), monomials with exponent multiplicity $r \ge 3$ re-inject $\zeta(r-1)$ and $d_D^{r-1}$ (e.g.\ $I_3[1] = \frac{1}{2}\zeta(2)$), whereas the entire $\zeta$-free subspace (multiplicity $\le 2$) collapses identically onto~\eqref{eq:radon-2d}, giving zero gain for $k \ge 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Constructive $+76.52\%$ Pure-$\gamma$ Leap ($0.4331 \to 0.7645$) and Closed-Form Asymmetric Cauchy Ceiling; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:gamma-radon-7645}
+Taking $A(u) = u^{an}\tilde{A}(1-u)$, $B(u) = u^{an}\tilde{B}(1-u)$ in~\eqref{eq:radon-2d} with $\deg\tilde{A} = n, \deg\tilde{B} = \rho n$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Constructive realization of Paper~15's Half-Scaling Law:} At $\rho = 1$, imposing $M = 2\theta n$ Pad\'e equations at $u = 1$ plus $\pi((1+a)n+1) = o(n)$ prime-log equations drops $d_N^2 \to d_N$ and lifts pure-$\gamma$ Siegel relaxation by $+76.52\%$ from Paper~16's $\ln\psi_\gamma = 0.433085\ldots$ to the Supergolden Ratio Ceiling
+\begin{equation}
+\label{eq:gamma-7645}
+\Thmax^{\text{2-tensor}}(\gamma) = 2\ln\psi = 0.7644901717\ldots < 1 \qquad (\theta^* = \tfrac{1}{2},\; a^* = \tfrac{\psi^2}{2}).
+\end{equation}
+\item \emph{Exact PNT interval-LCM law and asymmetric Cauchy/Jacobi ceilings:} Under the non-degeneracy bound $\theta \ge \frac{\rho}{1+\rho}$ (forbidding $A \equiv 0$) and the exact interval-LCM rate $L(A, B) = \frac{B}{m_0+1} + (B-A)H_{m_0}$ ($m_0 = \lfloor \frac{A}{B-A}\rfloor$), the conservative Cauchy boundary $\theta = \frac{\rho}{1+\rho}$ optimizes uniquely at $\rho^* = \sqrt{2}$, yielding the closed-form ceiling $(\psi_{\mathrm{C}} - 1)\psi_{\mathrm{C}}^{\sqrt{2}-1} = 1$, $\Thmax^{\mathrm{Cauchy}}(\gamma) = \ln\psi_{\mathrm{C}} = 0.58018827\ldots$ ($+3.16\%$ over $\rho = 1$), while asymmetric Jacobi reaches $0.686881$ at $\rho = 0.75$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Quotient-Determinant Conservation and the \texorpdfstring{$\frac{du}{-\ln u}$}{du/(-ln u)} monodromy obstruction}
+
+Decoupling $B$ rationally via $\tilde{B}(x) := -[\tilde{A}(x)\frac{-\ln(1-x)}{x}]_{\le m} \in \Q[x]$ eliminates all Pad\'e equations and leaves only $K = \pi(a_0 + m + 1) = o(n)$ homogeneous prime-log rows $M\bA = \mathbf{0}$, creating the saturated prime-cancelled lattice $\Lambda = \ker_\Z(M) \subset \Z^{n+1}$ with formal exponent $\Theta_{\mathrm{formal}} = \frac{\alpha(a,\rho)}{a+1} > 1$ (e.g.\ $1.675 > 1$ at $a = 1, \rho = 10$). Let $\Phi(\bA) = (A_0, d_{a_0+n} B_{\mathrm{rat}}(\bA)) \in \Z^2$, $\Lambda' = \Lambda \cap \{A_0 = 0\}$, and $\Lambda_0 = \ker(\Phi|_\Lambda)$ (codimension~$2$), with rank-$2$ quotient lattice $\overline{\Lambda} = \Lambda / \Lambda_0$.
+
+\begin{theorem}[Quotient-Determinant Conservation Theorem---Sealing CVP and Quotient-Projection Escapes; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:quotient-det-conservation}
+Let $g_1 := \gcd_\Lambda(A_0)$, $g' := \gcd_{\Lambda'}(d_{a_0+n} B_{\mathrm{rat}}(\bA))$, and $G_\Phi := [\Z^2 : \Phi(\Lambda)] = g_1 g'$. With dual vectors $\bw_1, \bw_2 \in V_2 = V_\Lambda \cap \Lambda_0^\perp$ representing $\varphi_1 = A_0$ and $d_{a_0+n} I$ (formalized in Lean~4 by \lean{quotient\_det\_factorization}, \lean{quotient\_det\_index\_formula}, \lean{quotient\_coset\_norm\_lower\_bound}, and \lean{quotient\_det\_conservation\_theta\_ceiling}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact Quotient-Determinant and 2D Gram identities:} $\det(\Lambda/\Lambda_0) = \frac{g_1 g'}{|\bw_1 \wedge \bw_2|}$ and $Q_2(\Lambda/\Lambda_0) = H_P^T (P G_\Lambda^{-1} P^T)^{-1} H_P$ (certified to relative error $2.2 \times 10^{-136}$ across $8$ configs $n = 6..18$, with exact 2D Gauss split $\lambda_1(\overline{\Lambda}) \in \Lambda'/\Lambda_0$ and $\lambda_2(\overline{\Lambda}) \ge g_1/\|\bw_1\|_2$ having $A_0 \neq 0$, plus forced $p$-adic divisibility $p \mid g_1$ at prime $p = m + 1$).
+\item \emph{Unconditional Quotient-Determinant Conservation \ep{NULL}:} Under $\gamma = p/q \in \Q$, let $\Lambda_{\mathrm{zero}} := \{\bA \in \Lambda : I(\bA) = 0\}$. Because $d_{a_0+n}\|\bc_I\|_2 \le \exp(-(\alpha(a,\rho) - a - 1)n + o(n))$, every vector $\bA \in \Lambda$ with $I(\bA) \neq 0$ satisfies
+\begin{equation}
+\label{eq:quotient-det-floor}
+\|\bA\|_2 \ge \det(\Lambda / \Lambda_{\mathrm{zero}}) \ge \frac{1}{q}\exp\!\Bigl(\bigl(\alpha(a,\rho) - a - 1\bigr)n - o(n)\Bigr),
+\end{equation}
+absorbing $100\%$ of the formal excess $(\alpha - a - 1)n$ into the quotient covolume and capping the non-vanishing exponent unconditionally at $\Theta_{\mathrm{non\text{-}vanishing}}(\bA) \le 1 + o(1)$ (certified across $n = 6..18$ in Table~\ref{tab:quotient-lattice-audit}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Certified exact quotient-lattice $\Lambda/\Lambda_0$ audit ($n = 6..18$, showing exact $2$D Gauss split $\lambda_1 \in \Lambda'/\Lambda_0$, $\lambda_2 = g_1/\|\bw_1\|_2$ with $A_0 \neq 0$, and LLL non-trivial norms; \ep{PROVED (computer-assisted)}).}
+\label{tab:quotient-lattice-audit}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$(n, a_0, m)$ & $\rank\Lambda$ & $\alpha_{\mathrm{C}} - \ln d_{a_0+n}$ & $\ln\det(\Lambda/\Lambda_0)$ & $\ln\lambda_1(\overline{\Lambda})$ & $\ln\lambda_2(\overline{\Lambda})$ & $\ln(g_1/\|\bw_1\|)$ & LLL $\ln\|\bA_{\mathrm{nt}}\|_2$ & $\ln|d_{a_0+n} I(\bA_{\mathrm{nt}})|$ \\
+\midrule
+$(6, 2, 6)$ & $3$ & $-1.20$ & $7.77$ & $2.52$ & $5.25$ & $5.25$ & $6.23$ & $+3.78$ \\
+$(10, 4, 10)$ & $5$ & $-3.18$ & $12.94$ & $0.62$ & $12.33$ & $12.33$ & $12.39$ & $+11.85$ \\
+$(12, 12, 12)$ & $4$ & $-4.37$ & $24.09$ & $1.90$ & $22.18$ & $22.18$ & $22.18$ & $+14.87$ \\
+$(14, 7, 28)$ ($\Theta_{\mathrm{form}}>1$) & $4$ & $+0.04$ & $68.36$ & $28.23$ & $40.13$ & $40.13$ & $69.80$ & $+51.58$ \\
+$(18, 18, 36)$ ($\Theta_{\mathrm{form}}=1.111$) & $3$ & $+3.61$ & $90.94$ & $37.12$ & $53.82$ & $53.82$ & $156.68$ & $+125.61$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{theorem}[Critical LCM Law, Legendre-Shift $50\%$ Cancellation Barrier, and $\frac{du}{-\ln u}$ Monodromy Obstruction; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:gamma-lcm-symmetry-wall}
+The prime-cancellation and birational-symmetry routes on~\eqref{eq:radon-2d} hit three sharp barriers.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact critical LCM law:} Scaling $(1+a) \mapsto \lambda(1+a)$ in~\eqref{eq:gamma-7645} yields the exact KKT equation $e^{-t^2/2}(1 + e^{-t}) = 1$ ($t_{\mathrm{crit}} = 0.845308\ldots$, \lean{gamma\_critical\_lcm\_kkt\_reduction}), giving $\lambda_{\mathrm{crit}}^{\mathrm{LCM}}(\gamma) = t_{\mathrm{crit}}^2 = 0.714545\ldots$ ($28.5455\%$ prime cancellation needed).
+\item \emph{Legendre-shift $50\%$ cancellation and Orthogonality-vs.-Height barrier \ep{NULL}:} For every $0 \le m \le n$, $B_{\mathrm{rat}}(u^m P_n(1-2u)) \equiv B_{\mathrm{rat}}(P_n(1-2u)) \in \frac{1}{d_n}\Z$ cancels $100\%$ of primes in $(n, n+m]$ ($50\%$ at $m = n$), while alternating binomial-squared $u^n\sum (-1)^k\binom{n}{k}^2 u^k$ cancels every odd prime $p \in (\frac{2n}{3}, n]$ and $p = n+1$ by Lucas's theorem ($16.67\%$). Yet paying partial-orthogonality rows caps $\Thmax \le 0.4809$ (and even a fictional zero-height oracle caps $\Thmax \le \ln 2 = 0.693147 < 2\ln\psi$).
+\item \emph{Uniqueness of $\phi(u) = u^m$ on $\frac{du}{-\ln u}$ \ep{NULL}:} If a non-constant rational map $\phi \in \C(u)$ satisfies $\phi^*(\frac{du}{-\ln u}) = R_1(u)\frac{du}{-\ln u} + R_2(u)\,du$, analytic continuation around $u = 0$ ($\ln u \mapsto \ln u + 2\pi i k$) forces $R_2 \equiv 0$ and $\phi(u) = u^m$ ($m \in \Z_{\ge 1}$; formalized in Lean~4 by \lean{log\_kernel\_power\_pullback}, \lean{log\_kernel\_nat\_power\_pullback}, and \lean{log\_kernel\_2d\_monomial\_pullback}). In $2$D Sondow integrals, any birational symmetry preserving $-\ln(xy)$ must satisfy $XY = (xy)^m$, unconditionally barring all Rhin--Viola $S_5/W(D_5)$ M\"obius involutions and leaving only the trivial swap $\Z/2\Z$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Unconditional Infinite-Rank \texorpdfstring{$\gamma$}{gamma}-Shift, Gompertz \texorpdfstring{$\delta$}{delta}, and Rank-5 Borel/\texorpdfstring{$\Ein$}{Ein} theorems}
+
+Passing to the strict Siegel $E$-function $\Ein(z) := \int_0^z \frac{1 - e^{-t}}{t}\,dt = \sum_{k=1}^\infty \frac{(-1)^{k-1} z^k}{k\cdot k!}$ ($\Theta = \infty$, with $\Ein(\alpha) = \gamma + \ln\alpha + E_1(\alpha)$) yields unconditional algebraic-independence theorems of arbitrary rank.
+
+\begin{theorem}[Unconditional Infinite-Rank $\Ein(\alpha_j)$ and $\gamma$-Shift Theorem; \ep{PROVED (unconditional)} + \ep{CITED}]
+\label{thm:ein-infinite-rank}
+Let $\alpha_1, \dots, \alpha_M \in \Qbar^\times$ ($M \ge 1$) be pairwise distinct, and let $\omega_1, \dots, \omega_r$ be a $\Q$-basis of $\spann_\Q\{\alpha_1, \dots, \alpha_M\}$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact Picard--Vessiot group:} The closed strict $E$-system $(1)' = 0$, $(e^{-\alpha_j z})' = -\alpha_j e^{-\alpha_j z}$, $\Ein(\alpha_j z)' = (1 - e^{-\alpha_j z})/z$ ($T(z) = z$) has Picard--Vessiot group $\Gdiff \cong \Ga^{M+1} \rtimes \Gm^r$ ($\dim \Gdiff = M + r + 1$) and functional transcendence degree $\trdeg_{\C(z)}\C(z)(\mathbf{f}(z)) = M + r$.
+\item \emph{Unconditional Infinite-Rank $\gamma$-Shift Theorem:} Evaluating at $z = 1$ via Siegel--Shidlovskii~\cite{siegel1929,shidlovskii1989} and Beukers~\cite{beukers2006} yields
+\[
+\trdeg_{\Qbar}\Qbar\bigl(e^{\omega_1}, \dots, e^{\omega_r}, \Ein(\alpha_1), \dots, \Ein(\alpha_M)\bigr) = M + r.
+\]
+Specializing to $\alpha_k = k \in \{1, \dots, M\}$ ($r = 1$; \lean{ein\_diff\_gamma\_free}, \lean{ein\_sum\_telescope}) proves unconditionally for every $M \ge 1$:
+\begin{equation}
+\label{eq:gamma-shift-inf}
+\trdeg_{\Qbar}\Qbar\bigl(e,\; \gamma + E_1(1),\; \gamma + \ln 2 + E_1(2),\; \dots,\; \gamma + \ln M + E_1(M)\bigr) = M + 1,
+\end{equation}
+so at most one member of $\{E_1(1), \ln 2 + E_1(2), \ln 3 + E_1(3), \dots\}$ can lie in $\Qbar(e, \gamma)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Kolchin--Ostrowski~\cite{kolchin1968}, $\Gal_\partial(K_1/\C(z)) \cong \Gm^r$ on $K_1 = \C(z)(u_1, \dots, u_r)$ ($u_\ell = e^{-\omega_\ell z}$), and $e^{-\alpha_j z} = \bu^{\mathbf{m}_j}$ carry pairwise distinct nonzero characters $\mathbf{m}_j \in \Z^r \setminus \{\mathbf{0}\}$. Any $f \in K_1$ with $f' \in \C(z)[\bu^{\pm 1}]$ lies in $\C(z)[\bu^{\pm 1}]$ (Darboux reduction). Writing $I_0 = \ln z$ ($I_0' = \frac{1}{z}\bu^{\mathbf{0}}$) and $I_j = \Ein(\alpha_j z) - \ln z$ ($I_j' = -\frac{1}{z}\bu^{\mathbf{m}_j}$), any relation $c_0 I_0' + \sum c_j I_j' = f'$ splits by distinct characters into $f_{\mathbf{0}}' = c_0/z$ and $f_{\mathbf{m}_j}' - \alpha_j f_{\mathbf{m}_j} = -c_j/z$ in $\C(z)$. For every $f \in \C(z)$, $v_0(f) \le -1 \implies v_0(f' - \alpha f) \le -2 < -1$, so $v_0(f) \ge 0$ and $\Res_{z=0} = 0$ forces $c_0 = c_1 = \dots = c_M = 0$. Kolchin--Ostrowski yields $\Gdiff \cong \Ga^{M+1} \rtimes \Gm^r$, and Siegel--Shidlovskii--Beukers at $z = 1$ gives~\eqref{eq:gamma-shift-inf}.
+\end{proof}
+
+\begin{theorem}[Unconditional Gompertz Disjunction, Rank-$5$ Trigonometric/Exponential-Integral Theorem, and 5D S-Wave Lift; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:gompertz-rank5-swave}
+The following unconditional consequences hold for Gompertz's $\delta = e E_1(1)$, $\Chi(1)$, and $\Ci(1)$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Unconditional Gompertz disjunction:} Combining $\Ein(1) = \gamma + e^{-1}\delta$ (\lean{gompertz\_ein\_relation}) with Paper~16's $13$-component $E$-system~\cite{louderback-paper16} proves unconditionally that at least one of $\{\gamma, \delta\}$ is transcendental over $\Kcal_0 := \Qbar(e, \cos 1, \sqrt{\pi}\erf(1), J_0(1), J_0'(1))$, even though Euler--Laguerre Borel--Pad\'e hits the Gevrey-$1$ wall $n! R_n \sim \sqrt{\pi} n^{1/4} n! e^{-2\sqrt{n}} \to \infty$ \ep{NULL}.
+\item \emph{Exact dependency catch and Rank-$5$ theorem:} Specializing Theorem~\ref{thm:ein-infinite-rank} to $\alpha \in \{1, -1, i, -i\}$ ($M = 4, r = 2$) while catching the exact linear dependency $\Chi(1) = \frac{1}{2}(\Ei(1) - E_1(1))$ (\lean{chi\_ei\_e1\_linear\_dep}) yields unconditionally
+\begin{equation}
+\label{eq:rank5-ein}
+\begin{aligned}
+\trdeg_{\Qbar}\Qbar\bigl(e, \cos 1, \gamma, E_1(1), \Chi(1), \Ci(1)\bigr) &\ge 5, \\
+\trdeg_{\Qbar}\Qbar\bigl(\gamma, E_1(1), \Chi(1), \Ci(1)\bigr) &\ge 3.
+\end{aligned}
+\end{equation}
+\item \emph{5D $\Mfive$ 3-phase S-Wave lift:} The unconditionally algebraically independent sequence $\{\Ein(k)\}_{k \ge 1}$ populates all three diagonal phases of Paper~13~\cite{louderback-paper13}: $k = 1$ ($\Ein(1) = 0.796600$, $K_2 = 0.442321 > e^{-1}$) supplies the first unconditionally transcendental anchor inside the 4th Pole-Free S-Wave Phase, $k \in \{2,3,4\}$ populates the intermediate two-pole phase, and $k \ge 5$ populates the super-$2$ fold-overhang phase.
+\end{enumerate}
+\end{theorem}

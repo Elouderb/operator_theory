@@ -1,0 +1,86 @@
+\section{Lean~4 Machine Verification and Complete Computational Ledger}
+\label{sec:lean-ledger}
+
+Every flagship unconditional algebraic and Boolean theorem in Sections~\ref{sec:det-perm}--\ref{sec:mcsp} is backed by a two-layer verification architecture: (i)~a machine-checked Lean~4 / Mathlib formalization in \code{Hyperops.Groups.Paper17Complexity5D} (\code{Paper17Complexity5D.lean}: $1{,}646$ lines, $65$ public theorems/lemmas, $41$ public definitions, $0$ \code{sorry}, $0$ custom axioms, $0$ compiler warnings), and (ii)~eight deterministic Python exact-symbolic and exhaustive-enumeration scripts executing $409{,}607/409{,}607$ checks with exit code $0$ under a strict $4$-CPU-thread cap.
+
+\begin{theorem}[Paper~17 dual verification certificate; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:paper17-verification-ledger}
+The following machine-checked and exact-computation certifications hold without exception:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Lean~4 formalization (\code{Paper17Complexity5D.lean}):} All $65$ public theorems and lemmas listed in Tables~\ref{tab:lean-ledger-1}--\ref{tab:lean-ledger-2} type-check cleanly against Mathlib with zero \code{sorry} and zero custom axioms. In particular, the constructive Quaternionic P\'olya Breakdown theorem \lean{quaternionic_polya_breakdown} uses only the constructive core axioms \code{[propext, Quot.sound]} (zero \code{Classical.choice}!), holding over Hamilton's quaternions $\Hbb_R$ for every commutative ring $R$.
+\item \emph{Exact computational audit ($409{,}607/409{,}607$ checks):} All eight verification scripts in Table~\ref{tab:python-ledger} pass $100\%$ of checks ($15 + 12 + 12 + 1{,}237 + 166 + 226{,}352 + 154 + 181{,}659 = 409{,}607$) in combined wall-clock runtime $73.39\,\mathrm{s}$ at $\le 4$ threads.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Lean~4 theorem ledger for \code{Hyperops.Groups.Paper17Complexity5D}: Part~I algebraic declarations (Theorems~1--36 of $65$).}
+\label{tab:lean-ledger-1}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rp{0.41\textwidth}p{0.10\textwidth}p{0.37\textwidth}@{}}
+\toprule
+\textbf{\#} & \textbf{Verbatim Lean~4 Declaration} & \textbf{Ref.} & \textbf{Certified Statement} \\
+\midrule
+1--3 & \lean{pencil2LNC_eq_hecke2PNC}, \lean{hecke3P_endpoints}, \lean{pencil3L_eq_parity} & \S\ref{sec:det-perm} & Exact $2\times 2$ and $3\times 3$ coordinate dictionary $L_t \leftrightarrow P_q$ and endpoint values \\
+4--5 & \lean{glynn_perm3_identity}, \lean{det3_rank5_identity} & Thm.~\ref{thm:koszul-eisenstein} & Glynn rank-$4$ $\perm_3$ and pure-$\{-1,0,+1\}$ rank-$5$ $\det_3$ decompositions \\
+6--7 & \lean{koszulDetL3_t_factorization}, \lean{hessianDetL3_t_factorization} & Thms.~\ref{thm:mr-hessian}, \ref{thm:koszul-eisenstein} & Exact $t$-factorizations of $\det T_{L_3}^{\wedge 1}$ and $\det H_{L_3}(X_{\mathrm{MR}})$ \\
+8--9 & \lean{dual_eisenstein_perm3_revival}, \lean{dual_eisenstein_mirror_duality} & Thm.~\ref{thm:koszul-eisenstein} & Dual Eisenstein $\perm_3$-Revival Triad $\omega^3=1$ and $180^\circ$ Koszul--Hessian duality \\
+10--11 & \lean{polya_3x3_commutative_impossibility}, \lean{strip1_phase_sign_hecke3P} & Thm.~\ref{thm:strip1-polya} & P\'olya (1913) impossibility over any domain ($2\neq 0$) and $q = -1$ uniqueness for $P_3(q)$ \\
+12--13 & \lean{quaternionic_polya_breakdown}, \lean{quaternionic_geodesic_pencil_re} & Thm.~\ref{thm:quat-polya} & $-\det_3^{\mathrm{nc}}(Q_3\circ X) = \perm_3(X)$ (constructive) and $S^3$-geodesic $\cos^3\theta\det_3 - \sin^3\theta\perm_3$ \\
+14--18 & \lean{abpNC_small_values}, \lean{abpNC_pos}, \lean{abpNC_recurrence}, \lean{abpNC_gt_two_pow}, \lean{abpNC_eq_double_sum_choose} & Thm.~\ref{thm:abp-nc} & All-$n$ $\ABP_{\mathrm{nc}}(L_t^{\mathrm{nc}}) = 2^{n+1}-2n-2 > 2^n$ ($n \ge 4$), recurrence, and binomial form \\
+19--20 & \lean{goldenRatio_sq}, \lean{one_lt_goldenRatio} & Thms.~\ref{thm:bikoszul-n4}, \ref{thm:golden-crossing-law} & $\phiG^2 = \phiG + 1 = (3+\sqrt{5})/2$ and $1 < \phiG$ \\
+21--24 & \lean{biKoszulDet4_endpoints}, \lean{biKoszulDet4_dual_eisenstein_vanish}, \lean{biKoszul_golden_resonance_iff}, \lean{biKoszulDet4_golden_vanish} & Thm.~\ref{thm:bikoszul-n4} & $n=4$ bi-Koszul endpoints ($\det_4 \mapsto 2^{32}$), Dual Eisenstein echo, and $\alpha = -\phiG^{\pm 2}$ roots \\
+25--27 & \lean{stabDim_jump_eq}, \lean{stabJump_gt_stabDimPerm}, \lean{bip_padding_dimension_flip} & Thms.~\ref{thm:stab-collapse}, \ref{thm:gct-egow-audit} & Codimension jump $2n(n-1) > 2n-2$ ($n \ge 3$) and BIP padding dimension flip ($m \ge n+2$) \\
+28--33 & \lean{laplaceSyzygy_binomial_closed_form}, \lean{laplaceSyzygy_deficit_le_perm}, \lean{laplaceSyzygy_strict_separation}, \lean{laplaceSyzygy_boundary_eq}, \lean{laplaceSyzygy_relative_ratio}, \lean{laplaceSyzygy_certified_values} & Thm.~\ref{thm:laplace-syzygy} & All-$n$ Shifted Laplace-Syzygy deficit $(n-k)\binom{n}{k-1}$, strict separation, exact ratio, and certified values $25, 61, 88, 121, 235, 230$ \\
+34--36 & \lean{reachable_multilinear_n4_ceilings}, \lean{depth4_lp_degree_gap_pos}, \lean{lst_depth_collapse_le_exp_one} & Thms.~\ref{thm:psp-saturation}, \ref{thm:sturmfels-depth4}, \ref{thm:lst-5d-imm} & $n=4$ reachable ceilings $528, 1812$, depth-$4$ LP gap $> 0$, and LST $d^{1/(2^\Delta - 1)} \le e$ collapse \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Lean~4 theorem ledger for \code{Hyperops.Groups.Paper17Complexity5D}: Part~II Boolean declarations (Theorems~37--65 of $65$).}
+\label{tab:lean-ledger-2}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rp{0.41\textwidth}p{0.10\textwidth}p{0.37\textwidth}@{}}
+\toprule
+\textbf{\#} & \textbf{Verbatim Lean~4 Declaration} & \textbf{Ref.} & \textbf{Certified Statement} \\
+\midrule
+37--42 & \lean{cubeCurvature_eq_heatSecondDeriv_sub_four_influence}, \lean{hasDerivAt_heatEnergy}, \lean{deriv_heatEnergy_zero}, \lean{second_deriv_heatEnergy_zero}, \lean{cubeCurvature_nonneg}, \lean{cubeCurvature_eq_zero_iff_deg_le_one} & Thm.~\ref{thm:curvature-heat-id} & Exact $\Kcube = \Ecal_f''(0) - 4I(f)$, calculus derivatives $\Ecal_f'(0) = -2I(f)$, $\Ecal_f''(0)$, $\Kcube \ge 0$, and $\Kcube = 0 \iff \deg \le 1$ \\
+43--45 & \lean{cubeCurvature_cauchy_schwarz}, \lean{heatEnergy_jensen_ge}, \lean{decisionTree_curvature_lb} & Cor.~\ref{cor:curvature-dt-ac0} & $4(I^2 - I) \le \Kcube$, Jensen anti-cooling $e^{-2rI} \le \Ecal_f(r)$, and $1 + \Kcube/(4I) \le D$ \\
+46--48 & \lean{choose_add_two_pow_zmod2}, \lean{majAnfCoeff_at_two_pow_eq_one}, \lean{majAnfCoeff_above_two_pow_eq_zero} & Thm.~\ref{thm:lucas-maj-ac02} & Frobenius binomial parity and exact Lucas law $\deg_{\Ftwo}(\Maj_{2k+1}) = 2^{\lfloor \log_2 n\rfloor}$ \\
+49--52 & \lean{walshChar_not}, \lean{mcsp_even_spectrum_law}, \lean{mcsp_f2_degree_parity_law}, \lean{mcsp_sparsity_influence_curvature_ceilings} & Thm.~\ref{thm:mcsp-universal-laws} & Complement-character flip, universal even spectrum, $\Ftwo$-degree parity $A_n(s) \bmod 4 = 2$, and sparsity ceilings \\
+53--55 & \lean{alg3BExponent_strict_speedup}, \lean{alg3B_and_thr_strictly_sharper}, \lean{alg3BLin_exponent_law} & Thms.~\ref{thm:alg3b-dominance}, \ref{thm:alg3b-lin-tree} & Strict exponential speedups of Alg.~3B ($\ANY\circ\THR$, $\AND\circ\THR$) and Alg.~3B-Lin \\
+56 & \lean{disj_frob_variance_eq_one_ninth} & Thm.~\ref{thm:spectral-disj-wall} & $\DISJ_m$ exact golden-ratio variance $p_* = \phiG^{-2}/3$, $p_*(1-p_*) = 1/9$ \\
+57--60 & \lean{golden_ratio_crossing_lt_iff}, \lean{golden_ratio_crossing_eq_iff}, \lean{shrinkage_gaps_above_goldenRatio}, \lean{depth_d_mobius_closed_forms} & Thm.~\ref{thm:golden-crossing-law} & Exact Golden-Ratio Crossing Law $c(\lambda) < \phiG \iff \lambda > \phiG^2$, $3$-vs.-$\phiG$ and $2$-vs.-$\phiG$ gaps, M\"obius closed forms \\
+61--62 & \lean{russo_margulis_contraction}, \lean{literal_absorption_wire_contraction} & Thm.~\ref{thm:russo-literal-contraction} & Russo--Margulis $\sin(\min(\frac{\pi}{2}, \sqrt{k}\arcsin p))$ bound and $p^{3/2}$ literal-absorption geometric mean \\
+63--65 & \lean{mvct3_whitebox_bipolarity_lb}, \lean{mvct3_oracle_curvature_exceeds_nsq}, \lean{mvct3_comm_sparsity_ceiling_and_separation} & Thms.~\ref{thm:six-paradigm-audit}, \ref{thm:whitebox-bipolarity}, \ref{thm:planar-comm-sparsity} & White-box bipolarity $2N - 4L - 1 \le S$, oracle curvature $> N^2$, and $N^{2\varepsilon} < N^{1/3} < N$, $N/N^{1-\varepsilon} = N^\varepsilon$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete computational verification ledger across all eight Paper~17 Python scripts (strict $\le 4$ CPU threads, exit code $0$).}
+\label{tab:python-ledger}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.44\textwidth}rrr@{}}
+\toprule
+\textbf{Verification Script (\code{scratch/})} & \textbf{Section} & \textbf{Checks PASS} & \textbf{Time (s)} \\
+\midrule
+\code{verify\_vp\_vnp\_det\_perm\_5d\_jets.py} & \S\ref{sec:det-perm} & $15 / 15$ & $36.44$ \\
+\code{verify\_gct\_multiplicity\_border\_rank\_5d.py} & \S\ref{sec:det-perm} & $12 / 12$ & $3.72$ \\
+\code{verify\_depth4\_shifted\_partials\_5d\_chasm.py} & \S\ref{sec:depth4} & $12 / 12$ & $4.74$ \\
+\code{verify\_p\_vs\_np\_5d\_barriers\_williams.py} & \S\ref{sec:curvature-barriers} & $1{,}237 / 1{,}237$ & $1.14$ \\
+\code{verify\_mvct1\_tc0\_thr\_sat\_5d.py} & \S\ref{sec:tc0-sat} & $166 / 166$ & $0.35$ \\
+\code{verify\_mcsp\_5d\_hardness\_magnification.py} & \S\ref{sec:mcsp} & $226{,}352 / 226{,}352$ & $15.50$ \\
+\code{verify\_boolean\_etg\_replay\_tc0\_5d.py} & \S\ref{sec:tc0-sat} & $154 / 154$ & $9.56$ \\
+\code{verify\_mvct3\_nonlocal\_mcsp\_replay\_5d.py} & \S\ref{sec:mcsp} & $181{,}659 / 181{,}659$ & $1.94$ \\
+\midrule
+\textbf{Total Paper~17 Verification Suite} & \S\S\ref{sec:det-perm}--\ref{sec:mcsp} & $\mathbf{409{,}607 / 409{,}607}$ & $\mathbf{73.39}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

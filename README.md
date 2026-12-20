@@ -6,14 +6,14 @@ and unifying rank interpolation, elliptic pencils, hypercomplex/operator ranks, 
 
 ### At a Glance
 
-- **16 compiled LaTeX manuscripts** (`744` pages total, zero build errors): [`paper/`](paper/) through [`paper16/`](paper16/).
-- **137 Markdown documents** in [`theorems/`](theorems/) (`116` theorem monographs + `21` adversarial `*_REFEREE.md` reports), including **14 post-Paper-16 frontier monographs**.
-- **78 `sorry`-free Lean 4 + Mathlib (`v4.34.0-rc2`) modules** in [`lean/Hyperops/`](lean/Hyperops/) (`0` `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only).
-- **26 core test suites** in [`tests/`](tests/) (`tests/run_all.py`) plus **297 verification & research scripts** in [`scratch/`](scratch/).
+- **18 compiled LaTeX manuscripts** (`831` pages total, zero build errors): [`paper/`](paper/) through [`paper18/`](paper18/).
+- **141 Markdown documents** in [`theorems/`](theorems/) (`120` theorem monographs + `21` adversarial `*_REFEREE.md` reports).
+- **81 `sorry`-free Lean 4 + Mathlib (`v4.34.0-rc2`) modules** in [`lean/Hyperops/`](lean/Hyperops/) (`0` `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only; **433 public theorems** in the Papers 15–18 capstone modules alone).
+- **26 core test suites** in [`tests/`](tests/) (`tests/run_all.py`) plus **301 verification & research scripts** in [`scratch/`](scratch/).
 
 ---
 
-## Manuscripts (Papers 1–16 — 744 Pages Total)
+## Manuscripts (Papers 1–18 — 831 Pages Total)
 
 | Paper | Pages | Title | Source |
 |---|---:|---|---|
@@ -33,14 +33,16 @@ and unifying rank interpolation, elliptic pencils, hypercomplex/operator ranks, 
 | **Paper 14** | 43 | *Transcendence Forcing, Model-Theoretic Disjunction Independence, Archimedean Zero-Estimate Barriers, and Modular/$p$-Adic $\pi^\pi$ Theory on the 5D Master Space* | `paper14/` |
 | **Paper 15** | 44 | *Schanuel Hierarchies, Universal Archimedean Zero-Estimate Barriers, Adelic $p$-Curvature, and the Three-World Transcendence Rosetta Stone on the 5D Master Space* | `paper15/` |
 | **Paper 16** | 39 | *Unconditional Transcendence, Polylogarithm Rodrigues Engines, Modular and Elliptic 5D Peaks, and Hypergeometric Period Groups on the 5D Master Space* | `paper16/` |
+| **Paper 17** | 42 | *Algebraic and Boolean Complexity on the 5D Master Space: Quaternionic Pólya Breakdown, Shifted Laplace-Syzygy Chasms, $\mathrm{TC}^0$-SAT Contraction, and the Communication-Sparsity Ceiling for 5D-MCSP* | `paper17/` |
+| **Paper 18** | 45 | *Relativistic 2D $(s, r)$ Transcendence Forcing, Non-Archimedean Three-World Ceilings, the Infinite $W_n$ Super-Root Hierarchy, and $k$-Fold Catalan–Euler–Mascheroni Tensors on the 5D Master Space* | `paper18/` |
 
-Each paper directory contains `main.tex`, `main.pdf` (`build/main.pdf` in `paper5_transcendence/`), and bibliography/section sources (`paper/`–`paper3/` also include `NOTATION.md` contracts and `reviews/`).
+Each paper directory contains `main.tex`, `main.pdf` (`build/main.pdf` in `paper5_transcendence/`), and bibliography/section sources (`paper/`–`paper3/` and `paper15/`–`paper18/` also include `NOTATION.md` contracts).
 
 ---
 
-## Post-Paper-16 Frontier Monographs (14 Active Tracks)
+## Papers 17–18 Source Monographs (18 Verified Tracks)
 
-Following Paper 16, fourteen script-verified frontier monographs in [`theorems/`](theorems/) extend the 5D Master Space along two major axes (preserving strict epistemic separation between unconditional theorems and open problems such as $\mathrm{P}\neq\mathrm{NP}$, $G\notin\mathbb{Q}$, $\gamma\notin\mathbb{Q}$, and $\pi^\pi\notin\overline{\mathbb{Q}}$):
+Eighteen script-verified frontier monographs in [`theorems/`](theorems/) — backed by **223 new `sorry`-free Lean 4 theorems** and over **409,800 passing checks** — form the foundation of Papers 17 and 18 (preserving strict epistemic separation between unconditional theorems and open problems such as $\mathrm{P}\neq\mathrm{NP}$, $\mathrm{VP}\neq\mathrm{VNP}$, $G\notin\mathbb{Q}$, $\gamma\notin\mathbb{Q}$, and $\pi^\pi\notin\overline{\mathbb{Q}}$):
 
 ### 1. Algebraic & Boolean Complexity ($\mathrm{VP}$ vs. $\mathrm{VNP}$, $\mathrm{P}$ vs. $\mathrm{NP}$, `TC⁰`, `5D-MCSP`)
 - `vp_vnp_det_perm_5d_jets.md` — All-$n$ $\mathfrak{gl}_{n^2}$ stabilizer collapse, permanent Hessian determinant, Dual Eisenstein $\mathrm{perm}_3$-Revival Triad, and Strip-1 Phase-Sign Theorem.
@@ -59,6 +61,10 @@ Following Paper 16, fourteen script-verified frontier monographs in [`theorems/`
 - `euler_gamma_kernel_escape_and_borel_5d.md` — Exact Quotient-Determinant Conservation sealing CVP/quotient escapes, $\phi(u)=u^m$ kernel uniqueness, unconditional infinite-rank $\gamma$-shift theorem, and unconditional Gompertz disjunction.
 - `pi_pi_epi_5d_tensor_bridge.md` — Strict concavity proof giving Hermite–Lindemann-only 3-point curve theorems & explicit $\kappa=1$ effective measures, two new 2-term miracles ($\{e\pi, e[2+q]\pi\}$ and $\{e[1+q_1]e, e[1+q_2]e\}$), and exact SSYT/Schur tensor conservation.
 - `general_5d_transcendence_forcing_theory.md` — **Universal Rational $s$-Axis Theorem** ($A_{s,q}^{\mathrm{BC}}(a,b)\in\overline{\mathbb{Q}} \iff s\in\{-2,-1,0\}$, including the exact relativistic $s=-2$ $\operatorname{arsinh}$-addition law), exact Strip-1 `2`-vs-`3`-vs-`4` ceiling, Canonical vs. Log-Chart Strip-2 dichotomy, and Elliptic $\mathcal{M}_5(\tau)$ Wüstholz ceiling.
+- `sr_plane_forcing_and_relativistic_s2_5d.md` — Global relativistic $s = -2$ Lorentz $\operatorname{SO}^+(1,1)$ / Einstein velocity-addition group isomorphism, Strip-2 Chebyshev–Lucas vs. Gelfond–Schneider dichotomy, Strip-3 height-3 tetration transcendence & **Pell–NSW exact integer sub-semigroup**, and zero-exception 2D $(s, r)$ collapse.
+- `nonarchimedean_three_world_ceiling_5d.md` — Exact sharp ceiling **`= 3`** (`4` impossible) in unramified $\mathbb{C}_p$ (Mahler 1932 + Strassmann) and $\mathbb{F}_2((1/T)), \mathbb{F}_3((1/T))$ (Yu 1997 + Strassmann), **Golden-Ratio 5-Hit Witness** in $\mathbb{Q}_5(\sqrt{5})$ matching global ramified $\le 5$, and $p$-adic elliptic $\widehat{E}(\mathbb{Q}_5)$ breaking Archimedean `<= 2` (`3 > 2`).
+- `wn_superroot_gamma_kernels_and_hierarchy_5d.md` — Exact $\exp$-free, $\ln$-free $W_1$/$W_2$ integrals ($\delta = \|W_1'\|_{L^2}^2$, global real-analyticity of $W_2$, Twin Sophomore's Dream), uniform $p$-adic radius $R_p(W_n) = p^{-1/(p-1)}$, **unconditional full infinite strict hierarchy $W_{n+1} \notin \mathcal{E}(W_1, \dots, W_n)$**, $\operatorname{sroot}_3(\alpha) \notin \mathbb{Q}$, and exact $\frac{\pi^2}{12} n^2$ $v$-kernel $\gamma$ wall.
+- `catalan_g_kfold_even_beta_snf_symmetries_5d.md` — Exact Super-Catalan odd-prime law $\omega_{\mathrm{SC}}(\rho)$, Whipple $S_5$ collapse, **Normalization-Inflation Illusion Theorem** (`0.6774` canonical $S_5$+SNF), unconditional $2$-adic Euler–Mahler co-rank-1 SNF, and pure even-beta crossings at $k = 14$ (zero-SNF `1.0013 > 1`) and $k = 13$ (6 even betas `1.0084 > 1`, matching Zudilin 2019).
 
 ---
 
@@ -80,16 +86,19 @@ Individual post-Paper-16 verification scripts live in `scratch/verify_*.py` and 
 
 ---
 
-## Lean 4 Formalization (`lean/Hyperops/`, 78 Modules, 0 `sorry`)
+## Lean 4 Formalization (`lean/Hyperops/`, 81 Modules, 0 `sorry`)
 
 Package `Hyperops` on Mathlib `v4.34.0-rc2` (root module `lean/Hyperops.lean`, detailed scope notes in `lean/STATUS.md` and `lean/README.md`).
 
 - **Core Construction A & Characterization (`14` modules):** `Basic`, `Degeneracy`, `NoGo`, `RankFlow`, `Wobble`, `LambertW`, `ConstructionA`, `DeformedFactorial`, `Inverse`, and the unconditional Theorem 4 chain in `Char/{Interfaces,Strip2,Transport,Residual,Main}.lean`.
 - **Algebraic, Elliptic, Rank-Calculus & Hypercomplex Extensions (`Hyperops/Groups/`, `53` modules):** Transport, quandles, $\operatorname{Hom}(\mathbb{G}_m, \mathbb{G}_a)$, dequantized $\boxplus$ monoids, elliptic Vieta & strip-2 rigidity (`EllipticChar`, `EllipticStrip2`, `EllipticModular5D`), higher strips (`Strip34`, `Strip45`, `Pentation`, `RankMinusOne`, `RankZero`, `RankInfinity`), rank calculus, Weyl ordering/phases, non-commutative/quantum/Hilbert/Minkowski ranks, 5D collapse (`Collapse5D`, `OperatorCollapse5D`), polynomial/Taylor/quintic geometry (`TaylorPoly5D`, `Quintic5D`), Boolean complexity (`BooleanComplexity5D`), and modulo/prime structure (`ModuloPrimes5D`).
-- **Frontier Transcendence & Papers 14–16 Capstone (`Hyperops/Groups/`, `11` modules):** `Transcendence`, `PiTower`, `PiTowerTwoPoint`, `SchanuelRoute`, `GSRoute`, `PadicIntegrality`, `TranscendenceModels5D`, plus the three Papers 15–16 flagship modules imported directly into `Hyperops.lean` (**210 public theorems**):
+- **Frontier Complexity, Transcendence & Papers 14–18 Capstone (`Hyperops/Groups/`, `14` modules):** `Transcendence`, `PiTower`, `PiTowerTwoPoint`, `SchanuelRoute`, `GSRoute`, `PadicIntegrality`, `TranscendenceModels5D`, plus the six Papers 15–18 flagship modules imported directly into `Hyperops.lean` (**433 public theorems**):
   - `FrontierTranscendence5D.lean` (77 thms) — Universal 4-Parameter Barrier Law, AM–GM duality, Supergolden Ratio ceiling, strict $\mathrm{Sch}_2/\mathrm{Sch}_3/\mathrm{Sch}_4$, Carlitz dichotomy.
   - `Paper15AdelicBarriers5D.lean` (69 thms) — Enlarged $p$-adic radius & global LCM law, general characteristic-$p$ Hochschild–Jacobson identity, universal $p$-curvature, Touchard congruences, Sondow $\gamma$ ceiling, Bost synergy, Loophole A benchmarks.
   - `Paper16Unconditional5D.lean` (64 thms) — Polylogarithm Rodrigues positivity, $\mu(\mathrm{Ti}_2)$ Vieta proof, Klein icosahedral syzygy, Rogers–Ramanujan $S$-duality, Bring–Jerrard non-integrality, $2$-adic $E_i$ inflection proof, Barnes $G$ quarter-ratio, Catalan $S_5$ $v_2$-identity.
+  - `Paper17Complexity5D.lean` (65 thms) — Quaternionic Pólya Breakdown (constructive `[propext, Quot.sound]`), Pólya's 1913 commutative impossibility, Dual Eisenstein triad, $n=4$ Bi-Koszul golden-ratio resonance, Shifted Laplace-Syzygy Law, 5D Cube Curvature–Fourier–Heat Identity, Lucas $\mathbb{F}_2$-degree law for Majority via Frobenius, Golden-Ratio Crossing Law $\lambda > \varphi^2$, and MVCT-3 bipolarity & communication-sparsity ceilings.
+  - `Paper18Transcendence5D.lean` (76 thms) — Global relativistic $s = -2$ Lorentz $\operatorname{SO}^+(1,1)$ isomorphism, Einstein velocity addition, Pell–NSW integer sub-semigroup, genuine `HasDerivAt` Strip-1 concavity, 2D $(s, r)$ collapse, Double-Collinearity splitting, Strassmann syzygy, and constructive `golden_ratio_five_hit_ring`.
+  - `Paper18AnalyticAndWn5D.lean` (82 thms) — $W_n$ nested exponential tower, global bijectivity of $W_2$ on $\mathbb{R}$, Gompertz $L^2$-norm differential identity, $(p/q)^{p/q}\notin\mathbb{Q}$, $k$-fold Catalan reflection parity, Gessel's Super-Catalan divisibility, Normalization-Inflation Illusion Theorem, certified $k = 13, 14, 15$ crossings, and $\gamma$ Quotient-Determinant Conservation.
 
 ---
 
@@ -98,11 +107,11 @@ Package `Hyperops` on Mathlib `v4.34.0-rc2` (root module `lean/Hyperops.lean`, d
 | Path | Contents |
 |---|---|
 | `README.md` | Project overview and navigation (this file). |
-| `paper/` – `paper16/` | All 16 compiled LaTeX manuscripts (`paper5_transcendence/` is Paper 5). |
-| `theorems/` | 116 theorem monographs, `DEFINITIONS.md` (canonical notation & provenance legend), and 21 `*_REFEREE.md` adversarial reports. |
-| `lean/` | Lean 4 + Mathlib `Hyperops` formalization (78 `.lean` modules, `0` `sorry`). |
+| `paper/` – `paper18/` | All 18 compiled LaTeX manuscripts (`paper5_transcendence/` is Paper 5; `831` pages total). |
+| `theorems/` | 120 theorem monographs, `DEFINITIONS.md` (canonical notation & provenance legend), and 21 `*_REFEREE.md` adversarial reports. |
+| `lean/` | Lean 4 + Mathlib `Hyperops` formalization (81 `.lean` modules, `0` `sorry`). |
 | `tests/` | 26 `test_*.py` core numerical test suites and `tests/run_all.py` runner (`--fast` skips >3 min mpmath suites). |
-| `scratch/` | 297 standalone verification scripts (`verify_*.py`) and exploratory computation scripts backing Papers 4–16 and the post-Paper-16 frontier monographs. |
+| `scratch/` | 301 standalone verification scripts (`verify_*.py`) and exploratory computation scripts backing Papers 4–18. |
 | `RESULTS.md`, `OPEN.md` | Structured result index and consolidated open-problem tracker (covers Papers 1–3 foundations; newer papers carry per-manuscript and per-monograph provenance tables). |
 | `research/`, `literature/` | Feasibility memos, prior-art surveys, and publisher/arXiv citation verification logs. |
 | `GROUPS_ELLIPTIC_FINDINGS.md` | Early bridge note connecting Construction A to group transport and the elliptic pencil. |

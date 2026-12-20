@@ -1,0 +1,206 @@
+\section{\texorpdfstring{$\FiveDMCSP$}{5D-MCSP}, Hardness Magnification, White-Box Bipolarity, and the Communication-Sparsity Ceiling}
+\label{sec:mcsp}
+
+By Theorem~\ref{thm:natural-proofs-xray}(2), the primary 5D escape from Razborov--Rudich Natural Proofs is \emph{non-constructive $\FiveDMCSP$}. Let $\size_{\DeM}(f)$ and $L_{\DeM}(f)$ denote the minimum number of $2$-input $s = -1$ De Morgan gates $\{\wedge, \vee\}$ (with free literal base $B_0 = \{0, 1, x_i, \neg x_i\}$) in a DAG or formula computing $f \in \Bcal_n$, and let $D_{\mathrm{DAG}}^{\Ftwo}(f)$ be the minimum dimension $m \ge 2$ of a strictly upper-triangular affine matrix $Q_C(x)$ over $\Ftwo$ with $[(I_m - Q_C(x))^{-1}]_{1,m} = f(x)$~\cite{louderback-paper12}. For $N = 2^n$ and threshold $s \ge 0$, define the $N$-variable Boolean meta-function $\MCSP_n^{(s)}(T_f) := \ind[\size_{\DeM}(f) \le s]$ (acceptance count $A_n(s)$, bias $\mu_s = A_n(s)/2^N$), its nilpotent-ABP counterpart $\MCSP_{n,\ABP}^{(m)}$, and the promise problem $\GapMCSP[s, s']$ distinguishing $\size_{\DeM}(f) \le s$ from $> s'$.
+
+\subsection{Exact \texorpdfstring{$n = 2, 3$}{n=2,3} census, factor-6 equivalence, and universal spectral/parity laws}
+
+\begin{theorem}[Sharp factor-6 equivalence, exact $n = 2, 3$ census, and $n = 4, 5$ separations; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:mcsp-census}
+Certified with zero approximation in \code{verify\_mcsp\_5d\_hardness\_magnification.py} (Module~1, Table~\ref{tab:b3-orbits}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Sharp basis equivalence and Patching Lemma:} For every $f \in \Bcal_n$ with $\size_{B_2}(f) \ge 1$,
+\begin{equation}
+\label{eq:factor6-patch}
+\size_{B_2}(f) \;\le\; \size_{\DeM}(f) \;\le\; 6\,\size_{B_2}(f) - 3
+\end{equation}
+(tight on $\Parity_2$: $3 = 6\cdot 1 - 3$, and $\Parity_3$: $9 = 6\cdot 2 - 3$). If $f$ and $C$ disagree on $t$ inputs, $\size_{\DeM}(f) \le \size_{\DeM}(C) + t n$. Both measures are strictly invariant under the NPN group $G_n = B_n \times \Z/2\Z$ of order $n! 2^{n+1}$.
+\item \emph{Exhaustive $n = 3$ DAG = formula collapse and nilpotent-ABP law:} Canonical $G_3$-equivariant DAG BFS ($k = 0\dots 5$: $1, 1, 11, 67, 659, 6{,}125$ states, plus $153{,}542$ $6$-gate extensions for $\Parity_3$) proves with zero approximation that for all $256$ functions in $\Bcal_3$ ($14$ NPN orbits),
+\begin{equation}
+\label{eq:b3-collapse}
+\size_{\DeM}(f) = L_{\DeM}(f), \qquad D_{\mathrm{DAG}}^{\Ftwo}(f) = \max\bigl(2,\; \deg_{\Ftwo}(f) + 1\bigr),
+\end{equation}
+with exact size histogram $\{0:8, 1:24, 2:64, 3:30, 4:80, 5:32, 7:16, 9:2\}$ and ABP histogram $\{2:16, 3:112, 4:128\}$. In particular, $\MCSP_{3,\ABP}^{(2)} = \ind_{\RM(1,3)}$ (the self-dual $[8,4,4]$ extended Hamming code: $I = 1$, $\Kcube = 14$, $\deg_{\Ftwo} = 4$) and $\MCSP_{3,\ABP}^{(3)} \equiv \neg\Parity_8$ ($I = 8, \Kcube = 224, \deg_{\Ftwo} = 1$).
+\item \emph{Exact $n = 4, 5$ breaks:} At $n = 4$, $x_1 x_2 \oplus x_3 x_4$ has $\deg_{\Ftwo} = 2$ yet $D_{\mathrm{DAG}}^{\Ftwo} = 4 > 3$; at $n = 5$, dual-rail synthesis vs.\ Krapchenko~\cite{krapchenko1971} \ep{CITED} separates DAG from formula size on $\Parity_5$ ($\size_{\DeM} \le 21 < 24 \le L_{\DeM}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exhaustive $14$-orbit complexity table for all $256$ functions in $\Bcal_3$ ($G_3 = B_3 \times \Z/2\Z$, order $96$; \code{verify\_mcsp\_5d\_hardness\_magnification.py} Module~1).}
+\label{tab:b3-orbits}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrlrrrr@{}}
+\toprule
+\textbf{Rep} & \textbf{Orbit} & \textbf{Canonical Representative} & $\size_{\DeM} = L_{\DeM}$ & $\size_{B_2}$ & $D_{\mathrm{DAG}}^{\Ftwo}$ & $\deg_{\Ftwo}$ \\
+\midrule
+$0$ & $2$ & Constant $0$ (and $1$) & $0$ & $0$ & $2$ & $0$ \\
+$15$ & $6$ & Dictator $\neg x_3$ & $0$ & $0$ & $2$ & $1$ \\
+$3$ & $24$ & $\neg x_2 \wedge \neg x_3$ & $1$ & $1$ & $3$ & $2$ \\
+$1$ & $16$ & $\neg x_1 \wedge \neg x_2 \wedge \neg x_3$ & $2$ & $2$ & $4$ & $3$ \\
+$7$ & $48$ & $\neg x_3 \wedge (\neg x_1 \vee \neg x_2)$ & $2$ & $2$ & $4$ & $3$ \\
+$27$ & $24$ & MUX $(x_2 \wedge \neg x_1) \vee (\neg x_2 \wedge \neg x_3)$ & $3$ & $3$ & $3$ & $2$ \\
+$60$ & $6$ & $\Parity_2$ ($x_2 \oplus x_3$) & $3$ & $1$ & $2$ & $1$ \\
+$6$ & $24$ & $\neg x_3 \wedge (x_1 \oplus x_2)$ & $4$ & $2$ & $3$ & $2$ \\
+$23$ & $8$ & $\neg\Maj_3$ & $4$ & $4$ & $3$ & $2$ \\
+$25$ & $48$ & $(\neg x_1\wedge\neg x_2)\vee(x_1\wedge x_2\wedge\neg x_3)$ & $4$ & $3$ & $4$ & $3$ \\
+$24$ & $8$ & $(x_1\wedge x_2\wedge\neg x_3)\vee(\neg x_1\wedge\neg x_2\wedge x_3)$ & $5$ & $3$ & $3$ & $2$ \\
+$30$ & $24$ & $x_3 \oplus (x_1 \vee x_2)$ & $5$ & $2$ & $3$ & $2$ \\
+$22$ & $16$ & Exact-Weight-$1$ $\ind[|x|=1]$ & $7$ & $4$ & $4$ & $3$ \\
+$105$ & $2$ & $\neg\Parity_3$ ($1 \oplus x_1 \oplus x_2 \oplus x_3$) & $9$ & $2$ & $2$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Universal symmetry, even-spectrum, $\Ftwo$-degree parity, and sparsity-curvature laws; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:mcsp-universal-laws}
+For every $n \ge 1$ and every threshold $s \ge 0$, write $F_s := \MCSP_n^{(s)}$, $g_s := 1 - 2F_s$, $A_n(s) := |F_s^{-1}(1)|$, and $\mu_s := A_n(s)/2^N$ (formalized in \lean{walshChar_not}, \lean{mcsp_even_spectrum_law}, \lean{mcsp_f2_degree_parity_law}, and \lean{mcsp_sparsity_influence_curvature_ceilings}; exact $N = 8$ census in Table~\ref{tab:mcsp3-census}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Transitive uniform influence:} $B_n$-invariance forces $I_0(F_s) = \cdots = I_{N-1}(F_s) = I(F_s)/N$.
+\item \emph{Universal Even-Spectrum Law:} Output-negation invariance $F_s(\ind - T) = F_s(T)$ forces $\widehat{g}_s(S) = 0$ identically for every odd-cardinality $S \subseteq [N]$.
+\item \emph{Universal $\Ftwo$-Degree Parity Law:} $A_n(s)$ is always even (so top degree-$N$ ANF coefficient vanishes), and every degree-$(N-1)$ ANF coefficient equals $\frac{1}{2}A_n(s) \bmod 2$; hence $\deg_{\Ftwo}(\MCSP_n^{(s)}) \le N - 1$ always, with equality if and only if $A_n(s) \equiv 2 \pmod 4$.
+\item \emph{Universal sparsity ceilings \ep{NULL}:} $I(F_s) \le 4N\mu_s(1-\mu_s)$ and $\Kcube(F_s) \le 16 N(N-1)\mu_s(1-\mu_s)$. For $s = 2^{\varepsilon n}$, $\mu_s = 2^{-\Omega(N)}$, so both $I$ and $\Kcube$ vanish double-exponentially as $2^{-\Omega(2^n)}$.
+\end{enumerate}
+At $N = 8$, exact rational \code{Fraction} auditing across all $s \in \{0,1,2,3,4,5,7\}$ certifies $D_{\mathrm{DT}}(\MCSP_3^{(s)}) = 8$ (strict evasiveness), exact $256$-vertex Hessian identity $\Kcube = \Ecal''(0) - 4I$ with zero error, and spectral palindromes $W_2 = W_6$ at $s = 0, 1, 7$.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact $N = 8$ rational spectral, curvature, $\Ftwo$-degree, $Q_{2,4}$, and 35-cut communication census of $\MCSP_3^{(s)}$ and $\MCSP_{3,\ABP}^{(2,3)}$ (\S\ref{sec:mcsp}).}
+\label{tab:mcsp3-census}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Meta-Function} & $|\mathrm{acc}|$ & $I$ & $\Kcube$ & $\deg_{\Ftwo}$ & $Q_{2,4}$ & $\Ftwo$-rk (35 cuts) & $\R$-rk (35 cuts) \\
+\midrule
+$\MCSP_3^{(0)}$ & $8$ & $1/2$ & $7$ & $6$ & Yes & $[5, 8]$ & $[5, 8]$ \\
+$\MCSP_3^{(1)}$ & $32$ & $2$ & $71/2$ & $6$ & Yes & $[8, 16]$ & $[8, 16]$ \\
+$\MCSP_3^{(2)}$ & $96$ & $11/4$ & $65/2$ & $6$ & Yes & $[9, 16]$ & $[9, 16]$ \\
+$\MCSP_3^{(3)}$ & $126$ & $25/8$ & $145/4$ & $7$ & Yes & $[7, 11]$ & $[7, 14]$ \\
+$\MCSP_3^{(4)}$ & $206$ & $17/8$ & $107/4$ & $7$ & Yes & $[7, 16]$ & $[7, 16]$ \\
+$\MCSP_3^{(5)}$ & $238$ & $7/8$ & $49/4$ & $7$ & No & $[5, 5]$ & $[5, 5]$ \\
+$\MCSP_3^{(7)}$ & $254$ & $1/8$ & $7/4$ & $7$ & No & $[3, 3]$ & $[3, 3]$ \\
+$\MCSP_{3,\ABP}^{(2)}$ & $16$ & $1$ & $14$ & $4$ & Yes & $[4, 16]$ & $[4, 16]$ \\
+$\MCSP_{3,\ABP}^{(3)}$ & $128$ & $8$ & $224$ & $1$ & No & $[2, 2]$ & $[2, 2]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Unconditional \texorpdfstring{$\ACz$}{AC0} lower bound, Hardness Magnification, and the CHOPRS 6-Paradigm Locality Audit}
+
+Although naive influence fails on sparse $\FiveDMCSP[2^{\varepsilon n}]$ by Theorem~\ref{thm:mcsp-universal-laws}(4), composing an explicit $\Fbb_q$ Nisan--Wigderson PRG~\cite{nisan-wigderson1994} with Tal's $\ACz$ Fourier tail~\cite{tal2017} delivers an unconditional exponential $\ACz$ lower bound (following Allender--Buhrman--Kouck\'y--van Melkebeek--Ronneburger~\cite{abkmr2006} and Kabanets--Cai~\cite{kabanets-cai2000}), while Hardness Magnification~\cite{oliveira-santhanam2018,mmw2019,cjw2019} turns any $N^{1+\delta}$ lower bound into $\NP \not\subseteq \Ppoly$.
+
+\begin{theorem}[Unconditional $\ACz$ lower bound and Hardness Magnification for $\FiveDMCSP$; \ep{PROVED (unconditional)} + \ep{PROVED (conditional)} + \ep{CITED}]
+\label{thm:mcsp-ac0-mag}
+Fix $0 < \varepsilon < \frac{1}{6}$, $N = 2^n$, $s = N^\varepsilon$, and $s' = N^{1 - 2\varepsilon}$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Unconditional $\ACz$ lower bound:} For every constant depth $d \ge 2$, $M_{\ACz}(\FiveDMCSP[2^{\varepsilon n}], d) \ge \exp(\Omega(N^{\varepsilon/(4(d+1))}))$ (using $\Fbb_q$-polynomial designs $S_x = \{(u, p_x(u))\}$ with $q = \Theta(2^{\frac{\varepsilon}{4}n})$ and $\size_{\DeM}(G(z)) = \widetilde{O}(q^2) \le s$).
+\item \emph{Hardness Magnification~\cite{oliveira-santhanam2018,mmw2019,cjw2019} \ep{CITED}:} For any constant $\delta > 0$, if for all sufficiently small $\varepsilon > 0$ the problem $\GapMCSP[N^\varepsilon, N^{1-2\varepsilon}]$ (or exact $\FiveDMCSP[N^\varepsilon]$) requires circuits (resp.\ De Morgan formulas, $\TCz$, $\ACCz$) of size $> N^{1+\delta}$, then $\NP \not\subseteq \Ppoly$ (resp.\ $\NCone, \TCz, \ACCz$).
+\end{enumerate}
+\end{theorem}
+
+The exact mechanism powering Magnification simultaneously creates the \emph{CHOPRS (2020) Locality Barrier}~\cite{choprs2020}.
+
+\begin{theorem}[Sharp Ne\v{c}iporuk ceiling and CHOPRS small-oracle realizability; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]
+\label{thm:neciporuk-choprs}
+Let $0 < \varepsilon < \frac{1}{6}$, $s = N^\varepsilon$, $s' = N^{1 - 2\varepsilon}$, and $K = A_n(s) \le 2^{O(N^\varepsilon \log N)}$ ($k = \lceil\log_2 K\rceil = \widetilde{O}(N^\varepsilon)$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Sharp De Morgan Ne\v{c}iporuk~\cite{neciporuk1966} ceiling \ep{NULL}:} Every De Morgan formula obeys $c_g^{\mathrm{nc}}(V) \le 2^{L_V} - 1$ (tight at $L_V = 1, 2, 3$; exhaustive $B_8 = 4{,}140$-partition audit on $\MCSP_3^{(s)}$ confirms exact cap $c(V) \le 1 + A_n(s)$), forcing the asymptotic ceiling $\Nec(\FiveDMCSP_n^{(s)}) \le O(N \cdot s) = O(N^{1+\varepsilon})$---never reaching $N^2/\log N$.
+\item \emph{Small-oracle realizability (CHOPRS~\cite{choprs2020}):} Exact $\FiveDMCSP[N^\varepsilon]$ is computed by a binary-tree hash circuit of $\le N + 1$ oracle gates of fan-in $q_{\mathrm{tree}} = 4k = \widetilde{O}(N^\varepsilon)$. By the Patching Lemma and union bound, $\GapMCSP[N^\varepsilon, N^{1-2\varepsilon}]$ is computed with zero error by a depth-$2$ $\AND$ formula $\bigwedge_{j=1}^m \Ocal_j(T_f|_{Q_j}) \in \mathrm{Formula}[m] \circ \Ocal_{q_{\mathrm{gap}}}$ with $m = O(N^{1-\varepsilon}/\log N) < N$ oracle leaves of fan-in $q_{\mathrm{gap}} = \widetilde{O}(N^{3\varepsilon})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete 6-paradigm locality audit against {$\mathrm{Formula}[m] \circ \Ocal_q$}; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:six-paradigm-audit}
+Auditing all six classical and 5D lower-bound paradigms against $\mathrm{Formula}[m]\circ \Ocal_q$ ($m < N$, $q = \widetilde{O}(N^{3\varepsilon})$; formalized in \lean{mvct3_oracle_curvature_exceeds_nsq}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Oracle-Local \ep{NULL} (4 paradigms):} (1)~Ne\v{c}iporuk ($\le O(M q^2)$); (2)~Random restrictions / H\aa stad / Andreev ($p = N^{-\alpha}$, $\alpha > 3\varepsilon$, collapses all $\Ocal_q$ to $O(1)$-juntas w.h.p.); (3)~5D curvature/influence/heat flow---even variance-normalized, $F_{m,q} := \bigwedge_{j=1}^m \Parity_q \in \mathrm{Formula}[m]\circ\Ocal_q$ ($N = m q$) obeys exact identities $I(F_{m,q})/\Var(g) = \frac{N}{2(1-2^{-m})} > \frac{N}{2}$ and $\Kcube(F_{m,q})/\Var(g) = \frac{N^2 + N q - 2N}{1-2^{-m}} > N^2$ (\lean{mvct3_oracle_curvature_exceeds_nsq}); and (4a)~Randomized Karchmer--Wigderson games~\cite{karchmer-wigderson1988,frpu1994} \ep{CITED} ($\CC_{\mathrm{rand}}(\KW) \le D + O(\log q) = (1 + O(\varepsilon))\log_2 N$).
+\item \emph{Genuinely Non-Local:} (4b)~Strictly deterministic KW games ($\CC_{\mathrm{det}}(\KW) \le D + q$ requires separating deterministic $\Omega(q)$ from randomized $O(\log q)$ inside $\Ocal_j$); (5)~White-box gate elimination and bipolarity (Engine~C1); and (6)~White-box wire-budgeted replay / planar-treewidth separators (Engine~C2).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Engine~C1 (White-Box Bipolarity) vs.\ Linear Ceiling, and Engine~C2 vs.\ the Communication-Sparsity Ceiling}
+
+We now deploy both genuinely non-local engines on $\FiveDMCSP$, proving two sharp unconditional lower bounds that \emph{break CHOPRS Locality} alongside two independent \ep{NULL} ceilings that halt them short of $N^{1+\delta}$ in the magnification regime.
+
+\begin{theorem}[Engine~C1: Unconditional $(2N - 1)$ / $(2 - o(1))N$ white-box bipolarity lower bound and universal $Q_{2,3}$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:whitebox-bipolarity}
+Let $n \ge 2$, $N = 2^n$ (certified in \code{verify\_mvct3\_nonlocal\_mcsp\_replay\_5d.py} Module~2 and formalized in \lean{mvct3_whitebox_bipolarity_lb} and \lean{mvct3_comm_sparsity_ceiling_and_separation}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact $\FiveDMCSP$ bipolarity bound:} For every nontrivial $s < s_{\max}(n)$, $\MCSP_n^{(s)}$ is strictly bipolar in all $N$ coordinates, forcing $\size_{\DeM}(\MCSP_n^{(s)}) \ge 2N - 1$ (exact tight at $\MCSP_2^{(1)} = 7$ and $\MCSP_3^{(7)} = 15$).
+\item \emph{Breaking CHOPRS Locality on $\GapMCSP$ by $\Omega(N^\varepsilon \log N)$:} For every $0 < \varepsilon < \frac{1}{6}$ and every total completion $F$ of $\GapMCSP[N^\varepsilon, N^{1-2\varepsilon}]$, at most $2\log_2 A_n(N^{1-2\varepsilon})$ coordinates can fail bipolarity (otherwise $0^N$ or $1^N$ monotonicity packs $> A_n(s')$ accepted functions), forcing
+\begin{equation}
+\label{eq:bipolar-gap}
+\size_{\DeM}(F) \;\ge\; 2N - 4\log_2 A_n(N^{1-2\varepsilon}) - 1 \;=\; (2 - o(1))N \;\gg\; m_{\mathrm{gap}} = O\!\left(\frac{N^{1-\varepsilon}}{\log N}\right),
+\end{equation}
+a polynomial separation of $\Omega(N^\varepsilon \log N)$ above the CHOPRS oracle formula size!
+\item \emph{Universal $Q_{2,3}$ and non-hereditary refutation:} $\MCSP_n^{(s)}$ satisfies $Q_{2,3}$ on all $\binom{N}{2}$ pairs for every $n \ge 2$ and nontrivial $s$ (certified $Q_{2,4}$ for $s \le 4$ and $\RM(1,3)$ at $N = 8$, reaching hereditary $B_2$ bound $13 = 2N - 3$ on $\MCSP_3^{(5)}$), whereas alternating MUX extensions $f_N$ of size $N < 2N - 3$ refute any non-hereditary ``$Q_{2,3} \implies 2N - 3$'' claim.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Transitivity of $(\Z/2\Z)^n \le B_n$ makes every coordinate essential, and output-negation invariance $T \mapsto \ind - T$ flips the transition direction on every coordinate, forcing every coordinate to supply both a positive and a negative literal wire ($\mathrm{outdeg}_C(x) \ge 2$). In a minimal fan-in-$2$ De Morgan circuit of size $S \ge 1$, wire counting gives $2S \ge 2N + (S - 1) \implies S \ge 2N - 1$. (2) If $L$ non-bipolar coordinates are uniform in direction, monotonicity from $0^N$ (or $1^N$) accepts $2^L \le A_n(s')$ functions; hence $\le 2\log_2 A_n(s')$ coordinates fail bipolarity, giving $2S \ge 2(N - 2\log_2 A_n(s')) + (S - 1)$ (\lean{mvct3_whitebox_bipolarity_lb}). (3) Failure of $Q_{2,3}$ on a distance-$d$ pair forces $F(T) = F(T \oplus e_x \oplus e_y)$ by output negation; $B_n$-transitivity collapses $F$ to $\neg\Parity_N$ ($d$ odd), $(P_0, P_1)$ ($d < n$ even), or antipodal XOR $h_f$ ($d = n$), each contradicted by explicit size comparisons on $0, I_0, \Parity_n, z_1\wedge h, z_2\wedge h$.
+\end{proof}
+
+\begin{theorem}[Linear Gate-Elimination Ceiling; \ep{PROVED (unconditional)} + \ep{NULL}]
+\label{thm:linear-ge-ceiling}
+For every $N = 2^n \ge 8$, the circulant $\Ftwo$-linear bijection $L(x) = M_{\mathrm{circ}} x$ of odd row weight $w = 2\lfloor N/4\rfloor + 1$ ($\gcd(w, N) = 1$, computed in $\le 3N$ $\XOR$ gates via prefix parities) absorbs every sequence of $k < w = \Theta(N)$ adaptive $1$-bit restrictions without making a single output wire $y_j$ constant. Thus adaptive $1$-bit constant-propagation gate elimination (Schnorr $2N$, Paul $2.5N$, Blum $3N$, FGHK $3.1N$~\cite{schnorr1974,paul1977,blum1984,fghk2016} \ep{CITED}) is blind to any top circuit $C_{\mathrm{top}}(L(x))$ and stalls strictly at $O(N) \ll N^{1+\delta}$.
+\end{theorem}
+
+\begin{theorem}[Engine~C2: Unconditional $\Omega(N^2/\log^2 N)$ high-threshold planar bound vs.\ the Communication-Sparsity Ceiling; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]
+\label{thm:planar-comm-sparsity}
+Let $N = 2^n$ and let $D_{L|R}(F)$ denote deterministic two-party communication complexity across a bipartition $(L, R)$ of $[N]$ (verified across all $35$ balanced $(4,4)$ cuts of $\MCSP_3$ in Module~3, exposing the exact $7 + 28$ affine-flat vs.\ permutation-matrix split of $\RM(1,3)$; Table~\ref{tab:comm-phase}; formalized in \lean{mvct3_comm_sparsity_ceiling_and_separation}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Positive high-threshold planar/treewidth lower bound:} At the peak exact-size slice $s^* = \Theta(N/\log N)$ of $\Bcal_{n-1}$, Harper's edge-isoperimetric inequality~\cite{harper1964} \ep{CITED} + coordinate halving + padding averaging embeds an exact identity matrix $I_K$ ($K \ge 2^{N/(12n)}/(n N)$) into $M_{L|R}(\MCSP_n^{(s^*)})$ across \emph{every} balanced cut $\frac{N}{3} \le |L| \le \frac{2N}{3}$. By Lipton--Tarjan~\cite{lipton-tarjan1979} \ep{CITED}, for any adversarial input placement,
+\begin{align}
+\min_{\frac{N}{3} \le |L| \le \frac{2N}{3}} D_{L|R}\bigl(\FiveDMCSP_n^{(s^*)}\bigr) &= \Omega\!\left(\frac{N}{\log N}\right), \label{eq:planar-comm-lb}\\
+S_{\mathrm{planar}}\bigl(\FiveDMCSP_n^{(s^*)}\bigr) = \Omega\!\left(\frac{N^2}{\log^2 N}\right), &\qquad \tw\bigl(\FiveDMCSP_n^{(s^*)}\bigr) = \Omega\!\left(\frac{N}{\log N}\right) \label{eq:planar-lb}
+\end{align}
+(and $S_{\mathrm{planar\text{-}aligned}} = \Omega(N^2)$ on the canonical coordinate cut $z_1 = 0 \mid z_1 = 1$).
+\item \emph{The Communication-Sparsity Ceiling for Hardness Magnification \ep{NULL}:} Across \emph{every} bipartition $(L, R)$ and every $s \ge 1$, the $1$-round protocol in which Alice checks whether $T_L \in \Ucal_L(s) := \{T_C|_L : \size_{\DeM}(C) \le s\}$ and sends either $0$ or the index of $T_L$ proves unconditionally
+\begin{align}
+D_{L|R}\bigl(\GapMCSP[s, s']\bigr) &\;\le\; D_{L|R}^{\to}\bigl(\FiveDMCSP_n^{(s)}\bigr) \notag\\
+&\;\le\; \bigl\lceil \log_2(1 + A_n(s))\bigr\rceil \;=\; O\bigl(s\log(ns)\bigr). \label{eq:comm-sparsity-ceiling}
+\end{align}
+In the magnification regime $s = N^\varepsilon$ ($0 < \varepsilon < \frac{1}{6}$), $D_{L|R} \le \widetilde{O}(N^\varepsilon)$, unconditionally capping \emph{every} planar-separator bound at $\widetilde{O}(N^{2\varepsilon}) \ll N^{1/3} < N$ and \emph{every} treewidth / single-cut wire-replay bound at $\widetilde{O}(N^\varepsilon) \ll N$---sealing Engine~C2 \emph{before} even hitting Valiant's~\cite{valiant1977} \ep{CITED} $O(N)$-size Expander / Superconcentrator Wall!
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Phase transition ($\varepsilon = 0.05$): Magnification Communication-Sparsity Ceiling ($\widetilde{O}(N^{2\varepsilon}) \ll N$) vs.\ High-Threshold Planar LB ($\Omega(N^2/\log^2 N) \gg N$) (\code{verify\_mvct3\_nonlocal\_mcsp\_replay\_5d.py} Module~3D).}
+\label{tab:comm-phase}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n = \log_2 N$ & $\log_2 D_{\mathrm{UB}}$ & Mag.\ $\log_2(D_{\mathrm{UB}}^2)$ & $\log_2 D_{\mathrm{LB}}$ & High-$s^*$ $\log_2(D_{\mathrm{LB}}^2)$ \\
+\midrule
+$40$ & $5.90$ & $11.80 \ll 40$ \ep{NULL} & $31.09$ & $62.19 \gg 40$ \ep{PROVED} \\
+$80$ & $8.10$ & $16.20 \ll 80$ \ep{NULL} & $70.09$ & $140.19 \gg 80$ \ep{PROVED} \\
+$160$ & $12.42$ & $24.84 \ll 160$ \ep{NULL} & $149.09$ & $298.19 \gg 160$ \ep{PROVED} \\
+$320$ & $21.17$ & $42.34 \ll 320$ \ep{NULL} & $308.09$ & $616.19 \gg 320$ \ep{PROVED} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Five-Barrier Matrix for $\FiveDMCSP$ Hardness Magnification (\S\ref{sec:mcsp}).}
+\label{tab:five-barriers-mcsp}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.25\textwidth}p{0.12\textwidth}p{0.15\textwidth}p{0.22\textwidth}p{0.20\textwidth}@{}}
+\toprule
+\textbf{Method / Engine} & \textbf{Nat.\ Proofs} & \textbf{CHOPRS Loc.} & \textbf{5th Wall (Lin./Comm/Exp)} & \textbf{Verdict} \\
+\midrule
+Ne\v{c}iporuk / Rand.\ Restr.\ / 5D Curv. & Evades & \textbf{BITES \ep{NULL}} & --- & \ep{NULL} (local) \\
+Randomized KW Games & Evades & \textbf{BITES \ep{NULL}} & $\CC_{\mathrm{rand}} \le (1+O(\varepsilon))\log_2 N$ & \ep{NULL} (local) \\
+Engine~C1: White-Box Bipolarity / GE & \textbf{EVADES} & \textbf{BREAKS!} & \textbf{BITES \ep{NULL}}: $O(N)$ Linear Ceiling & \ep{PROVED} $(2-o(1))N$; \ep{NULL} for $N^{1+\delta}$ \\
+Engine~C2: Planar / Single-Cut Replay & \textbf{EVADES} & \textbf{BREAKS!} & \textbf{DOUBLE \ep{NULL}}: $\widetilde{O}(N^{2\varepsilon})$ + Valiant & \ep{PROVED} $\Omega(\frac{N^2}{\log^2 N})$ at $s^*$; \ep{NULL} mag. \\
+\textup{MVCT-3*} (Global Multi-Cut) & \textbf{EVADES} & \textbf{MUST EVADE} & \textbf{MUST EVADE BOTH} & \ep{OPEN} \\
+\bottomrule
+\end{tabular}
+\end{table}

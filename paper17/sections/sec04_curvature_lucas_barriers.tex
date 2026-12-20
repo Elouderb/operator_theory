@@ -1,0 +1,205 @@
+\section{5D Boolean Cube Curvature--Fourier--Heat Identity, Lucas \texorpdfstring{$\Ftwo$}{F2}-Degree Law, and Natural Proofs X-Ray}
+\label{sec:curvature-barriers}
+
+We now cross into Boolean complexity on the $s = -1$ slice of $\Mfive$. Let $\Bcal_n := \{f : \{0,1\}^n \to \{0,1\}\}$ ($N := 2^n$). For $f \in \Bcal_n$, define its spin representation $g(y) := 1 - 2f(\frac{1-y}{2}) \in \{-1,+1\}$ ($y_i = 1 - 2x_i$), Walsh--Hadamard characters $\chi_S(y) := \prod_{i\in S} y_i$, Fourier coefficients $\widehat{f}(S) = \E[f\chi_S]$, $\widehat{g}(S) = \E[g\chi_S]$ ($\widehat{g}(S) = -2\widehat{f}(S)$ for $S \neq \emptyset$, Parseval $\sum_S \widehat{g}(S)^2 = 1$), the unique $s = -1$ multilinear extension $\tilde{f}(x) := \sum_S \widehat{f}(S)\prod_{i\in S}(1 - 2x_i)$ on $[0,1]^n$~\cite{louderback-paper12}, and the 5D Bonami--Beckner heat-flow energy ($\rho = e^{-r}$, $r \ge 0$):
+\begin{equation}
+\label{eq:heat-energy}
+\Ecal_f(r) \;:=\; \|T_{e^{-r}} g\|_2^2 \;=\; \sum_{S \subseteq [n]} \widehat{g}(S)^2\, e^{-2 r |S|} \in [0, 1].
+\end{equation}
+
+\subsection{Universal Fourier-Variance Lemma}
+
+To audit every 5D spectral and curvature functional simultaneously against Razborov--Rudich Natural Proofs~\cite{razborov-rudich1997}, we first establish an exact closed-form variance law.
+
+\begin{theorem}[Universal Fourier-Variance Lemma; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:fourier-variance}
+Let $w = (w_S)_{S \subseteq [n]} \in \R^{2^n}$ be any deterministic real weight vector, set $\Fcal_w(f) := \sum_{S \subseteq [n]} w_S \widehat{g}(S)^2$, and let $\bar{w} := 2^{-n}\sum_S w_S$ and $\Var_S(w_S) := 2^{-n}\sum_S (w_S - \bar{w})^2$. For $f \sim \mathrm{Unif}(\Bcal_n)$ (certified with zero \code{Fraction} error across all $16, 256, 65{,}536$ functions at $n = 2, 3, 4$ in \code{verify\_p\_vs\_np\_5d\_barriers\_williams.py}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item The exact Fourier-square moments are $\E[\widehat{g}(S)^2] = 2^{-n}$ and
+\[
+\Cov\bigl(\widehat{g}(S)^2, \widehat{g}(T)^2\bigr) = \begin{cases}
+2(2^n - 1)/2^{3n}, & S = T,\\
+-2/2^{3n}, & S \neq T.
+\end{cases}
+\]
+\item Every spectral functional $\Fcal_w$ satisfies
+\begin{equation}
+\label{eq:univ-fourier-var}
+\E_{f \sim \mathrm{Unif}}\bigl[\Fcal_w(f)\bigr] = \bar{w}, \qquad
+\Var_{f \sim \mathrm{Unif}}\bigl(\Fcal_w(f)\bigr) = \frac{2}{2^n}\,\Var_S(w_S).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under $f \sim \mathrm{Unif}(\Bcal_n)$, the values $g(x)$ are i.i.d.\ Rademacher. In $\E[\widehat{g}(S)^2 \widehat{g}(T)^2] = 2^{-4n}\sum_{x,y,u,v}\E[g(x)g(y)g(u)g(v)]\chi_S(x\oplus y)\chi_T(u\oplus v)$, nonzero expectations arise solely from the three disjoint pairings $(x=y, u=v)$ (weight $2^{2n}$), $(x=u \neq y=v)$, and $(x=v \neq y=u)$ (each summing $\chi_{S\triangle T}(x\oplus y)$ over $x \neq y$, giving $2^n(2^n - 1)$ if $S = T$ and $-2^n$ if $S \neq T$). Subtracting $2^{-2n}$ yields (1), and contracting with $w_S w_T$ yields $\frac{2}{2^{3n}}(2^n\sum_S w_S^2 - (\sum_S w_S)^2) = \frac{2}{2^n}\Var_S(w_S)$, proving \eqref{eq:univ-fourier-var}.
+\end{proof}
+
+\subsection{Exact 5D Boolean Cube Curvature--Fourier--Heat Identity and unconditional \texorpdfstring{$\ACz$}{AC0} lower bounds}
+
+Although $\tilde{f}$ is coordinatewise harmonic ($\partial_{x_i}^2 \tilde{f} \equiv 0$), its Frobenius-squared Hessian norms on $\{0,1\}^n$ and $[0,1]^n$ obey exact spectral and heat-flow identities.
+
+\begin{theorem}[Exact 5D Boolean Cube Curvature--Fourier--Heat Identity; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:curvature-heat-id}
+For every Boolean function $f \in \Bcal_n$ ($g = 1 - 2f$, total influence $I(f) = \sum_S |S|\widehat{g}(S)^2$), the following identities hold identically (certified with \code{Fraction} error $0$ across all $256/256$ $n=3$ functions and all $65{,}536/65{,}536$ $n=4$ functions, and formalized in \lean{cubeCurvature_eq_heatSecondDeriv_sub_four_influence}, \lean{hasDerivAt_heatEnergy}, \lean{deriv_heatEnergy_zero}, \lean{second_deriv_heatEnergy_zero}, \lean{cubeCurvature_nonneg}, and \lean{cubeCurvature_eq_zero_iff_deg_le_one}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Hypercube gradient energy:}
+\begin{equation}
+\label{eq:grad-energy}
+\E_{x \in \{0,1\}^n}\bigl[\|\nabla \tilde{f}(x)\|_2^2\bigr] = \sum_{S \subseteq [n]} |S|\,\widehat{g}(S)^2 = I(f) = -\frac{1}{2}\,\Ecal_f'(0).
+\end{equation}
+\item \emph{Discrete 5D hypercube Hessian curvature:}
+\begin{equation}
+\label{eq:cube-curvature}
+\Kcube(f) := \E_{x \in \{0,1\}^n}\bigl[\|\nabla^2 \tilde{f}(x)\|_F^2\bigr] = 4\sum_{S \subseteq [n]} |S|(|S| - 1)\widehat{g}(S)^2 = \Ecal_f''(0) - 4\,I(f) \ge 0,
+\end{equation}
+with $\Kcube(f) = 0$ if and only if $\deg_{\R}(f) \le 1$ (constants and dictators).
+\item \emph{Continuous solid-cube $[0,1]^n$ Hessian curvature:}
+\begin{align}
+\Kcont(f) &:= \int_{[0,1]^n} \|\nabla^2 \tilde{f}(x)\|_F^2\,dx = 36\sum_{S \subseteq [n]} |S|(|S| - 1)\,3^{-|S|}\widehat{g}(S)^2 \notag\\
+&\phantom{:}= 36\left.\frac{d^2}{d\rho^2}\sum_{S \subseteq [n]}\widehat{g}(S)^2 \rho^{|S|}\right|_{\rho=1/3}. \label{eq:cont-curvature}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating $\tilde{f}$ gives $\partial_{x_i}\tilde{f} = -2\sum_{S \ni i}\widehat{f}(S)\chi_{S\setminus\{i\}}$ and $\partial_{x_i}\partial_{x_j}\tilde{f} = 4\sum_{S \supseteq \{i,j\}}\widehat{f}(S)\chi_{S\setminus\{i,j\}}$ ($i \neq j$). By orthonormality of $\{\chi_A\}$ on $\{0,1\}^n$, summing squares over $i$ and over ordered pairs $i \neq j$ yields $4\sum_S |S|\widehat{f}(S)^2 = I(f)$ and $16\sum_S |S|(|S|-1)\widehat{f}(S)^2 = 4\sum_S |S|(|S|-1)\widehat{g}(S)^2$. Differentiating \eqref{eq:heat-energy} twice at $r = 0$ gives $\Ecal_f'(0) = -2I(f)$ and $\Ecal_f''(0) = 4\sum_S |S|^2\widehat{g}(S)^2 = \Kcube(f) + 4I(f)$. Over $[0,1]^n$, $\int_{[0,1]^n} \chi_A \chi_B\,dx = \delta_{A,B} 3^{-|A|}$ yields \eqref{eq:cont-curvature}.
+\end{proof}
+
+\begin{corollary}[Geometric decision-tree and unconditional $\ACz$ lower bounds from 5D curvature and heat flow; \ep{PROVED (unconditional)} + \ep{CITED}]
+\label{cor:curvature-dt-ac0}
+Let $f \in \Bcal_n$ be non-constant ($I(f) > 0$, $\Var(g) = 1 - \widehat{g}(\emptyset)^2 > 0$). Then (formalized in \lean{cubeCurvature_cauchy_schwarz}, \lean{heatEnergy_jensen_ge}, and \lean{decisionTree_curvature_lb}; exact $n = 6$ benchmarks in Table~\ref{tab:bench-n6}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Curvature--influence Cauchy--Schwarz and Jensen anti-cooling:} $\Kcube(f) \ge 4(I(f)^2 - I(f))$, and $\Ecal_f(r) \ge e^{-2r I(f)}$ for every $r \in \R$.
+\item \emph{Geometric decision-tree depth lower bound:} Every deterministic decision tree for $f$ has depth
+\begin{equation}
+\label{eq:dt-curv-lb}
+D_{\mathrm{DT}}(f) \;\ge\; \max\!\left(\frac{1 + \sqrt{1 + \Kcube(f)/\Var(g)}}{2},\;\; 1 + \frac{\Kcube(f)}{4\,I(f)}\right)
+\end{equation}
+(tight on $\Parity_n$: $1 + \frac{4n(n-1)}{4n} = n$; linear $\frac{n+1}{2}$ on all bent functions).
+\item \emph{Unconditional $\ACz$ lower bounds:} Combining Jensen anti-cooling with Tal's~\cite{tal2017} (sharpening Linial--Mansour--Nisan~\cite{lmn1993}) \ep{CITED} Fourier tail for depth-$d$ size-$M$ $\ACz$ circuits gives
+\begin{align*}
+\Ecal_C(r) &\;\ge\; \max\!\Bigl(e^{-2r C_0(\log M)^{d-1}},\; \tfrac{1}{2}e^{-2r C_1(\log M)^{d-1}}\Bigr),\\
+\Kcube(C) &\;=\; O\bigl((\log M)^{2(d-1)}\bigr),
+\end{align*}
+hence $M_{\ACz}(f, d) \ge \exp(\Omega(\Kcube(f)^{1/(2(d-1))}))$. In particular, exact cooling curves $\Ecal_{\Parity_n}(r) = e^{-2nr}$, $\Ecal_{\mathrm{Bent}_n}(r) = (\frac{1+e^{-2r}}{2})^n \equiv \E_{\mathrm{Unif}}[\Ecal_f(r)]$, and
+\[
+\Ecal_{\MOD_3}(r) = \frac{1}{9} - \frac{8}{9}\re(\alpha_0^n) + \frac{8}{9}\left[\left(\frac{1+3e^{-2r}}{4}\right)^n + \re\bigl((\alpha_0^2 + \alpha_1^2 e^{-2r})^n\bigr)\right]
+\]
+($\alpha_0 = \frac{1+\omega}{2}, \alpha_1 = \frac{1-\omega}{2}$) force $M \ge 2^{\Omega(n^{1/(d-1)})}$ for $\Parity_n$, all bent functions (including $\mathrm{IP}_{n/2}$ and Rothaus cubic $\mathrm{Bent}_6$), and $\MOD_3$.
+\end{enumerate}
+\end{corollary}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact $n = 6$ 8-benchmark curvature, influence, $\Ftwo$-degree, and 5D heat-flow table (\code{verify\_p\_vs\_np\_5d\_barriers\_williams.py} Module~3).}
+\label{tab:bench-n6}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Benchmark ($n=6$)} & $I(f)$ & $\Kcube(f)$ & $\Kcont(f)$ & $\deg_{\Ftwo}$ & $D_{\mathrm{DT}}$ LB & $\Ecal_f(\frac{1}{2}\ln 3)$ & $\Ecal_f(1)$ \\
+\midrule
+$\Parity_6$ & $6$ & $120$ & $40/27$ & $1$ & $6.00$ & $0.0014$ & $0.0000$ \\
+$\Maj_6$ & $15/8$ & $75/4$ & $175/108$ & $4$ & $3.50$ & $0.3033$ & $0.1782$ \\
+$\MOD_3$ & $33/8$ & $255/4$ & $15/4$ & $5$ & $4.86$ & $0.1111$ & $0.0989$ \\
+$\mathrm{Tribes}_6$ & $27/16$ & $63/8$ & $209/54$ & $6$ & $2.17$ & $0.2254$ & $0.0952$ \\
+$\mathrm{Bent}_6$ (Rothaus) & $3$ & $30$ & $160/27$ & $3$ & $3.50$ & $0.0878$ & $0.0335$ \\
+$\mathrm{IP}_6$ & $3$ & $30$ & $160/27$ & $2$ & $3.50$ & $0.0878$ & $0.0335$ \\
+$\mathrm{Clique}_3(K_4)$ & $27/16$ & $75/8$ & $31/9$ & $6$ & $2.39$ & $0.2662$ & $0.1472$ \\
+$\mathrm{ThrOfMaj}_6$ & $3/2$ & $21/2$ & $143/54$ & $4$ & $2.75$ & $0.3964$ & $0.3037$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact Lucas \texorpdfstring{$\Ftwo$}{F2}-degree law for \texorpdfstring{$\Maj_{2k+1}$}{Maj(2k+1)} and \texorpdfstring{$\ACz[2]$}{AC0[2]} separation}
+
+In Paper~13~\cite{louderback-paper13}, evaluating the $s = -1$ Schaefer fold natively over $\Ftwo[\varepsilon]/(\varepsilon^n)$ at $\tilde{q} = 1 + \varepsilon$ recovers all $n$ symmetric threshold gates simultaneously: $F_{n,1+\varepsilon}(x) = \sum_{m=0}^{n-1}\THR_{m+1}^n(x)\varepsilon^m$. Over $\Ftwo$, the Algebraic Normal Form (ANF) degree of majority obeys an exact power-of-two law proved algebraically via Frobenius in $\Ftwo[X]$.
+
+\begin{theorem}[Exact Lucas $\Ftwo$-degree law for $\Maj_{2k+1}$ and {$\ACz[2]$} lower bounds; \ep{PROVED (unconditional)} + \ep{CITED}]
+\label{thm:lucas-maj-ac02}
+Let $k \ge 1$ and $n = 2k + 1$. Then (formalized via Frobenius in \lean{choose_add_two_pow_zmod2}, \lean{majAnfCoeff_at_two_pow_eq_one}, and \lean{majAnfCoeff_above_two_pow_eq_zero}; verified across all odd $n = 3, 5, \dots, 63$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact Lucas $\Ftwo$-degree law:} Writing $\Maj_{2k+1}(x) = \sum_{r=0}^n c_r e_r(x)$ over $\Ftwo$ with $c_r = \sum_{j=k+1}^r \binom{r}{j} \bmod 2$ and $m := \lfloor \log_2(2k+1) \rfloor$, we have $c_{2^m} = 1$ and $c_r = 0$ for every $2^m < r \le 2k + 1$. Hence
+\begin{equation}
+\label{eq:lucas-maj}
+\deg_{\Ftwo}\bigl(\Maj_{2k+1}\bigr) \;=\; 2^{\lfloor \log_2(2k + 1)\rfloor} \;\in\; \left[\frac{n + 1}{2},\; n - 1\right].
+\end{equation}
+\item \emph{Razborov--Smolensky $\ACz[2]$ separation:} By Razborov~\cite{razborov1987} and Smolensky~\cite{smolensky1987} \ep{CITED}, embedding $\{0,1\} \hookrightarrow \{1,\omega\} \subset \Fbb_4$ proves $M_{\ACz[2]}(\MOD_3, d) \ge 2^{\Omega(n^{1/(2d)})}$ and $M_{\ACz[2]}(\Maj_n, d) \ge 2^{\Omega(n^{1/(2d)})}$ (exact $n = 4, 6$ $\Ftwo$-approximation errors certified in \code{verify\_p\_vs\_np\_5d\_barriers\_williams.py} Module~4, matching exact bent nonlinearity $28/64 = 7/16$ and Smolensky's $\Fbb_4$ subspace cap $57/64 < 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In $\Ftwo[X]$, Frobenius gives $(X + 1)^{2^m + u} = (X^{2^m} + 1)(X + 1)^u$. For $0 \le u < 2^m$, comparing coefficients of $X^j$ yields $\binom{2^m + u}{j} \equiv \binom{u}{j - 2^m} \pmod 2$ for $j \ge 2^m$ and $\binom{u}{j} \pmod 2$ for $j < 2^m$. Since $k + 1 \le 2^m \le 2k + 1 < 2^{m+1}$: at $r = 2^m$ ($u = 0$), only $j = 2^m$ survives in $[k+1, 2^m]$, giving $c_{2^m} = 1$. For $r = 2^m + u$ with $1 \le u \le 2k + 1 - 2^m \le k$: terms $j \in [k+1, 2^m)$ satisfy $\binom{u}{j} = 0$ since $u \le k < j$, while terms $j \in [2^m, 2^m + u]$ sum to $\sum_{v=0}^u \binom{u}{v} = 2^u \equiv 0 \pmod 2$ since $u \ge 1$.
+\end{proof}
+
+\subsection{Natural Proofs X-Ray and the Williams \texorpdfstring{$\ACCz$/$\TCz$}{ACC0/TC0} \texorpdfstring{$O(M\log M)$}{O(M log M)} wall}
+
+Applying Theorem~\ref{thm:fourier-variance} to every WHT-computable 5D invariant exposes the exact Razborov--Rudich Natural Proofs boundary~\cite{razborov-rudich1997}, while auditing Williams's~\cite{williams2014} algorithmic method isolates the exact $\TCz$ polynomial-degree wall.
+
+\begin{theorem}[Natural Proofs X-Ray of 5D Boolean invariants and two-way escape; \ep{PROVED (unconditional)} + \ep{PROVED (conditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:natural-proofs-xray}
+For $f \sim \mathrm{Unif}(\Bcal_n)$ (verified exhaustively on all $65{,}536$ $n=4$ functions and $4{,}096$-sample Monte Carlo at $n = 6, 8$, Table~\ref{tab:np-xray}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact random moments and $\Pcls$-naturalness trap \ep{NULL}:} By Theorem~\ref{thm:fourier-variance},
+\begin{align}
+\E[\Kcube] &= n(n-1), & \Var(\Kcube) &= \frac{4n(n-1)(2n-1)}{2^n}, \label{eq:var-kcube}\\
+\E[I] &= \frac{n}{2}, & \Var(I) &= \frac{n}{2^{n+1}}, \label{eq:var-infl-deg}
+\end{align}
+and $\Pr[\deg_{\Ftwo}(f) \ge n - 1] = 1 - 2^{-(n+1)}$.
+All threshold properties on $\Kcube$, $I(f)$, $W^{\ge k}(g)$, $\Ecal_f(r)$, $r_f''(\frac{1}{2})$ (which concentrates around $0$ on scale $\sigma_n = \frac{\sqrt{8n(n-1)}}{\ln 3}2^{-n/2}$), and $\deg_{\Ftwo}(f)$ are $O(n 2^n)$-constructive and $(1 - O(2^{-n}))$-large, hence $\Pcls$-natural and blocked from separating $\NP$ from $\TCz$, $\NCone$, or $\Ppoly$ under $2^{n^\varepsilon}$-hard PRFs in $\TCz$ (Naor--Reingold~\cite{naor-reingold1997} \ep{CITED}).
+\item \emph{Exact two-way escape:} Only two 5D families evade Natural Proofs: (a) ultra-sparse non-large loci---the self-dual curvature locus $\kappa_f^{\mathrm{ratio}} = -\frac{2}{3}$ has density $2^{-2^{n-1}}$ (failing usefulness since $x_1, \Maj_n$ are self-dual \ep{NULL}), and monotone/Dedekind functions have density $2^{-\Omega(2^n)}$; and (b) \emph{non-constructive} $\FiveDMCSP$: deciding $D_{\mathrm{DAG}}^{\Ftwo}(f) > s$ (or $\size_{\DeM}(f) > s$) for $s = n^{\omega(1)}$ is large ($1 - o(1)$) and useful against $\NCone$, hence provably non-constructive in $\Ppoly$ under PRFs in $\NCone$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Williams $\ACCz$-$\SAT$ reproduction and the $\TCz$ $O(M\log M)$ denominator-clearing wall; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:williams-tc0-wall}
+Passing from truth-table invariants to Williams's~\cite{williams2014} \ep{CITED} algorithmic method (which evades Relativization~\cite{bgs1975}, Natural Proofs~\cite{razborov-rudich1997}, and Algebrization~\cite{aaronson-wigderson2009} simultaneously):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Positive 5D $\sharpSAT$ / $\ACCz$-$\SAT$ speedups:} Variable-separated width-$W$ 5D nilpotent ABPs compute exact $\sharpSAT$ in $O(W\cdot 2^{n/2})$ time, and Paper~12's $q = 0$ $\SYM \circ \AND$ fold reproduces Williams's $O(2^{n - n^\delta})$ $\ACCz$-$\SAT$ speedup via Yao~\cite{yao1990}, Beigel--Tarui~\cite{beigel-tarui1994}, and Coppersmith's~\cite{coppersmith1982} rectangular matrix multiplication, yielding $\NEXP \not\subseteq \ACCz$ \ep{CITED}.
+\item \emph{The exact $\TCz$ Polynomial-Degree Wall \ep{NULL}:} Every algebraic/polynomial representation of depth-$2$ $\THR \circ \THR$ with $M = n^{1+\varepsilon}$ bottom gates hits a quantitative wall against Williams's rectangular-MM budget $S_{\mathrm{MM}} \le 2^{0.085 n}$ (Table~\ref{tab:tc0-deg-wall}): exact Schaefer derivatives of $\Maj_{2k+1}$ require $2^{n-1}$ monomials; $\Ftwo[\varepsilon]/(\varepsilon^n)$ requires non-homomorphic carry extraction between layers; $\frac{1}{3}$-approximate $\Fp$/$\R$-polynomials require degree $\Omega(\sqrt{n})$~\cite{paturi1992,smolensky1987} \ep{CITED}; and clearing the $M$ distinct denominators $\prod_{j=1}^M Q_j(x)$ of Beigel--Reingold--Spielman~\cite{brs1995} \ep{CITED} rational approximants (degree $d_{\mathrm{BRS}} = O(\log n\log(1/\varepsilon))$) inflates the total polynomial degree to
+\begin{equation}
+\label{eq:brs-wall}
+\deg\!\left(\sum_{j=1}^M w_j P_j \prod_{\ell \neq j} Q_\ell\right) = \Omega\bigl(M\log M\log(1/\varepsilon)\bigr) \gg n \qquad (M = n^{1+\varepsilon}),
+\end{equation}
+shattering rectangular-MM batching (at $n = 127, M = n^{1.5}$, cleared degree reaches $160{,}272 \gg 127$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exhaustive $n = 2, 3, 4$ and $4{,}096$-sample Monte Carlo $n = 6, 8$ Natural-Proofs audit (\S\ref{sec:curvature-barriers}).}
+\label{tab:np-xray}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}rlrrrrr@{}}
+\toprule
+$n$ & \textbf{Domain} & $\E[I]$ / $\Var[I]$ & $\E[\Kcube]$ / $\Var[\Kcube]$ & $\Pr[\Kcube \ge \frac{n(n-1)}{2}]$ & $\Pr[\deg_{\Ftwo} \ge n-1]$ & \textbf{SD} \\
+\midrule
+$2$ & All $16$ & $1$ / $1/4$ & $2$ / $6$ & --- & $0.87500$ & $2^{-2}$ \\
+$3$ & All $256$ & $3/2$ / $3/16$ & $6$ / $15$ & --- & $0.93750$ & $2^{-4}$ \\
+$4$ & All $65{,}536$ & $2$ / $1/8$ & $12$ / $21$ & $0.95175$ & $0.96875$ & $2^{-8}$ \\
+$6$ & $4{,}096$ MC & $2.995$ ($0.214$) & $29.86$ ($4.49$) & $1.00000$ & $0.99219$ & $2^{-32}$ \\
+$8$ & $4{,}096$ MC & $4.000$ ($0.125$) & $55.99$ ($3.65$) & $1.00000$ & $0.99756$ & $2^{-128}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Quantitative $\TCz$ Polynomial-Degree Wall comparing Schaefer, Lucas, Smolensky, and BRS cleared degrees against Williams's MM budget (\code{verify\_p\_vs\_np\_5d\_barriers\_williams.py} Module~5C).}
+\label{tab:tc0-deg-wall}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $\R$-Monomials & $\deg_{\Ftwo}(\Maj_n)$ & $\sqrt{n}$ & BRS $1$-Gate & Cleared ($M=n^{1.5}$) & $\log_2 S_{\max}$ \\
+\midrule
+$7$ & $64$ & $4$ & $2.65$ & $23$ & $437$ & $0.60$ \\
+$15$ & $16{,}384$ & $8$ & $3.87$ & $40$ & $2{,}320$ & $1.28$ \\
+$31$ & $2^{30}$ & $16$ & $5.57$ & $60$ & $10{,}380$ & $2.64$ \\
+$63$ & $2^{62}$ & $32$ & $7.94$ & $84$ & $42{,}000$ & $5.36$ \\
+$127$ & $2^{126}$ & $64$ & $11.27$ & $112$ & $160{,}272 \gg 127$ & $10.79$ \\
+\bottomrule
+\end{tabular}
+\end{table}

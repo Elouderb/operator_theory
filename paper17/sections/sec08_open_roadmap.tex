@@ -1,0 +1,38 @@
+\section{Open Problems and Structural Roadmap}
+\label{sec:open-roadmap}
+
+Every unconditional theorem in Parts~I and~II lies strictly on the near side of the algebraic and Boolean complexity barriers mapped in Tables~\ref{tab:four-algebraic-walls} and~\ref{tab:five-barriers-mcsp}. We conclude by recording the five sharply isolated \ep{OPEN} frontier targets---explicitly preserving Valiant's $\VP \neq \VNP$, $\NEXP \not\subseteq \TCz$, $\NP \not\subseteq \Ppoly$, and $\Pcls \neq \NP$ as \ep{OPEN}---together with three concrete finite-combinatorial problems discovered in our exact audits.
+
+\begin{openproblem}[\textup{MVAT-1}: Depth-4 chasm break; \ep{OPEN}]
+\label{op:mvat1}
+Construct a subadditive complexity measure $\mu$ on $\C[X_{11},\dots,X_{nn}]_n$ taking values in $\Rnn$---necessarily \emph{not} a linear matrix-rank flattening (evading EGOW~\cite{egow2018}) and \emph{not} bounded above by $\Gamma_{k,\ell}^{\mathrm{hom}}(\det_n)$ (evading Sturmfels/ELSW~\cite{elsw2018})---satisfying $\mu(T) \le U(n)$ on every homogeneous $\Pi\Sigma\Pi^{[\sqrt{n}]}$ product gate $T$ and $\mu(\perm_n)/U(n) = n^{\omega(\sqrt{n})}$ (or on any 5D deformation $P_q$ with $q \notin \{-1,0\}$). By Tavenas~\cite{tavenas2015} \ep{CITED}, \textup{MVAT-1} implies $\VP \neq \VNP$.
+\end{openproblem}
+
+\begin{openproblem}[\textup{MVAT-2}: LST depth-escalation past $\Delta = \omega(\log\log n)$ on a $\VNP$-hard target, and strict padded GCT multiplicity inequalities; \ep{OPEN}]
+\label{op:mvat2}
+Either (a)~escalate Limaye--Srinivasan--Tavenas's non-uniform word-weight rank decay beyond the $\Delta = \Theta(\log\log d)$ collapse wall (\lean{lst_depth_collapse_le_exp_one}) and beyond $d = o(\log N)$ on a $\VNP$-hard polynomial ($\perm_n$ or $P_q$), or (b)~prove strict positive padded GCT multiplicity inequalities $0 < \mult_\lambda(\C[\overline{\GL_{m^2}\cdot\det_m}]_d) < \mult_\lambda(\C[\overline{\GL_{m^2}\cdot\ell^{m-n}\perm_n}]_d)$ for $m = \mathrm{poly}(n)$, bypassing BIP's~\cite{bip2019} occurrence-obstruction wall (\lean{bip_padding_dimension_flip}).
+\end{openproblem}
+
+\begin{openproblem}[\textup{MVCT-1*}: Crossing the Golden-Ratio threshold $\lambda > \phiG^2$ or dense $\THR \circ \THR$ $\SAT$ for $\NEXP \not\subseteq \TCz$; \ep{OPEN}]
+\label{op:mvct1star}
+Achieve either of the two exact triggers isolating $\NEXP \not\subseteq \TCz$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Trigger \textup{MVCT-1*a}:} Exhibit a circuit-aware restriction or quantified derandomization engine for depth-$d$ $\TCz$ achieving wire-normalized layer collapse $\E[m_{1,\mathrm{surv}}^{\ge 2}] = O(p^\lambda W)$ with $\lambda > \phiG^2 = \frac{3+\sqrt{5}}{2} \approx 2.618034$ (breaking the Berry--Esseen ceiling $c_{\mathrm{LO}} = 2 > \phiG$ by super-linear fixing $\eta > \frac{1}{2\phiG} \approx 0.309017$), which implies $\NEXP \not\subseteq \TCz$ via Chen--Tell~\cite{chen-tell2019} \ep{CITED}.
+\item \emph{Trigger \textup{MVCT-1*b}:} Construct a non-polynomial $\SAT$ algorithm running in time $O(2^n / n^{\omega(1)})$ for arbitrary-weight dense regular $\THR \circ \THR$ circuits with $m = \mathrm{poly}(n)$ gates (breaking Zaslavsky's $c \ge 1$ cell-entropy wall on $\MAJ \circ \MAJ$), which implies $\NEXP \not\subseteq \THR \circ \THR$ via Williams~\cite{williams2014} \ep{CITED} (and $\NEXP \not\subseteq \TCz$ if extended to constant depth $d$).
+\end{enumerate}
+\end{openproblem}
+
+\begin{openproblem}[\textup{MVCT-2}: Grand barrier-free separation $\NP \not\subseteq \Ppoly$ and $\Pcls \neq \NP$; \ep{OPEN}]
+\label{op:mvct2}
+Any proof of $\NP \not\subseteq \Ppoly$ (and hence $\Pcls \neq \NP$) must simultaneously defeat Relativization~\cite{bgs1975}, Razborov--Rudich Natural Proofs~\cite{razborov-rudich1997}, and Algebrization~\cite{aaronson-wigderson2009}---either through an ultra-sparse non-large algebraic invariant (density $2^{-\omega(n)}$) or through a non-constructive algorithmic/magnification route such as \textup{MVCT-3*}.
+\end{openproblem}
+
+\begin{openproblem}[\textup{MVCT-3*}: Global multi-cut non-local lower bound on $\GapMCSP$; \ep{OPEN}]
+\label{op:mvct3star}
+Prove an $N^{1 + \delta}$ circuit (or De Morgan formula) lower bound for $\GapMCSP[N^\varepsilon, N^{1 - 2\varepsilon}]$ (for some $\delta > 0$ and all sufficiently small $\varepsilon > 0$) using a genuinely global multi-cut non-local invariant that simultaneously evades: (i)~CHOPRS Locality (failing on $\mathrm{Formula}[m]\circ\Ocal_{\widetilde{O}(N^{3\varepsilon})}$), (ii)~the $O(N)$ Linear Gate-Elimination Ceiling (Theorem~\ref{thm:linear-ge-ceiling}), and (iii)~the $\widetilde{O}(N^\varepsilon)$ Single-Cut Communication-Sparsity Ceiling (Theorem~\ref{thm:planar-comm-sparsity}(2))---for instance by separating $\CC_{\mathrm{det}}(\KW)$ from $\CC_{\mathrm{rand}}(\KW)$ across the $m = O(N^{1-\varepsilon}/\log N)$ overlapping $\NP$ oracle sub-problems. By Hardness Magnification (Theorem~\ref{thm:mcsp-ac0-mag}(2)), \textup{MVCT-3*} implies $\NP \not\subseteq \Ppoly$ (resp.\ $\NP \not\subseteq \NCone$).
+\end{openproblem}
+
+\begin{remark}[Concrete finite-combinatorial problems arising from Parts~I and~II; \ep{OPEN}]
+\label{rem:finite-open}
+Three self-contained structural questions remain open below the grand complexity walls: (1)~proving $\max_{P_q(X)=0}\rank H_{P_q}(X) = n^2$ for all $n \ge 5$ and all $q \in \C \setminus \{-1,0\}$ (completing Theorem~\ref{thm:mr-hessian} for $P_q$); (2)~characterizing the unique codimension-$1$ multilinear syzygy of $\PSP_{2,2}^{\mathrm{hom}}(\perm_4) = 1811 < 1812$ (Theorem~\ref{thm:psp-saturation}) for general $n \ge 4$; and (3)~deriving a closed-form formula for the interleaving-cut bipartition rank $\rank M_{P|N}(P_n(q))$ ($8$ on $\{1,3\}|\{2,4\}$ at $n = 4$; $15$ on $\{1,3\}|\{2,4,5\}$ at $n = 5$) in terms of the run-structure of $P \subseteq [n]$.
+\end{remark}

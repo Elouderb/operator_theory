@@ -21,3 +21,6 @@ import Hyperops.Groups.EllipticStrip2
 import Hyperops.Groups.FrontierTranscendence5D
 import Hyperops.Groups.Paper15AdelicBarriers5D
 import Hyperops.Groups.Paper16Unconditional5D
+import Hyperops.Groups.Paper17Complexity5D
+import Hyperops.Groups.Paper18Transcendence5D
+import Hyperops.Groups.Paper18AnalyticAndWn5D

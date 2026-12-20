@@ -1,0 +1,55 @@
+\section{Introduction, 5D Complexity Architecture, and Provenance Ledger}
+\label{sec:intro}
+
+\subsection{From continuous 5D encodings to algebraic and Boolean complexity barriers}
+
+Across Ethan Louderback's continuous hyperoperation series, the 5D elliptic master space $\Mfive = (s, u, r, a, b)$ has served as a common geometric arena for analytic transcendence (Papers~14--16~\cite{louderback-paper16}), hypercomplex rank collapse (Paper~8~\cite{louderback-paper8}), nilpotent polynomial encodings (Paper~10~\cite{louderback-paper10}), Weil-algebra $k$-jet prolongations (Paper~13~\cite{louderback-paper13}), and Boolean and algebraic complexity (Paper~12~\cite{louderback-paper12}). Paper~12 established the core dictionary inside the collapsed $s = -1$ polynomial and Boolean slice: the $q$-deformed exterior algebra $\Lambda_q(\C^n)$ continuously deforms $\det_n$ into $\perm_n$, $s = -1$ smooth gates generate exact multilinear Boolean extensions, the Bonami--Beckner M\"obius rank heat flow governs noise stability and influence, and nilpotent matrix-rank compilation embeds Boolean formulas into upper-triangular Algebraic Branching Programs (ABPs).
+
+The present monograph, Paper~17, pushes that program systematically onto the modern complexity-theoretic frontier across both the algebraic ($\VP$ vs.\ $\VNP$) and Boolean ($\ACz$, $\ACz[p]$, $\ACCz$, $\TCz$, $\NCone$, and $\Pcls$ vs.\ $\NP$) hierarchies. Throughout, we enforce a strict \emph{Barrier-X-Ray} discipline: every unconditional positive theorem is paired with an equally explicit \ep{NULL} barrier audit specifying the exact ceiling at which the method halts. In particular, $\VP \neq \VNP$, $\Pcls \neq \NP$, $\NP \not\subseteq \Ppoly$, and $\NEXP \not\subseteq \TCz$ are explicitly preserved as \ep{OPEN}.
+
+\subsection{Epistemic provenance conventions}
+
+Following Papers~12 and~16~\cite{louderback-paper12,louderback-paper16}, every theorem, proposition, corollary, and open problem carries one or more provenance tags via \ep{\dots}:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \ep{PROVED (unconditional)}: complete self-contained mathematical proof with no unproven complexity or cryptographic hypotheses (or relying only on explicitly \ep{CITED} unconditional theorems).
+\item \ep{PROVED (conditional)}: mathematical proof depending explicitly on a named standard hypothesis (such as $2^{n^\varepsilon}$-hard pseudorandom functions in $\TCz/\NCone$, $\omega = 2$, or a hypothetical circuit lower bound / $\SAT$ speedup).
+\item \ep{PROVED (computer-assisted)}: proof incorporating an exact rational, integer/CRT, symbolic, finite-field, or exhaustive state-space certification in the accompanying Python suite ($409{,}607/409{,}607$ passing checks).
+\item \ep{CITED}: published theorem from the algebraic or Boolean complexity literature.
+\item \ep{NUMERICAL}: high-precision asymptotic evaluation, SVD curve, or live prototype benchmark.
+\item \ep{NULL}: proved complexity barrier, rank explosion, naturalness trap, locality collapse, or sharpness ceiling refuting a naive path to a super-polynomial separation.
+\item \ep{OPEN}: open mathematical frontier isolated by this study.
+\end{itemize}
+Typewriter font (\code{script.py}, \code{Paper17Complexity5D.lean}) denotes files and scripts, while monospace declaration identifiers are reserved strictly for verbatim public declarations verified in \code{Hyperops.Groups.Paper17Complexity5D} ($65$ public theorems/lemmas, $0$ \code{sorry}, $0$ custom axioms).
+
+\subsection{Cohesive two-part architecture and master summary table}
+
+The monograph proceeds along a single structural arc from algebraic $\det_n/\perm_n$ deformations (Part~I, \S\S\ref{sec:det-perm}--\ref{sec:depth4}) to Boolean curvature, $\TCz$-$\SAT$, $\FiveDMCSP$, and formal verification (Part~II, \S\S\ref{sec:curvature-barriers}--\ref{sec:open-roadmap}). Table~\ref{tab:master-index} summarizes the headline theorems, provenance tags, and Lean~4 certificates across all eight sections.
+
+\begin{table}[htbp]
+\centering
+\caption{Master headline theorem index for Paper~17 with epistemic provenance and verbatim Lean~4 certificates in \code{Paper17Complexity5D.lean}.}
+\label{tab:master-index}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.11\textwidth}p{0.34\textwidth}p{0.21\textwidth}p{0.29\textwidth}@{}}
+\toprule
+\textbf{Section / Thm.} & \textbf{Headline Result} & \textbf{Provenance} & \textbf{Lean~4 Certificate (\code{Paper17Complexity5D})} \\
+\midrule
+\S\ref{sec:det-perm} \newline Thms.~\ref{thm:stab-collapse}--\ref{thm:strip1-polya} & All-$n$ $\gl_{n^2}$ stabilizer collapse ($2n-2$ vs.\ $2n^2-2$), closed-form $\det H_{\perm_n}(X_{\mathrm{MR}})$, $\dc(L_t)\ge\lceil n^2/2\rceil$, Dual Eisenstein $\perm_3$-Revival $q^3=+1$, Strip-1 Phase-Sign Thm. & \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} & \lean{stabDim_jump_eq}, \lean{dual_eisenstein_perm3_revival}, \lean{polya_3x3_commutative_impossibility}, \lean{strip1_phase_sign_hecke3P} \\
+\addlinespace[2pt]
+\S\ref{sec:det-perm} \newline Thms.~\ref{thm:quat-polya}--\ref{thm:gct-egow-audit} & Quaternionic P\'olya Breakdown $-\det_3^{\mathrm{nc}}(Q_3\circ X)=\perm_3(X)$ \& $S^3$ pencil, $\ABP_{\mathrm{nc}}(L_t^{\mathrm{nc}})=2^{n+1}-2n-2$, $n=4$ bi-Koszul golden resonance, GCT/BIP/EGOW audit. & \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} & \lean{quaternionic_polya_breakdown}, \lean{quaternionic_geodesic_pencil_re}, \lean{abpNC_gt_two_pow}, \lean{biKoszul_golden_resonance_iff}, \lean{bip_padding_dimension_flip} \\
+\addlinespace[2pt]
+\S\ref{sec:depth4} \newline Thms.~\ref{thm:psp-saturation}--\ref{thm:depth4-ceiling-fourwalls} & Sturmfels global minimum $\Gamma_{k,\ell}^{\mathrm{hom}}(P_q)\ge\Gamma_{k,\ell}^{\mathrm{hom}}(\det_n)$, uniform $2^{(0.08697-o(1))\sqrt{n}}$ depth-4 LB, All-$n$ Shifted Laplace-Syzygy Law, LST on 5D $\IMM_{n,d}^{(q)}$, Four-Wall audit. & \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL} & \lean{laplaceSyzygy_strict_separation}, \lean{laplaceSyzygy_relative_ratio}, \lean{reachable_multilinear_n4_ceilings}, \lean{lst_depth_collapse_le_exp_one} \\
+\addlinespace[2pt]
+\S\ref{sec:curvature-barriers} \newline Thms.~\ref{thm:fourier-variance}--\ref{thm:williams-tc0-wall} & Universal Fourier-Variance Lemma, 5D Cube Curvature--Fourier--Heat Identity $\Kcube=\Ecal_f''(0)-4I(f)$ ($65{,}536$ $n=4$ audit), Lucas $\deg_{\Ftwo}(\Maj_{2k+1})=2^{\lfloor\log_2 n\rfloor}$, Natural Proofs X-Ray, Williams $\ACCz$/$\TCz$ $O(M\log M)$ wall. & \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} & \lean{cubeCurvature_eq_heatSecondDeriv_sub_four_influence}, \lean{heatEnergy_jensen_ge}, \lean{decisionTree_curvature_lb}, \lean{majAnfCoeff_above_two_pow_eq_zero} \\
+\addlinespace[2pt]
+\S\ref{sec:tc0-sat} \newline Thms.~\ref{thm:spectral-disj-wall}--\ref{thm:etg-boolean-obstruction} & $\EQ$/$\DISJ_m$ rank explosion ($\Theta(2^{0.55005m}/\sqrt{m})$, $p_*(1-p_*)=\frac{1}{9}$), Idempotent-Tail Jet FFT, Alg.~3B $O(m^2 2^{n-(n-m)/(m+1)})$ \& Alg.~3B-Lin, Russo--Margulis \& $p^{3/2}W$ contraction, Golden-Ratio Crossing Law $c(\lambda)<\phiG\iff\lambda>\phiG^2$. & \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} & \lean{alg3BExponent_strict_speedup}, \lean{alg3BLin_exponent_law}, \lean{disj_frob_variance_eq_one_ninth}, \lean{golden_ratio_crossing_lt_iff}, \lean{russo_margulis_contraction}, \lean{literal_absorption_wire_contraction} \\
+\addlinespace[2pt]
+\S\ref{sec:mcsp} \newline Thms.~\ref{thm:mcsp-census}--\ref{thm:planar-comm-sparsity} & Exact $\size_{\DeM}=L_{\DeM}$ on all $256$ $\Bcal_3$ fns, even-spectrum \& $\Ftwo$-degree parity laws, $\ACz$ LB, CHOPRS 6-paradigm audit, $(2-o(1))N$ white-box bipolarity LB, $\Omega(N^2/\log^2 N)$ planar LB, Communication-Sparsity Ceiling $\widetilde{O}(N^\varepsilon)$. & \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL} & \lean{mcsp_even_spectrum_law}, \lean{mcsp_f2_degree_parity_law}, \lean{mcsp_sparsity_influence_curvature_ceilings}, \lean{mvct3_whitebox_bipolarity_lb}, \lean{mvct3_oracle_curvature_exceeds_nsq}, \lean{mvct3_comm_sparsity_ceiling_and_separation} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An honest map of algebraic and Boolean complexity barriers}
+
+A recurring theme across both parts of this volume is that \emph{structural exactness on $\Mfive$ exposes the precise mathematical mechanism behind every known barrier}. In Part~I, the four algebraic walls---(1) the Depth-4 $\det_n$ / ELSW shifted-partial ceiling, (2) the LST $\Delta = \Theta(\log\log d)$ depth-collapse wall, (3) the EGOW linear-rank and Algebraic Natural Proofs ceiling, and (4) the BIP $m \ge n^{25}$ GCT occurrence-obstruction wall---are mapped alongside Paper~8's Quaternionic P\'olya Breakdown, which localizes the $\det_n$ vs.\ $\perm_n$ chasm to the commutator ideal $I_{\mathrm{comm}} = \langle [X_{ab}, X_{cd}]\rangle$. In Part~II, the five Boolean walls---(1) Relativization, (2) Razborov--Rudich Natural Proofs, (3) Algebrization, (4) the CHOPRS locality barrier (paired with the $2$-vs.-$\phiG$ Berry--Esseen shrinkage gap in $\TCz$-$\SAT$), and (5) the Linear Gate-Elimination and Communication-Sparsity + Valiant-Expander ceilings---are mapped with exact constants, culminating in five sharpened open targets (\textup{MVAT-1}, \textup{MVAT-2}, \textup{MVCT-1*}, \textup{MVCT-2}, and \textup{MVCT-3*}) in Section~\ref{sec:open-roadmap}.

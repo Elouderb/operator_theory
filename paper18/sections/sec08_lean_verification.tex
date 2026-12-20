@@ -1,0 +1,120 @@
+\section{Lean~4 Machine Verification and Complete Computational Verification Ledger}
+\label{sec:verification}
+
+Every algebraic, differential, valuation-theoretic, combinatorial, and lattice-conservation core of Paper~18 has been independently machine-checked in Lean~4 across two dedicated zero-\code{sorry} modules inside \code{lean/Hyperops/Groups/}, complemented by $266/266$ automated symbolic, exact-rational, $p$-adic, finite-field, LP, and $115$--$180$-dps numerical checks across ten reproducible Python verification scripts.
+
+\subsection{Lean~4 formalization (\texorpdfstring{$158$}{158} public theorems, \texorpdfstring{$0$}{0} \texorpdfstring{\code{sorry}}{sorry})}
+
+\begin{theorem}[Paper~18 Lean~4 Machine-Verification Certificate; \ep{PROVED (computer-assisted)}]
+\label{thm:paper18-lean-certificate}
+The two Paper~18 Lean~4 modules inside \code{lean/Hyperops/Groups/} compile cleanly with zero \code{sorry}s, zero custom axioms, and zero warnings:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \code{Paper18Transcendence5D.lean}: $76$ public theorems ($+1$ private helper, $20$ definitions) formalizing the relativistic $s = -2$ Lorentz $\SO^+(1,1)$ Lie group law, Einstein velocity addition, hyperbola level curves, diagonal biquadratic and Strip-2 square root, Chebyshev--Lucas recurrence, Pell--NSW integer sub-semigroup, exact \code{HasDerivAt} Strip-1 curvature and signed-real $3$-hit witness, $2$D $(s, r)$ zero-exception collapse, tensor-subrank threshold $\sigma > 3r + 2$, multi-constant coupling penalty, Double-Collinearity determinant splitting, universal Strassmann syzygy $3a_3 + 2a_2 = \frac{1}{2}$, prime-by-prime $p$-adic $3$-hit witnesses, the constructive Golden-Ratio $5$-Hit Witness over any \code{CommRing R} (depending solely on \code{[propext, Quot.sound]} with zero \code{Classical.choice}!), $E_1$ formal-group central binomial law, and $p$-adic elliptic and Carlitz Strassmann dominance.
+\item \code{Paper18AnalyticAndWn5D.lean}: $82$ public theorems ($14$ definitions) formalizing the $N_n$ nested exponential tower, global real-analyticity, strict monotonicity, and bijectivity of $N_2$/$W_2$ on $\R$, exact $W_1$/$W_2$ change-of-variables integrands for $\gamma$ and Gompertz $\delta = \|W_1'\|_{L^2}^2$, unconditional non-rationality of $(p/q)^{p/q}$ for all non-integer rationals, universal $k$-fold coupled reflection parity and very-well-poised parity flip, Gessel Super-Catalan integrality and binomial/factorial divisibility, the Normalization-Inflation Illusion Theorem and $\Thcan$ rescaling invariance, the $v_2 \equiv 0$ IBP kink law, $\omegaSC(\frac{1}{2}) = \frac{\pi}{4} - \frac{\ln 2}{2}$, co-rank-$1$ SNF strict separation, machine-checked $k = 15, 14, 13$ crossing inequalities, Quotient-Determinant Conservation ($\Theta_{\mathrm{non\text{-}vanishing}} \le 1$), critical LCM KKT reduction, logarithmic kernel $u^m$ pullback, $\Ein(k)$/Gompertz/$\Chi(1)$ exact algebra, $2$D Radon $\zeta(2)$-elimination, and Rank-$1$ Kronecker Tensor Conservation.
+\end{enumerate}
+Together these two modules contribute $76 + 82 = 158$ new public machine-checked Lean~4 theorems.
+\end{theorem}
+
+Table~\ref{tab:lean4-crossindex} provides a verbatim cross-index mapping Paper~18's sections and flagship theorems to exact Lean~4 declarations in \code{Paper18Transcendence5D.lean} and \code{Paper18AnalyticAndWn5D.lean}.
+
+\begin{table}[ht]
+\centering
+\caption{Verbatim Lean~4 theorem cross-index across \code{Paper18Transcendence5D.lean} ($76$ public theorems) and \code{Paper18AnalyticAndWn5D.lean} ($82$ public theorems).}
+\label{tab:lean4-crossindex}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Paper~18 Result & Lean~4 Module & Verbatim Lean~4 Identifiers \\
+\midrule
+Thm.~\ref{thm:s2-lorentz} ($s=-2$ $\SO^+(1,1)$ & \code{Paper18Transcendence5D.lean} & \lean{R\_rel\_sq}, \lean{R\_rel\_pos}, \lean{R\_rel\_one}, \lean{abs\_sqrt\_mul\_lt\_R\_rel}, \lean{lam\_rel\_pos}, \\
+\quad radical, hyperbola, $\sqrt{\phantom{x}}$) & & \lean{lam\_rel\_one}, \lean{lam\_rel\_inv}, \lean{x\_of\_lam\_lam\_rel}, \lean{lam\_rel\_inj}, \lean{R\_rel\_x\_of\_lam}, \\
+& & \lean{lam\_rel\_x\_of\_lam}, \lean{x\_of\_lam\_mul}, \lean{lam\_rel\_A\_rel}, \lean{x\_of\_lam\_inv}, \lean{lam\_rel\_inv\_rel}, \\
+& & \lean{A\_rel\_comm}, \lean{A\_rel\_assoc}, \lean{A\_rel\_one\_left}, \lean{A\_rel\_one\_right}, \lean{A\_rel\_inv\_right}, \\
+& & \lean{inv\_rel\_inv\_rel}, \lean{v\_rel\_A\_rel}, \lean{lorentz\_boost\_mul}, \lean{A\_rel\_half\_two\_three}, \\
+& & \lean{D\_hyp\_eq\_C\_hyp\_sq\_sub\_one}, \lean{C\_hyp\_gt\_one}, \lean{A\_rel\_hyperbola}, \lean{A\_rel\_diag\_biquadratic}, \\
+& & \lean{M\_rel\_half\_eq\_x\_of\_lam}, \lean{A\_rel\_M\_rel\_half} \\
+Thm.~\ref{thm:s2-strip2-strip3} (Chebyshev Strip~2 & \code{Paper18Transcendence5D.lean} & \lean{lam\_rel\_M\_rel\_nat}, \lean{M\_rel\_nat\_succ}, \lean{M\_rel\_nat\_chebyshev\_recurrence}, \\
+\quad \& Pell--NSW semigroup) & & \lean{pellNSW\_recurrence}, \lean{pellNSW\_neg\_pell}, \lean{pellNSW\_sqrt2\_power}, \lean{R\_rel\_pellNSW}, \\
+& & \lean{lam\_rel\_pellNSW}, \lean{A\_rel\_pellNSW}, \lean{M\_rel\_nat\_pellNSW}, \lean{pellNSW\_seven\_tetration} \\
+Thm.~\ref{thm:2d-collapse}, Lem.~\ref{lem:strip1-curvature}, & \code{Paper18Transcendence5D.lean} & \lean{strip1\_first\_deriv}, \lean{strip1\_second\_deriv}, \lean{strip1\_strict\_concave}, \\
+\quad Thms.~\ref{thm:strip1-4case-signed}, \ref{thm:strip12-miracles-kappa1}, & & \lean{strip1\_strict\_convex}, \lean{strip1\_signed\_inflection\_sign}, \lean{strip1\_pure\_integer\_three\_point\_law}, \\
+\quad \ref{thm:ssyt-schur-conservation}, \ref{thm:compressed-jet-pde} & & \lean{signed\_real\_three\_hit\_witness}, \lean{signed\_real\_three\_hit\_inflection\_flip}, \\
+& & \lean{collapse\_s0\_sm1\_harmonic}, \lean{collapse\_sm1\_two\_ranks}, \lean{collapse\_sm2\_two\_ranks}, \\
+& & \lean{collapse\_sm1\_sm2}, \lean{collapse\_s0\_sm1\_half}, \lean{collapse\_s0\_sm2\_half}, \\
+& & \lean{ee\_canonical\_slope\_bound}, \lean{ee\_boxcox\_slope\_bound}, \lean{thetaMaxKron\_lt\_one}, \\
+& & \lean{tensor\_subrank\_threshold\_mobius}, \lean{multiConstant\_coupling\_penalty} \\
+Lem.~\ref{lem:padic-double-collinearity}, Thms.~\ref{thm:padic-unramified-3}, & \code{Paper18Transcendence5D.lean} & \lean{double\_collinearity\_det\_split}, \lean{collinear\_iff\_beta0\_eq\_zero}, \lean{rank1\_coeff\_sum\_eq\_one}, \\
+\quad \ref{thm:padic-ramified-5}, \ref{thm:carlitz-max3q}, \ref{thm:padic-elliptic-ceiling} & & \lean{strassmann\_syzygy}, \lean{padic\_unramified\_strassmann\_dominance}, \lean{padic\_universal\_three\_hit\_family}, \\
+& & \lean{padic\_three\_hit\_witness\_p2\_p3\_p5\_p7}, \lean{golden\_ratio\_five\_hit\_ring}, \\
+& & \lean{golden\_ratio\_five\_hit\_real}, \lean{golden\_ratio\_five\_hit\_det\_zero}, \\
+& & \lean{formal\_group\_E1\_central\_binomial\_values}, \lean{formal\_group\_E1\_central\_binomial\_rec}, \\
+& & \lean{elliptic\_padic\_strassmann\_dominance}, \lean{carlitz\_strassmann\_ceiling\_ge\_three}, \\
+& & \lean{carlitz\_strassmann\_val\_dominance\_ge3}, \lean{carlitz\_strassmann\_val\_dominance\_q2} \\
+\midrule
+Thms.~\ref{thm:w1-w2-integrals}, \ref{thm:wn-numeric-sroot3} & \code{Paper18AnalyticAndWn5D.lean} & \lean{N\_tower\_zero}, \lean{N\_tower\_one}, \lean{N\_tower\_two}, \lean{N\_tower\_at\_zero}, \lean{N\_tower\_at\_one}, \\
+\quad ($W_n$ tower, $W_2$ bij., & & \lean{N\_tower\_pos}, \lean{N\_tower\_deriv\_pos\_of\_pos}, \lean{hasDerivAt\_N\_tower}, \lean{N\_tower\_log\_deriv}, \\
+\quad $\sroot_3 \notin \Q$) & & \lean{N\_tower\_strictMonoOn\_pos}, \lean{N\_tower\_deriv\_two\_eq}, \lean{w2DerivFactor\_ge\_three\_fourths}, \\
+& & \lean{w2DerivFactor\_pos}, \lean{N\_tower\_deriv\_two\_pos}, \lean{N\_tower\_two\_strictMono}, \\
+& & \lean{N\_tower\_two\_injective}, \lean{neg\_one\_le\_mul\_exp}, \lean{N\_tower\_two\_bijective}, \lean{tMinW2\_quadratic}, \\
+& & \lean{hasDerivAt\_w2DerivFactor}, \lean{deriv\_w2DerivFactor\_at\_tMinW2}, \lean{w1\_exp\_neg\_eq}, \\
+& & \lean{w1\_deriv\_chain\_factor}, \lean{gompertz\_L2\_integrand\_eq}, \lean{gamma\_w1\_integrand\_eq}, \\
+& & \lean{w2\_u\_rational\_recovery}, \lean{no\_nat\_pow\_self\_eq}, \lean{coprime\_pow\_eq\_imp\_prime\_dvd\_padicVal}, \\
+& & \lean{no\_nat\_pow\_eq\_self\_pow\_coprime}, \lean{superroot\_rat\_pow\_not\_rat} \\
+Thms.~\ref{thm:catalan-3fold-span-v20}--\ref{thm:catalan-k13-k14-k15} & \code{Paper18AnalyticAndWn5D.lean} & \lean{pochQ\_reflect}, \lean{R\_kfold\_reflect}, \lean{alternating\_pair\_sign\_odd\_beta\_cancel}, \\
+\quad (Catalan $k$-fold, SC, & & \lean{alternating\_pair\_sign\_even\_beta\_reinforce}, \lean{alternating\_pair\_sign\_odd\_k\_even\_b\_kills\_even}, \\
+\quad $\Thcan$, $k=13,14,15$) & & \lean{parity\_flip\_factor\_reflect}, \lean{parity\_flipped\_odd\_k\_even\_b\_cancels\_odd}, \\
+& & \lean{superCatalanQ\_eq\_choose}, \lean{superCatalanQ\_zero\_left}, \lean{superCatalanQ\_recurrence}, \\
+& & \lean{superCatalanQ\_isNat}, \lean{superCatalan\_choose\_dvd}, \lean{superCatalan\_factorial\_dvd}, \\
+& & \lean{Theta\_can\_eq\_one\_add\_lambda\_eff}, \lean{Theta\_can\_rescale\_invariant}, \lean{lambda\_eff\_rescale\_invariant}, \\
+& & \lean{Theta\_raw\_strict\_inflate\_of\_lt\_one}, \lean{Theta\_raw\_strict\_deflate\_of\_lt\_one}, \\
+& & \lean{Theta\_raw\_strict\_deflate\_of\_gt\_one}, \lean{Theta\_raw\_eq\_one\_iff\_Theta\_can\_eq\_one}, \\
+& & \lean{Theta\_raw\_gt\_one\_iff\_Theta\_can\_gt\_one}, \lean{betaOddKink\_at\_three}, \lean{betaOddKink\_continuous}, \\
+& & \lean{betaOddKink\_pos}, \lean{omegaOdd3Fold\_eq\_two\_omegaSCHalf}, \lean{omegaSCHalf\_bounds}, \lean{omegaSCHalf\_pos}, \\
+& & \lean{coRankOne\_snf\_strict\_bounds}, \lean{coRankOne\_snf\_eq\_half\_at\_two}, \lean{kfold\_integrand\_neg\_log\_gt\_leading}, \\
+& & \lean{log\_three\_lower\_from\_pow}, \lean{theta15\_full\_215\_gt\_one}, \lean{log\_32\_ratio\_lower\_from\_pow}, \\
+& & \lean{theta14\_bare\_SC\_328\_gt\_one}, \lean{theta13\_snf\_32\_gt\_one} \\
+Thms.~\ref{thm:tensor-additivity-dichotomy}--\ref{thm:gompertz-rank5-swave} & \code{Paper18AnalyticAndWn5D.lean} & \lean{quotient\_det\_factorization}, \lean{quotient\_det\_index\_formula}, \lean{quotient\_coset\_norm\_lower\_bound}, \\
+\quad ($\gamma$ Radon, quotient-det, & & \lean{quotient\_det\_conservation\_theta\_ceiling}, \lean{gamma\_critical\_lcm\_kkt\_reduction}, \\
+\quad $\frac{du}{-\ln u}$, $\Ein$/Gompertz) & & \lean{hasDerivAt\_rpow\_monomial}, \lean{log\_kernel\_power\_pullback}, \lean{log\_kernel\_nat\_power\_pullback}, \\
+& & \lean{log\_kernel\_2d\_monomial\_pullback}, \lean{ein\_diff\_gamma\_free}, \lean{ein\_sum\_telescope}, \\
+& & \lean{gompertz\_ein\_relation}, \lean{chi\_ei\_e1\_linear\_dep}, \lean{radon\_2d\_offdiag\_geom\_sum}, \\
+& & \lean{radon\_2d\_offdiag\_quotient}, \lean{radon\_2d\_gamma\_coeff\_conservation}, \lean{tensor\_kronecker\_conservation} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Complete ten-script Python verification ledger (\texorpdfstring{$266/266$}{266/266})}
+
+\begin{theorem}[Complete $266/266$ Computational Verification Certificate; \ep{PROVED (computer-assisted)}]
+\label{thm:paper18-python-certificate}
+All ten verification scripts listed in Table~\ref{tab:p18-python-ledger} execute deterministically under a strict $4$-CPU-thread cap with exit code~$0$ and pass all $266/266$ assertions ($0$ failures).
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Complete $10$-script Python verification ledger for Paper~18 ($266/266$ checks passed, $0$ failed, strict $4$-thread CPU cap).}
+\label{tab:p18-python-ledger}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+Sec. & Verification Script (\code{scratch/}) & Primary Certified Results & Precision / Algebra & Time & Checks \\
+\midrule
+\S\ref{sec:s-axis}--\ref{sec:nonarch} & \code{verify\_general\_5d\_transcendence\_forcing\_theory.py} & $s$-axis $\{-2,-1,0\}$, $y''$, signed `3`, Dual S2, $\Mfive(\tau)$ $\le 2$ & SymPy + 135 dps + mod $5^{50}$ & $3.93\,\mathrm{s}$ & $17/17$ \\
+\S\ref{sec:s-axis} & \code{verify\_sr\_plane\_forcing\_and\_relativistic\_s2\_5d.py} & $\SO^+(1,1)$, Pell--NSW, 2D collapse, Six-Exp, 90-entry atlas & SymPy + 140 dps & $10.16\,\mathrm{s}$ & $14/14$ \\
+\S\ref{sec:nonarch} & \code{verify\_nonarchimedean\_three\_world\_ceiling\_5d.py} & $\Cp$ unram `=3`, $\Q_5(\sqrt{5})$ 5-hit, $\Cinf$ $\max(3,q)$, $\Ehat(\Q_5)$ `3>2` & SymPy + mod $p^{50}, 5^{30}$ & $1.78\,\mathrm{s}$ & $13/13$ \\
+\S\ref{sec:strip-tensor} & \code{verify\_pi\_pi\_epi\_5d\_tensor\_bridge.py} & 2-term miracles, $\kappa=1$ Pad\'e, SSYT $42/42$, 5D PDEs, 20 LPs & SymPy + Fraction + 140 dps & $3.04\,\mathrm{s}$ & $95/95$ \\
+\S\ref{sec:strip-tensor} & \code{verify\_pi\_pi\_tier2\_routes\_and\_5d\_transcendence.py} & $E_1/E_0$ mod $p^{60}$, $\Gamma_3$, $\Bico$ $S$-dual, $S_\pm$ Pad\'e, $\sigma>3r+2$ & SymPy + mod $p^{60}$ + 180 dps & $3.10\,\mathrm{s}$ & $75/75$ \\
+\S\ref{sec:wn-hierarchy} & \code{verify\_wn\_superroot\_gamma\_kernels\_and\_hierarchy\_5d.py} & $W_1$/$W_2$ integrals, $R_p(W_n)$, $\frac{\pi^2}{12}n^2$ wall, $W_3$ order, S-wave & SymPy + 135 dps & $83.65\,\mathrm{s}$ & $7/7$ \\
+\S\ref{sec:gamma-borel}--\ref{sec:catalan-kfold} & \code{verify\_tensor\_price\_matching\_catalan\_gamma\_5d.py} & $\zeta(2)$ LP $1.6112$, 2D Radon $0.7645$, $2$-adic SNF, $3$-fold $K^{(G)}$ & Fraction + SNF/LLL + 115 dps & $14.88\,\mathrm{s}$ & $13/13$ \\
+\S\ref{sec:gamma-borel} & \code{verify\_euler\_gamma\_kernel\_escape\_and\_borel\_5d.py} & Quotient-det $Q_2$, Legendre $50\%$, $\frac{du}{-\ln u}$, $\Ein(k)$, $\delta$ & Fraction + HNF/LLL + 135 dps & $18.94\,\mathrm{s}$ & $10/10$ \\
+\S\ref{sec:catalan-kfold} & \code{verify\_catalan\_g\_3fold\_snf\_fusion\_5d.py} & $v_2\equiv 0$ kink $0.9943$, $\Omega_{\mathrm{odd}}$, $4\times 4$ SNF $1.1334$, $k=15$ & Fraction + SNF/LLL + 120 dps & $9.61\,\mathrm{s}$ & $11/11$ \\
+\S\ref{sec:catalan-kfold} & \code{verify\_catalan\_g\_kfold\_even\_beta\_snf\_symmetries\_5d.py} & $\omegaSC(\rho)$, Whipple $S_5$, $\Thcan$, 48-bit $\Ecal_2$, $k=14, 13$ & Fraction + $7\times 7$ LLL + 120 dps & $100.01\,\mathrm{s}$ & $11/11$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Paper~18 Complete Computational Total (10 scripts, 0 failures)}} & & $\mathbf{266/266}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}

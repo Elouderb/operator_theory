@@ -1,0 +1,193 @@
+\section{Depth-4 Arithmetic Chasms, Shifted Laplace-Syzygy Law, and Constant-Depth 5D \texorpdfstring{$\IMM$}{IMM}}
+\label{sec:depth4}
+
+We now pass from tensor flattenings and Lie stabilizers to the two sharpest modern arithmetic circuit lower-bound engines---shifted and projected shifted partial derivatives~\cite{kayal2012,gkks2013,kss2014} and Limaye--Srinivasan--Tavenas (LST) constant-depth non-uniform word-weight matrices~\cite{lst2021}---applied uniformly to our 5D deformations $P_q(X)$, $L_t(X)$, and descent-weighted Iterated Matrix Multiplication $\IMM_{n,d}^{(q)}$.
+
+For $f \in \C[X_{11},\dots,X_{nn}]_n$ and $0 \le k \le n$, $\ell \ge 0$, define the homogeneous shifted partial derivative rank and its multilinear projection ($\pi_{\mathrm{mult}}$ annihilating every monomial divisible by $X_v^2$):
+\begin{align}
+\Gamma_{k,\ell}^{\mathrm{hom}}(f) &:= \dim_{\C}\spann\bigl\{\bx^\alpha \partial^\beta f : |\alpha| = \ell,\; |\beta| = k\bigr\}, \label{eq:gamma-hom}\\
+\PSP_{k,\ell}^{\mathrm{hom}}(f) &:= \dim_{\C}\spann\bigl\{\pi_{\mathrm{mult}}(\bx^\alpha \partial^\beta f) : |\alpha| = \ell,\; |\beta| = k\bigr\}. \label{eq:psp-hom}
+\end{align}
+At $(k,\ell) = (1,1)$, $\langle \bx^{=1}\partial^{=1} f\rangle$ is identically the tangent space to $\GL_{n^2}\cdot f$, so Rank--Nullity and Theorem~\ref{thm:stab-collapse} give $\Gamma_{1,1}^{\mathrm{hom}}(f) = n^4 - \dim\gfrak_n(f)$ (jumping by $+2n(n-1)$ off $\det_n$ for every $n \ge 3$).
+
+\subsection{Exact \texorpdfstring{$\PSP_{k,\ell}^{\mathrm{hom}}$}{PSP} saturation and the Sturmfels global-minimum depth-4 law}
+
+\begin{theorem}[Exact $\PSP_{k,\ell}^{\mathrm{hom}}$ vs.\ $\Gamma_{k,\ell}^{\mathrm{hom}}$ separation and $n = 4$ reachable-space saturation; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:psp-saturation}
+Certified over $\Q$ and $\Fbb_{32029}$ in \code{verify\_depth4\_shifted\_partials\_5d\_chasm.py} (Checks~\#01--\#02, \#11; Table~\ref{tab:psp-n4}) and formalized in \lean{reachable_multilinear_n4_ceilings}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{$n = 3$ multilinear reversal on $E_3$:} Because $E_3 = X_{11}X_{22}X_{33} + X_{12}X_{23}X_{31} + X_{13}X_{21}X_{32}$ is a sum of $3$ variable-disjoint cubics, $\pi_{\mathrm{mult}}$ kills $18$ independent non-multilinear shifts, dropping $\Gamma_{1,1}^{\mathrm{hom}}(E_3) = 75$ to $\PSP_{1,1}^{\mathrm{hom}}(E_3) = 57 < 65 = \PSP_{1,1}^{\mathrm{hom}}(\det_3)$ (while $\Gamma_{1,2}^{\mathrm{hom}}$ jumps from $270$ at $\det_3$ to $324$ at $E_3$ and $333$ at $\perm_3, P_3(2), L_3(2)$).
+\item \emph{Exact $n = 4$ reachable multilinear ceilings:} Every monomial in $\partial^{=2} f$ for a $4 \times 4$ matrix permutation polynomial occupies $2$ distinct rows and $2$ distinct columns, so no single-row or single-column degree-$r$ monomial ($r = \ell + 2$) is reachable; the exact reachable dimensions are
+\begin{equation}
+\label{eq:reach-n4}
+\binom{16}{3} - 8\binom{4}{3} = 528 \;\;(\ell = 1), \qquad
+\binom{16}{4} - 8\binom{4}{4} = 1812 \;\;(\ell = 2).
+\end{equation}
+Generic $P_4(2)$, $E_4$, and $L_4(2)$ saturate $100\%$ of both spaces ($528/528$ and $1812/1812$), $\perm_4$ sits at exact codimension $(16, 1)$ ($512$ and $1811$), and $\det_4$ drops to $(416, 1751)$ (while $\PSP_{1,2}^{\mathrm{hom}}$ jumps from $1456$ at $\det_4$ to $1824$ across $\perm_4, P_4(2), E_4, L_4(2)$).
+\item \emph{Depth-3 $\Sigma\Pi\Sigma$ top fan-in bounds:} Dividing the exact ranks $\Gamma_{2,1}^{\mathrm{hom}} \in \{416, 512, 544, 672\}$ (for $\det_4$, $\perm_4$, $P_4(2)$, and $E_4, L_4(2)$ respectively) by $\binom{4}{2}\cdot 16 = 96$ yields unconditional homogeneous $\Sigma\Pi\Sigma$ top fan-in bounds $s \ge 5, 6, 6, 7$. At $n = 5$, $\Gamma_{1,1}^{\mathrm{hom}} = \PSP_{1,1}^{\mathrm{hom}}$ jumps $+40$ from $577$ ($\det_5$) to $617$ ($\perm_5, P_5(2), E_5, L_5(2)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact $n = 4$ shifted ($\Gamma_{k,\ell}^{\mathrm{hom}}$) and projected shifted ($\PSP_{k,\ell}^{\mathrm{hom}}$) partial derivative ranks and $\Sigma\Pi\Sigma$ fan-in bounds (\S\ref{sec:depth4}).}
+\label{tab:psp-n4}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$n = 4$ \textbf{Polynomial} & $\Gamma_{1,1} / \PSP_{1,1}$ & $\PSP_{1,2}^{\mathrm{hom}}$ & $\Gamma_{2,0}$ & $\Gamma_{2,1} / \PSP_{2,1}$ & $\PSP_{2,2}^{\mathrm{hom}}$ & $\Sigma\Pi\Sigma$ LB \\
+\midrule
+$\det_4$ ($q = -1$) & $226 / 226$ & $1456$ & $36$ & $416 / 416$ & $1751$ & $s \ge 5$ \\
+$\perm_4$ ($q = +1$) & $250 / 250$ & $1824$ & $36$ & $512 / 512$ & $1811$ & $s \ge 6$ \\
+$P_4(2)$ (generic) & $250 / 250$ & $1824$ & $40$ & $544 / 528$ & $1812$ & $s \ge 6$ \\
+$E_4, L_4(2)$ & $250 / 250$ & $1824$ & $72$ & $672 / 528$ & $1812$ & $s \ge 7$ \\
+$P_4(0) = \prod X_{ii}$ & $61 / 49$ & $276$ & $6$ & $88 / 76$ & $445$ & $s = 1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ordering variables lexicographically $X_{11} > X_{12} > \dots > X_{nn}$, let $\diag(\bar{I},\bar{J}) := \prod_{m=1}^{n-k} X_{r_m, s_m}$ be the leading diagonal monomial of the submatrix indexed by $\bar{I} = \{r_1 < \dots < r_{n-k}\}$ and $\bar{J} = \{s_1 < \dots < s_{n-k}\}$, and set $\Lcal_{k,\ell}(n) := \{\bx^\alpha \diag(\bar{I},\bar{J}) : |\alpha| = \ell,\; |\bar{I}| = |\bar{J}| = n - k\}$.
+
+\begin{theorem}[Sturmfels global-minimum law and uniform $2^{\Omega(\sqrt{n})}$ depth-4 lower bound; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:sturmfels-depth4}
+Let $f(X) = \sum_{\sigma \in S_n} c_\sigma \prod_{i=1}^n X_{i,\sigma(i)}$ be any matrix permutation polynomial with $c_\sigma \neq 0$ for all $\sigma \in S_n$---in particular every $P_q(X)$ with $q \in \C^\times$ and every $L_t(X)$ with $t \in \C \setminus \{\frac{1}{2}\}$. Then (Checks~\#03--\#04; \lean{depth4_lp_degree_gap_pos}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Sturmfels global-minimum law:} For every $k$-matching $M$ with complement $(\bar{I},\bar{J})$, $\LM_{\succ_{\mathrm{lex}}}(\partial_M f) = \diag(\bar{I},\bar{J})$. Because the $(n-k)\times(n-k)$ minors form a diagonal Gr\"obner basis of the determinantal ideal $I_{n-k}(X)$ (Sturmfels~\cite{sturmfels1990} \ep{CITED}), its degree-$(\ell + n - k)$ Hilbert function equals $|\Lcal_{k,\ell}(n)| = \Gamma_{k,\ell}^{\mathrm{hom}}(\det_n)$, proving for all $n \ge 1$, $0 \le k \le n$, $\ell \ge 0$, $q \in \C^\times$, and $t \in \C \setminus \{\frac{1}{2}\}$:
+\begin{equation}
+\label{eq:sturmfels-min}
+\Gamma_{k,\ell}^{\mathrm{hom}}(P_q) \;\ge\; |\Lcal_{k,\ell}(n)| \;=\; \Gamma_{k,\ell}^{\mathrm{hom}}(\det_n), \qquad
+\Gamma_{k,\ell}^{\mathrm{hom}}(L_t) \;\ge\; |\Lcal_{k,\ell}(n)| \;=\; \Gamma_{k,\ell}^{\mathrm{hom}}(\det_n).
+\end{equation}
+\item \emph{Uniform $2^{\Omega(n/t)}$ homogeneous $\Sigma\Pi\Sigma\Pi^{[t]}$ lower bound:} Every homogeneous depth-4 circuit of bottom fan-in $1 \le t \le n$ computing $P_q(X)$ ($q \neq 0$) or $L_{t_L}(X)$ ($t_L \neq \frac{1}{2}$) requires top fan-in
+\begin{equation}
+\label{eq:depth4-lb}
+s \;\ge\; \exp\!\left((c^* - o(1))\frac{n}{t}\right), \qquad c^* = 0.060285\ldots
+\end{equation}
+Specializing to $t = \sqrt{n}$ yields $s \ge 2^{(0.08697 - o(1))\sqrt{n}}$ uniformly across $P_q$ ($q \neq 0$) and $L_{t_L}$ ($t_L \neq \frac{1}{2}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Greedy maximization in $\succ_{\mathrm{lex}}$ on $\partial_M f$ uniquely selects $\diag(\bar{I},\bar{J})$ with nonzero coefficient $c_{M \cup \mathrm{id}_{\bar{I},\bar{J}}}$; distinct leading monomials are linearly independent, giving $\Gamma_{k,\ell}^{\mathrm{hom}}(f) \ge |\Lcal_{k,\ell}(n)| = \Gamma_{k,\ell}^{\mathrm{hom}}(\det_n)$ (verified with exact equality $65, 45, 226, 416$ at $n = 3, 4$).
+
+(2) Besides transferring Gupta--Kamath--Kayal--Saptharishi~\cite{gkks2013} \ep{CITED} verbatim via \eqref{eq:sturmfels-min}, we give a self-contained geometric-exponents proof. Taking i.i.d.\ $E_{ij} \sim \mathrm{Geom}_0(\rho)$ ($\Pr[E_{ij}\ge 1] = 1 - \rho$), conditioned on $S_N = \sum E_{ij} = D_1$ the vector $(E_{ij})$ is uniform on degree-$D_1$ monomials, and P\'olya-urn coupling makes $\Pr[\mathrm{LIS}(\ind[E_{ij}\ge 1]) \ge n - k \mid S_N = D]$ monotone in $D$. By Sepp\"al\"ainen's directed last-passage percolation theorem~\cite{seppalainen1997} \ep{CITED}, $\frac{1}{n}\mathrm{LIS} \to \frac{2\sqrt{1-\rho}}{1+\sqrt{1-\rho}} = 1 - \frac{\rho}{4} + O(\rho^2)$; taking $k = \epsilon \frac{n}{t}$ and $\rho = (4 - \delta)\frac{k}{n}$ with $D_1 = \lceil \mu + 2\sigma \rceil$ yields $|\Lcal_{k,\ell}(n)| / \binom{N + D_1 - 1}{D_1} \ge \frac{1}{2}$. For any product gate $T = \prod_{j=1}^m Q_j$ ($\deg Q_j \le t$), greedy pairwise merging produces $a = (2 - x)\frac{n}{t} + O(1)$ factors ($x \in [0,1]$) of degrees $d_j \in [\frac{t}{2}, t]$. Linear programming caps any $k$-factor degree sum at $\frac{\epsilon + \min(\epsilon, x)}{2}n + O(t)$, leaving a strictly positive normalized degree gap $1 - \frac{\epsilon + \min(\epsilon, x)}{2} > 0$ (\lean{depth4_lp_degree_gap_pos}). Optimizing $\min_{x \in [0,1]} [4\epsilon(1 - \frac{\epsilon+\min(\epsilon,x)}{2}) - (2-x)H(\frac{\epsilon}{2-x})]$ at $\epsilon^* = 0.3960$ yields $c^* = 0.060285\ldots$ ($c^*/\ln 2 = 0.08697\ldots$), proving \eqref{eq:depth4-lb} by subadditivity.
+\end{proof}
+
+\subsection{All-\texorpdfstring{$n$}{n} Shifted Laplace-Syzygy Law on row bipartitions}
+
+For any row bipartition $[n] = P \sqcup N$ ($|P| = k$, $|N| = n - k$), define the unshifted bipartition matrix $M_{P|N}(f)$ (rows in $\prod_{i\in P} X_i$, columns in $\prod_{j\in N} X_j$) and its shift-$1$ counterpart $\rank M_{P|N}^{\mathrm{shift},1}(f) := \dim\spann\{\bx^{=1}\partial_{m_P} f\}$. While unshifted $M_{P|N}$ is completely blind to $\det_n$ vs.\ $\perm_n$ ($\rank = \binom{n}{k}$ for both across all $2^n - 2$ cuts; $E_n, L_t$ double to $2\binom{n}{k}$ on interior cuts; and $P_4(q)$ splits strictly into $6$ on non-interleaving $(2,2)$ cuts vs.\ $8$ on interleaving $\{1,3\}|\{2,4\}$ via $\det = -q^4(q-1)(q+1)$, with $P_5(2)$ jumping $10 \to 15$ on $\{1,3\}|\{2,4,5\}$), shifting by a single degree breaks the tie across all $n \ge 3$ by an exact closed-form syzygy law.
+
+\begin{theorem}[All-$n$ Shifted Laplace-Syzygy Separation Law; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:laplace-syzygy}
+Let $n \ge 3$ and let $[n] = P \sqcup N$ be any row bipartition with $|P| = k$, $|N| = n - k$. Over any field of characteristic $\neq 2$ (certified across $n = 3, 4, 5$ in Checks~\#09--\#11, Table~\ref{tab:bipartition-shift}, and formalized in \lean{laplaceSyzygy_binomial_closed_form}, \lean{laplaceSyzygy_deficit_le_perm}, \lean{laplaceSyzygy_strict_separation}, \lean{laplaceSyzygy_boundary_eq}, \lean{laplaceSyzygy_relative_ratio}, and \lean{laplaceSyzygy_certified_values}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{All-$n$ strict separation ($1 \le k \le n - 2$):}
+\begin{align}
+\rank M_{P|N}^{\mathrm{shift},1}(\perm_n) &= \PSP_{P|N,1}(\perm_n) = n^2\binom{n}{k}, \label{eq:laplace-perm}\\
+\rank M_{P|N}^{\mathrm{shift},1}(\det_n) &= \PSP_{P|N,1}(\det_n) = n^2\binom{n}{k} - (n - k)\binom{n}{k - 1} \;<\; n^2\binom{n}{k}. \label{eq:laplace-det}
+\end{align}
+Explicit certified values of $\rank M_{P|N}^{\mathrm{shift},1}(\det_n)$ are $25$ at $(3,1)$, $61, 88$ at $(4,1),(4,2)$, and $121, 235, 230$ at $(5,1),(5,2),(5,3)$ (vs.\ $27, 64, 96, 125, 250, 250$ for $\perm_n$).
+\item \emph{Degenerate boundary tie ($k = n - 1$) and asymptotic ratio ceiling \ep{NULL}:} At $k = n - 1$, all full-support families tie at $n^3 - \binom{n}{2}$ ($\PSP = n^3 - \binom{n+1}{2}$). For $1 \le k \le n - 2$, the exact relative ratio obeys
+\begin{equation}
+\label{eq:laplace-ratio}
+\frac{\rank M_{P|N}^{\mathrm{shift},1}(\det_n)}{\rank M_{P|N}^{\mathrm{shift},1}(\perm_n)} = 1 - \frac{k(n - k)}{n^2(n - k + 1)} = 1 - O\!\left(\frac{1}{n}\right) \longrightarrow 1,
+\end{equation}
+trapped inside the ELSW~\cite{elsw2018} / EGOW~\cite{egow2018} linear-rank barrier.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $B_S := \perm(X_{N,S})$ and $D_S := \det(X_{N,S})$ ($|S| = n - k$) span $\partial_{m_P} f$, and suppose $\sum_{v \in [n]^2}\sum_{|S|=n-k} c_{v,S} X_v B_S = 0$ (resp.\ $D_S$). Entries $v = (i,j)$ with $i \in P$ or $i \in N, j \in S$ (squared $X_{ij}^2$) have disjoint supports and vanish identically (forcing $\PSP_{P|N,1} = \rank M_{P|N}^{\mathrm{shift},1}$). For $v = (r,j)$ with $r \in N, j \notin S$, fix $r \in N$ and $T = S \cup \{j\} \in \binom{[n]}{n-k+1}$ (precisely $(n-k)\binom{n}{k-1}$ blocks). For any distinct $a, b \in T$, extracting $X_{r,a} X_{r,b} \prod_{i \in N\setminus\{r\}} X_{i,\pi(i)}$ couples only $(a, T\setminus\{a\})$ and $(b, T\setminus\{b\})$. For $\perm_n$, $c_{(r,a),T\setminus\{a\}} + c_{(r,b),T\setminus\{b\}} = 0$ on $|T| \ge 3$ forces $c \equiv 0$, proving \eqref{eq:laplace-perm}. For $\det_n$, the alternating sign $(-1)^{\mathrm{pos}_T(a) - \mathrm{pos}_T(b)}$ leaves a $1$-dimensional solution space in every $(r,T)$ block---spanned precisely by the repeated-row Laplace expansion $\sum_{j \in T} (-1)^{\mathrm{pos}_T(j)} X_{r,j}\det(X_{N,T\setminus\{j\}}) = 0$---proving \eqref{eq:laplace-det}. Equation \eqref{eq:laplace-ratio} follows from $(n-k)\binom{n}{k-1}(n-k+1) = k(n-k)\binom{n}{k}$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified unshifted / shift-$1$ / $\PSP$-$1$ row-bipartition ranks across $n = 3, 4, 5$ (\code{verify\_depth4\_shifted\_partials\_5d\_chasm.py} Checks~\#09--\#11).}
+\label{tab:bipartition-shift}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Cut $P \mid N$} & $\det_n$ & $\perm_n$ & $P_n(2)$ & $E_n$ & $L_n(2)$ \\
+\midrule
+$n=3$: $\{1\}\mid\{2,3\}$ & $3/25/25$ & $3/27/27$ & $3/27/27$ & $3/27/21$ & $3/27/27$ \\
+$n=4$: $\{1\}\mid\{2,3,4\}$ & $4/61/61$ & $4/64/64$ & $4/64/64$ & $4/64/64$ & $4/64/64$ \\
+$n=4$: $\{1,2\}\mid\{3,4\}$ & $6/88/88$ & $6/96/96$ & $6/96/96$ & $12/168/144$ & $12/168/144$ \\
+$n=4$: $\{1,3\}\mid\{2,4\}$ (int.) & $6/88/88$ & $6/96/96$ & $8/120/112$ & $12/168/144$ & $12/168/144$ \\
+$n=5$: $\{1\}\mid\{2..5\}$ & $5/121/121$ & $5/125/125$ & $5/125/125$ & $5/125/125$ & $5/125/125$ \\
+$n=5$: $\{1,2\}\mid\{3,4,5\}$ & $10/235/235$ & $10/250/250$ & $10/250/250$ & $20/485/485$ & $20/485/485$ \\
+$n=5$: $\{1,3\}\mid\{2,4,5\}$ (int.) & $10/235/235$ & $10/250/250$ & $15/370/365$ & $20/485/485$ & $20/485/485$ \\
+$n=5$: $\{1,2,3\}\mid\{4,5\}$ & $10/230/230$ & $10/250/250$ & $10/250/250$ & $20/440/400$ & $20/440/400$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Constant-depth LST lower bounds on 5D \texorpdfstring{$\IMM_{n,d}^{(q)}$}{IMM(q)} and the Four-Wall Algebraic Barrier Audit}
+
+Connecting Paper~10/12's Strip-1 fold $[A_{-1,\lambda}^{\mathrm{zero}}(U_1,\dots,U_d)]_{1,1}$ to Iterated Matrix Multiplication~\cite{louderback-paper10,louderback-paper12}, define the \emph{5D descent-weighted $\IMM$} polynomial by scaling strictly lower-triangular entries $(U_r)_{a,b} := q^{\ind[a > b]} X_{a,b}^{(r)}$:
+\begin{equation}
+\label{eq:imm-q}
+\IMM_{n,d}^{(q)}\bigl(X^{(1)},\dots,X^{(d)}\bigr) := \sum_{j_1,\dots,j_{d-1} \in \{0,\dots,n-1\}} q^{\desc(0,j_1,\dots,j_{d-1},0)} X^{(1)}_{0,j_1}\cdots X^{(d)}_{j_{d-1},0},
+\end{equation}
+where $\desc(j_0,\dots,j_d) := |\{0 \le r \le d - 1 : j_r > j_{r+1}\}|$. Given a balanced non-uniform word $w = (w_1,\dots,w_d) \in (\Z\setminus\{0\})^d$ ($\sum w_i = 0$, prefix bound $\max_r |\sum_{i \le r} w_i| \le B$, $L = \sum_{w_i > 0} w_i$, alphabet $M \ge 2$, width $n = M^B$), let $M_w(f)$ be the $M^L \times M^L$ word-weight matrix and $\relrk_w(f) := \rank(M_w(f))/M^L$ of Limaye--Srinivasan--Tavenas~\cite{lst2021} \ep{CITED}.
+
+\begin{theorem}[Unconditional LST constant-depth lower bounds on 5D $\IMM_{n,d}^{(q)}$ and doubly-exponential depth collapse; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]
+\label{thm:lst-5d-imm}
+Under the LST word-projection $P_w^{(q)} := \pi_w(\IMM_{n,d}^{(q)})$ (Checks~\#06--\#08, \#12; Table~\ref{tab:lst-decay}; \lean{lst_depth_collapse_le_exp_one}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact full relative rank for all $q \in \C^\times$:} Every matched string $z \in \{0,\dots,M-1\}^L$ traces a unique path $j(z)$, whence $M_w(P_w^{(q)}) = \diag(q^{\desc(j(z))})$ and $\det M_w(P_w^{(q)}) = q^{E(w)}$ (certified symbolically as $q^4$ on $(+2,-1,-1)$ and $(+1,-1,+1,-1)$, $q^{10}$ on $(+2,-1,+1,-2)$, and $q^{32}$ on $(+2,-1,-1,+2,-1,-1)$). Thus $\relrk_w(P_w^{(q)}) = 1$ for every $q \in \C^\times$, collapsing to $M^{-L}$ at $q = 0$.
+\item \emph{Unconditional constant-depth lower bounds for all $q \in \C^\times$:} Transferring LST~\cite{lst2021} \ep{CITED} verbatim yields, for every $q \in \C^\times$ and product-depth $\Delta \ge 1$,
+\begin{align}
+\size_{\mathrm{sm},\Delta}\!\bigl(\IMM_{n,d}^{(q)}\bigr) &\ge n^{\Omega(d^{1/(2^\Delta - 1)}/\Delta)} \qquad (d \le \tfrac{\log n}{100}), \label{eq:lst-lb-sm}\\
+\size_{\Delta}\!\bigl(\IMM_{n,d}^{(q)}\bigr) &\ge N^{d^{\exp(-O(\Delta))}} \qquad (d = o(\log N)). \label{eq:lst-lb-gen}
+\end{align}
+\item \emph{Doubly-exponential $\Delta \to \log\log d$ collapse wall \ep{NULL}:} Whenever $2^\Delta - 1 \ge \ln d$ (i.e., $\Delta = \lceil\log_2(\ln d + 1)\rceil = \Theta(\log\log d)$; $\Delta = 4$ for $d = 10^6$), $d^{1/(2^\Delta - 1)} \le e$ (\lean{lst_depth_collapse_le_exp_one}). Moreover, set-multilinearization costs $d^{O(d)}$ and $\IMM_{n,d} \in \VP$, blocking any separation of $\VP$ from $\VNP$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact LST exponent decay curve $d^{1/(2^\Delta - 1)}$ illustrating doubly-exponential collapse at $\Delta = \lceil\log_2\ln d\rceil$ (\code{verify\_depth4\_shifted\_partials\_5d\_chasm.py} Check~\#08).}
+\label{tab:lst-decay}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$\Delta$ & $2^\Delta - 1$ & $d = 64$ & $d = 1024$ & $d = 10^6$ & $d = 10^{12}$ & \textbf{Regime ($d = 10^6$)} \\
+\midrule
+$1$ & $1$ & $64.000$ & $1024.000$ & $10^6$ & $10^{12}$ & Super-poly \\
+$2$ & $3$ & $4.000$ & $10.079$ & $100.000$ & $10000.000$ & Super-poly \\
+$3$ & $7$ & $1.811$ & $2.692$ & $7.197$ & $51.795$ & Super-poly \\
+$4$ & $15$ & $1.320$ & $1.587$ & $2.512$ & $6.310$ & Threshold ($< e$) \\
+$5$ & $31$ & $1.144$ & $1.251$ & $1.562$ & $2.438$ & Collapsing $\to O(1)$ \\
+$8$ & $255$ & $1.016$ & $1.028$ & $1.056$ & $1.114$ & Trivial $O(1)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Depth-4 determinant ceiling and Four-Wall Algebraic Barrier Synthesis; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:depth4-ceiling-fourwalls}
+Because Tavenas~\cite{tavenas2015} \ep{CITED} (sharpening Agrawal--Vinay~\cite{agrawal-vinay2008} and Koiran~\cite{koiran2012} \ep{CITED}) proves $\size_{\Sigma\Pi\Sigma\Pi^{[\sqrt{n}]}}(\det_n) \le n^{c_{\mathrm{Tav}}\sqrt{n}}$, any $n^{\omega(\sqrt{n})}$ depth-4 bound for $\perm_n$ implies $\VP \neq \VNP$ (while Kayal--Saha--Saptharishi~\cite{kss2014} \ep{CITED} reach $n^{\Omega(\sqrt{n})}$ on Nisan--Wigderson polynomials via $\PSP_{k,\ell}$). Yet by Theorem~\ref{thm:sturmfels-depth4}(1), every leading-monomial shifted-partial lower bound equals $\Gamma_{k,\ell}^{\mathrm{hom}}(\det_n)$ identically and can never breach $n^{c_{\mathrm{Tav}}\sqrt{n}}$; even without leading-monomial restriction, Efremenko--Landsberg--Schenck--Weyman~\cite{elsw2018} \ep{CITED} prove that shifted partial derivatives cannot separate padded $\perm_m$ from $\det_n$. Together with Theorem~\ref{thm:gct-egow-audit} and Theorem~\ref{thm:lst-5d-imm}(3), this seals the four algebraic walls summarized in Table~\ref{tab:four-algebraic-walls}.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Four-Wall Algebraic Complexity Barrier Map for $\VP$ vs.\ $\VNP$ (\S\S\ref{sec:det-perm}--\ref{sec:depth4}).}
+\label{tab:four-algebraic-walls}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.18\textwidth}p{0.27\textwidth}p{0.27\textwidth}p{0.23\textwidth}@{}}
+\toprule
+\textbf{Algebraic Wall} & \textbf{Exact Ceiling \ep{NULL}} & \textbf{5D Proved Reach} & \textbf{Breakthrough Target} \\
+\midrule
+\textbf{Wall 1:} Depth-4 $\det_n$ / ELSW~\cite{tavenas2015,elsw2018} & $\Gamma_{k,\ell}(\det_n) = |\Lcal_{k,\ell}(n)|$; depth-4 $\det_n \le n^{O(\sqrt{n})}$; $\Gamma_{k,\ell}$ fails padded sep. & $2^{(0.08697-o(1))\sqrt{n}}$ uniformly on $P_q$ ($q\neq 0$), $L_t$; All-$n$ Laplace-Syzygy Law & \textup{MVAT-1}: non-rank $\det_n$-blind measure $> n^{\omega(\sqrt{n})}$ \\
+\addlinespace[2pt]
+\textbf{Wall 2:} LST Depth Collapse~\cite{lst2021} & $d^{1/(2^\Delta - 1)} \le e$ at $\Delta = \Theta(\log\log d)$; $d = o(\log N)$; $\IMM \in \VP$ & Unconditional super-poly $\Delta = O(1)$ LB on 5D $\IMM_{n,d}^{(q)}$ ($\forall q \neq 0$) & \textup{MVAT-2}: $\Delta = \omega(\log\log n)$ on $\VNP$-hard target \\
+\addlinespace[2pt]
+\textbf{Wall 3:} EGOW Rank \& Alg.\ Natural Proofs~\cite{egow2018,gkks2017,fsv2018} & Linear flattenings capped at $O_d(n^{\lfloor d/2\rfloor})$ ($6n$ for $3$-tensors); Large invariants blocked & Sharp $n=3,4$ Koszul/bi-Koszul bounds ($5$ vs.\ $4$; $11$ vs.\ $8$) + $\dc \ge \lceil n^2/2\rceil$ & Non-rank, non-Large algebraic invariants \\
+\addlinespace[2pt]
+\textbf{Wall 4:} BIP GCT Occurrence Wall~\cite{bip2019} & No occurrence obstructions ($0$ vs.\ $>0$) for $m \ge n^{25}$; padding dimension flip ($m \ge n + 2$) & $\dim\gfrak_n(f)$ evades Natural Proofs; unpadded open-orbit \& $+2n(n-1)$ Hilbert gaps & Strict padded multiplicity gaps $0 < \mult_{\det} < \mult_{\perm}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

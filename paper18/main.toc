@@ -1,0 +1,39 @@
+\contentsline {section}{\tocsection {}{1}{Introduction, Unified Transcendence Architecture, Provenance Ledger, and Master Scorecard}}{4}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{Position in the 5D Master Space program}}{4}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Architectural roadmap}}{5}{subsection.1.2}%
+\contentsline {subsection}{\tocsubsection {}{1.3}{Strict epistemic provenance ledger and master scorecard}}{7}{subsection.1.3}%
+\contentsline {part}{\tocpart {Part}{}{Part I. Relativistic 2D $(s, r)$ Transcendence Forcing, Strip Concavity, Tier-2 Routes, and Non-Archimedean Three-World Ceilings}}{7}{section*.2}%
+\contentsline {part}{Part I. Relativistic 2D (s, r) Transcendence Forcing, Strip Concavity, Tier-2 Routes, and Non-Archimedean Three-World Ceilings}{7}{section*.2}%
+\contentsline {section}{\tocsection {}{2}{Universal Rational $s$-Axis Forcing and Relativistic $s = -2$ Lorentz $\mathrm {SO}^+(1,1)$ Geometry}}{7}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{The Universal Rational $s$-Axis Transcendence Forcing Theorem}}{8}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{Relativistic $s = -2$ Lorentz $\mathrm {SO}^+(1,1)$ group law, Strip-2 dichotomy, and the Pell--NSW sub-semigroup}}{9}{subsection.2.2}%
+\contentsline {subsection}{\tocsubsection {}{2.3}{Zero-exception 2D $(s, r)$ algebraic collapse, infinite 2-term miracles, and effective measures}}{12}{subsection.2.3}%
+\contentsline {section}{\tocsection {}{3}{Strip-1/Strip-2 Concavity, HL-Only Effective Curves, Tier-2 Routes (2.1--2.4), and Tensor-Subrank Conservation}}{15}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{Five-line strict curvature law, $0/1/1/2$ vs.\ signed-real $3$-hit resolution, and Dual Strip\nonbreakingspace 2}}{15}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{Two new $2$-term curve miracles and zero-black-box $\kappa = 1$ Hermite--Pad\'e measures}}{17}{subsection.3.2}%
+\contentsline {subsection}{\tocsubsection {}{3.3}{Resolution of all four Paper\nonbreakingspace 16 Tier-2 open routes (2.1--2.4)}}{17}{subsection.3.3}%
+\contentsline {subsection}{\tocsubsection {}{3.4}{Exact SSYT box-filtration, Schur/plethysm conservation, and the tensor-subrank threshold}}{20}{subsection.3.4}%
+\contentsline {section}{\tocsection {}{4}{Non-Archimedean Three-World Ceilings ($\mathbb {C}_p$, $\setbox \z@ \hbox {\mathsurround \z@ $\textstyle E$}\mathaccent "0362{E}(\mathbb {C}_p)$, and Carlitz $\mathbb {C}_\infty $)}}{21}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Archimedean elliptic $\mathcal {M}_5(\tau )$: global collapsed-line ceiling $\le 2$}}{21}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{$p$-Adic $\mathbb {C}_p$ Strip-1 ceilings: unramified $= 3$, ramified $\le 5$, and the Golden-Ratio $5$-Hit Witness}}{22}{subsection.4.2}%
+\contentsline {subsection}{\tocsubsection {}{4.3}{Carlitz $\mathbb {C}_\infty $ Strip-2 ceiling $\le \max (3, q)$ and boundary obstructions}}{24}{subsection.4.3}%
+\contentsline {subsection}{\tocsubsection {}{4.4}{$p$-Adic elliptic $\setbox \z@ \hbox {\mathsurround \z@ $\textstyle E$}\mathaccent "0362{E}(\mathbb {C}_p)$ shattering $\mathcal {M}_5(\tau )$ and the Four-World Master Table}}{26}{subsection.4.4}%
+\contentsline {part}{\tocpart {Part}{}{Part II. The Infinite $W_n$ Super-Root Hierarchy, Euler--Mascheroni $\gamma $ Barriers, $k$-Fold Catalan--$G$ Tensors, and Formal Verification}}{27}{section*.3}%
+\contentsline {part}{Part II. The Infinite Wn Super-Root Hierarchy, Euler--Mascheroni gamma Barriers, k-Fold Catalan--G Tensors, and Formal Verification}{27}{section*.3}%
+\contentsline {section}{\tocsection {}{5}{The Infinite $W_n$ Super-Root Hierarchy, Non-Logarithmic $W_1$/$W_2$ Kernels, and Uniform $p$-Adic Radii}}{27}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{Non-logarithmic $W_1$/$W_2$ integrals, global analyticity of $W_2$, and uniform $p$-adic radii}}{27}{subsection.5.1}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{Unconditional full all-$n$ strict transcendence hierarchy $W_{n+1} \notin \mathcal {E}(W_1, \dots , W_n)$}}{28}{subsection.5.2}%
+\contentsline {subsection}{\tocsubsection {}{5.3}{Numeric transcendence, the $e^e$ hardness barrier, and the $v = te^{-t}$ quadratic denominator wall}}{30}{subsection.5.3}%
+\contentsline {section}{\tocsection {}{6}{Euler--Mascheroni $\gamma $ Barriers, 2D Radon $\zeta (2)$-Elimination, and Unconditional Borel/$\operatorname {Ein}(k)$ Transcendence}}{31}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{Tensor-additivity vs.\ Strassen-subrank dichotomy and 2D Radon $\zeta (2)$-elimination}}{31}{subsection.6.1}%
+\contentsline {subsection}{\tocsubsection {}{6.2}{Quotient-Determinant Conservation and the $\frac {du}{-\ln u}$ monodromy obstruction}}{33}{subsection.6.2}%
+\contentsline {subsection}{\tocsubsection {}{6.3}{Unconditional Infinite-Rank $\gamma $-Shift, Gompertz $\delta $, and Rank-5 Borel/$\operatorname {Ein}$ theorems}}{34}{subsection.6.3}%
+\contentsline {section}{\tocsection {}{7}{$3$-Fold and $k$-Fold Coupled Catalan--$G$ Tensors, Normalization-Inflation Illusion, and $k = 13, 14, 15$ Even-Beta Crossings}}{35}{section.7}%
+\contentsline {subsection}{\tocsubsection {}{7.1}{$3$-Fold span dichotomy, IBP $v_2(D) \equiv 0$ kink optimum, and $4 \times 4$ SNF/LLL crossing}}{36}{subsection.7.1}%
+\contentsline {subsection}{\tocsubsection {}{7.2}{Super-Catalan odd-prime law $\omega _{\mathrm {SC}}(\rho )$, Whipple $S_5$ collapse, and Normalization-Inflation Illusion}}{37}{subsection.7.2}%
+\contentsline {subsection}{\tocsubsection {}{7.3}{Unconditional $2$-adic Euler--Mahler Co-Rank-1 SNF and $k = 13, 14, 15$ even-beta crossings}}{38}{subsection.7.3}%
+\contentsline {section}{\tocsection {}{8}{Lean\nonbreakingspace 4 Machine Verification and Complete Computational Verification Ledger}}{40}{section.8}%
+\contentsline {subsection}{\tocsubsection {}{8.1}{Lean\nonbreakingspace 4 formalization ($158$ public theorems, $0$ {\ttfamily \small \def \_{\textunderscore \allowbreak }sorry})}}{41}{subsection.8.1}%
+\contentsline {subsection}{\tocsubsection {}{8.2}{Complete ten-script Python verification ledger ($266/266$)}}{41}{subsection.8.2}%
+\contentsline {section}{\tocsection {}{9}{Open Problems and Structural Boundaries (\textup {[OPEN]})}}{41}{section.9}%
+\contentsline {section}{\tocsection {}{}{References}}{43}{section*.4}%

@@ -1,0 +1,175 @@
+\section{The Infinite \texorpdfstring{$W_n$}{Wn} Super-Root Hierarchy, Non-Logarithmic \texorpdfstring{$W_1$}{W1}/\texorpdfstring{$W_2$}{W2} Kernels, and Uniform \texorpdfstring{$p$}{p}-Adic Radii}
+\label{sec:wn-hierarchy}
+
+Recall from Paper~5~\cite{louderback-paper5} the nested exponential ladder and super-root inverses:
+\begin{equation}
+\label{eq:wn-def}
+\begin{aligned}
+N_0(t) &:= t, & N_n(t) &:= t e^{N_{n-1}(t)} \;\;(n \ge 1), \\
+W_n &:= N_n^{-1}, & \sroot_{n+1} &:= \exp \circ W_n \circ \ln,
+\end{aligned}
+\end{equation}
+with exponential coordinates $E_0(y) := 1$, $E_i(y) := e^{N_{i-1}(y)} = e^{y E_{i-1}(y)}$, and $R_0 := 1$, $R_j := 1 + y E_{j-1} R_{j-1}$, so $N_n'(t) = E_n(t) R_n(t)$ and $W_n'(x) = \frac{W_n(x)}{x R_n(W_n(x))}$.
+
+\subsection{Non-logarithmic \texorpdfstring{$W_1$}{W1}/\texorpdfstring{$W_2$}{W2} integrals, global analyticity of \texorpdfstring{$W_2$}{W2}, and uniform \texorpdfstring{$p$}{p}-adic radii}
+
+\begin{theorem}[Exact $\exp$-Free, $\ln$-Free $W_1$ and $W_2$ Integrals, Global Real-Analyticity of $W_2$, and Twin Sophomore's Dream; \ep{PROVED (unconditional)} + \ep{NUMERICAL}]
+\label{thm:w1-w2-integrals}
+The following identities and regularity properties hold unconditionally (certified to $122$--$127$ dps, residuals $\le 9.68 \times 10^{-122}$, and formalized in Lean~4 by \lean{w2DerivFactor\_ge\_three\_fourths}, \lean{N\_tower\_two\_strictMono}, \lean{N\_tower\_two\_bijective}, \lean{gompertz\_L2\_integrand\_eq}, \lean{gamma\_w1\_integrand\_eq}, and \lean{w2\_u\_rational\_recovery}).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Rational-$W_1$ integrals for $\gamma$, Gompertz $\delta$, $E_1(m)$, and $\ln(b/a)$:} Under $x = N_1(t) = t e^t$ on $(0,\infty)$,
+\begin{equation}
+\label{eq:w1-gamma-delta}
+\begin{aligned}
+\gamma &= \int_0^\infty \left(\frac{1}{1+W_1(x)} - \frac{W_1(x)}{x}\right)\frac{dx}{x(1+W_1(x))}, \\
+\delta &:= e E_1(1) = \int_0^\infty \bigl(W_1'(x)\bigr)^2\,dx = \|W_1'\|_{L^2(0,\infty)}^2,
+\end{aligned}
+\end{equation}
+while $\int_0^\infty (W_1'(x))^{m+1}\,dx \in \Q + \Q e^m E_1(m)$,
+\begin{align*}
+e^m E_1(m) &= \int_0^\infty \frac{W_1(x)^2\,dx}{x^2(1+W_1(x))(m+W_1(x))}, \\
+E_1(m) &= \int_e^\infty \left(\frac{W_1(x)}{x}\right)^m \frac{dx}{x(1+W_1(x))},
+\end{align*}
+and $\ln(b/a) = \int_0^\infty \frac{W_1(x)^a x^{b-a} - W_1(x)^b}{x^{b+1}(1+W_1(x))}\,dx$.
+\item \emph{Global real-analyticity and bijectivity of $W_2$ on $\R$:} The derivative factor $1 + (t + t^2)e^t$ of $N_2'(t) = e^{t e^t}(1 + t e^t + t^2 e^t)$ attains its unique global minimum on $\R$ at $t_{\min} = -\frac{3-\sqrt{5}}{2}$ (\lean{tMinW2\_quadratic}, \lean{deriv\_w2DerivFactor\_at\_tMinW2}) with value $0.8388792969\ldots > \frac{3}{4} > 0$. Hence $N_2 : \R \xrightarrow{\sim} \R$ and $W_2 : \R \xrightarrow{\sim} \R$ are globally real-analytic bijections on all of $\R$.
+\item \emph{Rational-$(x, W_2, W_2')$ integrals and Twin Sophomore's Dream:} Setting $x = N_2(t)$ yields $N_1(W_2) = \frac{W_2 - x W_2'}{x W_2'(1 + W_2)}$, giving $\exp$-free, $\ln$-free rational-$(x, W_2, W_2')$ integrals:
+\begin{align}
+\gamma &= \int_0^\infty \left(\frac{W_2(x) - x W_2'(x)}{x(x - W_2(x))} - \frac{(1 + W_2(x))W_2'(x)}{x}\right)dx, \label{eq:w2-gamma} \\
+\delta &= \int_0^\infty \frac{(1 + W_2(x))W_2'(x)(W_2(x) - x W_2'(x))}{x W_2(x)(1 + x W_2'(x))}\,dx. \label{eq:w2-delta}
+\end{align}
+Moreover, setting $w(x) := -W_2(-x) : (0,\infty) \xrightarrow{\sim} (0,\infty)$ yields the Twin Sophomore's Dream $W_2$-integrals (differing solely by swapping $w(x)^2 \leftrightarrow x^2$ in the denominator, both certified to residual $0.0$ at $120$ dps):
+\begin{equation}
+\label{eq:twin-sophomore}
+\int_0^1 s^s\,ds = \int_0^\infty \frac{x w'(x) - w(x)}{w(x)^2(1 - w(x))}\,dx,
+\qquad
+\int_0^1 s^{-s}\,ds = \int_0^\infty \frac{x w'(x) - w(x)}{x^2(1 - w(x))}\,dx.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Lagrange Series, Complex Radii $R(W_2), R(W_3)$, and Uniform $p$-Adic Radius $R_p(W_n) = p^{-1/(p-1)}$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NUMERICAL}]
+\label{thm:wn-lagrange-padic-radius}
+Around $x = 0$, every $W_n(x)$ ($n \ge 1$) has a Hurwitz integer Taylor expansion $W_n(x) = \sum_{k=1}^\infty \frac{c_k^{(n)}}{k!} x^k$ with $c_k^{(n)} = (k-1)![t^{k-1}] e^{-k N_{n-1}(t)} \in \Z$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Closed-form Lagrange series and climbing Archimedean radii:} Explicitly, $c_k^{(2)} = \sum_{j=0}^{k-1} (-k)^j j^{k-1-j}\binom{k-1}{j}$ ($1, -2, 3, 20, -295, 1554, \dots$) and $c_k^{(3)} = \sum_{j,m} (-k)^j j^m m^{k-1-j-m} \frac{(k-1)!}{j! m! (k-1-j-m)!}$ ($1, -2, 3, -4, 125, -1806, \dots$). Unlike $R(W_1) = e^{-1} = 0.367879\ldots$, both $W_2$ and $W_3$ have complex-conjugate dominant principal-sheet branch points giving
+\begin{equation}
+\label{eq:wn-complex-radii}
+R(W_2) = 0.44954411303079239129\ldots < R(W_3) = 0.51758493913718515748\ldots
+\end{equation}
+\item \emph{Uniform $p$-adic convergence radius across the entire ladder:} For every $n \ge 1$, every prime $p$, and every $m \ge 1$ ($32/32$ exact congruences verified),
+\begin{equation}
+\label{eq:wn-padic-radius}
+c_{p^m + 1}^{(n)} \equiv (-1)^{p^m} \pmod{p}
+\qquad\Longrightarrow\qquad
+R_p(W_n) = p^{-\frac{1}{p-1}} \quad (\forall n \ge 1,\; \forall\text{ primes } p).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(2), induction shows $N_{n-1}(t) = \sum_{r \ge 1} a_r^{(n-1)} t^r/r!$ satisfies $a_1^{(n-1)} = 1$ and $r \mid a_r^{(n-1)}$ for all $r \ge 1$, giving $c_k^{(n)} \in \Z$ and $R_p(W_n) \ge p^{-1/(p-1)}$. At $k = p^m + 1$, Fa\`a di Bruno's exponential formula expresses $c_{p^m+1}^{(n)} = \sum_{\pi \in \Pi(p^m)} (-k)^{|\pi|} \prod_{B \in \pi} a_{|B|}^{(n-1)}$ over set partitions of $\Z/p^m\Z$. Under the translation action of the cyclic $p$-group $\Z/p^m\Z$, non-trivial orbits have size divisible by $p$, while every fixed partition with block size $p^d$ ($d \ge 1$) vanishes mod~$p$ since $p \mid p^d \mid a_{p^d}^{(n-1)}$. The unique surviving fixed point is the discrete partition into $p^m$ singletons, contributing $(-p^m - 1)^{p^m} \equiv (-1)^{p^m} \pmod{p}$. Hence $v_p(c_{p^m+1}^{(n)}/(p^m+1)!) = -\frac{p^m - 1}{p - 1}$, forcing $R_p(W_n) = p^{-1/(p-1)}$.
+\end{proof}
+
+\subsection{Unconditional full all-\texorpdfstring{$n$}{n} strict transcendence hierarchy \texorpdfstring{$W_{n+1} \notin \Ecal(W_1, \dots, W_n)$}{W(n+1) not in E(W1,...,Wn)}}
+
+We now close both differential-algebraic bottlenecks left open in Paper~5~\cite{louderback-paper5}: exact differential order for $n \ge 3$ and the complete infinite strict hierarchy. Work inside the differential field $\Mcal$ of analytic germs on a connected domain meeting $(0,\infty)$ with derivation $' = d/dx$ and constant field $\C$.
+
+\begin{theorem}[Exact Differential Order of $W_n$ and Autonomous Order of $N_n$ for ALL $n \ge 1$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:wn-exact-order}
+For every integer $n \ge 1$, writing $y := W_n(x)$, $E_i := E_i(y) = e^{N_{i-1}(y)}$, and $M_k := \C(y, E_1, \dots, E_k)$,
+\begin{equation}
+\label{eq:wn-order}
+\trdeg_\C \C(x)\langle W_n \rangle = n + 1,
+\qquad
+\trdeg_\C \C\langle N_n \rangle = n + 1 \qquad (\forall n \ge 1).
+\end{equation}
+In particular, $W_n$ has exact differential order $n$ over $\C(x)$, all intermediate exponentials $E_1(W_n), \dots, E_{n-1}(W_n)$ are algebraic over $\C(x)\langle W_n \rangle$ (rationally for $n = 3$, certified symbolically and to $3.87 \times 10^{-121}$), and no Ritt chain of length $\le n - 1$ represents $N_n$ or $W_n$.
+\end{theorem}
+
+\begin{proof}
+Set $\partial_y := \frac{1}{y'}\frac{d}{dx}$ on $K := \C(x)\langle y \rangle \subseteq M_n$, so $g_k := \partial_y N_k(y) = E_k R_k$, $\partial_y E_k = g_{k-1} E_k$, and $g_{n-1} = \frac{1}{x y'} - \frac{1}{y} \in K \cap M_{n-1}$. We prove by induction on $k \ge 1$ that $\trdeg_\C \C\langle g_k \rangle = k + 1$ and $\trdeg_{\C(y)}\C(y)\langle g_k \rangle = k$. The base $k = 1$ holds because $E_1 = \partial_y^2 g_1 - \partial_y g_1$ and $y = g_1/E_1 - 1$ recover $M_1 = \C(y, E_1)$. For $k \ge 2$, put $h_k := \frac{\partial_y g_k}{g_k} = g_{k-1} + \frac{\partial_y R_k}{R_k} \in \C\langle g_k \rangle \cap M_{k-1}$ and $Z := E_{k-1}$ (transcendental over $M_{k-2}$). Since $R_k = 1 + y R_{k-1} Z$ with $\partial_y Z = g_{k-2} Z$, in the formal Laurent differential field $M_{k-2}((Z^{-1}))$ we have $\frac{\partial_y R_k}{R_k} \in M_{k-2}[[Z^{-1}]]$, and because $\partial_y$ preserves $Z$-degree termwise,
+\[
+\partial_y^m h_k = \partial_y^m g_{k-1} + O(Z^0) \qquad (\forall m \ge 0),
+\]
+where $\partial_y^m g_{k-1} = \phi_m Z$ has pure $Z$-degree $+1$. If $h_k$ obeyed a nontrivial algebraic differential equation $Q(y, h_k, \dots, \partial_y^d h_k) = 0$ of order $d \le k - 2$ over $\C(y)$ (resp.\ $d \le k - 1$ over $\C$) and total degree $D \ge 1$, extracting the $Z^D$-coefficient yields $Q_D(y, g_{k-1}, \dots, \partial_y^d g_{k-1}) = 0$, contradicting the induction hypothesis. Thus $\trdeg_{\C(y)}\C(y)\langle h_k \rangle = k - 1$ (resp.\ $\trdeg_\C \C\langle h_k \rangle = k$); adjoining $g_k = E_k R_k \notin \overline{M_{k-1}}$ adds $+1$, completing the induction. Since $g_{n-1} \in K \cap M_{n-1}$ and $E_n = x/y \in K \setminus \overline{M_{n-1}}$, we get $\trdeg_\C K = 1 + (n - 1) + 1 = n + 1$; the identical argument on $\frac{\partial_y N_n}{N_n} = g_{n-1} + \frac{1}{y}$ proves $\trdeg_\C \C\langle N_n \rangle = n + 1$.
+\end{proof}
+
+Define a $(W_1, \dots, W_n)$-elementary tower $\C(x) = F_0 \subseteq \dots \subseteq F_M = G$ with total pair weight $N(G) = \sum w_i$ by assigning weight $0$ to algebraic steps, weight $1$ to exponential/logarithmic steps, and weight $k$ to each $W_k$-step ($1 \le k \le n$, adjoining $\theta, E_1(\theta), \dots, E_{k-1}(\theta)$ for $N_k(\theta) = g \in F_{i-1}^\times$), and let $\Ecal(W_1, \dots, W_n)$ be the union of all such towers in $\Mcal$.
+
+\begin{lemma}[UFD Linear-Relation Exclusion Lemma for $W_m$, $m \ge 2$; \ep{PROVED (unconditional)} + \ep{CITED}]
+\label{lem:ufd-exclusion}
+Let $F_0 \subseteq \Mcal$ be a $(W_1, \dots, W_n)$-elementary tower of pair weight $r' = N(F_0)$ whose $r'$ exponential pairs $\{(z_i, y_i)\}_{i=1}^{r'}$ are $\Q$-linearly independent modulo $\C$. Let $g \in F_0^\times$ be nonconstant, $m \ge 2$, and $y \in \Mcal$ solve $N_m(y) = g$ with $y \notin \overline{F_0}$. Put $K := F_0(y, E_1(y), \dots, E_{m-1}(y))$, $d := \trdeg_{F_0} K$, and let $V \subseteq \Q^m$ be the space of $\bc \in \Q^m$ with $\sum m_i z_i + \sum_{j=1}^m c_j N_{j-1}(y) \in \C$ for some $m_i \in \Q$. Then $V = \{\mathbf{0}\}$ and $d = m$.
+\end{lemma}
+
+\begin{proof}
+Switch derivation to $D_g = \frac{1}{g'}\frac{d}{dx}$ so $D_g(g) = 1$, and put $k = \dim_\Q V$. Ax's theorem~\cite{ax1971} (cited via Kirby~\cite[Thm.~1.1]{kirby2009}) on a $\Q$-basis of size $s = r' + m - k$ yields $(r' + m - k) + 1 \le \trdeg_\C K \le 1 + r' + d \implies d + k \ge m$. Suppose $k \ge 1$. Clearing denominators on a $\Q$-basis of $V$ gives $k$ additive relations $\sum_{j=2}^m c_j^{(a)} E_{j-1} = A_a/y - c_1^{(a)}$ ($A_a \in F_0$) and $k$ multiplicative relations $\prod_{j=1}^m E_j^{c_j^{(a)}} = B_a \in F_0^\times$ (with $E_m = g/y$). Since $y \notin \overline{F_0}$, the $k \times (m-1)$ matrix $M_{\mathrm{add}}$ has full rank $k$, expressing $E_j = L_j(\mathcal{U}) = \alpha_j(y) + \Lambda_j(\mathcal{U})$ over $F_0(y)$ in terms of $m - 1 - k$ non-pivot exponentials $\mathcal{U}$. Hence $d \le m - k$, forcing $d + k = m$ and algebraic independence of $\mathcal{U}$ over $F_0(y)$.
+
+Partition $\{1, \dots, m - 1\} = S_0 \sqcup S_1$ according to $\Lambda_j \equiv 0$ vs.\ $\Lambda_j \not\equiv 0$. Because $y, E_1(y), \dots, E_{m-1}(y)$ are algebraically independent over $\C$~\cite{louderback-paper5}, $\{L_j(\mathcal{U}) : j \in S_1\}$ are pairwise non-associate irreducible polynomials in the UFD $F_0(y)[\mathcal{U}]$. Unique factorization in $\prod_{j \in S_1} L_j(\mathcal{U})^{c_j^{(a)}} \prod_{j \in S_0} \alpha_j(y)^{c_j^{(a)}} (g/y)^{c_m^{(a)}} = B_a$ forces $c_j = 0$ for all $j \in S_1$, so $\supp(V) \subseteq S_0 \cup \{m\}$. Then $i \in S_0 \implies i + 1 \in \supp(V) \subseteq S_0 \cup \{m\}$, forcing $S_0 = \{r, \dots, m-1\}$ to be a contiguous tail with $|S_0| \le k \le |S_0| + 1$.
+If $k = |S_0| + 1$ (or $k = |S_0|$ with $2 \le r \le m-1$, where $E_{r-1} \notin F_0(y)$ forces $c_r = 0$), then $\mathbf{e}_m \in V$, giving $(g/y)^M \in F_0^\times \implies y \in \overline{F_0}$, contradiction. In the sole remaining case $k = |S_0| = m - 1$ ($r = 1$) with $\mathbf{e}_m \notin V$, basis vectors $q_j \mathbf{e}_j + p_j \mathbf{e}_m \in V_\Z$ ($q_j > 0, p_1 \neq 0$) force either $E_1 = (\tilde{A} + \tilde{c} y)/(q y)$ with $E_1^{q_1} = (B_1/g^{p_1}) y^{p_1}$ in $F_0(Y)$ (contradicting zeros/poles in $F_0^\times$ when $\tilde{A} \neq 0$, or constancy of $E_1$ when $\tilde{A} = 0$), or $p_2 = 0 \implies E_2 \in \Q^\times$ constant, contradiction. Thus $k = 0$ and $d = m$.
+\end{proof}
+
+\begin{theorem}[Unconditional Full All-$n$ Strict Transcendence Hierarchy; \ep{PROVED (unconditional)} + \ep{CITED}]
+\label{thm:wn-strict-hierarchy}
+For every integer $n \ge 1$ (closing Paper~5~\cite{louderback-paper5} completely),
+\begin{equation}
+\label{eq:wn-hierarchy}
+\begin{aligned}
+W_{n+1} &\notin \Ecal(W_1, \dots, W_n),
+\qquad
+\sroot_{n+2} \notin \Ecal(W_1, \dots, W_n), \\
+\trdeg_{\Ecal}\Ecal\bigl(W_1(x), \dots, W_n(x)\bigr) &= n.
+\end{aligned}
+\end{equation}
+Hence $\Ecal \subsetneq \Ecal(W_1) \subsetneq \Ecal(W_1, W_2) \subsetneq \cdots \subsetneq \Ecal(W_1, \dots, W_n) \subsetneq \cdots$ is an infinite strictly ascending differential-algebraic hierarchy (before collapsing discontinuously to $\sroot_\infty(y) = y^{1/y} \in \Ecal$ at $h = \infty$).
+\end{theorem}
+
+\begin{proof}
+Suppose $W_{n+1} \in \Ecal(W_1, \dots, W_n)$, and choose a $(W_1, \dots, W_n)$-elementary tower $G$ with $W_{n+1} \in \overline{G}$ minimizing $N(G)$. By Rosenlicht~\cite{rosenlicht1969} ($W_{n+1} \notin \Lcal$), $G$ contains a last $W_k$-step $F \subset F_{\mathrm{last}}$ ($1 \le k \le n$), and Rosenlicht over $F_{\mathrm{last}}$ gives $y := W_{n+1} \in \overline{F_{\mathrm{last}}} \setminus \overline{F}$. By Theorem~\ref{thm:wn-exact-order}, $E_1(y), \dots, E_n(y)$ are algebraic over $\C(x)\langle y \rangle \subseteq \overline{F_{\mathrm{last}}}$, so $K := F(y, E_1(y), \dots, E_n(y))$ satisfies $\trdeg_F K \le \trdeg_F F_{\mathrm{last}} \le k \le n < n + 1$. Minimality of $N(G)$ combined with Lemma~\ref{lem:ufd-exclusion} at every earlier $W_\ell$-step ($\ell \ge 2$) proves that the $N(F)$ exponential pairs of $F$ are $\Q$-linearly independent modulo $\C$. Applying Lemma~\ref{lem:ufd-exclusion} to $y = W_{n+1}$ over $F$ then forces $\trdeg_F K = n + 1$, contradiction. Algebraic independence of $W_1, \dots, W_n$ over $\Ecal$ follows immediately by taking the largest dependent index $k$.
+\end{proof}
+
+\subsection{Numeric transcendence, the \texorpdfstring{$e^e$}{e\textasciicircum e} hardness barrier, and the \texorpdfstring{$v = te^{-t}$}{v = t exp(-t)} quadratic denominator wall}
+
+\begin{theorem}[Unconditional $\sroot_3(\alpha) \notin \Q$, $e^e$ Hardness Barrier, and Schanuel Transcendence; \ep{PROVED (unconditional)} + \ep{PROVED (conditional)} + \ep{CITED}]
+\label{thm:wn-numeric-sroot3}
+The numeric values of $W_n$ and $\sroot_{n+1}$ satisfy the following unconditional and conditional laws (with \lean{superroot\_rat\_pow\_not\_rat}, \lean{no\_nat\_pow\_eq\_self\_pow\_coprime}, and \lean{N\_tower\_at\_one} formalized in Lean~4).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Unconditional $\sroot_3(\alpha) \notin \Q$:} For every non-integer positive rational $s = p/q \in \Q_{>0} \setminus \Z$ ($\gcd(p,q)=1, q \ge 2$), $s^s \in \Qbar \setminus \Q$ unconditionally (since $a^q = (p/q)^p \implies a_{\mathrm{den}}^q = q^p \implies q \mid v_r(q)$ for a prime $r \mid q \implies 2^q \le r^q \le q$, impossible!). Hence ${}^3 s = s^{s^s} \in \Tbb$ by Gelfond--Schneider~\cite{gelfond1934}, proving unconditionally that $\sroot_3(\alpha) \notin \Q$ for every $\alpha \in \Qbar_{>1}$ not of the form $m^{m^m}$ ($m \in \Z_{\ge 2}$).
+\item \emph{Exact ${}^n e$ hardness barrier \ep{OPEN}:} For every $n \ge 2$, $(W_n(\Qbar^\times) \subset \Tbb) \implies {}^n e = N_n(1) \in \Tbb$. In particular, $(W_2(\Qbar^\times) \subset \Tbb) \implies e^e \in \Tbb$ (famously \ep{OPEN}).
+\item \emph{Full transcendence under Schanuel's Conjecture \ep{PROVED (conditional)}:} Assuming Schanuel's Conjecture, $W_n(\alpha) \in \Tbb$ for all $n \ge 1$ and $\alpha \in \Qbar^\times$, and $\sroot_h(\alpha) \in \Tbb$ for all $h \ge 3$ and $\alpha \in \Qbar_{>1} \setminus \{{}^h m : m \in \Z_{\ge 2}\}$.
+\item \emph{5D $\Mfive$ Strip-2 S-Wave embedding \ep{NUMERICAL}:} Table~\ref{tab:wn-landmarks} records $135$-dps certified values of $W_2, W_3, \sroot_3, \sroot_4$; all four diagonals $(W_2(\alpha), W_2(\alpha))$ ($\alpha \in \{1, 2, e, \pi\}$) sit strictly inside Paper~13's 4th Pole-Free S-Wave Phase ($K_2 = a^a e^{-a^2} > e^{-1}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Certified $135$-dps values of $W_2$, $W_3$, $\sroot_3$, and $\sroot_4$ (24 digits shown; max residual $4.38 \times 10^{-136}$) and Strip-2 S-Wave invariants $K_2 = a^a e^{-a^2} > e^{-1}$ (\ep{NUMERICAL} + \ep{PROVED (unconditional/conditional)}).}
+\label{tab:wn-landmarks}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Constant & Certified Value (24 of 135 exact digits) & $K_2(a,a)$ / Folds & Transcendence Status \\
+\midrule
+$W_2(1)$ & \code{0.470675374776508526078620} & $K_2 = 0.562013$ (S-Wave) & \ep{PROVED (conditional)} SC; \ep{OPEN} uncond. \\
+$W_2(2)$ & \code{0.624028447993631390292469} & $K_2 = 0.504757$ (S-Wave) & \ep{PROVED (conditional)} SC; \ep{OPEN} uncond. \\
+$W_2(e)$ & \code{0.689045060788817317603643} & $K_2 = 0.481227$ (S-Wave) & \ep{OPEN} \\
+$W_2(\pi)$ & \code{0.718789107041660282320942} & $K_2 = 0.470484$ (S-Wave) & \ep{OPEN} \\
+$W_2(-1)$ & \code{-1.41080616145981638087676} & Real negative branch & \ep{PROVED (conditional)} SC; \ep{OPEN} uncond. \\
+$\sroot_3(2)$ & \code{1.476684337357869947089236} & $h = 3$ Strip-3 curve & $\notin\Q$ \ep{PROVED (unconditional)}; $\in\Tbb$ (SC) \\
+$\sroot_3(3)$ & \code{1.635078474636375245899757} & $h = 3$ Strip-3 curve & $\notin\Q$ \ep{PROVED (unconditional)}; $\in\Tbb$ (SC) \\
+$W_3(1)$ & \code{0.431828705791225748162105} & $n = 3$ ladder & \ep{PROVED (conditional)} SC; \ep{OPEN} uncond. \\
+$\sroot_4(2)$ & \code{1.446601432429864174597334} & $h = 4$ Strip-3 curve & \ep{PROVED (conditional)} SC; \ep{OPEN} uncond. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{theorem}[Honest $\frac{\pi^2}{12} n^2$ Quadratic Denominator Wall for $v = t e^{-t}$ $\gamma$-Kernels; \ep{PROVED (unconditional)} + \ep{NULL}]
+\label{thm:wn-gamma-v-wall}
+For $v := t e^{-t}$, $J_k := \int_0^\infty (t e^{-t})^k \ln t\,dt = \frac{k!}{k^{k+1}}(H_k - \gamma - \ln k)$ ($k \ge 1$). For any $\ln$-free integer polynomial $P(v) = \sum_{k=1}^n a_k v^k \in \Z[v]$: (i)~$a_p = 0$ for every prime $p \in (n/2, n]$; (ii)~the clearing denominator $D_n = \lcm_{1 \le k \le n}\den(k!/k^{k+1})$ grows quadratically in the exponent by the Prime Number Theorem,
+\begin{equation}
+\label{eq:v-quad-wall}
+\ln D_n = \frac{\pi^2}{12}\, n^2 + O\bigl(n^{3/2}\ln n\bigr),
+\end{equation}
+forcing $\Theta = 0$ \ep{NULL}; and (iii)~rescaling $a_k = \tilde{c}_k \frac{k^{k+1}}{k!}$ collapses the form algebraically identically to classical $1$D Binet--Radon $\sum \tilde{c}_k(\frac{1}{k} - S_{k-1})$. Likewise, $W_1$-Stieltjes Pad\'e $[m/m]_{W_1}$ converges only as $O(m^{-2})$ on $\delta$ due to the logarithmic branch point at $x = \infty$, while $v_2(t) = t e^{-t e^t}$ moments (despite geometric decay $\alpha_2 = 1.504096 > 1$) exit $\Q + \Q\gamma$ (\code{PSLQ = None} at $65$ dps).
+\end{theorem}

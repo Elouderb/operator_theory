@@ -1,0 +1,241 @@
+% !TEX program = pdflatex
+% !TEX encoding = ASCII
+%
+% Paper 18: Relativistic 2D (s, r) Transcendence Forcing, Non-Archimedean
+% Three-World Ceilings, the Infinite W_n Super-Root Hierarchy, and k-Fold
+% Catalan--Euler--Mascheroni Tensors on the 5D Master Space
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; do not redefine in section files) ----------
+% -- inherited from Papers 1-16 (house style) --
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\Cinf}{\mathbb{C}_\infty}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Rnn}{\mathbb{R}_{\ge 0}}
+\newcommand{\Abb}{\mathbb{A}}
+\newcommand{\Dbb}{\mathbb{D}}
+\newcommand{\Fbb}{\mathbb{F}}
+\newcommand{\Hbb}{\mathbb{H}}
+\newcommand{\Jbb}{\mathbb{J}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Sbb}{\mathbb{S}}
+\newcommand{\Tbb}{\mathbb{T}}
+\newcommand{\Phiq}{\Phi_q}
+\newcommand{\Aq}{A_q}
+\newcommand{\Mq}{M_q}
+\newcommand{\W}{W}
+\newcommand{\Om}{\Omega}
+\newcommand{\lociA}{\mathcal{L}_1}
+\newcommand{\lociB}{\mathcal{L}_2}
+\newcommand{\loci}{\mathcal{L}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Phis}{\Phi_s}
+\newcommand{\Phisq}{\Phi_{s,q}}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\code}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\lean}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}\def\.{.\allowbreak}#1}}
+\newcommand{\ep}[1]{\textup{[#1]}}
+
+% -- calligraphic & 5D master space macros --
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Qcal}{\mathcal{Q}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Vcal}{\mathcal{V}}
+\newcommand{\Wcal}{\mathcal{W}}
+\newcommand{\Zcal}{\mathcal{Z}}
+\newcommand{\Mfive}{\mathcal{M}_5}
+\newcommand{\mfrak}{\mathfrak{m}}
+\newcommand{\pfrak}{\mathfrak{p}}
+
+% -- algebraic, analytic, elliptic, hypergeometric, and Carlitz operators --
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\SSYT}{\mathrm{SSYT}}
+\newcommand{\CR}{\operatorname{CR}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\ldim}{\operatorname{ldim}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\sroot}{\operatorname{sroot}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Ti}{\operatorname{Ti}}
+\newcommand{\Si}{\operatorname{Si}}
+\newcommand{\Shi}{\operatorname{Shi}}
+\newcommand{\Chin}{\operatorname{Chin}}
+\newcommand{\Chi}{\operatorname{Chi}}
+\newcommand{\Cin}{\operatorname{Cin}}
+\newcommand{\Ci}{\operatorname{Ci}}
+\newcommand{\Ei}{\operatorname{Ei}}
+\newcommand{\Ein}{\operatorname{Ein}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\expC}{\exp_C}
+\newcommand{\logC}{\log_C}
+\newcommand{\zetaC}{\zeta_C}
+\newcommand{\pitilde}{\tilde{\pi}}
+
+% -- Paper 18 specific macros --
+\newcommand{\Gdiff}{G_{\mathrm{diff}}}
+\newcommand{\Rell}{R_{\mathrm{ell}}}
+\newcommand{\Bico}{B_{\mathrm{ico}}}
+\newcommand{\GCat}{G_{\mathrm{Cat}}}
+\newcommand{\Thmax}{\Theta_{\max}}
+\newcommand{\Thfull}{\Theta_{\mathrm{full}}}
+\newcommand{\Thno}{\Theta_{\mathrm{no2}}}
+\newcommand{\Thraw}{\Theta_{\mathrm{raw}}}
+\newcommand{\Thcan}{\Theta_{\mathrm{can}}}
+\newcommand{\Thsub}{\Theta_{\mathrm{sub}}}
+\newcommand{\Thcost}{\Theta_{\mathrm{cost}}}
+\newcommand{\dtr}{d_{\mathrm{tr}}}
+\newcommand{\kbar}{\overline{k}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bc}{\mathbf{c}}
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bi}{\mathbf{i}}
+\newcommand{\Galg}{\mathcal{G}_{\mathrm{alg}}}
+\newcommand{\Galgbar}{\overline{\mathcal{G}}_{\mathrm{alg}}}
+\newcommand{\Gtr}{\mathcal{G}_{\mathrm{tr}}}
+\newcommand{\Nstr}{N_{\mathrm{Str}}}
+\newcommand{\Ehat}{\widehat{E}}
+\newcommand{\Dkl}{D_{\mathrm{KL}}}
+\newcommand{\omegaSC}{\omega_{\mathrm{SC}}}
+\newcommand{\OmegaSC}{\Omega_{\mathrm{SC}}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\emergencystretch=2.5em
+
+\begin{document}
+
+\title[2D $(s,r)$ forcing, three-world ceilings, $W_n$ hierarchy, and Catalan--$\gamma$]{Relativistic 2D $(s, r)$ Transcendence Forcing, Non-Archimedean Three-World Ceilings, the Infinite $W_n$ Super-Root Hierarchy, and $k$-Fold Catalan--Euler--Mascheroni Tensors on the 5D Master Space}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+% MSC 2020:
+% Primary 11J81 (transcendence proofs), 11J85 (algebraic independence),
+% 11J72 (irrationality; irrationality measure);
+% Secondary 11J82 (measures of irrationality and transcendence),
+% 11J86 (linear forms in logarithms),
+% 11J91 (transcendence of E- and G-functions),
+% 11J93 (transcendence in characteristic p),
+% 11S80 (p-adic analytic functions),
+% 11G05 (elliptic curves over global fields),
+% 11M06 (zeta(s) and L(s,chi)),
+% 12H05 (differential algebra),
+% 33C20 (generalized hypergeometric series),
+% 33E05 (elliptic functions and integrals),
+% 39B22 (functional equations),
+% 68V20 (formalization in theorem provers).
+\subjclass[2020]{Primary 11J81, 11J85, 11J72; Secondary 11J82, 11J86, 11J91, 11J93, 11S80, 11G05, 11M06, 12H05, 33C20, 33E05, 39B22, 68V20}
+\keywords{5D elliptic master space, Box--Cox curvature axis, relativistic Lorentz group SO+(1,1), Pell--NSW sub-semigroup, Strip-1 strict concavity, Hermite--Pade effective measures, Schur--Weyl tensor conservation, Strassmann Newton polygon, Golden-Ratio 5-hit witness, Carlitz logarithm, p-adic elliptic formal group, iterated Lambert W hierarchy, super-root transcendence, Barnes triple gamma, Klein icosahedral Belyi map, Euler--Mascheroni constant, Radon zeta(2) elimination, quotient-determinant conservation, Catalan constant, Smith Normal Form lifting, 2-adic Euler--Mahler periods, Lean 4 formalization}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/sec01_intro}
+
+\part*{Part I. Relativistic 2D \texorpdfstring{$(s, r)$}{(s, r)} Transcendence Forcing, Strip Concavity, Tier-2 Routes, and Non-Archimedean Three-World Ceilings}
+\addcontentsline{toc}{part}{Part I. Relativistic 2D (s, r) Transcendence Forcing, Strip Concavity, Tier-2 Routes, and Non-Archimedean Three-World Ceilings}
+\input{sections/sec02_s_axis_relativistic}
+\input{sections/sec03_strip_curves_tensor}
+\input{sections/sec04_nonarchimedean_ceilings}
+
+\part*{Part II. The Infinite \texorpdfstring{$W_n$}{Wn} Super-Root Hierarchy, Euler--Mascheroni \texorpdfstring{$\gamma$}{gamma} Barriers, \texorpdfstring{$k$}{k}-Fold Catalan--\texorpdfstring{$G$}{G} Tensors, and Formal Verification}
+\addcontentsline{toc}{part}{Part II. The Infinite Wn Super-Root Hierarchy, Euler--Mascheroni gamma Barriers, k-Fold Catalan--G Tensors, and Formal Verification}
+\input{sections/sec05_wn_superroot_hierarchy}
+\input{sections/sec06_euler_gamma_borel}
+\input{sections/sec07_catalan_kfold_snf}
+\input{sections/sec08_lean_verification}
+\input{sections/sec09_open_problems}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
