@@ -24,3 +24,5 @@ import Hyperops.Groups.Paper16Unconditional5D
 import Hyperops.Groups.Paper17Complexity5D
 import Hyperops.Groups.Paper18Transcendence5D
 import Hyperops.Groups.Paper18AnalyticAndWn5D
+import Hyperops.Groups.Paper19DynamicsRelativity5D
+import Hyperops.Groups.Paper20RecursiveCalculus5D
