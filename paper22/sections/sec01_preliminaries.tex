@@ -1,0 +1,117 @@
+% ==============================================================================
+% Section 1: Preliminaries and the Iterated W_n / HW_alpha Tower
+% ==============================================================================
+
+\section{Preliminaries and the Iterated \texorpdfstring{$W_n$}{Wn} and \texorpdfstring{$HW_{\boldsymbol{\alpha}}$}{HW\_alpha} Tower}\label{sec:prelim}
+
+Throughout this manuscript, $\Mcal$ denotes a fixed differential field of analytic function germs on a connected open subset of $\C$ meeting $(0,\infty)$, equipped with the standard derivation $D = {}' = d/dx$ ($D(x) = 1$) and constant field $\ker(D) = \C$. For any subfield $F \subseteq \Mcal$, $\overline{F}$ denotes the algebraic closure of $F$ inside $\Mcal$. Every purely differential-algebraic result in Sections~\ref{sec:prelim}--\ref{sec:galidakis} holds verbatim over any differential field of characteristic~$0$ with algebraically closed constant field $C$; in Section~\ref{sec:collapse} we specialize $C = \Cp$ inside the $p$-adic meromorphic field $\Mcal_p(D_p)$.
+
+\subsection{Nested exponentials, iterated Lambert-\texorpdfstring{$W$}{W} functions, and Galidakis towers}\label{subsec:defs-wn}
+
+\begin{definition}[Nested exponentials, $W_n$, and super-roots]\label{def:wn-sroot}
+Define recursively the entire functions $N_m : \C \to \C$ ($m \ge 0$), intermediate exponentials $E_j$, and derivative polynomials $R_j$ by
+\begin{align}
+  N_0(t) &:= t, & N_m(t) &:= t\,e^{N_{m-1}(t)} \quad (m \ge 1), \label{eq:Nm-def}\\
+  E_0(y) &:= 1, & E_j(y) &:= e^{N_{j-1}(y)} = e^{y E_{j-1}(y)} \quad (j \ge 1), \label{eq:Ej-def}\\
+  R_0 &:= 1, & R_j &:= 1 + y\,E_{j-1}\,R_{j-1} = 1 + N_{j-1}\,R_{j-1} \quad (j \ge 1). \label{eq:Rj-def}
+\end{align}
+On $(0,\infty)$ every $N_m$ is strictly increasing and maps $(0,\infty)$ bijectively onto $(0,\infty)$, with $N_m(0) = 0$ and $N_m'(0) = 1$. Its analytic inverse germ near $0$ (continued along $(0,\infty)$) is the \emph{$m$-th iterated Lambert-$W$ function} $W_m := N_m^{-1}$, so $W_1$ is the classical principal Lambert $W$ function \cite{corless1996} and $E_m(W_m(x)) = x/W_m(x)$. The \emph{$(m+1)$-st super-root} inverting right-associated tetration $s \uparrow\uparrow (m+1) = s^{s^{\cdot^{\cdot^s}}}$ on $(1,\infty)$ is given by
+\begin{equation}\label{eq:sroot-def}
+  \sroot_{m+1}(x) \;:=\; \exp\!\bigl(W_m(\ln x)\bigr) \qquad (m \ge 1).
+\end{equation}
+\end{definition}
+
+Differentiating $E_j(y) = e^{y E_{j-1}(y)}$ and $x = y E_m(y)$ gives the exact first-order rational differential system for $y = W_m(x)$:
+\begin{equation}\label{eq:wn-diff-sys}
+\begin{gathered}
+  N_m'(t) = E_m(t)\,R_m(t), \qquad
+  E_j'(y) = E_j E_{j-1} R_{j-1} y', \\
+  W_m'(x) = \frac{1}{E_m(y)R_m(y)} = \frac{y}{x R_m(y)}.
+\end{gathered}
+\end{equation}
+For $m = 1, 2, 3$ we have explicitly $R_1 = 1 + y$, $R_2 = 1 + y E_1(1 + y)$, and $R_3 = 1 + y E_2(1 + y E_1(1 + y))$.
+
+\begin{definition}[Galidakis hyper-Lambert functions $HW_{\balpha}$]\label{def:galidakis}
+Following Galidakis \cite{galidakis2004,galidakis2007,galidakis-papadoperakis2019}, for any integer $m \ge 1$ and parameter vector $\balpha = (\alpha_1,\dots,\alpha_m) \in (\C^\times)^m$, define
+\begin{equation}\label{eq:galidakis-def}
+  E_0^{(\balpha)}(t) := 1, \quad
+  E_j^{(\balpha)}(t) := \exp\!\bigl(\alpha_{m+1-j}\,t\,E_{j-1}^{(\balpha)}(t)\bigr)\;\;(1 \le j \le m), \quad
+  G_{\balpha}(t) := t\,E_m^{(\balpha)}(t),
+\end{equation}
+so that $G_{\balpha}(t) = t\exp(\alpha_1 t\exp(\alpha_2 t \cdots \exp(\alpha_m t)\cdots))$. Since $G_{\balpha}(0) = 0$ and $G_{\balpha}'(0) = 1$, its analytic inverse near $0$ is the \emph{Galidakis hyper-Lambert function} $HW_{\balpha} := G_{\balpha}^{-1}$. Note the diagonal embedding $W_m = HW_{(1,\dots,1)}$ and the exact scaling equivalence for every $c \in \C^\times$:
+\begin{equation}\label{eq:galidakis-scaling}
+\begin{aligned}
+  G_{\balpha}(c\tilde{t}) &= c\,G_{c\balpha}(\tilde{t}), \\
+  HW_{\balpha}(x) &= c\,HW_{c\balpha}(x/c)
+  = \frac{1}{\alpha_m}\,HW_{(\alpha_1/\alpha_m,\dots,\alpha_{m-1}/\alpha_m,1)}(\alpha_m x).
+\end{aligned}
+\end{equation}
+We call $\Pcal_m := (\C^\times)^m / \C^\times \cong (\C^\times)^{m-1}$ the \emph{$(m-1)$-dimensional projective shape moduli space} of depth-$m$ hyper-Lambert functions, writing $[\balpha] \in \Pcal_m$ for the projective class of $\balpha$.
+\end{definition}
+
+\subsection{Algebraic independence and exact differential order}\label{subsec:alg-indep-order}
+
+To keep Paper~22 completely self-contained, we include direct proofs of the foundational algebraic independence of the exponential tower and the exact differential order of $W_n$ and $N_n$ for all $n \ge 1$.
+
+\begin{proposition}[Algebraic independence of the nested exponential tower; \ep{PROVED (unconditional)}]\label{prop:alg-indep-tower}
+For every $n \ge 1$ and every $\balpha \in (\C^\times)^n$, the analytic functions $t, E_1^{(\balpha)}(t), \dots, E_n^{(\balpha)}(t)$ are algebraically independent over $\C$. In particular, for $y = W_n(x)$ (or $HW_{\balpha}(x)$), $\trdeg_{\C}\C(y, E_1(y), \dots, E_n(y)) = n+1$ and $\trdeg_{\C(x)}\C(x)(y, E_1(y), \dots, E_{n-1}(y)) = n$.
+\end{proposition}
+
+\begin{proof}
+We first treat the unweighted case $\balpha = (1,\dots,1)$ along $t \to +\infty$ in $\R$, where $N_0 < N_1 < \cdots$ and $E_i > 1$ for $t > 1$. Order exponent vectors $\ba = (a_0,\dots,a_n) \in \Z_{\ge 0}^{n+1}$ reverse-lexicographically: $\ba \succ \bb$ if at $j := \max\{i : a_i \neq b_i\}$ we have $a_j > b_j$. Put $N_{-1} := 0$. Then for $\ba \succ \bb$, setting $c_i := a_i - b_i$ ($c_j \ge 1$),
+\[
+\ln\frac{t^{a_0} E_1^{a_1}\cdots E_n^{a_n}}{t^{b_0} E_1^{b_1}\cdots E_n^{b_n}}
+\;=\; c_j N_{j-1}(t) + \sum_{1 \le i < j} c_i N_{i-1}(t) + c_0 \ln t \;\longrightarrow\; +\infty \qquad (t \to +\infty),
+\]
+because $N_{j-1}(t) = t e^{N_{j-2}(t)}$ dominates any linear combination of $N_{j-2}(t)$ and $\ln t$. Given any nonzero $P \in \C[T,U_1,\dots,U_n]$, its $\succ$-maximal monomial strictly dominates all other terms as $t \to +\infty$, so $P(t,E_1(t),\dots,E_n(t)) \neq 0$.
+
+For general $\balpha \in (\C^\times)^n$, we induct on $n$ over $\C$: if $E_n^{(\balpha)}$ were algebraic over $F := \C(t, E_1^{(\balpha)}, \dots, E_{n-1}^{(\balpha)})$, then $f := \alpha_1 t E_{n-1}^{(\balpha)} \in F$ and $e^f = E_n^{(\balpha)} \in \overline{F}$. Let $d := [F(e^f) : F]$ and $R := \Nm_{F(e^f)/F}(e^f) = e^{df} \in F^\times$, so $R'/R = d f'$ with $d \ge 1$. For $n = 1$, $R \in \C(t)^\times$ satisfies $R'/R = d\alpha_1 \neq 0$, impossible since $R'/R = O(t^{-1})$ at $t = \infty$. For $n \ge 2$, write $Z := E_{n-1}^{(\balpha)}$, which is transcendental over $M := \C(t,E_1^{(\balpha)},\dots,E_{n-2}^{(\balpha)})$ by the induction hypothesis with $Z'/Z = \beta \in M^\times$. Factoring $R = c\,Z^r \prod_q q(Z)^{m_q}$ in $M(Z)$ gives $R'/R = c'/c + r\beta + \sum_q m_q q'/q$, which lies in $M[[Z^{-1}]]$ as $Z \to \infty$ (since every logarithmic derivative $q'/q$ has $Z$-degree $\le 0$), whereas $d f' = d\alpha_1(1 + t\beta) Z$ has pure $Z$-degree $+1$ (as $1 + t\beta \neq 0$ because $\beta$ involves $E_{n-2}^{(\balpha)}$ or equals $\alpha_n$ for $n=2$ where $1 + \alpha_2 t \neq 0$)---contradiction! The final statement follows from $E_n(y) = x/y$ and substitution $t = y$.
+\end{proof}
+
+\begin{theorem}[Exact differential order of $W_n$ and autonomous order of $N_n$; \ep{PROVED (unconditional)}]\label{thm:exact-diff-order}
+For every integer $n \ge 1$ and every $\balpha \in (\C^\times)^n$, writing $y := HW_{\balpha}(x)$ and $M_k := \C(y, E_1^{(\balpha)}(y), \dots, E_k^{(\balpha)}(y))$, we have
+\begin{equation}\label{eq:exact-diff-order}
+  \trdeg_{\C}\C(x)\langle HW_{\balpha}\rangle \;=\; n + 1, \qquad
+  \trdeg_{\C}\C\langle G_{\balpha}\rangle \;=\; n + 1.
+\end{equation}
+In particular, $\trdeg_{\C}\C(x)\langle W_n\rangle = \trdeg_{\C}\C\langle N_n\rangle = n + 1$: the differential order of $W_n(x)$ over $\C(x)$ is exactly $n$, the minimal autonomous algebraic differential equation of $N_n(t)$ has order $n+1$, and all intermediate exponentials $E_1^{(\balpha)}(y), \dots, E_{n-1}^{(\balpha)}(y)$ are algebraic over $\C(x)\langle y\rangle$.
+\end{theorem}
+
+\begin{proof}
+We write the proof for $\balpha = (1,\dots,1)$ ($G_{\balpha} = N_n$, $HW_{\balpha} = W_n$); replacing $E_j$ by $E_j^{(\balpha)}$ and $R_j$ by $R_j^{(\balpha)} = 1 + \alpha_{n+1-j} y E_{j-1}^{(\balpha)} R_{j-1}^{(\balpha)}$ carries every step verbatim. Set $K := \C(x)\langle y\rangle \subseteq M_n$ and switch to the $y$-derivation $\partial_y := (1/y')\frac{d}{dx}$ (leaving $K$ closed since $y' \in K^\times$). Put $g_0 := 1$ and $g_k := \partial_y N_k(y) = E_k R_k$ ($k \ge 1$), so $\partial_y E_k = g_{k-1} E_k$. From \eqref{eq:wn-diff-sys}, $y, E_n = x/y \in K$ and
+\[
+g_{n-1} \;=\; \partial_y N_{n-1}(y) \;=\; \frac{\partial_y N_n(y)}{N_n(y)} - \frac{1}{y} \;=\; \frac{1}{x y'} - \frac{1}{y} \;\in\; K \cap M_{n-1}.
+\]
+We prove by induction on $k \ge 1$ that the $\partial_y$-differential subfields of $M_k$ satisfy
+\begin{equation}\label{eq:strong-auton-claim}
+  \trdeg_{\C}\C\langle g_k\rangle = k + 1
+  \qquad\text{and}\qquad
+  \trdeg_{\C(y)}\C(y)\langle g_k\rangle = k.
+\end{equation}
+For $k = 1$, $g_1 = (1+y)E_1$, $\partial_y g_1 = (2+y)E_1$, and $\partial_y^2 g_1 = (3+y)E_1$, giving $E_1 = \partial_y^2 g_1 - \partial_y g_1 \in \C\langle g_1\rangle$ and $y = g_1/E_1 - 1 \in \C\langle g_1\rangle$, so $\C\langle g_1\rangle = M_1$ and \eqref{eq:strong-auton-claim} follows from Proposition~\ref{prop:alg-indep-tower}.
+
+For the step $k-1 \implies k$ ($k \ge 2$), consider $h_k := (\partial_y g_k)/g_k = g_{k-1} + (\partial_y R_k)/R_k \in \C\langle g_k\rangle \cap M_{k-1}$. Set $Z := E_{k-1}$, which is transcendental over $M_{k-2}$ with $\partial_y Z = g_{k-2} Z$. Since $R_k = 1 + y R_{k-1} Z$, we have $\partial_y R_k = \alpha_{k-1} Z$ ($\alpha_{k-1} := \partial_y(y R_{k-1}) + y R_{k-1} g_{k-2} \in M_{k-2}$). Inside the formal Laurent differential field $M_{k-2}((Z^{-1}))$, $\partial_y(c Z^r) = (\partial_y c + r g_{k-2} c) Z^r$ preserves exact $Z$-degree termwise, and
+\[
+\frac{\partial_y R_k}{R_k} \;=\; \frac{\alpha_{k-1}}{y R_{k-1}}\cdot\frac{1}{1 + (y R_{k-1} Z)^{-1}} \;\in\; M_{k-2}[[Z^{-1}]].
+\]
+Because $g_{k-1} = R_{k-1} Z$ has pure $Z$-degree $+1$, every derivative $m \ge 0$ satisfies $\partial_y^m h_k = \partial_y^m g_{k-1} + O(Z^0)$ in $M_{k-2}((Z^{-1}))$, where $\partial_y^m g_{k-1}$ has pure $Z$-degree $+1$. If $\trdeg_{\C(y)}\C(y)\langle h_k\rangle \le k-2$ (resp.\ $\trdeg_{\C}\C\langle h_k\rangle \le k-1$), then $h_k$ satisfies a nontrivial polynomial equation $Q(y, h_k, \dots, \partial_y^d h_k) = 0$ with $d \le k-2$ (resp.\ $Q(h_k,\dots,\partial_y^d h_k) = 0$ with $d \le k-1$). Let $D \ge 1$ be the total degree of $Q$ in $(X_0,\dots,X_d)$ and let $Q_D \not\equiv 0$ be its homogeneous top-degree part. Extracting the $Z^D$-coefficient of $Q = 0$ in $M_{k-2}((Z^{-1}))$ yields $Q_D(y, g_{k-1}, \dots, \partial_y^d g_{k-1}) = 0$ (resp.\ $Q_D(g_{k-1},\dots,\partial_y^d g_{k-1}) = 0$). Differentiating a minimal relation of minimal order in characteristic~$0$ contradicts \eqref{eq:strong-auton-claim} at $k-1$. Thus $\trdeg_{\C(y)}\C(y)\langle h_k\rangle = k-1$ and $\trdeg_{\C}\C\langle h_k\rangle = k$. Since $g_k = E_k R_k \notin \overline{M_{k-1}}$, adjoining $g_k$ raises both transcendence degrees by $+1$, proving \eqref{eq:strong-auton-claim}.
+
+Finally, for $W_n$ ($n \ge 2$), $g_{n-1} \in K \cap M_{n-1}$ gives $\trdeg_{\C(y)}(K \cap M_{n-1}) = n-1$, and $E_n = x/y \in K \setminus \overline{M_{n-1}}$ yields $\trdeg_{\C} K = 1 + (n-1) + 1 = n+1$ (the $n=1$ case is $\trdeg_{\C}\C(x,W_1) = 2$). For $N_n$ ($n \ge 2$), $(\partial_y N_n)/N_n = g_{n-1} + y^{-1} = g_{n-1} + O(Z^0)$ obeys the identical $Z^D$-extraction against \eqref{eq:strong-auton-claim}, giving $\trdeg_{\C}(\C\langle N_n\rangle \cap M_{n-1}) = n$, and $N_n = y E_n \notin \overline{M_{n-1}}$ adds $+1$; for $n = 1$, $N_1'' - N_1' = E_1$ and $t = N_1/E_1$ give $\C\langle N_1\rangle = M_1$. Since $\trdeg_{\C}\C(x)\langle y\rangle = \trdeg_{\C} M_n = n+1$ and $K \subseteq M_n$, every $E_j(y)$ is algebraic over $\C(x)\langle y\rangle$.
+\end{proof}
+
+\subsection{Differential-field towers, Liouvillian \texorpdfstring{$W$}{W}-classes, and Ritt chains}\label{subsec:liouvillian-ritt}
+
+\begin{definition}[Interleaved Liouvillian and elementary $W$-towers]\label{def:liouvillian-w-tower}
+Fix $n \ge 1$ and let $\Scal$ be a collection of hyper-Lambert operators (in particular $\Scal = \{W_1,\dots,W_n\}$). An \emph{$\Lcal(\Scal)$-tower} over $\C(x)$ inside $\Mcal$ is a finite chain of differential subfields $\C(x) = F_0 \subseteq F_1 \subseteq \dots \subseteq F_N \subseteq \Mcal$ (all with constant field $\C$) in which each step $F_i/F_{i-1}$ is one of:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item \emph{algebraic:} $F_i = F_{i-1}(\theta)$ with $\theta \in \overline{F_{i-1}}$;
+  \item \emph{integral:} $F_i = F_{i-1}(\theta)$ with $D(\theta) \in F_{i-1}$ (including all logarithms $\theta' = g'/g$ and all non-elementary antiderivatives);
+  \item \emph{exponential:} $F_i = F_{i-1}(\theta)$ with $D(\theta)/\theta \in F_{i-1}$;
+  \item \emph{$HW_{\balpha}$-step} (for $HW_{\balpha} \in \Scal$ of depth $k$): $F_i = F_{i-1}(u, E_1^{(\balpha)}(u), \dots, E_{k-1}^{(\balpha)}(u))$ where $G_{\balpha}(u) = g \in F_{i-1}^\times$ (with arbitrary datum $g \in F_{i-1}^\times$, including integrals or compositions).
+\end{enumerate}
+The class $\Lcal(\Scal)$ is the union of all $\Lcal(\Scal)$-towers in $\Mcal$. Replacing step~(b) by \emph{logarithmic steps} $D(\theta) = D(g)/g$ ($g \in F_{i-1}^\times$) defines the \emph{$\Scal$-elementary class} $\Ecal(\Scal)$. When $\Scal = \varnothing$, $\Ecal := \Ecal(\varnothing)$ and $\Lcal := \Lcal(\varnothing)$ are the classical elementary and Liouvillian function classes \cite{ritt1948,rosenlicht1969,rosenlicht1972}.
+\end{definition}
+
+\begin{definition}[Ritt elementary chains $\Cfrak_r$]\label{def:ritt-chain}
+Following Ritt \cite{ritt1925}, a germ $F \in \Mcal$ is a \emph{Ritt chain of length $r$} ($F \in \Cfrak_r$) if $F = A_0 \circ \gamma_1 \circ A_1 \circ \dots \circ \gamma_r \circ A_r$ where each $A_i$ is an algebraic function of one variable and each $\gamma_i \in \{\exp,\log\}$. Write $\Cfrak := \bigcup_{r \ge 0} \Cfrak_r$.
+\end{definition}

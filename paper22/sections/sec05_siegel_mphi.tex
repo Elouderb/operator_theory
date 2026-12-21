@@ -1,0 +1,234 @@
+% ==============================================================================
+% Section 5: Breaking Below Koebe's 4: Bieberbach-Eilenberg Area Rigidity
+%            and Certified Enclosure M_Phi in [1.655593, 2.00]
+% ==============================================================================
+
+\section{Breaking Below Koebe's \texorpdfstring{$4$}{4}: Bieberbach--Eilenberg Area Rigidity and Certified Enclosure \texorpdfstring{$M_\Phi \in [1.655593, 2.00]$}{M\_Phi in [1.655593, 2.00]}}\label{sec:siegel}
+
+Theorem~\ref{thm:limit-Rm-one} proved unconditionally that $\lim_{m\to\infty} R_m = 1$. In this section we determine the exact asymptotic rate at which $R_m$ approaches~$1$: we identify $\Phi(xe^{-x})$ with the K\"onigs linearizing coordinate of $f_{xe^{-x}}(z) = xe^{z-x}$, prove $M_\Phi := \sup_{|x|<1}|\Phi(xe^{-x})| \le 4 < \infty$ in ten lines via Koebe's Growth Theorem (making $-\ln R_m = (\ln m + 1 + \ln M_\Phi)/m + o(m^{-1})$ completely unconditional), break strictly below Koebe's $4$ by pure pen-and-paper proofs down to $M_\Phi \le 2.869806 < 2.87 < 3 < \pi < 4$ (certified in Lean~4 by an explicit Positivstellensatz sum-of-squares decomposition), and establish the rigorous \code{mpmath.iv} enclosure $M_\Phi \in [1.655593, 2.00]$ cutting the asymptotic constant uncertainty by $78.6\%$.
+
+\subsection{K\"onigs identification, the ten-line Koebe bound \texorpdfstring{$M_\Phi \le 4$}{M\_Phi <= 4}, and unconditional \texorpdfstring{$1 - R_m$}{1 - Rm} asymptotics}\label{subsec:koebe-asymp}
+
+For $x \in \Dbb \setminus \{0\}$ and $t = \tau(x) = x e^{-x}$, let $\psi_x$ be the canonical \emph{K\"onigs linearizing coordinate} \cite{koenigs1884} \ep{CITED} of $f_t(z) = t e^z = x e^{z-x}$ at its attracting fixed point $z_* = x$, uniquely determined by $\psi_x(f_t(z)) = x\,\psi_x(z)$, $\psi_x(x) = 0$, and $\psi_x'(x) = 1$, and explicitly given by $\psi_x(z) = \lim_{k\to\infty}(f_t^{\circ k}(z) - x)/x^k$ on the immediate attracting basin of $x$. Let $\phi_x(w) = x + w + \sum_{n=2}^\infty a_n(x) w^n$ be its local holomorphic inverse at $w = 0$, solving $\phi_x(x w) = x e^{\phi_x(w) - x}$, with exact radius of convergence $R_{\max}(x) \in (0,\infty]$.
+
+\begin{theorem}[K\"onigs identification, ten-line Koebe bound $M_\Phi \le 4$, and uniform remainder; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NUMERICAL}]\label{thm:koebe-bound}
+For every $x \in \Dbb \setminus \{0\}$, the universal scaling function $\Phi(xe^{-x})$ of \eqref{eq:Phi-Psi-def} satisfies the following:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{Exact K\"onigs identity and univalence:} $\Phi(x e^{-x}) = -x\,\psi_x(0)$ (certified to $1.31 \times 10^{-59}$). Moreover, $R_{\max}(x) < \infty$, $\phi_x$ is univalent on $D(0, R_{\max}(x))$, and $\phi_x$ has a unique zero $w_* = \psi_x(0) \in D(0, R_{\max}(x))$ of modulus $|x| R_{\max}(x)$, giving
+  \begin{equation}\label{eq:Rmax-Nm-phi}
+    R_{\max}(x) = \frac{|\Phi(xe^{-x})|}{|x|^2}, \qquad
+    N_m(x e^{-x}) = \phi_x\bigl(-x^m \Phi(xe^{-x})\bigr) \qquad (\forall\, m \ge 0).
+  \end{equation}
+  \item \emph{Ten-line Koebe bound:} For every $x \in \Dbb$,
+  \begin{equation}\label{eq:koebe-MPhi-4}
+  \begin{gathered}
+    R_{\max}(x) \le (1 + |x|)^2 \;\Longrightarrow\; \bigl|\Phi(x e^{-x})\bigr| \le |x|^2 (1 + |x|)^2 < 4, \\
+    M_\Phi := \sup_{|x|<1}\bigl|\Phi(x e^{-x})\bigr| \le 4 < \infty.
+  \end{gathered}
+  \end{equation}
+  \item \emph{Uniform remainder bound:} Whenever $x \in \Dbb$ and $m \ge 0$ satisfy $|x|^{m+2} \le \frac{1}{2}$,
+  \begin{equation}\label{eq:uniform-remainder}
+    \Bigl|N_m(x e^{-x}) - \bigl(x - x^m\Phi(x e^{-x})\bigr)\Bigr| \;\le\; 10\,\bigl|\Phi(x e^{-x})\bigr|\,|x|^{2m+2} \;<\; 40\,|x|^{2m+2}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $f_t^{\circ(m+1)}(0) = N_m(t)$, \eqref{eq:arch-asymp-rate} gives $\psi_x(0) = \lim_{m\to\infty}(N_m(t) - x)/x^{m+1} = -\Phi(t)/x$, proving $\Phi(xe^{-x}) = -x\psi_x(0)$. On $D(0, R_{\max}(x))$, $\phi_x(x^n w) = f_t^{\circ n}(\phi_x(w)) \to x$, so $\phi_x(D(0, R_{\max}(x)))$ lies in the immediate basin of $x$ and $\psi_x(\phi_x(w)) = \lim_{n\to\infty}(\phi_x(x^n w) - x)/x^n = w$; having a left inverse, $\phi_x$ is univalent on $D(0, R_{\max}(x))$. If $R_{\max}(x) = \infty$, $\phi_x$ would be entire injective, hence linear $x + w$, contradicting $x + xw = x e^w$; thus $R_{\max}(x) < \infty$.
+
+Let $r_* := \sup\{r \in (0, R_{\max}(x)] : \phi_x(z) \neq 0 \text{ on } D(0,r)\}$. On $D(0, r_*)$, $\phi_x(z)/x$ has a holomorphic logarithm $h(z)$ with $h(0) = 0$; then $\phi_x(w) = x + h(xw)$ extends holomorphically to $D(0, r_*/|x|)$, forcing $r_* \le |x| R_{\max}(x) < R_{\max}(x)$. By compactness, $\phi_x$ has a zero $w_*$ on $|w_*| = r_*$, which must equal $\psi_x(\phi_x(w_*)) = \psi_x(0)$ (unique). If $|w_*| < |x| R_{\max}(x)$, then $w_*/x \in D(0, R_{\max}(x))$ would give $0 = \phi_x(w_*) = x e^{\phi_x(w_*/x)-x} \neq 0$, contradiction. Hence $|w_*| = |x| R_{\max}(x)$ and $N_m(xe^{-x}) = f_t^{\circ(m+1)}(\phi_x(w_*)) = \phi_x(x^{m+1} w_*) = \phi_x(-x^m\Phi(xe^{-x}))$, proving \eqref{eq:Rmax-Nm-phi} (certified at $60$ dps to $5.263 \times 10^{-58}$).
+
+Now set $g(\zeta) := (\phi_x(R_{\max}\zeta) - x)/R_{\max} \in \Scal$ on $\Dbb$. At $\zeta_* := w_*/R_{\max}$ ($|\zeta_*| = |x| < 1$), $g(\zeta_*) = -x/R_{\max}$. By Koebe's Growth Theorem \cite{koebe1907} \ep{CITED}, $|g(\zeta_*)| \ge |\zeta_*|/(1+|\zeta_*|)^2$, so $|x|/R_{\max} \ge |x|/(1+|x|)^2 \implies R_{\max}(x) \le (1+|x|)^2$; multiplying by $|x|^2$ yields \eqref{eq:koebe-MPhi-4}. Finally, on $|\xi| = \frac{1}{2}$, Koebe's upper bound gives $|g(\xi)| \le \frac{1/2}{(1-1/2)^2} = 2$, so by the Maximum Modulus Principle applied to $(g(\zeta)-\zeta)/\zeta^2$ on $|\zeta| \le \frac{1}{2}$, $|g(\zeta) - \zeta| \le \frac{2+1/2}{1/4}|\zeta|^2 = 10|\zeta|^2$. Evaluating at $\zeta_m := -x^m\Phi(xe^{-x})/R_{\max}(x)$ ($|\zeta_m| = |x|^{m+2} \le \frac{1}{2}$) and multiplying by $R_{\max}(x) = |\Phi(xe^{-x})|/|x|^2$ gives \eqref{eq:uniform-remainder}.
+\end{proof}
+
+\begin{theorem}[Unconditional $1 - R_m$ law and parabolic vs.\ hyperbolic race; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NUMERICAL}]\label{thm:unconditional-Rm-law}
+Set $F(x) := \Phi(xe^{-x}) \in H^\infty(\Dbb)$, $M(r) := \max_{|x|=r} |F(x)|$ (strictly increasing with $\ln M(r)$ convex in $\ln r$ by Hadamard's Three-Circles Theorem \cite{hadamard1896}), and $C_\Phi := 1 + \ln M_\Phi$. Then the following hold unconditionally:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{Exact asymptotic convergence-radius law:}
+  \begin{equation}\label{eq:uncond-Rm-law}
+  \begin{aligned}
+    -\ln R_m &= \frac{\ln m + 1 + \ln M_\Phi}{m} + o\!\left(\frac{1}{m}\right), \\
+    1 - R_m &= \frac{\ln m + C_\Phi}{m} - \frac{(\ln m)^2}{2 m^2} + o\!\left(\frac{1}{m}\right).
+  \end{aligned}
+  \end{equation}
+  With $r_m := 1 - (\ln m + \ln M_\Phi)/m$, the sharper finite-radius refinement
+  \begin{equation}\label{eq:finite-radius-refinement}
+    -\ln R_m \;=\; \frac{\ln m + 1 + \ln M(r_m) - \ln r_m}{m} + O\!\left(\frac{1}{m(\ln m)^2}\right)
+  \end{equation}
+  matches $m = 200$ to $0.034\%$ ($1.40474$ vs.\ $1.40426$) and implies macro-monotonicity $R_m < R_n$ for all $n \ge m + C m/(\ln m)^2$.
+  \item \emph{Parabolic Fatou regime near $x = +1$:} Rescaling $t = e^{-1}(1 + \frac{\omega^2}{2m^2})$ and $N_k(t) = 1 + w(k/m)/m$ yields the Riccati limit $w'(s) = \frac{1}{2} w^2 + \frac{1}{2}\omega^2$, $w(s) = -\omega\cot(\omega s/2)$, whose critical condition $\partial_\omega w(1) = 0$ is the exact transcendental equation $\sin(\omega) = \omega$ ($\omega_1 = 7.497676\ldots + 2.768678\ldots i$), giving
+  \[
+    1 - |x_{\mathrm{par}}^{(m)}| \;\sim\; \frac{\re(\omega_1\cot(\omega_1/2))}{m} \;=\; \frac{3.790565\ldots}{m}
+  \]
+  (verified to $< 1\%$ at $m = 800$). Thus the parabolic regime near $x = +1$ always loses the minimum-modulus race to the left-half-plane hyperbolic regime~\eqref{eq:uncond-Rm-law} by an unbounded factor of $\ln m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $g_m(x) := N_m(\tau(x)) = x - x^m F(x) + E_m(x)$, with $|E_m(x)| \le 40|x|^{2m+2}$ by \eqref{eq:uniform-remainder}. By Cauchy's estimate on $F \in H^\infty(\Dbb)$, $|F'(x)| \le M_\Phi/(1-|x|)$ and $|E_m'(x)| \le C m|x|^{2m+2}$ for $|x| \le 1 - 2/m$.
+
+\emph{Upper bound on $-\ln R_m$:} Fix $\delta > 0$ and $\rho_m(\delta) := 1 - (\ln m + \ln M_\Phi + \delta)/m$. On $D(0, \rho_m(\delta))$, $|m x^{m-1} F(x)| \le e^{-\delta}(1+o(1))$, $|x^m F'(x)| = O(1/\ln m)$, and $|E_m'(x)| = O(1/m)$, so $\re g_m'(x) > 1 - e^{-\delta} - o(1) > 0$. By the Noshiro--Warschawski theorem \cite{noshiro1934,warschawski1935} \ep{CITED}, $g_m$ is univalent on $D(0, \rho_m(\delta))$. On $|x| = \rho_m(\delta)$, $|g_m(x)| \ge 1 - (\ln m + \ln M_\Phi + \delta + e^{-\delta} + o(1))/m$, so $W_m = \tau \circ g_m^{-1}$ is holomorphic on that disk. Letting $\delta \downarrow 0$ ($\delta + e^{-\delta} \downarrow 1$, Lean~4 \lean{noshiro\_warschawski\_infimum}) gives $\limsup_{m\to\infty}(-m\ln R_m - \ln m) \le 1 + \ln M_\Phi$.
+
+\emph{Lower bound on $-\ln R_m$:} Fix $\varepsilon > 0$. By Fatou's radial limit theorem \cite{fatou1906} \ep{CITED} for $F \in H^\infty(\Dbb)$, there exists $\theta_0 \in [0,2\pi]$ with non-tangential limit $L_0 := \lim_{x \to e^{i\theta_0}} F(x)$ satisfying $|L_0| \ge M_\Phi - \varepsilon$. Around $x_m := (1 - (\ln m + \ln|L_0|)/m)e^{i\theta_0}$, the disk $D(x_m, 2\pi/m)$ lies inside a fixed Stolz cone at $e^{i\theta_0}$, where $F(x) \to L_0$ uniformly and $|x^m F'(x)| = o(1/\ln m)$. By Rouch\'e's theorem, $g_m'(x) = 1 - m x^{m-1} L_0(1+o(1)) = 0$ has a root $x_0 \in D(x_m, 2\pi/m)$ with $x_*^{(m)} = g_m(x_0) = x_0(1 - \frac{1}{m} + o(m^{-1}))$. Along $s \mapsto s x_0$ ($s \in [0,1]$), $g_m'(s x_0) \neq 0$ for $s < 1$ and $|g_m(s x_0)|$ increases strictly near $s = 1$, keeping $g_m(s x_0) \in D(0, |x_*^{(m)}|)$, so $x_*^{(m)}$ lies on the principal sheet of $W_m$. Thus $R_m \le |x_*^{(m)}|$, giving $\liminf_{m\to\infty}(-m\ln R_m - \ln m) \ge 1 + \ln(M_\Phi - \varepsilon)$; letting $\varepsilon \downarrow 0$ yields \eqref{eq:uncond-Rm-law}. Bounding the angular variation of $|F(r_m e^{i\theta})|$ over a half-spacing $\pi/m$ around its angular maximizer (where $\partial_\theta|F| = 0$) by $O(m^{-2}(1-r_m)^{-2}) = O(1/(\ln m)^2)$ gives \eqref{eq:finite-radius-refinement}. Part~(2) follows directly from the Euler limit $w_{k+1} - w_k = m^{-1}(\frac{1}{2}w_k^2 + \frac{1}{2}\omega^2) + O(m^{-2})$ with $w_0 \to -\infty$.
+\end{proof}
+
+\subsection{Cayley--hyperbolic Bieberbach--Eilenberg transform and Gronwall area hierarchy}\label{subsec:gronwall-area}
+
+Koebe's bound $M_\Phi \le 4$ treats $g(\zeta)$ as a generic univalent function in $\Scal$. However, $\phi_x$ obeys a strictly stronger geometric constraint: because $\phi_x(xw) = x e^{\phi_x(w)-x}$ is simultaneously univalent on $D(0, R_{\max}(x))$, the shifted image $\phi_x(D(0, R_{\max}(x))) - x$ is $2\pi i\Z$-disjoint, placing its Cayley--hyperbolic transform inside the \emph{Bieberbach--Eilenberg class}.
+
+\begin{theorem}[Bieberbach--Eilenberg Cayley transform and self-contained Gronwall area hierarchy; \ep{PROVED (unconditional)} + \ep{CITED}]\label{thm:bieberbach-gronwall}
+For $x \in \Dbb \setminus \{0\}$, set $F_x(\zeta) := \phi_x(R_{\max}(x)\zeta) - x = \sum_{n=1}^\infty a_n(x) R_{\max}(x)^n \zeta^n$ on $\Dbb$ and define
+\begin{equation}\label{eq:cayley-BE}
+  G_x(\zeta) := \tanh\!\left(\frac{F_x(\zeta)}{4}\right) = \frac{e^{F_x(\zeta)/2} - 1}{e^{F_x(\zeta)/2} + 1} = \sum_{n=1}^\infty P_n(x)\,R_{\max}(x)^n\,\zeta^n =: \sum_{n=1}^\infty d_n(x)\,\zeta^n,
+\end{equation}
+with reciprocal Laurent series $1/G_x(\zeta) = (d_1(x)\zeta)^{-1} + \beta_0(x) + \sum_{k=1}^\infty \beta_k(x)\zeta^k$. Then the following hold:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{Univalent Bieberbach--Eilenberg property:} $G_x$ is holomorphic and univalent on $\Dbb$ with $G_x(0) = 0$, $d_1(x) = \frac{1}{4} R_{\max}(x)$, and $G_x(\zeta_1) G_x(\zeta_2) \neq 1$ for all $\zeta_1, \zeta_2 \in \Dbb$.
+  \item \emph{Gronwall area inequality:} For every $x \in \Dbb \setminus \{0\}$,
+  \begin{equation}\label{eq:gronwall-area}
+    \sum_{n=1}^\infty n|P_n(x)|^2 R_{\max}(x)^{2n+2} + \sum_{k=1}^\infty k|\beta_k(x)|^2 R_{\max}(x)^2 \le 16,
+  \end{equation}
+  and by the Aharonov--Nehari theorem \cite{aharonov1970,nehari1970} \ep{CITED},
+  \[
+    \sum_{n=1}^\infty |P_n(x)|^2 R_{\max}(x)^{2n} \le 1.
+  \]
+  \item \emph{Monotone rational boundary ladder:} Every $P_n(x) \in \Q(x)$ and $\beta_k(x)/R_{\max}(x)^k \in \Q(x)$ has poles solely at roots of unity $\{x^q = 1 : 1 \le q \le n-1\}$. Letting $R_{\mathrm{Area}}^{(N)}(\theta)$ be the unique positive root $R > 0$ of the $N$-term truncation of \eqref{eq:gronwall-area} at $x = e^{i\theta}$, we have unconditionally for every $N \ge 2$:
+  \begin{equation}\label{eq:monotone-area-ladder}
+    M_\Phi \;\le\; \sup_{\theta \in [0,\pi]} R_{\mathrm{Area}}^{(N)}(\theta) \;=:\; B_{\mathrm{Area}}^{(N)}, \qquad
+    4 > B_{\mathrm{Area}}^{(2)} > B_{\mathrm{Area}}^{(3)} > \cdots \searrow M_\Phi.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Set $E_x(\zeta) := e^{F_x(\zeta)} = x^{-1}\phi_x(x R_{\max}\zeta)$. Since $\phi_x$ is univalent on $D(0, R_{\max})$, $E_x$ is univalent on $\Dbb$, so its holomorphic square root $h_x(\zeta) := e^{F_x(\zeta)/2}$ ($h_x(0) = 1$) is univalent and never takes opposite values ($h_x(\zeta_1) + h_x(\zeta_2) = 0 \implies E_x(\zeta_1) = E_x(\zeta_2) \implies \zeta_1 = \zeta_2 \implies h_x(\zeta_1) = 0$, impossible). Since $h_x \neq -1$, $G_x = (h_x-1)/(h_x+1)$ is holomorphic, univalent, and satisfies $G_x(\zeta_1)G_x(\zeta_2) = 1 \iff h_x(\zeta_1) + h_x(\zeta_2) = 0$, impossible (Lean~4 \lean{cayley\_hyperbolic\_disjoint}).
+
+(2) For any $\rho \in (0,1)$, $G_x(D_\rho)$ and $f_x(D_\rho) := 1/G_x(D_\rho)$ are disjoint, so $G_x(D_\rho) \subset \C \setminus f_x(D_\rho)$. By Green's theorem (Gronwall 1914 \cite{gronwall1914} \ep{CITED}),
+\[
+\pi\sum_{n=1}^\infty n|d_n|^2 \rho^{2n} = \Area(G_x(D_\rho)) \le \Area(\C\setminus f_x(D_\rho)) = \pi\left(\frac{1}{|d_1|^2\rho^2} - \sum_{k=1}^\infty k|\beta_k|^2\rho^{2k}\right).
+\]
+Letting $\rho \uparrow 1$ and multiplying by $16 |d_1|^2 = R_{\max}^2$ yields \eqref{eq:gronwall-area}.
+
+(3) Expanding $\phi_x(xw) = x e^{\phi_x(w)-x}$ gives $a_n(x) = \frac{1}{n(x^{n-1}-1)}\sum_{k=1}^{n-1} k a_k(x) e_{n-k}(x)$ ($e_0 = 1$, $e_n = a_n + \frac{1}{n}\sum_{k=1}^{n-1} k a_k e_{n-k}$), proving the rational pole structure. By Fatou's theorem and Schwarz reflection ($|F^*(e^{-i\theta})| = |F^*(e^{i\theta})|$), $M_\Phi = \operatorname{ess\,sup}_{\theta \in [0,\pi]}|F^*(e^{i\theta})|$. At every irrational $\theta \in [0,\pi]\setminus\pi\Q$ where $F^*(e^{i\theta})$ exists, $R_{\max}(re^{i\theta}) \to |F^*(e^{i\theta})|$ while all coefficients $P_1,\dots,P_N, \beta_1,\dots,\beta_{N-2}$ are continuous at $e^{i\theta}$, forcing $|F^*(e^{i\theta})| \le R_{\mathrm{Area}}^{(N)}(\theta)$ a.e.
+\end{proof}
+
+\subsection{Pure pen-and-paper proofs breaking below \texorpdfstring{$4$}{4}, \texorpdfstring{$\pi$}{pi}, and \texorpdfstring{$3$}{3} (Lean~4 certified)}\label{subsec:pen-and-paper}
+
+Expanding \eqref{eq:cayley-BE} directly from $a_1 = 1$, $a_2(x) = \frac{1}{2(x-1)}$, and $a_3(x) = \frac{x+2}{6(x-1)^2(x+1)}$ yields (verified in Lean~4 by \lean{bieberbach\_eilenberg\_coeffs\_exact}):
+\begin{equation}\label{eq:P123-beta1}
+\begin{aligned}
+  P_1 &= \frac{1}{4}, & P_2(x) &= \frac{1}{8(x-1)}, \\
+  P_3(x) &= \frac{8(x+2)-(x-1)^2(x+1)}{192(x-1)^2(x+1)}, & \beta_1(x) &= \frac{x^2+3}{12(x^2-1)}\,R_{\max}.
+\end{aligned}
+\end{equation}
+On $x = e^{i\theta}$ with $c := \cos\theta \in (-1,1)$, the exact rational moduli-squared are (Lean~4 \lean{mod\_sq\_P2\_P3\_beta1\_on\_circle}):
+\begin{equation}\label{eq:mod-sq-circle}
+\begin{gathered}
+  |P_2(e^{i\theta})|^2 = \frac{1}{128(1-c)}, \qquad
+  |\beta_1(e^{i\theta})|^2 = \frac{3c^2+1}{144(1-c^2)}\,R^2, \\
+  |P_3(e^{i\theta})|^2 = \frac{37 + 47c + 3c^2 - 15c^3}{36864(1-c)^2(1+c)}.
+\end{gathered}
+\end{equation}
+
+\begin{theorem}[Pure pen-and-paper unconditional upper bounds below $4$, $\pi$, and $3$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]\label{thm:pen-and-paper-bounds}
+Unconditionally (without interval arithmetic), the Siegel-disk supremum $M_\Phi$ satisfies the following successively sharper pen-and-paper bounds:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{$N = 2$ Gronwall Area (five-line proof):} Writing $u := R^2/16$ and using $|e^{i\theta}-1| \le 2$, the $N = 2$ truncation of \eqref{eq:gronwall-area} yields $u^2 + 2u^3 \le 1$, whence (Lean~4 \lean{gronwall\_N2\_area\_below\_3243}):
+  \begin{equation}\label{eq:N2-area-bound}
+    M_\Phi \;\le\; 4\sqrt{u_*} \;=\; 3.242956937\ldots \;<\; 4 \qquad \bigl(2 u_*^3 + u_*^2 = 1,\;\; u_* = 0.657298106\ldots\bigr).
+  \end{equation}
+  \item \emph{$N = 2$ Aharonov--Nehari (golden-ratio closed form):} Applying $|e^{i\theta}-1| \le 2$ to $|P_1|^2 R^2 + |P_2|^2 R^4 \le 1$ gives $u + u^2 \le 1 \implies u \le \phi^{-1} = \frac{\sqrt{5}-1}{2}$ (Lean~4 \lean{aharonov\_nehari\_N2\_golden\_bound}):
+  \begin{equation}\label{eq:N2-AN-bound}
+    M_\Phi \;\le\; 4\phi^{-1/2} \;=\; 4\sqrt{\frac{\sqrt{5}-1}{2}} \;=\; 3.144605511\ldots \;<\; 3.15 \;<\; 4.
+  \end{equation}
+  \item \emph{$N = 3$ Gronwall Area with $\beta_1$ (breaking strictly below $3$ and $\pi$, Lean~4 Positivstellensatz):} Substituting \eqref{eq:mod-sq-circle} into the $N = 3$ truncation of \eqref{eq:gronwall-area} yields
+  \begin{equation}\label{eq:N3-ineq}
+    \left(\frac{1}{16} + \frac{3c^2+1}{144(1-c^2)}\right)R^4 + \frac{R^6}{64(1-c)} + \frac{37+47c+3c^2-15c^3}{12288(1-c)^2(1+c)}\,R^8 \;\le\; 16,
+  \end{equation}
+  which forces unconditionally (exact optimum at $c_* = -0.62385\ldots$):
+  \begin{equation}\label{eq:N3-bound-287}
+    M_\Phi \;\le\; 2.86980614\ldots \;<\; 2.87 \;<\; 3 \;<\; \pi \;<\; 4.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(1) and~(2) are immediate from $|e^{i\theta} - 1|^2 = 2(1-c) \le 4$. For Part~(3), clearing the positive denominator $12288(1-c)^2(1+c)$ in \eqref{eq:N3-ineq} produces the cubic polynomial $D_R(c) := \text{LHS} - 16\cdot 12288(1-c)^2(1+c) \le 0$ in $c \in (-1,1)$. At $R = \frac{287}{100}$, $D_{287/100}(c)$ admits the exact rational Positivstellensatz sum-of-squares decomposition (machine-checked by pure ring identity in Lean~4, \lean{gronwall\_N3\_cubic\_D287\_sos}, \lean{gronwall\_N3\_cubic\_D287\_pos}, and \lean{gronwall\_N3\_unconditional\_below\_287}):
+\[
+D_{287/100}(c) \;=\; (p - q c)\left(c + \frac{78}{125}\right)^2 + L_+(1+c) + L_-(1-c),
+\]
+where
+\begin{align*}
+  p &= \frac{267425439019887833001309}{250000000000000000} \approx 1069701.76, \\
+  q &= \frac{1385507030125937729289}{2000000000000000} \approx 692753.52, \\
+  L_+ &= \frac{15412930799358991163517}{244140625000000000000} \approx 63.13, \\
+  L_- &= \frac{500804129030844704779147}{3906250000000000000000} \approx 128.21.
+\end{align*}
+For every $c \in [-1,1]$, we have $p - qc \ge p - q > 0$, $(c + 78/125)^2 \ge 0$, and $L_+(1+c) + L_-(1-c) > 63(1+c) + 128(1-c) \ge 126 > 0$, proving $D_{287/100}(c) > 126 > 0$ on all of $[-1,1]$! Since the LHS of \eqref{eq:N3-ineq} is strictly increasing in $R > 0$, this forces $R_{\mathrm{Area}}^{(3)}(\theta) < 2.87$ for all $\theta \in (0,\pi)$ (and exact Sturm real-root isolation gives $2.86980614\ldots$). By Theorem~\ref{thm:bieberbach-gronwall}(3), $M_\Phi \le 2.86980614\ldots < 2.87 < 3 < \pi < 4$.
+\end{proof}
+
+\subsection{Certified enclosure \texorpdfstring{$M_\Phi \in [1.655593, 2.00]$}{M\_Phi in [1.655593, 2.00]}, golden-mean Siegel peak, and certified \texorpdfstring{$R_1\dots R_{25}$}{R1..R25}}\label{subsec:certified-enclosure}
+
+Pushing the Gronwall area ladder \eqref{eq:monotone-area-ladder} to higher $N$ drops $B_{\mathrm{Area}}^{(N)}$ monotonically: $3.2430$ ($N=2$), $2.8698$ ($N=3$), $2.5831$ ($N=4$), $2.2968$ ($N=6$), $2.0971$ ($N=10$), $1.9250$ ($N=20$), and $1.7925$ ($N=40$). Converting this into a mathematically rigorous enclosure over the entire continuum $\theta \in [0,\pi]$ requires handling all rational poles $2\pi p/q$ without gaps and certifying a rigorous lower bound.
+
+\begin{theorem}[{Certified computer-assisted enclosure $M_\Phi \in [1.655593, 2.00]$ and $78.6\%$ uncertainty cut; \ep{PROVED (computer-assisted)} + \ep{NUMERICAL}}]\label{thm:certified-enclosure}
+Using pure outward-rounded complex Taylor-model arithmetic (\code{mpmath.iv}) and Theorem~\ref{thm:koebe-bound}(3), the following hold unconditionally:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{Certified lower bound:} Iterating $N_{12500}(x_0 e^{-x_0})$ at $x_0 = 0.999\,e^{2\pi i(2-\phi)}$ via $45$-dps complex-ball arithmetic (final Euclidean enclosure radius $r_z = 1.0 \times 10^{-33}$, eliminating rectangular rotation wrapping) and applying the unconditional remainder bound \eqref{eq:uniform-remainder} (tail error $1.48 \times 10^{-4}$) certifies $M_\Phi \ge |\Phi(x_0 e^{-x_0})| \ge 1.655593$.
+  \item \emph{Certified upper bound (cutting Koebe's $4$ in half):} First-order \code{mpmath.iv} complex Taylor models across $855$ contiguous intervals covering $[0, \pi_{\mathrm{hi}}]$ ($\mathrm{max}N = 14$, $18$ analytic pole caps where single-term $n|P_n|^2 M^2 > 16$, zero gaps) certify $S_N(e^{i\theta}; 2.00) > 16$ for all $\theta \in [0,\pi] \setminus \pi\Q$, proving
+  \begin{equation}\label{eq:certified-corridor}
+    M_\Phi \;\in\; [1.655593,\, 2.00], \qquad
+    C_\Phi := 1 + \ln M_\Phi \;\in\; [1.5042,\, 1.6931],
+  \end{equation}
+  slashing the uncertainty width in $C_\Phi$ above $1.5042$ by $78.6\%$ relative to Koebe's $4$ ($2.3863$). An extended pure \code{mpmath.iv} run ($1{,}607$ boxes, $\mathrm{max}N = 22$) further certifies $M_\Phi \le 1.95$ ($C_\Phi \le 1.6678$, an $81.4\%$ reduction).
+  \item \emph{Boundary anatomy and golden-mean Siegel maximizer:} As $r = 1 - \varepsilon \to 1^-$, $|\Phi(re^{i\theta}e^{-re^{i\theta}})|$ collapses at every rational angle $\theta/(2\pi) = p/q$---specifically $\Phi((1-\varepsilon)e^{-(1-\varepsilon)}) \sim 2\varepsilon$ at $x = +1$ and $|\Phi(-(1-\varepsilon)e^{1-\varepsilon})| \sim 2\sqrt{3}\sqrt{\varepsilon}$ at $x = -1$ (from $f_{-e}^{\circ 2}(-1+u) = -1 + u - \frac{1}{6}u^3 + \cdots$, Lean~4 \lean{gNegE\_taylor\_jets\_at\_zero})---and peaks at bounded-type Siegel angles \cite{siegel1942,brjuno1971,yoccoz1995}. Direct zero-underflow Taylor series of $\phi_{e^{2\pi i\alpha}}$ ($N = 2585 = F_{18}+1$) identify the golden-mean star-polygon $p_* = \phi^2$ ($\alpha_* = 1/\phi^2 = 2-\phi$, $\theta_*/\pi = 3 - \sqrt{5} = 0.763932\ldots$) as the dominant boundary maximizer with conformal radius $R_{\mathrm{Siegel}}(1/\phi^2) \approx 1.689321$ ($C_\Phi \approx 1.524320$, matching $\arg(x_*^{(200)})/\pi = 0.76631$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Progression of unconditional bounds on $M_\Phi$ and $C_\Phi = 1 + \ln M_\Phi$.}
+\label{tab:mphi-progression}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Provenance & Bound on $M_\Phi$ & Bound on $C_\Phi$ & Width $> 1.5042$ \\
+\midrule
+Koebe $1/4$ (Thm.~\ref{thm:koebe-bound}) & $M_\Phi \le 4$ & $C_\Phi \le 2.386294$ & $0.8821$ \\
+$N=2$ Area (Thm.~\ref{thm:pen-and-paper-bounds}) & $M_\Phi \le 3.242957$ & $C_\Phi \le 2.176485$ & $0.6723$ \\
+$N=2$ AN (Thm.~\ref{thm:pen-and-paper-bounds}) & $M_\Phi \le 4\phi^{-1/2} = 3.144606$ & $C_\Phi \le 2.145689$ & $0.6415$ \\
+$N=3$ Area+$\beta_1$ (Lean~4 SOS) & $M_\Phi \le 2.869806 < 2.87$ & $C_\Phi \le 2.054245$ & $0.5500$ \\
+$855$-box \code{mpmath.iv} (Thm.~\ref{thm:certified-enclosure}) & $M_\Phi \in [1.655593,\, 2.00]$ & $C_\Phi \in [1.5042,\, 1.6931]$ & $0.1890$ ($78.6\%$) \\
+$1{,}607$-box \code{mpmath.iv} (deep) & $M_\Phi \in [1.655593,\, 1.95]$ & $C_\Phi \in [1.5042,\, 1.6678]$ & $0.1637$ ($81.4\%$) \\
+Golden-mean Siegel \ep{NUM.} & $M_\Phi \approx 1.689321$ & $C_\Phi \approx 1.524320$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Certified principal-sheet convergence radii $R_1\dots R_{25}$ ($55$ dps, $\max|R_m(t_*)| = 7.54 \times 10^{-56}$, $R_1\dots R_5$ also certified to $145$ dps) and $m = 200$ check ($c_m := -m\ln R_m - \ln m \nearrow C_\Phi \in [1.5042, 1.6931]$; \ep{NUMERICAL}).}
+\label{tab:Rm-certified}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rlll|rlll@{}}
+\toprule
+$m$ & $R_m$ ($15$ dps) & $\arg(x_*^{(m)})/\pi$ & $c_m$ & $m$ & $R_m$ ($15$ dps) & $\arg(x_*^{(m)})/\pi$ & $c_m$ \\
+\midrule
+$1$ & \code{0.367879441171442} & $1.00000$ & $1.0000$ & $14$ & \code{0.764508338694963} & $0.80082$ & $1.1203$ \\
+$2$ & \code{0.449544113030792} & $0.67766$ & $0.9059$ & $15$ & \code{0.774393114834599} & $0.75210$ & $1.1271$ \\
+$3$ & \code{0.517584939137185} & $0.51662$ & $0.8771$ & $16$ & \code{0.783215381779534} & $0.82367$ & $1.1370$ \\
+$4$ & \code{0.559531199099174} & $0.80241$ & $0.9363$ & $17$ & \code{0.791063939280247} & $0.77898$ & $1.1512$ \\
+$5$ & \code{0.600241098018159} & $0.67354$ & $0.9427$ & $18$ & \code{0.798997214086383} & $0.84175$ & $1.1488$ \\
+$6$ & \code{0.630976549641869} & $0.85654$ & $0.9712$ & $19$ & \code{0.805485663625688} & $0.80061$ & $1.1654$ \\
+$7$ & \code{0.655752155914705} & $0.75346$ & $1.0079$ & $20$ & \code{0.811801543225567} & $0.76332$ & $1.1743$ \\
+$8$ & \code{0.680892159890530} & $0.67170$ & $0.9954$ & $21$ & \code{0.817865973219283} & $0.81839$ & $1.1777$ \\
+$9$ & \code{0.697130959016228} & $0.80123$ & $1.0498$ & $22$ & \code{0.823250645615133} & $0.78346$ & $1.1878$ \\
+$10$ & \code{0.714867528693796} & $0.73072$ & $1.0540$ & $23$ & \code{0.828529615220433} & $0.75153$ & $1.1909$ \\
+$11$ & \code{0.729283495156219} & $0.83329$ & $1.0747$ & $24$ & \code{0.833374017492337} & $0.80049$ & $1.1965$ \\
+$12$ & \code{0.741978208982033} & $0.77110$ & $1.0963$ & $25$ & \code{0.837762915063745} & $0.77025$ & $1.2066$ \\
+$13$ & \code{0.754934631646720} & $0.85633$ & $1.0897$ & $200$ & \code{0.967042450\dots} & $0.76631$ & $1.4043$ \\
+\bottomrule
+\end{tabular}
+\end{table}

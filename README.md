@@ -6,10 +6,10 @@ and unifying rank interpolation, elliptic pencils, curved & non-Archimedean numb
 
 ### At a Glance
 
-- **21 compiled LaTeX manuscripts** (`966` pages total, zero build errors): [`paper/`](paper/) through [`paper21/`](paper21/).
-- **194 Markdown documents** in [`theorems/`](theorems/) (`172` theorem monographs + `21` adversarial `*_REFEREE.md` reports + [`DEFINITIONS.md`](theorems/DEFINITIONS.md)).
-- **97 `sorry`-free Lean 4 + Mathlib (`v4.34.0-rc2`) modules** in [`lean/Hyperops/`](lean/Hyperops/) (**`3,170` public theorems**, **`63,206` lines**, `0` `sorry`, `0` custom axioms, standard axioms `[propext, Classical.choice, Quot.sound]` only — **`1,292` theorems** across `Paper22`–`Paper34` alone, covering 100% of post-Paper-21 monographs).
-- **26 core test suites** in [`tests/`](tests/) (`tests/run_all.py`) plus **354 Python scripts** in [`scratch/`](scratch/) (including **`139` standalone `verify_*.py` suites**).
+- **22 compiled LaTeX manuscripts** (`1,011` pages total, zero build errors): [`paper/`](paper/) through [`paper22/`](paper22/) (including standalone Tier-1 Capstone A in [`paper22/main.pdf`](paper22/main.pdf)).
+- **196 Markdown documents** in [`theorems/`](theorems/) (`174` theorem monographs + `21` adversarial `*_REFEREE.md` reports + [`DEFINITIONS.md`](theorems/DEFINITIONS.md)).
+- **97 `sorry`-free Lean 4 + Mathlib (`v4.34.0-rc2`) modules** in [`lean/Hyperops/`](lean/Hyperops/) (**`3,170` public theorems**, **`63,206` lines**, `0` `sorry`, `0` custom axioms, standard axioms `[propext, Classical.choice, Quot.sound]` only — **`1,292` theorems** across `Paper22`–`Paper34` alone).
+- **26 core test suites** in [`tests/`](tests/) (`tests/run_all.py`) plus **356 Python scripts** in [`scratch/`](scratch/) (including **`141` standalone `verify_*.py` suites**).
 
 ---
 
@@ -66,10 +66,11 @@ Every monograph below has a standalone zero-failure Python verification script (
 | [`Paper32GoldenPentagonAdicPositional5D.lean`](lean/Hyperops/Paper32GoldenPentagonAdicPositional5D.lean) | 119 | [`golden_pentagon_shimura_cerednik_drinfeld_5d.md`](theorems/golden_pentagon_shimura_cerednik_drinfeld_5d.md), [`adic_positional_operator_algebra_5d.md`](theorems/adic_positional_operator_algebra_5d.md) (executing [`adic_positional_operator_handoff.md`](adic_positional_operator_handoff.md)) |
 | [`Paper33SchlafliSiegelMPhiBeyondS25D.lean`](lean/Hyperops/Paper33SchlafliSiegelMPhiBeyondS25D.lean) | 126 | [`schlafli_continuous_pd_volumes_5d.md`](theorems/schlafli_continuous_pd_volumes_5d.md), [`irrational_p_nct_siegel_mphi_5d.md`](theorems/irrational_p_nct_siegel_mphi_5d.md), [`beyond_s2_jacobian_tropical_5d.md`](theorems/beyond_s2_jacobian_tropical_5d.md) |
 | [`Paper34MetaNewtonTaylorCollapse5D.lean`](lean/Hyperops/Paper34MetaNewtonTaylorCollapse5D.lean) | 118 | [`meta_newton_halley_hensel_wn_5d.md`](theorems/meta_newton_halley_hensel_wn_5d.md), [`pointwise_taylor_bundle_collapse_5d.md`](theorems/pointwise_taylor_bundle_collapse_5d.md) |
+| *(Pending `Paper35`)* | — | [`phi_pq_simultaneous_transcendence_base32_5d.md`](theorems/phi_pq_simultaneous_transcendence_base32_5d.md), [`radix_tiling_solenoid_gosper_e8_cuntz_weyl_5d.md`](theorems/radix_tiling_solenoid_gosper_e8_cuntz_weyl_5d.md) |
 
 ---
 
-## Compiled Manuscripts (Papers 1–21 — 966 Pages Total)
+## Compiled Manuscripts (Papers 1–22 — 1,011 Pages Total)
 
 | Paper | Pages | Title | Source |
 |---|---:|---|---|
@@ -94,8 +95,9 @@ Every monograph below has a standalone zero-failure Python verification script (
 | **Paper 19** | 47 | *Collatz Carry Cascades, Multi-Cut 5D-MCSP Collapse, Correlated $\mathrm{TC}^0$-SAT, Quaternionic 3D and Octonionic 7D Relativity, and Generalized Two-Term Transcendence Miracles on the 5D Master Space* | `paper19/` |
 | **Paper 20** | 44 | *Composed Recursive Integral Transforms, Ramanujan–Gauss Nested Operators, Symplectic and Painlevé Nested-Operator ODEs, Infinite-Order 5D/7D Differential Series, and $\infty$-Jet Fixed-Point Manifolds* | `paper20/` |
 | **Paper 21** | 44 | *Operator-First Number Systems, Minimal-Prior Complex Forcing, Indeterminance-Graded Hyperfields, the Ax-Free $W_n$ Super-Root Liouvillian Hierarchy, and the Four-World Algebraic-Hit Ceiling Dichotomy* | `paper21/` |
+| **Paper 22** | 45 | *Unconditional Liouvillian Closure, Hopf Call-Forest Grading, and Certified Siegel-Disk Bounds for the Iterated Lambert-$W$ Hierarchy* *(Standalone Tier-1 Capstone A)* | `paper22/` |
 
-Each paper directory contains `main.tex`, `main.pdf` (`build/main.pdf` in `paper5_transcendence/`), and bibliography/section sources (`paper/`–`paper3/` and `paper15/`–`paper21/` also include `NOTATION.md` contracts).
+Each paper directory contains `main.tex`, `main.pdf` (`build/main.pdf` in `paper5_transcendence/`), and bibliography/section sources (`paper/`–`paper3/` and `paper15/`–`paper22/` also include `NOTATION.md` contracts).
 
 ---
 
@@ -133,11 +135,11 @@ Package `Hyperops` on Mathlib `v4.34.0-rc2` (root module [`lean/Hyperops.lean`](
 | Path | Contents |
 |---|---|
 | `README.md` | Project overview, flagship results, and research atlas (this file). |
-| `paper/` – `paper21/` | All 21 compiled LaTeX manuscripts (`paper5_transcendence/` is Paper 5; `966` pages total). |
-| `theorems/` | 172 theorem monographs, `DEFINITIONS.md` (canonical notation & provenance legend), and 21 `*_REFEREE.md` adversarial reports (`194` files total). |
+| `paper/` – `paper22/` | All 22 compiled LaTeX manuscripts (`paper5_transcendence/` is Paper 5; `1,011` pages total). |
+| `theorems/` | 174 theorem monographs, `DEFINITIONS.md` (canonical notation & provenance legend), and 21 `*_REFEREE.md` adversarial reports (`196` files total). |
 | `lean/` | Lean 4 + Mathlib `Hyperops` formalization (`97` `.lean` modules, `3,170` public theorems, `63,206` lines, `0` `sorry`). |
 | `tests/` | 26 `test_*.py` core numerical test suites and `tests/run_all.py` runner (`--fast` skips >3 min mpmath suites). |
-| `scratch/` | 354 Python scripts including `139` standalone `verify_*.py` suites backing Papers 4–34. |
+| `scratch/` | 356 Python scripts including `141` standalone `verify_*.py` suites backing Papers 4–34. |
 | `infinity_eisenstein_handoff.md`, `adic_positional_operator_handoff.md` | Research handoff specifications executed in `Paper30`–`Paper32`. |
 | `RESULTS.md`, `OPEN.md` | Structured result index and consolidated open-problem tracker (Papers 1–3 foundations; newer papers and monographs carry per-file provenance tables). |
 | `research/`, `literature/` | Feasibility memos, prior-art surveys, and publisher/arXiv citation verification logs. |

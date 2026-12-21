@@ -1,0 +1,296 @@
+% ==============================================================================
+% Section 2: Ax-Free & Rosenlicht-Free All-n Liouvillian Closure
+% ==============================================================================
+
+\section{Ax-Free and Rosenlicht-Free All-\texorpdfstring{$n$}{n} Liouvillian Closure}\label{sec:liouvillian}
+
+In this section we develop an algebraic \emph{Lie-Derivative, Curve-Residue, and Unique-Factorization Descent Engine} that eliminates both Ax's functional Schanuel theorem \cite{ax1971} and Rosenlicht's 1969 valuation criterion \cite{rosenlicht1969}, closing the entire interleaved Liouvillian $W_n$-hierarchy, Ritt-chain autonomous order exclusion, all-order iterated-integral dichotomy, and non-D-finiteness of $W_1$, $\rho_W$, and $\sigma_{\mathrm{SD}}$ unconditionally.
+
+\subsection{The abelian commuting-symmetry Lie algebra and Lie-derivative annihilation}\label{subsec:commuting-lie}
+
+For differential subfields $F_0 \subseteq M \subseteq \Mcal$ with constant field $\C$, the \emph{Lie derivative} $\Lcal_D : \Omega^1_{M/F_0} \to \Omega^1_{M/F_0}$ is the $\C$-linear operator defined on generators by
+\begin{equation}\label{eq:lie-deriv-def}
+  \Lcal_D(a\,d_{M/F_0} b) \;:=\; D(a)\,d_{M/F_0} b + a\,d_{M/F_0}(D(b)) \qquad (a,b \in M),
+\end{equation}
+which respects $d_{M/F_0} c = 0$ for $c \in F_0$ (since $D(c) \in F_0$), obeys the Leibniz rule $\Lcal_D(f\omega) = D(f)\omega + f\Lcal_D(\omega)$, commutes with $d_{M/F_0}$, satisfies $\Lcal_D(d_{M/F_0}u/u) = d_{M/F_0}(D(u)/u)$ for $u \in M^\times$, and is dual to $\operatorname{ad}_D(V) = [D,V]$ on $\Der_{F_0}(M)$ via $(\Lcal_D\omega)(V) = D(\omega(V)) - \omega([D,V])$.
+
+\begin{lemma}[Abelian commuting-symmetry Lie algebra; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{lem:commuting-lie}
+Let $F_0 \subseteq M \subseteq \Mcal$ be differential fields with constant field $\C$, let $m \ge 1$, let $g \in F_0^\times$ be nonconstant, and let $y \in M$ satisfy $N_m(y) = g$ with $E_j := E_j(y) \in M^\times$ ($1 \le j \le m-1$) and $E_m := g/y = e^{y E_{m-1}} \in M^\times$. Define the $m$ canonical $1$-forms in $\Omega^1_{M/F_0}$ by
+\begin{equation}\label{eq:eta-def}
+  \eta_j \;:=\; \frac{d_{M/F_0} E_j}{E_j} - d_{M/F_0}(y E_{j-1}) \qquad (1 \le j \le m;\quad E_0 := 1,\; E_m = g/y),
+\end{equation}
+and set $\omega_j := \eta_j$ ($1 \le j \le m-1$), $\omega_m := -\eta_m = \frac{dy}{y} + d(y E_{m-1})$. Then the following hold:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{Lie-derivative annihilation:} $\Lcal_D(\eta_j) = 0$ identically in $\Omega^1_{M/F_0}$ for all $1 \le j \le m$.
+  \item \emph{Spanning and transition determinant:} Writing the column vector $(\omega_1,\dots,\omega_m)^\top$ as $M_m(dy, dE_1, \dots, dE_{m-1})^\top$, we have
+  \begin{equation}\label{eq:det-Mm}
+    \det(M_m) \;=\; \frac{(-1)^{m-1}\,R_m}{y\,E_1 E_2 \cdots E_{m-1}} \;\in\; M^\times,
+  \end{equation}
+  so $\spann_M\{\eta_1,\dots,\eta_m\} = \spann_M\{dy, dE_1, \dots, dE_{m-1}\}$ inside $\Omega^1_{M/F_0}$.
+  \item \emph{Abelian Lie algebra of commuting derivations:} If the field $K_m := F_0(y, E_1, \dots, E_{m-1})$ satisfies $\trdeg_{F_0} K_m = m$, then the dual derivations $V_1, \dots, V_m \in \Der_{F_0}(\overline{K_m})$ defined by $\omega_i(V_j) = \delta_{ij}$ satisfy
+  \begin{equation}\label{eq:abelian-lie-brackets}
+    [D, V_j] = 0 \qquad\text{and}\qquad [V_i, V_j] = 0 \qquad (\forall\, 1 \le i,j \le m),
+  \end{equation}
+  spanning an $m$-dimensional abelian Lie algebra $\afrak_m \subset \Der_{F_0}(\overline{K_m})$.
+\end{enumerate}
+The identical statements hold for any Galidakis tower $G_{\balpha}(y) = g$ using $\eta_j^{(\balpha)} := dE_j^{(\balpha)}/E_j^{(\balpha)} - \alpha_{m+1-j}\,d(y E_{j-1}^{(\balpha)})$.
+\end{lemma}
+
+\begin{proof}
+(1) For every $1 \le j \le m$, $E_j = e^{y E_{j-1}}$ gives $D(E_j)/E_j - D(y E_{j-1}) = 0$ in $M$, so $\Lcal_D(\eta_j) = d_{M/F_0}(D(E_j)/E_j - D(y E_{j-1})) = 0$.
+
+(2) Since $g$ is nonconstant, $D(g) = E_m R_m D(y) \neq 0$, hence $R_m \neq 0$ in $M$. From $\omega_j = dE_j/E_j - d(y E_{j-1})$ ($1 \le j \le m-1$) we obtain inductively $dE_j = E_j(E_{j-1} R_{j-1}\,dy + \sum_{r=1}^j \alpha_{jr}\,\omega_r)$ because $1 + y E_{j-2} R_{j-2} = R_{j-1}$. Substituting $dE_{m-1}$ into $\omega_m = dy/y + d(y E_{m-1})$ yields $\omega_m = \frac{R_m}{y}\,dy + \sum_{r=1}^{m-1} \beta_r\,\omega_r$. Moving row $m$ to row $1$ ($m-1$ adjacent swaps, sign $(-1)^{m-1}$) puts $M_m$ in lower-triangular form after row elimination with diagonal $(R_m/y, E_1^{-1}, \dots, E_{m-1}^{-1})$, yielding \eqref{eq:det-Mm}.
+
+(3) On $K_m$, $(\Lcal_D \omega_i)(V_j) = 0$ and $D(\omega_i(V_j)) = D(\delta_{ij}) = 0$, so $\omega_i([D,V_j]) = 0$ for all $i$; since $\{\omega_1,\dots,\omega_m\}$ is a $K_m$-basis of $\Omega^1_{K_m/F_0}$, $[D,V_j] = 0$ on $K_m$, hence uniquely on $\overline{K_m}$ in characteristic~$0$. Moreover, every $\omega_\ell$ is closed in $\Omega^2_{K_m/F_0}$ ($d(du/u) = -u^{-2}\,du\wedge du = 0$ and $d^2 = 0$). By Cartan's identity,
+\[
+0 = d\omega_\ell(V_i, V_j) = V_i(\omega_\ell(V_j)) - V_j(\omega_\ell(V_i)) - \omega_\ell([V_i,V_j]) = -\omega_\ell([V_i,V_j]),
+\]
+so $[V_i,V_j] = 0$ on $K_m$ and hence on $\overline{K_m}$.
+\end{proof}
+
+\subsection{Constant-coefficient reduction, curve-residue descent, and pure Liouvillian invariance}\label{subsec:curve-residue}
+
+The next lemma replaces both Ax's differential Schanuel theorem \cite{ax1971} and Rosenlicht's 1969 theorem \cite{rosenlicht1969}.
+
+\begin{lemma}[Constant-coefficient reduction and curve-residue descent; \ep{PROVED (unconditional)}]\label{lem:curve-residue}
+Let $F_0 \subseteq M \subseteq \Mcal$ be differential fields with constant field $\C$, with $F_0$ algebraically closed inside $M$ and $D_M := \trdeg_{F_0} M < \infty$. Then the following hold:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{Constant-coefficient reduction:} If $\xi_1,\dots,\xi_N \in \ker(\Lcal_D : \Omega^1_{M/F_0} \to \Omega^1_{M/F_0})$ span $\Omega^1_{M/F_0}$ over $M$, then the $\C$-vector space of constant linear relations
+  \[
+    R_{\C} \;:=\; \left\{\bc = (c_1,\dots,c_N) \in \C^N : \sum_{r=1}^N c_r \xi_r = 0 \text{ in } \Omega^1_{M/F_0}\right\}
+  \]
+  has exact dimension $\dim_{\C} R_{\C} = N - D_M$.
+  \item \emph{Curve-residue descent:} Suppose $V \in M$, $U_1,\dots,U_N \in M^\times$, and $c_1,\dots,c_N \in \C$ satisfy
+  \begin{equation}\label{eq:log-diff-eq}
+    d_{M/F_0} V \;=\; \sum_{r=1}^N c_r\,\frac{d_{M/F_0} U_r}{U_r} \qquad \text{in } \Omega^1_{M/F_0}.
+  \end{equation}
+  Then $V \in F_0$ (so $d_{M/F_0} V = 0$), and writing $c_r = \frac{1}{L}\sum_{p=1}^q a_{pr} e_p$ ($L \in \Z_{\ge 1}$, $a_{pr} \in \Z$, $\{e_1,\dots,e_q\} \subset \C$ $\Q$-linearly independent), every multiplicative combination $W_p := \prod_{r=1}^N U_r^{a_{pr}}$ belongs to $F_0^\times$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Choose an $M$-basis subset $\Bcal \subseteq \{\xi_1,\dots,\xi_N\}$ of size $D_M = \dim_M \Omega^1_{M/F_0}$. For each of the $N - D_M$ remaining forms $\xi_r \notin \Bcal$, expand $\xi_r = \sum_{\xi \in \Bcal} a_{r,\xi}\,\xi$ ($a_{r,\xi} \in M$). Applying $\Lcal_D$ and using $\Lcal_D(\xi_r) = \Lcal_D(\xi) = 0$ yields $\sum_{\xi \in \Bcal} D(a_{r,\xi})\,\xi = 0$, so $D(a_{r,\xi}) = 0$, i.e.\ $a_{r,\xi} \in \C$. These $N - D_M$ relations are $\C$-linearly independent and span $R_{\C}$.
+
+(2) Replace $M$ by $M_0 := F_0(V, U_1, \dots, U_N)$; in characteristic~$0$, $\Omega^1_{M_0/F_0}\otimes_{M_0} M \hookrightarrow \Omega^1_{M/F_0}$ is injective, so \eqref{eq:log-diff-eq} holds in $\Omega^1_{M_0/F_0}$. If $V \notin F_0$, then $V$ is transcendental over $F_0$ (as $F_0$ is algebraically closed in $M$). Extend $\{V\}$ to a transcendence basis $\{V, t_2, \dots, t_d\}$ of $M_0/F_0$, put $K_0 := F_0(t_2,\dots,t_d)$, and let $v_P$ be a discrete valuation of $M_0$ trivial on $K_0$ extending the $\infty$-valuation of $K_0(V)$, so $v_P(V) = -e \le -1$. In the completion $\widehat{M_{0,P}} \cong \kappa(P)((\pi))$ ($\operatorname{char}\kappa(P) = 0$), projecting \eqref{eq:log-diff-eq} to $\Omega^1_{M_0/K_0} \hookrightarrow \kappa(P)((\pi))\,d\pi$ gives $dV$ a pole of order $e+1 \ge 2$, whereas every $dU_r/U_r$ has pole order at most~$1$---contradiction. Hence $V \in F_0$, reducing \eqref{eq:log-diff-eq} to $\sum_{p=1}^q e_p\,dW_p/W_p = 0$. If some $W_{p_0} \notin F_0$, extending $\{W_{p_0}\}$ to a transcendence basis over $F_0$ and taking a valuation $v_P$ extending the $0$-valuation of $K_0(W_{p_0})$ ($v_P(W_{p_0}) = e \ge 1$) yields the residue identity $\sum_{p=1}^q e_p v_P(W_p) = 0$ in $\kappa(P) \supseteq \C$ with $v_P(W_p) \in \Z$ and $v_P(W_{p_0}) = e \neq 0$, contradicting $\Q$-linear independence of $\{e_1,\dots,e_q\}$. Thus $W_p \in F_0^\times$ for all $p$.
+\end{proof}
+
+\begin{proposition}[Pure Liouvillian no-drop invariance; \ep{PROVED (unconditional)}]\label{prop:pure-liouv-nodrop}
+Let $m \ge 1$, $\balpha \in (\C^\times)^m$, and let $k \subseteq \Mcal$ be any differential field with constant field $\C$ containing a nonconstant $g \in k^\times$. Suppose $y \in \Mcal$ solves $G_{\balpha}(y) = g$ with $\trdeg_k k(y, E_1^{(\balpha)}(y), \dots, E_{m-1}^{(\balpha)}(y)) = m$. If $L/k$ is any Liouvillian extension inside $\Mcal$ (built from algebraic, integral, and exponential steps), then $\trdeg_L L(y, E_1^{(\balpha)}(y), \dots, E_{m-1}^{(\balpha)}(y)) = m$.
+\end{proposition}
+
+\begin{proof}
+Write $E_j := E_j^{(\balpha)}(y)$ and $\mu_j := \alpha_{m+1-j}$. By induction on tower length, it suffices to refute a drop across a single integral or exponential step $k(\theta)/k$ with $k = \overline{k}$ and $\theta \notin k$. Put $K_m := k(y, E_1, \dots, E_{m-1})$. A drop gives $\trdeg_{k(\theta)} K_m(\theta) = m-1$, hence $\trdeg_k K_m(\theta) = m = \trdeg_k K_m$, forcing $\theta \in \overline{K_m} \setminus k$. Let $V_1,\dots,V_m \in \Der_k(\overline{K_m})$ be the commuting symmetries of Lemma~\ref{lem:commuting-lie} ($[D,V_j] = 0$).
+
+\emph{Case I (Integral step $D(\theta) = a \in k$).} Set $R := \frac{1}{d}\Tr_{K_m(\theta)/K_m}(\theta) \in K_m$ ($d := [K_m(\theta):K_m]$); then $D(R) = a \in k$ and $R \notin k$ (else $D(\theta - R) = 0 \implies \theta \in k$). Since $D(V_j(R)) = V_j(D(R)) = V_j(a) = 0$, each $V_j(R) = \gamma_j \in \C$, so
+\[
+d_{K_m/k} R \;=\; \sum_{j=1}^{m-1} \gamma_j\left(\frac{dE_j}{E_j} - \mu_j\,d(y E_{j-1})\right) + \gamma_m\left(\frac{dy}{y} + \mu_m\,d(y E_{m-1})\right).
+\]
+For each $1 \le j \le m-1$, $\partial R/\partial E_j = \gamma_j/E_j + (\text{poly in } y, \mathbf{E})$ is the partial derivative of a rational function of $E_j$, whose residue at $E_j = 0$ vanishes; thus $\gamma_1 = \dots = \gamma_{m-1} = 0$. Then $\partial R/\partial y = \gamma_m/y + \gamma_m\mu_m E_{m-1}$ has residue $0$ at $y = 0$, forcing $\gamma_m = 0$, hence $R \in k$---contradiction.
+
+\emph{Case II (Exponential step $D(\theta)/\theta = a \in k$).} Set $R := \Nm_{K_m(\theta)/K_m}(\theta) \in K_m^\times$; then $D(R)/R = d a \in k$ and $R \notin k^\times$ (else $\theta^d/R \in \C^\times \implies \theta \in k$). By the universal commutator identity $D(V(R)/R) - V(D(R)/R) = [D,V](R)/R = 0$, each $V_j(R)/R = \gamma_j \in \C$, so
+\[
+\frac{d_{K_m/k} R}{R} \;=\; \sum_{j=1}^{m-1} \gamma_j\left(\frac{dE_j}{E_j} - \mu_j\,d(y E_{j-1})\right) + \gamma_m\left(\frac{dy}{y} + \mu_m\,d(y E_{m-1})\right).
+\]
+For $m = 1$, $R^{-1}\partial R/\partial y = \gamma_1(y^{-1} + \mu_1)$ vanishes as $y \to \infty$, forcing $\gamma_1 = 0$. For $m \ge 2$, $R^{-1}\partial R/\partial E_{m-1} = \gamma_{m-1}/E_{m-1} + \gamma_m \mu_m y$ vanishes as $E_{m-1} \to \infty$, forcing $\gamma_m = 0$; downward induction on $j = m-1,\dots,2$ via $R^{-1}\partial R/\partial E_{j-1} = \gamma_{j-1}/E_{j-1} - \gamma_j\mu_j y \to 0$ gives $\gamma_j = 0$, and finally $R^{-1}\partial R/\partial y = -\gamma_1\mu_1 \to 0$ gives $\gamma_1 = 0$. Hence $R \in k^\times$, contradiction.
+\end{proof}
+
+\subsection{Single-step full-rank theorem and complete all-\texorpdfstring{$n$}{n} interleaved closure}\label{subsec:all-n-closure}
+
+\begin{theorem}[Ax-free single-step full-rank theorem; \ep{PROVED (unconditional)}]\label{thm:single-step-full-rank}
+Let $F \subseteq \Mcal$ be any differential field with constant field $\C$, let $k \ge 1$, $\bgamma \in (\C^\times)^k$, $g \in F^\times$, and let $u \in \Mcal$ solve $G_{\bgamma}(u) = g$. Put $L_k := F(u, E_1^{(\bgamma)}(u), \dots, E_{k-1}^{(\bgamma)}(u))$. Then
+\begin{equation}\label{eq:single-step-full-rank}
+  u \notin \overline{F} \quad\Longrightarrow\quad \trdeg_F L_k = k.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We write $E_i := E_i^{(\bgamma)}(u)$, $\nu_i := \gamma_{k+1-i}$, $E_k := g/u$, $F_0 := \overline{F}$, and $M := \overline{F_0(u,E_1,\dots,E_{k-1})}$. Since $u \notin F_0$, $g$ and $u$ are nonconstant, so $u, E_1, \dots, E_{k-1}$ are algebraically independent over $\C$ by Proposition~\ref{prop:alg-indep-tower}. The case $k = 1$ is immediate; assume $k \ge 2$ and suppose for contradiction $k' := \trdeg_{F_0} M < k$, putting $s := k - k' \ge 1$.
+
+By Lemmas~\ref{lem:commuting-lie} and~\ref{lem:curve-residue}(1), the $k$ forms $\tilde{\eta}_i = dE_i/E_i - \nu_i\,d(u E_{i-1}) \in \ker(\Lcal_D)$ span $\Omega^1_{M/F_0}$, and $R_{\C} := \{\bbeta \in \C^k : \sum_{i=1}^k \beta_i \tilde{\eta}_i = 0\}$ has $\dim_{\C} R_{\C} = s$. By Lemma~\ref{lem:curve-residue}(2), every $\bbeta \in R_{\C}$ satisfies $\sum_{i=1}^k \beta_i \nu_i u E_{i-1} = A_{\bbeta} \in F_0$, and $R_{\C} \subseteq \Lambda_{\mathrm{mult}} \otimes_{\Q} \C$ where $\Lambda_{\mathrm{mult}} := \{\bb \in \Q^k : \exists\,L \in \Z_{\ge 1},\; \prod_{i=1}^k E_i^{L b_i} \in F_0^\times\}$, giving $\dim_{\Q} \Lambda_{\mathrm{mult}} \ge s$.
+
+Pick a $\C$-basis $\bbeta^{(1)},\dots,\bbeta^{(s)}$ of $R_{\C}$. Dividing the $s$ additive relations by $u$ gives $\sum_{i=2}^k \beta_i^{(a)} \nu_i E_{i-1} = A_a/u - \beta_1^{(a)}\nu_1$. Its $s \times (k-1)$ coefficient matrix has full row rank $s$ (else a nonzero $\bbeta \in R_{\C}$ has $\beta_2 = \dots = \beta_k = 0 \implies \beta_1\nu_1 u \in F_0 \implies u \in F_0$). Solving expresses every $E_i$ ($1 \le i \le k-1$) as $E_i = L_i(\Ucal) = \alpha_i(u) + \Lambda_i(\Ucal)$ over a non-pivot subset $\Ucal \subset \{E_1,\dots,E_{k-1}\}$ of size $k - 1 - s$, where $\alpha_i(u) \in F_0(u)$ and $\Lambda_i(\Ucal)$ is a $\C$-linear homogeneous form. Since $k' = k - s = 1 + |\Ucal|$, the elements of $\Ucal$ are algebraically independent over $F_0(u)$.
+
+Partition $\{1,\dots,k-1\} = S_0 \sqcup S_1$ with $S_0 := \{i : \Lambda_i = 0\} = \{i : E_i \in F_0(u)\}$. No two $L_i, L_j$ ($i \neq j \in S_1$) are associates in the UFD $F_0(u)[\Ucal]$: $L_j = \lambda L_i$ ($\lambda \in F_0(u)^\times$) compares $\Ucal$-linear parts $\Lambda_j = \lambda \Lambda_i$ (both with $\C$-coefficients), forcing $\lambda \in \C^\times$ and $E_j(u) = \lambda E_i(u)$, contradicting Proposition~\ref{prop:alg-indep-tower}. Unique factorization of $\prod_{i \in S_1} L_i(\Ucal)^{b_i}\prod_{i \in S_0} \alpha_i(u)^{b_i} (g/u)^{b_k} \in F_0^\times$ for $\bb \in \Lambda_{\mathrm{mult}} \cap \Z^k$ forces $b_i = 0$ for all $i \in S_1$. Thus $\Lambda_{\mathrm{mult}} \subseteq \Q^{S_0 \cup \{k\}}$ and $R_{\C} \subseteq \C^{S_0 \cup \{k\}}$.
+
+Now $i \in S_0$ implies column $i$ of the additive matrix is nonzero, so $i + 1 \in \supp(R_{\C}) \subseteq S_0 \cup \{k\}$. Hence $S_0 = \{r, r+1, \dots, k-1\}$ for some $1 \le r \le k$ ($S_0 = \varnothing$ if $r = k$), and $|S_0| \le s \le |S_0| + 1$, leaving three exhaustive cases:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Case 1 ($s = |S_0| + 1$):} $\be_k \in R_{\C} \subseteq \Lambda_{\mathrm{mult}} \otimes_{\Q} \C$, hence $\be_k \in \Lambda_{\mathrm{mult}}$, so $(g/u)^L \in F_0^\times \implies u \in F_0$, contradiction.
+  \item \emph{Case 2 ($s = |S_0| = k - r$, $2 \le r \le k-1$):} Every $\bbeta \in R_{\C}$ forces $\beta_r \nu_r E_{r-1} \in F_0(u)$ while $r - 1 \notin S_0$, forcing $\beta_r = 0$, which shrinks the support to $\{r+1,\dots,k\}$ of size $s$ and yields $\be_k \in R_{\C}$---contradiction.
+  \item \emph{Case 3 ($s = |S_0| = k - 1$, $r = 1$):} Since $\be_k \notin \Lambda_{\mathrm{mult}}$ (else Case~1) and $\dim_{\Q}\Lambda_{\mathrm{mult}} \ge k - 1$, we have $\dim_{\Q}\Lambda_{\mathrm{mult}} = k - 1$ and $R_{\C} = \Lambda_{\mathrm{mult}} \otimes_{\Q} \C$. For each $1 \le j \le k-1$ there exist $q_j > 0$ and $p_j \in \Z$ with $\bv^{(j)} = q_j \be_j + p_j \be_k \in \Lambda_{\mathrm{mult}} \cap \Z^k$, giving
+  \[
+    q_j \nu_j u E_{j-1} + p_j \nu_k u E_{k-1} = A_j \in F_0, \qquad
+    E_j^{q_j} (g/u)^{p_j} = B_j \in F_0^\times.
+  \]
+  Necessarily $p_1 \neq 0$ (else $q_1 \nu_1 u = A_1 \implies u \in F_0$). If $k = 2$, $E_1 = (A_1 - q_1\nu_1 u)/(p_1\nu_2 u)$ substituted into $E_1^{q_1} = B_1 g^{-p_1} u^{p_1}$ in $F_0(U)$ yields a zero at $U = A_1/(q_1\nu_1) \in F_0^\times$ if $A_1 \neq 0$ (impossible) or constant $E_1 \in \C^\times$ if $A_1 = 0$ (impossible). If $k \ge 3$ and $p_2 \neq 0$, eliminating $u E_{k-1} = (A_1 - q_1\nu_1 u)/(p_1\nu_k)$ from $j = 2$ gives $E_1 = (\tilde{A} + \tilde{c} u)/(q_2\nu_2 u)$ ($\tilde{c} \in \C^\times$), yielding the same contradiction in $E_1^{q_1} = B_1 g^{-p_1} u^{p_1}$. If $k \ge 3$ and $p_2 = 0$, then $E_2^{q_2} = B_2 \in F_0^\times \implies E_2 \in F_0^\times$; if $k = 3$, $(q_1\nu_1 + p_1\nu_3 E_2) u = A_1$ forces $E_2 \in \C^\times$, and if $k \ge 4$, eliminating $u E_{k-1}$ into $j = 3$ forces $E_2 \in \C^\times$---contradicting $u \notin F_0$.
+\end{itemize}
+All cases fail, so $s = 0$ and $\trdeg_F L_k = k$.
+\end{proof}
+
+\begin{theorem}[All-$n$ interleaved Liouvillian $W$-tower closure; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:all-n-interleaved}
+Fix $n \ge 1$ and $m \ge n + 1$, and put $y := W_m(x)$, $E_j := E_j(y)$ ($1 \le j \le m-1$). Then the following hold:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{No-drop step invariance:} Let $F \subseteq \Mcal$ be any differential field containing $\C(x)$ with constant field $\C$ such that $\trdeg_F F(y, E_1, \dots, E_{m-1}) = m$. If $F'/F$ is any single algebraic, integral, exponential, or $W_k$-step ($1 \le k \le n < m$, or indeed any $HW_{\bgamma}$-step of depth $k < m$), then
+  \begin{equation}\label{eq:nodrop-step}
+    \trdeg_{F'} F'\bigl(y, E_1, \dots, E_{m-1}\bigr) \;=\; m.
+  \end{equation}
+  \item \emph{Strict all-$n$ interleaved hierarchy:} For every $n \ge 1$, every $m \ge n+1$, and every field $F$ in an arbitrarily interleaved $\Lcal(W_1,\dots,W_n)$-tower over $\C(x)$, we have $\trdeg_F F(W_m, E_1(W_m), \dots, E_{m-1}(W_m)) = m$, and consequently
+  \begin{equation}\label{eq:all-n-strict}
+  \begin{gathered}
+    W_{n+1} \notin \Lcal(W_1,\dots,W_n), \qquad
+    \sroot_{n+2} \notin \Lcal(W_1,\dots,W_n), \\
+    \trdeg_{\Lcal}\Lcal(W_1,\dots,W_n) = n.
+  \end{gathered}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(2) follows from Part~(1) by induction on the tower length starting from $\trdeg_{\C(x)} \C(x)(y,E_1,\dots,E_{m-1}) = m$ (Proposition~\ref{prop:alg-indep-tower}), using $\sroot_{n+2} = \exp\circ W_{n+1}\circ\ln$ and noting that if $W_1,\dots,W_n$ were algebraically dependent over $\Lcal$, the largest index $k$ algebraic over $\Lcal(W_1,\dots,W_{k-1})$ would satisfy $W_k \in \Lcal(W_1,\dots,W_{k-1})$, contradicting non-membership (with $W_1 \notin \Lcal$ from Proposition~\ref{prop:pure-liouv-nodrop} at $m=1$).
+
+For Part~(1), algebraic, integral, and exponential steps preserve $\trdeg = m$ by Proposition~\ref{prop:pure-liouv-nodrop}. Let $F' = L_k = F(u, \tilde{E}_1, \dots, \tilde{E}_{k-1})$ be a $W_k$-step ($1 \le k < m$, $N_k(u) = g \in F^\times$, $\tilde{E}_i := E_i(u)$, $\tilde{E}_k := g/u$). If $u \in \overline{F}$, then $L_k/\overline{F}$ is built from $k-1$ exponential steps and Proposition~\ref{prop:pure-liouv-nodrop} applies. Assume $u \notin \overline{F}$; then $g$ is nonconstant and $\trdeg_F L_k = k$ by Theorem~\ref{thm:single-step-full-rank}. Put $F_0 := \overline{F}$, $K_m := F_0(y,E_1,\dots,E_{m-1})$, $L_k := F_0(u,\tilde{E}_1,\dots,\tilde{E}_{k-1})$, $M := \overline{K_m \cdot L_k}$, and suppose for contradiction $\trdeg_{L_k} M < m$, so $D_0 := \trdeg_{F_0} M = m + k - s_0$ with $1 \le s_0 \le k < m$.
+
+\emph{Step 1 (Logarithmic ascent to a $\Q$-defined base $F_* \subseteq M$).} At any algebraically closed intermediate field $F_t \subseteq M$ (starting at $F_0$) with $\trdeg_{F_t} F_t(K_m) = m$, $\trdeg_{F_t} F_t(L_k) = k$, and $D_t = m + k - s_t$, the $m + k$ canonical $1$-forms $\eta_1,\dots,\eta_m,\tilde{\eta}_1,\dots,\tilde{\eta}_k \in \ker(\Lcal_D)$ span $\Omega^1_{M/F_t}$ by Lemma~\ref{lem:commuting-lie}. By Lemma~\ref{lem:curve-residue}, $R_{\C}(F_t)$ has dimension $s_t$ and satisfies $R_{\C}(F_t) \subseteq R_{\mathrm{add}}(F_t) \cap (\Lambda_{\mathrm{mult}}(F_t)\otimes_{\Q}\C)$. Whenever some $(\ba,\bb) \in \Lambda_{\mathrm{mult}}(F_t) \cap \Z^{m+k}$ has $\theta := \sum_{j=1}^m a_j y E_{j-1} + \sum_{i=1}^k b_i u \tilde{E}_{i-1} \notin F_t$, writing $B := \prod E_j^{L a_j}\prod \tilde{E}_i^{L b_i} \in F_t^\times$ gives $D(\theta) = \frac{1}{L}D(B)/B \in F_t$. Thus $F_{t+1} := \overline{F_t(\theta)} \subseteq M$ is a single integral step of transcendence degree~$1$; Proposition~\ref{prop:pure-liouv-nodrop} applied to both $K_m/F_t$ and $L_k/F_t$ preserves $\trdeg_{F_{t+1}} F_{t+1}(K_m) = m$ and $\trdeg_{F_{t+1}} F_{t+1}(L_k) = k$, while strictly raising $s_{t+1} = s_t + 1 \le k$. After at most $k-1$ steps this terminates at an algebraically closed differential field $F_* \subseteq M$ with $\trdeg_{F_*} F_*(K_m) = m$, $\trdeg_{F_*} F_*(L_k) = k$, $\trdeg_{F_*} M = m + k - s_*$ ($1 \le s_* \le k < m$), and a $\Q$-subspace $V := \Lambda_{\mathrm{mult}}(F_*) \subseteq \Q^m \times \Q^k$ of exact dimension $s_*$ whose projections $\pi_y : V \to \Q^m$ and $\pi_u : V \to \Q^k$ are both injective (since $\trdeg_{F_*} F_*(K_m) = m$ and $\trdeg_{F_*} F_*(L_k) = k$), such that every $(\ba,\bb) \in V \cap \Z^{m+k}$ satisfies both
+\begin{equation}\label{eq:add-mult-sys}
+  \sum_{j=1}^m a_j y E_{j-1} + \sum_{i=1}^k b_i u \tilde{E}_{i-1} = A \in F_*, \qquad
+  \prod_{j=1}^m E_j^{a_j} \prod_{i=1}^k \tilde{E}_i^{b_i} = B \in F_*^\times.
+\end{equation}
+Set normalized coordinates $X_j := y E_j$ ($1 \le j \le m-1$) and $\tilde{X}_i := u \tilde{E}_i$ ($1 \le i \le k-1$). Choosing a $\Q$-basis $\{(\ba^{(r)},\bb^{(r)})\}_{r=1}^{s_*}$ of $V$ gives a rational linear system
+\begin{equation}\label{eq:rat-lin-sys}
+  \sum_{j=1}^{m-1} a_{j+1}^{(r)} X_j + \sum_{i=1}^{k-1} b_{i+1}^{(r)} \tilde{X}_i \;=\; A_r - a_1^{(r)} y - b_1^{(r)} u \qquad (1 \le r \le s_*).
+\end{equation}
+Since $y, u \notin F_*$, we split on $\trdeg_{F_*} F_*(y, u) \in \{1, 2\}$.
+
+\emph{Step 2 (Subcase 1: $\trdeg_{F_*} F_*(y,u) = 1$).} Here $u \in \overline{F_*(y)} \subseteq \overline{F_*(K_m)}$. Switching to $D_g := (1/g')D$ and applying Theorem~\ref{thm:exact-diff-order} to $u$ over $F_*$ yields the \emph{Full Containment Lemma}:
+\begin{equation}\label{eq:full-containment}
+  u \in \overline{F_*(K_m)} \;\Longrightarrow\; F_*(L_k) \subseteq \overline{F_*\langle u\rangle} \subseteq \overline{F_*(K_m)} \;\Longrightarrow\; s_* = k \text{ and } \pi_u : V \xrightarrow{\;\sim\;} \Q^k.
+\end{equation}
+Since $m = \trdeg_{F_*} M \le 1 + (m + k - 2 - \rank M_{\mathrm{add}})$, the matrix $M_{\mathrm{add}} \in \Q^{k \times (m+k-2)}$ of \eqref{eq:rat-lin-sys} has rank $\le k - 1$, yielding a nonzero left-kernel vector $(\ba,\bb) \in V \cap \Z^{m+k}$ with $a_2 = \dots = a_m = b_2 = \dots = b_k = 0$:
+\[
+a_1 y + b_1 u = A_1 \in F_* \quad (a_1, b_1 \in \Z\setminus\{0\}), \qquad E_1^{a_1}\tilde{E}_1^{b_1} = B_1 \in F_*^\times.
+\]
+Hence $u = c y + d$ ($c = -a_1/b_1 = p/q \in \Q^\times$, $\gcd(p,q)=1$, $q \ge 1$, $d \in F_*$) and $\tilde{E}_1^q = B_0 E_1^p$ ($B_0 \in F_*^\times$). If $k = 1$, then $\tilde{E}_1 = g/u \in F_*(y)$ gives $E_1^p \in F_*(y)^\times$ with $p \neq 0$, contradicting $\trdeg_{F_*} F_*(K_m) = m \ge 2$. If $k \ge 2$, take the unique $(\ba^{(2)},\be_2) \in V$ from \eqref{eq:full-containment}; its additive relation is $u \tilde{E}_1 = R \in F_*[y, E_1, \dots, E_{m-1}]$ ($\deg_{E_1}(R) \le 1$). Raising to the $q$-th power gives $B_0(cy + d)^q E_1^p = R^q$ in the UFD $F_*[y, E_1, \dots, E_{m-1}]$. Since $E_1 \nmid (cy+d)$, $p \ge 1$; unique factorization forces $R = \alpha(y) E_1^r$ with $qr = p$, and $\deg_{E_1}(R) \le 1$ forces $r = p = q = 1$, $c = 1$, and $B_0(y+d)E_1 = -a_2^{(2)} y E_1$, so $d = 0$ and $u = y$. Then $E_k(y) = \tilde{E}_k(u) = g/y \in F_*(y)$ with $k < m$, contradicting $\trdeg_{F_*} F_*(K_m) = m$.
+
+\emph{Step 3 (Subcase 2: $\trdeg_{F_*} F_*(y,u) = 2$).} Here $y, u$ are algebraically independent over $F_*$, so $M_{\mathrm{add}} \in \Q^{s_* \times (m+k-2)}$ has full row rank $s_*$ (else $a_1 y + b_1 u \in F_*$). Row reduction over $\Q$ expresses all $X_j, \tilde{X}_i$ over a non-pivot subset $\Ucal_X$ of size $m + k - 2 - s_*$ (algebraically independent over $F_*(y,u)$):
+\begin{equation}\label{eq:row-red-subcase2}
+  X_j = L_j(\Ucal_X) = \alpha_j(y,u) + \Lambda_j(\Ucal_X), \qquad
+  \tilde{X}_i = \tilde{L}_i(\Ucal_X) = \tilde{\alpha}_i(y,u) + \tilde{\Lambda}_i(\Ucal_X),
+\end{equation}
+with $\alpha_j,\tilde{\alpha}_i$ affine-linear in $(y,u)$ over $F_*$ ($\Q$-coefficients on $y,u$) and $\Lambda_j,\tilde{\Lambda}_i$ homogeneous $\Q$-linear forms in $\Ucal_X$. Partition $\{1,\dots,m-1\} = S_0 \sqcup S_1$ ($S_0 := \{j : \Lambda_j = 0\}$) and $\{1,\dots,k-1\} = T_0 \sqcup T_1$ ($T_0 := \{i : \tilde{\Lambda}_i = 0\}$).
+
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{$T_0 = \varnothing$:} If $i \in T_0$, then $u \tilde{E}_i = \tilde{c}_0 + \tilde{c}_1 y + \tilde{c}_2 u$ with $\tilde{c}_1 \neq 0$ (since $\tilde{E}_i \notin F_*(u)$), so $y \in F_*(L_k)$ and Theorem~\ref{thm:exact-diff-order} forces $F_*(K_m) \subseteq \overline{F_*(L_k)}$, impossible since $m > k$.
+  \item \emph{$S_0 \neq \varnothing \implies s_* = k$:} Any $j \in S_0$ gives $y E_j = c_0 + c_1 y + c_2 u$ with $c_2 \in \Q^\times$, so $u \in F_*(K_m)$ and \eqref{eq:full-containment} yields $s_* = k$ and $\pi_u : V \xrightarrow{\sim} \Q^k$.
+  \item \emph{Partial associate matching $P \subseteq S_1 \times T_1$ has $|P| \le 1$:} Two degree-$1$ polynomials in $\{L_j : j \in S_1\} \cup \{\tilde{L}_i : i \in T_1\}$ are associates in the UFD $F_*(y,u)[\Ucal_X]$ iff they form a pair $(j,i) \in P \subseteq S_1 \times T_1$ with $\tilde{X}_i = \frac{p}{q} X_j$ ($\gcd(p,q)=1$, $q \ge 1$), giving $\tilde{E}_{i+1}^q = E_{j+1}^p$. If $i+1 < k$ and $j+1 < m$, then $y^p \tilde{X}_{i+1}^q = u^q X_{j+1}^p$ forces $j+1 \in S_0$ and $i+1 \in T_0$ (positive $\Ucal_X$-degree would force $p=q=1$ and $y\tilde{\Lambda}_{i+1} = u\Lambda_{j+1} \implies y/u \in \Q^\times$, contradiction); if $i+1=k$ and $j+1=m$, $(g/u)^q = (x/y)^p$ contradicts $\trdeg_{F_*} F_*(y,u) = 2$; if $i+1 < k$ and $j+1 = m$, $(\tilde{X}_{i+1}/u)^q = (x/y)^p$ forces $i+1 \in T_0$. Since $T_0 = \varnothing$, every $(j,i) \in P$ must have $i = k-1$ and $j+1 \in S_0$, so $|P| \le 1$.
+  \item \emph{UFD kill across all $k \ge 1$:} In $F_*(y,u)[\Ucal_X]$, $\prod_{j=1}^{m-1} X_j^{a_j}\prod_{i=1}^{k-1} \tilde{X}_i^{b_i} \in F_*(y,u)^\times$ forces $a_j = 0$ for unmatched $j \in S_1$, $b_i = 0$ for unmatched $i \in T_1$, and $a_j + b_i = 0$ for $(j,i) \in P$. If $S_0 = \varnothing$, then $P = \varnothing$, leaving $(x/y)^{a_m}(g/u)^{b_k} \in F_*^\times$ with $a_m, b_k \neq 0$, contradiction. Thus $S_0 \neq \varnothing$, so $s_* = k$ and $\pi_u(V) = \Q^k$. If $k \ge 3$, $1 \in T_1$ is unmatched (since only $i = k-1$ can match), forcing $b_1 = 0$ on $V$, contradicting $\pi_u(V) = \Q^k$. If $k = 2$ ($m \ge 3$), $1 \in T_1$ must match some $j_0 \in S_1$ with $j_0 + 1 \in S_0$; then $j_0 + 1 \in S_0$ makes $u = (y E_{j_0+1} - c_1 y - c_0)/c_2$ depend nontrivially on $y$, whereas $(j_0,1) \in P$ gives $(g/u)^q = E_{j_0+1}^p \implies u^q \in F_*(E_{j_0+1})$ independent of $y$, contradicting algebraic independence of $y$ and $E_{j_0+1}$ over $F_*$. Finally, if $k = 1$ ($m \ge 2$), then $T_0 = T_1 = P = \varnothing$, $s_* = 1$, and picking $j \in S_0$ gives $y E_j = c_0 + c_1 y + c_2 u$ ($c_2 \in \Q^\times$) as the unique basis vector of $V$, whose multiplicative relation is $E_1^{a_1} E_{j+1}^{a_{j+1}} (g/u)^{b_1} \in F_*^\times$ ($a_{j+1} = 1, b_1 = -c_2 \neq 0$): for $j+1 < m$, $E_{j+1}$ is independent of $(y, E_1, E_j)$; for $j+1 = m \ge 3$, $E_{m-1}$ appears in $u$ and nowhere else; for $j+1 = m = 2$, $E_1^{a_1} = B'(y E_1 - c_1 y - c_0)^{b_1}$ in $F_*(y)[E_1]$ forces $c_0 = c_1 = 0, a_1 = b_1$, leaving $y^{b_1} \in F_*^\times$---contradiction.
+\end{enumerate}
+Every subcase yields a contradiction, so $\trdeg_{L_k} M = m$.
+\end{proof}
+
+\subsection{Ritt-chain closure, all-order iterated integrals, and non-D-finiteness}\label{subsec:ritt-iterated-ndf}
+
+\begin{theorem}[Autonomous Ritt-chain closure $N_n, W_n \notin \Cfrak_{n-1}$ and total non-representability; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:ritt-chain-closure}
+For every integer $n \ge 1$, the following hold:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item Every Ritt chain $F \in \Cfrak_r$ of length $r \ge 0$ satisfies $\trdeg_{\C}\C\langle F\rangle \le r + 1$.
+  \item \emph{Direct compositional exclusion (independent of Ritt 1925 and Rosenlicht 1969):}
+  \begin{equation}\label{eq:ritt-chain-exclusion}
+    N_n \notin \Cfrak_{n-1} \qquad\text{and}\qquad W_n \notin \Cfrak_{n-1} \qquad (\forall\, n \ge 1).
+  \end{equation}
+  \item \emph{Total Ritt-chain non-representability:} Combining $W_n \notin \Lcal \supseteq \Ecal$ (Theorem~\ref{thm:all-n-interleaved}) with Ritt's theorem \cite{ritt1925} \ep{CITED} ($W_n \in \Ecal \iff N_n \in \Cfrak$) yields $N_n \notin \Cfrak$ for every $n \ge 1$, completely free of Rosenlicht (1969).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Write $F = A_0 \circ \gamma_1 \circ \dots \circ \gamma_r \circ A_r$ innermost-first: $v_0 := t$, $a_i := A_{r-i+1}(v_{i-1})$, $v_i := \gamma_{r-i+1}(a_i)$ ($1 \le i \le r$), and $L_i := \overline{\C(t, v_1, \dots, v_i)}$. Since algebraic closures of $D$-closed fields are $D$-closed and $D(v_i)$ equals $v_i D(a_i)$ or $D(a_i)/a_i$, induction shows $L_r$ is $D$-closed with $\trdeg_{\C} L_r \le r + 1$. As $F = A_0(v_r) \in L_r$, we have $\C\langle F\rangle \subseteq L_r$ and $\trdeg_{\C}\C\langle F\rangle \le r + 1$.
+
+(2) By Theorem~\ref{thm:exact-diff-order}, $\trdeg_{\C}\C\langle N_n\rangle = n + 1 > (n-1) + 1$, so $N_n \notin \Cfrak_{n-1}$ by~(1). Since $\Cfrak_{n-1}$ is closed under compositional inverse (reversing the chain and swapping $\exp \leftrightarrow \log$ and $A_i \leftrightarrow A_i^{-1}$), $W_n = N_n^{-1} \notin \Cfrak_{n-1}$ as well. Part~(3) is immediate.
+\end{proof}
+
+Concrete \code{SymPy} certifications for $n = 1,2,3,4$ confirm Theorem~\ref{thm:ritt-chain-closure}: $N_1$ satisfies the minimal order-$2$ autonomous ADE $N_1'' - 2N_1' + N_1 = 0$ (verified in Lean~4 by \lean{N1\_minimal\_autonomous\_ADE}); $N_2$ satisfies an order-$3$ autonomous ADE $\Res_t(P_1, P_2) = 0$ in $h = N_2'/N_2$ of total degree~$5$ with $39$ monomials; and the exact rational Jacobian determinants $\det J(N_n,\dots,N_n^{(n)}; t, E_1,\dots,E_n)$ at $(1,2,\dots,n+1)$ equal $-779520 \neq 0$ ($n=3$) and $77933942760000 \neq 0$ ($n=4$).
+
+Next we establish Ax-free universal non-integrability persistence and the sharp all-order iterated-integral dichotomy. For $f$ continuous on $[0,x]$ (or $[1,x]$ for $\sroot_{n+1}$) and $r \ge 1$, let $I_r[f](x) := \frac{1}{(r-1)!}\int_0^x (x-s)^{r-1} f(s)\,ds$ denote the normalized $r$-fold antiderivative ($D^r I_r[f] = f$).
+
+\begin{lemma}[$W_k$-Liouville descent; \ep{PROVED (unconditional)}]\label{lem:wk-liouville-descent}
+Let $F \subseteq \Mcal$ be a differential field with constant field $\C$, let $k \ge 1$, $g \in F^\times$ nonconstant, $N_k(\theta) = g$, and $K := F(\theta, E_1(\theta), \dots, E_{k-1}(\theta))$ with $\trdeg_F K = k$. If $a \in F$ satisfies $a = D(v) + \sum_{i=1}^s c_i D(u_i)/u_i$ with $v \in K$, $u_i \in K^\times$, and $c_1,\dots,c_s \in \C$ $\Q$-linearly independent, then there exist $v_0 \in F$, $\tilde{u}_1,\dots,\tilde{u}_s \in F^\times$, and $\gamma_k \in \C$ such that
+\begin{equation}\label{eq:wk-descent}
+  a \;=\; D(v_0) + \sum_{i=1}^s c_i\,\frac{D(\tilde{u}_i)}{\tilde{u}_i} + \gamma_k\,\frac{D(g)}{g}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply the commuting $F$-derivations $V_1,\dots,V_k \in \Der_F(K)$ of Lemma~\ref{lem:commuting-lie} ($[D,V_j] = 0$, $V_j(a) = 0$) to obtain $D(V_j(v) + \sum_i c_i V_j(u_i)/u_i) = 0$, so there exist $\gamma_1,\dots,\gamma_k \in \C$ with
+\begin{multline*}
+d_{K/F}\tilde{v} + \sum_{i=1}^s c_i\,\frac{d_{K/F} u_i}{u_i} \;=\; \sum_{j=1}^{k-1} \gamma_j\,\frac{dE_j}{E_j} + \gamma_k\,\frac{d\theta}{\theta}, \\
+\tilde{v} := v + \sum_{j=1}^{k-1} \gamma_j \theta E_{j-1} - \gamma_k \theta E_{k-1} \in K.
+\end{multline*}
+By Lemma~\ref{lem:curve-residue}(2) (with $F_0 = F$ replaced by $\overline{F}$, or directly by checking poles in each variable $\theta, E_1, \dots, E_{k-1}$ in turn), $\tilde{v} = v_0 \in F$, and unique factorization in $F[\theta, E_1, \dots, E_{k-1}]$ forces $u_i = \tilde{u}_i\,\theta^{n_{i,k}}\prod_{j=1}^{k-1} E_j^{n_{i,j}}$ ($\tilde{u}_i \in F^\times$, $n_{i,j} \in \Z$) with $\gamma_j = \sum_i c_i n_{i,j}$. Back-substituting into $a = D(v) + \sum_i c_i D(u_i)/u_i$ cancels $D(E_j)/E_j - D(\theta E_{j-1}) = 0$ for $1 \le j \le k-1$ and turns $D(\theta)/\theta + D(\theta E_{k-1})$ into $D(g)/g$, giving \eqref{eq:wk-descent}.
+\end{proof}
+
+\begin{theorem}[Ax-free universal non-integrability persistence and all-order iterated-integral dichotomy; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{NUMERICAL}]\label{thm:all-order-dichotomy}
+The following unconditional integration laws hold across the entire $W_n$ and $\sroot_{n+1}$ hierarchy:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{Universal non-integrability persistence (Ax-free for all $m \ge 1$):} If $a \in \Ecal$ satisfies $\int a\,dx \notin \Ecal$, then $\int a\,dx \notin \Ecal(W_1,\dots,W_m)$ for every $m \ge 1$ (covering $\int e^{x^2}\,dx$, $\Ei(x)$, $\li(x)$, $\int x^x\,dx$, and $\int (x\uparrow\uparrow n)\,dx$ for all $n \ge 2$). By contrast, \ep{NULL} $\int a\,dx \in \Lcal \subset \Lcal(W_1)$ trivially for every $a \in \Ecal$.
+  \item \emph{Rational closure of all $r$-fold antiderivatives at $n = 1$:} For every $r \ge 1$, every $r$-fold antiderivative of $W_1(x)$ lies in the rational field $\Q(x, W_1(x))$ (modulo polynomials of degree $< r$):
+  \begin{equation}\label{eq:Ir-W1-rational}
+    I_r[W_1](x) \;\in\; \Q\bigl(x, W_1(x)\bigr) \;\subset\; \Ecal(W_1) \qquad (\forall\, r \ge 1).
+  \end{equation}
+  Explicitly, for $r = 1,2,3$ with $w := W_1(x)$ and $I_r[W_1](0) = 0$ (machine-checked in Lean~4 by \lean{hasDerivAt\_I1W1}, \lean{hasDerivAt\_I2W1}, \lean{hasDerivAt\_I3W1}):
+  \begin{align}
+    I_1[W_1](x) &= \frac{w^2 x - w x - w + x}{w}, \label{eq:I1-W1}\\
+    I_2[W_1](x) &= \frac{4w^3 x^2 - 6w^2 x^2 - 8w^2 x - w^2 + 6w x^2 + x^2}{8w^2}, \label{eq:I2-W1}\\
+    I_3[W_1](x) &= \frac{1}{648w^3}\Bigl(108w^4 x^3 - 198w^3 x^3 - 324w^3 x^2 \notag\\
+    &\qquad\qquad - 81w^3 x - 8w^3 + 198w^2 x^3 + 57w x^3 + 8x^3\Bigr). \label{eq:I3-W1}
+  \end{align}
+  \item \emph{All-order non-integrability for $W_n$ ($n \ge 2$) and $\sroot_{n+1}$ ($n \ge 1$):} For every $n \ge 2$, every $r \ge 1$, and every $m \ge 1$,
+  \begin{equation}\label{eq:Ir-Wn-nonint}
+    I_r[W_n](x) \notin \Ecal(W_1,\dots,W_m) \cup \Lcal(W_1,\dots,W_{n-1}),
+  \end{equation}
+  and for every $n \ge 1$, $r \ge 1$, $m \ge 1$, $I_r[\sroot_{n+1}](x) \notin \Ecal(W_1,\dots,W_m)$ (plus $I_r[\sroot_{n+1}] \notin \Lcal(W_1,\dots,W_{n-1})$ for $n \ge 2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Suppose $y = \int a\,dx$ lies in a $(W_1,\dots,W_m)$-elementary tower $G \supseteq F_0$ ($a \in F_0 \subseteq \Ecal$) minimizing $W(G) := \sum \ell$ (sum of depths of all $W_\ell$-steps). If $W(G) = 0$, $y \in \Ecal$, contradiction. Otherwise let $S_{\mathrm{last}}$ be the last $W_k$-step ($N_k(\theta) = g \in F^\times$, $F_{\mathrm{last}} = F(\theta,E_1(\theta),\dots,E_{k-1}(\theta))$). Necessarily $\theta \notin \overline{F}$ (else replacing $S_{\mathrm{last}}$ by algebraic $\theta$ plus $k-1$ exponential steps drops $W(G)$ by $k$). By Theorem~\ref{thm:single-step-full-rank} (Ax-free!), $\trdeg_F F_{\mathrm{last}} = k$. Applying Liouville's theorem \cite{rosenlicht1972} \ep{CITED} over $F_{\mathrm{last}}$, clearing denominators over a $\Q$-basis of the residues, and applying Lemma~\ref{lem:wk-liouville-descent} descends $y$ into an elementary extension of $F$ of weight $W(G) - k < W(G)$, contradiction.
+
+(2) Substituting $s = t e^t$ ($ds = (1+t)e^t\,dt$) into Cauchy's formula gives
+\[
+I_r[W_1](x) \;=\; \frac{1}{(r-1)!}\sum_{j=0}^{r-1} \binom{r-1}{j}(-1)^j x^{r-1-j} \int_0^w t^{j+1}(1+t) e^{(j+1)t}\,dt.
+\]
+Each integral $\int_0^w t^a e^{bt}\,dt$ ($a \ge 1, b \ge 1$) evaluates to $P_{a,b}(w) e^{bw} - P_{a,b}(0)$ with $P_{a,b} \in \Q[w]$; substituting $e^{bw} = (x/w)^b$ places $I_r[W_1](x)$ in $\Q(x,w)$.
+
+(3) Fix $n \ge 2$. We first show $\int N_n(t)\,dt \notin \Ecal$ by Liouville's criterion \cite{rosenlicht1972} \ep{CITED}: in $M_n := \C(t,E_1(t),\dots,E_n(t))$, $E_n$ is transcendental over $M_{n-1}$ with $E_n'/E_n = R_{n-1} E_{n-1} \in M_{n-1}^\times$, so $\int t E_n\,dt \in \Ecal$ requires $a \in M_{n-1} = M_{n-2}(s)$ ($s := E_{n-1}$) solving $a' + R_{n-1} s a = t$. Any non-monomial pole $p(s)$ of $a$ of order $r \ge 1$ gives $a'$ pole order $r+1 > r$; any Laurent polynomial $a = \sum_{j=\mu}^d a_j s^j$ ($a_d, a_\mu \neq 0$) matches $s^{d+1}$ against $t \in M_{n-2} s^0$ to force $d = -1$, whence $\mu \le -1$ and the $s^\mu$-term gives $(a_\mu s^\mu)' = 0 \implies s^\mu \in M_{n-2}^\times$, impossible since $s$ is transcendental over $M_{n-2}$. Pulling back $I_1[W_n] \in \Ecal(W_1,\dots,W_m)$ along $x = N_n(t)$ gives $\int N_n(t)\,dt = t N_n(t) - I_1[W_n](N_n(t)) \in \Ecal_t(W_1,\dots,W_m)$, contradicting~(1). Differentiating $r-1$ times excludes $I_r[W_n]$ from $\Ecal(W_1,\dots,W_m)$, and differentiating $r$ times excludes $I_r[W_n]$ from $\Lcal(W_1,\dots,W_{n-1})$ by Theorem~\ref{thm:all-n-interleaved}(2). The same pullback along $x = s \uparrow\uparrow (n+1)$ (whose integral is non-elementary by the identical $E_n$-Risch argument for all $n \ge 1$, starting at $\int s^s\,ds \notin \Ecal$) gives the $\sroot_{n+1}$ exclusion.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Certified $40$-digit landmarks (verified to $150$--$155$ dps by two independent methods, pullback vs.\ direct, residual $\le 2.33 \times 10^{-156}$; \ep{NUMERICAL}).}
+\label{tab:iterated-integrals}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Integral & Certified Value (first $40$ of $120+$ exact digits) & Differential-Algebraic Status \\
+\midrule
+$I_1[W_1](1)$ & \code{0.3303661247616805832251704391620626301898} & $\in \Q(x,W_1)$ ($= \Omega + e^\Omega - 2$) \\
+$I_1[W_2](1)$ & \code{0.2940746445601446553736878689568605552724} & $\notin \Ecal(W_1..W_m) \cup \Lcal(W_1)$ \\
+$I_1[W_3](1)$ & \code{0.2806082472616134725915189286933908404579} & $\notin \Ecal(W_1..W_m) \cup \Lcal(W_1,W_2)$ \\
+$I_2[W_1](1)$ & \code{0.1196081164163064923540038394970292486852} & $\in \Q(x,W_1)$ \\
+$I_2[W_2](1)$ & \code{0.1100788729786646171883934407748105159400} & $\notin \Ecal(W_1..W_m) \cup \Lcal(W_1)$ \\
+$I_2[W_3](1)$ & \code{0.1068143226755419082999214077801674177378} & $\notin \Ecal(W_1..W_m) \cup \Lcal(W_1,W_2)$ \\
+$I_3[W_1](1)$ & \code{0.0315343492760471259897613413172588273231} & $\in \Q(x,W_1)$ \\
+$I_3[W_2](1)$ & \code{0.0295981076051413443425825250337836066933} & $\notin \Ecal(W_1..W_m) \cup \Lcal(W_1)$ \\
+$\int_1^2 \sroot_2$ & \code{1.3280823239686143490682088125452332084077} & $\notin \Ecal(W_1..W_m)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We conclude Section~\ref{sec:liouvillian} with a five-line unconditional monodromy proof that $W_1$, the Sophomore's Dream spectral density $\rho_W(s) := \frac{1}{1+W_0(-s)} - \frac{1}{1+W_{-1}(-s)}$ (Section~\ref{sec:spectral}), and $\sigma_{\mathrm{SD}}(\lambda) := 1 + \sum_{n=1}^\infty (\lambda/n)^n$ are not D-finite (annihilated by no nonzero linear ODE over $\C(z)$).
+
+\begin{theorem}[Unconditional five-line non-D-finiteness of $W_1$, $\rho_W$, and $\sigma_{\mathrm{SD}}$; \ep{PROVED (unconditional)} + \ep{NULL}]\label{thm:non-dfinite}
+Let $\{W_k(z)\}_{k \in \Z}$ be the complex branches of Lambert $W_1$, and set $f_k(z) := (1 + W_k(z))^{-1}$ on a disk $U \subset \C \setminus (-\infty, 0]$. Then the functions $\{f_k\}_{k \in \Z}$ are $\C$-linearly independent on $U$. Consequently, none of $W_1(z)$, $\rho_W(s)$, $\Bcal_0[\sigma_{\mathrm{SD}}](t) = \frac{1}{t} + \sum_{n=1}^\infty \frac{n!}{n^n t^{n+1}}$, or $\sigma_{\mathrm{SD}}(\lambda) = 1 + \sum_{n=1}^\infty (\lambda/n)^n$ is D-finite.
+\end{theorem}
+
+\begin{proof}
+Analytic continuation of $\{W_k\}_{k \in \Z}$ around $z = -e^{-1}$ acts by the transposition $\sigma_{-e^{-1}} = (0,-1)$, while continuation around $z = 0$ acts by $\sigma_0 = (\cdots,-2,-1,1,2,\cdots)(0)$, fixing branch $0$ and shifting $\Z \setminus \{0\}$ transitively \cite{corless1996} (verified in Lean~4 by \lean{sigmaBranch\_sq} and \lean{sigmaZero\_core}). Suppose $\sum_{k \in S} \alpha_k f_k \equiv 0$ on $U$ for a finite nonempty $S \subset \Z$ with $\alpha_k \in \C^\times$. If $0 \in S$, choose $p \in \Z$ so that $-1 \notin S' := \sigma_0^p(S)$; if $0 \notin S$, choose $p \in \Z$ sending some $k_0 \in S$ to $-1$. In either case $S' \cap \{0,-1\} = \{k_*\}$ is a singleton. Applying $\sigma_{-e^{-1}} = (0,-1)$ to the continued identity $\sum_{k \in S'} \beta_k f_k \equiv 0$ ($\beta_{k_*} \neq 0$) and subtracting cancels every $k \notin \{0,-1\}$, leaving $\beta_{k_*}(f_0 - f_{-1}) \equiv 0 \implies W_0 \equiv W_{-1}$, contradiction!
+
+Now if $\sigma_{\mathrm{SD}}(\lambda)$ were D-finite, Stanley's theorem \cite{stanley1980} \ep{CITED} would make its Borel transform $F(t) := \Bcal_0[\sigma_{\mathrm{SD}}](t)$ D-finite, hence contained in a finite-dimensional monodromy-invariant solution space $\Vcal$ of a linear ODE over $\C(t)$. By Theorem~\ref{thm:depth1-spectral} below, continuing the Stieltjes primitive of $F(t)$ across $(0, e^{-1})$ shifts it by $-2\pi i\,\rho_W(t)$, placing $\rho_W(t) = f_0(-t) - f_{-1}(-t)$ in $\Vcal$. Applying $\sigma_0^{-m}$ ($m \ge 0$) produces infinitely many linearly independent vectors $\{f_0(-t) - f_{-1-m}(-t) : m \ge 0\} \subset \Vcal$, contradicting $\dim_{\C}\Vcal < \infty$. The identical argument applies directly to $W_1(z)$ (using $W_0 - W_{-1} \neq 0$).
+\end{proof}

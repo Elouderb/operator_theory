@@ -1,0 +1,122 @@
+% ==============================================================================
+% Section 0: Introduction, Main Theorems, and Provenance Ledger
+% ==============================================================================
+
+\section*{Introduction}\label{sec:intro}
+
+The classical Lambert $W$ function $W_1$, defined as the principal analytic inverse of $N_1(t) = t e^t$ near the origin, occupies a distinguished crossroads of analysis, combinatorics, and differential algebra \cite{corless1996,mezo2022}. By Rosenlicht's 1969 differential-algebraic criterion \cite{rosenlicht1969} (applied explicitly by Bronstein, Corless, Davenport, and Jeffrey \cite{bronstein-corless-davenport-jeffrey2008}), $W_1$ is neither elementary nor Liouvillian ($W_1 \notin \Lcal$); by Cayley's tree formula and Lagrange--Burmann inversion \cite{lagrange1770}, its exponential generating series $W_1(x) = \sum_{n=1}^\infty (-n)^{n-1} x^n/n!$ has complex convergence radius $R_1 = e^{-1}$ and $p$-adic convergence radius $R_p(W_1) = p^{-1/(p-1)}$ \cite{mezo2018}. Yet one step higher in the recursive exponential ladder
+\[
+N_0(t) = t, \qquad N_m(t) = t\,e^{N_{m-1}(t)} \quad (m \ge 1), \qquad W_m := N_m^{-1},
+\]
+equivalently the super-root tower $\sroot_{m+1}(x) := \exp(W_m(\ln x))$ inverting finite power towers $s \uparrow\uparrow (m+1)$, and its $m$-parameter weighted deformation $HW_{\balpha}$ introduced by Galidakis \cite{galidakis2004,galidakis2007,galidakis-papadoperakis2019}, almost nothing was previously established unconditionally about the differential-algebraic independence of the levels $W_1, W_2, W_3, \dots$, the Liouvillian rigidity of $HW_{\balpha}$, the exact combinatorial and Lie-algebraic structure of the higher inverses, or the exact asymptotic behavior of the complex convergence radii $R_m := R(W_m)$ as $m \to \infty$.
+
+This paper develops a completely self-contained theory of the iterated Lambert-$W$ and Galidakis hyper-Lambert hierarchies. Every differential-algebraic, combinatorial, $p$-adic, and complex-dynamical theorem is proved from first principles within this manuscript so that an external analyst or differential algebraist can verify every argument start-to-finish without external preprints. In addition, the core algebraic, combinatorial, Positivstellensatz, and dynamical identities have been machine-checked in Lean~4 (zero \code{sorry}, zero custom axioms) across six companion formalization modules detailed in Section~\ref{sec:lean}.
+
+\subsection*{Epistemic provenance conventions}
+To keep the boundary between pure analytic proofs, computer-assisted interval/symbolic certifications, numerical measurements, negative obstructions, and open problems completely transparent, every major result carries an explicit provenance tag:
+\begin{itemize}[leftmargin=2em]
+  \item \ep{PROVED (unconditional)}: complete self-contained proof relying only on standard algebra, analysis, and explicitly cited published theorems;
+  \item \ep{PROVED (computer-assisted)}: proof incorporating exact rational/symbolic algebra (\code{SymPy}, Lean~4) or outward-rounded interval/Taylor-model arithmetic (\code{mpmath.iv});
+  \item \ep{CITED}: named proved theorem from the published literature;
+  \item \ep{NUMERICAL}: high-precision numerical certification (never substituted for a proof);
+  \item \ep{NULL}: proved impossibility, rigidity wall, or negative obstruction;
+  \item \ep{OPEN}: genuine open problem cleanly isolated by our theorems.
+\end{itemize}
+
+\subsection*{Overview of the six Main Theorems}
+The manuscript is organized around six headline theorems, summarized here with their exact provenance and section locations.
+
+\medskip
+\noindent\textbf{Main Theorem A (Ax-Free and Rosenlicht-Free All-$n$ Interleaved Liouvillian Closure; Section~\ref{sec:liouvillian}, Theorems~\ref{thm:single-step-full-rank}, \ref{thm:all-n-interleaved}, \ref{thm:ritt-chain-closure}, \ref{thm:all-order-dichotomy}, and \ref{thm:non-dfinite}).} \ep{PROVED (unconditional)}
+Constructing an explicit $m$-dimensional abelian Lie algebra $\afrak_m = \spann\{V_1,\dots,V_m\}$ of $D$-commuting derivations ($[D,V_j] = [V_i,V_j] = 0$) dual to canonical Lie-derivative-invariant $1$-forms $\eta_1,\dots,\eta_m \in \ker(\Lcal_D)$, and combining constant-coefficient reduction, curve-residue descent, and unique factorization, we prove without invoking Ax's functional Schanuel theorem \cite{ax1971} or Rosenlicht's 1969 valuation criterion \cite{rosenlicht1969} that for every $n \ge 1$ and every $m \ge n+1$, no algebraic, integral, exponential, or $W_k$-step ($1 \le k \le n$) with arbitrary datum can ever drop $\trdeg_F F(W_m, E_1(W_m), \dots, E_{m-1}(W_m)) = m$. Consequently, across arbitrarily interleaved Liouvillian towers:
+\begin{gather*}
+W_{n+1} \notin \Lcal(W_1,\dots,W_n), \qquad
+\sroot_{n+2} \notin \Lcal(W_1,\dots,W_n), \\
+\trdeg_{\Lcal}\Lcal(W_1,\dots,W_n) = n \qquad (\forall\, n \ge 1),
+\end{gather*}
+with identical transfer to the $p$-adic meromorphic differential field $\Mcal_p(D_p)$ for every prime $p$. As consequences we prove:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item Exact autonomous differential order $\trdeg_{\C}\C\langle N_n\rangle = n+1$ and direct compositional Ritt-chain exclusion $N_n, W_n \notin \Cfrak_{n-1}$ for all $n \ge 1$ (independent of Ritt's 1925 theorem \cite{ritt1925}), alongside $N_n \notin \Cfrak$ (Rosenlicht-free modulo \cite{ritt1925});
+  \item Ax-free universal non-integrability persistence ($\int a \notin \Ecal \implies \int a \notin \Ecal(W_1,\dots,W_m)$ for all $m \ge 1$) and the all-order iterated-integral dichotomy: $I_r[W_1] \in \Q(x,W_1)$ for all $r \ge 1$, whereas $I_r[W_n] \notin \Ecal(W_1,\dots,W_m) \cup \Lcal(W_1,\dots,W_{n-1})$ for all $n \ge 2$ and $I_r[\sroot_{n+1}] \notin \Ecal(W_1,\dots,W_m)$ for all $n \ge 1$;
+  \item A five-line monodromy proof that $W_1$, the Sophomore's Dream spectral density $\rho_W$, its Borel transform, and $\sigma_{\mathrm{SD}}$ are not D-finite.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Main Theorem B (Hopf Call-Forest Depth-Grading and All-$m$ Galidakis Parameter Rigidity; Section~\ref{sec:galidakis}, Theorems~\ref{thm:call-forest-bijection}, \ref{thm:hopf-lie-integration}, and \ref{thm:all-m-galidakis-rigidity}).} \ep{PROVED (unconditional)}
+The exponential generating coefficients $c_{m,n} = n![x^n]W_m(x)$ count parity-signed depth-$m$ labeled $n$-rooted call forests $\Fcal_m(n)$, while $a_{m,n} = n![t^n]N_m(t)$ count labeled rooted trees on $[n]$ of height $\le m$. The abelian symmetry generators act explicitly by $V_m(y) = y/R_m$ and $V_j(y) = -(y/R_m)\prod_{r=j}^{m-1} N_r(y)$ ($1 \le j \le m-1$), act on the depth-stratified Hopf algebra $\Hcal_{\mathrm{CF}}^{(m)}$ of call forests as exact depth-occupancy grading derivations ($V_m = \Nhat_{\mathrm{tot}}$, $V_{m-r} = \Nhat_r$), and integrate globally to the entire Galidakis hyper-Lambert moduli space:
+\[
+\exp\!\left(\sum_{j=1}^m c_j V_j\right) W_m(x)
+\;=\; HW_{(e^{c_{m-1}},\dots,e^{c_1},1)}(e^{c_m} x).
+\]
+Upgrading our Ax-free descent engine to equal depth $k = m \ge 2$ yields unconditional all-$m$ parameter rigidity: for every $m \ge 2$ and $\balpha = (\alpha_1,\dots,\alpha_m) \in (\C^\times)^m$,
+\[
+HW_{(\alpha_1,\dots,\alpha_m)}(x) \in \Lcal(W_1,\dots,W_m)
+\quad\Longleftrightarrow\quad
+\alpha_1 = \alpha_2 = \cdots = \alpha_m,
+\]
+with uncountable algebraic independence of the $(m-1)$-parameter projective shape family $\{HW_{(\rho_1,\dots,\rho_{m-1},1)}\}$ over $\Lcal(W_1,\dots,W_{m-1})$ (and verbatim in $\Mcal_p(D_p)$).
+
+\medskip
+\noindent\textbf{Main Theorem C (Natural-Boundary Collapse Resolution $R_m \to 1$ and Exact $p$-Adic Valuation Laws; Section~\ref{sec:collapse}, Theorems~\ref{thm:limit-Rm-one}, \ref{thm:padic-convergence}, and \ref{thm:paradox-resolution}).} \ep{PROVED (unconditional)}
+As $m \to \infty$, the rigid infinite non-Liouvillian hierarchy $\{W_m\}$ collapses uniformly on compact subsets of $\Dbb = \{|x|<1\}$ (Archimedean) and on closed subdisks of $D_p = \{|x|_p < p^{-1/(p-1)}\}$ ($p$-adic, all primes $p \ge 2$) onto the elementary function $W_\infty(x) = x e^{-x}$ (inverse of the self-referential Cayley fixed point $N_\infty(t) = -W_1(-t)$). On $[0,\infty)$, $W_m(x)$ undergoes a $C^1$ phase transition to the piecewise limit $xe^{-x}$ ($0 \le x \le 1$) and $e^{-1}$ ($x \ge 1$), forcing an Archimedean natural-boundary radius jump:
+\[
+\lim_{m\to\infty} R_m = 1 < \infty = R(W_\infty),
+\]
+whereas in $\Cp$ there is no radius jump ($R_p(W_m) = p^{-1/(p-1)} = R_p(x\exp_p(-x))$) and exact ultrametric laws hold for every prime $p \ge 2$ and every $x \in D_p$:
+\begin{align*}
+\bigl|W_m(x) - x\exp_p(-x)\bigr|_p &= |x|_p^{m+2}, \\
+\left|\frac{V_{m-k}(W_m(x))}{V_m(W_m(x))} + x^k\right|_p &= |x|_p^{m+1} \qquad (1 \le k \le m-1).
+\end{align*}
+This resolves the apparent collapse paradox: bottom derivations decay exponentially ($|V_j(W_m)| = O(|x|^{m-j+1}) \to 0$) while all top derivations collapse onto rank-$1$ multiples $-x^k V_m$ of the elementary Euler dilation $x \frac{d}{dx}$ (even though $|\det(M_m)|_p = |x|_p^{-1}$ remains constant \ep{NULL}).
+
+\medskip
+\noindent\textbf{Main Theorem D (Breaking Below Koebe's $4$: Unconditional Pen-and-Paper $M_\Phi < 2.87 < 3 < \pi < 4$, Certified Enclosure $M_\Phi \in [1.655593, 2.00]$, and Exact $1 - R_m$ Asymptotics; Section~\ref{sec:siegel}, Theorems~\ref{thm:koebe-bound}, \ref{thm:unconditional-Rm-law}, \ref{thm:bieberbach-gronwall}, \ref{thm:pen-and-paper-bounds}, and \ref{thm:certified-enclosure}).} \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}
+Identifying the universal scaling function $\Phi(x e^{-x}) = -x \psi_x(0)$ with the Konigs linearizing coordinate of $f_{xe^{-x}}(z) = x e^{z-x}$, a ten-line application of Koebe's Growth Theorem gives $|\Phi(xe^{-x})| \le |x|^2(1+|x|)^2 < 4$, proving $M_\Phi := \sup_{|x|<1}|\Phi(xe^{-x})| \le 4 < \infty$ unconditionally and upgrading the natural-boundary asymptotic law to 100\% unconditional status:
+\[
+-\ln R_m = \frac{\ln m + 1 + \ln M_\Phi}{m} + o\!\left(\frac{1}{m}\right),
+\]
+beating the parabolic $x = +1$ regime ($\sin\omega_1 = \omega_1$, $1 - |x_{\mathrm{par}}^{(m)}| \sim 3.790565/m$) by an unbounded factor of $\ln m$. Introducing the Cayley--hyperbolic Bieberbach--Eilenberg transform $G_x(\zeta) = \tanh((\phi_x(R_{\max}\zeta)-x)/4)$ and a self-contained Gronwall area hierarchy breaks strictly below Koebe's $4$ by pure pen-and-paper arguments:
+\begin{gather*}
+M_\Phi \le 3.242957 \text{ ($N=2$ Area)}, \\
+M_\Phi \le 4\phi^{-1/2} = 3.144606 < 3.15 < 4 \text{ ($N=2$ AN)},
+\end{gather*}
+and at $N = 3$ (with first exterior term $\beta_1$),
+\[
+M_\Phi \le 2.869806 < 2.87 < 3 < \pi < 4,
+\]
+certified algebraically in Lean~4 (\lean{gronwall\_N3\_cubic\_D287\_sos} and \lean{gronwall\_N3\_unconditional\_below\_287}) via an explicit Positivstellensatz sum-of-squares decomposition. Finally, pure outward-rounded \code{mpmath.iv} complex Taylor-model verification across $855$ boxes covering $[0,\pi]$ paired with an $r = 0.999$ complex-ball lower bound certifies
+\[
+M_\Phi \in [1.655593,\, 2.00], \qquad
+C_\Phi := 1 + \ln M_\Phi \in [1.5042,\, 1.6931],
+\]
+slashing the constant-term uncertainty in $-\ln R_m$ by $78.6\%$, consistent with the golden-mean Siegel disk $\theta_*/\pi = 3 - \sqrt{5}$ ($p = \phi^2$, $R_{\mathrm{Siegel}} \approx 1.6893$).
+
+\medskip
+\noindent\textbf{Main Theorem E (Depth-$1$ and Depth-$2$ Spectral Densities, Unipotent Abel--Gould Lax Flows, and Meta-Newton Fixed Points; Section~\ref{sec:spectral}, Theorems~\ref{thm:depth1-spectral}, \ref{thm:abel-gould-lax}, \ref{thm:depth2-spectral}, and \ref{thm:meta-newton-schroder}).} \ep{PROVED (unconditional)} + \ep{NULL} + \ep{NUMERICAL}
+We unify four appearances of $e^{-1}$ via the single critical value $\Lambda(1) = e^{-1}$ of $\Lambda(w) = w e^{-w}$, prove the exact depth-$1$ Lambert-branch spectral density $\rho_W(s) = (1+W_0(-s))^{-1} - (1+W_{-1}(-s))^{-1}$ for Sophomore's Dream $\sigma_{\mathrm{SD}}(\lambda) = 1 + \lambda\int_0^{e^{-1}} e^{\lambda s}\rho_W(s)\,ds$ (certified to $2.10 \times 10^{-140}$), and derive exact all-$d$ unipotent Borel Lax generators $K_d^{(1)}, \widetilde{K}_d^{(1)}$ and $K_d^{(2)}, \widetilde{K}_d^{(2)}$ for the depth-$1$ and depth-$2$ Abel--Gould Sheffer flows. At depth $2$, we prove the real-axis diffeomorphism obstruction $R_2(t) > \frac{3}{4}$ on $\R$ \ep{NULL}, establish the single-branch real Laplace density $\rho_{\mathrm{real}}^{(2)}$ with cross-depth moment $\mu_1^{(2)} = \int_0^1 x^x\,dx = J_{\mathrm{SD}}$, and establish the exact $t$-plane pullback contour and $2$-pair conjugate-branch complex spectral density $\rho_{W_2}$ for the Borel dual $B_2(\lambda)$. Finally, we classify the complete non-trivial fixed-point manifold of the Meta-Newton operator $\Nop[g] = z - g/g'$ as $g_c(z) = -z/W(cz)$ ($c \in \C^\times$), compute its exact Fr\'echet spectrum on $w = W(cz)$, and prove term-by-term equivalence of infinite-order Schr\"oder iteration with Lagrange--B\"urmann inversion for $W_1$ and $W_2$.
+
+\medskip
+\noindent\textbf{Main Theorem F (Machine-Verified Lean~4 Certificate and Open Frontier; Section~\ref{sec:lean}, Theorem~\ref{thm:lean-certificate}).} \ep{PROVED (computer-assisted)}
+Every core algebraic, combinatorial, Positivstellensatz, and dynamical identity underlying Main Theorems A--E is formally verified in Lean~4 with zero \code{sorry} and zero custom axioms across six modules (\code{Paper22\-Open\-Needles5D}, \code{Paper23\-Abelian\-LawvereWn5D}, \code{Paper24\-Mine\-Eisenstein\-Cyclotomic5D}, \code{Paper25\-Orbifolds\-Siegel\-Needles5D}, \code{Paper33\-Schlafli\-Siegel\-MPhi\-BeyondS25D}, and \code{Paper34\-MetaNewton\-Taylor\-Collapse5D}), accompanied by independent \code{SymPy}/\code{mpmath} verification suites.
+
+\begin{table}[ht]
+\centering
+\caption{Master provenance ledger and originality demarcation of Paper~22.}
+\label{tab:intro-ledger}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.05cm}p{2.55cm}p{4.75cm}p{2.45cm}@{}}
+\toprule
+Result & Prior Art \ep{CITED} & New in Paper~22 & Epistemic Tag \\
+\midrule
+$W_1 \notin \Lcal$ & Rosenlicht \cite{rosenlicht1969}; BCDJ \cite{bronstein-corless-davenport-jeffrey2008} & $W_{n+1} \notin \Lcal(W_1,\dots,W_n)$ ($\forall n \ge 1$), Ax/Ros.-free & \ep{PROVED (uncond.)} \\
+Ritt chains $\Cfrak_r$ & Ritt \cite{ritt1925} ($\Cfrak$) & $N_n, W_n \notin \Cfrak_{n-1}$ ($\forall n \ge 1$), direct ADE order & \ep{PROVED (uncond.)} \\
+$\int W_1 \in \Ecal(W_1)$ & Classical; \cite{bronstein-corless-davenport-jeffrey2008} & $I_r[W_1] \in \Q(x,W_1)$ vs.\ $I_r[W_n] \notin \Ecal(W_1..W_m)$ & \ep{PROVED (uncond.)} \\
+$W_1$ non-D-finite & Folklore & 5-line monodromy proof for $W_1, \rho_W, \sigma_{\mathrm{SD}}$ & \ep{PROVED (uncond.)} \\
+Galidakis $HW_{\balpha}$ & Galidakis \cite{galidakis2004,galidakis2007,galidakis-papadoperakis2019} & $\exp(\sum c_j V_j)W_m = HW_{\balpha}$; all-$m$ rigidity & \ep{PROVED (uncond.)} \\
+$p$-adic $W_1$ & Mez\H{o} \cite{mezo2018} ($n=1$) & All-$m$ $|W_m - x\exp_p(-x)|_p = |x|_p^{m+2}$ \& $\Mcal_p(D_p)$ & \ep{PROVED (uncond.)} \\
+$R_m \to 1$ \& $M_\Phi$ & Shell--Thron \cite{shell1962,thron1957} & $\lim R_m = 1$; $M_\Phi < 2.87$ (Lean); $[1.6556,2.00]$ & \ep{PROVED (un./comp.)} \\
+Lax / Meta-Newt. & Abel \cite{abel1826}; Schr\"oder \cite{schroder1870} & Depth-2 Lax $K_d^{(2)}, \rho_{W_2}$; $\Nop[g_c] = g_c$ & \ep{PROVED (uncond.)} \\
+\bottomrule
+\end{tabular}
+\end{table}

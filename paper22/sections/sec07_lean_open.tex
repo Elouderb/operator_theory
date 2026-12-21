@@ -1,0 +1,106 @@
+% ==============================================================================
+% Section 7: Lean 4 Machine-Verification Appendix and Open Problems
+% ==============================================================================
+
+\section{Lean~4 Machine-Verification Appendix and Open Problems}\label{sec:lean}
+
+This concluding section records the exact Lean~4 formalization map and Python verification ledger backing Main Theorems~A--E, consolidates every sharp \ep{NULL} obstruction proved in this manuscript, and isolates the genuine \ep{OPEN} frontier.
+
+\subsection{Lean~4 machine-verification certificate}\label{subsec:lean-map}
+
+\begin{theorem}[Machine-checked Lean~4 formalization certificate; \ep{PROVED (computer-assisted)}]\label{thm:lean-certificate}
+All core algebraic, combinatorial, Positivstellensatz, and dynamical theorems of Sections~\ref{sec:liouvillian}--\ref{sec:spectral} have been formally verified in Lean~4 / Mathlib with zero \code{sorry} placeholders, zero custom axioms, and zero warnings across the six companion modules summarized in Table~\ref{tab:lean-map} (597 total public theorems/lemmas across the six modules, with the Paper~22 capstone subset listed verbatim).
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Verbatim Lean~4 public theorem map for Paper~22 (all modules: $0$ \code{sorry}, $0$ custom axioms).}
+\label{tab:lean-map}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.1cm}p{2.7cm}p{7.1cm}@{}}
+\toprule
+Paper~22 Result & Lean~4 Module & Verbatim Verified Lean~4 Theorem Identifiers \\
+\midrule
+Sec.~\ref{sec:liouvillian}: Commuting Lie algebra, Ritt ADE, $I_{1,2,3}[W_1]$ &
+\code{Paper22Open\-Needles5D} (86 thms) &
+\lean{R\_poly\_expansions}, \lean{etaMatrix2\_det}, \lean{etaMatrix3\_det}, \lean{etaMatrix2\_mul\_dual2}, \lean{etaMatrix3\_mul\_dual3}, \lean{lie\_bracket\_V1\_V2\_m2\_eq\_zero}, \lean{lie\_bracket\_V1\_V2\_m3\_eq\_zero}, \lean{lie\_bracket\_D\_V1\_m3\_eq\_zero}, \lean{lie\_bracket\_D\_V2\_m3\_eq\_zero}, \lean{galidakisMatrix2\_det}, \lean{N1\_minimal\_autonomous\_ADE}, \lean{N1\_jacobian\_det}, \lean{hasDerivAt\_I1W1}, \lean{hasDerivAt\_I2W1}, \lean{hasDerivAt\_I3W1}, \lean{I123\_pullback\_eq\_and\_zero} \\
+\addlinespace[3pt]
+Sec.~\ref{sec:galidakis}--\ref{sec:collapse} \&~\ref{sec:spectral}: Call forests, Hopf $V_j$, collapse, depth-1 Lax &
+\code{Paper23Abelian\-LawvereWn5D} (86 thms) &
+\lean{callForestCoeff\_m1}, \lean{callForestCoeff\_m2}, \lean{callForestCoeff\_dvd\_universal}, \lean{callForest\_and\_tree\_stabilize\_universal}, \lean{callForestCoeff\_table\_m1\_to\_m4}, \lean{callForestCoeff\_first\_defect\_m1\_to\_m4}, \lean{callForestCoeff\_second\_defect\_m1\_to\_m3}, \lean{null\_nn1\_nondivisibility\_all\_m\_ge\_2}, \lean{abelian\_derivations\_m2\_duality}, \lean{abelian\_derivations\_m3\_duality}, \lean{abelian\_derivations\_m2\_closed\_form}, \lean{forward\_inverse\_duality\_iff}, \lean{Ninf\_Winf\_duality}, \lean{Winf\_phase\_transition\_c1\_matching}, \lean{top\_layer\_collapse\_ratio}, \lean{padic\_top\_layer\_valuation\_dominance}, \lean{Lambda\_at\_one}, \lean{Lambda\_le\_exp\_neg\_one}, \lean{shell\_thron\_real\_endpoints}, \lean{abel\_gould\_binomial\_0\_to\_4}, \lean{abel\_tree\_burgers\_pde}, \lean{abel\_borel\_lax\_d3}, \lean{abel\_borel\_lax\_d4} \\
+\addlinespace[3pt]
+Sec.~\ref{sec:galidakis} \&~\ref{sec:spectral}: $m=3$ Galidakis, depth-2 Lax, $R_2 > 3/4$ \ep{NULL} &
+\code{Paper24Mine\-Eisenstein\-Cyclotomic5D} (86 thms) &
+\lean{callForestC2\_divisibility}, \lean{callForestC2\_lucas\_fermat\_congruences}, \lean{galidakisM3\_det}, \lean{galidakisM3\_mul\_V3}, \lean{galidakis\_forward\_scaling}, \lean{depth2Sheffer\_explicit}, \lean{depth2Sheffer\_zero\_and\_callForest\_match}, \lean{depth2Sheffer\_binomial\_0\_to\_4}, \lean{depth2Lax\_det\_and\_inv}, \lean{depth2LaxM3\_borel\_flow\_and\_generator}, \lean{depth2LaxM4\_borel\_flow\_and\_generator}, \lean{R2Real\_ge\_three\_fourths}, \lean{R2Real\_pos}, \lean{N2Real\_strictMono}, \lean{R2Real\_hasDerivAt\_and\_minimizer} \\
+\addlinespace[3pt]
+Sec.~\ref{sec:liouvillian} \&~\ref{sec:siegel}: $W_1$ monodromy, Koebe $M_\Phi \le 4$, parabolic jets &
+\code{Paper25Orbifolds\-SiegelNeedles5D} (95 thms) &
+\lean{galidakis\_free\_gm\_action}, \lean{sigmaBranch\_sq}, \lean{sigmaZero\_core}, \lean{w1Comm\_is\_three\_cycle}, \lean{w1\_monodromy\_nonabelian}, \lean{rhoWMoment\_and\_P\_Leg\_evals}, \lean{koebe\_real\_bound}, \lean{koebe\_complex\_bound}, \lean{koebe\_Rmax\_implies\_MPhi\_lt\_4}, \lean{koebe\_remainder\_constant\_10}, \lean{noshiro\_warschawski\_infimum}, \lean{fPosE\_taylor\_jets\_at\_zero}, \lean{gNegE\_taylor\_jets\_at\_zero}, \lean{golden\_siegel\_angle\_identity} \\
+\addlinespace[3pt]
+Sec.~\ref{sec:siegel}: Gronwall area, $M_\Phi < 2.87$ SOS, $C_\Phi$ corridor &
+\code{Paper33Schlafli\-SiegelMPhi\-BeyondS25D} (126 thms) &
+\lean{cayley\_hyperbolic\_disjoint}, \lean{bieberbach\_eilenberg\_coeffs\_exact}, \lean{gronwall\_N2\_area\_below\_3243}, \lean{aharonov\_nehari\_N2\_golden\_bound}, \lean{mod\_sq\_P2\_P3\_beta1\_on\_circle}, \lean{gronwall\_N3\_cubic\_cleared}, \lean{gronwall\_N3\_cubic\_D287\_sos}, \lean{gronwall\_N3\_cubic\_D287\_pos}, \lean{gronwall\_N3\_unconditional\_below\_287}, \lean{capstoneA\_CPhi\_from\_287}, \lean{capstoneA\_CPhi\_from\_2}, \lean{capstoneA\_CPhi\_lower\_corridor}, \lean{golden\_star\_rotation\_identities} \\
+\addlinespace[3pt]
+Sec.~\ref{sec:spectral}: Meta-Newton $g_c$, Fr\'echet spectrum, Householder &
+\code{Paper34MetaNewton\-TaylorCollapse5D} (118 thms) &
+\lean{metaNewtonStep\_fixed\_iff}, \lean{metaNewtonStep\_scale\_invariance}, \lean{metaNewton\_lambertW\_deriv}, \lean{metaNewton\_lambertW\_fixed}, \lean{metaNewton\_lambertW\_pos\_branch\_one\_step}, \lean{metaNewton\_frechet\_formula}, \lean{metaNewton\_frechet\_lambertW\_collapse}, \lean{metaNewton\_frechet\_eigenfunction}, \lean{metaNewton\_frechet\_poly\_envelope}, \lean{householder\_order2\_and\_order3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All symbolic and numerical certifications reported in this paper are reproducible via six self-contained Python verification scripts (100\% passing, zero failures):
+\begin{itemize}[leftmargin=2em]
+  \item \code{verify\_liouvillian\_wn\_tower\_closure\_5d.py} (`4/4` PASS): commuting symmetries, Ritt ADEs for $N_1\dots N_4$, $I_{1,2,3}[W_1]$, $155$-dps iterated integrals;
+  \item \code{verify\_wn\_abelian\_recursion\_trees\_padic\_5d.py} (`14/14` PASS): call forests $m = 1..5$, universal $\Psi(x)$, $145$-dps $R_1\dots R_5$, global Lie flow, mod-$p^{60}$ $p$-adic collapse;
+  \item \code{verify\_higher\_depth\_wn\_spectral\_lax\_rigidity\_5d.py} (`28/28` PASS): $m=3$ Galidakis algebra, depth-$2$ Lax $d = 2..8$, $140$-dps pullback $B_2(\lambda)$, $33$-dps $\rho_{W_2}$, $55$-dps $R_1\dots R_{25}$, $m=200$ and $m=800$ asymptotics;
+  \item \code{verify\_lawvere\_borel\_lagrange\_duality\_5d.py} (`12/12` PASS): $140$-dps $\rho_W(s)$, Mellin--Barnes, depth-$1$ Abel--Gould Lax $d = 2..7$;
+  \item \code{verify\_cyclotomic\_allk\_and\_mphi\_needles\_5d.py} (`12/12` PASS): $60$-dps inverse K\"onigs identity, Koebe bound, parabolic $x = \pm 1$ laws, golden-mean $N = 2585$ Siegel disk;
+  \item \code{verify\_irrational\_p\_nct\_siegel\_mphi\_5d.py} (`11/11` PASS) and \code{verify\_meta\_newton\_halley\_hensel\_wn\_5d.py} (`15/15` PASS): Sturm/SOS $N = 2, 3$ bounds, $855$-box \code{mpmath.iv} enclosure $[1.655593, 2.00]$, $166$-dps Meta-Newton and Schr\"oder $W_1, W_2$ inversion.
+\end{itemize}
+
+\subsection{Consolidated \ep{NULL} obstructions and \ep{OPEN} frontier}\label{subsec:null-open}
+
+For completeness, Table~\ref{tab:null-ledger} collects the eight sharp \ep{NULL} obstructions established in this paper, followed by five crisp \ep{OPEN} problems cleanly isolated by our results.
+
+\begin{table}[ht]
+\centering
+\caption{Consolidated ledger of proved \ep{NULL} obstructions in Paper~22.}
+\label{tab:null-ledger}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}clp{8.6cm}@{}}
+\toprule
+\# & Location & Sharp \ep{NULL} Obstruction \\
+\midrule
+1 & Thm.~\ref{thm:all-order-dichotomy}(1) & Universal non-integrability persistence fails for $\Lcal(W_1)$ on elementary integrands $a \in \Ecal$ because $\int a\,dx \in \Lcal \subset \Lcal(W_1)$ trivially. \\
+2 & Thm.~\ref{thm:non-dfinite} & None of $W_1(z)$, $\rho_W(s)$, $\Bcal_0[\sigma_{\mathrm{SD}}](t)$, or $\sigma_{\mathrm{SD}}(\lambda)$ is D-finite (infinite-dimensional monodromy span). \\
+3 & Thm.~\ref{thm:stabilization-scaling}(4) & $n^{n-1} \nmid c_{m,n}$ for every $m \ge 2$ (fails already at $n=3$: $c_{m,3}=3$); only $n \mid c_{m,n}$ holds universally. \\
+4 & Thm.~\ref{thm:paradox-resolution}(3) & $|\det(M_m)|_p = |x|_p^{-1}$ stays constant for all $m \ge 1$ in $\Cp$; determinant vanishing is \emph{not} the collapse mechanism. \\
+5 & Thm.~\ref{thm:depth2-spectral}(1) & $R_2(t) > \frac{3}{4} > 0$ for all $t \in \R$: no bounded real two-branch folding density exists for $W_2$. \\
+6 & Thm.~\ref{thm:depth2-spectral}(2) & $I_{\mathrm{SD}}^{(2)}(1) = \int_0^1 x^{-x^x}\,dx = +\infty$ diverges (abscissa $\re\lambda = 1$, unlike $\int_0^1 x^{-x}\,dx < \infty$). \\
+7 & Thm.~\ref{thm:depth2-spectral}(3) & Primary branch cut $\Gamma_\pm^{(1)}$ alone misses $c_{2,2}/2! = -1$ by $0.025795\ldots$; both pairs $z_{2,1}, z_{2,2}$ are required. \\
+8 & Thm.~\ref{thm:meta-newton-schroder}(2) & Meta-Newton $\Nop$ is linearly unstable around $g_c(z) = -z/W(cz)$ on $e^w\C[w]$ (unbounded eigenvalues $-k$). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{openproblem}[Analytic global maximality and exact value of $M_\Phi$; \ep{OPEN}]\label{op:golden-maximality}
+While Theorem~\ref{thm:certified-enclosure} certifies $M_\Phi \in [1.655593, 2.00]$ (and $\le 1.95$ in deep verification) and shows numerically that the golden-mean Siegel disk $\alpha_* = 1/\phi^2$ ($\theta_*/\pi = 3 - \sqrt{5}$) dominates all tested competitors with $R_{\mathrm{Siegel}}(1/\phi^2) \approx 1.689321$, proving analytically that $M_\Phi = R_{\mathrm{Siegel}}(1/\phi^2)$ is the unique global maximizer on $\partial\Dbb$ remains open.
+\end{openproblem}
+
+\begin{openproblem}[Computer-free proof of $M_\Phi \le 2$; \ep{OPEN}]\label{op:computer-free-2}
+Theorem~\ref{thm:pen-and-paper-bounds} breaks strictly below $3$ by a pure pen-and-paper Positivstellensatz proof ($M_\Phi \le 2.869806 < 2.87$), whereas Theorem~\ref{thm:certified-enclosure} certifies $M_\Phi \le 2.00$ via $855$ \code{mpmath.iv} Taylor-model boxes. Finding a short computer-free proof of $M_\Phi \le 2$ (e.g.\ via stronger Grunsky or Loewner inequalities for $2\pi i\Z$-disjoint univalent maps) remains open.
+\end{openproblem}
+
+\begin{openproblem}[Step-by-step strict monotonicity $R_m < R_{m+1}$ for all $m \ge 1$; \ep{OPEN}]\label{op:strict-monotonicity}
+Theorem~\ref{thm:unconditional-Rm-law} proves $\lim_{m\to\infty} R_m = 1$ and macro-monotonicity $R_m < R_n$ for $n \ge m + Cm/(\ln m)^2$, and Table~\ref{tab:Rm-certified} certifies $R_1 < R_2 < \dots < R_{25} < 1$. Proving step-by-step strict monotonicity $R_m < R_{m+1}$ for all $m \ge 1$ requires controlling discrete angular sampling jitter below $o(\ln m/m)$ and remains open.
+\end{openproblem}
+
+\begin{openproblem}[Unconditional numeric transcendence of $W_2(\alpha)$; \ep{OPEN}]\label{op:numeric-W2}
+Under Schanuel's Conjecture, $W_n(\alpha)$ is transcendental for every $n \ge 1$ and $\alpha \in \Qbar^\times$ (extending Chow's theorem \cite{chow1999} for $\Omega = W_1(1)$). Proving unconditionally that $W_2(\alpha) \notin \Qbar$ for all $\alpha \in \Qbar^\times$ implies $e^e = N_2(1) \notin \Qbar$ and remains famously open.
+\end{openproblem}
+
+\begin{openproblem}[Purely compositional Ritt-side proof of $N_n \notin \Cfrak$ and principal-sheet completeness of $W_2$; \ep{OPEN}]\label{op:ritt-and-W2-sheet}
+Two methodological problems remain open: (i) proving $N_n \notin \Cfrak_r$ for arbitrary length $r \ge n$ purely inside the compositional Ritt-chain framework without invoking Ritt's 1925 reduction \cite{ritt1925} to $W_n \notin \Ecal$; and (ii) proving analytically (beyond our $33$-dps spectral certification \eqref{eq:rhoW2-sum}) that the principal sheet of $W_2$ carries no finite branch points beyond $\{z_{2,1}, \overline{z_{2,1}}, z_{2,2}, \overline{z_{2,2}}\}$.
+\end{openproblem}

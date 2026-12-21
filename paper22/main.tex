@@ -1,0 +1,156 @@
+% !TEX program = pdflatex
+% !TEX encoding = ASCII
+%
+% Paper 22 (Tier-1 Capstone A):
+% Unconditional Liouvillian Closure, Hopf Call-Forest Grading,
+% and Certified Siegel-Disk Bounds for the Iterated Lambert-W Hierarchy
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; strictly 7-bit ASCII) ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Dbb}{\mathbb{D}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Tbb}{\mathbb{T}}
+
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Ncal}{\mathcal{N}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Qcal}{\mathcal{Q}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Ucal}{\mathcal{U}}
+\newcommand{\Vcal}{\mathcal{V}}
+\newcommand{\Wcal}{\mathcal{W}}
+
+\newcommand{\afrak}{\mathfrak{a}}
+\newcommand{\Cfrak}{\mathfrak{C}}
+
+\newcommand{\ba}{\mathbf{a}}
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\bc}{\mathbf{c}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\balpha}{\boldsymbol{\alpha}}
+\newcommand{\bbeta}{\boldsymbol{\beta}}
+\newcommand{\bgamma}{\boldsymbol{\gamma}}
+\newcommand{\blambda}{\boldsymbol{\lambda}}
+\newcommand{\bmu}{\boldsymbol{\mu}}
+\newcommand{\bnu}{\boldsymbol{\nu}}
+\newcommand{\brho}{\boldsymbol{\rho}}
+\newcommand{\bsigma}{\boldsymbol{\sigma}}
+
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\sroot}{\operatorname{sroot}}
+\newcommand{\Ei}{\operatorname{Ei}}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\erfi}{\operatorname{erfi}}
+\newcommand{\Nop}{\mathcal{N}}
+\newcommand{\Hop}{\mathcal{H}}
+\newcommand{\Nhat}{\widehat{N}}
+
+\DeclareRobustCommand{\code}[1]{\textnormal{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\DeclareRobustCommand{\lean}[1]{\textnormal{\ttfamily\footnotesize\def\_{\textunderscore\allowbreak}\def\.{.\allowbreak}#1}}
+\newcommand{\ep}[1]{\textup{[#1]}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\emergencystretch=2.5em
+
+\begin{document}
+
+\title[Iterated Lambert-$W$: Liouvillian closure, Hopf forests, and Siegel bounds]{Unconditional Liouvillian Closure, Hopf Call-Forest Grading, and Certified Siegel-Disk Bounds for the Iterated Lambert-$W$ Hierarchy}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+\subjclass[2020]{Primary 12H05, 33E30, 30C55, 37F50; Secondary 05A15, 11S80, 16T05, 30B10, 30D05, 68V20}
+\keywords{Iterated Lambert W function, super-roots, Galidakis hyper-Lambert functions, Liouvillian extensions, differential algebra, Ritt elementary chains, commuting derivations, Hopf algebra of call forests, p-adic analytic functions, Shell--Thron domain, Konigs linearization, Siegel disks, Bieberbach--Eilenberg functions, Gronwall area theorem, Sophomore's Dream, Abel--Gould Lax flows, Meta-Newton fixed points, Lean 4 formalization}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/sec00_intro}
+\input{sections/sec01_preliminaries}
+\input{sections/sec02_liouvillian_closure}
+\input{sections/sec03_galidakis_hopf}
+\input{sections/sec04_collapse_padic}
+\input{sections/sec05_siegel_mphi}
+\input{sections/sec06_spectral_lax_metanewton}
+\input{sections/sec07_lean_open}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

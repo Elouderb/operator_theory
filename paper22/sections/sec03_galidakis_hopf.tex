@@ -1,0 +1,207 @@
+% ==============================================================================
+% Section 3: Hopf Call-Forest Grading and All-m Galidakis Rigidity
+% ==============================================================================
+
+\section{Hopf Call-Forest Depth-Grading and All-\texorpdfstring{$m$}{m} Galidakis Rigidity}\label{sec:galidakis}
+
+We now connect the abelian Lie algebra $\afrak_m = \spann\{V_1,\dots,V_m\}$ of Lemma~\ref{lem:commuting-lie} to the exact combinatorics of the Taylor series of $W_m$ and $N_m$, prove that $\exp(\afrak_m)$ acts on $W_m$ by generating the entire Galidakis hyper-Lambert moduli space $HW_{\balpha}$, and establish unconditional all-$m$ ($m \ge 2$) Galidakis parameter rigidity.
+
+\subsection{Exact call-forest combinatorics, stabilization laws, and universal scaling}\label{subsec:call-forests}
+
+Write the exponential generating functions around the origin as
+\begin{equation}\label{eq:egf-def}
+  W_m(x) \;=\; \sum_{n=1}^\infty c_{m,n}\,\frac{x^n}{n!}, \qquad
+  N_m(t) \;=\; \sum_{n=1}^\infty a_{m,n}\,\frac{t^n}{n!},
+\end{equation}
+with the standard convention $0^0 := 1$ and $0^r := 0$ for integers $r \ge 1$.
+
+\begin{definition}[Depth-$m$ labeled $n$-rooted call forests $\Fcal_m(n)$]\label{def:call-forests}
+For integers $m, n \ge 1$, let $\Fcal_m(n)$ be the set of all directed labeled forests $F$ on $R \sqcup V$, where $R := \{r_1,\dots,r_n\}$ is an ordered set of $n$ root slots (depth~$0$) and $V := \{1,\dots,n-1\}$ is a set of $n-1$ labeled call nodes, such that every $v \in V$ has a unique parent $\pi(v) \in R \sqcup V$ directed toward $R$ with no cycles, and every $v \in V$ has depth $\operatorname{depth}(v) \in \{1,\dots,m\}$. For $1 \le r \le m$, write $k_r(F) := |\{v \in V : \operatorname{depth}(v) = r\}|$ for the \emph{depth-$r$ occupancy} ($\sum_{r=1}^m k_r(F) = n-1$). Put $\Fcal_\infty(n) := \bigcup_{m \ge 1}\Fcal_m(n) = \Fcal_{n-1}(n)$.
+\end{definition}
+
+\begin{theorem}[All-$m$ call-forest bijection and Bell-polynomial identities; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:call-forest-bijection}
+For every $m \ge 1$ and every $n \ge 1$, the following exact formulas hold:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item As formal power series in $\C[z][[t]]$,
+  \begin{equation}\label{eq:exp-tower-expansion}
+    e^{z N_{m-1}(t)} \;=\; \sum_{k_1,\dots,k_m \ge 0} \frac{z^{k_1}\,k_1^{k_2}\,k_2^{k_3}\cdots k_{m-1}^{k_m}}{k_1!\,k_2!\cdots k_m!}\,t^{k_1 + \dots + k_m}.
+  \end{equation}
+  \item Both $c_{m,n}$ and $a_{m,n}$ are integers, given explicitly by
+  \begin{align}
+    c_{m,n} &= \sum_{\substack{k_1+\dots+k_m = n-1 \\ k_1,\dots,k_m \ge 0}} \binom{n-1}{k_1,\dots,k_m}(-n)^{k_1} k_1^{k_2}\cdots k_{m-1}^{k_m}
+    = \sum_{F \in \Fcal_m(n)} (-1)^{k_1(F)} \in \Z, \label{eq:cmn-forest}\\
+    a_{m,n} &= n\sum_{\substack{k_1+\dots+k_m = n-1 \\ k_1,\dots,k_m \ge 0}} \binom{n-1}{k_1,\dots,k_m} k_1^{k_2}\cdots k_{m-1}^{k_m} \notag\\
+    &= \#\{\text{labeled rooted trees on } [n]\text{ of height} \le m\}. \label{eq:amn-tree}
+  \end{align}
+  \item In terms of the partial exponential Bell polynomials $B_{r,k}$ ($a_{0,1}=1$, $a_{0,r}=0$ for $r \ge 2$),
+  \begin{align*}
+    c_{m,n} &= \sum_{k=0}^{n-1} (-n)^k B_{n-1,k}(a_{m-1,1},\dots,a_{m-1,n-k}), \\
+    a_{m,n} &= n\sum_{k=0}^{n-1} B_{n-1,k}(a_{m-1,1},\dots,a_{m-1,n-k}).
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Induct on $m$: $m=1$ is $e^{zt} = \sum_{k_1 \ge 0} z^{k_1} t^{k_1}/k_1!$. Assuming \eqref{eq:exp-tower-expansion} for $m$,
+\[
+e^{z N_m(t)} = \sum_{k_1 \ge 0} \frac{z^{k_1} t^{k_1}}{k_1!} e^{k_1 N_{m-1}(t)}
+= \sum_{k_1,\dots,k_{m+1} \ge 0} \frac{z^{k_1} k_1^{k_2}\cdots k_m^{k_{m+1}}}{k_1!\cdots k_{m+1}!}\,t^{k_1+\dots+k_{m+1}}.
+\]
+(2) By Lagrange--B\"urmann inversion \cite{lagrange1770} \ep{CITED} applied to $N_m(t) = t e^{N_{m-1}(t)}$,
+\[
+c_{m,n} = (n-1)![t^{n-1}]\bigl(t/N_m(t)\bigr)^n = (n-1)![t^{n-1}]\,e^{-n N_{m-1}(t)}.
+\]
+Setting $z = -n$ in \eqref{eq:exp-tower-expansion} yields the first equality of \eqref{eq:cmn-forest}. To build $F \in \Fcal_m(n)$ with occupancies $(k_1,\dots,k_m)$, partition $V = [n-1]$ into layers $L_1,\dots,L_m$ in $\binom{n-1}{k_1,\dots,k_m}$ ways, attach $L_1$ to $R$ in $n^{k_1}$ ways, and attach $L_r$ to $L_{r-1}$ in $k_{r-1}^{k_r}$ ways; weighting by $(-1)^{k_1(F)}$ yields the bijection \eqref{eq:cmn-forest}. Setting $z = 1$ in $a_{m,n} = n(n-1)![t^{n-1}]e^{N_{m-1}(t)}$ yields \eqref{eq:amn-tree}. Part~(3) is Fa\`a di Bruno's exponential formula applied to $\exp(z N_{m-1}(t))$.
+\end{proof}
+
+\begin{theorem}[Stabilization, closed-form defects, universal scaling $\Psi(x)$, and divisibility; \ep{PROVED (unconditional)} + \ep{NULL}]\label{thm:stabilization-scaling}
+For every $m \ge 1$, the following hold:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{Exact stabilization law:} $c_{m,n} = (-1)^{n-1} n$ and $a_{m,n} = n^{n-1}$ for all $1 \le n \le m+1$.
+  \item \emph{Exact first and second defects:}
+  \begin{equation}\label{eq:first-two-defects}
+    c_{m,m+2} = (-1)^{m+1}(m+2) + (m+2)!, \qquad
+    c_{m,m+3} = (-1)^{m+2}(m+3) - \frac{5}{2}(m+3)!.
+  \end{equation}
+  \item \emph{Universal scaling function:} Put $N_\infty(t) := -W_1(-t) = \sum_{n \ge 1} n^{n-1} t^n/n!$, $\delta_k(t) := N_\infty(t) - N_k(t) = O(t^{k+2})$, and define
+  \begin{equation}\label{eq:Phi-Psi-def}
+    \Phi(t) := \bigl(N_\infty(t) - t\bigr)\prod_{k=0}^\infty \frac{1 - e^{-\delta_k(t)}}{\delta_k(t)}, \qquad
+    \Psi(x) := (1-x)e^{-x}\,\Phi(xe^{-x}) = \sum_{r=2}^\infty \psi_r x^r.
+  \end{equation}
+  Then for every fixed $r \ge 2$ and every $m \ge \max(1, r-2)$, the normalized defect stabilizes identically:
+  \[
+    \frac{c_{m,m+r} - (-1)^{m+r-1}(m+r)}{(m+r)!} = \psi_r,
+  \]
+  with $\psi_2 = 1$, $\psi_3 = -\frac{5}{2}$, $\psi_4 = \frac{13}{6}$, $\psi_5 = -\frac{19}{24}$, $\psi_6 = \frac{1}{120}$, $\psi_7 = \frac{77}{240}$, $\psi_8 = -\frac{793}{1680}$.
+  \item \emph{Divisibility and honest \ep{NULL} boundary:} We have $n \mid c_{m,n}$ for all $m, n \ge 1$ (machine-checked in Lean~4 by \lean{callForestCoeff\_dvd\_universal}), whereas \ep{NULL} $n^{n-1} \nmid c_{m,n}$ already at $n = 3$ for every $m \ge 2$ ($c_{m,3} = 3$, Lean~4 \lean{null\_nn1\_nondivisibility\_all\_m\_ge\_2}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For $n \le m+1$, $\Fcal_m(n) = \Fcal_\infty(n)$ and $a_{m,n} = n^{n-1}$ by Cayley's formula. Substituting $u = N_\infty(t)$ ($t = u e^{-u}$, $dt = (1-u)e^{-u}\,du$) in Cauchy's integral gives
+\[
+c_{\infty,n} = (n-1)![t^{n-1}]e^{-n N_\infty(t)} = (n-1)!\,[u^{n-1}]\bigl((1-u)e^{-u}\bigr) = (-1)^{n-1} n.
+\]
+(2) Subtracting $\Fcal_m(n)$ from $\Fcal_\infty(n)$ counts forests of height $> m$ with sign $-(-1)^{k_1(F)}$. At $n = m+2$, only chains $k_1 = \dots = k_{m+1} = 1$ occur: $(m+2)(m+1)! = (m+2)!$ chains, sign $-1$, giving $+(m+2)!$. At $n = m+3$, forests of height $\ge m+1$ are either chains of height $m+2$ ($(m+3)!$, sign $-1$) or height $m+1$ with one $k_j = 2$: $k_1 = 2$ gives $(m+3)(m+3)!$ (sign $+1$); $2 \le j \le m$ gives $(m-1)(m+3)!$ (sign $-1$); $k_{m+1} = 2$ gives $\frac{1}{2}(m+3)!$ (sign $-1$). Summing yields $-\bigl(-1 + (m+3) - (m-1) - \frac{1}{2}\bigr)(m+3)! = -\frac{5}{2}(m+3)!$.
+
+(3) From $N_\infty(t) = t e^{N_\infty(t)}$ and $N_m(t) = t e^{N_{m-1}(t)}$ we get $\delta_m(t) = N_\infty(t)\delta_{m-1}(t)\frac{1-e^{-\delta_{m-1}(t)}}{\delta_{m-1}(t)}$, so iterating gives $\delta_m(t)/N_\infty(t)^m = \Phi(t) + O(t^{m+4})$. Setting $y := W_\infty(x) = xe^{-x}$ ($N_\infty(y)=x$, $1/N_\infty'(y) = (1-x)e^{-x}$) and $\Delta_m := W_m(x) - y = O(x^{m+2})$ in $N_\infty(y+\Delta_m) - N_\infty(y) = \delta_m(y+\Delta_m)$ yields $\Delta_m(x)/x^m = \Psi(x) + O(x^{m+3})$, proving stabilization for $2 \le r \le m+2$.
+
+(4) For $n \ge 2$, every nonzero term in \eqref{eq:cmn-forest} has $k_1 \ge 1$ (since $0^{k_2} = 0$ for $k_2 > 0$), so $n \mid (-n)^{k_1}$ divides every summand. At $n = 3$, $c_{m,3} = 3$ for all $m \ge 2$, while $3^2 = 9 \nmid 3$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact integer call-forest coefficients $c_{m,n}$ ($m=1..5$, $n=1..10$, Lean~4 \lean{callForestCoeff\_table\_m1\_to\_m4}).}
+\label{tab:call-forests}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $c_{1,n} = (-n)^{n-1}$ & $c_{2,n}$ & $c_{3,n}$ & $c_{4,n}$ & $c_{5,n}$ & $c_{\infty,n}$ \\
+\midrule
+$1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ \\
+$2$ & $-2$ & $-2$ & $-2$ & $-2$ & $-2$ & $-2$ \\
+$3$ & $9$ & $3$ & $3$ & $3$ & $3$ & $3$ \\
+$4$ & $-64$ & $20$ & $-4$ & $-4$ & $-4$ & $-4$ \\
+$5$ & $625$ & $-295$ & $125$ & $5$ & $5$ & $5$ \\
+$6$ & $-7\,776$ & $1\,554$ & $-1\,806$ & $714$ & $-6$ & $-6$ \\
+$7$ & $117\,649$ & $16\,177$ & $10\,927$ & $-12\,593$ & $5\,047$ & $7$ \\
+$8$ & $-2\,097\,152$ & $-523\,832$ & $-31\,928$ & $87\,352$ & $-100\,808$ & $-8$ \\
+$9$ & $43\,046\,721$ & $5\,347\,953$ & $1\,817\,433$ & $-287\,271$ & $786\,249$ & $9$ \\
+$10$ & $-1\,000\,000\,000$ & $58\,464\,710$ & $-56\,896\,570$ & $30\,230$ & $-2\,872\,810$ & $-10$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Explicit Lie-algebra action, global integration to \texorpdfstring{$HW_{\balpha}$}{HW\_alpha}, and Hopf depth-grading}\label{subsec:hopf-integration}
+
+\begin{theorem}[Explicit Lie generators, global integration to Galidakis $HW_{\balpha}$, and Hopf depth-grading; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NUMERICAL}]\label{thm:hopf-lie-integration}
+Fix $m \ge 1$ and let $V_1,\dots,V_m \in \Der_{\C(x)}(K_m)$ be the abelian symmetry generators of Lemma~\ref{lem:commuting-lie} ($\omega_i(V_j) = \delta_{ij}$ on $K_m = \C(x)(y, E_1, \dots, E_{m-1})$, $y = W_m(x)$). Then the following hold:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{Explicit closed-form action:} For every $1 \le j \le m$ and $1 \le i \le m-1$,
+  \begin{align}
+    V_m(y) &= \frac{y}{R_m} = x\,W_m'(x), \qquad
+    V_j(y) = -\frac{y}{R_m}\prod_{r=j}^{m-1} N_r(y) \quad (1 \le j \le m-1), \label{eq:Vj-y}\\
+    V_j(N_i) &= E_i R_i\,V_j(y) + \mathbf{1}_{i \ge j}\prod_{r=j}^i N_r(y), \qquad
+    V_j(E_i) = \frac{V_j(N_i) - E_i V_j(y)}{y}. \label{eq:Vj-Ni-Ei}
+  \end{align}
+  \item \emph{Global Lie-group integration $=$ Galidakis hyper-Lambert family:} For every $\bc = (c_1,\dots,c_m) \in \C^m$, the commuting flow $W_m^{(\bc)}(x) := \exp(\sum_{j=1}^m c_j V_j) W_m(x)$ satisfies
+  \begin{equation}\label{eq:lie-group-HW}
+    W_m^{(\bc)}(x) \;=\; HW_{(e^{c_{m-1}}, e^{c_{m-2}}, \dots, e^{c_1}, 1)}(e^{c_m} x)
+    \;=\; e^{c_m}\,HW_{(e^{c_{m-1}+c_m}, \dots, e^{c_1+c_m}, e^{c_m})}(x),
+  \end{equation}
+  and conversely every Galidakis function arises uniquely as
+  \begin{equation}\label{eq:HW-from-flow}
+    HW_{(\alpha_1,\dots,\alpha_m)}(x) \;=\; \frac{1}{\alpha_m}\,\exp\!\left(\sum_{r=1}^{m-1} \ln\!\left(\frac{\alpha_r}{\alpha_m}\right) V_{m-r} + (\ln \alpha_m)\,V_m\right) W_m(x).
+  \end{equation}
+  \item \emph{Hopf-algebraic depth-occupancy grading:} The Taylor series $W_m^{(\bc)}(x) = \sum_{n=1}^\infty c_{m,n}^{(\bc)} x^n/n!$ obeys
+  \begin{equation}\label{eq:weighted-forest-egf}
+    c_{m,n}^{(\bc)} \;=\; \sum_{F \in \Fcal_m(n)} (-1)^{k_1(F)}\,e^{n c_m + k_1(F) c_{m-1} + k_2(F) c_{m-2} + \dots + k_{m-1}(F) c_1}.
+  \end{equation}
+  On the graded cocommutative Hopf algebra $\Hcal_{\mathrm{CF}}^{(m)}$ of depth-stratified labeled call forests (disjoint-union product, coproduct $\Delta(F) = \sum_{F = F_1 \sqcup F_2} F_1 \otimes F_2$, additive depth gradings $k_r(F_1 \cdot F_2) = k_r(F_1) + k_r(F_2)$), $V_m = \Nhat_{\mathrm{tot}}$ (eigenvalue $n$) and $V_{m-r} = \Nhat_r$ (eigenvalue $k_r(F)$, $1 \le r \le m-1$) act as commuting Hopf-algebra grading derivations, explaining combinatorially why $[V_i, V_j] = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Put $\alpha_j := V_j(y)$. The equations $\omega_i(V_j) = \delta_{ij}$ ($1 \le i \le m-1$) give $V_j(E_i) = E_i(\delta_{ij} + V_j(N_{i-1}))$, hence $V_j(N_i) = E_i\alpha_j + N_i(\delta_{ij} + V_j(N_{i-1}))$. Induction on $i = 0,1,\dots,m-1$ immediately proves \eqref{eq:Vj-Ni-Ei} (using $1 + N_{i-1} R_{i-1} = R_i$). Substituting $i = m-1$ into $\omega_m(V_j) = \alpha_j/y + V_j(N_{m-1}) = \delta_{mj}$ gives $(R_m/y)\alpha_j + \mathbf{1}_{j \le m-1}\prod_{r=j}^{m-1} N_r = \delta_{mj}$, yielding \eqref{eq:Vj-y}.
+
+(2) Along the integral curve $(y(\bc), E_1(\bc), \dots, E_{m-1}(\bc))$ of $\partial_{c_j} = V_j$ (with $x$ fixed since $V_j(x) = 0$), $\omega_i(V_j) = \delta_{ij}$ integrates from $\bc = \mathbf{0}$ to $E_i(\bc) = e^{c_i} e^{y(\bc) E_{i-1}(\bc)}$ ($1 \le i \le m-1$) and $y(\bc) e^{y(\bc) E_{m-1}(\bc)} = e^{c_m} x$. Unrolling the nested exponential yields $G_{(e^{c_{m-1}},\dots,e^{c_1},1)}(y(\bc)) = e^{c_m} x$, proving \eqref{eq:lie-group-HW} and \eqref{eq:HW-from-flow} via \eqref{eq:galidakis-scaling} (certified at $122$ dps to $1.005 \times 10^{-122}$).
+
+(3) Applying Lagrange--B\"urmann inversion to $G_{(e^{c_{m-1}},\dots,e^{c_1},1)}(t) = e^{c_m} x$ inserts the factor $(e^{c_{m-r}})^{k_r}$ at depth $r$ ($1 \le r \le m-1$) and $e^{n c_m}$ globally into \eqref{eq:cmn-forest}, yielding \eqref{eq:weighted-forest-egf}. Differentiating at $\bc = \mathbf{0}$ identifies $V_m = \Nhat_{\mathrm{tot}}$ and $V_{m-r} = \Nhat_r$.
+\end{proof}
+
+\subsection{All-\texorpdfstring{$m$}{m} (\texorpdfstring{$m \ge 2$}{m >= 2}) Galidakis parameter rigidity and uncountable independence}\label{subsec:all-m-galidakis}
+
+We now upgrade Theorem~\ref{thm:all-n-interleaved}'s Ax-free descent engine to \emph{equal depth} $k = m \ge 2$ for arbitrary projectively distinct Galidakis parameters.
+
+\begin{theorem}[All-$m$ equal-depth distinct-shape invariance and Galidakis parameter rigidity; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:all-m-galidakis-rigidity}
+Fix any integer $m \ge 2$ and any two projectively distinct parameter vectors $\balpha, \bbeta \in (\C^\times)^m$ ($[\balpha] \neq [\bbeta]$ in $\Pcal_m$). Put $y := HW_{\balpha}(x)$ and $E_j := E_j^{(\balpha)}(y)$ ($1 \le j \le m-1$).
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{Equal-depth no-drop invariance:} If $F \subseteq \Mcal$ is any differential field containing $\C(x)$ with constant field $\C$ such that $\trdeg_F F(y, E_1, \dots, E_{m-1}) = m$, and $L_m^{(\bbeta)} = F(u, \tilde{E}_1, \dots, \tilde{E}_{m-1})$ is any $HW_{\bbeta}$-step ($G_{\bbeta}(u) = g \in F^\times$), then
+  \begin{equation}\label{eq:equal-depth-nodrop}
+    \trdeg_{L_m^{(\bbeta)}} L_m^{(\bbeta)}\bigl(y, E_1, \dots, E_{m-1}\bigr) \;=\; m.
+  \end{equation}
+  \item \emph{Sharp all-$m$ membership criterion:} For every $\balpha = (\alpha_1,\dots,\alpha_m) \in (\C^\times)^m$,
+  \begin{equation}\label{eq:all-m-galidakis-iff}
+    HW_{(\alpha_1,\dots,\alpha_m)}(x) \in \Lcal(W_1,\dots,W_m)
+    \quad\Longleftrightarrow\quad
+    \alpha_1 = \alpha_2 = \cdots = \alpha_m.
+  \end{equation}
+  \item \emph{Uncountable independence and torus-orbit rigidity:} For any pairwise projectively distinct tuples $\balpha^{(1)},\dots,\balpha^{(r)} \in (\C^\times)^m$, we have
+  \[
+    HW_{\balpha^{(r)}} \notin \Lcal\bigl(W_1,\dots,W_{m-1},\; HW_{\balpha^{(1)}}, \dots, HW_{\balpha^{(r-1)}}\bigr),
+  \]
+  so $\{HW_{(\rho_1,\dots,\rho_{m-1},1)} : (\rho_1,\dots,\rho_{m-1}) \in (\C^\times)^{m-1}\}$ is uncountably algebraically independent over $\Lcal(W_1,\dots,W_{m-1})$. Equivalently, under Theorem~\ref{thm:hopf-lie-integration}(2), the $1$D dilation orbit $\exp(\C V_m) W_m$ stays inside $\Ecal(W_m)$, whereas every nontrivial displacement in the $(m-1)$D shape torus $\exp(\sum_{j=1}^{m-1} c_j V_j)$ exits $\Lcal(W_1,\dots,W_m)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(2) and~(3) follow from Part~(1), Theorem~\ref{thm:all-n-interleaved}(1) (adapted to lower-depth $HW_{\bgamma}$-steps), and Proposition~\ref{prop:pure-liouv-nodrop} by induction on tower length, since $[\balpha] = [1,\dots,1] \iff \alpha_1 = \dots = \alpha_m \implies HW_{\balpha}(x) = \alpha_m^{-1} W_m(\alpha_m x) \in \Ecal(W_m)$.
+
+For Part~(1), rescale by \eqref{eq:galidakis-scaling} so $\balpha = (\rho_1,\dots,\rho_{m-1},1)$ and $\bbeta = (\sigma_1,\dots,\sigma_{m-1},1)$ with $\brho \neq \bsigma$. Set bottom-up multipliers $\mu_j := \rho_{m+1-j}$ and $\nu_i := \sigma_{m+1-i}$ ($\mu_1 = \nu_1 = 1$, $\bmu \neq \bnu$). If $u \in \overline{F}$, $L_m^{(\bbeta)}/\overline{F}$ is built from $m-1$ exponential steps and Proposition~\ref{prop:pure-liouv-nodrop} applies. Assume $u \notin \overline{F}$, so $\trdeg_F L_m^{(\bbeta)} = m$ by Theorem~\ref{thm:single-step-full-rank}. Suppose $\trdeg_{L_m}(K_m \cdot L_m) < m$ and put $M := \overline{K_m \cdot L_m}$.
+
+\emph{Step 1 (Ascent to $F_*$).} Exactly as in Step~1 of Theorem~\ref{thm:all-n-interleaved}, logarithmic ascent using the $2m$ forms $\eta_j = dE_j/E_j - \mu_j d(y E_{j-1})$ and $\tilde{\eta}_i = d\tilde{E}_i/\tilde{E}_i - \nu_i d(u \tilde{E}_{i-1})$ produces an algebraically closed $F_* \subseteq M$ with $\trdeg_{F_*} F_*(K_m) = \trdeg_{F_*} F_*(L_m) = m$, $\trdeg_{F_*} M = 2m - s_*$ ($1 \le s_* \le m$), and a $\Q$-subspace $V := \Lambda_{\mathrm{mult}}(F_*) \subseteq \Q^m \times \Q^m$ of dimension $s_*$ with both projections $\pi_y, \pi_u : V \to \Q^m$ injective. Setting normalized coordinates $X_j := \mu_{j+1} y E_j$ and $\tilde{X}_i := \nu_{i+1} u \tilde{E}_i$ ($1 \le j,i \le m-1$, so $E_{j+1} = e^{X_j}$ and $\tilde{E}_{i+1} = e^{\tilde{X}_i}$), every $(\ba,\bb) \in V \cap \Z^{2m}$ satisfies
+\begin{equation}\label{eq:gal-add-mult}
+  a_1 y + \sum_{j=1}^{m-1} a_{j+1} X_j + b_1 u + \sum_{i=1}^{m-1} b_{i+1} \tilde{X}_i = A \in F_*, \qquad
+  \prod_{j=1}^m E_j^{a_j} \prod_{i=1}^m \tilde{E}_i^{b_i} = B \in F_*^\times,
+\end{equation}
+with purely rational coefficients on $(y, u, X_j, \tilde{X}_i)$ despite $\mu_j, \nu_i \in \C^\times$.
+
+\emph{Step 2 (Subcase 1: $\trdeg_{F_*} F_*(y,u) = 1$).} As in \eqref{eq:full-containment}, Theorem~\ref{thm:exact-diff-order} gives $s_* = m$ and $\pi_u : V \xrightarrow{\sim} \Q^m$, and a left-kernel vector of $M_{\mathrm{add}}$ gives $u = cy + d$ ($c = p/q \in \Q^\times$, $\gcd(p,q)=1$, $q \ge 1$, $d \in F_*$) and $\tilde{E}_1^q = B_0 E_1^p$. Taking $(\ba^{(2)},\be_2) \in V$, raising $\nu_2 u \tilde{E}_1 = R_2 \in F_*[y,E_1,\dots,E_{m-1}]$ to the $q$-th power forces $p = q = 1$, $c = 1$, $d = 0$, hence $u = y$, $\tilde{E}_1 = E_1$, $B_0 = 1$, and $\nu_2/\mu_2 = -a_2^{(2)} \in \Q^\times$. Inducting on $r = 2,\dots,m-1$: knowing $u = y$, $\nu_\ell = \mu_\ell$ and $\tilde{E}_\ell = E_\ell$ for $\ell < r$, and $\nu_r/\mu_r = p_r/q_r \in \Q^\times$, we have $\tilde{E}_r^{q_r} = E_r^{p_r}$; raising the additive equation of $(\ba^{(r+1)},\be_{r+1}) \in V$ to the $q_r$-th power forces $p_r = q_r = 1$, hence $\nu_r = \mu_r$, $\tilde{E}_r = E_r$, and $\nu_{r+1}/\mu_{r+1} = -a_{r+1}^{(r+1)} \in \Q^\times$ (with $a_\ell^{(r+1)} = 0$ for $\ell \neq r+1$). At $r = m$, clearing the denominator $L \ge 1$ of $a_m^{(m)} = -\nu_m/\mu_m$ in the multiplicative relation of $(\ba^{(m)},\be_m)$ yields $(x/y)^{-L\nu_m/\mu_m}(g/y)^L \in F_*^\times \implies y^{L(\nu_m/\mu_m - 1)} \in F_*^\times$. Since $y \notin F_*$, $\nu_m = \mu_m$, contradicting $\bmu \neq \bnu$.
+
+\emph{Step 3 (Subcase 2: $\trdeg_{F_*} F_*(y,u) = 2$).} Row reduction of \eqref{eq:gal-add-mult} over $\Q$ expresses all $X_j, \tilde{X}_i$ over $\Ucal_X$ ($|\Ucal_X| = 2m - 2 - s_*$, algebraically independent over $F_*(y,u)$) with partitions $\{1,\dots,m-1\} = S_0 \sqcup S_1 = T_0 \sqcup T_1$. By symmetry and Theorem~\ref{thm:exact-diff-order}, $S_0 \cup T_0 \neq \varnothing \implies s_* = m$ and $\pi_y, \pi_u : V \xrightarrow{\sim} \Q^m$. Every associate pair $(j,i) \in P \subseteq S_1 \times T_1$ satisfies $\tilde{X}_i = \frac{p}{q} X_j$ ($\gcd(p,q)=1, q \ge 1$), giving $\tilde{E}_{i+1}^q = E_{j+1}^p$:
+\begin{itemize}[leftmargin=2em]
+  \item If $j+1 < m$ and $i+1 < m$: $(\mu_{j+2} y)^p \tilde{X}_{i+1}^q = (\nu_{i+2} u)^q X_{j+1}^p$ forces both $j+1 \in S_0$ and $i+1 \in T_0$ (for $p < 0$ immediately; for $p > 0$, positive $\Ucal_X$-degree would force $p=q=1$ and $\mu_{j+2} y \tilde{\Lambda}_{i+1} = \nu_{i+2} u \Lambda_{j+1} \implies y/u \in \C^\times$, contradiction).
+  \item If $j+1 = m$ and $i+1 = m$: $(g/u)^q = (x/y)^p$ contradicts $\trdeg_{F_*} F_*(y,u) = 2$.
+  \item If $j+1 < m$ and $i+1 = m$: $(g/u)^q = (X_{j+1}/(\mu_{j+2} y))^p$ forces $j+1 \in S_0$, so $X_{j+1} = c_0 + c_1 y + c_2 u$ ($c_2 \in \Q^\times$); UFD in $F_*[y,u]$ forces $c_0 = c_1 = 0$ and then $y^{|p|} \in F_*^\times \cdot u^{\Z}$ ($|p| \ge 1$), contradiction! Symmetrically, $j+1 = m, i+1 < m$ is impossible.
+\end{itemize}
+Hence every $(j,i) \in P$ satisfies $j+1 \in S_0$ and $i+1 \in T_0$. If $S_0 = T_0 = \varnothing$, then $P = \varnothing$, forcing $(x/y)^{a_m}(g/u)^{b_m} \in F_*^\times$, contradiction. Thus $S_0 \cup T_0 \neq \varnothing$, so $s_* = m$ and $\pi_y, \pi_u : V \xrightarrow{\sim} \Q^m$. No index in $S_1$ or $T_1$ can be unmatched (else its coordinate vanishes on $V$), so $P : S_1 \xrightarrow{\sim} T_1$ is a bijection. Since the forms $\{\Lambda_j : j \in S_1\} \cup \{\tilde{\Lambda}_i : i \in T_1\}$ span the dual of $\Ucal_X$ ($|\Ucal_X| = m - 2$), we have $m - 2 \le |P| = |S_1| \le m - 2$, forcing uniquely $|P| = m - 2$ and $|S_0| = |T_0| = 1$.
+\begin{itemize}[leftmargin=2em]
+  \item For $m \ge 4$: $|S_0| = |T_0| = 1$ allows at most one pair $(j_0-1, i_0-1)$ in $P$, contradicting $|P| = m - 2 \ge 2$.
+  \item For $m = 3$: $|P| = 1$ forces $S_0 = T_0 = \{2\}$ and $P = \{(1,1)\}$, with $X_2 = \alpha(y,u) = c_0 + c_1 y + c_2 u$ ($c_2 \neq 0$), $\tilde{X}_2 = \beta(y,u) = \tilde{c}_0 + \tilde{c}_1 y + \tilde{c}_2 u$ ($\tilde{c}_1 \neq 0$), and $(\mu_3 y)^p \beta^q = (\nu_3 u)^q \alpha^p$ in $F_*[y,u]$. If $p > 0$, $y \mid \alpha$ contradicts $c_2 \neq 0$. If $p < 0$, $\beta^q \alpha^{-p} = (\mu_3 y)^{-p}(\nu_3 u)^q$ forces $\alpha = c_2 u$, putting $(\be_3, -c_2 \be_1) \in V$, contradicting $a_1 + b_1 = 0$ required by $(1,1) \in P$.
+  \item For $m = 2$: $|P| = 0$ and $S_0 = T_0 = \{1\}$, so $X_1 = \alpha(y,u)$ ($c_2 \neq 0$) and $\tilde{X}_1 = \beta(y,u)$ ($\tilde{c}_1 \neq 0$). The multiplicative relations of $(\ba^{(1)},\be_1)$ and $(\ba^{(2)},\be_2)$ in $F_*[y,u]$ give $\alpha^{q' a_1'} \in F_*^\times y^{\Z} u^{\Z}$ and $\alpha^{q a_1} \beta^q \in F_*^\times y^{\Z} u^{\Z}$. If $\alpha$ is not a monomial, $a_1' = 0 \implies (x/y)^{q' a_2'}(g/u)^{q'} \in F_*^\times$, impossible; hence $\alpha = c_2 u$ and $\beta = \tilde{c}_1 y$. Then $(0,1;-c_2,0) \in V$ gives $(x/y)(\tilde{c}_1 y/(\nu_2 u))^{-c_2} \in F_*^\times \implies y^{-1-c_2} u^{c_2} \in F_*^\times$, forcing $c_2 = 0$ and $-1-c_2 = 0$, contradiction.
+\end{itemize}
+All subcases fail, completing the proof.
+\end{proof}
+
+Concrete \ep{NUMERICAL} witnesses certified to $125$--$155$ dps (pullback vs.\ direct agreement `0.0`): $HW_{(e^2,e)}(1) = \code{0.3584505564792830338530860481106232505563}\ldots \notin \Lcal(W_1,W_2)$ and $HW_{(2,3,1)}(1) = \code{0.2548616461957586387800169818020728859814}\ldots \notin \Lcal(W_1,W_2,W_3)$.
