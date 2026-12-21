@@ -32,3 +32,8 @@ import Hyperops.Paper23AbelianLawvereWn5D
 import Hyperops.Paper24MineEisensteinCyclotomic5D
 import Hyperops.Paper25OrbifoldsSiegelNeedles5D
 import Hyperops.Paper26FinslerCollatzSiegel5D
+import Hyperops.Paper27SchanuelStaircase5D
+import Hyperops.Paper28SchwarzianOctonionicPadic5D
+import Hyperops.Paper29TilingsBuildingsFractals5D
+import Hyperops.Paper30InfinityEisensteinFusion5D
+import Hyperops.Paper31SwappableCoresE8Weyl5D
