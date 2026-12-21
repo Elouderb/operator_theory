@@ -1,0 +1,223 @@
+\section{Ramanujan--Gauss Infinitely Nested Integrals, Nested Derivatives, Borel Resurgence, and 5D Landen Towers}
+\label{sec:ramanujan}
+
+We now construct the continuous-calculus counterparts of Ramanujan's nested radicals~\cite{ramanujan1911,herschfeld1935}, Rogers--Ramanujan continued fractions, and Gauss's arithmetic--geometric mean~\cite{borwein-borwein1987}, establishing a sharp five-tier convergence hierarchy from quadratic Gauss--Landen towers down to Gevrey-$1$ divergent nested-derivative towers requiring exact Borel--Laplace resummation.
+
+\subsection{Volterra--Ramanujan radical towers and the \texorpdfstring{$2^k$}{2-to-the-k} pantograph bifurcation}
+
+For sequences $\{p_k\}_{k\ge 1}, \{q_k\}_{k\ge 1} \subset C([0,X]; \Rnn)$, define the indexed Volterra--Ramanujan radical-integral operator $(\Rcal_k h)(x) := (p_k(x) + q_k(x)\int_0^x h(t)\,dt)^{1/2}$ and depth-$n$ truncated tower $R_{k,n}(x;g) := (\Rcal_k\circ\cdots\circ\Rcal_{k+n-1})(g)(x)$. The $k$-decoupled calculus analogue of Ramanujan's $3$ and the $2^k$ pantograph supersolution bounds are machine-checked in Lean~4 by \lean{hasDerivAt\_ram\_int\_f}, \lean{ram\_k\_decoupled\_identity}, \lean{ram\_famous\_three}, \lean{ram\_famous\_three\_at\_zero}, \lean{pantograph\_supersol\_strict\_ineq}, \lean{pantograph\_supersol\_ineq}, \lean{pantograph\_supersol\_sqrt\_lt}, and \lean{sqrt\_seven\_lt\_exp\_one}.
+
+\begin{theorem}[Volterra--Ramanujan Radical Towers, Unique Calculus Analogue of Ramanujan's $3$, Degenerate Collapse, and $2^k$ Pantograph Non-Uniqueness; \ep{PROVED (unconditional)} + \ep{NULL} + \ep{NUMERICAL}]
+\label{thm:volterra-ramanujan-towers}
+Let $p_k, q_k \in C([0,X]; \Rnn)$. Then the Volterra--Ramanujan tower satisfies four sharp structural theorems:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{General factorial contraction \ep{PROVED (unconditional)}:} If $p_k \ge m_k > 0$ and $0 \le q_k \le Q_k$ on $[0,X]$, then for all non-negative seeds $g, \tilde{g} \in C([0,X]; \Rnn)$ and every $n \ge 1$,
+\begin{equation}
+\label{eq:ram-contract}
+\bigl|R_{1,n}(x;g) - R_{1,n}(x;\tilde{g})\bigr| \;\le\; \frac{x^n}{n!}\left(\prod_{k=1}^n \frac{Q_k}{2\sqrt{m_k}}\right)\|g - \tilde{g}\|_{C([0,x])}.
+\end{equation}
+In particular, the stationary anchor $p(x) = c^2 + cx + \frac{1}{2}x^2$, $q \equiv 1$ ($c > 0$) converges factorially at rate $(x/(2c))^n/n!$ to $f(x) = x + c$ (certified at $c=2, x=1$ to $8.51 \times 10^{-124}$ in $59$ steps, Check~\code{1.1}).
+\item \emph{Unique $k$-decoupled calculus analogue of Ramanujan's $3$ \ep{PROVED (unconditional)}:} For $f_k(x) = (k+c)\phi(x)$ ($c > 0$, $\phi \in C^1([0,\infty))$, $\phi(0) = 1$, $\phi > 0$) and $q_k = \alpha(k+c-1)$ ($\alpha > 0$), the $x$-varying part $p_k(x) - (k+c)^2$ of $p_k(x) := f_k(x)^2 - q_k\int_0^x f_{k+1}(t)\,dt$ is independent of $k$ if and only if $\phi(x) = 1 + \frac{\alpha}{2}x$. Choosing $c = \alpha = 2$ yields $f_k(x) = (k+2)(1+x)$, $p_k(x) = (k+2)^2 + 2x + x^2$, $q_k = 2(k+1)$, and the globally convergent calculus Ramanujan identity (evaluating to Ramanujan's classical $3$ at $x = 0$):
+\begin{equation}
+\label{eq:ram-three}
+3(1 + x) \;=\; \sqrt{(9 + 2x + x^2) + 4\int_0^x \sqrt{(16 + 2t_1 + t_1^2) + 6\int_0^{t_1}\sqrt{\cdots}\,dt_2}\,dt_1}
+\end{equation}
+for all $x \ge 0$.
+\item \emph{Degenerate-anchor $p(0)=0$ linear-rate collapse \ep{PROVED (unconditional)}:} When $p(x) = \gamma x^{2\beta}$ ($\gamma,\beta > 0$) and $q(x) = q_0 x^{\beta-1}$ ($q_0 > 0$), the scaling subspace $f_n(x) = \alpha_n x^\beta$ collapses $\Rcal_{p,q}$ to the algebraic radical map $\alpha_{n+1} = \sqrt{\gamma + \frac{q_0}{\beta+1}\alpha_n}$ with purely linear asymptotic rate $\lambda = \frac{q_0}{2(\beta+1)\alpha_*} \in (0,1)$ (at $p(x) = \frac{1}{2}x^2, q = 1$: $\lambda = 1/4$, requiring $200$ steps for $10^{-120}$).
+\item \emph{Wild $2^k$ pantograph non-uniqueness bifurcation \ep{PROVED (unconditional)} + \ep{NULL}:} For $p_k \equiv 1$ and $q_k = 2^k$, although $f_k(x) = e^{2^{k-1}x}$ solves $f_k^2 = 1 + 2^k\int_0^x f_{k+1}$ identically, the canonical zero- or unit-seeded nested integral does \emph{not} converge to $e^x$. Under $R_k(x) = g(2^{k-1}x)$, the tower reduces to the pantograph operator $(\Pcal g)(u) := \sqrt{1 + \int_0^{2u} g(s)\,ds}$ (ODE $g(u)g'(u) = g(2u)$, $g(0)=1$; cf.~\cite{kato-mcleod1971,mahler1940}), for which $u_0(u) := 1 + 2u$ is a strict supersolution: $(\Pcal u_0)(u) = \sqrt{1 + 2u + 4u^2} < 1 + 2u$ for all $u > 0$. Consequently, $g_{\min}(u) := \lim_{n\to\infty} (\Pcal^n 0)(u) = \lim_{n\to\infty}(\Pcal^n 1)(u) \in C^\infty([0,\infty))$ satisfies $g_{\min}^{(n)}(0) = 1$ for every $n \ge 0$---sharing $e^u$'s exact Taylor series at $0$---yet obeys strict inequality $g_{\min}(u) < e^u$ for every $u > 0$, separated unconditionally at $u = 1$ by $g_{\min}(1) \le \sqrt{7} < e$ (with numerical enclosure $g_{\min}(1) \in [2.096055, 2.523503]$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $\Rcal_k h + \Rcal_k \tilde{h} \ge 2\sqrt{m_k}$, rationalizing the difference gives $|\Rcal_k h(x) - \Rcal_k \tilde{h}(x)| \le \frac{Q_k}{2\sqrt{m_k}}\int_0^x |h - \tilde{h}|$, and iterating $n$ times proves~\eqref{eq:ram-contract}.
+(2) Expanding $p_k(x) - (k+c)^2 = (k+c)^2(\phi(x)^2 - 1 - \alpha\int_0^x \phi) + \alpha\int_0^x \phi$ shows $k$-independence iff $\phi^2 - 1 = \alpha\int_0^x \phi$, which differentiates to $2\phi\phi' = \alpha\phi \implies \phi(x) = 1 + \frac{\alpha}{2}x$. At $c = \alpha = 2$, $Q_k/(2\sqrt{m_k}) = (k+1)/(k+2) < 1$ forces global convergence to $3(1+x)$.
+(3) Substituting $f_n = \alpha_n x^\beta$ into $\Rcal_{p,q}$ and linearizing at $\alpha_*$ yields $\lambda = q_0/(2(\beta+1)\alpha_*)$.
+(4) Since $\Pcal$ is order-preserving and $0 \le \Pcal 0 \le \cdots \le \Pcal^n u_0 \le u_0$, Monotone Convergence gives $g_{\min} = \Pcal g_{\min} \in C^\infty([0,\infty))$ with $g_{\min}(u) \le \sqrt{1+2u+4u^2}$. Differentiating $g g' = g(2u)$ inductively at $u = 0$ yields $g_{\min}^{(n)}(0) = 1$ for all $n \ge 0$. At $u = 1$, $g_{\min}(1) \le \sqrt{7} < e$. Finally, if $g_{\min}(u_*) = e^{u_*}$ at any $u_* > 0$, then $\int_0^{2u_*}(e^s - g_{\min}(s))\,ds = 0$ forces $g_{\min} \equiv e^\cdot$ on $[0, 2^m u_*]$ for all $m \ge 1$, contradicting $g_{\min}(1) < e$.
+\end{proof}
+
+\subsection{Volterra continued-fraction atlas and non-meromorphicity of \texorpdfstring{$\VRR$}{V\_RR}}
+
+Define the Volterra continued-fraction integral
+\begin{equation}
+\label{eq:volterra-cf-def}
+V(x) \;=\; \cfrac{1}{a_1(x) + \alpha_1\int_0^x \cfrac{1}{a_2(t_1) + \alpha_2\int_0^{t_1}\cfrac{1}{a_3(t_2) + \ddots}\,dt_2}\,dt_1}.
+\end{equation}
+The constant and alternating Volterra continued fractions are machine-checked in Lean~4 by \lean{V\_const\_zero}, \lean{hasDerivAt\_V\_const}, \lean{hasDerivAt\_inv\_V\_const}, \lean{V\_alt\_zero}, and \lean{hasDerivAt\_V\_alt\_reciprocal}.
+
+\begin{theorem}[Volterra Continued-Fraction Atlas and Non-Meromorphicity of $\VRR(x)$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{NUMERICAL}]
+\label{thm:volterra-cf-atlas}
+For $a, b, \alpha, \beta, c > 0$, the Volterra continued-fraction integrals satisfy the following exact atlas:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Constant, alternating, weighted, signed, and linear-drift closed forms \ep{PROVED (unconditional)}:} With factorial global convergence on every $[0,X]$ (and strict alternating Stieltjes bracketing $V_0 < V_2 < \cdots < V_a < \cdots < V_3 < V_1$ for $V_a$),
+\begin{align}
+V_a(x) &\;=\; \frac{1}{\sqrt{a^2 + 2x}}, \qquad V_{a,b}(x) \;=\; \sqrt{\frac{b}{a(ab + 2x)}}, \label{eq:vcf-const-alt}\\
+V_{a,b;\,\alpha,\beta}(x) &\;=\; \frac{1}{a}\left(1 + \frac{\alpha+\beta}{ab}x\right)^{-\frac{\alpha}{\alpha+\beta}}, \qquad V_{a,b;\,\alpha,-\alpha}(x) \;=\; \frac{1}{a}e^{-\frac{\alpha}{ab}x}, \label{eq:vcf-wt-signed}\\
+V_{a;c}(x) &\;=\; \frac{-c}{1 + W_{-1}\!\bigl(-(1+ca)e^{-(1+ca)-c^2 x}\bigr)} \qquad (\forall x \ge 0). \label{eq:vcf-drift-wm1}
+\end{align}
+\item \emph{Rogers--Ramanujan Volterra fraction $\VRR(x)$ ($a_k = k, \alpha_k = 1$) \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{NUMERICAL}:} Writing $P_k := 1/V_k$ ($P_k' = 1/P_{k+1}, P_k(0) = k$), depth-$K$ truncations obey the cubic-factorial error bound
+\begin{equation}
+\label{eq:vrr-cubic}
+\bigl|\VRR^{(K)}(x;g) - \VRR(x)\bigr| \;\le\; \frac{x^K}{(K!)^3}\|V_{K+1} - g\|_{C([0,x])},
+\end{equation}
+reaching $< 10^{-120}$ error at $x = 1$ in $K = 36$ steps and certifying $\VRR(1) = \mathtt{0.6833747422852680223661618624898051316527}\dots$ (distinct from $I_1(2)/I_0(2) = 0.697774\dots$). Its analytic continuation to $x < 0$ has a simple pole at $-R_1 \approx -1.686192$ ($P_1(-R_1) = 0$) followed by a certified simple zero $P_2(-R_2) = 0$ at $-R_2 \approx -4.613744$ with $P_2'(-R_2) = V_3(-R_2) \approx 0.596223 > 0$, forcing $P_1(x) = \frac{1}{V_3(-R_2)}\ln(x+R_2) + \text{analytic}$ near $-R_2$. Thus $\VRR(x)$ has a logarithmic branch point and is \emph{not} meromorphic on $\C$ \ep{NULL}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Setting $P = 1/V$ and $Q = 1/W$ converts~\eqref{eq:vcf-wt-signed} into $P' = \alpha/Q$, $Q' = \beta/P$, giving $(P/a)^\beta = (Q/b)^\alpha$ and integrating to~\eqref{eq:vcf-const-alt}--\eqref{eq:vcf-wt-signed}. For~\eqref{eq:vcf-drift-wm1}, $P' = c + 1/P$ integrates to $\frac{P}{c} - \frac{1}{c^2}\ln(1+cP) = x + C_0$, so $u := -(1+cP) < -1$ satisfies $u e^u = -(1+ca)e^{-(1+ca)-c^2 x} \in (-e^{-1}, 0)$, inverted uniquely by $W_{-1}$.
+(2) At level $k$, $|\Vcal_k f - \Vcal_k g| \le \frac{1}{k^2}\int_0^x |f-g|$; composing $k = 1, \dots, K$ yields~\eqref{eq:vrr-cubic}. The simple zero of $P_2$ at $-R_2$ strictly inside $P_2$'s disk of analyticity $|x| < R_3 \approx 8.6935$ (Check~\code{2.3}) forces a logarithmic singularity in $P_1 = \int P_2^{-1}$ and hence a branch point in $\VRR = 1/P_1$.
+\end{proof}
+
+\subsection{Exponential 3-phase trichotomy and Gudermannian duality}
+
+The Gudermannian identities $\gd'(x) = \sech x$ and $\cos(\gd x) = \sech x$ are machine-checked in Lean~4 by \lean{hasDerivAt\_sech}, \lean{hasDerivAt\_gd}, and \lean{cos\_gd\_eq\_sech}.
+
+\begin{theorem}[Exponential 3-Phase Weight Trichotomy and Gudermannian Duality; \ep{PROVED (unconditional)} + \ep{NULL} + \ep{NUMERICAL}]
+\label{thm:exp-3phase-gudermannian}
+Consider $E_{\{\alpha_k\}}(x) := \exp(\alpha_1\int_0^x \exp(\alpha_2\int_0^{t_1}\cdots)\,dt_1)$ ($\alpha_k > 0$) and the nested cosine / hyperbolic-cosine integrals. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exponential 3-phase trichotomy \ep{PROVED (unconditional)} + \ep{NULL}:}
+  (i) If $\alpha_k \to 0$, then $E_{\{\alpha_k\}}$ converges uniformly on compacta of $\C$ to an \emph{entire} function (for geometric $\alpha_k = \alpha r^{k-1}$, $0 < r < 1$, it solves $F'(u) = \alpha F(u)F(ru)$ with super-factorial error $O(r^{\binom{n}{2}}(\alpha M x)^n/n!)$, reaching $10^{-120}$ in $25$ steps at $\alpha=1, r=\frac{1}{2}, x=1$).
+  (ii) If $\alpha_k \equiv \alpha > 0$, it converges factorially on $[0, 1/\alpha)$ to $(1 - \alpha x)^{-1}$ and diverges on $x \ge 1/\alpha$.
+  (iii) If $\alpha_1 \le \alpha_2 \le \cdots \to +\infty$ (including both $r > 1$ and $\alpha_k = k$), the finite truncations diverge to $+\infty$ for \emph{every} $x > 0$ (instantaneous blowup $R = 0$, \ep{NULL}).
+\item \emph{Exact Gudermannian $\cos \leftrightarrow \sech$ and $\cosh \leftrightarrow \sec$ duality \ep{PROVED (unconditional)}:} For every $\alpha > 0$,
+\begin{equation}
+\label{eq:gudermannian-duality}
+\begin{aligned}
+\cos\!\left(\alpha\int_0^x \cos\!\left(\alpha\int_0^{t_1}\cdots\right)dt_1\right) &\;=\; \sech(\alpha x) \qquad (x \in \R), \\
+\cosh\!\left(\alpha\int_0^x \cosh\!\left(\alpha\int_0^{t_1}\cdots\right)dt_1\right) &\;=\; \sec(\alpha x) \qquad \Bigl(|x| < \frac{\pi}{2\alpha}\Bigr).
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Phase~(ii) follows from Theorem~\ref{thm:exp-integral-tower}. For Phase~(i), given any $R > 0$, choose $K$ with $\sup_{k\ge K}\alpha_k < 1/(2R)$; the tail tower $E_K$ converges uniformly on $|z| \le R$ (majorized by $2$), and stepping backward $K-1$ times preserves holomorphicity on $|z| < R$. For Phase~(iii), given any $x > 0$, pick $K$ with $\alpha_K > 2/x$; monotonicity dominates the tail $E_K^{(m)}(t)$ by the stationary tower of weight $\alpha_K$, which blows up on $[1/\alpha_K, x]$, so Fatou's lemma forces $E_1^{(m+K-1)}(x) \to +\infty$.
+(2) Setting $\theta(x) = \alpha\int_0^x C$ gives $\theta' = \alpha\cos\theta \implies \theta = \gd(\alpha x)$ and $C = \cos(\gd(\alpha x)) = \sech(\alpha x)$ (with global factorial contraction since $|\cos'| \le 1$); setting $\phi(x) = \alpha\int_0^x H$ gives $\phi' = \alpha\cosh\phi \implies H = \sec(\alpha x)$ on $|x| < \pi/(2\alpha)$.
+\end{proof}
+
+\subsection{Nested derivatives, Gevrey-1 divergence, Borel Airy resummation, and \texorpdfstring{$\Lcal/\Scal$}{L/S} towers}
+
+Replacing integration by differentiation in $V_a$ produces the differential continued-fraction operator $(\Dcal_a f)(x) := (a + f'(x))^{-1}$ ($a > 0$), exhibiting a complete smoothing-vs.-amplifying reversal.
+
+\begin{theorem}[Lambert-$W$ Fixed-Point Manifold and Gevrey-$1$ Divergence of Differential Continued Fractions; \ep{PROVED (unconditional)} + \ep{NULL} + \ep{NUMERICAL}]
+\label{thm:dcf-lambert-gevrey}
+Fix $a > 0$ and $(\Dcal_a f)(x) = (a + f'(x))^{-1}$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Complete 3-branch Lambert-$W$ fixed-point manifold \ep{PROVED (unconditional)}:} Together with the constant fixed point $U_* \equiv 1/a$, every non-constant real-analytic solution of $U = \Dcal_a U$ ($U' = U^{-1} - a$) belongs to one of three exact 1-parameter Lambert-$W$ families ($C \in \R$):
+\begin{equation}
+\label{eq:dcf-lambert}
+\begin{aligned}
+U_C^{(+)}(x) &\;=\; \frac{1 + W_0(+e^{-1-a^2(x+C)})}{a} \qquad (x \in \R), \\
+U_C^{(0/-1)}(x) &\;=\; \frac{1 + W_{0/-1}(-e^{-1-a^2(x+C)})}{a} \qquad (x > -C),
+\end{aligned}
+\end{equation}
+where $U_C^{(+)}$ is globally real-analytic with convergent instanton trans-series $\frac{1}{a} + \frac{1}{a}\sum_{k\ge 1} \frac{(-k)^{k-1}}{k!} e^{-k(1+a^2 C)} e^{-k a^2 x}$ on $x > -C$.
+\item \emph{Spectral trichotomy and Gevrey-$1$ blowup \ep{PROVED (unconditional)} + \ep{NULL}:} Linearizing at $U_* = 1/a$ yields $L_a[\varepsilon] = -a^{-2}\varepsilon'$, which contracts modes $e^{-\lambda x}$ with $|\lambda| < a^2$, fixes the critical instanton mode $\lambda = a^2$ (whose nonlinear integration is~\eqref{eq:dcf-lambert}), and amplifies $|\lambda| > a^2$. On any meromorphic seed $\varepsilon_0(x) = \delta/(x+c)$ ($c > 0$), naive iteration diverges factorially (Gevrey-$1$, \ep{NULL}): $L_a^n[\delta/(x+c)] = \delta\,n!/(a^{2n}(x+c)^{n+1}) \to \infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Separating $\frac{U\,dU}{1-aU} = dx$ yields $|w|e^w = e^{-1-a^2(x+C)}$ for $w = aU - 1$, uniquely solved by $W_0$ ($w > 0$ or $-1 < w < 0$) and $W_{-1}$ ($w < -1$), giving~\eqref{eq:dcf-lambert}. Linearizing $\Dcal_a(a^{-1}+\varepsilon)$ gives $L_a = -a^{-2}\frac{d}{dx}$, whose $n$-th power on $(x+c)^{-1}$ produces $n!$ amplification.
+\end{proof}
+
+The Riccati--Schr\"odinger identity behind the Airy radical-derivative tower and the Fermi--Dirac period-$2$ orbit of $\Lcal[f] = f'/f$ are machine-checked in Lean~4 by \lean{hasDerivAt\_riccati\_schrodinger} and \lean{hasDerivAt\_fermi\_dirac\_period2}.
+
+\begin{theorem}[135-dps Exact Borel--Laplace Resummation and the Airy Radical-Derivative Tower; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NUMERICAL}]
+\label{thm:borel-airy-resurgence}
+Gevrey-$1$ divergence in nested-derivative towers is resolved exactly by Borel--Laplace resummation:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Linearized and nonlinear DCF resurgence \ep{PROVED (unconditional)}:} For $(I - a^{-2}\frac{d}{dx})\varepsilon = x^{-1}$ ($x > 0$), the formal Neumann series $\widehat{\varepsilon}(x) = \sum_{n=0}^\infty (-1)^n n!/(a^{2n} x^{n+1})$ has Borel transform $(1 + \xi/a^2)^{-1}$ and exact Borel--Laplace sum $\Scal[\widehat{\varepsilon}](x) = \int_0^\infty \frac{e^{-x\xi}}{1+\xi/a^2}\,d\xi = a^2 e^{a^2 x} E_1(a^2 x)$ (verified to $4.30 \times 10^{-137}$, Check~\code{4.2}). For the nonlinear rational-drift DCF $U_-(x) = (a + c/x - U_-'(x))^{-1}$ ($a, c > 0$), linearizing around $\delta_{\mathrm{pert}} = -c/(a^2 x) + O(x^{-2})$ yields instanton $\delta_{\mathrm{inst}} \sim C e^{a^2 x} x^{2ac}$ and Gevrey-$1$ asymptotics $u_n \sim (-1)^n S_1(a,c)\Gamma(n+2ac)/a^{2n}$ (numerically $S_1(1,1) = e^{-1}$).
+\item \emph{Riccati--Schr\"odinger Airy tower \ep{PROVED (unconditional)} + \ep{CITED}:} For any smooth potential $a(x)$, $S = \sqrt{a(x) + S'}$ is the Riccati ODE $S' = S^2 - a(x)$, linearized via $S = -\psi'/\psi$ into $\psi'' - a(x)\psi = 0$. At $a(x) = x$, the unique recessive positive fixed point on $(0,\infty)$ is $S_{\Ai}(x) = -\Ai'(x)/\Ai(x)$, whose formal iteration $S_{n+1} = \sqrt{x + S_n'}$ from $\sqrt{x}$ generates the exact Gevrey-$1$ asymptotic series in $t = x^{-3/2}$ and Borel--Laplace resums unconditionally via exact ${}_2F_1$ Borel transforms~\cite{dlmf} \ep{CITED} ($z := \frac{4}{3}x^{3/2}$):
+\begin{equation}
+\label{eq:airy-borel}
+S_{\Ai}(x) \;=\; \sqrt{x}\,\frac{\int_0^\infty e^{-u}\,{}_2F_1(-\tfrac{1}{6},\tfrac{7}{6};1;-\tfrac{u}{z})\,du}{\int_0^\infty e^{-u}\,{}_2F_1(\tfrac{1}{6},\tfrac{5}{6};1;-\tfrac{u}{z})\,du} \;=\; -\frac{\Ai'(x)}{\Ai(x)} \qquad (x > 0),
+\end{equation}
+which is certified to residual \code{0.0} at $135$ dps in Check~\code{4.2} (yielding $S_{\Ai}(2) = \mathtt{1.5201633881848285}\dots$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Substituting $s = a^2(x + \xi/a^2)$ evaluates the Laplace integral to $a^2 e^{a^2 x} E_1(a^2 x)$. Linearizing $U_- U_-' = (a+c/x)U_- - 1$ gives $\delta_{\mathrm{inst}}' = (a^2 + 2ac/x + O(x^{-2}))\delta_{\mathrm{inst}} \implies \delta_{\mathrm{inst}} \sim C e^{a^2 x} x^{2ac}$.
+(2) Setting $S = -\psi'/\psi$ gives $S' - S^2 = -\psi''/\psi = -a(x)$; taking $a(x) = x$, $\psi = \Ai(x)$ and dividing the standard ${}_2F_1$ Borel--Laplace representations of $\Ai'$ and $\Ai$~\cite{dlmf} gives~\eqref{eq:airy-borel}.
+\end{proof}
+
+\begin{theorem}[Iterated Logarithmic Derivative {$\Lcal[f] = f'/f$} and Schwarzian {$\Scal[f]$} Towers; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:logderiv-schwarzian}
+Define $\Lcal[f] := f'/f$ and $\Scal[f] := \frac{f'''}{f'} - \frac{3}{2}(\frac{f''}{f'})^2$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Iterated logarithmic derivative $\Lcal$:} The nonzero fixed points of $\Lcal$ are $-(x+C)^{-1}$. Non-fixed period-$2$ orbits satisfy $f' = fg = g'$, solving completely to $f(x) = \frac{cA e^{cx}}{1-Ae^{cx}}$, $g(x) = \frac{c}{1-Ae^{cx}}$; at $c > 0, A = -1$ this yields the global real-analytic pole-free \emph{Fermi--Dirac period-$2$ orbit} $f(x) = -\frac{c}{1+e^{-cx}} \leftrightarrow g(x) = \frac{c}{1+e^{cx}}$. Every power law $A(x+C)^\gamma$ ($\gamma \neq 0$) collapses in two steps to $\Lcal^n = -(x+C)^{-1}$ ($n \ge 2$), while the decaying exponential tower $E_{\alpha,r}$ of Theorem~\ref{thm:exp-3phase-gudermannian} satisfies the exact self-similar law $\Lcal^n[E_{\alpha,r}](u) = \alpha r^{n-1} E_{\alpha,r}(r^n u)$.
+\item \emph{Iterated Schwarzian $\Scal$:} $\ker\Scal = \PSL_2(\C)$, while $\Scal[-\frac{3}{2}(x+C)^{-2}] = -\frac{3}{2}(x+C)^{-2}$ is the unique rational-monomial fixed point. Every power law $A(x+C)^\alpha$ ($\alpha \notin \{-1,0,1\}$) and $\ln(x+C)$ collapses in two steps to $\Scal^n = -\frac{3}{2}(x+C)^{-2}$ for all $n \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct integration of $f' = f^2$ and $f' = f(f+c)$ proves the $\Lcal$ fixed points and period-$2$ orbits; induction on $F'(u) = \alpha F(u)F(ru)$ proves $\Lcal^n[E_{\alpha,r}]$. Direct computation gives $\Scal[A(x+C)^\alpha] = \frac{1-\alpha^2}{2(x+C)^2}$ and $\Scal[\ln(x+C)] = \frac{1}{2(x+C)^2}$, so a second application evaluates at $\alpha = -2$ to $-\frac{3}{2}(x+C)^{-2}$ (verified symbolically $7/7$ in Check~\code{4.3}).
+\end{proof}
+
+\subsection{5D power means, Gauss--Landen \texorpdfstring{$E_{u,q}$}{E\_\{u,q\}} CM link, and 5-tier scorecard}
+
+Let $M_s(a,b) := (\frac{a^s+b^s}{2})^{1/s}$ ($s \neq 0$) and $M_0(a,b) := \sqrt{ab}$ ($a, b > 0$). For distinct $(s, s')$, iterate $a_{n+1} = M_s(a_n,b_n)$, $b_{n+1} = M_{s'}(a_n,b_n)$ to its common limit $M_{(s,s')}(a,b)$. The 1-step Gauss--Landen CM identity and error contraction law are machine-checked in Lean~4 by \lean{landen\_one\_step\_cm} and \lean{landen\_error\_contraction}.
+
+\begin{theorem}[Gauss AGM and 5D Power-Mean $(M_s, M_{s'})$ Classification; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{OPEN}]
+\label{thm:gauss-agm-powermeans}
+Let $I(a,b) := \int_0^{\pi/2} (a^2\cos^2\theta + b^2\sin^2\theta)^{-1/2}\,d\theta = \frac{\pi}{2M(a,b)}$~\cite{borwein-borwein1987} \ep{CITED}. Then for every $s \neq 0$ and every $s' \neq s$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact conjugacy ($s' = 0$) and elementary collapse ($s' = -s$):} $M_{(s,0)}(a,b) = [M(a^s, b^s)]^{1/s} = (\frac{\pi}{2I(a^s,b^s)})^{1/s}$ (in particular $M_{(-2,0)}(a,b) = ab/\sqrt{M(a^2,b^2)}$ on the relativistic slice), while $M_{(s,-s)}(a,b) = \sqrt{ab}$ identically since $M_s(a,b)M_{-s}(a,b) = ab$.
+\item \emph{Universal quadratic rate and \ep{OPEN} generic boundary:} Setting $\delta_n := |a_n - b_n|/(a_n + b_n)$,
+\begin{equation}
+\label{eq:powermean-quad}
+\delta_{n+1} \;=\; \frac{|s - s'|}{4}\,\delta_n^2 + O(\delta_n^4) \qquad (n \to \infty).
+\end{equation}
+Closed-form or period representations for generic pairs $s' \notin \{0, -s\}$ (such as $(2,1)$) remain \ep{OPEN}~\cite{lehmer1971}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Putting $\tilde{a}_n = a_n^s, \tilde{b}_n = b_n^s$ conjugates $(M_s, M_0)$ to $(M_1, M_0)$, while $M_s M_{-s} = ab$ is algebraic. Writing $a_n = m_n(1\pm\delta_n)$, $b_n = m_n(1\mp\delta_n)$ and expanding $M_r(1+\delta, 1-\delta) = 1 + \frac{r-1}{2}\delta^2 + O(\delta^4)$ yields~\eqref{eq:powermean-quad}.
+\end{proof}
+
+\begin{theorem}[$E_{u,q}$ Gauss--Landen Nested-Integral Tower, 1-Step CM Link $j = 1728 \to 287496$, and 6-Step 120-dps $\pi$; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NUMERICAL}]
+\label{thm:euq-landen-cm}
+On the elliptic-relativistic Jacobi surface $E_{u,q}$ ($u > 0$, $q \in (0,1)$, cross-ratio modulus $\rho := \frac{u(1-q)}{q}$, $j(E_{u,q}) = \frac{16(1+14\rho+\rho^2)^3}{\rho(1-\rho)^4}$~\cite{louderback-paper18} \ep{CITED}), define the real quarter-period $\Om(E_{u,q}) := \int_0^\infty (((1-q)+qt^2)(1+ut^2))^{-1/2}\,dt$ and Landen $2$-isogeny $\Llan(\rho) := \frac{4\sqrt{\rho}}{(1+\sqrt{\rho})^2}$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact Landen nested-integral product \ep{PROVED (unconditional)}:} Iterating $\rho_{n+1} = \Llan(\rho_n)$ ($\rho_0 = \rho$) gives
+\begin{equation}
+\label{eq:landen-product}
+\Om(E_{u,q}) \;=\; \frac{\pi}{2\sqrt{q}}\prod_{n=0}^\infty \frac{2}{1+\sqrt{\rho_n}}, \qquad 1 - \rho_{n+1} \;=\; \left(\frac{1-\sqrt{\rho_n}}{1+\sqrt{\rho_n}}\right)^2.
+\end{equation}
+\item \emph{1-step CM 2-isogeny link ($j = 1728 \to 287496$) and Pell--NSW period ($j = 8000$) \ep{PROVED (unconditional)} + \ep{CITED}:} At the lemniscatic CM point $\rho_0 = (3 - 2\sqrt{2})^2$ ($j = 1728$), a single Landen step lands identically on rational CM $\rho_1 = \Llan(\rho_0) = \frac{1}{2}$ ($j = 287496$), linking their Chowla--Selberg periods~\cite{borwein-borwein1987}:
+\[
+I\!\left(\frac{1}{\sqrt{2}}, 1\right) = \frac{\Gamma(1/4)^2}{4\sqrt{\pi}}, \qquad I(3 - 2\sqrt{2}, 1) = \frac{2+\sqrt{2}}{2}\frac{\Gamma(1/4)^2}{4\sqrt{\pi}},
+\]
+while at Pell--NSW $\rho_0 = 3 - 2\sqrt{2}$ ($j = 8000$), $I(\sqrt{2}-1, 1) = \frac{\sqrt{2+\sqrt{2}}}{8\sqrt{\pi}}\Gamma(\frac{1}{8})\Gamma(\frac{3}{8})$ (Check~\code{5.2}: err $\le 4.00\times 10^{-146}$).
+\item \emph{6-step 120-dps Brent--Salamin $\pi$ \ep{CITED} + \ep{NUMERICAL}:} Initiating Gauss--Legendre / Brent--Salamin~\cite{brent1976,salamin1976} at the rational CM point $\rho_0 = \frac{1}{2}$ ($(a_0,b_0) = (1, 1/\sqrt{2})$) delivers $>120$ exact digits of $\pi$ in $6$ iterations and $|\pi_7 - \pi| = 3.68\times 10^{-186}$ in $7$ iterations.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Factoring $((1-q)+qt^2)(1+ut^2) = qu(t^2 + \frac{1-q}{q})(t^2 + u^{-1})$ gives $\Om(E_{u,q}) = q^{-1/2} I(\sqrt{\rho}, 1)$. Applying Gauss invariance $I(\sqrt{\rho}, 1) = \frac{2}{1+\sqrt{\rho}} I(\sqrt{\Llan(\rho)}, 1)$ inductively and letting $N \to \infty$ ($I(1,1) = \pi/2$) yields~\eqref{eq:landen-product}. At $\rho_0 = (3-2\sqrt{2})^2$, direct algebra gives $\Llan(\rho_0) = \frac{4(3-2\sqrt{2})}{(4-2\sqrt{2})^2} = \frac{1}{2}$, yielding the paired Chowla--Selberg identities.
+\end{proof}
+
+Table~\ref{tab:5tier-scorecard} synthesizes the complete $5$-tier convergence hierarchy certified to $< 10^{-120}$ in Check~\code{5.3}.
+
+\begin{table}[ht]
+\centering
+\caption{The 5-tier convergence scorecard for Ramanujan--Gauss nested integral and derivative constructions (\ep{PROVED (unconditional)} + \ep{NUMERICAL}, $135$--$185$ dps, Check~\code{5.3}).}
+\label{tab:5tier-scorecard}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Tier \& Rate Class & Representative Nested Construction & Asymptotic Error Law & Steps to $<10^{-120}$ \\
+\midrule
+Tier~1: Quadratic ($2^n$ digits) & Gauss--Landen $E_{u,q}$ ($\rho_0=1/2$), Brent--Salamin $\pi$, $(M_s, M_{s'})$ & $\delta_{n+1} \sim \frac{|s-s'|}{4}\delta_n^2$ & $n = 6$ ($\pi_7$: $3.68\times 10^{-186}$) \\
+Tier~2a: Super-factorial & Geometric decaying exponential tower $E_{1,1/2}(1)$ & $O(r^{\binom{n}{2}}(\alpha Mx)^n/n!)$ & $n = 25$ \\
+Tier~2b: Cubic-factorial & Rogers--Ramanujan Volterra CF $\VRR(1)$ ($a_k = k$) & $\le x^n/(n!)^3$ & $n = 36$ \\
+Tier~3: Factorial & Constant Volterra $V_2(0.5)$, regular $x+2$ at $x=1$, $\cos\leftrightarrow\sech$ & $O((Cx)^n/n!)$ & $n = 53$ ($V_2$) / $58$ ($x+2$) \\
+Tier~4: Linear ($\lambda^n$) & Degenerate $p(x)=\frac{1}{2}x^2$ ($\lambda=1/4$); classical Ramanujan $3$ ($\lambda=1/2$) & $O(\lambda^n)$ & $n = 200$ / $405$ \\
+Tier~5: Gevrey-$1$ divergent & Nested-derivative DCF $\Dcal_a$ (meromorphic seed); Airy $S_{\Ai}$ & $\sim C\,n!/A^n$ (Borel exact!) & Diverges (Borel: \code{0.0}) \\
+\bottomrule
+\end{tabular}}
+\end{table}

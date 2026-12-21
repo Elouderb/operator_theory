@@ -1,0 +1,253 @@
+\section{Minimal-Prior Strip-1 Complex Forcing, Mixed-Set Phase Diagram, and Universal Rational-Rank Field Collapse}
+\label{sec:minimal-complex}
+
+In the classical discrete ladder (Theorem~\ref{thm:classical-op-first}), complex numbers do not appear until Rank~$3$ left-inversion ($\sqrt{-1}$). On $\Mfive$, two completely independent minimal-prior mechanisms construct $\Q(i)$ and force $\C \setminus \R$ directly at Strip~1 without ever invoking rank-3 exponentiation or square roots. We then map the complete $10 \times 8$ mixed-set forcing phase diagram across $\Mfive$ and resolve the structural comparison between distinct fractional-rank closures $\Kbb_{1, q_1}$ and $\Kbb_{1, q_2}$ via a four-part collapse-versus-antichain dichotomy.
+
+\subsection{Spherical \texorpdfstring{$s = -2, q = -1$}{s = -2, q = -1} conic field isomorphism \texorpdfstring{$(\Q^2, +, \odot_{-1}) \xrightarrow{\sim} \Q(i)$}{(Q2, +, odot) -> Q(i)}}
+
+On the compact spherical slice $(s, q) = (-2, -1)$ (Paper~19~\cite{louderback-paper19}), the Strip-1 conic $\Ccal_{-1} : r^2 + x^2 = 2$ with integer identity $P_{\mathrm{id}} = (1, 1)$ carries the purely rational-bilinear binary operation (requiring only $+, -, \times, \div 2$ on $\Q^2$, with zero radicals and zero imaginary unit):
+\begin{equation}
+\label{eq:odot-c1}
+(x_1, r_1) \odot_{-1} (x_2, r_2)
+\;:=\;
+\left(\frac{x_1 r_2 + x_2 r_1 - r_1 r_2 + x_1 x_2}{2},\;\;
+\frac{r_1 r_2 - x_1 x_2 + x_1 r_2 + x_2 r_1}{2}\right).
+\end{equation}
+
+\begin{theorem}[Minimal-Prior Strip-1 Reconstruction of $\Q(i)$, ${\Z[i]}$, and $\C$ via $\Ccal_{-1}$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:conic-Qi-iso}
+Extending the rational-bilinear Strip-1 conic product $\odot_{-1}$ of~\eqref{eq:odot-c1} to all of $\Q^2$ yields an exact field reconstruction of $\Q(i)$ and $\C$, machine-checked by all $15$ conic theorems \lean{odotC1\_comm} through \lean{parity\_lattice\_equiv\_Zi} in \code{Paper21OperatorSetAndTier15D.lean}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact Global Field Isomorphism:} With coordinatewise addition $+$ on $\Q^2$, the $\Q$-linear bijection
+\begin{equation}
+\label{eq:zeta-c1-iso}
+\begin{aligned}
+\zeta_{-1} &: (\Q^2, +, \odot_{-1}) \xrightarrow{\;\sim\;} (\Q(i), +, \cdot), \\
+\zeta_{-1}(x, r) &:= \frac{r + i x}{1 + i} = \frac{r + x}{2} + i\,\frac{x - r}{2},
+\qquad
+\zeta_{-1}^{-1}(u + iv) = (u + v, u - v)
+\end{aligned}
+\end{equation}
+is a field isomorphism satisfying $\zeta_{-1}(P_{\mathrm{id}}) = 1$ and $\zeta_{-1}(I_{\mathrm{conic}}) = i$, where the integer order-$4$ conic torsion point $I_{\mathrm{conic}} := (1, -1) \in \Ccal_{-1}(\Z)$ obeys
+\begin{equation}
+\label{eq:icon-sq}
+I_{\mathrm{conic}} \odot_{-1} I_{\mathrm{conic}} \;=\; (-1, -1) \;=\; -P_{\mathrm{id}} \qquad (\text{inside } \Z^2).
+\end{equation}
+The conic norm $N(x, r) := \frac{x^2 + r^2}{2} = |\zeta_{-1}(x, r)|^2$ is strictly multiplicative, every nonzero $(x, r) \in \Q^2$ has rational inverse $\frac{2}{x^2 + r^2}(r, x)$, the parity lattice $\Lambda_{\mathrm{even}} := \{(x, r) \in \Z^2 : x \equiv r \pmod{2}\} = \Z(1,1) \oplus \Z(1,-1)$ is ring-isomorphic to $\Z[i]$, the Pythagorean generator $(\frac{7}{5}, \frac{1}{5})$ maps to $\frac{4+3i}{5}$, and norm completion yields $(\R^2, +, \odot_{-1}) \xrightarrow{\sim} \C$.
+\item \emph{Direct $1$D Scalar Strip-1 Pure-Imaginary Forcing at $x = 2$:} Restricting to the $1$D scalar law $A_{-2,-1}^{\mathrm{BC}}(a, b) = \frac{a R_b + b R_a - R_a R_b + ab}{2}$ ($R_x = \sqrt{2 - x^2}$, $x^{\ominus_{-1}} = R_x$), stepping past the compact integer domain $\{-1, 0, 1\}$ to the minimal integer $x = 2$ forces
+\begin{equation}
+\label{eq:scalar-c1-imag}
+\begin{aligned}
+2^{\ominus_{-1}} &= i\sqrt{2}, \qquad A_{-2,-1}^{\mathrm{BC}}(-1, 2) = -i\sqrt{2} \in i\R^\times, \\
+A_{-2,-1}^{\mathrm{BC}}(2, 2) &= 3 + 2i\sqrt{2} \in \Q(i\sqrt{2}) \setminus \R,
+\end{aligned}
+\end{equation}
+while at $q = -\frac{2}{3}$ we obtain $R_{-2/3}(2) = i$ exactly.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $(x_3, r_3) := (x_1, r_1) \odot_{-1} (x_2, r_2)$. Direct expansion gives $r_3 + x_3 = x_1 r_2 + x_2 r_1$ and $x_3 - r_3 = x_1 x_2 - r_1 r_2$, whereas
+\begin{align*}
+\zeta_{-1}(x_1, r_1)\,\zeta_{-1}(x_2, r_2)
+&= \frac{(r_1 r_2 - x_1 x_2) + i(x_1 r_2 + x_2 r_1)}{2i} \\
+&= \frac{x_1 r_2 + x_2 r_1}{2} + i\,\frac{x_1 x_2 - r_1 r_2}{2} = \zeta_{-1}(x_3, r_3),
+\end{align*}
+identically on $\Q^2$ without imposing $r^2 + x^2 = 2$ (\lean{zetaC1\_mul}). Since $\zeta_{-1}$ is a $\Q$-linear bijection sending $\Z[i]$ onto $\{(u+v, u-v) : u, v \in \Z\} = \Lambda_{\mathrm{even}}$, all ring, norm, inverse, and completion properties transport identically from $\Q(i)$ and $\C$. Item~(2) follows by direct substitution of $R_2 = i\sqrt{2}$ and $R_{-1} = 1$.
+\end{proof}
+
+\subsection{Construction~A Strip-1 complex forcing and the super-unit threshold \texorpdfstring{$q_* = \frac{e}{e-1}$}{q* = e/(e-1)}}
+
+\begin{theorem}[Construction~A Strip-1 Complex Forcing and Super-Unit Phase Transition; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL} + \ep{NUMERICAL}]
+\label{thm:constA-complex-forcing}
+For canonical Construction~A, $\Phi_q(x) = (1 - q)x + q\ln x$ ($\alpha = \frac{1-q}{q}$), Strip-1 complex forcing obeys a sharp boundary governed by the threshold $q_* := \frac{e}{e - 1} \approx \code{1.5819767}\ldots$ (Lean \lean{qStar\_gt\_one}--\lean{degeneracy\_locus\_two\_two}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Positive-Real Non-Forcing Wall for $q \in (0, 1)$ (\ep{NULL}):} For every $q \in (0, 1)$, $\Phi_q : \Rpos \xrightarrow{\sim} \R$ is strictly increasing and bijective; hence $A_q, A_q^{-1}, M_q$ always admit unique positive real solutions on $\Rpos^2$, forcing zero non-real numbers.
+\item \emph{Signed-Integer Strip-1 Forcing at $q = \frac{1}{2}$:} The equation $u e^u = ab\, e^{a+b}$ has zero real solutions on any branch whenever $ab\, e^{a+b} < -e^{-1}$. At $(a, b) = (1, -1)$ we get $u e^u = -1 < -e^{-1}$, forcing unconditionally on every branch
+\begin{equation}
+\label{eq:w0-neg1}
+A_{1/2}(1, -1) = W_0(-1) = \code{-0.3181315052}\ldots + \code{1.3372357014}\ldots i \in (\C \setminus \Qbar) \cap (\C \setminus \R)
+\end{equation}
+(transcendental by Hermite--Lindemann~\cite{lindemann1882}; likewise $A_{1/2}^{-1}(-1, 1) = W_0(-e^2)$), and generating $\C = \R[A_{1/2}(1, -1)]$ from a single Strip-1 evaluation. (By contrast, at $(-1, -1)$ the exponentialized equation $u e^u = e^{-2} > 0$ still admits the positive real root $W_0(e^{-2})$ even though the principal-log Strip-1 equation forces $W_1(e^{-2}) \in \C \setminus \R$; at $(1, -1)$, every branch simultaneously escapes $\R$.)
+\item \emph{Positive-Integer Super-Unit Forcing ($q > 1$) and Phase Transition at $q_* = \frac{e}{e-1}$:} For $q > 1$ ($\beta = \frac{q-1}{q} > 0$), $\Phi_q$ attains its global maximum on $\Rpos$ at $x_*(q) = \frac{q}{q-1}$ with value
+\begin{equation}
+\label{eq:ymax-super}
+y_{\max}(q) \;:=\; q\!\left(\ln\frac{q}{q-1} - 1\right) \;>\; 0 \quad\Longleftrightarrow\quad 1 \;<\; q \;<\; q_* := \frac{e}{e-1}.
+\end{equation}
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \emph{Regime~I ($1 < q < q_*$, $y_{\max}(q) > 0$):} Whenever $\Phi_q(a) + \Phi_q(b) > y_{\max}(q)$ for $a, b \in \N_{>0}$, $(-\beta u)e^{-\beta u} = -C < -e^{-1}$ has zero real solutions in all of $\R$. Minimal rational witness $q = \frac{3}{2}$, $(a, b) = (2, 3)$ gives $A_{3/2}(2, 3) = -3 W_0(-2 e^{-5/3}) = \code{2.9470077809}\ldots - \code{0.6893826717}\ldots i \in (\C \setminus \Qbar) \cap (\C \setminus \R)$ (res $4.30 \times 10^{-137}$). By contrast, $(2, 2) \in \lociA$ satisfies $\Phi_q(4) = 2\Phi_q(2)$ identically (\lean{degeneracy\_locus\_two\_two}), always retaining the real root $u = 4$ (\ep{NULL}).
+  \item \emph{Regime~II ($q \ge q_*$, $y_{\max}(q) \le 0$):} At $q = 2$, $y_{\max}(2) = 2\ln 2 - 2 < 0$ (\lean{yMaxSuper\_two\_neg}) implies $\Phi_2(a) + \Phi_2(b) \le y_{\max}(2)$, so $A_2(\Rpos^2)$ retains real solutions (\ep{NULL}), while positive-integer inverse $A_2^{-1}(1, 2) = -2 W_0(-e^{-1/2}) = \code{1.3258184862}\ldots - \code{1.9449578454}\ldots i$ and Strip-2 $M_2(1, \frac{1}{2}) = -2 W_0(-\frac{1}{2}e^{-1/4})$ exceed $y_{\max}(2)$ and force $\C \setminus \R$ unconditionally (res $1.72 \times 10^{-136}$).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $q \in (0, 1)$, $\Phi_q'(x) = (1-q) + q/x > 0$ and $\lim_{x\to 0^+}\Phi_q = -\infty$, $\lim_{x\to\infty}\Phi_q = +\infty$, giving~(1). For~(2), $\min_{u\in\R} u e^u = -e^{-1}$, so $u e^u = -1$ has no real roots; if $w \in \Qbar^\times$ solved $w e^w = -1$, then $e^w = -1/w \in \Qbar^\times$, contradicting Hermite--Lindemann~\cite{lindemann1882}. For~(3), $\Phi_q'(x) = -(q-1) + q/x = 0 \iff x = \frac{q}{q-1}$, giving~\eqref{eq:ymax-super}; for $C > e^{-1}$, $(-\beta u)e^{-\beta u} \ge -e^{-1} > -C$ on $u > 0$ and $(-\beta u)e^{-\beta u} \ge 0 > -C$ on $u \le 0$, ruling out all real roots. Transcendence of every witness again follows from Hermite--Lindemann.
+\end{proof}
+
+\subsection{Complete \texorpdfstring{$10 \times 8$}{10 x 8} mixed-set forcing phase diagram and asymmetric forcing}
+
+Table~\ref{tab:mixed-set-matrix} compiles the minimal output set $S_{\mathrm{out}}$ forced by generic pairs $(a, b) \in S_1 \times S_2$ across all ten ambient number/algebra sets and eight canonical ranks $r \in \{-1, 0, 1, \frac{3}{2}, 2, \frac{5}{2}, 3, 4\}$ on $\Mfive$ (writing $\Tbb := \C \setminus \Qbar$, $\Tbb_+ := \Tbb \cap \Rpos$, $\Tbb_{\C} := \Tbb \cap (\C \setminus \R)$, and noting that at Bennett rank $r = -1$ base $\sqrt{2}$, $2[-1]_{\sqrt{2}} 4 = 2\log_2(2\log_2 6) \in \R_{>2}\setminus\Q$ unconditionally by Gelfond--Schneider and $\in \Tbb_+$ under SC, while unconditional transcendence is \ep{OPEN}).
+
+\begin{table}[ht]
+\centering
+\caption{Complete Mixed-Set Forcing Transition Matrix $(s, r; S_1 \times S_2) \mapsto S_{\mathrm{out}}$ across $10$ sets and $8$ ranks on $\Mfive$ (\ep{PROVED (unconditional)} except $r = -1$ transcendence \ep{OPEN}).}
+\label{tab:mixed-set-matrix}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllllll@{}}
+\toprule
+Rank $r$ \& Slice $(s, q)$ & $\N_{>0}^2$ & $(\Z\setminus\{0\}) \times \N_{>0}$ & $\Q_{>0}^2$ & $(\Q^\times)^2$ & $\Q(i)^\times \times \Q(i)^\times$ & $\Z \times (\Qbar\setminus\Q)$ vs.\ $(\Qbar\setminus\Q) \times \Z$ & $\Dbb$ / $\Hbb$ \\
+\midrule
+$r = -1$ (Bennett $\sqrt{2}$) & $\R_{>2}\setminus\Q$ & $\R_{>2}\setminus\Q$ & $\R_{>2}\setminus\Q$ & $\R_{>2}\setminus\Q$ & $\C$ & $\R_{>2}$ / $\R_{>2}$ (sym.) & $\Dbb$ / $\Hbb$ \\
+$r = 0$ ($b+1$ / $s=-1,q=-1$) & $\N_{>0}$ ($\Z$) & $\N_{>0}$ ($\Z$) & $\Q_{>0}$ ($\Q$) & $\Q$ & $\Q(i)$ & $\Qbar$ / $\Qbar$ & $\Dbb$ / $\Hbb$ \\
+$r = 1$ ($a+b$, all $s$) & $\N_{>0}$ & $\Z$ & $\Q_{>0}$ & $\Q$ & $\Q(i)$ & $\Qbar$ / $\Qbar$ & $\Dbb$ / $\Hbb$ \\
+$r = \frac{3}{2}$, $s = -1$ & $\Q_{>0}$ & $\Q$ & $\Q_{>0}$ & $\Q$ & $\Q(i)$ & $\Qbar$ / $\Qbar$ & $\Dbb$ / $\Hbb$ \\
+$r = \frac{3}{2}$, $s = 0$ ($(\sqrt{a}+\sqrt{b})^2$) & $\Qrad_{>0}$ & $\C \setminus \R$ ($2i$) & $\Qrad_{>0}$ & $\Qrad(i)$ & $\Qrad$ & $\Qrad$ / $\Qrad$ & $\Dbb$ / $\Hbb$ \\
+$r = \frac{3}{2}$, $s = -2$, $q = \frac{1}{2}$ & $\Q(\sqrt{d})$ & $\Q(\sqrt{d})$ & $\Q(\sqrt{d})$ & $\Q(\sqrt{d})$ & $\Qrad$ & $\Qbar$ / $\Qbar$ & $\Dbb$ / 3D $\im\Hbb$ \\
+$r = \frac{3}{2}$, $s = -2$, $q = -1$ & $\Q(i\sqrt{2})$ & $i\R^\times$ & $\Qrad(i)$ & $\Qrad(i)$ & $\Qrad$ & $\Qbar$ / $\Qbar$ & $\Dbb$ / 3D $S^3$ \\
+$r = \frac{3}{2}$, $s = +1$, $q = \frac{1}{2}$ & $\Tbb_+$ (off $\lociA$) & $\Tbb_{\C}$ ($W_0(-1)$) & $\Tbb_+$ & $\Tbb_{\C}$ & $\Tbb_{\C}$ & $\Tbb$ / $\Tbb$ & $\Dbb$ / $\Hbb$ \\
+$r = 2$ ($ab$, all $s$) & $\N_{>0}$ & $\Z\setminus\{0\}$ & $\Q_{>0}$ & $\Q^\times$ & $\Q(i)^\times$ & $\Qbar$ / $\Qbar$ & $\Dbb$ / $\Hbb$ \\
+$r = \frac{5}{2}$, $s = -1$ ($M_{-1,1/2}^{\mathrm{BC}}$) & $\Q_{>0}$ & $\Q$ & $\Qrad_{>0}$ & $\Qrad(i)$ & $\C$ & $\Tbb$ vs.\ $\Qbar$ (asym.) & $\Dbb$ / $\Hbb$ \\
+$r = \frac{5}{2}$, $s = 0$ ($b^2 a$) & $\N_{>0}$ & $\Z\setminus\{0\}$ & $\Q_{>0}$ & $\Q^\times$ & $\Q(i)^\times$ & $\Qbar$ / $\Qbar$ & $\Dbb$ / $\Hbb$ \\
+$r = \frac{5}{2}$, $s = -2$, $q = \frac{1}{2}$ & $\Q(\sqrt{d})$ & $\Q(\sqrt{d})$ & $\Qrad_{>0}$ & $\Qrad$ & $\C$ & $\Tbb$ vs.\ $\Qbar$ (exact asym.) & $\Dbb$ / 3D $\im\Hbb$ \\
+$r = \frac{5}{2}$, $s = +1$, $q = \frac{1}{2}$ & $\Tbb_+$ (off $\lociB$) & $\Tbb_{\C}$ (p-log $b\ge 2$) & $\Tbb_+$ & $\Tbb_{\C}$ & $\Tbb_{\C}$ & $\Tbb$ / $\Tbb$ & $\Dbb$ / $\Hbb$ \\
+$r = 3$ ($a^b$) & $\N_{>0}$ & $\Z\setminus\{0\}$ & $\Qrad_{>0}$ & $\Qrad(i)$ & $\Tbb_{\C}$ ($i^i$) & $\Tbb$ vs.\ $\Qbar$ ($2^{\sqrt{2}}$ vs.\ $2$) & $\Dbb$ / $\Hbb$ \\
+$r = 4$ (${}^b a$) & $\N_{>0}$ & $\C\setminus\R$ (${}^3(-2)$) & $\Qrad_{>0}$ & $\C$ & $\Tbb_{\C}$ & $(\Qbar\setminus\Q)\times\N_{\ge 2} \to \Tbb$ & $\Dbb$ / $\Hbb$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{theorem}[Three Sharp Asymmetric Forcing Theorems on $\Mfive$; \ep{PROVED (unconditional)} + \ep{CITED}]
+\label{thm:asymmetric-forcing}
+Mixed-set forcing on $\Mfive$ exhibits three sharp directional asymmetries:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Construction~A Strip-2 Sign-Split Forcing ($M_{1,1/2}$):} On $\N_{>0}^2 \setminus \lociB$, $M_{1,1/2}(a, b) = W_0(a^b e^{ab}) \in \Tbb_+$ unconditionally ($M_{1,1/2}(2,3) = W_0(8e^6)$). On $\Z_{<0} \times \N_{\ge 2}$, the principal-log equation $\Phi_{1/2}(u) = \frac{b}{2}(a + \ln|a| + i\pi)$ has zero real solutions (since $\im\Phi_{1/2}(\R^\times) \subseteq \{0, \frac{\pi}{2}\}$ while $\frac{b\pi}{2} \ge \pi$), forcing $M_{1,1/2}(-1, 2) = W_1(e^{-2}) \in \Tbb_{\C}$; simultaneous all-branch non-real forcing occurs on $\Z_{<0} \times \Z_{<0}$ ($M_{1,1/2}(-1, -1) = W_0(-e) \in \Tbb_{\C}$).
+\item \emph{Relativistic $s = -2$ Strip-2 Order-Reversal Asymmetry ($M_{-2,1/2}^{\mathrm{BC}}$):} For every $a \in \Z \setminus \{1\}$ and $b \in \Qbar \setminus \Q$, $M_{-2,1/2}^{\mathrm{BC}}(a, b) \in \Tbb$ unconditionally by Gelfond--Schneider ($M_{-2,1/2}^{\mathrm{BC}}(7, \sqrt{2}) = \code{14.5844238455}\ldots$), whereas for every $a \in \Qbar$ and $b \in \Z$, $M_{-2,1/2}^{\mathrm{BC}}(a, b) \in \Qbar$ identically ($M_{-2,1/2}^{\mathrm{BC}}(\sqrt{2}, 2) = -5 + 4\sqrt{3}$).
+\item \emph{3D Quaternionic $s = -2$ Vector-vs.-Angle Transcendence Jump:} Under the 3D relativistic gyrogroup law $\oplus_{-2,1/2}$ on $\im(\Hbb) \cong \R^3$ (Paper~19~\cite{louderback-paper19}), the integral lattice vectors $\ba = (1, 1, 1)$ and $\bb = (2, 2, 0)$ yield a rational sum $\ba \oplus_{-2,1/2} \bb = (\frac{19}{3}, \frac{19}{3}, \frac{13}{3}) \in \Q^3$ and rational rotation matrix $\gyr[\ba, \bb] \in \SO(3, \Q)$ with $\cos\omegaTW = \frac{31}{33}$, yet Niven's theorem~\cite{niven1956} and Gelfond--Schneider~\cite{gelfond1934,schneider1934} unconditionally force
+\begin{equation}
+\label{eq:tw-angle-transc}
+\frac{\omegaTW\bigl((1,1,1), (2,2,0); \tfrac{1}{2}\bigr)}{\pi} \;=\; \frac{1}{\pi}\arccos\frac{31}{33} \;=\; \code{0.11138875402306378803}\ldots \;\in\; \Tbb.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Items~(1) and~(2) follow directly from Hermite--Lindemann~\cite{lindemann1882} and the quadratic relation $(\sqrt{2}+1)(\lambda^b)^2 - 2x\lambda^b - (\sqrt{2}-1) = 0$ coupled with Gelfond--Schneider~\cite{gelfond1934}. For~(3), $\cos\omegaTW = \frac{31}{33} \notin \{0, \pm\frac{1}{2}, \pm 1\}$ forces $\beta := \omegaTW/\pi \notin \Q$ by Niven~\cite{niven1956}; since $(-1)^\beta = e^{i\omegaTW} = \frac{31 + 8i\sqrt{2}}{33} \in \Qbar$, Gelfond--Schneider forces $\beta \notin \Qbar$.
+\end{proof}
+
+\subsection{Universal rational-rank field collapse versus Ax independence and pure Strip-1 antichain}
+
+For a rational fractional rank $q \in (0, 1) \cap \Q$ ($\alpha := \frac{1-q}{q} \in \Q_{>0}$), compare the full two-sided field closure $\Kbb_{1,q} := \Cl(\{1, 2\}; \{+, -, \times, \div, A_{1,q}, A_{1,q}^{-1}\})$ against the pure Strip-1 group $\Kbb_{1,q}^{(1)} := \Cl(\{1, 2\}; \{A_{1,q}, A_{1,q}^{-1}\})$. Four theorems completely resolve their relationship.
+
+\begin{theorem}[Universal Rational-Rank Field Collapse; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} for field incomparability]
+\label{thm:universal-rational-collapse}
+Let $q_1, q_2 \in (0, 1) \cap \Q$ be any two rational fractional ranks ($\alpha_j = \frac{1-q_j}{q_j}$, $\lambda = \frac{\alpha_1}{\alpha_2} \in \Q_{>0}$). For all $p > 0$ and $s \in \R$, define the strictly positive rational functions
+\begin{equation}
+\label{eq:universal-reparam}
+\begin{aligned}
+a'(p, s) &:= s^2 + p + 1, \qquad b'(p, s) := \frac{p(s^2 - s + p + 1)}{s^2 + 1}, \\
+c'(p, s) &:= \frac{(s^2 + p + 1)(s^2 - s + p + 1)}{s^2 + 1}.
+\end{aligned}
+\end{equation}
+Then $a', b', c' > 0$, $a' b' / c' \equiv p$, and $a' + b' - c' \equiv s$ identically (Lean \lean{reparam\_pos}, \lean{reparam\_prod\_and\_sum}), yielding for all $a, b > 0$ (\lean{universal\_rational\_rank\_Phi\_collapse})
+\begin{equation}
+\label{eq:collapse-identity}
+A_{1, q_1}(a, b) \;=\; \frac{\alpha_2}{\alpha_1}\, A_{1, q_2}^{-1}\!\Bigl(c',\; A_{1, q_2}(a', b')\Bigr) \qquad \bigl(p = \lambda ab,\; s = \lambda(a + b)\bigr),
+\end{equation}
+and identically for $A_{1, q_1}^{-1}(a, b)$ with $(p, s) = (\lambda b/a, \lambda(b - a))$. Consequently, all rational fractional ranks collapse unconditionally to one universal field (and differential-operator field over $\C(x)$):
+\begin{equation}
+\label{eq:universal-field-collapse}
+\Kbb_{1, q_1} \;=\; \Kbb_{1, q_2} \;=\; \Cl\Bigl(\Q_{>0};\; \bigl\{+, -, \times, \div,\, (p, s) \mapsto W_0(p e^s)\bigr\}\Bigr) \;=:\; \Kbb_{1, \Q}^{\mathrm{fr}}.
+\end{equation}
+In particular, $A_{1,1/2}(1,2) = 2 A_{1,1/3}^{-1}(1, A_{1,1/3}(2, \frac{1}{2})) \in \Kbb_{1,1/3}$ (\lean{collapse\_half\_in\_third\_witness}), $A_{1,1/3}(1,2) = \frac{1}{2} A_{1,1/2}^{-1}(2, 8) \in \Kbb_{1,1/2}$ (\lean{collapse\_third\_in\_half\_witness}), functionally $A_{1,1/2}(1, x) = 2 A_{1,1/3}^{-1}(\frac{x+1}{x-2}, \frac{x(x+1)}{2(x-2)})$ for all $x > 2$, $\Om = W_0(1) \in \Kbb_{1,q}$ for every $q \in (0,1) \cap \Q$, and the algebraically closed closures $\overline{\Kbb}_{1, q}$ coincide across all $q \in (0, 1) \cap \Qbar$ as $\overline{\Kbb}_{1, \Q}^{\mathrm{fr}}$.
+\end{theorem}
+
+\begin{proof}
+Positivity follows from $s^2 - s + p + 1 = (s - \frac{1}{2})^2 + p + \frac{3}{4} > 0$, and rational simplification yields $a'b'/c' = p$ and $a' + b' - c' = s$. Since $\Phi_{q_2}(A_{1,q_2}^{-1}(c', A_{1,q_2}(a', b'))) = \Phi_{q_2}(a') + \Phi_{q_2}(b') - \Phi_{q_2}(c')$, exponentiating gives $\frac{1}{\alpha_2} W_0(\alpha_2 p e^{\alpha_2 s})$. Multiplying by $\frac{\alpha_2}{\alpha_1}$ yields~\eqref{eq:collapse-identity}. Because $\lambda \in \Q_{>0} \subset \Kbb_{1,q_2}$ and $a', b', c' \in (\Kbb_{1,q_2})_{>0}$, structural induction gives $\Kbb_{1,q_1} \subseteq \Kbb_{1,q_2}$, and symmetry gives~\eqref{eq:universal-field-collapse}. Setting $(p, s) = (1/\alpha, 0)$ places $\Om \in \Kbb_{1,q}$.
+\end{proof}
+
+\begin{theorem}[Unconditional Ax--Schanuel Independence of 1-Variable Traces and 1-Call Obstruction; \ep{PROVED (unconditional)} + \ep{CITED} Ax~\cite{ax1971} + \ep{NULL}]
+\label{thm:ax-trace-independence}
+Despite the field collapse~\eqref{eq:universal-field-collapse}, individual 1-variable fractional-rank traces $f_q(x) := A_{1, q}(1, x)$ are algebraically independent across distinct ranks:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Strictly Ordered Negative Real Branch Points:} Each $f_q(x) = \frac{1}{\alpha} W_0(\alpha x e^{\alpha(1+x)})$ has primary negative real square-root branch point $x^*(\alpha) := \frac{1}{\alpha} W_0(-e^{-(1+\alpha)}) \in (-\infty, 0)$, and $\alpha \mapsto x^*(\alpha)$ is strictly increasing on $\Rpos$.
+\item \emph{Unconditional Algebraic Independence:} For any $m \ge 1$ and any $0 < q_1 < \cdots < q_m < 1$ (rational or irrational),
+\begin{equation}
+\label{eq:ax-trace-trdeg}
+\trdeg_{\C(x)} \C(x)\bigl(A_{1,q_1}(1, x), \dots, A_{1,q_m}(1, x)\bigr) \;=\; m.
+\end{equation}
+\item \emph{1-Call Forward Rational Obstruction (\ep{NULL}):} For $q_1 \neq q_2$ ($\lambda \neq 1$), no $r_1, r_2 \in \C(x)$ satisfy $r_1 + r_2 = \lambda(1 + x)$ and $r_1 r_2 = \lambda x$, because $\disc_x(\lambda^2(1+x)^2 - 4\lambda x) = -16\lambda^2(\lambda - 1) \neq 0$; hence $A_{1, q_2}^{-1}$ in~\eqref{eq:collapse-identity} is indispensable.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Setting $t := -W_0(-e^{-(1+\alpha)}) \in (0, 1)$ gives $\alpha(t) = t - 1 - \ln t$ and $x^*(\alpha) = -g(t)$ with $g(t) = \frac{t}{t - 1 - \ln t}$; direct differentiation yields $\alpha'(t) = \frac{t-1}{t} < 0$ and $g'(t) = \frac{-\ln t}{(t-1-\ln t)^2} > 0$, proving $\frac{dx^*}{d\alpha} > 0$. Setting $z_j(x) := \alpha_j(f_{q_j}(x) - 1 - x)$ gives $e^{z_j} = x/f_{q_j}$. Any nontrivial relation $\sum c_j z_j = C \in \C$ violates the square-root blowup $|z'_{j_*}(x)| \asymp (x - x^*(\alpha_{j_*}))^{-1/2}$ at the maximal $\alpha_{j_*}$ with $c_{j_*} \neq 0$, where all remaining $z_j$ are holomorphic. Ax's theorem~\cite{ax1971} then gives $1 + \trdeg_{\C(x)}\C(x)(f_{q_1}, \dots, f_{q_m}) \ge \trdeg_{\C}\C(z_1, \dots, z_m, e^{z_1}, \dots, e^{z_m}) \ge m + 1$, proving~\eqref{eq:ax-trace-trdeg}. Item~(3) is the discriminant calculation.
+\end{proof}
+
+\begin{theorem}[Infinite Pairwise-Incomparable Antichain of Pure Strip-1 Groups $\Kbb_{1, q}^{(1)}$; \ep{PROVED (unconditional)} on $\Qbar$ + \ep{PROVED (conditional)} on SC + \ep{OPEN} unconditionally]
+\label{thm:strip1-antichain}
+Dropping ambient field arithmetic $+, -, \times, \div$, for every distinct pair $q_1 \neq q_2 \in (0, 1) \cap \Q$ the pure Strip-1 groups $\Kbb_{1, q}^{(1)} = \Cl(\{1, 2\}; \{A_{1,q}, A_{1,q}^{-1}\})$ satisfy:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact Algebraic Intersection (\ep{PROVED (unconditional)}):} By the universal identity $(2^n - 2n)\Phi_q(1) + n\Phi_q(2) = \Phi_q(2^n)$ (\lean{strip1\_powers\_of\_two\_intersection}) and Hermite--Lindemann~\cite{lindemann1882},
+\begin{equation}
+\label{eq:strip1-alg-cap}
+\Kbb_{1, q_1}^{(1)} \;\cap\; \Kbb_{1, q_2}^{(1)} \;\cap\; \Qbar \;=\; \bigl\{2^n : n \in \Z_{\ge 0}\bigr\}.
+\end{equation}
+\item \emph{Exact Full Intersection and Infinite Antichain under SC (\ep{PROVED (conditional)}):} Assuming SC, $\Kbb_{1, q_1}^{(1)} \cap \Kbb_{1, q_2}^{(1)} = \{2^n : n \in \Z_{\ge 0}\}$, so $\{\Kbb_{1, q}^{(1)} : q \in (0,1) \cap \Q\}$ forms an infinite pairwise-incomparable antichain.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every $y \in \Kbb_{1, q}^{(1)}$ obeys $\alpha y + \ln y = \alpha(m + 2n) + n\ln 2$ for unique $(m, n) \in \Z^2$, and $m = 2^n - 2n$ ($n \ge 0$) realizes $y = 2^n$. For $y \in \Kbb_{1,q_1}^{(1)} \cap \Kbb_{1,q_2}^{(1)}$, subtracting the two equations eliminates $\ln y$ and gives $y = r + k\ln 2$ ($r, k \in \Q$). If $n_1 = n_2 = n$ ($k = 0$), Hermite--Lindemann on $\alpha_1(r - m_1 - 2n) = \ln(2^n/r)$ forces $r = 2^n$ and $m_1 = m_2 = 2^n - 2n$ ($n \ge 0$). If $n_1 \neq n_2$ ($k \neq 0$), then $y = r + k\ln 2 \notin \Qbar$ immediately proves~\eqref{eq:strip1-alg-cap}; substituting into the first equation yields $r + k\ln 2 = 2^{n_1 - \alpha_1 k} e^{\alpha_1(m_1 + 2n_1 - r)}$, contradicting Hermite--Lindemann if the exponent vanishes and contradicting SC on $(1, \ln 2)$ if it is nonzero.
+\end{proof}
+
+\begin{theorem}[Complete Algebraic Disjointness $\overline{\Kbb}_{1,\Q}^{\mathrm{fr}} \cap \EL = \Qbar$ and Transcendental-Rank Escape; \ep{PROVED (conditional)} on SC + \ep{OPEN} unconditionally]
+\label{thm:disjointness-transc-escape}
+Assume Schanuel's Conjecture (SC). Then the universal algebraically closed rational-rank field $\overline{\Kbb}_{1,\Q}^{\mathrm{fr}}$ and Chow's elementary field $\EL$ satisfy:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Complete Algebraic Disjointness:} One has $\overline{\Kbb}_{1,\Q}^{\mathrm{fr}} \cap \EL = \Qbar$. In particular, $e, \pi, \ln 2, 2^{\sqrt{2}}, L_{1/2}(1,2) \notin \overline{\Kbb}_{1,\Q}^{\mathrm{fr}}$, while $\Om, A_{1/2}(1,2), A_{1/3}(1,2) \notin \EL$.
+\item \emph{Transcendental-Rank Escape:} For $q_\pi := \frac{1}{1 + \pi}$, $A_{1, q_\pi}(1, 1) = \frac{1}{\pi} W_0(\pi e^{2\pi}) = \code{1.81096800908118055845}\ldots \notin \overline{\Kbb}_{1,\Q}^{\mathrm{fr}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), represent $\beta \in \overline{\Kbb}_{1,\Q}^{\mathrm{fr}} \cap \EL$ in a zero-predimension Type-$W$ tower $K_M = \overline{\Q(G_M, e^{G_M})}$ ($e^{z_i} = \frac{p_i}{z_i + s_i}$) and a zero-predimension Type-E/L tower $L_N = \overline{\Q(H_N, e^{H_N})}$. Suppose $G_M \cap H_N \neq \{0\}$; let $j \ge 1$ be minimal with $G_M \cap H_j \neq \{0\}$, pick $w \in (G_M \cap H_j) \setminus \{0\}$, and let $i \ge 1$ be minimal with $w \in G_i$. Since $G_{i-1} \cap H_{j-1} = \{0\}$, SC forces $\delta(G_{i-1} + H_{j-1}) = 0$ on $F := \overline{K_{i-1} \cdot L_{j-1}}$. Writing $w = g + c z_i = h + d u_j$ ($c, d \in \Q^\times$), both Type~E ($u_j \in L_{j-1} \implies z_i \in F \implies e^{z_i} \in F$) and Type~L ($e^{u_j} \in L_{j-1}^\times \implies e^{z_i} \in F^\times \implies z_i = p_i / e^{z_i} - s_i \in F$) give $z_i, e^{z_i} \in F$, so SC forces $z_i \in G_{i-1} + H_{j-1}$, whence $w = g' + h'$ with $h' = w - g' \in G_M \cap H_{j-1} = \{0\}$, contradicting minimality of $i$. Thus $G_M \cap H_N = \{0\}$, so SC forces $K_M$ and $L_N$ to be algebraically disjoint over $\Qbar$, yielding $K_M \cap L_N = \Qbar$.
+For~(2), put $y := A_{1, q_\pi}(1,1) \in \Rpos \setminus \{2\}$, $z_0 := i\pi$ ($e^{z_0} = -1$), $z_1 := \pi(y - 2)$ ($e^{z_1} = 1/y$), and $V := \spann_{\Q}(z_0, z_1)$ ($\dim V = 2$). If $y \in K_M \subset \overline{\Kbb}_{1,\Q}^{\mathrm{fr}}$, then any nonzero $v = a z_0 + b z_1 \in V \cap G_M$ yields $\pi \in K_M$ (as $ai + b(y-2) \neq 0$ for $b \neq 0$), contradicting $\pi \in \EL \setminus \Qbar$ via~(1). Hence $V \cap G_M = \{0\}$, yet $\trdeg_{K_M} K_M(V, e^V) \le 1 < 2$, violating SC on $G_M + V$.
+\end{proof}
+
+Table~\ref{tab:sec3-landmarks} records all $18$ certified $135$-dps landmarks across the minimal-prior complex forcing, asymmetric forcing, and fractional-rank collapse theorems of Section~\ref{sec:minimal-complex} (max equation residual $1.28 \times 10^{-135}$).
+
+\begin{table}[ht]
+\centering
+\caption{All $18$ certified $120$-digit landmarks from Section~\ref{sec:minimal-complex} (\ep{NUMERICAL}, $135$-dps working precision, max residual $1.28 \times 10^{-135}$).}
+\label{tab:sec3-landmarks}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rllll@{}}
+\toprule
+\# & Landmark & Exact Symbolic Form & Certified Value (First 24 Digits) & Residual / Provenance \\
+\midrule
+1 & $A_{1/2}(1, -1)$ & $W_0(-1)$ & \code{-0.318131505204764135... + 1.337235701430689409...i} & \code{2.15e-137} ($\in \Tbb_{\C}$) \\
+2 & $A_{1/2}^{-1}(-1, 1)$ & $W_0(-e^2)$ & \code{1.139021913449117338... + 2.073184155161425801...i} & \code{1.28e-135} ($\in \Tbb_{\C}$) \\
+3 & Threshold $q_*$ & $e / (e - 1)$ & \code{1.581976706869326424385002...} & \code{0.0} ($\in \Tbb_+$) \\
+4 & $A_{3/2}(2, 3)$ & $-3 W_0(-2 e^{-5/3})$ & \code{2.947007780902834068... - 0.689382671734722425...i} & \code{4.30e-137} ($\in \Tbb_{\C}$) \\
+5 & $A_{3/2}(3, 3)$ & $-3 W_0(-3 e^{-2})$ & \code{2.802341897236149871... - 1.325012522140064042...i} & \code{3.55e-136} ($\in \Tbb_{\C}$) \\
+6 & $A_2^{-1}(1, 2)$ & $-2 W_0(-e^{-1/2})$ & \code{1.325818486212025293... - 1.944957845411886163...i} & \code{1.72e-136} ($\in \Tbb_{\C}$) \\
+7 & $M_2(1, \frac{1}{2})$ & $-2 W_0(-\frac{1}{2}e^{-1/4})$ & \code{1.924100299375221007... - 0.672277275913063389...i} & \code{1.72e-136} ($\in \Tbb_{\C}$) \\
+8 & $2[-1]_{\sqrt{2}} 4$ & $2\log_2(2\log_2 6)$ & \code{4.740286703892002508819383...} & \code{6.88e-136} ($\notin\Q$; SC $\Tbb_+$) \\
+9 & $M_{1,1/2}(2, 3)$ & $W_0(8 e^6)$ & \code{6.247293251497974022350756...} & \code{0.0} ($\in \Tbb_+$) \\
+10 & $M_{1,1/2}(-1, 2)$ & $W_1(e^{-2})$ & \code{-3.689000679485343009... + 3.962751833576773753...i} & \code{0.0} ($\in \Tbb_{\C}$) \\
+11 & $M_{1,1/2}(-1, -1)$ & $W_0(-e)$ & \code{0.394979082707293389... + 1.788188041383629202...i} & \code{3.54e-136} ($\in \Tbb_{\C}$) \\
+12 & $M_{-2,1/2}^{\mathrm{BC}}(7,\sqrt{2})$ & $\sinh$-Chebyshev & \code{14.584423845579211501504788...} & \code{3.44e-136} ($\in \Tbb_+$, GS) \\
+13 & $\omegaTW/\pi$ & $\frac{1}{\pi}\arccos\frac{31}{33}$ & \code{0.111388754023063788037851...} & \code{0.0} ($\in \Tbb_+$, Niven+GS) \\
+14 & $A_{1,1/2}(1, 2)$ & $W_0(2e^3)$ & \code{2.699923676071047182020383...} & \code{3.44e-136} ($\in \Kbb_{1,1/3}$) \\
+15 & $A_{1,1/3}(1, 2)$ & $\frac{1}{2}W_0(4e^6)$ & \code{2.826970728145060723787631...} & \code{0.0} ($\in \Kbb_{1,1/2}$) \\
+16 & $x^*(\alpha = 1)$ & $W_0(-e^{-2})$ & \code{-0.158594339563039362153395...} & \code{8.60e-137} (Ax branch pt) \\
+17 & $x^*(\alpha = 2)$ & $\frac{1}{2}W_0(-e^{-3})$ & \code{-0.026234548728857436204937...} & \code{8.60e-137} (Ax branch pt) \\
+18 & $A_{1,q_\pi}(1, 1)$ & $\frac{1}{\pi}W_0(\pi e^{2\pi})$ & \code{1.810968009081180558450142...} & \code{8.60e-137} ($\notin\overline{\Kbb}_{1,\Q}^{\mathrm{fr}}$ SC) \\
+\bottomrule
+\end{tabular}}
+\end{table}

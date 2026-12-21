@@ -1,0 +1,39 @@
+\contentsline {section}{\tocsection {}{1}{Introduction, Architectural Overview, Prior-Art Demarcation, and Provenance Ledger}}{4}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{Position in the 5D Master Space series}}{4}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Prior-art demarcation and originality summary}}{5}{subsection.1.2}%
+\contentsline {subsection}{\tocsubsection {}{1.3}{Strict epistemic provenance ledger and master summary}}{5}{subsection.1.3}%
+\contentsline {part}{\tocpart {Part}{}{Part I. Operator-First Number Systems, Minimal-Prior Complex Forcing, and Indeterminance-Graded Hyperfields on $\mathcal {M}_5$}}{6}{section*.2}%
+\contentsline {section}{\tocsection {}{2}{Operator-First Number-System Closure Hierarchy}}{6}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{Finitary partial-operator closures and classical reconstruction ($r = 0, 1, 2, 3$)}}{7}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{The Countability Wall versus Ostrowski metric completion}}{8}{subsection.2.2}%
+\contentsline {subsection}{\tocsubsection {}{2.3}{Complete all-$n$ Schanuel-conditional strict Rank-4 numeric tower}}{9}{subsection.2.3}%
+\contentsline {subsection}{\tocsubsection {}{2.4}{Continuous-rank reconstruction on $\mathcal {M}_5$: the Six-Slice Atlas}}{11}{subsection.2.4}%
+\contentsline {subsection}{\tocsubsection {}{2.5}{Higher analytic closures: periods $\mathcal {P}$, exponential periods $\mathcal {P}^{\exp }$, and differential closures}}{13}{subsection.2.5}%
+\contentsline {section}{\tocsection {}{3}{Minimal-Prior Strip-1 Complex Forcing, Mixed-Set Phase Diagram, and Universal Rational-Rank Field Collapse}}{14}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{Spherical $s = -2, q = -1$ conic field isomorphism $(\mathbb {Q}^2, +, \odot _{-1}) \xrightarrow {\sim } \mathbb {Q}(i)$}}{14}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{Construction\nonbreakingspace A Strip-1 complex forcing and the super-unit threshold $q_* = \frac {e}{e-1}$}}{16}{subsection.3.2}%
+\contentsline {subsection}{\tocsubsection {}{3.3}{Complete $10 \times 8$ mixed-set forcing phase diagram and asymmetric forcing}}{17}{subsection.3.3}%
+\contentsline {subsection}{\tocsubsection {}{3.4}{Universal rational-rank field collapse versus Ax independence and pure Strip-1 antichain}}{18}{subsection.3.4}%
+\contentsline {section}{\tocsection {}{4}{Indeterminance-Graded Hyperfields, $\mathbb {Z}^n$ Branch Trees, and Simultaneous Fracture at Rank 3}}{20}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Multivalued branch-set classification across ranks $1$--$3$ and $\mathbb {Z}^n$ branch trees}}{21}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{Maslov dequantization to Viro's tropical hyperfield $\mathbb {T}_{\mathrm {hyp}}$ and Paper\nonbreakingspace 4 \code {DeqBoxplus}}}{23}{subsection.4.2}%
+\contentsline {subsection}{\tocsubsection {}{4.3}{Exact 5D sensitivity laws and bridge to Paper\nonbreakingspace 15's universal zero-estimate barrier}}{24}{subsection.4.3}%
+\contentsline {subsection}{\tocsubsection {}{4.4}{Simultaneous Three-Axis Fracture at Rank\nonbreakingspace 3, new flipping models $\mathcal {M}_{e^e}, \mathcal {M}_{W_2}$, and the 16-Constant Atlas}}{25}{subsection.4.4}%
+\contentsline {part}{\tocpart {Part}{}{Part II. Tier-1 Capstones: The Ax-Free $W_n$ Liouvillian Hierarchy, the Four-World Ceiling Dichotomy, Formal Verification, and Open Problems}}{27}{section*.3}%
+\contentsline {section}{\tocsection {}{5}{Tier-1 Capstone\nonbreakingspace A: The Ax-Free $W_n$ Super-Root Liouvillian Hierarchy, Universal Non-Integrability Persistence, and $p$-Adic Transfer}}{27}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{Targeted prior-art audit and originality demarcation}}{27}{subsection.5.1}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{The Ax-free Commuting-Symmetry Engine and full interleaved $\mathcal {L}(W_1)$ non-membership}}{28}{subsection.5.2}%
+\contentsline {subsection}{\tocsubsection {}{5.3}{Universal Non-Integrability Persistence and the sharp $n = 1$ vs.\ $n \ge 2$ dichotomy}}{31}{subsection.5.3}%
+\contentsline {subsection}{\tocsubsection {}{5.4}{The $p$-adic $W_n$ tower, limit collapse to $x\exp _p(-x)$, and full $\mathcal {M}_p(D_p)$ transfer}}{32}{subsection.5.4}%
+\contentsline {section}{\tocsection {}{6}{Tier-1 Capstone\nonbreakingspace B: The Four-World Algebraic-Hit Ceiling Dichotomy ($2 < 3 < 4 < 5 < 6 \le 7$)}}{34}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{Prior-art audit and originality confirmation}}{34}{subsection.6.1}%
+\contentsline {subsection}{\tocsubsection {}{6.2}{Rank-$\le 2$ 3D Hensel lifting on $\Ehat (\mathbb {Q}_p)$: exact sharp $= 5$ at $p \in \{5, 11\}$ and $6$-hit breakthrough at $p = 7$}}{34}{subsection.6.2}%
+\contentsline {subsection}{\tocsubsection {}{6.3}{Carlitz degree-$\le 3$ exact sharp ceiling $= 4$ in $\mathbb {F}_7((1/T))$ and $\mathbb {F}_8((1/T))$}}{36}{subsection.6.3}%
+\contentsline {subsection}{\tocsubsection {}{6.4}{The Multi-Component $\mathbb {Q}_p$-Projection Theorem and the Definitive 17-Fiber Master Table}}{37}{subsection.6.4}%
+\contentsline {section}{\tocsection {}{7}{Lean\nonbreakingspace 4 Machine Verification and Complete Computational Verification Ledger}}{38}{section.7}%
+\contentsline {subsection}{\tocsubsection {}{7.1}{Lean\nonbreakingspace 4 formalization ($85$ public theorems, $0$ \code {sorry})}}{39}{subsection.7.1}%
+\contentsline {subsection}{\tocsubsection {}{7.2}{Complete five-script Python verification ledger ($46/46$ check groups)}}{40}{subsection.7.2}%
+\contentsline {section}{\tocsection {}{8}{Open Problems and Standalone Publication Blueprint}}{40}{section.8}%
+\contentsline {subsection}{\tocsubsection {}{8.1}{Six sharp open problems}}{41}{subsection.8.1}%
+\contentsline {subsection}{\tocsubsection {}{8.2}{Standalone publication blueprint for the Tier-1 Capstones}}{41}{subsection.8.2}%
+\contentsline {section}{\tocsection {}{}{References}}{42}{section*.4}%

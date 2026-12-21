@@ -1,0 +1,139 @@
+\section{Universal \texorpdfstring{$(\Om, b)$}{(Omega, b)} Two-Term Miracles, Tightened \texorpdfstring{$\kappa = 1$}{kappa = 1} Effective Measures, and Non-Archimedean Advances}
+\label{sec:miracles-nonarch}
+
+This section brings together our unified generalized two-term transcendence miracle theory on $s = 1$ and cross-slice $\Mfive$ curves, our $2.5\times$--$3.8\times$ tightened zero-black-box $\kappa = 1$ Hermite--Pad\'e effective measure engine and relativistic $s = -2$ pullback dichotomy, the universal $(e, b)$ pinned-fold and critical phase boundary laws, and the decisive non-Archimedean breakthroughs across ramified $\Cp$, Carlitz $\Fq((1/T))$, and unramified $p$-adic elliptic $\Ehat_B(5\Z_5)$ (resolving Paper~18's Open Problems~1 and~2 and leading directly into Paper~21's Tier-1 four-world capstone).
+
+\subsection{Universal affine \texorpdfstring{$(P, Q)$}{(P, Q)} two-term miracles and the HL-only \texorpdfstring{$(\Om, b)$}{(Omega, b)} breakthrough}
+
+Consider any positive real $s = 1$ curve $y : (0,\infty) \to \Rpos$ ($u = q/(1-q)$) solving $y(u) + u\ln y(u) = P + uQ$ ($P > 0$, $V := e^Q \neq P$), which simultaneously encompasses Canonical Strip~1 ($P = a+b, Q = \ln(ab)$), Canonical Strip~2 ($P = ab, Q = b\ln a$), Box--Cox Strip~1 ($P = a+b-1, Q = \ln(ab)$), and Log-Chart Strip~2 ($z = \ln y$).
+
+\begin{lemma}[Universal Ray-Slope and Coupled-Affine Derivative Identities; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{lem:ray-coupled-deriv}
+For every solution $y(u) > 0$ of $y(u) + u\ln y(u) = P + uQ$ ($P > 0$, $P \neq e^Q$) and every $u \in (0,\infty)$, the following two exact derivative laws hold:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Universal Ray-Slope Identity (valid in BOTH Regime~I and Regime~II):}
+\begin{equation}
+\label{eq:ray-slope-deriv}
+\frac{d}{du}\!\left(\frac{y(u)}{u}\right) = -\frac{y(u)(P+u)}{u^2(y(u)+u)} < 0
+\end{equation}
+(\lean{universal_ray_slope_deriv}); more generally, $\frac{d}{du}((y(u)-\gamma_0)/u) < 0$ everywhere on $(0,\infty)$ for every $\gamma_0 \le 0$.
+\item \emph{Universal Coupled-Affine Identity:} Whenever $Q = cP + \gamma_0 + \Lambda_0$ ($1 + cu \neq 0$),
+\begin{equation}
+\label{eq:coupled-affine-deriv}
+\frac{d}{du}\!\left(\frac{y(u) - \gamma_0 u}{1 + cu}\right) = \frac{y(u)(\Lambda_0 - cu - \ln y(u)) - \gamma_0 u}{(1+cu)^2(y(u)+u)}
+\end{equation}
+(\lean{universal_coupled_affine_deriv}).
+\end{enumerate}
+\end{lemma}
+
+Let $\Lcal := \{\ln\alpha : \alpha \in \Qbar^\times\}$. Any affine $\Qbar$-relation $\lambda P + \mu Q = \gamma_0 + \Lambda_0$ ($\Lambda_0 \in \Qbar\cdot\Lcal$) collapses Paper~18's unconditional ceiling from $\le 2$ down to $\le 1$, producing five infinite families of unconditional two-term miracles without Schanuel's conjecture.
+
+\begin{theorem}[Universal Affine $(P, Q)$ Two-Term Miracle Master Theorem; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{PROVED (computer-assisted)} + \ep{OPEN}]
+\label{thm:affine-2term-miracles}
+For any curve $y(u)$ solving $y(u) + u\ln y(u) = P + uQ$ ($P > 0, P \neq e^Q$), the following five unconditional two-term miracle families hold (using Hermite--Lindemann~\cite{hermite1873,lindemann1882} alone when coefficients and ranks are rational, and Baker~\cite{baker1966} in full $\Qbar$ generality):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Pure-Log $P$ ($P = \gamma_0 + \Lambda_0$, $\gamma_0 \in \Qbar_{\le 0}$):} For any $q_1 \neq q_2 \in \Qbar\cap(0,1)$, at least one of $\{y(q_1), y(q_2)\}$ is transcendental---yielding Strip~1 $\{\pi[1+q_1]\pi, \pi[1+q_2]\pi\}$, $\{A_{1,q_1}^{\mathrm{BC}}(\pi,\pi), A_{1,q_2}^{\mathrm{BC}}(\pi,\pi)\}$, Strip~2 $\{2[2+q_1]\pi, 2[2+q_2]\pi\}$, and HL-only $\{(\ln 2)[1+q_1](\ln 2), (\ln 2)[1+q_2](\ln 2)\}$.
+\item \emph{Pure-Log $Q$ ($Q = \Lambda_0$, $\gamma_0 = 0$):} At most one algebraic point on $[0, 1)$, generalizing Paper~18's $\{e\pi, e[2+q]\pi\}$ to $\{(e^\alpha)[2+q](\beta\pi), \beta\pi e^\alpha\}$ and HL-only $\{e\ln 2, e[2+q]\ln 2\}$.
+\item \emph{Shifted-Log $Q$ ($Q = \gamma_0 + \Lambda_0$, $\gamma_0 \neq 0$):} Generalizes Paper~18's $\{e[1+q_1]e, e[1+q_2]e\}$ to $(e^\alpha, e^\beta)$, $(e^{-1}, e^{-1})$, $(\theta_1 e^\alpha, \theta_2 e^\beta)$, and $(e^\alpha, \beta)$ (noting $e[2+q]2 \equiv e[1+q]e$, whereas $\{e[2+q_1]3, e[2+q_2]3\}$ is distinct).
+\item \emph{Flagship Universal $(\Om, b)$ HL-Only Miracle (ZERO hypotheses on $b > 0$!):} Because $\Om = W_1(1)$ satisfies $\Om e^{\Om} = 1 \iff \ln\Om = -\Om$, Canonical Strip~2 of $(\Om, b)$ obeys $Q_2(\Om, b) = -P_2(\Om, b) = -\Om b$ and $y(u) + u\ln y(u) = (1-u)\Om b$ identically, with fixed midpoint $y(1) = \Om[\frac{5}{2}]b \equiv \Om \in \Tbb$ (\lean{omega_strip2_coupled_identity}). Consequently:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item For EVERY real $b > 0$ (simultaneously covering the landmarks $b \in \{\Om, \gamma, G, \zeta(3), W_2(1), \delta_{\mathrm{Gomp}}, e, \pi\}$) and every $q \in \Qbar\cap(0,1)$, at least one of $\{\Om^b,\, \Om[2+q]b\}$ is unconditionally transcendental (HL~1882 alone for $q \in \Q$!).
+\item On $0 < b \le e^{\Om} = 1.76322283\ldots$ (covering $\Om, \gamma, G, \zeta(3), W_2(1), \delta_{\mathrm{Gomp}}$), $y(u) < 1$ everywhere, forcing at most ONE algebraic point across the entire closed interval $[0, 1]$ (including both $\Om b$ and $\Om^b$); for $b > e^{\Om}$, the sharp $y = 1$ crossing occurs at $(\Om, 2/\Om)$ ($\Om[\frac{7}{3}](2/\Om) = 1$ while $\Om b = 2$).
+\end{itemize}
+\item \emph{Positive-Coupling $(a_c, b)$ Zero-Pocket Miracle and \ep{OPEN} generic $\{eb, e[2+q]b\}$:} For $a_c = \exp(-W_0(-c))$ solving $\ln a_c = c a_c$ ($c \in (0, e^{-1})\cap\Qbar$; at $c = 1/3$, $a_{1/3}^{-1} = 0.53845 < \gamma$), every $b \ge a_c^{-1}$ gives $F'(u) < 0$ everywhere with zero poles and at most one algebraic point on $[0, 1]$. By contrast, generic $\{eb, e[2+q]b\}$ for $b \in \{\gamma, G, \zeta(3)\}$ reduces to $c_1 + c_2\ln\alpha_2 + c_3 e^{-1} = 0$ and remains \ep{OPEN} unconditionally.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Cross-Slice $W_n$/$\sroot_3$ and Elliptic CM Miracles; \ep{PROVED (unconditional)} + \ep{CITED}]
+\label{thm:cross-slice-elliptic-miracles}
+Across non-Strip-1 slices of $\Mfive$, three additional unconditional miracle families hold:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item For all $n \ge 2$, $\alpha \in \Qbar_{>0}$, and $(s,q) \in \Galgbar$, at least one element of the pair $\{W_n(\alpha),\, A_{s,q}^{\mathrm{BC}}(W_n(\alpha), e^{W_n(\alpha)})\}$ is transcendental (Hermite--Lindemann~\cite{hermite1873,lindemann1882}).
+\item For all $\alpha \in \Qbar_{>1}$ not of the form $m^{m^m}$, $a \in \Qbar_{>0}\setminus\{1\}$, $s \in \{-2,-1\}$, and $q \in (0,1)\cap\Qbar$, at least one of $\{\sroot_3(\alpha), M_{s,q}^{\mathrm{BC}}(a, \sroot_3(\alpha))\}$ is transcendental (using Paper~18's $\sroot_3(\alpha)\notin\Q$ and Gelfond--Schneider~\cite{gelfond1934,schneider1934}).
+\item On ANY real $E/\Qbar$ and any pair $(a, b)$ with $\exp_E(a+b) \in E(\Qbar)$, at most one algebraic rank $q$ yields $\exp_E(A_{1,q}^{\mathrm{ell}}(a,b)) \in E(\Qbar)$ (W\"ustholz~\cite{wustholz1989}); on CM curves $E_i$ and $E_\rho$, $A_{s,q}^{\mathrm{BC}}(\omega_1, \eta_1) \in \Tbb$ individually for every $(s,q) \in \Galgbar$ by Chudnovsky~\cite{chudnovsky1984} and Nesterenko~\cite{nesterenko1996}.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Tightened \texorpdfstring{$\kappa = 1$}{kappa = 1} Hermite--Pad\'e measures, \texorpdfstring{$s = -2$}{s = -2} pullbacks, and pinned \texorpdfstring{$(e, b)$}{(e, b)} fold laws}
+
+Replacing Paper~18's fixed-slack Hermite--Pad\'e schedule with exact minimal-feasible degrees $n_{\min}(Q)$ ($Q \le Q_0$) plus $\theta$-optimized Robbins--Stirling analytic tails ($\theta \in [1.08, 1.12]$) slashes Paper~18's effective constants by $2.5\times$--$3.8\times$ and yields independent-denominator $\kappa_{\mathrm{ind}} = 1$ measures on all eight universal $(\Om, b)$ pairs!
+
+\begin{theorem}[Tightened Zero-Black-Box $\kappa = 1$ Effective Measures and $s = -2$ Pullback Dichotomy; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL} + \ep{OPEN}]
+\label{thm:tightened-hp-kappa1}
+The following zero-black-box and pullback effective Diophantine measures hold for all $Q \ge 2$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Paper~18 Triples T1--T5 slashed $2.5\times$--$3.8\times$ ($\kappa_{\mathrm{com}} = 1$, Table~\ref{tab:hp-tightened}):} Common-denominator constants $C_{\mathrm{com}}(Q \ge 2)$ drop from $(19, 34, 42, 52, 59)$ down to $(7, 11, 11, 17, 23)$ (and $Q \ge 10$: $(1, 2, 2, 3, 5)$!).
+\item \emph{Universal $(\Om, b)$ $\kappa_{\mathrm{ind}} = 1$ at optimal rank $q_* = 2/3$:} Because $e^{d y(u)} = (\Om^b)^{m-d} y(u)^{-m}$ puts only $y(u) = p_2/r_2$ inside the exponential, ALL EIGHT pairs $\{\Om^b, \Om[\frac{8}{3}]b\}$ ($b \in \{\pi, e, \zeta(3), G, \delta_{\mathrm{Gomp}}, \gamma, \Om, W_2(1)\}$) satisfy $\max(|\Om^b - p_1/r_1|, |\Om[\frac{8}{3}]b - p_2/r_2|) > \exp(-C_{\mathrm{ind}} Q\ln Q)$ with $\kappa_{\mathrm{ind}} = 1$ EVEN FOR INDEPENDENT DENOMINATORS $1 \le r_1, r_2 \le Q$ ($C_{\mathrm{ind}} = 8$ for $b = \pi, e$; $C_{\mathrm{ind}} = 10$ for $b \in \{\zeta(3), G, \delta_{\mathrm{Gomp}}, \gamma, \Om, W_2(1)\}$; $Q \ge 10$: $2$--$3$!). Likewise $\{e\ln 2, e[\frac{5}{2}]\ln 2\}$ achieves $C_{\mathrm{com}} = 6$ ($q_* = 1/2$), $\{e[\frac{3}{2}]e, e[\frac{5}{3}]e\}$ achieves $C_{\mathrm{com}} = 28$, and $\{e[\frac{5}{2}]3, e[\frac{8}{3}]3\}$ achieves $C_{\mathrm{com}} = 42$; for $\{e\pi, e[2+q]\pi\}$, single-exponential HP is \ep{NULL} and Waldschmidt~\cite{waldschmidt1993,waldschmidt2000} is height-optimal at $q_* = 1/2$.
+\item \emph{Relativistic $s = -2$ quartic units and pullback dichotomy:} $\lambda_{1/2}(2)$ and $\lambda_{1/2}(3)$ are monic quartic algebraic units ($X^4 + 8X^3 - 22X^2 + 8X + 1 = 0$, $h = \frac{1}{2}\ln(2+\sqrt{5}) = 0.7218$; $X^4 + 12X^3 - 42X^2 + 12X + 1 = 0$, $h = \frac{1}{2}\ln(3+\sqrt{10}) = 0.9092$). For $M_{-2,1/2}^{\mathrm{BC}}(a, \sqrt{2})$, Laurent--Mignotte--Nesterenko~\cite{lmn1995} does not apply directly \ep{NULL} ($\sqrt{2} \notin \Z$), whereas Waldschmidt~\cite{waldschmidt2000} yields explicit $D \le 8$ bounds. On the diagonal biquadratic $Q_{p,r}(T)$ ($\disc_T = 16 r^2 d((d-m)r^2 + mp^2)$), Mahler~\cite{mahler1932} and Baker~\cite{baker1965} give $\mu(A_{-2,q}^{\mathrm{BC}}(e,e)) \le 6$ and $\mu(A_{-1,q}^{\mathrm{BC}}(e,e)) \le 3$; for $A_{-2,q}^{\mathrm{BC}}(\pi,\pi)$, naive all-$p/r$ $\mu(\pi)$ pullback fails \ep{NULL} (quadratic irrational approximations), whereas along the dense Pell--NSW conic $(d-m)r^2 + mp^2 = ds^2$ Zudilin~\cite{zudilin2014} gives $|A_{-2,q}^{\mathrm{BC}}(\pi,\pi) - p/r| > c_{q,\varepsilon} r^{-5.095412-\varepsilon}$, complemented over all $p/r$ by Feldman~\cite{feldman1960}/Waldschmidt~\cite{waldschmidt2000} (and $\mu(A_{-1,q}^{\mathrm{BC}}(a,\pi)) = \mu(\pi) \le 7.103205$ by Zeilberger--Zudilin~\cite{zeilberger-zudilin2020}; polynomial all-$p/r$ $\mu(A_{-2,q}^{\mathrm{BC}}(\pi,\pi))$ remains \ep{OPEN}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Tightened zero-black-box $\kappa = 1$ Hermite--Pad\'e effective constants ($Q \ge 2$; $Q \ge 10$) across Paper~18 Triples T1--T5 and new Paper~19 two-term miracles.}
+\label{tab:hp-tightened}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Target Tuple & Old $C_{\mathrm{com}}$ & New $C_{\mathrm{com}}$ ($Q\ge 2$; $Q\ge 10$) & $\kappa_{\mathrm{ind}}$ & New $C_{\mathrm{ind}}$ ($Q\ge 2$; $Q\ge 10$) & Gain \\
+\midrule
+T1: $\{e+\pi, e[\frac{3}{2}]\pi, e[\frac{5}{3}]\pi\}$ & $19$ & $7$ ($1$) & $3$ & $3$ ($1$) & $2.71\times$ \\
+T2: $\{e\pi, e[\frac{3}{2}]\pi, e[\frac{5}{3}]\pi\}$ & $34$ & $11$ ($2$) & $2$ & $7$ ($1$) & $3.09\times$ \\
+T3: $\{e[\frac{4}{3}]\pi, e[\frac{3}{2}]\pi, e[\frac{5}{3}]\pi\}$ & $42$ & $11$ ($2$) & $3$ & $5$ ($1$) & $3.82\times$ \\
+T4: $\{\pi^e, \pi[\frac{5}{2}]e, \pi[\frac{8}{3}]e\}$ & $52$ & $17$ ($3$) & $2$ & $14$ ($2$) & $3.06\times$ \\
+T5: $\{\pi^\pi, \pi[\frac{5}{2}]\pi, \pi[\frac{8}{3}]\pi\}$ & $59$ & $23$ ($5$) & $2$ & $18$ ($4$) & $2.57\times$ \\
+$\{\Om^b, \Om[\frac{8}{3}]b\}$ ($b = \pi, e$; $q_* = \frac{2}{3}$) & --- & $7$ ($2$) & $1$ & $8$ ($2$) & New $\kappa_{\mathrm{ind}}=1$! \\
+$\{\Om^b, \Om[\frac{8}{3}]b\}$ ($b \in \{\gamma,G,\zeta(3),\Om,W_2(1)\}$) & --- & $9$ ($2$) & $1$ & $10$ ($3$) & New $\kappa_{\mathrm{ind}}=1$! \\
+$\{e\ln 2, e[\frac{5}{2}]\ln 2\}$ ($q_* = \frac{1}{2}$) & --- & $6$ ($1$) & $2$ & $4$ ($1$) & New $\kappa_{\mathrm{com}}=1$ \\
+$\{e[\frac{3}{2}]e, e[\frac{5}{3}]e\}$ & --- & $28$ ($9$) & $2$ & $26$ ($11$) & Optimal pair \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{theorem}[Universal $(e, b)$ Pinned Canonical Strip-2 Fold and Log-Chart Critical Phase Boundary; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:eb-pinned-fold}
+For EVERY $b \in \Rpos \setminus \{1\}$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Pinned Canonical Strip-2 fold:} One real Strip-2 fold of $(e, b)$ is pinned identically at $y_{\mathrm{fold}}(e, b) \equiv e$ (\lean{pinned_canonical_strip2_fold_eq}) with universal $b$-independent fold rank $r_{\mathrm{fold}}(e) = \frac{3e - 2}{e - 1} = 3.581976706869\ldots$ (\lean{pinned_canonical_strip2_fold_rank}). The 4th Pole-Free S-Wave phase ($K_2(e,b) > e^{-1}$) holds iff $b < \frac{1}{e-1} = 0.5819767\ldots$, capturing $(e, W_2(1)), (e, \Om)$, and $(e, \gamma)$ ($\gamma = 0.57721 < 0.58197$) while $(e, G)$ and $(e, \zeta(3))$ lie in the Two-Pole Fold phase.
+\item \emph{Log-Chart Strip-2 critical phase boundary:} For every $b > e^{-1}$, $K_2^{\mathrm{LC}}(e, b) = b\exp(-(1+\ln b)) \equiv e^{-1}$ identically (\lean{log_chart_strip2_critical_boundary}), placing the entire ray $\{a = e, b > e^{-1}\}$ on the exact pole-fold coalescence boundary $z = 1 \iff y = e$. Across all $14$ oriented $(\gamma, G, \zeta(3), \Om, W_2(1), e)$ curves, Strip-1/Strip-2 values are certified to $\le 2.1\times 10^{-140}$ and $10/10$ landmark constants pass $125$-dps PSLQ (\ep{NULL}, $\mathrm{maxcoeff} = 10{,}000$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Non-Archimedean breakthroughs: Fermat-residue sealing of ramified \texorpdfstring{$\Cp$}{Cp}, Carlitz exact degree-\texorpdfstring{$\le 2$}{<=2} ceiling \texorpdfstring{$= 4$}{= 4}, and shattering \texorpdfstring{$\Ehat_B(5\Z_5)$}{E\_B(5Z\_5)} to \texorpdfstring{$4$}{4} and \texorpdfstring{$5$}{5}}
+
+We now resolve the sharpest open ceiling frontiers left by Paper~18 across all three non-Archimedean worlds ($\Cp$, Carlitz $\Cinf$, and $p$-adic elliptic $\Ehat(\Cp)$).
+
+\begin{theorem}[Ramified $\Cp$ Rational-Rank Rigidity: No-Cancellation Strassmann, Fermat-Residue Sealing, and Galois $H(s)$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{OPEN}]
+\label{thm:ramified-cp-fermat-galois}
+For rational ranks $u_j \in \Q^\times$ on $1 + \mfrak_{\Cp}$ ($\delta := \min_{j \ge 2} v_p(y_j/y_1 - 1) = v_p(\alpha_0 - 1) > 0$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{No-Cancellation Strassmann and Fermat-Residue Boundary Sealing ($\forall\, p \ge 5$):} When $0 < \delta < 1$, $v_p(\lambda) = m + \delta \notin \Z$ prevents valuation cancellation in $a_n = (-1)^n(\frac{1}{n-1} - \frac{\lambda}{n})$, forcing $\Nstr(G, \delta) = 2$ on $(\frac{1}{p-2}, 1)$. At the exact boundary $\delta = \frac{1}{p-2}$ ($m \le -1$), rational ranks force residues $\bar{x}_j \in \Fp$, where Fermat's Little Theorem ($x^p = x$) collapses the degree-$p$ boundary polynomial $a_1 x - \frac{1}{2}x^2 + u_0 x^p$ to a quadratic (\lean{fermat_residue_collapse}) with ONLY roots $0$ and $1$ in $\Fp$ (\lean{fermat_residue_only_zero_one}) and non-simultaneous derivative vanishing (\lean{fermat_residue_deriv_sep}), capping total multiplicity at $1 + 2 = 3$. Hence on the ENTIRE closed disk $\{v_p(y-1) \ge \frac{1}{p-2}\}$ (arbitrary residue field $\overline{\Fp}$!), the rational-rank ceiling is EXACT $= 3$---sealing EVERY extension $K/\Qp$ of ramification index $e \le p - 2$ (including all quadratic and cubic extensions of $\Q_5$, all quintic $\Q_7$, etc.; $4, 5$ \ep{NULL}!).
+\item \emph{Global Galois-Conjugate $H(s)$ Sealing and $p \in \{2, 3\}$ tightening:} For EVERY odd prime $p \ge 3$ and ANY algebraic $\alpha_0$ with $r_1(\Q(\alpha_0)) \ge 2$ (arbitrary ramification $e$!), eliminating $r_j \in \Q$ between two negative real conjugates $(-a_1, -a_2)$ yields $H(s_j) = \frac{(a_2+1)a_1^{s_j} - (a_1+1)a_2^{s_j}}{a_2 - a_1} \in \{\pm 1\}$, forcing $N_{\mathrm{rat}}^{(1,p)} \le 3$ unconditionally (and $\le 2$ if $0 < a_1 < 1 < a_2$, killing Paper~18's Golden-Ratio $-\phiG^{-2}$ for rational ranks!). For $p \in \{2, 3\}$, $\delta > \frac{1}{2}$ seals to $= 3$, quadratic $\Q_3$ tightens to $\le 4$, $p = 2$ Galois $H_+(s)/H_{\mathrm{opp}}(s)$ seals positive-conjugate bases without mixed-sign squares to $\le 3$, and exhaustive scans across $2{,}399$ bases find $0$ four-hits, leaving only the deeply ramified $r_1 \le 1$ sliver \ep{OPEN}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Carlitz $\Fq((1/T))$ Three-Shape Anatomy, Exact Degree-$\le 2$ Ceiling $= 4$, and $N = q$ Degree Barrier $d \ge q - 1$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL} + \ep{OPEN}]
+\label{thm:carlitz-weierstrass-barrier}
+Inside $D_\infty(\logC) = \{v_\infty(x) > -\frac{q}{q-1}\}$ over $\Cinf = \widehat{\overline{\Fq((1/T))}}$ (via Yu~\cite{yu1986,yu1997}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Shattering $\le 3$ for ALL $q \ge 4$ and exact sharp $= 4$ in $\Fbb_4((1/T))$:} Catching the characteristic-$2$ loophole ($2 = 0$) in Paper~18 gives the degree-$1$ purely rational-rank $4$-hit witness $(a_1,a_2,a_3,a_4) = (0, 1, T, T+\omega)$ in $\Fbb_4((1/T))$ (certified to $O(T^{-43})$), sharply saturating Paper~18's $\le \max(3, 4) = 4$ ceiling ($N_{\max}(\Fbb_4) = 4$ exact!). For EVERY prime power $q \ge 4$ (odd or even!), the universal equal-degree-$2$ tuple $(0, T^2, cT^2 + c(c-1)T + 2c(c-1)(c-e), eT^2 + e(e-1)T)$ ($c \neq e \in \Fq\setminus\{0,1\}$) produces a simple Hensel root $v_\infty(Z) \ge q - 1 > q - 2$ inside $D_\infty(\logC)$ (certified at $(c,e) = (2,3)$ in $\Fbb_5$ and $\Fbb_7$ to $O(T^{-39})$), proving $4 \le N_{\max} \le q$ for EVERY $q \ge 4$!
+\item \emph{Three-Shape classification and exact degree-$\le 2$ ceiling $= 4$:} The Newton polygon of $G_C(w)/w$ has three shapes: Shape~1 caps $N \le 3$ (odd $q$) / $\le 4$ (even $q$); Shape~3 has unique nonzero root in $\Fq^\times$ (\lean{carlitz_shape3_unique_nonzero_root}), capping $N \le 3$ (odd $q$) / $\le 2$ (even $q$); hence EVERY $N \ge 5$ system ($q \ge 5$) MUST lie in Shape~2 (all $a_2,\dots,a_N$ of equal degree $d$ with distinct leading coefficients). By a 2D-subspace B\'ezout conic lemma (arbitrary degree: $N \le 4$) plus characteristic-by-characteristic analysis ($p = 2$, odd $p \notin \{2,5\}$, and $p = 5$ via the invariant $[Q^{-2}T^2]Z_{234} = c + e - 1 \pmod 5$), $\max_{\deg_T(a_j) \le 2} N_{\mathrm{alg}}^{(2,C)}(\Fq((1/T))) = 4$ EXACTLY for EVERY $q \ge 4$ ($5$ is \ep{NULL}!).
+\item \emph{Weierstrass valuation law and $N = q$ degree barrier $d \ge q - 1$:} In Shape~2, any $N = q$ saturation satisfies $v_\infty(e_j(w_2,\dots,w_q)) = j\delta + (q-2-j)(q-1)\varepsilon + (q-1-j)\eta$ ($1 \le j \le q - 2$, $\eta \ge 1$), forcing $S = \sum_{j=2}^q a_j \neq 0$ and the unconditional degree barrier $d \ge q - 1$ (killing $N = 5$ in $\Fbb_5$ for $d \le 3$, $N = 7$ in $\Fbb_7$ for $d \le 5$, $N = 8$ in $\Fbb_8$ for $d \le 6$), alongside the Catalan generating-function obstruction ($p \mid C_{p-2}$). High-degree $N \ge 5$ ($d \ge 4$ in $\Fbb_5$, $d \ge 3$ in $q \ge 7$) remains \ep{OPEN}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Shattering Unramified $p$-Adic Elliptic $\Ehat_B(5\Z_5)$ to $4$ (Positive Rational Ranks) and Exact Sharp $= 5$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]
+\label{thm:padic-elliptic-shatter}
+On good-reduction curves $E : Y^2 = X^3 + A_E X + B_E$ at $p \ge 5$ (via Lutz~\cite{lutz1937} and Bertrand~\cite{bertrand1977}), the formal-group cross-ratio obeys $\frac{\CR(z)}{\CR(t)} - 1 = -\frac{2A_E}{5}(t_1-t_2)(t_3-t_4)h_2(t) - \frac{3B_E}{7}(t_1-t_2)(t_3-t_4)h_4(t) + O(t^8)$ (forbidding symmetric $4$-tuples $(-b,-a,a,b)$ \ep{NULL}, and exhibiting a $p = 5$ Fermat-residue jump $v_5(A) = -2 \implies N \le 3$ vs.\ $v_5(A) \le -3$ unlocking all $5$ residues mod $5$). Using $2$D Hensel lifting (certified exact mod $5^{50}$ and mod $7^{35}$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Witness~A \& Witness~B (Shattering $3 \to 4$ with PURELY POSITIVE rational ranks!):} Using $(m_1, m_2, m_3, m_4) = (1, 2, 14, 18)$ ($h_2 = 7\cdot 5^3$), Witness~A gives $4$ algebraic hits on fixed $E_{23} : Y^2 = X^3 - X + 1$, and Witness~B on good-reduction $E_B : Y^2 = X^3 - X + B$ ($B \equiv 204701 \pmod{5^8}$) achieves ALL FOUR Strip-1 equations mod $5^{50}$ with strictly positive rational ranks
+\begin{equation}
+\label{eq:witness-b-ranks}
+u_1 = \frac{1762}{613}, \qquad u_2 = \frac{881}{619}, \qquad u_3 = \frac{881}{4369}, \qquad u_4 = \frac{881}{5619} \in \Q_{>0},
+\end{equation}
+and $L_E \notin \Qbar$ (Bertrand~\cite{bertrand1977}), proving unramified $\Ehat(5\Z_5)$ with positive rational ranks strictly exceeds BOTH Archimedean elliptic ($= 2$) AND unramified $\Cp$ ($= 3$): $4 > 3 > 2$!
+\item \emph{Witness~C (Exact Sharp $= 5$ Saturation!) and $p = 7, p \mid A_E$ $4$-hit witness:} Using $(m_1,\dots,m_5) = (1, 2, 8, 34, -45)$ ($\sum m_j = 0$, covering all $5$ residues mod $5$, $h_2 = 13\cdot 5^3$), $2$D Hensel lifting yields $E_B : Y^2 = X^3 - X + B$ ($B \equiv 101476 \pmod{5^8}$, $t_0 \equiv 236785 \pmod{5^8}$) where ALL FIVE points $P_0, [2]P_0, [8]P_0, [34]P_0, [-45]P_0 \in E_B(\Qbar)\cap\Ehat_B(5\Z_5)$ solve Strip~1 identically mod $5^{50}$ ($L_E \notin \Qbar$), \emph{sharply saturating} Paper~18's rank-$1$ Strassmann ceiling $= 5$! (Bonus: at $p = 7$, $E_{49,1} : Y^2 = X^3 + 49X + 1$ with $(1,2,3,4)$ yields a certified mod-$7^{35}$ $4$-hit witness inside the $\le 7$ regime, leading directly into Paper~21's Tier-1 four-world capstone!)
+\end{enumerate}
+\end{theorem}

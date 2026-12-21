@@ -1,0 +1,90 @@
+\section{Lean~4 Machine Verification and Complete Computational Ledger}
+\label{sec:verification}
+
+Every flagship unconditional analytic, algebraic, symplectic, differential, and asymptotic core of Paper~20 has been independently machine-checked in Lean~4~\cite{demoura2021} inside the zero-\code{sorry} module \code{Paper20RecursiveCalculus5D.lean} (located in \code{lean/Hyperops/Groups/}), complemented by $81/81$ automated symbolic, exact-rational, and $125$--$185$-dps numerical verification checks across five reproducible Python scripts executed under a strict $4$-thread CPU cap.
+
+\subsection{Lean~4 formalization (\texorpdfstring{$75/75$}{75/75} public theorems, \texorpdfstring{$0$}{0} \texorpdfstring{\code{sorry}}{sorry})}
+
+\begin{theorem}[Paper~20 Lean~4 Machine-Verification Certificate; \ep{PROVED (computer-assisted)}]
+\label{thm:paper20-lean-certificate}
+The Lean~4 module \code{Paper20RecursiveCalculus5D.lean} inside \code{lean/Hyperops/Groups/} ($1227$ lines, $75$ public theorems, $3$ private helpers, $30$ definitions) compiles cleanly with zero \code{sorry}s, zero custom axioms, and zero warnings across all four thematic layers of Paper~20:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Composed recursive integral--function transforms ($19$ public theorems):} exact exponential-integral Riccati and logarithmic-derivative fixed-point ODEs, all three regimes of the $(\alpha,\beta)$ power/radical trichotomy together with the linear square-root case $\sqrt{c} + x/2$, exact conserved Hamiltonians and first integrals for Sin--Cos, Sinh--Cosh, and Exp--Log (plus the exact entire $K_0 = 0$ solution $e^{x+1+e^x}$), the unconjugated relativistic $s = -2$ $\csch$ fixed point, and the unconjugated Construction~A quadrature-to-ODE law.
+\item \emph{Ramanujan--Gauss nested integrals, derivatives, and Landen towers ($20$ public theorems):} the universal $k$-decoupled calculus Ramanujan identity and its specialization to $3(1+x)$, constant and alternating Volterra continued-fraction ODEs, exact Gudermannian $\cos(\gd x) = \sech x$ duality, the $2^k$ pantograph strict supersolution inequalities and unconditional $\sqrt{7} < e$ separation, Airy Riccati--Schr\"odinger equivalence, the Fermi--Dirac period-$2$ orbit of $\Lcal[f] = f'/f$, and the $1$-step Gauss--Landen CM identity $\Llan((3-2\sqrt{2})^2) = 1/2$ with quadratic error contraction.
+\item \emph{Nested-operator symplectic ODEs, relativistic $C_{q,E}$, Painlev\'e, and period-$3$ Lyapunov ($15$ public theorems):} the Universal Period-$2$ Symplectic Hamiltonian Conservation Theorem, the Construction~A pure-quadratic Hamiltonian and difference-of-squares factorization, relativistic $s = -2$ Lorentz-factor conservation, Legendre modular invariant $j(1/\sqrt{2}) = j(\sqrt{2}) = 1728$ with inversion symmetry and $g_3 = 0$ CM loci, the Painlev\'e Surprise Riccati and second-order ODEs, Weierstrass $\wp$ Hamiltonian conservation, and the monotone period-$3$ global strict Lyapunov derivative identity, non-negativity, and equilibrium equivalence.
+\item \emph{Infinite-order 5D/7D differential series and $\infty$-jet fixed-point manifolds ($21$ public theorems):} the 7D dual telescoping commutator identity and commutative Duhamel collapse proved over an arbitrary non-commutative ring \code{[Ring R]}, exact relativistic $s = -2$ algebraic Borel resolvents on $\id$ and $x^2$, the Sophomore's Dream sharp Borel type $\tauB = e^{-1}$ and uniqueness of the saddle point $t = e^{-1}$, the universal 5D jet fixed-point eigenvalue theorem across Euclidean, Construction~A, harmonic, and relativistic light-cone slices, and the quantized $\alpha \to \infty$ Mittag--Leffler staircase ($u_1 = 4$, $u_2 = 27/4$, $u_3 = 256/27$, positivity, strict monotonicity, and tie-circle identity).
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:p20-lean4-crossindex} provides the complete verbatim cross-index mapping every single one of the $75/75$ public theorems of \code{Paper20RecursiveCalculus5D.lean} to its corresponding Paper~20 theorem.
+
+\begin{table}[ht]
+\centering
+\caption{Complete verbatim Lean~4 theorem cross-index for \code{Paper20RecursiveCalculus5D.lean} ($75/75$ public theorems, $0$ \code{sorry}, $0$ custom axioms).}
+\label{tab:p20-lean4-crossindex}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Paper~20 Section \& Theorem & Count & Verbatim Lean~4 Public Theorem Identifiers \\
+\midrule
+\S\ref{sec:composed}, Thm.~\ref{thm:exp-integral-tower} (Exp--integral tower) & $4$ & \lean{y\_exp\_zero}, \lean{y\_exp\_pos}, \lean{hasDerivAt\_y\_exp}, \lean{hasDerivAt\_log\_y\_exp} \\
+\S\ref{sec:composed}, Thm.~\ref{thm:power-radical-trichotomy} ($(\alpha,\beta)$ trichotomy) & $8$ & \lean{y\_pow\_crit\_zero}, \lean{hasDerivAt\_y\_pow\_crit}, \lean{hasDerivAt\_y\_pow\_crit\_rpow}, \lean{y\_pow\_sub\_zero}, \\
+& & \lean{hasDerivAt\_y\_pow\_sub\_ode}, \lean{y\_pow\_sup\_zero}, \lean{hasDerivAt\_y\_pow\_sup\_ode}, \lean{y\_pow\_sqrt\_linear} \\
+\S\ref{sec:composed}, Thm.~\ref{thm:alternating-2step} (Alternating 2-step) & $4$ & \lean{hasDerivAt\_sin\_cos\_hamiltonian}, \lean{hasDerivAt\_sinh\_cosh\_hamiltonian}, \\
+& & \lean{hasDerivAt\_exp\_log\_first\_integral}, \lean{exp\_log\_entire\_solution} \\
+\S\ref{sec:composed}, Thm.~\ref{thm:5d-unconjugated-atlas} (5D $s=-2, 1$ unconj.) & $3$ & \lean{R\_rel\_of\_csch}, \lean{hasDerivAt\_y\_rel\_csch\_ode}, \lean{constrA\_unconj\_ode\_of\_quadrature} \\
+\midrule
+\S\ref{sec:ramanujan}, Thm.~\ref{thm:volterra-ramanujan-towers} (Ramanujan $3$ \& $2^k$) & $8$ & \lean{hasDerivAt\_ram\_int\_f}, \lean{ram\_k\_decoupled\_identity}, \lean{ram\_famous\_three}, \lean{ram\_famous\_three\_at\_zero}, \\
+& & \lean{pantograph\_supersol\_strict\_ineq}, \lean{pantograph\_supersol\_ineq}, \lean{pantograph\_supersol\_sqrt\_lt}, \lean{sqrt\_seven\_lt\_exp\_one} \\
+\S\ref{sec:ramanujan}, Thm.~\ref{thm:volterra-cf-atlas} (Volterra CFs) & $5$ & \lean{V\_const\_zero}, \lean{hasDerivAt\_V\_const}, \lean{hasDerivAt\_inv\_V\_const}, \lean{V\_alt\_zero}, \lean{hasDerivAt\_V\_alt\_reciprocal} \\
+\S\ref{sec:ramanujan}, Thm.~\ref{thm:exp-3phase-gudermannian} (Gudermannian) & $3$ & \lean{hasDerivAt\_sech}, \lean{hasDerivAt\_gd}, \lean{cos\_gd\_eq\_sech} \\
+\S\ref{sec:ramanujan}, Thms.~\ref{thm:borel-airy-resurgence}--\ref{thm:euq-landen-cm} (Airy, FD, Landen) & $4$ & \lean{hasDerivAt\_riccati\_schrodinger}, \lean{hasDerivAt\_fermi\_dirac\_period2}, \lean{landen\_one\_step\_cm}, \lean{landen\_error\_contraction} \\
+\midrule
+\S\ref{sec:painleve}, Thms.~\ref{thm:period2-symplectic}, \ref{thm:constrA-period2} (Period-2 \& $s=1$) & $3$ & \lean{hasDerivAt\_period2\_symplectic\_hamiltonian}, \lean{hasDerivAt\_H\_constrA}, \lean{H\_constrA\_diff\_sq} \\
+\S\ref{sec:painleve}, Thm.~\ref{thm:rel-s2-lorentz-elliptic} ($s=-2$ Lorentz \& CM) & $6$ & \lean{hasDerivAt\_R\_rel}, \lean{hasDerivAt\_H\_rel}, \lean{j\_leg\_inv\_sqrt\_two}, \lean{j\_leg\_sqrt\_two}, \lean{j\_leg\_inv}, \lean{g3\_rel\_eq\_zero\_at\_cm} \\
+\S\ref{sec:painleve}, Thms.~\ref{thm:riccati-weierstrass}, \ref{thm:painleve-surprise} ($\wp$ \& Painlev\'e) & $3$ & \lean{hasDerivAt\_y\_painleve\_surprise}, \lean{hasDerivAt\_y\_painleve\_surprise\_ode}, \lean{hasDerivAt\_H\_weierstrass} \\
+\S\ref{sec:painleve}, Thm.~\ref{thm:k3-trichotomy-lyapunov} (Period-3 Lyapunov) & $3$ & \lean{hasDerivAt\_period3\_lyapunov}, \lean{period3\_lyapunov\_deriv\_nonneg}, \lean{period3\_lyapunov\_deriv\_eq\_zero\_iff} \\
+\midrule
+\S\ref{sec:inforder}, Thm.~\ref{thm:7d-dual-telescoping} (7D ring Duhamel) & $2$ & \lean{duhamel\_telescoping\_commutator}, \lean{duhamel\_commuting\_collapse} \\
+\S\ref{sec:inforder}, Thm.~\ref{thm:5d-borel-laplace} (Rel.\ Borel resolvent) & $2$ & \lean{hasDerivAt\_B\_rel\_id}, \lean{hasDerivAt\_B\_rel\_sq} \\
+\S\ref{sec:inforder}, Thm.~\ref{thm:sophomore-dream-op} (SD sharp type $e^{-1}$) & $4$ & \lean{sd\_shift\_at\_exp\_neg\_one}, \lean{hasDerivAt\_sd\_shift}, \lean{sd\_shift\_le\_exp\_neg\_one}, \lean{sd\_shift\_eq\_exp\_neg\_one\_iff} \\
+\midrule
+\S\ref{sec:infjet}, Thm.~\ref{thm:5d-4param-manifold} (5D jet manifold) & $7$ & \lean{hasDerivAt\_5d\_jet\_fixed\_point}, \lean{lie\_deriv\_5d\_jet\_eigenvalue}, \lean{hasDerivAt\_5d\_jet\_euclidean}, \\
+& & \lean{hasDerivAt\_5d\_jet\_constrA}, \lean{hasDerivAt\_5d\_jet\_harmonic}, \lean{hasDerivAt\_lam\_rel}, \lean{hasDerivAt\_5d\_jet\_relativistic} \\
+\S\ref{sec:infjet}, Thm.~\ref{thm:5d-mittagleffler-staircase} (ML staircase) & $6$ & \lean{u\_stair\_one}, \lean{u\_stair\_two}, \lean{u\_stair\_three}, \lean{u\_stair\_pos}, \lean{u\_stair\_strictMono}, \lean{u\_stair\_tie\_identity} \\
+\midrule
+\textbf{Total (\code{Paper20RecursiveCalculus5D.lean})} & $\mathbf{75}$ & \textbf{75/75 public theorems matched verbatim (0 missing, 0 typos, 0 \code{sorry})} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Complete five-script Python verification ledger (\texorpdfstring{$81/81$}{81/81})}
+
+\begin{theorem}[Complete $81/81$ Computational Verification Certificate; \ep{PROVED (computer-assisted)}]
+\label{thm:paper20-python-certificate}
+All five Paper~20 verification suites listed in Table~\ref{tab:p20-python-ledger} execute deterministically under a strict $4$-CPU-thread cap with exit code~$0$ and pass all $81/81$ assertions ($0$ failures) at $125$--$185$ decimal digits of working precision.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Complete $5$-script Python verification ledger for Paper~20 ($81/81$ checks passed, $0$ failed, $125$--$185$ dps, strict $4$-thread CPU cap).}
+\label{tab:p20-python-ledger}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+Sec. & Verification Script (\code{scratch/}) & Primary Certified Results & Precision / Algebra & Time & Checks \\
+\midrule
+\S\ref{sec:composed} & \code{verify\_composed\_recursive\_integral\_transforms\_5d.py} & Exp/Log/Power/Alt towers, 5D conj.\ \& unconj., comm.\ rigidity, 13-entry atlas & SymPy + 145 dps & $301.74\,\mathrm{s}$ & $8/8$ \\
+\S\ref{sec:ramanujan} & \code{verify\_ramanujan\_nested\_integrals\_derivatives\_5d.py} & Ramanujan $3(1+x)$, $2^k$ pantograph, $\VRR$, Airy ${}_2F_1$ Borel, $\Lcal/\Scal$, Landen/$\pi$ & SymPy + Fraction + 135--185 dps & $160.60\,\mathrm{s}$ & $15/15$ \\
+\S\ref{sec:painleve} & \code{verify\_nested\_operator\_odes\_painleve\_5d.py} & Period-2 Hamiltonians, $k=3$ Lyapunov/chaos, $\wp$, $P_{\mathrm{I/II}}$ poles, $C_{q,E}$, Darboux & SymPy + 125 dps + RK4 & $20.91\,\mathrm{s}$ & $12/12$ \\
+\S\ref{sec:inforder} & \code{verify\_infinite\_order\_5d7d\_diff\_series.py} & 5D Strip-1/2 flows, 7D telescoping, Borel, $\SSD$, modular $S$-duality, Paper~10 duality & SymPy + 140 dps & $70.52\,\mathrm{s}$ & $34/34$ \\
+\S\ref{sec:infjet} & \code{verify\_infinite\_jet\_attractors\_fixed\_points\_5d.py} & 4-regime $D^\infty$ ($W_1/W_2$), 5D 4/5-param manifolds, ML staircase, Weil $\JmC$, 11-entry atlas & SymPy + 140 dps & $9.14\,\mathrm{s}$ & $12/12$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Paper~20 Complete Computational Total ($5$ scripts, $0$ failures, $125$--$185$ dps)}} & $562.91\,\mathrm{s}$ & $\mathbf{81/81}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}

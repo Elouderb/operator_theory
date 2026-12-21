@@ -1,0 +1,235 @@
+\section{Indeterminance-Graded Hyperfields, \texorpdfstring{$\Z^n$}{Zn} Branch Trees, and Simultaneous Fracture at Rank 3}
+\label{sec:hyperfields}
+
+Why do single-valued operational algebra, bounded relative-error propagation, and unconditional transcendence decidability fracture simultaneously at rank $r = 3$ and encounter a sharp barrier at height~$2$ ($\pi^\pi, e^e, W_2(1)$)? This section constructs an indeterminance-graded framework on $\Mfive$ unifying multivalued branch-tree hypercompositions, Krasner--Viro tropical hyperfields, logarithmic condition numbers bridged directly to Paper~15's universal zero-estimate barrier $\Thmax$, and Paper~14's model-theoretic flipping models.
+
+\subsection{Multivalued branch-set classification across ranks \texorpdfstring{$1$--$3$}{1-3} and \texorpdfstring{$\Z^n$}{Zn} branch trees}
+
+Lift every analytic relation $\Ocal(\bz, w) = 0$ to its multivalued hypercomposition $\Bcal(\Ocal; \bz) := \{w \in \C : \Ocal(\bz, w) = 0\} \in \Pcal(\C)$ with sheet cardinality $\kappa_{\mathrm{br}} := |\Bcal(\Ocal; \bz)|$.
+
+\begin{theorem}[Rank-3 Three-Regime Branch Classification; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NUMERICAL}]
+\label{thm:rank3-three-regime}
+Across ranks $1$--$3$, branch-sheet indeterminance undergoes a sharp structural transition:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Ranks $1$ and $2$ and algebraic $s$-slices ($s \in \{-2, -1, 0\}$):} Addition, subtraction, and multiplication satisfy $\kappa_{\mathrm{br}} \equiv 1$; division has $\kappa_{\mathrm{br}} = 1$ on $\C \times \C^\times$ with indeterminance isolated solely at $(0, 0)$ ($\Bcal(0 \div 0) = \C$). On $s \in \{-2, -1, 0\}$, sheet cardinality is finite ($\le 2$ per square root on $s = -2$).
+\item \emph{Rank~$3$ ($a^b$, $a = |a|e^{i\theta_0} \in \C^\times$, $b = u + iv \in \C$):} The branch set $\Bcal(a^b) = \{w_k := w_0 e^{2\pi i b k} : k \in \Z\}$ ($w_0 = \exp(b(\ln|a| + i\theta_0))$, $|w_k| = |w_0| e^{-2\pi v k}$) splits into three mutually exclusive and exhaustive regimes:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \emph{Regime~I ($b = p/q \in \Q$, $\gcd(p,q)=1, q \ge 1$):} Finite regular $q$-gon on $|z| = |a|^{p/q}$ ($\kappa_{\mathrm{br}} = q$, single-valued iff $b \in \Z$).
+  \item \emph{Regime~II ($b \in \R \setminus \Q$, $v = 0$):} Countably infinite ($\kappa_{\mathrm{br}} = \aleph_0$) and dense, uniformly distributed on the circle $|z| = |a|^b$ by Kronecker--Weyl~\cite{kronecker1884,weyl1916}. In particular, $\Bcal(\pi^\pi) = \{\pi^\pi e^{2\pi^2 i k} : k \in \Z\}$ has countably infinitely many pairwise distinct non-real values ($k \neq 0$) dense on $|z| = \pi^\pi$ (Weyl discrepancy $D_{2000} = 0.009715$).
+  \item \emph{Regime~III ($b \in \C \setminus \R$, $v \neq 0$):} Countably infinite and discrete in $\C^\times$ (strictly monotone moduli $|w_k|$ accumulating only at $\{0, \infty\}$), tracing an unbounded logarithmic spiral ($2u \notin \Z$) or geometric ray ($2u \in \Z$, e.g.\ $i^i = \{e^{-\pi/2 - 2\pi k} : k \in \Z\} \subset \Rpos$).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Two indices satisfy $w_{k_1} = w_{k_2}$ iff $b(k_1 - k_2) \in \Z$. If $v \neq 0$, then $k_1 = k_2$ and $|w_k| = |w_0| e^{-2\pi v k}$ is strictly geometric (Regime~III). If $v = 0$ and $b \notin \Q$, all $w_k$ are distinct on $|z| = |a|^b$ and equidistributed by Weyl~\cite{weyl1916} (Regime~II; for $\pi^\pi$, $\im(\pi^\pi e^{2\pi^2 i k}) = 0 \iff 2\pi k \in \Z$, impossible for $k \neq 0$). If $b = p/q \in \Q$, $w_{k_1} = w_{k_2} \iff q \mid (k_1 - k_2)$ (Regime~I).
+\end{proof}
+
+\begin{theorem}[Recursive $\Z^n$ Branch-Tree Theorem for $W_n$ and $\sroot_{n+1}$; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NUMERICAL}]
+\label{thm:wn-zn-branch-tree}
+Inverting the nested exponential tower $N_n(t) = t e^{N_{n-1}(t)}$ causes the branch-lattice dimension to jump from $\Z^1$ ($W_1$ and complexified Strip~1) to $\Z^n$ for all height-$(n+1)$ $W_n$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Level~1 ($W_1$ and complexified Strip~1):} For $x \in \C^\times$, $t e^t = x$ has $\Z$-indexed sheets $\{W_k(x)\}_{k\in\Z}$~\cite{cghjk1996}, and complexifying Construction~A Strip~1 yields $\Bcal(A_{1,q}(a,b)) = \{\frac{1}{\alpha} W_k(\alpha ab e^{\alpha(a+b)}) : k \in \Z\}$.
+\item \emph{Level~2 (Exact $\Z^2$-Tree Contraction for $W_2$):} Every root $t$ of $t e^{t e^t} = x \in \C^\times$ ($x/t \notin (-\infty, 0]$) is uniquely indexed by $(k_1, k_2) \in \Z^2$ as a fixed point of $F_{k_1,k_2}(t) := W_{k_2}(\Log_0(x/t) + 2\pi i k_1)$, whose fixed-point derivative satisfies exactly (Lean \lean{W2\_branch\_contraction\_deriv})
+\begin{equation}
+\label{eq:w2-contraction-deriv}
+F'_{k_1, k_2}(t) \;=\; -\frac{W_{k_2}(u)}{t\, u\,(1 + W_{k_2}(u))} \;=\; -\frac{1}{u\,(1 + t)} \qquad (u := t e^t = \Log_0(x/t) + 2\pi i k_1).
+\end{equation}
+As $|k_1| + |k_2| \to \infty$, $|F'_{k_1,k_2}(t)| \to 0$ uniformly, so Banach Contraction guarantees a unique, pairwise distinct branch $W_{2; k_1, k_2}(x)$ for all $|k_1| + |k_2| \ge K_0(x)$ (with conjugate symmetry $W_{2;-k_1,-k_2}(x) = \overline{W_{2;k_1,k_2}(x)}$ for $x > 0$). Table~\ref{tab:w2-branches} certifies $10$ distinct complex branches of $W_2(1)$ to $140$ dps (max residual $3.17 \times 10^{-140}$).
+\item \emph{All-$n$ Generalization ($\Z^n$-Tree for $W_n$ and $\Z^{n+1}$-Tree for $\sroot_{n+1}$):} Unwinding $u_n := x$, $u_j := \Log_0(u_{j+1}/t) + 2\pi i k_{n-j}$ ($j = n-1, \dots, 1$), and $F^{(n)}_{\bk}(t) := W_{k_n}(u_1(t))$ yields at every fixed point
+\begin{equation}
+\label{eq:wn-contraction-deriv}
+\bigl(F^{(n)}_{k_1, \dots, k_n}\bigr)'(t) \;=\; -\frac{1}{u_1\,(1 + t)}\left(1 + \frac{1}{u_2} + \frac{1}{u_2 u_3} + \cdots + \frac{1}{u_2 u_3 \cdots u_{n-1}}\right),
+\end{equation}
+which contracts uniformly for $\min_j |k_j|$ large, endowing $W_n(x)$ with an exact $\Z^n$-tree and $\sroot_{n+1}(y)$ with a $\Z^{n+1}$-tree. Five distinct $\Z^3$ branches of $W_3(1)$ are likewise certified to $1.40 \times 10^{-139}$:
+\begin{align*}
+W_{3; 0,0,0}(1) &= \code{0.4318287057912257}\ldots, \\
+W_{3; 1,0,0}(1) &= \code{0.883396885877}\ldots + \code{0.281852925157}\ldots i, \\
+W_{3; 0,1,0}(1) &= \code{0.976348848131}\ldots + \code{0.941733052249}\ldots i, \\
+W_{3; 0,0,1}(1) &= \code{-1.034172895986}\ldots + \code{6.541763812742}\ldots i, \\
+W_{3; 1,1,1}(1) &= \code{0.052767908050}\ldots + \code{6.324754723963}\ldots i.
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating $u(t) = \Log_0(x/t) + 2\pi i k_1$ gives $u'(t) = -1/t$, and $W'_{k_2}(u) = \frac{W_{k_2}(u)}{u(1+W_{k_2}(u))}$ yields~\eqref{eq:w2-contraction-deriv} at $W_{k_2}(u) = t$. For $|k_1| + |k_2|$ large, the asymptotic seed $t_0 = W_{k_2}(u_0)$ satisfies $|F_{k_1,k_2}(t_0) - t_0| \ll \frac{1}{4}$ and $\sup_{D(t_0, 1/2)} |F'_{k_1,k_2}| < \frac{1}{2}$, so $F_{k_1,k_2}$ is a strict contraction on $D(t_0, \frac{1}{2})$. Uniqueness of $(k_1, k_2)$ follows from $k_1 = \frac{u - \Log_0(x/t)}{2\pi i}$ and the disjoint Lambert sheet partition $\C = \bigsqcup_{k_2 \in \Z} \Rcal_{k_2}$~\cite{cghjk1996}. Downward induction on $u'_j = u'_{j+1}/u_{j+1} - 1/t$ yields~\eqref{eq:wn-contraction-deriv} and uniform contraction for large $\min_j |k_j|$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Ten certified $140$-dps $\Z^2$ complex branches $W_{2; k_1, k_2}(1)$ solving $t e^{t e^t} = 1$ (\ep{NUMERICAL}, $\min$ separation $0.5114$, conjugate error $0.0$).}
+\label{tab:w2-branches}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$(k_1, k_2)$ & Certified Value $W_{2; k_1, k_2}(1)$ (First 24 Digits Shown) & $|t e^{t e^t} - 1|$ & $|t - F_{k_1,k_2}(t)|$ & $|F'_{k_1,k_2}(t)|$ \\
+\midrule
+$(0, 0)$ & \code{0.470675374776508526078620} & \code{0.0} & \code{0.0} & $0.9023$ \\
+$(\pm 1, 0)$ & \code{1.258925102605708805376876} $\pm$ \code{0.988635415350583183823358}$\,i$ & \code{5.86e-141} & \code{0.0} & $0.07194$ \\
+$(0, \pm 1)$ & \code{-0.278941783782955281424654} $\pm$ \code{2.525124982548127789928511}$\,i$ & \code{1.26e-141} & \code{6.56e-142} & $0.1981$ \\
+$(1, 1)$ & \code{-0.274627778063886047104288} $+$ \code{6.626613620929926656645989}$\,i$ & \code{2.83e-141} & \code{6.56e-142} & $0.02977$ \\
+$(2, 0)$ & \code{1.761940736811523313599440} $+$ \code{1.080890541547144153756691}$\,i$ & \code{3.17e-140} & \code{0.0} & $0.02801$ \\
+$(0, 2)$ & \code{-1.130971376256094666055120} $+$ \code{8.393519642406815681503249}$\,i$ & \code{9.74e-141} & \code{0.0} & $0.04358$ \\
+$(\mp 1, \pm 1)$ & \code{0.834184899501297475566577} $\pm$ \code{3.236432388258924007514327}$\,i$ & \code{2.19e-140} & \code{1.31e-141} & $0.03493$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Maslov dequantization to Viro's tropical hyperfield \texorpdfstring{$\Thyp$}{Thyp} and Paper~4 \texorpdfstring{\code{DeqBoxplus}}{DeqBoxplus}}
+
+Recall the Krasner--Viro hyperfield axioms \ep{CITED}~\cite{krasner1983,viro2010} for $(H, \boxplus, \odot, \mathbb{0}, \mathbb{1})$: (H1) commutativity of $\boxplus$; (H2) hyperassociativity $\bigcup_{u \in a\boxplus b} (u\boxplus c) = \bigcup_{v \in b\boxplus c} (a\boxplus v)$; (H3) $a \boxplus \mathbb{0} = \{a\}$; (H4) unique additive inverse $-a$ with $\mathbb{0} \in a \boxplus (-a)$; (H5) reversibility $c \in a \boxplus b \iff a \in c \boxplus (-b)$; (H6) $(H\setminus\{\mathbb{0}\}, \odot, \mathbb{1})$ is an abelian group with $\mathbb{0}$-absorption; and (H7) distributivity $a \odot (b \boxplus c) = (a \odot b) \boxplus (a \odot c)$.
+
+\begin{theorem}[Complex-Phase Maslov Limit to $\Thyp$ and Paper~4 \code{DeqBoxplus} Bridge; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:maslov-viro-deq}
+Retaining phase indeterminance under Maslov dequantization~\cite{litvinov-maslov1998} recovers Viro's tropical hyperfield~\cite{viro2010} and Paper~4's \code{DeqBoxplus}~\cite{louderback-paper4} identically:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Complex-Phase Maslov Limit:} For $h > 0$ and $a, b \in \R \cup \{-\infty\}$, the phase-indeterminate Maslov hypercomposition $a \boxplus_h b := \{h\ln|e^{a/h} e^{i\theta_1} + e^{b/h} e^{i\theta_2}| : \theta_1, \theta_2 \in \R\} = [h\ln|e^{a/h} - e^{b/h}|, h\ln(e^{a/h} + e^{b/h})]$ converges in the Painlev\'e--Kuratowski limit as $h \to 0^+$ to Viro's tropical hyperaddition:
+\begin{equation}
+\label{eq:viro-trop-add}
+a \boxplus_{\Tbb} b \;:=\; \begin{cases}
+\{\max(a, b)\}, & a \neq b, \\
+[-\infty, a], & a = b > -\infty, \\
+\{-\infty\}, & a = b = -\infty.
+\end{cases}
+\end{equation}
+\item \emph{All Seven Axioms and Surjective Homomorphism $\Thyp \twoheadrightarrow \Kbb$:} Both $\Thyp := (\R \cup \{-\infty\}, \boxplus_{\Tbb}, +, -\infty, 0)$ (with self-inverse $-a = a$) and the Krasner hyperfield $\Kbb = (\{0, 1\}, \boxplus_{\Kbb}, \cdot, 0, 1)$ satisfy all seven hyperfield axioms (H1)--(H7), and collapsing $\R \mapsto 1, -\infty \mapsto 0$ defines a surjective hyperfield homomorphism $\Thyp \twoheadrightarrow \Kbb$ (all $15$ axioms and homomorphism properties machine-checked in Lean~4 by \lean{krasner\_H1\_comm}--\lean{krasner\_H7\_distrib} and \lean{trop\_H1\_comm}--\lean{trop\_to\_krasner\_hom}).
+\item \emph{Exact Bridge to Paper~4 \code{Hyperops.Groups.Deq.boxplus}:} For Construction~A Strip~1 at any fixed $q \in (0, 1)$ and all $(u, v) \in \R^2$,
+\begin{equation}
+\label{eq:deq-boxplus-limit}
+\lim_{h \to 0^+} h\ln A_q\bigl(e^{u/h},\, e^{v/h}\bigr) \;=\; u \boxplus_{\mathrm{Deq}} v \;:=\; \begin{cases}
+\max(u, v), & \max(u, v) > 0, \\
+u + v, & \max(u, v) \le 0.
+\end{cases}
+\end{equation}
+Under the phase-indeterminate lift, equal magnitudes $u = v > 0$ on the additive-dominated half-space open into the tropical interval $[-\infty, u]$, whereas the multiplicative-dominated quadrant $u, v \le 0$ preserves the deterministic singleton $\{u + v\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), if $a > b$, $h\ln(e^{a/h} \pm e^{b/h}) = a + h\ln(1 \pm e^{-(a-b)/h}) \to a$; if $a = b > -\infty$, $|e^{a/h}(e^{i\theta_1}+e^{i\theta_2})|$ covers $[0, 2e^{a/h}]$, giving $[-\infty, a + h\ln 2] \to [-\infty, a]$. For~(2), $c \in a \boxplus_{\Tbb} b$ holds iff the multiset $\{a, b, c\}$ attains its maximum at least twice, which is manifestly symmetric in $(a, b, c)$ and proves (H5); similarly, both sides of (H2) equal $\{\max(a,b,c)\}$ if the maximum is unique and $[-\infty, \max(a,b,c)]$ if tied. For~(3), let $\alpha = \frac{1-q}{q} > 0$ and $S_h = \alpha(e^{u/h} + e^{v/h}) + \frac{u+v}{h}$. When $M = \max(u, v) > 0$, $S_h = \alpha c e^{M/h}(1 + o(1))$ ($c \in \{1, 2\}$) dominates $\frac{u+v}{h}$, giving $z = \frac{1}{\alpha} W_0(\alpha e^{S_h}) = c e^{M/h}(1+o(1))$ and $h\ln z \to M$. When $u, v \le 0$, $\alpha(e^{u/h} + e^{v/h}) \in (0, 2\alpha]$ is bounded, so $h\ln z \to u + v$.
+\end{proof}
+
+\subsection{Exact 5D sensitivity laws and bridge to Paper~15's universal zero-estimate barrier}
+
+Define the logarithmic condition number of a $C^1$ positive binary operation $y = F_{s,u,r}(a, b) > 0$ (and unary $f > 0$) by
+\begin{equation}
+\label{eq:lambda-def}
+\Lambda_{s,u,r}(a, b) \;:=\; \left|\frac{a}{y}\frac{\partial y}{\partial a}\right| + \left|\frac{b}{y}\frac{\partial y}{\partial b}\right|,
+\qquad
+\Lambda_f(x) \;:=\; \left|\frac{x}{f(x)} f'(x)\right|.
+\end{equation}
+
+\begin{theorem}[Exact 5D Sensitivity Amplification Laws; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:sensitivity-laws}
+Logarithmic sensitivity remains strictly $O(1)$-bounded below rank~$3$ and jumps to unbounded/tower growth precisely at rank $r = 3$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Ranks $1$ and $2$:} $\Lambda_1(a, b) \equiv 1$ and $\Lambda_2(a, b) \equiv 2$ identically on $\Rpos^2$.
+\item \emph{Construction~A Strip~1 ($q \in (0, 1)$, positive cone $a, b \ge e_q$):} Implicit differentiation yields
+\begin{equation}
+\label{eq:lambda-strip1}
+\Lambda_{1, q}(a, b) \;=\; \frac{(1 - q)(a + b) + 2q}{(1 - q)y + q} \;\in\; (0, 2],
+\end{equation}
+with $\Lambda_{1, q}(a, b) > 1 \iff y > ab/e$ (Lean \lean{LambdaStrip1\_bounds}, \lean{LambdaStrip1\_gt\_one\_iff}): thus $\Lambda_{1, q} \in (1, 2]$ on $\min(a, b) \le e$, while on the large-scale crossover $y < ab/e$ Strip~1 is error-damping ($\Lambda_{1, q} < 1$, e.g.\ $0.39954$ at $q = 0.9999, a = b = 10^4$). Opposite-cone inputs $b < e_q < a$ exhibit subtraction-type cancellation blowup (\ep{NULL}).
+\item \emph{Relativistic $s = -2$ Lorentz Slice ($q \in (0, 1)$, $a, b \ge 1$):} With rapidity $\sinh\theta_x = \sqrt{\frac{q}{1-q}}\, x$ ($\tanh^2\theta_1 = q$, $\theta_y = \theta_a + \theta_b - \theta_1$), Lean \lean{LambdaRel\_bounds} certifies
+\begin{equation}
+\label{eq:lambda-rel}
+\Lambda_{-2, q}^{\mathrm{BC}}(a, b) \;=\; \frac{\tanh\theta_a + \tanh\theta_b}{\tanh(\theta_a + \theta_b - \theta_1)} \;\in\; (1 + q,\; 2].
+\end{equation}
+\item \emph{Rank~$3$, Height-$2$, Tetration, and $N_n / W_n$ Ladder:} Precisely at rank~$3$, $\Lambda_3(a, b) = b(1 + |\ln a|)$ becomes unbounded; self-power and tetration grow as $\Lambda(x^x) = x|1+\ln x|$, $\Lambda(x^{x^x}) = x^x|1 + x\ln x + x(\ln x)^2|$, and $\Lambda({}^n x) = ({}^{n-1} x)(1 + (\ln x)\Lambda({}^{n-1} x))$; and for every $n \ge 0$,
+\begin{equation}
+\label{eq:lambda-nn-wn}
+\Lambda\bigl(N_n(t)\bigr) \;=\; R_n(t), \qquad \Lambda\bigl(W_n(x)\bigr) \;=\; \frac{1}{R_n(W_n(x))}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(2), differentiating $\Phi_q(y) = \Phi_q(a) + \Phi_q(b)$ gives $\frac{a}{y}\frac{\partial y}{\partial a} = \frac{(1-q)a + q}{(1-q)y + q}$, yielding~\eqref{eq:lambda-strip1}. On $a, b \ge e_q$, $y \ge \max(a, b) \ge \frac{a+b}{2}$ forces $\Lambda_{1,q} \le 2$, and $(1-q)(y-a-b) = q\ln\frac{ab}{y}$ yields $\Lambda_{1,q} > 1 \iff y > ab/e$. For~(3), $\frac{x}{R_x} = \frac{1}{\sqrt{q}}\tanh\theta_x$ yields~\eqref{eq:lambda-rel}; on $\theta_a, \theta_b \ge \theta_1 > 0$, $\max(\theta_a, \theta_b) \le \theta_y < \theta_a + \theta_b$ gives $\Lambda_{-2,q}^{\mathrm{BC}} \le 2$ and $\Lambda_{-2,q}^{\mathrm{BC}} > \frac{\tanh\theta_a + \tanh\theta_b}{\tanh(\theta_a+\theta_b)} = 1 + \tanh\theta_a\tanh\theta_b \ge 1 + q$. For~(4), direct logarithmic differentiation of $a^b$, ${}^n x$, and $N_n' = E_n R_n$ yields~\eqref{eq:lambda-nn-wn}.
+\end{proof}
+
+\begin{theorem}[Quantitative Bridge to Paper~15's Universal Zero-Estimate Barrier; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:paper15-barrier-bridge}
+In Paper~15's universal four-parameter zero-estimate barrier law~\cite{louderback-paper15},
+\begin{equation}
+\label{eq:paper15-thmax}
+\Thmax(m, \dtr, \delta; r) \;=\; \begin{cases}
+\dfrac{m}{r(\dtr + 1)}, & \delta = 0, \\[8pt]
+\dfrac{m + 1}{(r + 1)(\dtr + 1)}, & \delta = 1,
+\end{cases}
+\end{equation}
+height-$1$ algebraic-input exponentials ($e, \pi, e^\pi, \Om, A_{1/2}(1,2)$) collapse all coordinates under negation ($\dtr = 0$), attaining $\Thmax(2, 0, 1; 1) = \frac{3}{2} > 1$ (Lean \lean{thetaMax\_height1\_alg\_gt\_one}). By contrast, for a height-$h$ tower $(x, \ln x, {}^2 x, \dots, {}^h x)$ ($h \ge 2$), Regime-II logarithmic monodromy forces Mertens denominators ($\delta = 1$), nonlinear tower amplification gives transcendence degree $m = h + 1$ ($r = 1$), and algebraic decoupling leaves $\dtr = h$, yielding the strictly decreasing barrier sequence (Lean \lean{thetaMax\_height\_props}):
+\begin{equation}
+\label{eq:thmax-height-decay}
+\Thmax(h + 1,\, h,\, 1;\; 1) \;=\; \frac{h + 2}{2(h + 1)} \;\in\; \left\{\frac{3}{4},\; \frac{2}{3},\; \frac{5}{8},\; \frac{3}{5},\; \dots\right\} \;\downarrow\; \frac{1}{2} \quad (h \ge 1),
+\end{equation}
+recovering Paper~15's $\pi^\pi$ ceiling $\frac{2}{3}$ at $h = 2$, while even $(3, 1, 1; 1)$ for $e^e$ and $W_2(1)$ gives $\Thmax = 1$ which is $\ln D$-killed by the Prime-Birth $\ln k$ factor (\ep{NULL}).
+\end{theorem}
+
+\begin{proof}
+Direct substitution into~\eqref{eq:paper15-thmax}, noting $\frac{d}{dh}(\frac{h+2}{2(h+1)}) = -\frac{1}{2(h+1)^2} < 0$; the $\ln D$-kill at $(3, 1, 1; 1)$ is Paper~15~\cite{louderback-paper15}.
+\end{proof}
+
+\subsection{Simultaneous Three-Axis Fracture at Rank~3, new flipping models \texorpdfstring{$\Mcal_{e^e}, \Mcal_{W_2}$}{Mee, MW2}, and the 16-Constant Atlas}
+
+Associate to each constant or operator $z$ its \emph{tripartite indeterminance vector} $\Ical(z) := (\beta_{\mathrm{br}}, \eta_{\mathrm{an}}, \delta_{\mathrm{Sch}})$, recording branch-tree depth $\beta_{\mathrm{br}} \in \Z_{\ge 0}$ ($\Z^{\beta_{\mathrm{br}}}$ monodromy lattice), analytic amplification order $\eta_{\mathrm{an}} \in \Z_{\ge 0}$ (tower height of $\Lambda$), and Zilber--Schanuel negation-model transcendence slack $\delta_{\mathrm{Sch}} = \dtr^{\mathrm{neg}} \in \Z_{\ge 0} \cup \{\infty_{\mathrm{per}}\}$ (the exact $\dtr$ parameter in~\eqref{eq:paper15-thmax}).
+
+\begin{theorem}[Simultaneous Three-Axis Fracture at Rank~3 and New Paper~14 Flipping Models $\Mcal_{e^e}, \Mcal_{W_2}$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:fracture-rank3-models}
+The tripartite indeterminance vector $\Ical(z) = (\beta_{\mathrm{br}}, \eta_{\mathrm{an}}, \delta_{\mathrm{Sch}})$ exhibits a sharp simultaneous phase transition at rank~$3$ and formal model-theoretic independence at height~$2$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Algebraic Plateau Below Rank~$3$:} Across ranks $r \in \{0, 1, 2\}$ and algebraic slices $s \in \{-2, -1, 0\}$ on $\Qbar$, $\Ical \equiv (0, 0, 0)$. On Construction~A Strip~1 ($1 < r < 2$, positive cone), $\eta_{\mathrm{an}} = 0$ ($\Lambda_{1,q} \le 2$) and $\delta_{\mathrm{Sch}} = 0$ ($A_{1/2}(1,2) \notin \Qbar$ decidable in $\Tclass$), while complexification already introduces $\beta_{\mathrm{br}} = 1$.
+\item \emph{Simultaneous Three-Axis Fracture at Rank~$3$:} At $r = 3$ ($\exp, \Log, a^b$), all three axes jump simultaneously from zero to positive: $\beta_{\mathrm{br}} : 0 \to 1$, $\eta_{\mathrm{an}} : 0 \to 1$, and $\delta_{\mathrm{Sch}} : 0 \to \ge 1$ ($e + \pi$ has $k_{\min} = 2$, $\deltaKZ = -1$).
+\item \emph{New $\Tclass + \SfourE$ Flipping Models $\Mcal_{e^e}$ and $\Mcal_{W_2}$:} Extending Paper~14's fourteen models~\cite{louderback-paper14} (based on Zilber~\cite{zilber2005} and Kirby~\cite{kirby2009-expalg}), there exist total surjective exponential fields $\Mcal_{e^e}, \Mcal_{W_2} \models \Tclass + \SfourE$ satisfying $e^e = 15 \in \Q$ (in $\Mcal_{e^e}$, $\deltaKZ(1, e) = -1$) and $W_2(1) = \frac{1}{2} \in \Q$ (in $\Mcal_{W_2}$, $\frac{1}{2}e^{\frac{1}{2}e^{1/2}} = 1$, $\deltaKZ(\frac{1}{2}, \frac{1}{2}y) = -1$). Consequently, neither $e^e \notin \Qbar$ nor $W_2(1) \notin \Qbar$ is provable from $\Tclass + \SfourE$ (while $\Sch_2$ refutes both).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Items~(1)--(2) synthesize Theorems~\ref{thm:rank3-three-regime}--\ref{thm:paper15-barrier-bridge}. For~(3), construct Stage-0 partial exponential fields with $D_0 = \Q\cdot 1 \oplus \Q\cdot e \oplus \Q\cdot i\pi \oplus \Q\cdot\pi \oplus \Q\cdot\pi\sqrt{3}$, $E(1) = e$, $E(e) = 15$, $E(i\pi) = -1$ (for $\Mcal_{e^e}$), and $D_0 = \Q\cdot\frac{1}{2} \oplus \Q\cdot(\frac{1}{2}y) \oplus \Q\cdot i\pi \oplus \Q\cdot\pi \oplus \Q\cdot\pi\sqrt{3}$, $E(\frac{1}{2}) = y$, $E(\frac{1}{2}y) = 2$, $E(i\pi) = -1$ (for $\Mcal_{W_2}$), with algebraically independent transcendentals $e$ (resp.\ $y$), $\pi, E(\pi), E(\pi\sqrt{3}), \gamma_4, \gamma_3$. In both models, $\Ltilde_{K_0} = \Qbar \oplus \Qbar\cdot i\pi \oplus \Qbar\cdot X$ ($X \in \{e, y\}$) is linear-transcendental in the UFD $\Qbar[i\pi, X]$, so Paper~14's Master UFD Ratio-Intersection Criterion gives $\max_{\eta \notin \Qbar}\dim_{\Qbar}(\Ltilde_{K_0} \cap \eta^{-1}\Ltilde_{K_0}) = 1$, certifying axioms (A1)--(A5) and $\SfourE$. Paper~14's Total Surjective Free Exponential Extension Theorem then extends both Stage-0 models to total surjective models of $\Tclass + \SfourE$.
+\end{proof}
+
+\begin{theorem}[Certified $16$-Constant Indeterminance Atlas; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NUMERICAL} + \ep{OPEN}]
+\label{thm:16-constant-atlas}
+Table~\ref{tab:16-constant-atlas} certifies $16$ benchmark constants to $\ge 125$ decimal digits (max residual $5.25 \times 10^{-141}$), displaying the exact alignment between $\Ical(z)$, local amplification $\Lambda_{\mathrm{loc}}$, Paper~15's $\Thmax$, and unconditional versus \ep{OPEN} transcendence status.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{The $16$-Constant Indeterminance Atlas (\ep{NUMERICAL}, $140$-dps internal precision, residuals $\le 5.25 \times 10^{-141}$).}
+\label{tab:16-constant-atlas}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rlllllll@{}}
+\toprule
+\# & Constant $z$ & Certified 18-Digit Value & $\beta_{\mathrm{br}}$ & $\eta_{\mathrm{an}}$ ($\Lambda_{\mathrm{loc}}$) & $\delta_{\mathrm{Sch}}$ ($k_{\min}$) & $\Thmax$ & Arithmetic Status \& Provenance \\
+\midrule
+1 & $2 + 3$ & \code{5.00000000000000000} & $0$ & $0$ ($1$) & $0$ ($0$) & --- & $\in \Q$ \ep{PROVED (uncond.)} \\
+2 & $\sqrt{2}$ & \code{1.41421356237309505} & $0$ & $0$ ($0.5$) & $0$ ($0$) & --- & $\in \Qrad\setminus\Q$ \ep{PROVED (uncond.)} \\
+3 & $\xBJ$ & \code{1.16730397826141868} & $0$ & $0$ ($0.121$) & $0$ ($0$) & --- & $\in \Qbar\setminus\Qrad$ \ep{PROVED} ($S_5$) \\
+4 & $e$ & \code{2.71828182845904524} & $1$ & $1$ ($1$) & $0$ ($1$) & $3/2 > 1$ & $\notin \Qbar$ \ep{CITED} (Hermite~\cite{hermite1873}) \\
+5 & $\pi$ & \code{3.14159265358979324} & $1$ & $1$ ($\pi$) & $0$ ($1$) & $3/2 > 1$ & $\notin \Qbar$ \ep{CITED} (Lindemann~\cite{lindemann1882}) \\
+6 & $e^\pi$ & \code{23.1406926327792690} & $1$ & $1$ ($6.283$) & $0$ ($2$) & $3/2$ / $4/3$ & $\notin \Qbar$ \ep{CITED} (GS~\cite{gelfond1934}, Nest.~\cite{nesterenko1996}) \\
+7 & $\Om = W_1(1)$ & \code{0.56714329040978387} & $1$ & $1$ ($1.567$) & $0$ ($1$) & $3/2 > 1$ & $\notin \Qbar$ \ep{PROVED (uncond.)} (HL) \\
+8 & $A_{1/2}(1, 2)$ & \code{2.69992367607104718} & $1$ & $0$ ($1.351$) & $0$ ($1$) & $3/2 > 1$ & $\notin \Qbar$ \ep{PROVED (uncond.)} (HL) \\
+9 & $e + \pi$ & \code{5.85987448204883847} & $1$ & $1$ ($1$) & $1$ ($2$) & $1^-$ & \ep{OPEN} ($\Mcal_1 \models \Tclass+\SfourE$; $\Sch_2$) \\
+10 & $e^e$ & \code{15.1542622414792642} & $2$ & $2$ ($e$) & $1$ ($2$) & $1^-$ ($\ln D$) & \ep{OPEN} (new $\Mcal_{e^e} \models \Tclass+\SfourE$; $\Sch_2$) \\
+11 & $W_2(1)$ & \code{0.47067537477650853} & $2$ & $2$ ($2.108$) & $1$ ($2$) & $1^-$ ($\ln D$) & \ep{OPEN} (new $\Mcal_{W_2} \models \Tclass+\SfourE$; $\Sch_2$) \\
+12 & $\pi^\pi$ & \code{36.4621596072079118} & $2$ & $2$ ($6.738$) & $2$ ($3$) & $2/3 < 1$ & \ep{OPEN} ($\Acal_1 \models \Tclass+\SfourE$; $\Sch_3$) \\
+13 & $\sroot_3(2)$ & \code{1.47668433735786995} & $3$ & $3$ ($3.201$) & $2$ ($3$) & $5/8 < 1$ & $\notin \Q$ \ep{PROVED} (GS); $\notin \Qbar$ \ep{OPEN} \\
+14 & $\gamma$ & \code{0.57721566490153286} & $1^{\mathrm{mon}}$ & $\Pexp$ & $\infty_{\mathrm{per}}$ & $0.7645$ & \ep{OPEN} ($\gamma \in \Pexp$; Paper~18 Radon) \\
+15 & $G$ (Catalan) & \code{0.91596559417721902} & $2^{\mathrm{mon}}$ & $\Pcal$ & $\infty_{\mathrm{per}}$ & $< 1$ & \ep{OPEN} ($G \in \Pcal$; Paper~18 SNF) \\
+16 & $\zeta(3)$ & \code{1.20205690315959429} & $3^{\mathrm{mon}}$ & $\Pcal$ & $\infty_{\mathrm{per}}$ & $>1$ (irr.) & $\notin \Q$ \ep{CITED}~\cite{apery1979}; $\notin \Qbar$ \ep{OPEN} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{remark}[Honest \ep{NULL} and \ep{OPEN} boundaries of the indeterminance framework]
+\label{rem:hyperfield-boundaries}
+Three explicit scope limits preserve strict epistemic integrity:
+(1) Constructing an indeterminance-graded hyperfield and dual-interval ring explains \emph{why} classical zero-estimate engines stall at rank~$\ge 3$ and height~$\ge 2$, but does \emph{not} prove irrationality or transcendence of $\pi^\pi, e+\pi, e^e, W_2(1), \gamma, G$, or transcendence of $\zeta(3)$ and $\sroot_3(2)$---all remain \ep{OPEN}.
+(2) On Construction~A Strip~1, $\Lambda_{1,q} \le 2$ holds unconditionally on the positive cone $a, b \ge e_q$ (with $\Lambda_{1,q} \in (1, 2]$ on $\min(a,b) \le e$ and error damping $\Lambda_{1,q} < 1$ on $y < ab/e$), whereas opposite-cone inputs $b < e_q < a$ behave like subtraction and suffer cancellation blowup (e.g.\ $\Lambda_{1,1/2}(100, e^{-100}) = 23.258$, \ep{NULL}).
+(3) Models $\Mcal_{e^e}$ and $\Mcal_{W_2}$ establish formal independence of $e^e \notin \Qbar$ and $W_2(1) \notin \Qbar$ from $\Tclass + \SfourE$, not from $\mathrm{ZFC}$ (where both are expected to be transcendental under $\Sch_2$).
+\end{remark}

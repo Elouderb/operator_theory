@@ -1,0 +1,306 @@
+\section{Operator-First Number-System Closure Hierarchy}
+\label{sec:operator-first}
+
+Classical constructions of number systems typically present sets first and operations second. On the 5D elliptic master space $\Mfive = (s, u, r, a, b)$, it is far more natural to invert that perspective: fix a minimal base seed $\Scal \subseteq \C$, specify a family $\Fcal$ of hyperoperation ranks $H_r$ and their left/right inverses (or deformed 5D operations), and examine the resulting operator-closure hull $\Cl(\Scal; \Fcal)$. This section develops the discrete-rank closure ladder $r = 0, 1, 2, 3, 4$, establishes the Countability Wall versus Ostrowski's completion dichotomy, proves conditionally on Schanuel's Conjecture the complete all-$n$ strict Rank-4 super-root numeric tower generalizing Chow~\cite{chow1999}, classifies all six canonical continuous-rank slices of $\Mfive$, and maps the inclusion lattice into Kontsevich--Zagier periods $\Pcal$, exponential periods $\Pexp$, and differential closures $\Dalg$.
+
+\subsection{Finitary partial-operator closures and classical reconstruction (\texorpdfstring{$r = 0, 1, 2, 3$}{r = 0, 1, 2, 3})}
+
+\begin{definition}[Finitary partial-operator closure $\Cl(\Scal; \Fcal)$]
+\label{def:op-closure}
+Let $\Scal \subseteq \C$ be a seed set and let $\Fcal$ be a set of finitary partial operations $f : D_f \to \C$ with domains $D_f \subseteq \C^{n_f}$ ($n_f \in \Z_{\ge 1}$). The \emph{operator closure} $\Cl(\Scal; \Fcal)$ is the smallest subset of $\C$ containing $\Scal$ and closed under every $f \in \Fcal$ on its domain:
+\begin{equation}
+\label{eq:op-closure}
+\Cl(\Scal; \Fcal)
+\;:=\;
+\bigcap\Bigl\{K \subseteq \C : \Scal \subseteq K \text{ and } \forall f \in \Fcal,\; f(K^{n_f} \cap D_f) \subseteq K\Bigr\}
+\;=\; \bigcup_{k=0}^\infty K_k,
+\end{equation}
+where $K_0 := \Scal$ and $K_{k+1} := K_k \cup \bigcup_{f \in \Fcal} f(K_k^{n_f} \cap D_f)$. Equality with $\bigcup_{k=0}^\infty K_k$ holds because every $f \in \Fcal$ has finite arity $n_f < \infty$: any tuple in $(\bigcup_k K_k)^{n_f}$ lies in $K_N^{n_f}$ for some finite $N$, so its image lies in $K_{N+1}$.
+\end{definition}
+
+Recall the discrete hyperoperation ladder $H_0(a, b) = b + 1$ (successor $S(x) = x + 1$), $H_1(a, b) = a + b$, $H_2(a, b) = ab$, $H_3(a, b) = a^b$, and $H_4(a, b) = {}^b a$ (tetration). Because $H_1$ and $H_2$ are commutative, each has a single inverse ($-$ and $\div$). Starting at $r = 3$, non-commutativity of $a^b$ bifurcates inversion into a \emph{left inverse} (principal $n$-th roots $r_n(z) := \exp(\frac{1}{n}\Log z)$ on $\C^\times$, $\im\Log z \in (-\pi, \pi]$) and a \emph{right inverse} (principal $\log(z) := \Log z$ on $\C^\times$, paired with $\exp(z) = e^z$).
+
+\begin{theorem}[Classical Operator-First Reconstruction ($r = 0, 1, 2, 3$) and Bring--Jerrard $S_5$ Witness; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:classical-op-first}
+Closing minimal integer seeds under discrete hyperoperation ranks $r = 0, 1, 2, 3$ and their inverses reconstructs the classical hierarchy $\N \subsetneq \Z \subsetneq \Q \subsetneq \Qrad \subsetneq \Qbar \subsetneq \EL$ unconditionally as follows:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Rank~$0$ (Successor $\Rightarrow \N$):} $\Cl(\{0\}; \{S\}) = \N = \{0, 1, 2, \dots\}$.
+\item \emph{Rank~$1$ (Addition and subtraction $\Rightarrow \Z$):} $\Cl(\N; \{+, -\}) = \Cl(\{1\}; \{+, -\}) = \Z$, realizing the Grothendieck group universal property $K(\N, +)$.
+\item \emph{Rank~$2$ (Multiplication and division $\Rightarrow \Q$):} With $\div : \C \times \C^\times \to \C$, $\Cl(\Z; \{\times, \div\}) = \Cl(\{1\}; \{+, -, \times, \div\}) = \Q$, realizing the field of fractions $\Frac(\Z)$.
+\item \emph{Rank~$3$ Left-Inverse (Principal $n$-th roots $\Rightarrow \Qrad \subsetneq \Qbar$):} Closing $\Q$ under field operations and $\{r_n : n \ge 2\}$ yields exactly the solvable-by-radicals field
+\begin{equation}
+\label{eq:qrad-closure}
+\Cl\bigl(\Q;\; \{+, -, \times, \div\} \cup \{r_n : n \ge 2\}\bigr) \;=\; \Qrad \;\subsetneq\; \Qbar.
+\end{equation}
+Strictness $\Qrad \subsetneq \Qbar$ is witnessed unconditionally by the unique real root $\xBJ = \code{1.167303978261418684256}\ldots$ of the Bring--Jerrard quintic $f(x) = x^5 - x - 1 \in \Z[x]$ ($\disc(f) = 2869 = 19 \cdot 151$), whose exact Dedekind mod-$p$ factorizations (Table~\ref{tab:bring-jerrard-modp}, verified in Lean~4 by \lean{bring\_jerrard\_mod2\_factor}, \lean{bring\_jerrard\_mod3\_irreducible\_witness}, and \lean{bring\_jerrard\_disc\_and\_mod19\_double\_root}) force $\Gal(f/\Q) = S_5$ (non-solvable), whence $\xBJ \notin \Qrad$.
+\item \emph{Rank~$3$ Right-Inverse ($\exp, \log \Rightarrow \CF \subseteq \EL$, with $\Qbar \subsetneq \EL$ unconditionally):} Following Chow~\cite{chow1999} \ep{CITED}, let $\CF := \Cl(\{0\}; \{+, -, \times, \div, \exp, \log\})$ be the explicit closed-form numbers and let $\EL$ be the smallest algebraically closed subfield of $\C$ closed under $\exp$ and $\log$ on $\C^\times$. Then $\Qrad \subsetneq \CF \subseteq \EL$ and $\Qbar \subsetneq \EL$ unconditionally (witnessed by $e, \pi, 2^{\sqrt{2}}$ via Hermite--Lindemann~\cite{hermite1873,lindemann1882} and Gelfond--Schneider~\cite{gelfond1934,schneider1934}). Assuming Schanuel's Conjecture, Chow~\cite{chow1999} proved $\CF \cap \Qbar = \Qrad$, hence $\xBJ \notin \CF$ \ep{PROVED (conditional)}, while unconditional $\xBJ \notin \CF$ remains \ep{OPEN}.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Exact Dedekind mod-$p$ factorizations of the Bring--Jerrard quintic $f(x) = x^5 - x - 1$ ($\Delta = 2869 = 19 \cdot 151$), certifying $\Gal(f/\Q) = S_5$.}
+\label{tab:bring-jerrard-modp}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Prime $p$ & Ramification ($\Delta = 19 \cdot 151$) & Exact Factorization of $x^5 - x - 1 \pmod{p}$ & Cycle Type & Group-Theoretic Consequence \\
+\midrule
+$p = 2$ & Unramified & $(x^2 + x + 1)(x^3 + x^2 + 1)$ & $(2, 3)$ & Cubing yields a transposition $(a\,b) \in G$ \\
+$p = 3$ & Unramified & $x^5 - x - 1$ (irreducible) & $(5)$ & Irreducible over $\Q$ and contains a $5$-cycle \\
+$p = 5$ & Unramified & $x^5 - x - 1$ (irreducible) & $(5)$ & Independent $5$-cycle confirmation \\
+$p = 7$ & Unramified & $(x^2 - x + 3)(x^3 + x^2 - 2x + 2)$ & $(2, 3)$ & Independent transposition confirmation \\
+$p = 19$ & Ramified ($19 \mid \Delta$) & $(x + 6)^2(x^3 + 7x^2 - 6x - 9)$ & $(1^2, 3)$ & Double root $x \equiv -6 \equiv 13 \pmod{19}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{proof}
+Items~(1)--(3) follow by Peano induction and standard universal properties of Grothendieck groups and fields of fractions. For~(4), each $r_n(a)$ satisfies $X^n - a = 0$, so by induction every $K_k \subseteq \Qrad$. Conversely, since $r_n(-1) = e^{i\pi/n}$, its square $r_n(-1)^2 = e^{2\pi i/n} = \zeta_n$ lies in the closure for every $n \ge 2$; hence for any $a \neq 0$ in the closure, all $n$ roots $\{\zeta_n^j r_n(a) : 0 \le j < n\}$ of $X^n - a$ lie in the closure, establishing equality with $\Qrad$. For $\Gal(f/\Q) = S_5$, Table~\ref{tab:bring-jerrard-modp} and Dedekind's theorem show that $G = \Gal(f/\Q) \le S_5$ is transitive and contains both a $5$-cycle $\sigma$ and a transposition $\tau$. Conjugating so $\sigma = (1\,2\,3\,4\,5)$ and replacing $\sigma$ by a coprime power $\sigma^r$ so $\tau = (1\,2)$, conjugating $(1\,2)$ by powers of $\sigma$ yields all adjacent transpositions, which generate $S_5$. Since $A_5$ is non-abelian simple, $S_5$ is non-solvable, so $\xBJ \notin \Qrad$ by Galois's theorem. For~(5), $1 = \exp(0)$, $i = \exp(\frac{1}{2}\log(-1))$, $\pi = -i\log(-1)$, and $r_n(a) = \exp(\frac{1}{n}\log a)$ all lie in $\CF$, while $e = \exp(1) \in \CF \setminus \Qbar$ by Hermite--Lindemann~\cite{hermite1873,lindemann1882}.
+\end{proof}
+
+\subsection{The Countability Wall versus Ostrowski metric completion}
+
+\begin{theorem}[Countability Wall vs.\ Ostrowski Completion Dichotomy; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:countability-ostrowski}
+Finitary operator closures and topological completions are separated by an absolute cardinality barrier:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Countability Wall (\ep{PROVED (unconditional)} + \ep{NULL}):} For any at most countable seed $\Scal \subseteq \C$ and any at most countable family $\Fcal$ of finitary partial operations ($n_f < \infty$), every stage $K_k$ in~\eqref{eq:op-closure} is countable, and
+\begin{equation}
+\label{eq:countability-wall}
+\bigl|\Cl(\Scal; \Fcal)\bigr| \;\le\; \aleph_0 \;<\; 2^{\aleph_0} \;=\; |\R| \;=\; |\C| \;=\; |\Qp|.
+\end{equation}
+Consequently, no countable finitary closure---even adjoining $\exp, \log$, all algebraic roots, all $W_n$ super-roots, and all periods---can reconstruct $\R$, $\C$, or $\Qp$.
+\item \emph{Ostrowski Classification (\ep{CITED} Cantor~\cite{cantor1874}, Ostrowski~\cite{ostrowski1916}):} Reaching an uncountable continuum from $\Q$ requires an infinitary Cauchy completion with respect to a nontrivial absolute value $|\cdot|_v$ on $\Q$. Every such completion is topologically isomorphic either to $\R$ (with algebraic closure $\C = \R(i)$) or to $\Qp$ for a unique prime $p$ (with completed algebraic closure $\Cp = \widehat{\overline{\Q}_p}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By induction on $k$, $|K_0| = |\Scal| \le \aleph_0$, and if $|K_k| \le \aleph_0$, then $|K_{k+1}| \le |K_k| + \sum_{f \in \Fcal} |K_k|^{n_f} \le \aleph_0 + \aleph_0 \cdot \aleph_0 = \aleph_0$. Hence $|\bigcup_{k=0}^\infty K_k| \le \aleph_0$, whereas Cantor's diagonal argument~\cite{cantor1874} gives $|\R| = |\C| = |\Qp| = 2^{\aleph_0} > \aleph_0$. Ostrowski's theorem~\cite{ostrowski1916} classifies all nontrivial absolute values on $\Q$.
+\end{proof}
+
+\subsection{Complete all-\texorpdfstring{$n$}{n} Schanuel-conditional strict Rank-4 numeric tower}
+
+Recall from Paper~18~\cite{louderback-paper18} the nested exponential ladder and super-root inverses:
+\begin{equation}
+\label{eq:wn-ladder-def}
+N_0(t) := t, \quad N_n(t) := t\, e^{N_{n-1}(t)} \; (n \ge 1), \quad W_n := N_n^{-1}, \quad \sroot_{n+1} := \exp \circ W_n \circ \ln.
+\end{equation}
+Define the corresponding numeric Rank-4 closure tower of algebraically closed subfields of $\C$:
+\begin{equation}
+\label{eq:eln-tower-def}
+\EL_0 := \EL, \qquad \EL_n := \EL(W_1, \dots, W_n) \quad (n \ge 1),
+\end{equation}
+where $\EL_n$ is the smallest algebraically closed subfield of $\C$ closed under $\exp$, all branches of $\log$ on $\C^\times$, and every branch of $W_1, \dots, W_n$ (i.e., if $x \in \EL_n^\times$, $1 \le k \le n$, and $u \in \C^\times$ solves $N_k(u) = x$, then $u \in \EL_n$). Recall \textbf{Schanuel's Conjecture (SC)} \ep{OPEN}: for every finite tuple $z_1, \dots, z_m \in \C$, the Schanuel predimension satisfies
+\begin{equation}
+\label{eq:schanuel-predim}
+\delta(z_1, \dots, z_m) \;:=\; \trdeg_{\Q}\Q(z_1, \dots, z_m, e^{z_1}, \dots, e^{z_m}) - \ldim_{\Q}(z_1, \dots, z_m) \;\ge\; 0.
+\end{equation}
+For a finite-dimensional $\Q$-subspace $G \subset \C$, set $\delta(G) := \delta(\text{any }\Q\text{-basis of } G)$ and $\delta(G'/G) := \delta(G') - \delta(G)$ for $G \subseteq G'$.
+
+\begin{theorem}[Complete All-$n$ Strict Rank-4 Super-Root Tower under SC; \ep{PROVED (conditional)} on SC + \ep{PROVED (computer-assisted)} + \ep{OPEN} unconditionally]
+\label{thm:all-n-numeric-tower}
+Assume Schanuel's Conjecture (SC). Then for every integer $n \ge 0$ and every positive algebraic number $\alpha \in \Qbar_{>0}$, the principal super-root inverse $W_{n+1}(\alpha) > 0$ satisfies
+\begin{equation}
+\label{eq:wn-not-in-eln}
+W_{n+1}(\alpha) \;\notin\; \EL(W_1, \dots, W_n) \;=\; \EL_n.
+\end{equation}
+In particular, taking $\alpha = 1$ yields the strict infinite Rank-4 numeric tower (with $n = 0$ recovering Chow~\cite{chow1999} Theorem~1, $\Om = W_1(1) \notin \EL$):
+\begin{equation}
+\label{eq:strict-eln-chain}
+\EL \subsetneq \EL(W_1) \subsetneq \EL(W_1, W_2) \subsetneq \EL(W_1, W_2, W_3) \subsetneq \cdots \subsetneq \EL_n \subsetneq \EL_{n+1} \subsetneq \cdots.
+\end{equation}
+Unconditionally, $W_{n+1}(1) \notin \EL_n$ remains strictly \ep{OPEN} for every $n \ge 0$.
+\end{theorem}
+
+\begin{proof}
+Fix $n \ge 0$ and $\alpha \in \Qbar_{>0}$, set $y_0 := W_{n+1}(\alpha) > 0$ and $y_k := N_k(y_0)$ for $0 \le k \le n$, and let $V := \spann_{\Q}(y_0, \dots, y_n) \subset \R$. By induction, $t > 0$ implies $0 < y_0 < y_1 < \cdots < y_n$ strictly, and
+\begin{equation}
+\label{eq:yk-exp-rel}
+e^{y_k} \;=\; \frac{y_{k+1}}{y_0} \quad (0 \le k \le n - 1), \qquad e^{y_n} \;=\; \frac{\alpha}{y_0}.
+\end{equation}
+The proof proceeds in four steps.
+
+\emph{Step~1 (Full $\Q$-linear and algebraic independence of $y_0, \dots, y_n$ under SC).}
+Let $B \subseteq \{y_0, \dots, y_n\}$ be a $\Q$-basis of $V$ of size $r := |B| \le n + 1$. By~\eqref{eq:yk-exp-rel}, every $e^{y_k} \in \Qbar(B)$, so $\trdeg_{\Q}\Qbar(B, e^B) \le r$. By SC, $\trdeg_{\Q}\Qbar(B) = r$, so $B$ is algebraically independent over $\Qbar$, $\Qbar[B]$ is a polynomial UFD, and each $y_k$ is a nonzero homogeneous linear form (hence irreducible) in $\Q[B] \subset \Qbar[B]$.
+First, any integer relation $\sum_{k=0}^n c_k y_k = 0$ exponentiates via~\eqref{eq:yk-exp-rel} to $\alpha^{c_n} y_0^{-\sum_{k=0}^n c_k} \prod_{k=0}^{n-1} y_{k+1}^{c_k} = 1$ in $\Qbar(B)^\times$. Since the left-hand side is homogeneous of total degree $-\sum_{k=0}^n c_k + \sum_{k=0}^{n-1} c_k = -c_n$ in $B$, equating degrees with $\deg(1) = 0$ forces $c_n = 0$.
+Second, no two distinct $y_j, y_k$ ($0 \le j < k \le n$) are $\Q$-proportional: if $a y_k = b y_j$ ($a, b \in \Z_{>0}$) with maximal $k$, then $y_k > y_j > 0$ forces $b > a > 0$, while $c_n = 0$ forces $k \le n - 1$. Exponentiating gives $y_{k+1}^a y_0^{b-a} y_{j+1}^{-b} = 1$ in $\Qbar(B)^\times$. Since $a, b-a, -b$ are all nonzero, unique factorization in $\Qbar[B]$ forces $y_{k+1} = \lambda y_{j+1}$ for some $\lambda \in \Qbar^\times$; since both lie in $\Q[B]$ and $B$ is $\Qbar$-linearly independent, $\lambda \in \Q^\times$, contradicting maximality of $k$.
+Third, for any $\sum_{k=0}^n c_k y_k = 0$, $c_n = 0$ leaves $y_0^{-\sum_{k=0}^{n-1} c_k} y_1^{c_0} \cdots y_n^{c_{n-1}} = 1$. Since $y_0, \dots, y_n$ are pairwise non-associate irreducibles in $\Qbar[B]$, UFD forces $c_0 = \cdots = c_{n-1} = 0$. Hence $\dim_{\Q} V = n + 1$, $\trdeg_{\Q}\Q(y_0, \dots, y_n) = n + 1$, and $\delta(V) = 0$.
+
+\emph{Step~2 (Zero-predimension tower structure of $\EL_n$).}
+Suppose $y_0 \in \EL_n$. By definition, there exists a finite filtration $0 = G_0 \subseteq G_1 \subseteq \cdots \subseteq G_M \subset \C$ of finite-dimensional $\Q$-subspaces with algebraically closed fields $K_i := \overline{\Q(G_i, e^{G_i})}$ ($K_0 = \Qbar$, $y_0 \in K_M$) where each step $G_i = G_{i-1} + \spann_{\Q}(U_i)$ is: (Type~E) $U_i = \{z_i\}$, $z_i \in K_{i-1}$; (Type~L) $U_i = \{z_i\}$, $e^{z_i} \in K_{i-1}^\times$; or (Type~$W_k$, $1 \le k \le n$) $U_i = \{u_{i,0}, \dots, u_{i,k-1}\}$ with $u_{i,0} \neq 0$, $e^{u_{i,j}} = u_{i,j+1}/u_{i,0}$ ($0 \le j \le k-2$), and $e^{u_{i,k-1}} = x_i / u_{i,0}$ for some $x_i \in K_{i-1}^\times$. Choosing a $\Q$-basis $B_i \subseteq U_i$ of $G_i / G_{i-1}$, in every type $K_i = \overline{K_{i-1}(B_i)}$, so $\dim_{\Q}(G_i / G_{i-1}) \le \max(1, n)$ and $\delta(G_i / G_{i-1}) = \trdeg_{K_{i-1}} K_i - \dim_{\Q}(G_i / G_{i-1}) \le 0$. Since $\delta(G_0) = 0$ and SC forces $\delta(G_M) = \sum_{i=1}^M \delta(G_i/G_{i-1}) \ge 0$, every step has $\delta(G_i/G_{i-1}) = 0$ and $\delta(G_i) = 0$.
+
+\emph{Step~3 (Total Absorption Lemma: $y_0 \in K_i \implies V \subseteq G_i$).}
+Let $G \subset \C$ be any finite-dimensional $\Q$-subspace with $\delta(G) = 0$ and $K := \overline{\Q(G, e^G)}$, and assume $y_0 \in K$. Put $W := V \cap G$ and $r := \dim_{\Q} W \le n + 1$. Since $\delta(G) = 0$, SC on $G + V$ forces $\trdeg_K K(V, e^V) \ge \dim_{\Q}(V/W) = n + 1 - r$. By~\eqref{eq:yk-exp-rel} and $y_0, \alpha \in K$, $K(V, e^V) = K(y_1, \dots, y_n)$. Let $m \in \{0, \dots, n+1\}$ be largest such that $y_0, \dots, y_{m-1} \in W$, and suppose $m \le n$ (so $y_m \notin W$). Then $y_m \in K$: if $m = 0$ this is $y_0 \in K$, and if $m \ge 1$ then $y_{m-1} \in G \implies e^{y_{m-1}} \in K \implies y_m = y_0 e^{y_{m-1}} \in K$. Setting $U_m := \spann_{\Q}(y_0, \dots, y_m)$, we have $W \cap U_m = \spann_{\Q}(y_0, \dots, y_{m-1})$ of dimension $m$, so the projection of $W$ onto $V / U_m \cong \spann_{\Q}(y_{m+1}, \dots, y_n)$ has dimension $r - m$. Because $W \subseteq G \subseteq K$ and $y_0, \dots, y_m \in K$, those $r - m$ independent vectors yield $r - m$ linearly independent $\Q$-linear relations among $y_{m+1}, \dots, y_n$ over $K$, reducing $K(y_{m+1}, \dots, y_n)$ to at most $(n - m) - (r - m) = n - r$ generators over $K$. Thus $\trdeg_K K(V, e^V) \le n - r < n + 1 - r$, contradiction. Hence $m = n + 1$ and $V \subseteq G$.
+
+\emph{Step~4 (First-entry Polynomial-UFD kill shot).}
+Let $i \in \{1, \dots, M\}$ be the first index with $y_0 \in K_i$ (so $y_0 \notin K_{i-1}$).
+If $n = 0$, then $\dim_{\Q} V = 1$, $y_0 \in G_i = G_{i-1} \oplus \Q z_i$ by Step~3, and writing $y_0 = g + q z_i$ ($g \in G_{i-1}, q \in \Q^\times$) yields $y_0 \in K_{i-1}$ in Type~E ($z_i \in K_{i-1}$) and $e^{y_0} = e^g (e^{z_i})^q \in K_{i-1}^\times \implies y_0 = \alpha / e^{y_0} \in K_{i-1}$ in Type~L, contradiction.
+If $n \ge 1$, Step~3 gives $V \subseteq G_i$. Since $\dim_{\Q} V = n + 1$ and $\dim_{\Q}(G_i / G_{i-1}) \le n$, the intersection $W' := V \cap G_{i-1}$ has dimension $r' := \dim_{\Q} W' \ge 1$. Pick a $\Q$-basis $B' \subset \{y_0, \dots, y_n\}$ of $V / W'$ ($|B'| = n + 1 - r'$). By~\eqref{eq:yk-exp-rel}, $K_{i-1}(V, e^V) = K_{i-1}(B')$, while SC with $\delta(G_{i-1}) = 0$ gives $\trdeg_{K_{i-1}} K_{i-1}(B') \ge |B'|$, so $B'$ is algebraically independent over $K_{i-1}$. Write $y_k = L_k(B') := \alpha_k + \ell_k(B') \in K_{i-1}[B']$ with $\alpha_k \in W' \subseteq K_{i-1}$ and $\ell_k \in \Q[B']$ homogeneous linear ($\ell_k = 0 \iff y_k \in W'$).
+No $y_k$ lies in $W'$: $y_0 \notin W'$ since $y_0 \notin K_{i-1}$; $y_n \notin W'$ since $y_n \in G_{i-1} \implies e^{y_n} = \alpha/y_0 \in K_{i-1} \implies y_0 \in K_{i-1}$; and for $1 \le k \le n - 1$, $y_k \in W' \implies e^{y_k} = y_{k+1}/y_0 \in K_{i-1}^\times \implies \ell_{k+1} = e^{y_k} \ell_0 \implies e^{y_k} \in \Q^\times \implies y_{k+1} = e^{y_k} y_0$, contradicting Step~1. Hence each $L_k(B')$ has degree~$1$ (irreducible in $K_{i-1}[B']$), and matching $\Q$-linear parts shows $L_0, \dots, L_n$ are pairwise non-associate. Picking any nonzero $v = \sum_{k=0}^n c_k y_k \in W' \subseteq G_{i-1}$ ($c_k \in \Z$) gives
+\[
+\alpha^{c_n}\, L_0(B')^{-\sum_{k=0}^n c_k}\, L_1(B')^{c_0} \cdots L_n(B')^{c_{n-1}} \;=\; e^v \;\in\; K_{i-1}^\times.
+\]
+Unique factorization in $K_{i-1}[B']$ forces $c_0 = \cdots = c_{n-1} = 0$ and $-\sum_{k=0}^n c_k = 0 \implies c_n = 0$, contradicting $v \neq 0$.
+\end{proof}
+
+\begin{remark}[Stratification of Kirby's exponential algebraic closure]
+In Kirby's framework~\cite{kirby2009-expalg} \ep{CITED}, every $W_k(\alpha)$ lies in the exponential algebraic closure $\Ebb_{\exp}$ of $\Q$ (zero-predimension elements). Theorem~\ref{thm:all-n-numeric-tower} proves that under SC the minimal step-dimension $d_{\mathrm{step}}(z) := \min\{\max_i \dim_{\Q}(G_i/G_{i-1})\}$ strictly stratifies $\Ebb_{\exp}$ into the infinite ascending chain $\EL = \EL_0 \subsetneq \EL_1 \subsetneq \EL_2 \subsetneq \cdots$, with $W_{n+1}(\alpha)$ realizing exact step-dimension $n + 1$.
+\end{remark}
+
+\subsection{Continuous-rank reconstruction on \texorpdfstring{$\Mfive$}{M5}: the Six-Slice Atlas}
+
+For each slice $(s, u, q)$ of $\Mfive$ with generator $\Phi_{s, u, q}$ (identity $e_{\mathrm{id}}$ satisfying $\Phi_{s, u, q}(e_{\mathrm{id}}) = 0$, where $e_{\mathrm{id}} = 1$ in Box--Cox and elliptic slices and $e_q = W_0(\alpha)/\alpha$ in canonical Construction~A), define from a minimal seed $\Scal$ the three operator-first closures:
+\begin{align}
+\Kbb_{s,u,q}^{(1)}(\Scal) &:= \Cl\bigl(\Scal;\; \{A_{s,u,q},\, A_{s,u,q}^{-1}\}\bigr), \\
+\Kbb_{s,u,q}^{(2,L)}(\Scal) &:= \Cl\bigl(\Scal;\; \{A_{s,u,q},\, A_{s,u,q}^{-1}\} \cup \{M_{s,u,q}(\cdot, b) : b \in \Q\}\bigr), \\
+L_{s,u,q}(x, y) &:= \frac{\Phi_{s,u,q}(y)}{\Phi_{s,u,q}(x)} \qquad \bigl(M_{s,u,q}(x, L_{s,u,q}(x,y)) = y,\; x \neq e_{\mathrm{id}}\bigr), \label{eq:def-L-suq}
+\end{align}
+representing respectively the Strip-1 deformed additive group, the Strip-2 left-inverse $\Q$-divisible hull, and the Strip-2 right-inverse deformed logarithm.
+
+\begin{theorem}[Six-Slice Continuous-Rank Reconstruction Atlas on $\Mfive$; \ep{PROVED (unconditional)} + \ep{PROVED (conditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:six-slice-atlas}
+Across the six canonical 5D geometries summarized in Table~\ref{tab:six-slice-atlas}, operator-first reconstruction exhibits six sharply distinct algebraic and transcendental regimes:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Slice~1 --- Euclidean Collapse ($s = 0, q = 0$; \ep{NULL}):} $\Phi_{0,0}^{\mathrm{BC}}(x) = x - 1$, $A_{0,0}^{\mathrm{BC}}(a,b) = a + b - 1$, $L_{0,0}^{\mathrm{BC}}(a,b) = \frac{b-1}{a-1}$, giving $\Kbb_{0,0,0}^{(1)}(\{1,2\}) = \Z$ and $\Kbb_{0,0,0}^{(2,L)}(\{1,2\}) = \Q$ with full rational collapse under $L_{0,0,0}^{\mathrm{BC}}$ (and purely algebraic $L_{0,q}^{\mathrm{BC}}(2,3) \in \Qrad$ for $q \in (0,1) \cap \Q$).
+\item \emph{Slice~2 --- Bilinear / $\Gm$ Slice ($s = -1, q \in (0,1) \cap \Q$; Lean \lean{slice2\_mobius\_inv\_and\_coprime}):} With $A_{-1,q}^{\mathrm{BC}}(a,b) = (1-q)(a+b-1) + qab$ and M\"obius inverse $a^{\ominus_{-1}} = \frac{(2-q)-(1-q)a}{(1-q)+qa}$, Strip~1 on $\{1, 2\}$ generates the rational $\Z$-copy $\{\frac{(1+q)^n - (1-q)}{q} : n \in \Z\} \subset \Q$, Strip~2 left-inverse stays in $\Qrad$, and for every rational $q = r/d \in (0,1) \cap \Q$ ($\gcd(r, d) = 1$),
+\begin{equation}
+\label{eq:slice2-transc}
+L_{-1,q}^{\mathrm{BC}}(2, 3) \;=\; \frac{\ln(1 + 2q)}{\ln(1 + q)} \;=\; \frac{\ln((d + 2r)/d)}{\ln((d + r)/d)} \;\in\; \EL \setminus \Qbar
+\end{equation}
+unconditionally by coprimality and Gelfond--Schneider~\cite{gelfond1934,schneider1934}.
+\item \emph{Slice~3 --- Relativistic Lorentz ($s = -2, q = \frac{1}{2}$; Lean \lean{slice3\_galois\_norm\_product}):} With $R_x = \sqrt{(1+x^2)/2}$, Strip~1 on $\{1, 7\}$ generates the all-odd-integer Pell--NSW copy of $\Z$, $\{\frac{(1+\sqrt{2})^{2k+1}+(1-\sqrt{2})^{2k+1}}{2} : k \in \Z\} = \{\dots, -41, -7, -1, 1, 7, 41, 239, \dots\} \subset \Z$; on $\{1, 2\}$ it generates a rank-$1$ lattice in $\Z[\sqrt{10}]$; Strip~2 left-inverse generates nested Chebyshev radicals in $\Qrad$ ($M_{-2,1/2}^{\mathrm{BC}}(7, \frac{1}{2}) = 2\sqrt{2}$); and Strip~2 right-inverse yields the unconditionally transcendental rapidity ratio
+\begin{equation}
+\label{eq:slice3-transc}
+L_{-2,1/2}^{\mathrm{BC}}(2, 3) \;=\; \frac{\ln\bigl((3 + \sqrt{10})(\sqrt{2} - 1)\bigr)}{\ln\bigl((2 + \sqrt{5})(\sqrt{2} - 1)\bigr)} \;\in\; \EL \setminus \Qbar.
+\end{equation}
+\item \emph{Slice~4 --- Compact Spherical $\SO(2)$ ($s = -2, q = -1$):} On $\Ccal_{-1} : r^2 + x^2 = 2$, torsion seeds $(0,\sqrt{2})$ and $(-1,1)$ generate finite cyclic groups $\Z/8\Z$ and $\Z/4\Z = \{(\pm 1, \pm 1)\} \subset \Z^2$ (\ep{NULL} for infinite growth), while the rational Pythagorean seed $P_{\mathrm{pyth}} = (\frac{7}{5}, \frac{1}{5})$ ($\zeta_{-1}(P_{\mathrm{pyth}}) = \frac{4+3i}{5}$) generates a dense rational subgroup $\cong \Z$ in $\Ccal_{-1}(\Q)$, with unconditionally transcendental $L_{-2,-1}^{\mathrm{BC}}((0,\sqrt{2}), P_{\mathrm{pyth}}) = -\frac{4}{\pi}\arctan(\frac{3}{4}) \in \EL \setminus \Qbar$.
+\item \emph{Slice~5 --- Construction~A Fractional Rank ($s = 1, q \in (0,1) \cap \Qbar$) --- Fractional-Rank Transcendence Jump:} For every $q \in (0,1) \cap \Qbar$ ($\alpha = \frac{1-q}{q}$) and $a, b \in \Qbar_{>0}$ with $a + b \neq ab$ (in particular $\{1, 2\}$), one step of Strip~1 immediately yields
+\begin{equation}
+\label{eq:frac-rank-jump}
+A_q(a, b) \;=\; \frac{1}{\alpha} W_0\bigl(\alpha a b\, e^{\alpha(a+b)}\bigr) \;\in\; \EL(W_1) \setminus \Qbar
+\end{equation}
+unconditionally by Hermite--Lindemann~\cite{lindemann1882}, and $A_q(a, b) \in \EL(W_1) \setminus \EL$ conditionally on SC (while $L_{1/2}(1,2) = 2 + \ln 2 \in \EL \setminus \Qbar$ unconditionally). Thus fractional rank $r = 1 + q \in (1, 2)$ leaps directly past $\Q, \Qrad, \Qbar$, and (under SC) all of $\EL$ into $\EL(W_1)$.
+\item \emph{Slice~6 --- Elliptic Jacobi Surface ($s = -2, u \neq 0$, witness $E_{8, 3/4}$):} On the $\Q$-birational Jacobi quartic $E_{8,3/4} : Y^2 = (\frac{1}{4} + \frac{3}{4}X^2)(1 + 8X^2)$ (Weierstrass model $Y^2 = X^3 - 11043 X - 441342$, $\Delta = 2^{11} 3^{13} 5^4$, $j(E_{8,3/4}) = \frac{136835858}{1875} \notin \Z$, hence non-CM):
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item Strip~1 on $P_1 = (1, 3) \in E_{8,3/4}(\Q)$ satisfies $[k]P_1 \neq O_0$ for $1 \le k \le 13$, certifying by Mazur~\cite{mazur1977} ($|E(\Q)_{\mathrm{tors}}| \le 12$) that $P_1$ generates an infinite Mordell--Weil subgroup $\Z \hookrightarrow E_{8,3/4}(\Q)$.
+  \item At Strip~2 left-inverse, the degree-$12$ $5$-division polynomial $\psi_5(X) \in \Z[X]$ is irreducible over $\Q$, irreducible of degree~$12$ mod~$7$, and factors with degrees $[2, 10]$ mod~$19$; hence $60 \mid |\Gal(\psi_5/\Q)|$ inside $\GL_2(\Fbb_5)/\{\pm I\}$, forcing its $\PGL_2(\Fbb_5) \cong S_5$ image to be $A_5$ or $S_5$ (non-solvable). Therefore $\Q(x(E_{8,3/4}[5])) \not\subset \Qrad$ unconditionally: elliptic division shatters the Abel--Ruffini solvable wall already at Strip~2.
+  \item At Strip~2 right-inverse, elliptic logarithm ratios $L_{-2,u,q}(x_1, x_2)$ of $\End(E_{u,q})$-independent algebraic points lie in $\Frac(\Pcal) \setminus \Qbar$ unconditionally by Schneider~\cite{schneider1937} and W\"ustholz~\cite{wustholz1989}.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Six-Slice Continuous-Rank Operator-First Reconstruction Atlas on $\Mfive$ (Theorem~\ref{thm:six-slice-atlas}).}
+\label{tab:six-slice-atlas}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Slice $(s, u, q)$ & Seed $\Scal$ & Strip~1 $\Kbb^{(1)}$ & Strip~2 Left $\Kbb^{(2,L)}$ & Strip~2 Right $L_{s,u,q}$ & Epistemic Status \\
+\midrule
+1. Euclidean $(0,0,0)$ & $\{1, 2\}$ & $\Z$ & $\Q$ & $\Q$ (collapse) & \ep{PROVED (uncond.)} + \ep{NULL} \\
+2. Bilinear $(-1,0,q)$ & $\{1, 2\}$ & $\{\frac{(1+q)^n-(1-q)}{q}\} \subset \Q$ & $\subset \Qrad$ & $\frac{\ln(1+2q)}{\ln(1+q)} \in \EL\setminus\Qbar$ ($\forall q$) & \ep{PROVED (uncond.)} + \ep{CITED} \\
+3. Lorentz $(-2,0,\frac{1}{2})$ & $\{1,7\}$ / $\{1,2\}$ & Pell--NSW $\subset\Z$ / $\Z[\sqrt{10}]$ & Chebyshev $\subset \Qrad$ & $L_{-2,1/2}^{\mathrm{BC}}(2,3) \in \EL\setminus\Qbar$ & \ep{PROVED (uncond.)} + \ep{CITED} \\
+4. $\SO(2)$ $(-2,0,-1)$ & $P_8$ / $(-1,1)$ / $P_{\mathrm{pyth}}$ & $\Z/8\Z$ / $\Z/4\Z$ / Pyth.\ $\Z$ & $S^1$ radicals $\subset\Qrad$ & $-\frac{4}{\pi}\arctan\frac{3}{4} \in \EL\setminus\Qbar$ & \ep{PROVED (uncond.)} + \ep{CITED} \\
+5. Const.\ A $(1,0,\frac{1}{2})$ & $\{1, 2\}$ & $A_{1/2}(1,2) \in \EL(W_1)\setminus\Qbar$ & $\subset \EL(W_1)$ & $2+\ln 2 \in \EL\setminus\Qbar$ & \ep{PROVED} ($\notin\Qbar$ uncond.; $\notin\EL$ SC) \\
+6. Elliptic $E_{8,3/4}$ & $P_1 = (1,3)$ & Mordell--Weil $\Z \subset E(\Q)$ & Breaks $\Qrad$ ($\psi_5 \twoheadrightarrow A_5$) & $L_{-2,8,3/4} \in \Frac(\Pcal)\setminus\Qbar$ & \ep{PROVED (uncond./comp.)} + \ep{CITED} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{proof}
+Item~(1) is direct substitution. For~(2), $\zeta_{-1,q}(x) = (1-q) + qx$ conjugates $A_{-1,q}^{\mathrm{BC}}$ to multiplication. If $\beta := L_{-1,q}^{\mathrm{BC}}(2,3) \in \Qbar$, then $(\frac{d+r}{d})^\beta = \frac{d+2r}{d}$ forces $\beta = m/n \in \Q_{>0}$ by Gelfond--Schneider~\cite{gelfond1934,schneider1934}, giving $(d+2r)^n d^{m-n} = (d+r)^m$; since $\gcd(d+r, d) = \gcd(d+r, d+2r) = 1$ (\lean{slice2\_mobius\_inv\_and\_coprime}), $d+r > 1$ is coprime to the left-hand side, contradiction.
+For~(3), let $\sigma \in \Gal(\Q(\sqrt{2},\sqrt{5})/\Q)$ fix $\sqrt{2}$ and negate $\sqrt{5}$ (so $\sqrt{10} \mapsto -\sqrt{10}$). By \lean{slice3\_galois\_norm\_product}, $\lambda_{1/2}(2)\sigma(\lambda_{1/2}(2)) = \lambda_{1/2}(3)\sigma(\lambda_{1/2}(3)) = -(\sqrt{2}-1)^2$. Thus $\lambda_{1/2}(2)^m = \lambda_{1/2}(3)^n$ ($m, n > 0$) gives $(\sqrt{2}-1)^{2m} = (\sqrt{2}-1)^{2n} \implies m = n \implies \lambda_{1/2}(2) = \lambda_{1/2}(3)$, contradiction; hence $L_{-2,1/2}^{\mathrm{BC}}(2,3) \notin \Q$ and therefore $\notin \Qbar$ by Gelfond--Schneider.
+For~(4), in $\Z[i]$ we have $\frac{4+3i}{5} = \frac{2+i}{2-i}$ with non-associate Gaussian primes $2 \pm i$, so it is not a root of unity, forcing $-\frac{4}{\pi}\arctan(\frac{3}{4}) \notin \Q$ and hence $\notin \Qbar$ by Gelfond--Schneider.
+For~(5), $y = A_q(a,b)$ obeys $e^{\alpha(a+b-y)} = y/(ab)$; if $y \in \Qbar_{>0}$, Hermite--Lindemann forces $y = a + b$ and $y = ab$, contradicting $a + b \neq ab$. Under SC, $z := \alpha(y - a - b) \neq 0$ satisfies $e^z = \frac{ab}{a+b+z/\alpha} \in \Qbar(z)$, so $\delta(z) = 0$; the exact $n = 0$ Step~4 argument of Theorem~\ref{thm:all-n-numeric-tower} rules out $z \in \EL$.
+For~(6), $j(E_{8,3/4}) \notin \Z$ rules out CM over $\Q$~\cite{silverman2009}, Mazur~\cite{mazur1977} certifies infinite order of $P_1$, and Dedekind's theorem on $\psi_5(X)$ at good primes $\ell \in \{7, 19\}$ yields $12, 10 \mid |G| \implies 60 \mid |G|$ for $G = \Gal(\psi_5/\Q) \le H := \GL_2(\Fbb_5)/\{\pm I\}$ (order $240$). Because $|Z(H)| = 2$ is coprime to $15$, the image $\overline{G} \le \PGL_2(\Fbb_5) \cong S_5$ has order divisible by $15$; since $S_5$ has no subgroup of order $15$ or $30$~\cite{dickson1901}, $\overline{G} \in \{A_5, S_5\}$ is non-solvable. Elliptic logarithm ratio transcendence follows from W\"ustholz~\cite{wustholz1989}.
+\end{proof}
+
+\subsection{Higher analytic closures: periods \texorpdfstring{$\Pcal$}{P}, exponential periods \texorpdfstring{$\Pexp$}{Pexp}, and differential closures}
+
+Connecting the operator-first ladder to integral and differential closures places every 5D slice inside a unified countable lattice below the Countability Wall~\eqref{eq:countability-wall}: Kontsevich--Zagier periods $\Pcal$~\cite{kontsevich-zagier2001} contain $\pi, \ln 2, G, \zeta(3)$, the lemniscate constant $\varpi = 2\int_0^1 \frac{dx}{\sqrt{1-x^4}}$, and every rational-curvature Box--Cox and algebraic-endpoint elliptic integral $\Phi_{-2,u,q}(a)$ (so $L_{-1,q}^{\mathrm{BC}}, L_{-2,q}^{\mathrm{BC}}, L_{-2,u,q} \in \Frac(\Pcal)$); exponential periods $\Pexp$~\cite{kontsevich-zagier2001} contain $\Pcal, e, \sqrt{\pi}, \Gamma(\frac{1}{4})$, and both $\gamma$ and Gompertz's $\delta$; Pfaffian numbers $\Ppfaff$ contain $\bigcup_{n\ge 0} \EL_n$ (since $W_n' = \frac{W_n}{x R_n(W_n)}$ forms a finite Pfaffian chain); and the differentially-algebraic closure $\Dalg$ contains $\Lliou$, $\Ppfaff$, $\Ei^{-1}(0) = \ln\mu_{\mathrm{R}}$, $\Ei^{-1}(1)$, and Painlev\'e~I/II movable poles (non-Liouvillian as functions by Nishioka~\cite{nishioka1988} and Umemura~\cite{umemura1990}), whereas the infinite-depth Volterra continued fraction $\VRR(1)$ (Paper~20~\cite{louderback-paper20}) lies beyond meromorphic Painlev\'e towers and $\Gamma(x)$ is hypertranscendental (H\"older~\cite{holder1887}).
+
+\begin{theorem}[Exact Exponential-Period Membership of $\gamma, \delta$ and Certified Landmark Atlas; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NUMERICAL} + \ep{OPEN}]
+\label{thm:higher-analytic-periods}
+Both Euler--Mascheroni $\gamma$ and Gompertz's constant $\delta_{\mathrm{Gompertz}} = e E_1(1)$ lie unconditionally in the ring $\Pexp$ of Kontsevich--Zagier exponential periods:
+\begin{equation}
+\label{eq:gamma-delta-pexp}
+\begin{aligned}
+\gamma &\;=\; \iint_{[0,1]^2} e^{-xy}\,dx\,dy \;-\; \int_1^\infty \frac{e^{-t}}{t}\,dt \;=\; \Ein(1) - E_1(1) \;\in\; \Pexp, \\
+\delta_{\mathrm{Gompertz}} &\;=\; \int_0^\infty \frac{e^{-t}}{1+t}\,dt \;\in\; \Pexp.
+\end{aligned}
+\end{equation}
+Table~\ref{tab:sec2-separation-ledger} summarizes the complete unconditional-versus-conditional-versus-\ep{OPEN} separation ledger across the unified inclusion lattice, and Table~\ref{tab:sec2-landmarks} records all $20$ certified $135$-dps landmarks across the four fronts of this section.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Complete separation and epistemic-status ledger across the operator-first and period/differential inclusion lattice.}
+\label{tab:sec2-separation-ledger}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Separation / Membership Claim & Witness Constant & Exact Epistemic Status & Proof / Authority \\
+\midrule
+$\N \subsetneq \Z \subsetneq \Q \subsetneq \Qrad$ & $-1,\; \frac{1}{2},\; \sqrt{2}$ & \ep{PROVED (unconditional)} & Elementary (Thm.~\ref{thm:classical-op-first}) \\
+$\Qrad \subsetneq \Qbar$ & $\xBJ$ ($x^5 - x - 1 = 0$) & \ep{PROVED (unconditional/comp.)} & Dedekind mod $2,3 \Rightarrow S_5$ \\
+$\Qrad \subsetneq \Kbb_{-2,8,3/4}^{(2,L)} \subset \Qbar$ & $x(E_{8,3/4}[5])$ & \ep{PROVED (unconditional/comp.)} & Dedekind mod $7,19$ on $\psi_5 \Rightarrow A_5$ \\
+$\Qbar \subsetneq \EL$ and $\Qbar \subsetneq \Pcal$ & $e, \pi, \ln 2, \varpi$ & \ep{PROVED (unconditional)} + \ep{CITED} & HL~\cite{lindemann1882}; Schneider~\cite{schneider1937} \\
+$\Q \subsetneq \Kbb_{s,u,q}^{(2,R)}$ ($s\in\{-1,-2\}, E_{u,q}$) & $L_{-1,1/2}^{\mathrm{BC}}, L_{-2,1/2}^{\mathrm{BC}}, L_{-2,8,3/4}$ & \ep{PROVED (unconditional)} + \ep{CITED} & GS~\cite{gelfond1934}; W\"ustholz~\cite{wustholz1989} \\
+$\Kbb_{1,0,1/2}^{(1)}(\{1,2\}) \not\subseteq \Qbar$ & $A_{1/2}(1,2) = W_0(2e^3)$ & \ep{PROVED (unconditional)} + \ep{CITED} & Hermite--Lindemann~\cite{lindemann1882} \\
+$\Q \subsetneq \Pcal$ (non-elementary) & $\zeta(3) \in \Pcal \setminus \Q$ & \ep{CITED} (Ap\'ery~\cite{apery1979}); $\notin\Qbar$ \ep{OPEN} & Ap\'ery (1979) \\
+Every countable closure $\subsetneq \C$ & Cantor diagonal & \ep{PROVED (unconditional)} + \ep{NULL} & Countability Wall (Thm.~\ref{thm:countability-ostrowski}) \\
+$\CF \subsetneq \EL$ ($\xBJ \notin \CF$) & $\xBJ$ & \ep{PROVED (conditional)} (SC) / \ep{OPEN} & Chow~\cite{chow1999} Cor.~1 \\
+$\EL \subsetneq \EL_1 \subsetneq \EL_2 \subsetneq \cdots$ & $W_{n+1}(1) \notin \EL_n$ ($\forall n \ge 0$) & \ep{PROVED (conditional)} (SC) / \ep{OPEN} & Thm.~\ref{thm:all-n-numeric-tower} ($n=0$: Chow~\cite{chow1999}) \\
+$A_{1/2}(1,2) = W_0(2e^3) \notin \EL$ & $A_{1/2}(1,2)$ & \ep{PROVED (conditional)} (SC) / \ep{OPEN} & Thm.~\ref{thm:six-slice-atlas}(5) \\
+$e, 1/\pi, \gamma \notin \Pcal$; $G, \gamma, \delta \notin \Q$ & $e, 1/\pi, \gamma, G, \delta$ & \ep{OPEN} & KZ / Grothendieck Conjecture \\
+$\Ei^{-1}(0), \Ei^{-1}(1), \VRR(1) \notin \Qbar$ & $\ln\mu_{\mathrm{R}}, \Ei^{-1}(1), \VRR(1)$ & \ep{OPEN} & Nested-integral fixed points \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{proof}
+By Fubini's theorem on $[0, 1]^2$, $\iint_{[0,1]^2} e^{-xy}\,dx\,dy = \int_0^1 \frac{1 - e^{-x}}{x}\,dx = \Ein(1)$. Splitting $\gamma = -\int_0^\infty e^{-t}\ln t\,dt$ at $t = 1$ and integrating by parts yields $-\int_0^1 e^{-t}\ln t\,dt = [-(1-e^{-t})\ln t]_0^1 + \int_0^1 \frac{1-e^{-t}}{t}\,dt = \Ein(1)$ and $-\int_1^\infty e^{-t}\ln t\,dt = [e^{-t}\ln t]_1^\infty - \int_1^\infty \frac{e^{-t}}{t}\,dt = -E_1(1)$, proving $\gamma = \Ein(1) - E_1(1)$. Since each integral in~\eqref{eq:gamma-delta-pexp} is an absolutely convergent integral of $e^{-f} g$ with $f, g \in \Q(x, y)$ over a $\Q$-semialgebraic domain, $\gamma, \delta_{\mathrm{Gompertz}} \in \Pexp$ unconditionally.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{All $20$ certified $120$-digit landmarks from Section~\ref{sec:operator-first} (\ep{NUMERICAL}, $135$-dps working precision, residuals $\le 2.36 \times 10^{-123}$).}
+\label{tab:sec2-landmarks}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Landmark & Classification & Certified Value (First 45 Exact Decimal Digits) \\
+\midrule
+$\xBJ$ ($x^5 - x - 1 = 0$) & $\Qbar \setminus \Qrad$ \ep{PROVED} & \code{1.167303978261418684256045899854842180720560371...} \\
+$\Om = W_1(1)$ & $\EL_1 \setminus \EL$ (SC); \ep{OPEN} uncond. & \code{0.567143290409783872999968662210355549753815787...} \\
+$W_2(1)$ & $\EL_2 \setminus \EL_1$ (SC); \ep{OPEN} uncond. & \code{0.470675374776508526078619836144649384800055294...} \\
+$W_3(1)$ & $\EL_3 \setminus \EL_2$ (SC); \ep{OPEN} uncond. & \code{0.431828705791225748162104691452682933448723351...} \\
+$W_4(1)$ & $\EL_4 \setminus \EL_3$ (SC); \ep{OPEN} uncond. & \code{0.411892410941745451118607000331547185796681139...} \\
+$L_{-1,1/2}^{\mathrm{BC}}(2,3) = \frac{\ln 2}{\ln(3/2)}$ & $\EL \cap \Frac(\Pcal) \setminus \Qbar$ \ep{PROVED} & \code{1.709511291351454776976190262174014140615003735...} \\
+$A_{-2,1/2}^{\mathrm{BC}}(2,3)$ & $\Qrad \subset \Qbar$ \ep{PROVED} & \code{5.360037078638821537624931687174770150072779479...} \\
+$L_{-2,1/2}^{\mathrm{BC}}(2,3)$ & $\EL \cap \Frac(\Pcal) \setminus \Qbar$ \ep{PROVED} & \code{1.666612822150034905362505649863534794481082190...} \\
+$L_{-2,-1}^{\mathrm{BC}}(P_8, P_{\mathrm{pyth}})$ & $\EL \cap \Frac(\Pcal) \setminus \Qbar$ \ep{PROVED} & \code{-0.819331058796533806596791390202075792390923808...} \\
+$A_{1/2}(1,2) = W_0(2e^3)$ & $\EL_1 \setminus \Qbar$ \ep{PROVED}; $\notin \EL$ (SC) & \code{2.699923676071047182020383180049014257238368326...} \\
+$A_{1/2}^{-1}(2,1) = W_0(\frac{1}{2e})$ & $\EL_1 \setminus \Qbar$ \ep{PROVED}; $\notin \EL$ (SC) & \code{0.157184951483814009586956696021473594660175278...} \\
+$A_{1,1/2}^{\mathrm{BC}}(2,2) = W_0(4e^3)$ & $\EL_1 \setminus \Qbar$ \ep{PROVED}; $\notin \EL$ (SC) & \code{3.217644722000549357836973847113169141875888957...} \\
+$L_{1/2}(1,2) = 2 + \ln 2$ & $\EL \cap \Pcal \setminus \Qbar$ \ep{PROVED} & \code{2.693147180559945309417232121458176568075500134...} \\
+$L_{-2,8,3/4}(2,3)$ & $\Frac(\Pcal)$ (non-CM elliptic log ratio) & \code{1.362092886529072797253880456524157660453640377...} \\
+$\varpi = \Gamma(1/4)^2 / (2\sqrt{2\pi})$ & $\Pcal \setminus \Qbar$ \ep{CITED}~\cite{schneider1937} & \code{2.622057554292119810464839589891119413682754951...} \\
+$\delta_{\mathrm{Gompertz}} = e E_1(1)$ & $\Pexp \cap \Lliou$ ($\notin \Q$ \ep{OPEN}) & \code{0.596347362323194074341078499369279376074177860...} \\
+$\Ei^{-1}(0) = \ln\mu_{\mathrm{R}}$ & $\Dalg$ ($\notin \Qbar$ \ep{OPEN}) & \code{0.372507410781366634461991866580119133535689497...} \\
+$\mu_{\mathrm{R}} = \li^{-1}(0)$ & $\Dalg$ ($\notin \Qbar$ \ep{OPEN}) & \code{1.451369234883381050283968485892027449493032283...} \\
+$\Ei^{-1}(1)$ & $\Dalg$ ($\notin \Qbar$ \ep{OPEN}) & \code{0.677549917814467843987605669185993240116558485...} \\
+$\VRR(1)$ & Infinite Volterra CF ($\notin \Qbar$ \ep{OPEN}) & \code{0.683374742285268022366161862489805131652774024...} \\
+\bottomrule
+\end{tabular}}
+\end{table}

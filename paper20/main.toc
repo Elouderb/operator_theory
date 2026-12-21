@@ -1,0 +1,35 @@
+\contentsline {section}{\tocsection {}{1}{Introduction, Unified Recursive-Calculus Architecture, Provenance Ledger, and Master Summary}}{4}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{Position in the 5D and 7D Master Space program}}{4}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Architectural roadmap}}{4}{subsection.1.2}%
+\contentsline {subsection}{\tocsubsection {}{1.3}{Strict epistemic provenance ledger and master summary}}{6}{subsection.1.3}%
+\contentsline {part}{\tocpart {Part}{}{Part I. Composed Recursive Integral Transforms, Ramanujan--Gauss Nested Operators, and Symplectic / Painlev\'e Nested-Operator ODEs}}{7}{section*.2}%
+\contentsline {section}{\tocsection {}{2}{Composed Recursive Integral--Function Transforms on $\mathcal {M}_5$}}{7}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{Autonomous differential law and canonical towers}}{7}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{Alternating 2-step towers and lemniscate / golden-modulus blowup}}{11}{subsection.2.2}%
+\contentsline {subsection}{\tocsubsection {}{2.3}{5D Master Space conjugated vs.\ unconjugated recursive transforms}}{12}{subsection.2.3}%
+\contentsline {subsection}{\tocsubsection {}{2.4}{Commutativity rigidity and unconditional transcendence}}{14}{subsection.2.4}%
+\contentsline {section}{\tocsection {}{3}{Ramanujan--Gauss Infinitely Nested Integrals, Nested Derivatives, Borel Resurgence, and 5D Landen Towers}}{16}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{Volterra--Ramanujan radical towers and the $2^k$ pantograph bifurcation}}{16}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{Volterra continued-fraction atlas and non-meromorphicity of $V_{\mathrm {RR}}$}}{18}{subsection.3.2}%
+\contentsline {subsection}{\tocsubsection {}{3.3}{Exponential 3-phase trichotomy and Gudermannian duality}}{19}{subsection.3.3}%
+\contentsline {subsection}{\tocsubsection {}{3.4}{Nested derivatives, Gevrey-1 divergence, Borel Airy resummation, and $\mathcal {L}/\mathcal {S}$ towers}}{20}{subsection.3.4}%
+\contentsline {subsection}{\tocsubsection {}{3.5}{5D power means, Gauss--Landen $E_{u,q}$ CM link, and 5-tier scorecard}}{21}{subsection.3.5}%
+\contentsline {section}{\tocsection {}{4}{Nested-Operator ODEs, Universal Period-2 Symplectic Hamiltonians, and Painlev\'e Integrability}}{23}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Exact $k$-periodic equivalence and universal period-2 symplectic quadrature}}{23}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{The sharp $k = 3$ trichotomy: monotone Lyapunov obstruction vs.\ coupled chaos}}{24}{subsection.4.2}%
+\contentsline {subsection}{\tocsubsection {}{4.3}{Weierstrass $\wp $, Painlev\'e I/II Volterra towers, and the Painlev\'e Surprise}}{25}{subsection.4.3}%
+\contentsline {subsection}{\tocsubsection {}{4.4}{5D Master Space period-2 Hamiltonians and Darboux non-integrability}}{27}{subsection.4.4}%
+\contentsline {part}{\tocpart {Part}{}{Part II. Infinite-Order 5D/7D Differential Series, $\infty $-Jet Fixed-Point Manifolds, Formal Verification, and Open Problems}}{29}{section*.3}%
+\contentsline {section}{\tocsection {}{5}{Infinite-Order 5D/7D Differential Series ($\DOTSB \sum@ \slimits@ c_n L_{s,u,q}^n f$) and the Sophomore's Dream Operator}}{29}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{$\Phi $-conjugated symbol law and the universal 7D dual telescoping commutator}}{30}{subsection.5.1}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{Borel--Laplace and Sophomore's Dream differential operators on $\mathcal {M}_5$}}{31}{subsection.5.2}%
+\contentsline {subsection}{\tocsubsection {}{5.3}{5D modular $S$-duality, Bessel-$I_0$, Mittag--Leffler, infinite-order ODEs, and Paper\nonbreakingspace 10 duality}}{33}{subsection.5.3}%
+\contentsline {section}{\tocsection {}{6}{The ``$\infty $-th Derivative'', $J^{\infty }(\mathcal {M}_5)/J^{\infty }(\mathcal {M}_7)$ Attractors, and Continuous 5D Fixed-Point Manifolds}}{35}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{The four-regime $D^\infty $ attractor classification}}{35}{subsection.6.1}%
+\contentsline {subsection}{\tocsubsection {}{6.2}{Continuous 4-parameter and 5-parameter 5D fixed-point manifolds}}{37}{subsection.6.2}%
+\contentsline {subsection}{\tocsubsection {}{6.3}{Infinite-jet shift dynamics, Paper\nonbreakingspace 13 Weil Jordan blocks, and 6-slice transcendence}}{38}{subsection.6.3}%
+\contentsline {section}{\tocsection {}{7}{Lean\nonbreakingspace 4 Machine Verification and Complete Computational Ledger}}{39}{section.7}%
+\contentsline {subsection}{\tocsubsection {}{7.1}{Lean\nonbreakingspace 4 formalization ($75/75$ public theorems, $0$ {\ttfamily \small \def \_{\textunderscore \allowbreak }\def \/{/\allowbreak }sorry})}}{40}{subsection.7.1}%
+\contentsline {subsection}{\tocsubsection {}{7.2}{Complete five-script Python verification ledger ($81/81$)}}{41}{subsection.7.2}%
+\contentsline {section}{\tocsection {}{8}{Open Problems and Structural Horizon}}{41}{section.8}%
+\contentsline {section}{\tocsection {}{}{References}}{43}{section*.4}%

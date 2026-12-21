@@ -1,0 +1,204 @@
+% !TEX program = pdflatex
+% !TEX encoding = ASCII
+%
+% Paper 20: Composed Recursive Integral Transforms, Ramanujan--Gauss Nested
+% Operators, Symplectic and Painleve Nested-Operator ODEs, Infinite-Order
+% 5D/7D Differential Series, and \infty-Jet Fixed-Point Manifolds
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; do not redefine in section files) ----------
+% -- inherited from Papers 1-18 (house style) --
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Rnn}{\mathbb{R}_{\ge 0}}
+\newcommand{\Dbb}{\mathbb{D}}
+\newcommand{\Jbb}{\mathbb{J}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Sbb}{\mathbb{S}}
+\newcommand{\Tbb}{\mathbb{T}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Phiq}{\Phi_q}
+\newcommand{\Aq}{A_q}
+\newcommand{\Mq}{M_q}
+\newcommand{\W}{W}
+\newcommand{\Om}{\Omega}
+\newcommand{\Phis}{\Phi_s}
+\newcommand{\Phisq}{\Phi_{s,q}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\code}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}\def\/{/\allowbreak}#1}}
+\newcommand{\lean}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}\def\.{.\allowbreak}#1}}
+\newcommand{\ep}[1]{\textup{[#1]}}
+
+% -- calligraphic & master space macros --
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Jcal}{\mathcal{J}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Qcal}{\mathcal{Q}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Vcal}{\mathcal{V}}
+\newcommand{\Wcal}{\mathcal{W}}
+\newcommand{\Mfive}{\mathcal{M}_5}
+\newcommand{\Mseven}{\mathcal{M}_7}
+\newcommand{\Sigtr}{\Sigma_7^{\mathrm{tr}}}
+
+% -- operators and special functions --
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\CR}{\operatorname{CR}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\gd}{\operatorname{gd}}
+\newcommand{\sn}{\operatorname{sn}}
+\newcommand{\cn}{\operatorname{cn}}
+\newcommand{\dn}{\operatorname{dn}}
+\newcommand{\scjac}{\operatorname{sc}}
+\newcommand{\dcjac}{\operatorname{dc}}
+\newcommand{\ncjac}{\operatorname{nc}}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\Ei}{\operatorname{Ei}}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\hyp}{\operatorname{hyp}}
+\newcommand{\id}{\mathrm{id}}
+
+% -- Paper 20 specific macros --
+\newcommand{\qnome}{\mathsf{q}}
+\newcommand{\Lsuq}{L_{s,u,q}}
+\newcommand{\Esuq}{E_{s,u,q}}
+\newcommand{\Phisuq}{\Phi_{s,u,q}}
+\newcommand{\Asuq}{A_{s,u,q}}
+\newcommand{\Msuq}{M_{s,u,q}}
+\newcommand{\Tsuq}{\mathcal{T}_{s,u,q;c}}
+\newcommand{\Tsuqtilde}{\widetilde{\mathcal{T}}_{s,u,q;c}}
+\newcommand{\SSD}{\mathcal{S}_{\mathrm{SD}}}
+\newcommand{\SSDm}{\mathcal{S}_{\mathrm{SD}-}}
+\newcommand{\VRR}{V_{\mathrm{RR}}}
+\newcommand{\Llan}{\mathcal{L}_{\mathrm{Lan}}}
+\newcommand{\DC}{\mathbb{D}^{\mathbb{C}}}
+\newcommand{\JmC}{\mathbb{J}_m^{\mathbb{C}}}
+\newcommand{\dGomp}{\delta_{\mathrm{Gompertz}}}
+\newcommand{\muR}{\mu_{\mathrm{R}}}
+\newcommand{\tauB}{\tau_B}
+\newcommand{\sigSD}{\sigma_{\mathrm{SD}}}
+\newcommand{\Jinf}{J^{\infty}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\emergencystretch=2.5em
+
+\begin{document}
+
+\title[Recursive calculus, nested operators, 5D/7D series, and $\infty$-jets]{Composed Recursive Integral Transforms, Ramanujan--Gauss Nested Operators, Symplectic and Painlev\'e Nested-Operator ODEs, Infinite-Order 5D/7D Differential Series, and $\infty$-Jet Fixed-Point Manifolds}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+% MSC 2020:
+% Primary 39B22 (functional equations for real functions),
+% 34M55 (Painleve and other special ordinary differential equations),
+% 45D05 (Volterra integral equations);
+% Secondary 11J81 (transcendence proofs),
+% 11J86 (linear forms in logarithms),
+% 12H05 (differential algebra),
+% 26A33 (fractional derivatives and integrals),
+% 30D15 (special classes of entire functions),
+% 33E05 (elliptic functions and integrals),
+% 33E12 (Mittag-Leffler functions),
+% 34M35 (singularities, monodromy, Borel resummation),
+% 37J06 (general theory of finite-dimensional Hamiltonian systems),
+% 40G10 (Abel, Borel and power series summability),
+% 58A20 (jets in global analysis),
+% 68V20 (formalization in theorem provers).
+\subjclass[2020]{Primary 39B22, 34M55, 45D05; Secondary 11J81, 11J86, 12H05, 26A33, 30D15, 33E05, 33E12, 34M35, 37J06, 40G10, 58A20, 68V20}
+\keywords{5D elliptic master space, 7D CR master space, composed recursive integral transforms, exponential-integral tower, Bell numbers, Lambert W regularization, lemniscate blowup, Ramanujan nested integrals, pantograph non-uniqueness, Volterra continued fractions, Gevrey-1 Borel resummation, Airy Riccati tower, Fermi--Dirac period-2 orbit, Gauss--Landen 2-isogeny, universal period-2 symplectic Hamiltonian, relativistic Lorentz-factor conservation, Painleve I and II Volterra towers, monotone period-3 Lyapunov obstruction, Darboux non-integrability, infinite-order differential series, 7D dual telescoping commutator, Sophomore's Dream differential operator, modular S-duality, infinite-jet attractors, continuous 5D fixed-point manifold, Mittag--Leffler quantized staircase, Lean 4 formalization}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/sec01_intro}
+
+\part*{Part I. Composed Recursive Integral Transforms, Ramanujan--Gauss Nested Operators, and Symplectic / Painlev\'e Nested-Operator ODEs}
+\input{sections/sec02_composed_recursive_integrals}
+\input{sections/sec03_ramanujan_gauss_nested}
+\input{sections/sec04_nested_operator_odes_painleve}
+
+\part*{Part II. Infinite-Order 5D/7D Differential Series, \texorpdfstring{$\infty$}{Infinity}-Jet Fixed-Point Manifolds, Formal Verification, and Open Problems}
+\input{sections/sec05_infinite_order_diff_series}
+\input{sections/sec06_infinite_jet_attractors}
+\input{sections/sec07_lean_verification}
+\input{sections/sec08_open_problems}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

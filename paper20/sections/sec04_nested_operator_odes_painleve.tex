@@ -1,0 +1,208 @@
+\section{Nested-Operator ODEs, Universal Period-2 Symplectic Hamiltonians, and Painlev\'e Integrability}
+\label{sec:painleve}
+
+This section establishes the differential-equation, symplectic, Painlev\'e, Lyapunov, and differential-Galois theory of $k$-periodic infinitely nested Maurer--Cartan integral and derivative equations, unifying universal period-$2$ Hamiltonian quadrature with the relativistic $s = -2$ genus-$1$ elliptic curve $C_{q,E}$, Painlev\'e~I/II Volterra unrollings, and the sharp $k = 3$ Lyapunov-vs.-chaos threshold.
+
+\subsection{Exact \texorpdfstring{$k$}{k}-periodic equivalence and universal period-2 symplectic quadrature}
+
+Let $I_j, J_j \subseteq \R$ ($j = 1,\dots,k$) be open intervals, let $\Phi_j : J_j \xrightarrow{\sim} I_j$ be $C^\infty$ diffeomorphisms with inverses $G_j := \Phi_j^{-1}$, and let $\Psi : I_1 \to \R$ be smooth. Recall the Maurer--Cartan rank-dropping derivative $\delta_G[f](x) := (G\circ f)'(x) = G'(f(x))f'(x)$ and rank-raising integral $\Ical_G^{\mathrm{MC}}[g](x;c) := \Phi(c + \int_0^x g(t)\,dt)$. Consider the $k$-periodic nested integral fixed-point equation
+\begin{equation}
+\label{eq:kperiodic-def}
+\begin{aligned}
+y(x) &\;=\; \Tcal_k[y](x) \\
+&\;:=\; \Phi_1\!\left(c_1 + \int_0^x \Phi_2\!\left(c_2 + \int_0^{t_1}\cdots \Phi_k\!\left(c_k + \int_0^{t_{k-1}} \Psi(y(t_k))\,dt_k\right)\cdots dt_2\right)dt_1\right).
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Exact $k$-Periodic Equivalence, Banach Contraction, Rectified Volume Preservation, and Dual Derivative Tower; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:kperiodic-mc-equiv}
+Let $k \ge 1$ and fix $(c_1,\dots,c_k) \in J_1 \times \cdots \times J_k$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Triangular-cyclic and factored Maurer--Cartan ODE equivalence \ep{PROVED (unconditional)}:} A continuous $y : U \to I_1$ ($0 \in U$) solves~\eqref{eq:kperiodic-def} if and only if the intermediate tower variables $y_1 := y$, $y_j := \Phi_j(c_j + \int_0^x y_{j+1})$ ($j < k$), $y_k := \Phi_k(c_k + \int_0^x \Psi(y_1))$ lie in $C^\infty$ and solve
+\begin{equation}
+\label{eq:kperiodic-system}
+G_j'(y_j)\,y_j' \;=\; y_{j+1} \quad (1 \le j < k), \qquad G_k'(y_k)\,y_k' \;=\; \Psi(y_1), \qquad y_j(0) = \Phi_j(c_j),
+\end{equation}
+equivalently the factored $k$-th order autonomous ODE $(\delta_{G_k}\circ\cdots\circ\delta_{G_1})[y_1] = \Psi(y_1)$, with lower-triangular $C^\infty$ jet diffeomorphism sending $(c_1,\dots,c_k)$ to $(y_1(0), y_1'(0), \dots, y_1^{(k-1)}(0))$.
+\item \emph{Local Banach contraction \ep{PROVED (unconditional)}:} For sufficiently small $\delta > 0$, $\Tcal_k$ is a strict contraction on a closed ball in $C([-\delta,\delta])$ with super-exponential Picard error $\|y^{[N]} - y\|_\infty \le C_0^{N+1}\delta^{(N+1)k}/((N+1)k)!$.
+\item \emph{Universal rectified volume preservation \ep{PROVED (unconditional)}:} In rectified coordinates $Q_j := G_j(y_j)$, system~\eqref{eq:kperiodic-system} reads $Q_j' = \Phi_{j+1}(Q_{j+1})$ ($j < k$), $Q_k' = \Psi(\Phi_1(Q_1))$, whose vector field $F(Q)$ satisfies $\divg_Q(F) \equiv 0$ for every $k \ge 2$, preserving the smooth volume form $\Om_k := \bigwedge_{j=1}^k dG_j(y_j)$.
+\item \emph{Dual nested-derivative equivalence \ep{PROVED (unconditional)}:} For diffeomorphisms $\Theta_1,\dots,\Theta_k$, the dual equation $y = \Theta_1((\Theta_2(\cdots(\Theta_k(y))'\cdots))')$ reduces via $w_k = \Theta_k(y)$, $w_j = \Theta_j(w_{j+1}')$ to $w_{j+1}' = \Theta_j^{-1}(w_j)$ (e.g.\ $y = \exp((\ln y)') \iff y(x) = \exp(C e^x)$, Check~\code{3.5}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Applying $G_j$ to each nested integral and differentiating gives~\eqref{eq:kperiodic-system}; bootstrapping yields $C^\infty$ regularity, and integrating backward recovers~\eqref{eq:kperiodic-def}. Eliminating $y_{j+1} = \delta_{G_j}[y_j]$ yields $(\delta_{G_k}\circ\cdots\circ\delta_{G_1})[y_1] = \Psi(y_1)$ with diagonal Jacobian entries $\Phi_j'(c_j)\prod_{m<j} G_m'(y_m(0))^{-1} \neq 0$.
+(2) Iterating the $k$-fold integral Lipschitz bound gives $|\Tcal_k^N[u] - \Tcal_k^N[v]| \le C_0^N |x|^{Nk}/(Nk)!\,\|u-v\|_\infty$.
+(3) Each component $F_j(Q)$ depends only on $Q_{j+1\pmod k}$, so $\partial F_j/\partial Q_j \equiv 0$ for all $j$.
+(4) Direct substitution of $w_j = \Theta_j(w_{j+1}')$.
+\end{proof}
+
+At $k = 2$, divergence-free flow is symplectic. The universal period-$2$ Hamiltonian conservation law is machine-checked in Lean~4 by \lean{hasDerivAt\_period2\_symplectic\_hamiltonian}.
+
+\begin{theorem}[Universal Period-2 Symplectic Quadrature and Linear-Outer Parity Law; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:period2-symplectic}
+For arbitrary smooth diffeomorphisms $\Phi_1 = G_1^{-1}, \Phi_2 = G_2^{-1}$ and smooth feedback $\Psi$, define $K_{G_2}(y_2) := \int_{y_{2,0}}^{y_2} u G_2'(u)\,du$ and $U_{G_1,\Psi}(y_1) := \int_{y_{1,0}}^{y_1} \Psi(u)G_1'(u)\,du$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Canonical Darboux Hamiltonian and single quadrature \ep{PROVED (unconditional)}:} The period-$2$ system $G_1'(y_1)y_1' = y_2$, $G_2'(y_2)y_2' = \Psi(y_1)$ is an exact 1-DOF canonical Hamiltonian system in Darboux coordinates $(Q,P) = (G_1(y_1), G_2(y_2))$ preserving $\omega_{G_1,G_2} := dG_1(y_1)\wedge dG_2(y_2)$ and the exact energy
+\begin{equation}
+\label{eq:period2-ham}
+\Hcal(y_1, y_2) \;:=\; K_{G_2}(y_2) - U_{G_1,\Psi}(y_1) \;=\; E, \qquad \int_{\Phi_1(c_1)}^{y_1(x)} \frac{G_1'(u)\,du}{K_{G_2}^{-1}(E + U_{G_1,\Psi}(u))} \;=\; x.
+\end{equation}
+Thus every period-$2$ nested integral system is integrable by a single quadrature and admits no attractors, limit cycles, or chaos.
+\item \emph{Even/odd telescoping parity law for $y^{(k)} = \Psi(y)$ \ep{PROVED (unconditional)}:} With $P(y) := \int_{y_0}^y \Psi(u)\,du$, even orders $k = 2m$ possess the exact conserved Hamiltonian $\Hcal_{2m} := \sum_{j=1}^{m-1}(-1)^{j-1} y^{(j)} y^{(2m-j)} + \frac{(-1)^{m-1}}{2}(y^{(m)})^2 - P(y)$ ($\dot{\Hcal}_{2m} \equiv 0$), whereas odd orders $k = 2m+1$ possess the strict Lyapunov functional $\Lcal_{2m+1} := \sum_{j=1}^m (-1)^{j-1} y^{(j)} y^{(2m+1-j)} - P(y)$ with $\dot{\Lcal}_{2m+1} = (-1)^{m-1}(y^{(m+1)})^2$ (Check~\code{1.2}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Differentiating~\eqref{eq:period2-ham} gives $\dot{\Hcal} = y_2 G_2'(y_2) y_2' - \Psi(y_1) G_1'(y_1) y_1' = y_2\Psi(y_1) - \Psi(y_1)y_2 \equiv 0$, and $\iota_X \omega_{G_1,G_2} = d\Hcal$. Solving $K_{G_2}(y_2) = E + U_{G_1,\Psi}(y_1)$ yields the single quadrature immediately.
+(2) Differentiating $\Hcal_{2m}$ and $\Lcal_{2m+1}$ telescopes all interior products, leaving $0$ for $k = 2m$ and $(-1)^{m-1}(y^{(m+1)})^2$ for $k = 2m+1$.
+\end{proof}
+
+\subsection{The sharp \texorpdfstring{$k = 3$}{k = 3} trichotomy: monotone Lyapunov obstruction vs.\ coupled chaos}
+
+Moving from $k = 2$ to $k = 3$ destroys separable Hamiltonians yet uncovers an unexpected global Lyapunov wall for strictly monotone pure cyclic period-$3$ towers, machine-checked in Lean~4 by \lean{hasDerivAt\_period3\_lyapunov}, \lean{period3\_lyapunov\_deriv\_nonneg}, and \lean{period3\_lyapunov\_deriv\_eq\_zero\_iff}.
+
+\begin{theorem}[Sharp $k = 3$ Trichotomy: Monotone Lyapunov No-Chaos Obstruction, Complex Resonances, and Genesio--Tesi Chaos; \ep{PROVED (unconditional)} + \ep{NULL} + \ep{CITED} + \ep{NUMERICAL}]
+\label{thm:k3-trichotomy-lyapunov}
+Consider the pure cyclic rectified period-$3$ system $Q_1' = \Phi_2(Q_2)$, $Q_2' = \Phi_3(Q_3)$, $Q_3' = \Psi(\Phi_1(Q_1))$ with strictly monotone $C^\infty$ diffeomorphisms $\Phi_j$ and nonconstant smooth $\Psi$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Absence of additive first integrals for all $k \ge 3$ \ep{PROVED (unconditional)} + \ep{NULL}:} No nonconstant additive first integral $\sum_{j=1}^k A_j(Q_j)$ exists for any $k \ge 3$.
+\item \emph{Monotone period-$3$ global Lyapunov no-chaos obstruction \ep{PROVED (unconditional)} + \ep{NULL} + \ep{CITED}:} Assuming $\Phi_2' > 0, \Phi_3' > 0$ (after coordinate sign flips if needed), if $0 \notin \im(\Phi_2)$ or $0 \notin \im(\Phi_3)$ then $Q_1$ or $Q_2$ is strictly monotone. Otherwise let $\Phi_3(Q_3^*) = 0$; then
+\begin{equation}
+\label{eq:period3-lyap}
+\begin{aligned}
+\Lcal(Q_1,Q_2,Q_3) &\;:=\; \Phi_2(Q_2)(Q_3 - Q_3^*) - \int_{Q_{1,0}}^{Q_1} \Psi(\Phi_1(u))\,du, \\
+\dot{\Lcal} &\;=\; \Phi_2'(Q_2)\Phi_3(Q_3)(Q_3 - Q_3^*) \;\ge\; 0,
+\end{aligned}
+\end{equation}
+with $\dot{\Lcal} = 0 \iff Q_3 = Q_3^*$. By LaSalle's Invariance Principle~\cite{lasalle1960} \ep{CITED}, the largest invariant subset of $\{Q_3 = Q_3^*\}$ consists solely of equilibria. Hence \emph{no strictly monotone pure cyclic period-$3$ nested integral tower can ever possess a nonconstant periodic orbit, homoclinic loop, or bounded chaos} \ep{NULL}.
+\item \emph{Painlev\'e breaking at $k = 3$ \ep{PROVED (unconditional)}:} The pure period-$3$ exponential tower unrolls to $y_1' = y_1 y_2$, $y_2' = y_2 y_3$, $y_3' = y_3 y_1$, whose linearization around $y_j = -t^{-1}$ yields complex Kovalevskaya resonances $r \in \{-1, \frac{1\pm i\sqrt{3}}{2}\}$ and hyperbolic infinite-order monodromy $\mu_\pm = -\exp(\mp\pi\sqrt{3})$, breaking the Painlev\'e property via movable logarithmic-spiral singularities.
+\item \emph{Genesio--Tesi coupled period-$3$ chaos \ep{NUMERICAL}:} Breaking the pure cyclic wall via two-level feedback $\Psi(y_1,y_2,y_3) = -a y_3 - b y_2 - y_1 + y_1^2$ ($a = 0.44, b = 1.1$; cf.~\cite{genesio-tesi1992}) immediately yields a bounded chaotic attractor ($\|s\|_\infty < 2$) with certified positive maximal Lyapunov exponent $\lambda_{\max} = +0.11011 \pm 0.002 > 0$ (Check~\code{1.3}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Differentiating $\sum A_j(Q_j)$ along the cyclic flow and taking $\partial^2/(\partial Q_j \partial Q_{j+1})$ isolates $A_j''(Q_j) F_j'(Q_{j+1}) \equiv 0$ because $k \ge 3$ ensures $j - 1 \neq j + 1 \pmod k$; hence $A_j' = \alpha_j$ is constant, and variable separation forces all $\alpha_j = 0$.
+(2) Differentiating~\eqref{eq:period3-lyap} cancels $\Phi_2(Q_2)\Psi(\Phi_1(Q_1))$ identically, leaving $\dot{\Lcal} = \Phi_2'(Q_2)\Phi_3(Q_3)(Q_3 - Q_3^*) \ge 0$ since $\Phi_3$ is strictly increasing with $\Phi_3(Q_3^*) = 0$. Any bounded orbit in $\{Q_3 = Q_3^*\}$ satisfies $Q_3' = Q_2' = 0$ and constant $Q_1'$, forcing an equilibrium.
+(3) Substituting $y_j = -t^{-1} + t^{r-1}v_j$ yields $\det(rI + C_3) = r^3 + 1 = (r+1)(r^2 - r + 1) = 0$.
+\end{proof}
+
+\subsection{Weierstrass \texorpdfstring{$\wp$}{wp}, Painlev\'e I/II Volterra towers, and the Painlev\'e Surprise}
+
+The Weierstrass $\wp$ Hamiltonian conservation law and the Painlev\'e Surprise ODE are machine-checked in Lean~4 by \lean{hasDerivAt\_H\_weierstrass}, \lean{hasDerivAt\_y\_painleve\_surprise}, and \lean{hasDerivAt\_y\_painleve\_surprise\_ode}.
+
+\begin{theorem}[Riccati Pole and Weierstrass $\wp$ Period-2 Unrolling; \ep{PROVED (unconditional)} + \ep{NUMERICAL}]
+\label{thm:riccati-weierstrass}
+The period-$2$ quadratic-feedback nested integral
+\begin{equation}
+\label{eq:weierstrass-nested}
+y(x) \;=\; c_1 + \int_0^x \left(c_2 + \int_0^t \left(6y(s)^2 - \frac{g_2}{2}\right)ds\right)dt \quad\Longleftrightarrow\quad y'' = 6y^2 - \frac{g_2}{2}
+\end{equation}
+preserves the exact Theorem~\ref{thm:period2-symplectic} Hamiltonian $\Hcal(y,y') = \frac{1}{2}(y')^2 - 2y^3 + \frac{g_2}{2}y = -\frac{g_3}{2}$ ($g_3 := 4c_1^3 - g_2 c_1 - c_2^2$). Whenever $\Delta = g_2^3 - 27g_3^2 \neq 0$, its unique fixed point is $y(x) = \wp(x + u_0; g_2, g_3)$ ($\wp(u_0)=c_1, \wp'(u_0)=c_2$), with exact Frobenius resonances $r \in \{-1, 6\}$ and zero $n=6$ compatibility obstruction (certified at $125$ dps in Checks~\code{2.1}, \code{3.5}: err $2.95\times 10^{-126}$ lemniscatic, \code{0.0} generic, Volterra residual \code{0.0}, $10$ Picard iterates decaying from $5.16\times 10^{-3}$ to $3.84\times 10^{-25}$).
+\end{theorem}
+
+\begin{proof}
+Immediate from Theorem~\ref{thm:period2-symplectic} with $G_1 = G_2 = \id$ and $\Psi(y) = 6y^2 - g_2/2$, yielding $(\wp')^2 = 4\wp^3 - g_2\wp - g_3$.
+\end{proof}
+
+Promoting $-\frac{g_2}{2}$ to the non-autonomous drift $+s$ (resp.\ $+sy + \alpha$) yields the Painlev\'e~I and Painlev\'e~II Volterra nested towers $\Tcal_{\mathrm{I}}[y](x) := c_1 + c_2 x + \int_0^x\int_0^t (6y(s)^2 + s)\,ds\,dt$ and $\Tcal_{\mathrm{II}}[y](x) := c_1 + c_2 x + \int_0^x\int_0^t (2y(s)^3 + s y(s) + \alpha)\,ds\,dt$.
+
+\begin{theorem}[Painlev\'e I and II Volterra Towers: Contraction, Frobenius Balance, and 118+ Digit Pole Certification; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NUMERICAL}]
+\label{thm:painleve-i-ii-volterra}
+For any $(c_1,c_2) \in \C^2$, $R > 0$, and $M := |c_1| + |c_2|\delta + R$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Local contraction and global meromorphicity \ep{PROVED (unconditional)} + \ep{CITED}:} $\Tcal_{\mathrm{I}}$ is a strict contraction on $B_R \subset C([-\delta,\delta])$ whenever $\frac{\delta^2}{2}(6M^2+\delta) \le R$ and $6M\delta^2 < 1$, and $\Tcal_{\mathrm{II}}$ whenever $\frac{\delta^2}{2}(2M^3+\delta M+|\alpha|) \le R$ and $\frac{\delta^2}{2}(6M^2+\delta) < 1$. By Painlev\'e, Gambier, and Hinkkanen--Laine~\cite{painleve1900,gambier1910,hinkkanen-laine1999} \ep{CITED}, each local fixed point extends meromorphically to all of $\C$ (and generically is irreducibly transcendental~\cite{nishioka1988,umemura1990} \ep{CITED}).
+\item \emph{Exact Frobenius resonances \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}:} Expanding around a movable pole $t = x - x_*$, $P_{\mathrm{I}}$ ($y'' = 6y^2 + x$) has balance $p=2, a_0=1$, resonances $r \in \{-1, 6\}$, $a_4 = -x_*/10, a_5 = -1/6$, and zero $n=6$ obstruction ($a_6 = h$ free). $P_{\mathrm{II}}$ ($y'' = 2y^3 + xy + \alpha$) has two simple-pole branches $p=1, a_0 = \sigma \in \{\pm 1\}$, resonances $r \in \{-1, 4\}$, $a_2 = -\sigma x_*/6, a_3 = -(\sigma+\alpha)/4$, and zero $n=4$ obstruction ($a_4 = h$ free).
+\item \emph{$\Z_5/\Z_3$ zero-data towers and 118+ digit pole certification \ep{PROVED (unconditional)} + \ep{NUMERICAL}:} At $y(0) = y'(0) = 0$, $P_{\mathrm{I}}$ has $\Z_5$-symmetry ($k \equiv 3 \pmod 5$) and $\Tcal_{\mathrm{I}}^N[0]$ matches the Taylor series through degree $5N-2$; $P_{\mathrm{II}}$ ($\alpha=1$) has $\Z_3$-symmetry ($k \equiv 2 \pmod 3$). Independent $125$-dps multi-step Taylor--Laurent matching (cross-check $\le 7.42\times 10^{-118}$, agreeing with diagonal Pad\'e to $10^{-53}$, Checks~\code{2.2}--\code{2.3}) certifies:
+\begin{align*}
+x_*^{(\mathrm{I})} &= \mathtt{2.6155712098823738451498}\dots, & h^{(\mathrm{I})} &= \mathtt{-0.05309200884593897208}\dots, \\
+x_*^{(\mathrm{II})} &= \mathtt{2.0851385830900711699548}\dots, & h^{(\mathrm{II})} &= \mathtt{0.07430611481377143661}\dots.
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The contraction bounds follow directly from $\int_0^{|x|}(|x|-s)\,ds = x^2/2$ and the Lipschitz constants of $6y^2$ and $2y^3 + sy$. The Laurent recursions and zero obstructions at $n=6$ and $n=4$ are verified identically in \code{SymPy} (Checks~\code{2.2}--\code{2.3}), and $\Z_5/\Z_3$ symmetry follows from uniqueness of the zero-data IVP under $(x,y)\mapsto (\zeta_5 x, \zeta_5^3 y)$ and $(\zeta_3 x, \zeta_3^2 y)$.
+\end{proof}
+
+\begin{theorem}[Painlev\'e Surprise for $\exp(\int\exp(\int y))$ vs.\ Non-Painlev\'e Movable Singularities; \ep{PROVED (unconditional)} + \ep{NULL} + \ep{NUMERICAL}]
+\label{thm:painleve-surprise}
+The exponential--logarithmic period-$1$ and period-$2$ nested towers split sharply across the Painlev\'e boundary:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Painlev\'e Surprise \ep{PROVED (unconditional)} + \ep{NULL}:} Contrary to naive expectation, the doubly-exponential period-$2$ tower $y = \exp(c_1 + \int_0^x \exp(c_2 + \int_0^t y))$ unrolls to $y'' = \frac{(y')^2}{y} + y y'$ with conserved Hamiltonian $y_2 - y_1 = E$, reducing to Riccati $y' = y(y + E)$ and hence the \emph{globally meromorphic} general solution $y(x) = \frac{E}{K e^{-Ex} - 1}$ ($E \neq 0$) or $(x_* - x)^{-1}$ ($E = 0$).
+\item \emph{Non-Painlev\'e movable singularities \ep{PROVED (unconditional)} + \ep{NUMERICAL}:} By contrast, $\ln(c_1 + \int_0^x y)$ ($y' = y e^{-y}$) fails Painlev\'e via movable $\ln(x_* - x) + \ln(-\ln(x_* - x))$ branch points at $x_* = E_1(-y_0)$ (Check~\code{2.4}: nested err $1.81\times 10^{-61}$ at $y_0 = -1$); $\exp(\int\ln(\int y))$ ($\Hcal = (y_2-1)e^{y_2} - y_1$) and $\ln(\int\exp(\int y))$ ($\Hcal = y_2 - (y_1-1)e^{y_1}$) fail via movable logarithmic singularities; $\exp(\int\exp(\int e^y))$ ($\Hcal = y_2 - \Ei(y_1)$) fails via movable essential singularities; and $\exp(\int\exp(\int y^2))$ ($\Hcal = y_2 - \frac{1}{2}y_1^2$) fails via movable square-root branch points $(x_* - x)^{-1/2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $\exp(\int\exp(\int y))$, $G_1(y_1) = \ln y_1$ and $G_2(y_2) = \ln y_2$ give $\Hcal = \int y_2\frac{dy_2}{y_2} - \int y_1\frac{dy_1}{y_1} = y_2 - y_1 = E$, whence $y_1' = y_1 y_2 = y_1(y_1 + E)$ integrates to $E/(K e^{-Ex} - 1)$. For $\ln(\int y)$ with $y_0 < 0$, $x_* - x = E_1(-y) = \frac{e^y}{-y}(1 + O(|y|^{-1}))$ yields $y = \ln(x_* - x) + \ln(-\ln(x_* - x)) + o(1)$. The remaining mixed and nonlinear-feedback singularities follow immediately from their Theorem~\ref{thm:period2-symplectic} Hamiltonians (Check~\code{2.4}).
+\end{proof}
+
+\subsection{5D Master Space period-2 Hamiltonians and Darboux non-integrability}
+
+Applying Theorem~\ref{thm:period2-symplectic} to the symmetric 5D equation $G'(y_1)y_1' = y_2$, $G'(y_2)y_2' = y_1$ across $s = 1$, $s = -2$, and $E_{u,q}$ produces exact algebraic and elliptic geometry. The Construction~A quadratic Hamiltonian and the relativistic $s = -2$ Lorentz conservation and lemniscatic CM $j = 1728$ identities are machine-checked in Lean~4 by \lean{hasDerivAt\_H\_constrA}, \lean{H\_constrA\_diff\_sq}, \lean{hasDerivAt\_R\_rel}, \lean{hasDerivAt\_H\_rel}, \lean{j\_leg\_inv\_sqrt\_two}, \lean{j\_leg\_sqrt\_two}, \lean{j\_leg\_inv}, and \lean{g3\_rel\_eq\_zero\_at\_cm}.
+
+\begin{theorem}[Construction~A ($s = 1$) Pure-Quadratic Period-2 Hamiltonian; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NUMERICAL}]
+\label{thm:constrA-period2}
+For $G = \Phi_{1,q}(y) = (1-q)y + q\ln y$ ($q \in (0,1)$), the conserved Hamiltonian is the pure quadratic polynomial
+\begin{equation}
+\label{eq:constrA-H}
+\Hcal_{1,q}(y_1, y_2) \;=\; \frac{1-q}{2}\bigl(y_2^2 - y_1^2\bigr) + q(y_2 - y_1) \;=\; E \quad\Longleftrightarrow\quad u_2^2 - u_1^2 = \Delta_E,
+\end{equation}
+where $u_j := (1-q)y_j + q$ and $\Delta_E := 2(1-q)E$. On the diagonal $E = 0$, $y_1 = y_2$ recovers the Lambert-$W_0$ formula~\eqref{eq:unconj-constrA}. For $E > 0$, substituting $t := u_1 + u_2$ rationalizes the quadrature identically to $dx = (1-q)\frac{(t^4 - \Delta_E^2)\,dt}{t(t^2 - 2qt - \Delta_E)(t^2 - 2qt + \Delta_E)}$, integrating in $100\%$ elementary genus-$0$ closed form across all three energy regimes ($\Delta_E > q^2$ with $\arctan$, critical pure-logarithmic $\Delta_E = q^2$, and $0 < \Delta_E < q^2$; Check~\code{3.1}: Hamiltonian err \code{0.0}, closed-form err $5.54\times 10^{-127}$).
+\end{theorem}
+
+\begin{proof}
+Since $\int_0^y u((1-q)+q/u)\,du = \frac{1-q}{2}y^2 + qy$, Theorem~\ref{thm:period2-symplectic} gives~\eqref{eq:constrA-H}. Setting $t = u_1 + \sqrt{u_1^2 + \Delta_E}$ yields $u_1 = \frac{t^2-\Delta_E}{2t}$, $u_2 = \frac{t^2+\Delta_E}{2t}$, $u_1 - q = (1-q)y_1$, $u_2 - q = (1-q)y_2$, and a rational partial-fraction integrand in $t$ (Check~\code{3.1}).
+\end{proof}
+
+\begin{theorem}[Relativistic $s = -2$ Lorentz-Factor Conservation, Genus-1 Curve $C_{q,E}$, and Lemniscatic CM $j = 1728$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NUMERICAL}]
+\label{thm:rel-s2-lorentz-elliptic}
+For $G = \Phi_{-2,q}^{\mathrm{BC}}$ ($G'(y) = R_q(y)^{-1}$, $R_q(y) = \sqrt{(1-q)+q y^2}$), the period-$2$ system $y_1' = y_2 R_q(y_1)$, $y_2' = y_1 R_q(y_2)$ satisfies:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact Lorentz-factor energy conservation \ep{PROVED (unconditional)}:} $\Hcal_{-2,q}(y_1, y_2) = \frac{R_q(y_2) - R_q(y_1)}{q} = E$. On $E = 0$, $y_1(x) = \sqrt{\frac{1-q}{q}}\csch(\sqrt{1-q}(x_* - x))$ is a globally meromorphic hyperbolic soliton.
+\item \emph{Spontaneous genus-$1$ quadric-intersection curve $C_{q,E}$ and CM $j = 1728$ \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}:} Setting $\gamma_1 := R_q(y_1)$, $a := \sqrt{1-q}$, and $\eta := \frac{qE}{2a}$, the trajectory lies on the complete intersection of two quadrics in $\Pbb^3$,
+\begin{equation}
+\label{eq:rel-Cqe}
+C_{q,E} \;:\; \gamma_1^2 - q y_1^2 = (1-q)Z^2, \qquad (\gamma_1 + qEZ)^2 - q y_2^2 = (1-q)Z^2,
+\end{equation}
+which is a smooth genus-$1$ elliptic curve for every $\eta \notin \{0,\pm 1\}$ with holomorphic $1$-form $dx = d\gamma_1/(q y_1 y_2)$ and exact Legendre invariant
+\begin{equation}
+\label{eq:rel-j-eta}
+g_3 = -\frac{(2a^2 - q^2 E^2)(4a^2 + q^2 E^2)(8a^2 - q^2 E^2)}{216}, \qquad j(C_{q,E}) = \frac{256(\eta^4 - \eta^2 + 1)^3}{\eta^4(\eta^2 - 1)^2}.
+\end{equation}
+Hence $(y_1, y_2, \gamma_1, \gamma_2)$ is globally Painlev\'e-meromorphic (doubly periodic elliptic), hitting exact lemniscatic Gaussian CM $j(C_{q,E}) = 1728$ ($g_3 = 0$) at $\eta^2 \in \{\frac{1}{2}, 2\}$, i.e.\ $E = \pm\frac{\sqrt{2(1-q)}}{q}, \pm\frac{2\sqrt{2(1-q)}}{q}$ (certified at $125$ dps in Check~\code{3.2} with error \code{0.0} across conservation, quadrature, and soliton checks!).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\int u R_q(u)^{-1}\,du = R_q(u)/q$, Theorem~\ref{thm:period2-symplectic} gives $\Hcal_{-2,q} = E$. Differentiating $\gamma_1^2 = (1-q) + q y_1^2$ yields $\gamma_1' = q y_1 y_2 = \sqrt{(\gamma_1^2 - a^2)((\gamma_1 + qE)^2 - a^2)}$, which is the nowhere-vanishing holomorphic $1$-form on the smooth quadric intersection~\eqref{eq:rel-Cqe}. Computing the binary quartic invariants of $(\gamma^2 - a^2)((\gamma + qE)^2 - a^2)$ yields~\eqref{eq:rel-j-eta} and $j(1/\sqrt{2}) = j(\sqrt{2}) = 1728$.
+\end{proof}
+
+\begin{theorem}[Elliptic-Relativistic $E_{u,q}$ Elementary Logarithmic Hamiltonian Collapse; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NUMERICAL}]
+\label{thm:euq-period2-elem}
+For $G = \Phi_{-2,u,q}$ ($G'(y) = (R_q(y)S_u(y))^{-1}$ with $S_u(y) := \sqrt{1 + u y^2}$, $u > 0$), the involution $y \mapsto -y$ drops the Hamiltonian genus from $1$ to $0$:
+\begin{equation}
+\label{eq:euq-H}
+\Hcal_{-2,u,q}(y_1, y_2) \;=\; \frac{1}{\sqrt{qu}}\ln\!\left(\frac{\sqrt{u}R_q(y_2) + \sqrt{q}S_u(y_2)}{\sqrt{u}R_q(y_1) + \sqrt{q}S_u(y_1)}\right) \;=\; E,
+\end{equation}
+recovering $\Hcal_{-2,q}$ smoothly as $u \to 0^+$, and reducing on the diagonal $E = 0$ to the elementary quadrature $-\frac{1}{\sqrt{1-q}}\ln(\sqrt{(1-q)y_1^{-2}+q} + \sqrt{1-q}\sqrt{y_1^{-2}+u}) = x + C$ (Check~\code{3.3}: err $\le 3.69\times 10^{-126}$).
+\end{theorem}
+
+\begin{proof}
+Setting $A(y) := \sqrt{u}R_q(y) + \sqrt{q}S_u(y)$ gives $A'(y)/A(y) = \frac{\sqrt{qu}\,y}{R_q(y)S_u(y)}$, proving~\eqref{eq:euq-H} by Theorem~\ref{thm:period2-symplectic}; expanding $\ln A(y)$ in $\sqrt{u}$ yields the $u \to 0^+$ limit, and $w = y_1^{-2}$ integrates the $E = 0$ diagonal.
+\end{proof}
+
+\begin{theorem}[Liouville--Rosenlicht Non-Elementarity of $\ln(\int y)$ and Complete Darboux Non-Integrability of Period-3 Exponential Towers; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:darboux-liouville-nonint}
+Both period-$1$ logarithmic and period-$3$ exponential towers satisfy sharp differential-algebraic obstructions:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Period-$1$ $\ln(\int y)$ \ep{PROVED (unconditional)} + \ep{CITED}:} By Liouville--Rosenlicht~\cite{liouville1835,rosenlicht1972} and Singer~\cite{singer1992} \ep{CITED}, $\Ei(y) = \int \frac{e^y}{y}\,dy$ is non-elementary over $\C(y)$, $y' = y e^{-y}$ admits no nonconstant elementary first integral, and no nonconstant solution is algebraic.
+\item \emph{Period-$3$ exponential tower $y_1' = y_1 y_2, y_2' = y_2 y_3, y_3' = y_3 y_1$ \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}:} Every Darboux polynomial of $\Lcal = y_1 y_2\partial_{y_1} + y_2 y_3\partial_{y_2} + y_3 y_1\partial_{y_3}$ in $\C[y_1,y_2,y_3]$ is a monomial $c\,y_1^{m_1}y_2^{m_2}y_3^{m_3}$ with cofactor $m_3 y_1 + m_1 y_2 + m_2 y_3$. Consequently, the system admits \emph{no} nonconstant polynomial, rational, Darbouxian, or (by Prelle--Singer / Singer~\cite{prelle-singer1983,singer1992} \ep{CITED}) elementary first integral; its unique Darbouxian Jacobi last multiplier is $(y_1 y_2 y_3)^{-1}$, recovering $\Om_3 = \frac{dy_1\wedge dy_2\wedge dy_3}{y_1 y_2 y_3}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By Rosenlicht~\cite{rosenlicht1972}, $\int e^y y^{-1}\,dy$ is elementary iff $R' + R = 1/y$ for some $R \in \C(y)$, impossible by pole-order comparison at $y = 0$.
+(2) Let $P = y_1^{m_1}y_2^{m_2}y_3^{m_3}\widetilde{P}$ be a Darboux polynomial with $y_j \nmid \widetilde{P}$ and $\Lcal(\widetilde{P}) = (\tilde{a}_1 y_1 + \tilde{a}_2 y_2 + \tilde{a}_3 y_3)\widetilde{P}$. Restricting to $y_3 = 0$ gives $y_1 y_2\partial_{y_1} f = (\tilde{a}_1 y_1 + \tilde{a}_2 y_2)f$ for $f \not\equiv 0$; comparing $y_1$-degrees forces $\tilde{a}_1 = 0$, and cyclic symmetry forces $\tilde{a}_2 = \tilde{a}_3 = 0$, so $\Lcal(\widetilde{P}) \equiv 0$. Restricting to the three coordinate planes shows $\widetilde{P} - c$ is divisible by $y_1 y_2 y_3$; factoring out $(y_1 y_2 y_3)^r Q$ ($r \ge 1$ maximal) yields $\Lcal(Q) = -r(y_1+y_2+y_3)Q$, contradicting the same degree bound unless $\widetilde{P} \equiv c$. Thus no nonconstant rational first integral exists. For a Darbouxian integral $\prod y_j^{\lambda_j}\exp(R/S)$ ($S$ monomial), $\Lcal(R/S) = -\lambda_3 y_1 - \lambda_1 y_2 - \lambda_2 y_3$; a minimal negative exponent in any variable produces an uncancelled Laurent term of negative degree, forcing $R/S$ to be constant and $\lambda_j = 0$.
+\end{proof}

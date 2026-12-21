@@ -1,0 +1,202 @@
+\section{Infinite-Order 5D/7D Differential Series (\texorpdfstring{$\sum c_n \Lsuq^n f$}{sum c\_n L\^{}n f}) and the Sophomore's Dream Operator}
+\label{sec:inforder}
+
+In Part~II we turn from nested integral/derivative equations to infinite-order differential series in which the summation index $n$ is the $n$-th iterated power of the 5D Master Space translation vector field $\Lsuq := (\Phisuq'(x))^{-1}\frac{d}{dx}$,
+\begin{equation}
+\label{eq:inforder-def}
+\Ocal_c^{(s,u,q)}[f](x) \;:=\; \sum_{n=0}^\infty c_n\,\Lsuq^n f(x), \qquad \sigma(\zeta) \;:=\; \sum_{n=0}^\infty c_n \zeta^n,
+\end{equation}
+together with the 5D Euler scaling field $\Esuq := \Phisuq(x)\Lsuq$ and its lift to the 7D complex-dual CR Master Space $\Mseven$.
+
+\subsection{\texorpdfstring{$\Phi$}{Phi}-conjugated symbol law and the universal 7D dual telescoping commutator}
+
+For a formal symbol $\sigma(\zeta) = \sum_{n=0}^\infty c_n \zeta^n$, define its Borel exponential type $\tauB(\sigma) := \limsup_{n\to\infty}(n!|c_n|)^{1/n} \in [0,\infty]$. For $f$ analytic on a chart $U$ with flat pullback $g := f\circ \Phisuq^{-1}$ on $W = \Phisuq(U)$, let $R_g(w_0)$ denote the Taylor radius of $g$ at $w_0 = \Phisuq(x_0)$ and $\tau(g) := \limsup_{n\to\infty}|g^{(n)}(w_0)|^{1/n}$ its exponential type when $g$ is entire.
+
+\begin{theorem}[Exact $\Phi$-Conjugated Symbol Law and Strip-1/Strip-2 Lie Flows; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:5d-symbol-flow}
+Let $\Phi := \Phisuq : U \xrightarrow{\sim} W \subseteq \C$ be a holomorphic 5D generator chart with $\Phi' \neq 0$, $L := \Lsuq$, $E := \Esuq$, and $g := f\circ\Phi^{-1}$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact symbol conjugation:} For every $n \ge 0$, $L^n f(x) = (D_w^n g)(\Phi(x))$. Whenever $\tauB(\sigma) < R_g(\Phi(x))$, or $R_\sigma > 0$ and $g$ is entire with $\tau(g) < R_\sigma$,
+\begin{equation}
+\label{eq:5d-symbol-law}
+\Ocal_c^{(s,u,q)}[f](x) \;=\; \Bigl(\sigma(D_w)[f\circ\Phisuq^{-1}]\Bigr)\bigl(\Phisuq(x)\bigr),
+\end{equation}
+with exact eigenfunctions $e_\lambda(x) := \exp(\lambda\Phisuq(x))$ satisfying $\Ocal_c^{(s,u,q)}[e_\lambda] = \sigma(\lambda)e_\lambda$.
+\item \emph{Strip-1 and Strip-2 as exponential Lie flows:} Taking $c_n = \Phisuq(b)^n/n!$ ($\sigma(\zeta) = e^{\Phi(b)\zeta}$) yields
+\begin{equation}
+\label{eq:strip12-lieflow}
+\begin{aligned}
+\exp\bigl(\Phisuq(b)\Lsuq\bigr)[f](x) &\;=\; f\bigl(\Asuq(x,b)\bigr), \\
+\exp\bigl((\ln\beta)\Esuq\bigr)[f](x) &\;=\; f\bigl(\Msuq(x,\beta)\bigr),
+\end{aligned}
+\end{equation}
+with affine Lie bracket $[\Lsuq, \Esuq] = \Lsuq$. In particular, $\Asuq(x,b) = \exp(\Phisuq(b)\Lsuq)[\id](x)$ holds across all five canonical slices ($s=0$ Box--Cox, $s=1$ Construction~A via $W_0$, $s=-1$ harmonic, $s=-2, u=0$ relativistic $\SO^+(1,1)$, and $s=-2, u \neq 0$ Jacobi-quartic elliptic $E_{u,q}$, including CM $j = 287496$, certified to $\le 1.05\times 10^{-140}$ in Checks~\code{1.1a}--\code{1.1g}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Chain-rule induction yields $L^n f(x) = (D_w^n g)(\Phi(x))$, and Cauchy's estimates establish absolute uniform convergence under either criterion, proving~\eqref{eq:5d-symbol-law}. Substituting $c_n = \Phi(b)^n/n!$ yields Taylor translation $g(\Phi(x)+\Phi(b)) = f(\Asuq(x,b))$, while $\Phi_* E = w D_w$ generates dilation $g(\beta w) = f(\Msuq(x,\beta))$ with $[\partial_w, w\partial_w] = \partial_w$.
+\end{proof}
+
+Lifting $\Lsuq$ to dual-number deformations over $\C[\varepsilon]/(\varepsilon^2)$ ($\varepsilon^2 = 0$) and to the 7D CR manifold $\Sigtr = \Mfive^\C \cap S^9$~\cite{louderback-paper13} reveals an exact algebraic collapse valid in any non-commutative ring. Both the universal inner-derivation telescoping identity and the commutative Duhamel collapse are machine-checked in Lean~4 over an arbitrary \code{[Ring R]} by \lean{duhamel\_telescoping\_commutator} and \lean{duhamel\_commuting\_collapse}.
+
+\begin{theorem}[Universal 7D Dual Telescoping Commutator and CR Heisenberg Law; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:7d-dual-telescoping}
+Let $L_0, L_1$ be linear operators (or elements of any ring) and $\sigma(\zeta) = \sum_{n=0}^\infty c_n \zeta^n$. Over $\C[\varepsilon]/(\varepsilon^2)$ ($\varepsilon^2 = 0$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Non-commutative Duhamel expansion and Lie collapses:}
+\[
+\sigma(L_0 + \varepsilon L_1) \;=\; \sigma(L_0) + \varepsilon \sum_{n=1}^\infty c_n \sum_{j=0}^{n-1} L_0^j L_1 L_0^{n-1-j}.
+\]
+If $[L_0, L_1] = 0$, this collapses to $\sigma(L_0) + \varepsilon \sigma'(L_0) L_1$; if $[L_0, L_1] = \alpha L_1$ ($\alpha \in \C^\times$), it collapses to the exact divided-difference symbol $\sigma(L_0) + \varepsilon L_1 \frac{\sigma(L_0+\alpha)-\sigma(L_0)}{\alpha} = \sigma(L_0) + \varepsilon\frac{\sigma(L_0)-\sigma(L_0-\alpha)}{\alpha}L_1$.
+\item \emph{Universal 5D parameter-perturbation telescoping commutator \ep{PROVED (unconditional)}:} For any smooth dual deformation $\Phi_\varepsilon(x) = \Phi_0(x) + \varepsilon\dot{\Phi}(x)$ ($q \mapsto q+\varepsilon$, $s \mapsto s+\varepsilon$, or $u \mapsto u+\varepsilon$), the perturbed generator $L_\varepsilon = L_0 + \varepsilon L_1$ has $L_1 = -(\dot{\Phi}'/\Phi_0')L_0 = [\dot{\Phi}L_0, L_0]$. Even though $\dim\Lie(L_0, L_1) = \infty$ generically, every inner Duhamel sum telescopes identically to $[\dot{\Phi}L_0, L_0^n]$, yielding the single commutator law
+\begin{equation}
+\label{eq:7d-telescoping}
+\sigma(L_0 + \varepsilon L_1)[f](x) \;=\; \sigma(L_0)[f](x) + \varepsilon\,\Bigl[\,\dot{\Phi}(x)L_0,\; \sigma(L_0)\,\Bigr][f](x).
+\end{equation}
+Explicitly, at $s = 1$ ($\dot{\Phi}_{1,q} = \ln x - x$) and at relativistic $s = -2$ where
+\begin{equation}
+\label{eq:phidot-rel}
+\dot{\Phi}_{-2,q}^{\mathrm{BC}}(x) \;=\; -\frac{1}{2q}\Phi_{-2,q}^{\mathrm{BC}}(x) + \frac{1}{2q(1-q)}\left(\frac{x}{\sqrt{(1-q)+q x^2}} - 1\right),
+\end{equation}
+identity~\eqref{eq:7d-telescoping} matches independent complex-step differentiation on $\SSD[e^{0.7 x}]$ to $\le 1.31\times 10^{-130}$ (Checks~\code{1.2b}--\code{1.2e}).
+\item \emph{7D CR Heisenberg BCH law:} On $\Sigtr$, CR functions satisfy $\bar{Z}_\beta f = 0$ (collapsing $\sum c_{\alpha,\beta} Z^\alpha \bar{Z}^\beta f$ to $\sum c_{\alpha,0} Z^\alpha f$), whereas on smooth functions the tangent Heisenberg bracket $[Z,\bar{Z}] = -iT$ gives $\exp(aZ)\exp(b\bar{Z}) = \exp(aZ + b\bar{Z} - \frac{i}{2}ab\,T)$ (Check~\code{1.2f}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding $(L_0 + \varepsilon L_1)^n \pmod{\varepsilon^2}$ gives the Duhamel sum. When $[L_0, L_1] = \alpha L_1$, $L_0^j L_1 L_0^{n-1-j} = L_1(L_0+\alpha)^j L_0^{n-1-j}$ telescopes via the geometric sum. For $M = \dot{\Phi}L_0$, $(ML_0 - L_0 M)f = -(L_0\dot{\Phi})L_0 f = L_1 f$, so $\sum_{j=0}^{n-1} L_0^j (ML_0 - L_0 M)L_0^{n-1-j} = ML_0^n - L_0^n M$, and summing against $c_n$ proves~\eqref{eq:7d-telescoping}. Differentiating~\eqref{eq:phidot-rel} verifies $\partial_q(R_x^{-1}) = -(x^2-1)/(2R_x^3)$ identically.
+\end{proof}
+
+\subsection{Borel--Laplace and Sophomore's Dream differential operators on \texorpdfstring{$\Mfive$}{M5}}
+
+The exact algebraic relativistic Borel resolvents on $\id$ and $x^2$, together with the sharp Sophomore's Dream saddle-point maximum $\tauB = e^{-1}$, are machine-checked in Lean~4 by \lean{hasDerivAt\_B\_rel\_id}, \lean{hasDerivAt\_B\_rel\_sq}, \lean{sd\_shift\_at\_exp\_neg\_one}, \lean{hasDerivAt\_sd\_shift}, \lean{sd\_shift\_le\_exp\_neg\_one}, and \lean{sd\_shift\_eq\_exp\_neg\_one\_iff}.
+
+\begin{theorem}[5D Borel--Laplace Operator $\Bcal^{(s,u,q)}$: Gompertz $\dGomp$, $-\gamma$, Incomplete Gamma, and Relativistic Algebraic Resolvents; \ep{PROVED (unconditional)} + \ep{NULL} + \ep{NUMERICAL}]
+\label{thm:5d-borel-laplace}
+Define $\Bcal^{(s,u,q)}[f](x) := \sum_{n=0}^\infty \Lsuq^n f(x)$ and its integral extension $\Bcal_{\mathrm{int}}^{(s,u,q)}[f](x) := \int_0^\infty e^{-t} f(\Asuq(x, \Phisuq^{-1}(t)))\,dt$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Direct-series domain vs.\ integral extension \ep{PROVED (unconditional)} + \ep{NULL}:} The direct series converges absolutely iff $g = f\circ\Phi^{-1}$ is entire of exponential type $\tau(g) < 1$ (diverging Gevrey-$1$ on every non-entire germ, \ep{NULL}); $\Bcal_{\mathrm{int}}^{(s,u,q)}[f]$ solves $(1 - \Lsuq)\Bcal_{\mathrm{int}}[f] = f$ whenever $g(\Phi(x)+t) = O(e^{\alpha t})$ ($\alpha < 1$).
+\item \emph{Flat $s = 0$ ($\dGomp$ and $-\gamma$) and Construction~A $s = 1$ (incomplete Gamma):} At $s=0, q=0$, $\Bcal_{\mathrm{int}}[(1+x)^{-1}](0) = \Bcal_{\mathrm{int}}[\ln(1+x)](0) = e E_1(1) = \dGomp$ and $\Bcal_{\mathrm{int}}[\ln x](0^+) = -\gamma$. At $s=1$,
+\begin{align*}
+\Bcal_{\mathrm{int}}^{(1,0,q)}[\id](x) &\;=\; x + \frac{e^{(1-q)x}x^q}{(1-q)^{1-q}}\Gamma\bigl(1-q, (1-q)x\bigr), \\
+\Bcal_{\mathrm{int}}^{(1,0,1/2)}[\id](1) &\;=\; 1 + \sqrt{2\pi e}\,\erfc(1/\sqrt{2}).
+\end{align*}
+\item \emph{Relativistic $s = -2$ exact algebraic resolvents and $q = 1/4$ resonance wall \ep{PROVED (unconditional)} + \ep{NULL}:} With $R_x = \sqrt{(1-q)+q x^2}$,
+\begin{equation}
+\label{eq:rel-borel-alg}
+\begin{aligned}
+\Bcal^{(-2,0,q)}[\id](x) &\;=\; \frac{x + R_x}{1 - q} \qquad (0 < q < 1), \\
+\Bcal^{(-2,0,q)}[x^2] &\;=\; \frac{2(1-q) + x^2 + 2x R_x}{1 - 4q} \qquad \bigl(0 < q < \tfrac{1}{4}\bigr),
+\end{aligned}
+\end{equation}
+while for $q \ge \frac{1}{4}$ both series and integral for $x^2$ diverge at the exact resonance $2\sqrt{q} = 1$ \ep{NULL} (Checks~\code{2.1a}--\code{2.1c}: err $\le 5.25\times 10^{-141}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Integration by parts gives $(1 - L)\Bcal_{\mathrm{int}}[f] = f$. At $s=0$, $\int_0^\infty e^{-t}\ln(a+t)\,dt = \ln a + e^a E_1(a)$ yields $\dGomp$ ($a=1$) and $-\gamma$ ($a\to 0^+$). At $s=1$, changing variables to $y = \Phi_{1,q}^{-1}(\Phi_{1,q}(x)+t)$ and integrating by parts yields $\Gamma(1-q, (1-q)x)$. At $s=-2$, $L^{2k}[x] = q^k x$ and $L^{2k+1}[x] = q^k R_x$ sum directly to~\eqref{eq:rel-borel-alg}, and $(1-L_{-2,0,q})(2(1-q)+x^2+2xR_x) = (1-4q)x^2$.
+\end{proof}
+
+\begin{theorem}[Sophomore's Dream Differential Operator $\SSD^{(s,u,q)}$: Sharp Nonzero Borel Type $\tauB = e^{-1}$ and Exact Integral Representation; \ep{PROVED (unconditional)} + \ep{NULL} + \ep{NUMERICAL}]
+\label{thm:sophomore-dream-op}
+Define the Sophomore's Dream operator $\SSD^{(s,u,q)}[f](x) := f(x) + \sum_{n=1}^\infty n^{-n}\Lsuq^n f(x)$ and its alternating twin $\SSDm^{(s,u,q)}[f](x) := f(x) + \sum_{n=1}^\infty (-1)^{n-1} n^{-n}\Lsuq^n f(x)$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact symbol, exact order $1$, and sharp nonzero Borel type $\tauB = e^{-1}$ \ep{PROVED (unconditional)} + \ep{NULL}:} For every $\lambda \in \C$,
+\begin{equation}
+\label{eq:sd-symbol}
+\begin{aligned}
+\sigSD(\lambda) &\;:=\; 1 + \sum_{n=1}^\infty \left(\frac{\lambda}{n}\right)^n \;=\; 1 + \lambda\int_0^1 t^{-\lambda t}\,dt, \\
+\tauB(\sigSD) &\;=\; \lim_{n\to\infty}\left(\frac{n!}{n^n}\right)^{1/n} \;=\; e^{-1} > 0,
+\end{aligned}
+\end{equation}
+refuting the naive ``type $0$'' heuristic \ep{NULL}, with exact Laplace saddle-point expansion around $t = e^{-1}$: $\sigSD(\lambda) = \sqrt{\frac{2\pi\lambda}{e}}\,e^{\lambda/e}(1 - \frac{e}{24\lambda} + O(\lambda^{-2}))$ as $\lambda \to +\infty$.
+\item \emph{Sharp domain $R_g > e^{-1}$ and exact 5D integral-operator kernel \ep{PROVED (unconditional)} + \ep{NULL}:} $\SSD^{(s,u,q)}[f](x)$ converges absolutely whenever $R_g(\Phisuq(x)) > e^{-1}$ (hence continuously on all of $\Ocal(\C)$, including infinite-order $e^{e^\Phi}$), diverges exponentially whenever $R_g < e^{-1}$ (e.g.\ $(1/3 - \Phi)^{-1}$, \ep{NULL}), and obeys the exact integral-operator law
+\begin{equation}
+\label{eq:sd-integral-op}
+\SSD^{(s,u,q)}[f](x) \;=\; f(x) + \int_0^1 \bigl(\Lsuq f\bigr)\!\Bigl(\Asuq\bigl(x,\, \Phisuq^{-1}(-t\ln t)\bigr)\Bigr)\,dt,
+\end{equation}
+with $-t\ln t$ replaced by $+t\ln t$ for $\SSDm^{(s,u,q)}$ (visually explaining $R_g > e^{-1}$ since $\max_{t\in[0,1]}(-t\ln t) = e^{-1}$!).
+\item \emph{Explicit 5D actions:} On $s=1$ ($f(x) = x$), $\SSD^{(1,0,q)}[\id](x) = x + \int_0^1 \frac{W_0(\alpha x e^{\alpha x - (t\ln t)/q})}{(1-q)(1+W_0(\alpha x e^{\alpha x - (t\ln t)/q}))}\,dt$; on relativistic $s=-2$, $\SSD^{(-2,0,q)}[\id](x) = \frac{\sigSD(\sqrt{q})+\sigSD(-\sqrt{q})}{2}x + \frac{\sigSD(\sqrt{q})-\sigSD(-\sqrt{q})}{2\sqrt{q}}R_x$ (Checks~\code{2.2a}--\code{2.2g}: err $\le 4.64\times 10^{-126}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Substituting $t = e^{-u}$ gives $\int_0^1 \frac{(-t\ln t)^m}{m!}\,dt = (m+1)^{-(m+1)}$ for every $m \ge 0$. Term-by-term integration of $t^{-\lambda t}$ yields~\eqref{eq:sd-symbol}; Stirling gives $\tauB(\sigSD) = e^{-1}$, and Laplace's method at the unique maximum $t = e^{-1}$ of $-t\ln t$ yields the asymptotic expansion. For $R_g(w) > e^{-1}$, uniform convergence of $g'(w - t\ln t) = \sum_{m=0}^\infty \frac{(-t\ln t)^m}{m!} g^{(m+1)}(w)$ on $t \in [0,1]$ integrates term-by-term to~\eqref{eq:sd-integral-op}. Specializing $L_{1,q}[\id]$ and $L_{-2,0,q}^n[\id]$ yields the 5D actions.
+\end{proof}
+
+\subsection{5D modular \texorpdfstring{$S$}{S}-duality, Bessel-\texorpdfstring{$I_0$}{I\_0}, Mittag--Leffler, infinite-order ODEs, and Paper~10 duality}
+
+Denote the Jacobi theta nome by $\qnome := e^{i\pi\tau_{\mathrm{mod}}}$ ($|\qnome| < 1$) to keep it distinct from the 5D rank $q$.
+
+\begin{theorem}[5D Heat-Flow, Super-Gaussian Series, and Exact Operator Modular $S$-Duality; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL} + \ep{NUMERICAL}]
+\label{thm:5d-heat-modular}
+Let $\Hcal_\tau^{(s,u,q)} := e^{\tau\Lsuq^2}$ ($\re\tau > 0$) and $\Theta_{\mathrm{diff},\qnome}^{(s,u,q)} := \sum_{n=0}^\infty \qnome^{n^2}\Lsuq^n$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{5D Gauss--Weierstrass heat kernel and sharp Gevrey-$\frac{1}{2}$ wall:} $\Hcal_\tau^{(s,u,q)}[f](x) = \frac{1}{\sqrt{4\pi\tau}}\int_{-\infty}^\infty e^{-t^2/(4\tau)} f(\Asuq(x,\Phisuq^{-1}(t)))\,dt$ solves $\partial_\tau u = \Lsuq^2 u$, while the direct series converges iff $g$ has quadratic type $|\beta| < \frac{1}{4|\tau|}$ (diverging for $|4\beta\tau| > 1$ on $e^{\beta\Phi^2}$, \ep{NULL}).
+\item \emph{Order-$0$ super-Gaussian convergence:} $\Theta_{\mathrm{diff},\qnome}^{(s,u,q)}$ has order $0$ and converges absolutely on every local analytic germ ($R_g > 0$ arbitrary) and every Gevrey-$s$ class ($s < \infty$).
+\item \emph{Exact 5D operator modular $S$-duality ($\tau \leftrightarrow 1/\tau$) \ep{PROVED (unconditional)} + \ep{CITED}:} For every $\tau > 0$ and every $f = g\circ\Phisuq$ with $g \in \Scal(\R)$, Jacobi--Poisson modularity gives the exact discrete-hyperoperation $\leftrightarrow$ twisted-heat-flow identity (Check~\code{2.3c}: err \code{0.0}):
+\begin{equation}
+\label{eq:5d-modular-S}
+\sum_{n=-\infty}^\infty e^{-\pi\tau n^2}\,f\!\Bigl(\Asuq\bigl(x,\, \Phisuq^{-1}(2\pi n)\bigr)\Bigr) \;=\; \frac{1}{\sqrt{\tau}}\sum_{m=-\infty}^\infty e^{\frac{\pi}{\tau}(\Lsuq + im)^2}[f](x).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Statements~(1) and~(2) follow from Theorem~\ref{thm:5d-symbol-flow} and the Gauss--Weierstrass integral. Taking the Fourier transform of~\eqref{eq:5d-modular-S} in $w = \Phisuq(x)$ matches $\sum_n e^{-\pi\tau n^2 + 2\pi i n \xi} = \tau^{-1/2}\sum_m e^{-\frac{\pi}{\tau}(\xi+m)^2}$ identically.
+\end{proof}
+
+\begin{theorem}[5D Bessel-$I_0$ Cauchy-Contour and Mittag--Leffler Mainardi Operators; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL} + \ep{NUMERICAL}]
+\label{thm:5d-bessel-mittagleffler}
+Define $\Jcal_a^{(s,u,q)}[f] := \sum_{n=0}^\infty \frac{a^n}{(n!)^2}\Lsuq^n f = I_0(2\sqrt{a\Lsuq})[f]$ and $\Ecal_{\alpha,a}^{(s,u,q)}[f] := E_\alpha(a\Lsuq)[f] = \sum_{n=0}^\infty \frac{a^n}{\Gamma(\alpha n + 1)}\Lsuq^n f$ ($\alpha > 0$). Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Bessel-$I_0$ Cauchy-contour kernel and PDE:} $\tauB = 0$, so $\Jcal_a^{(s,u,q)}$ converges on every local analytic germ ($R_g > 0$) with $\Jcal_a^{(s,u,q)}[f](x) = \frac{1}{2\pi i}\oint_{|t|=r} \frac{e^{a/t}}{t} f(\Asuq(x,\Phisuq^{-1}(t)))\,dt$, exact pole action $(b-\Phi)^{-1}\exp(\frac{a}{b-\Phi})$, and PDE $(a\partial_a^2 + \partial_a)U = \Lsuq U$ (Check~\code{2.4a}: err $\le 3.69\times 10^{-140}$).
+\item \emph{Mittag--Leffler Gevrey trichotomy, Mainardi kernel, and non-semigroup law \ep{NULL}:} Across $\alpha > 1$ ($\tauB = 0$), $\alpha = 1$ (Strip-1 translation), and $0 < \alpha < 1$ ($\tauB = \infty$), $u(t,x) = E_\alpha(t^\alpha \Lsuq)[f](x)$ solves ${}^C D_t^\alpha u = \Lsuq u$ via Mainardi's $M$-Wright subordination kernel~\cite{mainardi1996,podlubny1999} \ep{CITED},
+\[
+E_\alpha(t^\alpha\Lsuq)[f](x) \;=\; \int_0^\infty M_\alpha(s)\,f\!\Bigl(\Asuq\bigl(x,\Phisuq^{-1}(s t^\alpha)\bigr)\Bigr)\,ds,
+\]
+specializing at $\alpha = \frac{1}{2}$ to $M_{1/2}(s) = \pi^{-1/2}e^{-s^2/4}$, while violating the semigroup law $E_\alpha((t_1+t_2)^\alpha L) \neq E_\alpha(t_1^\alpha L)E_\alpha(t_2^\alpha L)$ for every $\alpha \neq 1$ \ep{NULL} (Check~\code{2.4b}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Inserting Cauchy's formula $g^{(n)}(w) = \frac{n!}{2\pi i}\oint_{|t|=r} g(w+t)t^{-n-1}\,dt$ into $\sum \frac{a^n}{(n!)^2} g^{(n)}(w)$ proves the Bessel kernel and PDE. Term-by-term Caputo differentiation and Mainardi's moment identity $\int_0^\infty M_\alpha(s)s^n\,ds = n!/\Gamma(\alpha n + 1)$ prove the Mittag--Leffler subordination formula.
+\end{proof}
+
+\begin{theorem}[Infinite-Order 5D ODEs: Hadamard Infinitely-Many-Roots and N\"orlund--Bernoulli Solutions; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL} + \ep{NUMERICAL}]
+\label{thm:inforder-odes}
+The two flagship infinite-order 5D differential equations obey the following exact spectral laws:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Sophomore's Dream eigenvalue equation $\SSD^{(s,u,q)}[f] = \mu f$:} By Hadamard's Factorization Theorem~\cite{hadamard1893} \ep{CITED}, $\sigSD(\lambda)$ has zero Picard exceptional values: for every $\mu \in \C$, $\sigSD(\lambda) = \mu$ has infinitely many complex roots $\lambda_k(\mu)$. Along $\lambda = -R \to -\infty$, $\sigSD(-R) = -\frac{1}{\ln R} + O(\frac{\ln\ln R}{(\ln R)^2}) \to 0^-$, forcing a unique negative real kernel root $\lambda_0(0) = \mathtt{-1.40376105121775905528}\dots$ and global real minimum $\mu_{\min} = \mathtt{-0.68773360726669516212}\dots$ at $\lambda_{\min} = \mathtt{-5.71836864842061415239}\dots$ (certified to $125+$ dps in Check~\code{3.1a}, residual $\le 5.30\times 10^{-138}$).
+\item \emph{5D delay-differential equation $f(\Asuq(x,b)) - f(x) = g(x)$:} Setting $a := \Phisuq(b) \neq 0$, whenever $g\circ\Phi^{-1}$ is entire of exponential type $< \frac{2\pi}{|a|}$, the exact N\"orlund--Bernoulli solution
+\begin{equation}
+\label{eq:norlund-bernoulli}
+f(x) \;=\; \frac{1}{a}\int_{x_0}^x g(t)\Phisuq'(t)\,dt - \frac{1}{2}g(x) + \sum_{k=1}^\infty \frac{B_{2k}}{(2k)!}\,a^{2k-1}\Lsuq^{2k-1} g(x) + p(\Phisuq(x))
+\end{equation}
+($p(w+a)=p(w)$) converges absolutely (terminating finitely when $g$ is polynomial in $\Phi$) and diverges for $\tau(g) \ge \frac{2\pi}{|a|}$ \ep{NULL} (Check~\code{3.1b}: err $\le 2.10\times 10^{-140}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) If $\sigSD(\lambda)-\mu$ had finitely many zeros, Hadamard factorization (order $1$) would give $P(\lambda)e^{\beta\lambda}$, contradicting $n! c_n \sim \sqrt{2\pi n}\,e^{-n}$. Splitting $\int_0^1 e^{Rt\ln t}\,dt$ at $t=1/2$ gives $1 - R(R^{-1} + (R\ln R)^{-1} + \cdots) = -(\ln R)^{-1} + O(\ln\ln R/(\ln R)^2)$.
+(2) Conjugating $(e^{aD_w}-1)^{-1} = \frac{1}{a}\sum_{n\ge 0}\frac{B_n}{n!}a^n D_w^{n-1}$ (radius $2\pi$) via Theorem~\ref{thm:5d-symbol-flow} proves~\eqref{eq:norlund-bernoulli}.
+\end{proof}
+
+\begin{theorem}[Tripartite Exact Duality with Paper~10; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NUMERICAL}]
+\label{thm:paper10-tripartite}
+Infinite-order 5D differential operators $\Ocal_\sigma^{(s,u,q)}$ are the exact topological and algebraic dual of Paper~10's 5D Taylor-series encoding~\cite{louderback-paper10} \ep{CITED} across three interlocking laws:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Borel--P\'olya contour duality:} Via $\Bcal_0(\sigma)(t) := \sum_{n=0}^\infty n! c_n t^{-n-1}$, for $\tauB(\sigma) < r < R_g(\Phi(x))$,
+\[
+\Ocal_\sigma^{(s,u,q)}[f](x) \;=\; \frac{1}{2\pi i}\oint_{|t|=r} \Bcal_0(\sigma)(t)\,f\!\Bigl(\Asuq\bigl(x,\Phisuq^{-1}(t)\bigr)\Bigr)\,dt,
+\]
+with $\Bcal_0(\sigSD)(t) = \frac{1}{t} + \int_0^1 \frac{ds}{(t + s\ln s)^2}$ exhibiting the exact branch-cut segment $[0, e^{-1}]$.
+\item \emph{Exact $\alpha(q) = \frac{1-q}{q}$ threshold duality:} The rank-rescaled Borel operator $\Bcal_{\rho(q)}^{(s,u,q)} = (1 - \rho(q)\Lsuq)^{-1}$ ($\rho(q) = \frac{q}{1-q}$) converges directly iff $\tau(g) < \alpha(q) = \frac{1-q}{q}$, matching Paper~10's all-or-nothing Stirling entirety barrier identically.
+\item \emph{Self-dual operator-of-rank identity:} For every analytic symbol with $\sigma(0) > 0$, lifting Paper~10's analytic rank-profile $r_\sigma(\zeta)$ via $\zeta \mapsto \Lsuq$ yields $\Ocal_\sigma^{(s,u,q)} = A_{1, r_\sigma(\Lsuq)-1}(\frac{1}{2}, \sigma(0))$ on every eigenmode $e_\lambda$ (Checks~\code{3.2a}--\code{3.2c}: err $\le 5.25\times 10^{-140}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Inserting Cauchy's formula into $\sum c_n g^{(n)}(w)$ proves~(1); rescaling Theorem~\ref{thm:5d-borel-laplace}(1) proves~(2); substituting $\zeta = \lambda$ into Paper~10 Thm.~I.1 proves~(3).
+\end{proof}

@@ -1,0 +1,252 @@
+% !TEX program = pdflatex
+% !TEX encoding = ASCII
+%
+% Paper 19: Collatz Carry Cascades, Multi-Cut 5D-MCSP Collapse, Correlated
+% TC^0-SAT, Quaternionic 3D and Octonionic 7D Relativity, and Generalized
+% Two-Term Transcendence Miracles on the 5D Master Space
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; do not redefine in section files) ----------
+% -- inherited from Papers 1-18 (house style) --
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\Cinf}{\mathbb{C}_\infty}
+\newcommand{\Fbb}{\mathbb{F}}
+\newcommand{\Ftwo}{\mathbb{F}_2}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Hbb}{\mathbb{H}}
+\newcommand{\Obb}{\mathbb{O}}
+\newcommand{\BbbBall}{\mathbb{B}}
+\newcommand{\Abb}{\mathbb{A}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Sbb}{\mathbb{S}}
+\newcommand{\Tbb}{\mathbb{T}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Rnn}{\mathbb{R}_{\ge 0}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\code}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\DeclareUrlCommand\lean{\def\UrlFont{\ttfamily\small}\def\UrlBreaks{\do\_\do\.}}
+\newcommand{\ep}[1]{\textup{[#1]}}
+
+% -- calligraphic & 5D master space macros --
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Jcal}{\mathcal{J}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Ncal}{\mathcal{N}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Qcal}{\mathcal{Q}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Ucal}{\mathcal{U}}
+\newcommand{\Vcal}{\mathcal{V}}
+\newcommand{\Wcal}{\mathcal{W}}
+\newcommand{\Ycal}{\mathcal{Y}}
+\newcommand{\Zcal}{\mathcal{Z}}
+\newcommand{\Mfive}{\mathcal{M}_5}
+\newcommand{\mfrak}{\mathfrak{m}}
+\newcommand{\pfrak}{\mathfrak{p}}
+\newcommand{\Galgbar}{\overline{\mathcal{G}}_{\mathrm{alg}}}
+
+% -- algebraic, Lie, relativistic, and complexity macros --
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\Aff}{\mathrm{Aff}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\CR}{\operatorname{CR}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\gyr}{\operatorname{gyr}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\sroot}{\operatorname{sroot}}
+\newcommand{\logC}{\log_C}
+\newcommand{\expC}{\exp_C}
+\newcommand{\Ehat}{\widehat{E}}
+\newcommand{\Nstr}{N_{\mathrm{Str}}}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\depth}{\operatorname{depth}}
+\newcommand{\width}{\operatorname{width}}
+\newcommand{\distH}{\operatorname{dist}_H}
+\newcommand{\crnum}{\operatorname{cr}}
+\newcommand{\CC}{\mathrm{CC}}
+\newcommand{\KW}{\mathrm{KW}}
+\newcommand{\RM}{\mathrm{RM}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ba}{\mathbf{a}}
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\bc}{\mathbf{c}}
+\newcommand{\bd}{\mathbf{d}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bt}{\mathbf{t}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\by}{\mathbf{y}}
+\newcommand{\bN}{\mathbf{N}}
+\newcommand{\bzero}{\mathbf{0}}
+\newcommand{\bi}{\mathbf{i}}
+\newcommand{\bj}{\mathbf{j}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bsigma}{\boldsymbol{\sigma}}
+\newcommand{\btheta}{\boldsymbol{\theta}}
+
+% -- complexity classes & Boolean functions --
+\newcommand{\Pcls}{\mathrm{P}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\NEXP}{\mathrm{NEXP}}
+\newcommand{\Ppoly}{\mathrm{P/poly}}
+\newcommand{\Lpoly}{\mathrm{L/poly}}
+\newcommand{\ACz}{\mathrm{AC}^0}
+\newcommand{\ACCz}{\mathrm{ACC}^0}
+\newcommand{\TCz}{\mathrm{TC}^0}
+\newcommand{\NC}{\mathrm{NC}}
+\newcommand{\NCone}{\mathrm{NC}^1}
+\newcommand{\NCz}{\mathrm{NC}^0}
+\newcommand{\THR}{\mathrm{THR}}
+\newcommand{\MAJ}{\mathrm{MAJ}}
+\newcommand{\SYM}{\mathrm{SYM}}
+\newcommand{\AND}{\mathrm{AND}}
+\newcommand{\OR}{\mathrm{OR}}
+\newcommand{\XOR}{\mathrm{XOR}}
+\newcommand{\Parity}{\mathrm{Parity}}
+\newcommand{\Maj}{\mathrm{Maj}}
+\newcommand{\MOD}{\mathrm{MOD}}
+\newcommand{\EQ}{\mathrm{EQ}}
+\newcommand{\OBDD}{\mathrm{OBDD}}
+\newcommand{\MCSP}{\mathrm{MCSP}}
+\newcommand{\FiveDMCSP}{\mathrm{5D\text{-}MCSP}}
+\newcommand{\GapMCSP}{\mathrm{Gap\text{-}5D\text{-}MCSP}}
+\newcommand{\DeM}{\mathrm{5D\text{-}DeM}}
+\newcommand{\SAT}{\mathrm{SAT}}
+\newcommand{\sharpSAT}{\#\mathrm{SAT}}
+\newcommand{\Kcube}{\mathcal{K}_{\mathrm{cube}}}
+\newcommand{\Kcont}{\mathcal{K}_{\mathrm{cont}}}
+\newcommand{\Hspec}{H_{\mathrm{spec}}}
+\newcommand{\Life}{\mathrm{Life}_9}
+\newcommand{\phiG}{\varphi}
+\newcommand{\Om}{\Omega}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\emergencystretch=2.5em
+
+\begin{document}
+
+\title[Collatz, 5D-MCSP, TC0-SAT, 3D/7D Relativity, and 2-Term Miracles]{Collatz Carry Cascades, Multi-Cut 5D-MCSP Collapse, Correlated \texorpdfstring{$\mathrm{TC}^0$}{TC0}-SAT, Quaternionic 3D and Octonionic 7D Relativity, and Generalized Two-Term Transcendence Miracles on the 5D Master Space}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+% MSC 2020:
+% Primary 68Q17 (computational difficulty of problems), 11J81 (transcendence proofs);
+% Secondary 11B83 (special sequences and polynomials), 37B15 (dynamical aspects of cellular automata),
+% 68Q06 (networks and circuits), 68Q11 (communication complexity),
+% 11J82 (measures of irrationality and transcendence), 11J86 (linear forms in logarithms),
+% 11J93 (transcendence in characteristic p), 11S80 (p-adic analytic functions),
+% 11G05 (elliptic curves over global fields), 20N05 (loops, quasigroups, gyrogroups),
+% 83A05 (special relativity), 17A35 (division algebras),
+% 68V20 (formalization in theorem provers).
+\subjclass[2020]{Primary 68Q17, 11J81; Secondary 11B83, 37B15, 68Q06, 68Q11, 11J82, 11J86, 11J93, 11S80, 11G05, 20N05, 83A05, 17A35, 68V20}
+\keywords{5D elliptic master space, Collatz carry cascade, 2-adic isometry, Conway Game of Life, Krawtchouk polynomials, Langton's Ant, Conway FRACTRAN, Rule 184, tropical semiring, 5D-MCSP, NOF communication complexity, adaptive majority-halving, Valiant depth reduction, Harper-Khrapchenko ceiling, OBDD width, TC0-SAT, golden ratio crossing, paired-variable restrictions, low-rank nullspace DP, relativistic conic group, elliptic-relativistic Jacobi surface, quaternionic special relativity, Einstein-Ungar gyrogroup, octonionic G2 relativity, Thomas-Wigner precession, generalized two-term miracles, Hermite-Pade measures, Fermat-residue sealing, Carlitz logarithm, p-adic elliptic formal groups, Lean 4 formalization}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/sec01_intro}
+
+\part*{Part I. Discrete Dynamics, Multi-Cut 5D-MCSP Collapse, and Correlated \texorpdfstring{$\mathrm{TC}^0$}{TC0}-SAT on the 5D Master Space}
+\input{sections/sec02_collatz_ca_fractran}
+\input{sections/sec03_multicut_mcsp}
+\input{sections/sec04_correlated_tc0_sat}
+
+\part*{Part II. Relativistic 3D/7D Gyrogroups, Elliptic Forcing, Non-Archimedean Rigidity, Generalized Two-Term Miracles, and Machine Verification}
+\input{sections/sec05_conic_elliptic_forcing}
+\input{sections/sec06_quaternionic_octonionic_relativity}
+\input{sections/sec07_miracles_effective_nonarch}
+\input{sections/sec08_lean_verification}
+\input{sections/sec09_open_roadmap}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

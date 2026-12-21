@@ -1,0 +1,152 @@
+\section{Multi-Cut \texorpdfstring{$\FiveDMCSP$}{5D-MCSP} Collapse and Computationally Sensitive \textup{MVCT-3**} Separations}
+\label{sec:multicut-mcsp}
+
+Paper~17~\cite{louderback-paper17} established the 2-party \emph{Communication-Sparsity Ceiling} $D_{L|R}(\GapMCSP[N^\varepsilon, N^{1-2\varepsilon}]) \le \widetilde{O}(N^\varepsilon)$, sealing single-cut wire replay and planar separators below $\widetilde{O}(N^{2\varepsilon}) \ll N$ before Valiant's Expander Wall. Here we settle all four natural routes past that single-cut wall---multi-party NIH and NOF communication, Valiant's depth-reduction and higher-genus/$k$-planar separators, Khrapchenko/H\aa stad/Tal shrinkage, and read-once/read-$k$ branching programs---and then prove four exponential, computationally sensitive separations distinguishing $\FiveDMCSP$ from random sparse oracles of identical cardinality. Throughout, $N = 2^n$, $\Ycal_s := \{f \in \Bcal_n : \size_{\DeM}(f) \le s\}$, and $A_n(s) := |\Ycal_s| \le (4(n+s))^{2s} = 2^{O(s\log(ns))}$.
+
+\subsection{Adaptive Majority-Halving, the 3-Bit NOF Collapse Theorem, and the Cut-Complexity Dichotomy}
+
+Fix any $k$-partition $V_1 \sqcup \cdots \sqcup V_k = [N]$ ($k \ge 2$). In the Number-in-Hand (NIH) model, Party~$j$ holds $T|_{V_j}$; in the Number-on-Forehead (NOF) model, Party~$j$ holds $T|_{[N]\setminus V_j}$. In the simultaneous-message (SMP) variant, Parties $1, \dots, k-1$ simultaneously send one message to Party~$k$ (or all parties message a referee) without interaction.
+
+\begin{theorem}[Adaptive Majority-Halving for Interactive $k$-Party NIH; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:kparty-nih-halving}
+Let $F : X_1 \times \cdots \times X_k \to \{0,1\}$ ($k \ge 2$) be any $k$-party Boolean function with $\Ycal := F^{-1}(1)$ of size $K := |\Ycal| \ge 1$, and let $\Ucal_j := \{y_j : y \in \Ycal\}$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Zero multiplicative $k$-blowup in interactive $k$-party NIH:}
+\begin{align}
+D_k^{\mathrm{NIH}}(F) &\le k + \lceil \log_{3/2} K \rceil, \notag\\
+D_{V_1|\cdots|V_k}^{\mathrm{NIH}}(\FiveDMCSP_n^{(s)}) &\le k + \lceil \log_{3/2} A_n(s) \rceil = k + O\bigl(s\log(ns)\bigr). \label{eq:nih-adaptive-halving}
+\end{align}
+\item \emph{Simultaneous $k$-party NIH and exact $k$-party NOF:} In 1-round SMP-NIH, $D_{V_1|\cdots|V_k}^{\mathrm{NIH\text{-}SMP}}(\FiveDMCSP_n^{(s)}) \le \sum_{j=1}^{k-1}\min(|V_j|, \lceil\log_2(1+|\Ucal_j(s)|)\rceil) \le (k-1)\lceil\log_2(1+A_n(s))\rceil$, while for exact $\FiveDMCSP_n^{(s)}$ in $k$-party NOF, Parties~$1$ and~$2$ alone achieve $D_k^{\mathrm{NOF}}(\FiveDMCSP_n^{(s)}) \le \lceil\log_2(1+A_n(s))\rceil$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All $k$ parties maintain a public surviving candidate set $\Scal \subseteq \Ycal$ (initially $\Scal = \Ycal$) and a set $D \subseteq [k]$ of confirmed parties (initially $D = \emptyset$). While $|\Scal| \ge 2$, choose the smallest $j \in [k]$ on which $\Scal$ takes at least two distinct values (so $j \notin D$) and decompose $\Scal$ into fibers $\Scal_j(a) = \{y \in \Scal : y_j = a\}$. If some $a^*$ satisfies $|\Scal_j(a^*)| > \frac{1}{2}|\Scal|$, Party~$j$ broadcasts $b := \ind[x_j = a^*]$: if $b = 1$, set $\Scal \leftarrow \Scal_j(a^*)$ and $D \leftarrow D \cup \{j\}$; if $b = 0$, set $\Scal \leftarrow \Scal \setminus \Scal_j(a^*)$ (shrinking $|\Scal|$ by $< 1/2$). Otherwise every fiber has size $\le \frac{1}{2}|\Scal|$, so greedily grouping values partitions $V_j$ into $A_0 \sqcup A_1$ with $\frac{1}{3}|\Scal| \le |\Scal_j(A_0)| \le \frac{2}{3}|\Scal|$; Party~$j$ broadcasts $b := \ind[x_j \notin A_0]$ and $\Scal \leftarrow \Scal_j(A_b)$ shrinks by $\le 2/3$. When $|\Scal| \le 1$, reject if $\Scal = \emptyset$; if $\Scal = \{y^*\}$, each remaining $j \in [k] \setminus D$ broadcasts $\ind[x_j = y_j^*]$ and the protocol accepts iff all equal $1$. Every confirmation or termination bit is sent by a distinct party (at most $k$ bits total), and every shrinking bit multiplies $|\Scal|$ by $\le 2/3$ (at most $\lceil\log_{3/2} K\rceil$ bits), proving~\eqref{eq:nih-adaptive-halving}. Part~(2) sends canonical indices in $\Ucal_j(s)$ (or $\perp$) simultaneously. Both protocols are exhaustively certified with zero error across all $256$ inputs of $\MCSP_3^{(s)}$ and $\RM(1,3)$ for $k = 2, 4, 8$.
+\end{proof}
+
+For $\GapMCSP$, $k$-party NOF ($k \ge 3$) collapses dramatically all the way to $3$ bits!
+
+\begin{theorem}[The 3-Bit NOF Collapse Theorem for $\GapMCSP$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:nof-3bit-collapse}
+For every $n \ge 1$, every $s \ge 0$, every $s' \ge 3s + 4$, every $k \ge 3$, and EVERY $k$-partition $V_1 \sqcup \cdots \sqcup V_k = [N]$ (including arbitrarily random or adversarial partitions):
+\begin{equation}
+\label{eq:nof-3bit}
+D_{V_1|\cdots|V_k}^{\mathrm{NOF\text{-}SMP}}\bigl(\GapMCSP[s, s']\bigr) \le 3 \qquad (\text{1 bit each from Parties 1, 2, 3}).
+\end{equation}
+In particular, NO $k$-party NOF ($k \ge 3$), cylinder-intersection discrepancy, or $\SYM^+$/$\ACCz$-via-NOF method can ever exceed $3$ bits on $\GapMCSP[N^\varepsilon, N^{1-2\varepsilon}]$.
+\end{theorem}
+
+\begin{proof}
+Coarsen $(V_1, \dots, V_k)$ into three disjoint blocks $(W_1, W_2, W_3) := (V_1, V_2, V_3 \cup \cdots \cup V_k)$. Party $r \in \{1,2,3\}$ sees $[N]\setminus V_r \supseteq [N]\setminus W_r$ and broadcasts the single bit $b_r := \ind[\exists\, C_r \in \Ycal_s : C_r|_{[N]\setminus W_r} = T|_{[N]\setminus W_r}]$; accept iff $b_1 = b_2 = b_3 = 1$. If $T \in \Ycal_s$, then $C_1 = C_2 = C_3 = T$ witnesses acceptance. Conversely, if $C_1, C_2, C_3 \in \Ycal_s$ witness $b_1 = b_2 = b_3 = 1$, then every $x \in [N]$ lies in at most one block $W_r$, so at least two of $C_1(x), C_2(x), C_3(x)$ equal $T(x)$, giving the pointwise identity
+\[
+T(x) = \Maj_3\bigl(C_1(x), C_2(x), C_3(x)\bigr) = \bigl(C_1(x) \wedge C_2(x)\bigr) \vee \Bigl(C_3(x) \wedge \bigl(C_1(x) \vee C_2(x)\bigr)\Bigr)
+\]
+for all $x \in \{0,1\}^n$ (machine-checked constructively on \code{[propext, Quot.sound]} via \lean{maj3_of_eq_left}, \lean{maj3_of_eq_mid}, \lean{maj3_of_eq_right}, \lean{nof_3bit_collapse}, \lean{nof_k_party_collapse}, and pairwise-disjoint \lean{nof_3bit_collapse_disjoint}). Since $\Maj_3$ uses $4$ De Morgan gates, $\size_{\DeM}(T) \le 3s + 4 \le s'$, ruling out any NO-instance. Exhaustively certified across all $280$ balanced $(3,3,2)$ partitions $\times 256$ truth tables for $\GapMCSP_3[0,4]$ and $[1,7]$ ($143{,}360/143{,}360$ checks PASS, $20{,}464$ bit-for-bit $\Maj_3$ witnesses).
+\end{proof}
+
+Next we prove that BOTH Theorem~\ref{thm:kparty-nih-halving}(1) and~(2) are tight on typical balanced partitions, revealing a sharp cut-complexity phase transition and a strict factor-$k$ interactive-vs.-SMP NIH separation.
+
+\begin{theorem}[Cut-Complexity Dichotomy and Tight Factor-$k$ Interactive-vs.-SMP NIH Separation; \ep{PROVED (unconditional)} + \ep{CITED}]
+\label{thm:cut-dichotomy-kraft}
+Fix $0 < \varepsilon < 1/6$, $s = N^\varepsilon$, and $s' = N^{1-2\varepsilon}$. The $k$-party NIH complexity of $\GapMCSP[s, s']$ exhibits a sharp cut-complexity dichotomy:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Low-complexity cuts ($2$-bit / $k$-bit collapse):} For every bipartition $(L, R)$ with $\size_{\DeM}(\ind_L) \le (s'-2s-3)/2$ (including all canonical subcube cuts where $\size(\ind_L) = 0$), $D_{L|R}(\GapMCSP[s, s']) \le 2$; more generally, if $\max_j \size_{\DeM}(\ind_{V_j}) \le s'/k - s - 2$, then $D_{V_1|\cdots|V_k}^{\mathrm{NIH\text{-}SMP}}(\GapMCSP[s, s']) \le k$.
+\item \emph{Typical balanced partitions (tight two-sided sandwich):} For every $2 \le k \le c_0 N^\varepsilon/\log N$ and a fraction $1 - 2^{-\Omega(N^{1-\varepsilon}/k)}$ of all balanced $k$-partitions, $\GapMCSP[s, s']$ embeds $\EQ_M^{(k)}$ with $M \ge 2^{s/3}$ (self-contained via Shannon expansion $3(2^{d-1}-1)$, \lean{shannon_expansion_size_rec}; $M = 2^{\Omega(s\log s)}$ via Lupanov~\cite{lupanov1958}), yielding
+\begin{align}
+\frac{s}{3} + k - 1 &\le D_{V_1|\cdots|V_k}^{\mathrm{NIH}}\bigl(\GapMCSP[s, s']\bigr) \le k + O\bigl(s\log(ns)\bigr), \label{eq:nih-tight}\\
+(k - 1)\cdot\frac{s}{3} &\le D_{V_1|\cdots|V_k}^{\mathrm{NIH\text{-}SMP}}\bigl(\GapMCSP[s, s']\bigr) \le (k - 1)\cdot O\bigl(s\log(ns)\bigr). \label{eq:smp-tight}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), each party sends $1$ bit $\ind[T|_{V_j} \in \Ucal_j(s)]$; if all equal $1$ via $C_j \in \Ycal_s$, then $T = \bigvee_j (\ind_{V_j} \wedge C_j)$ has size $\le s'$, excluding NO-instances. For~(2), Shannon expansion gives $\size_{\DeM}(g) \le 3(2^{d-1}-1)$ for every $g \in \Bcal_d$ (\lean{shannon_expansion_size_rec}), so setting $d = \lfloor \log_2(s/3+1)\rfloor + 1$ puts all $M = 2^{2^d} \ge 2^{s/3}$ functions of $\Bcal_d$ in $\Ycal_s$. On a random balanced $k$-partition, for every nonempty proper $S \subsetneq [k]$ and every subcube $Q_a = \{x_{[d]} = a\}$ ($|Q_a| = N/2^d = \Theta(N^{1-\varepsilon})$), the union bound over $2^k$ subsets, $2^d$ subcubes, and $A_{n-d}(s') = 2^{O(N^{1-2\varepsilon}\log N)}$ circuits certifies $\size_{\DeM}(\ind_{\bigcup_{j\in S} V_j}|_{Q_a}) > s'$ with probability $1 - 2^{-\Omega(N^{1-\varepsilon}/k)}$, embedding $\EQ_M^{(k)}$ identically. In any deterministic $k$-party NIH tree of depth $D$ for $\EQ_M^{(k)}$, let $v_g$ be the leaf of $(g,\dots,g)$ and $w_g$ the highest ancestor of $v_g$ containing no $v_h$ ($h \neq g$). The subtrees $T_{w_g}$ are disjoint (prefix-free), and at the parent $p_g$ of $w_g$ only one party speaks, leaving all other $k-1$ parties unseparated between $g$ and some $h$, so $\depth(v_g) \ge \depth(w_g) + k - 1$. Kraft's inequality $\sum_{g=1}^M 2^{-\depth(w_g)} \le 1$ immediately forces $D \ge \lceil\log_2 M\rceil + k - 1$, proving~\eqref{eq:nih-tight}; in SMP, each of the $k-1$ senders must be injective on $[M]$, proving~\eqref{eq:smp-tight}.
+\end{proof}
+
+\subsection{Valiant depth-reduction gap, genus-\texorpdfstring{$g$}{g} / \texorpdfstring{$k$}{k}-planar bounds, Harper--Khrapchenko ceiling, and tight OBDD width}
+
+Recall Valiant's (1977) Depth-Reduction Lemma~\cite{valiant1977}: any size-$S$, depth-$O(\log N)$ fan-in-2 circuit deletes $W_{\mathrm{Val}}(S) = O(S/\log\log N)$ wires to reduce every surviving cone to size $|Q_i| \le q = N^\alpha$, yielding a $(W_{\mathrm{OR}}, W_{\mathrm{AND}}, q)$-representation $F(T) = \bigvee_{a\in\{0,1\}^{W_{\mathrm{OR}}}} \bigwedge_{i=0}^{W_{\mathrm{AND}}} \Ocal_i^{(a)}(T|_{Q_i})$ with $W_{\mathrm{OR}} = W_{\mathrm{AND}} = W_{\mathrm{Val}}(S)$.
+
+\begin{theorem}[Valiant Depth-Reduction Gap and Unconditional Genus-$g$ / $k$-Planar Lower Bounds; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:valiant-depth-gap}
+Fix $0 < \varepsilon < 1/6$, $s = N^\varepsilon$, $s' = N^{1-2\varepsilon}$, and any $\alpha \in (3\varepsilon, 1)$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Polynomial Valiant gap \ep{NULL}:} Exact $\FiveDMCSP_n^{(s)}$ admits a Valiant representation with cone size $q = N^\alpha$ and $(W_{\mathrm{OR}}, W_{\mathrm{AND}}) = (\widetilde{O}(N^\varepsilon), \lceil N^{1-\alpha}\rceil)$, while $\GapMCSP[s, s']$ admits a \emph{Zero-OR} representation with $(W_{\mathrm{OR}}, W_{\mathrm{AND}}) = (0, O(n N^{1+2\varepsilon-\alpha}))$. Both beat Valiant's linear-circuit wire budget $W_{\mathrm{Val}}(N) = \Theta(N/\log\log N)$ by a full polynomial factor $\Omega(N^{\alpha-2\varepsilon}/(n\log\log N))$, sealing black-box Valiant depth-reduction below $O(N)$.
+\item \emph{Unconditional genus-$g$, $k$-planar, and crossing-number lower bounds:} Any fan-in-2 circuit $C$ of size $S$ (even with unbounded fan-out) admitting a balanced $\frac{1}{3}$--$\frac{2}{3}$ vertex separator $U$ satisfies $D_{\min}(F) \le 2|U|$. Combining Paper~17's high-threshold bound $D_{\min}(\FiveDMCSP_n^{(s^*)}) = \Omega(N/\log N)$ ($s^* = \Theta(N/\log N)$) with Gilbert--Hutchinson--Tarjan~\cite{ght1984}, Lipton--Tarjan~\cite{lipton-tarjan1979}, and planarized crossings~\cite{dew2017} yields
+\begin{align}
+S_{\mathrm{genus}\text{-}g}\bigl(\FiveDMCSP_n^{(s^*)}\bigr) &= \Omega\!\left(\frac{N^2}{(g+1)\log^2 N}\right), \notag\\
+S_{k\text{-}\mathrm{planar}}\bigl(\FiveDMCSP_n^{(s^*)}\bigr) &= \Omega\!\left(\frac{N^2}{(k+1)\log^2 N}\right), \qquad
+S + \crnum(C) = \Omega\!\left(\frac{N^2}{\log^2 N}\right), \label{eq:genus-kplanar}
+\end{align}
+giving super-linear collapse threshold $g_{\mathrm{high}}^*(N) = \Theta(N/\log^2 N)$ at $s^*$, contrasted sharply with $g_{\mathrm{CHOPRS}}^*(N) = 0$ on $\GapMCSP[N^\varepsilon, N^{1-2\varepsilon}]$ (since $D_{\min} \le 2$ by Theorem~\ref{thm:cut-dichotomy-kraft}(1)).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), partitioning $[N]$ into $\lceil N^{1-\alpha}\rceil$ disjoint blocks of size $N^\alpha$ and guessing $C_a \in \Ycal_s$ yields the exact representation; for $\GapMCSP$, Paper~16's Exact Patching distance $\gamma = \frac{1}{2n N^{2\varepsilon}}$ implies a random $N^\alpha$-tuple misses all $C \in \Ycal_s$ with error $\le A_n(s) e^{-\gamma N^\alpha} = 2^{-\Omega(N^{\alpha-2\varepsilon}/n)}$, so $m = O(n N^{1+2\varepsilon-\alpha})$ tuples yield a deterministic Zero-OR formula. For~(2), topological evaluation across a vertex separator $U$ transmits at most $2$ incoming wire bits per $u \in U$, giving $D_{L|R} \le 2|U|$. Plugging $|U| = O(\sqrt{(g+1)(S+N)})$ (genus-$g$) and $|U| = O(\sqrt{N + S + \crnum(C)})$ (with $\crnum(C) \le kS$ for $k$-planar fan-in-2 circuits) into $D_{\min} = \Omega(N/\log N)$ proves~\eqref{eq:genus-kplanar}.
+\end{proof}
+
+\begin{theorem}[Universal Six-Line Harper--Khrapchenko Ceiling and Tight OBDD Exponential Sandwich; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]
+\label{thm:harper-khrapchenko}
+Recall Khrapchenko's formula-size lower bound $K(F) = \max_{A \subseteq F^{-1}(1), D \subseteq F^{-1}(0)} \frac{E(A,D)^2}{|A||D|}$~\cite{krapchenko1971} and $K_{\min} := \min(|F^{-1}(1)|, |F^{-1}(0)|) \ge 1$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Universal Harper Sparsity-Khrapchenko Ceiling \ep{NULL}:} For EVERY Boolean function $F : \{0,1\}^N \to \{0,1\}$,
+\begin{equation}
+\label{eq:harper-khrapchenko}
+K(F) \le N \log_2(2 N K_{\min}), \qquad
+K\bigl(\FiveDMCSP_n^{(N^\varepsilon)}\bigr) \le O\bigl(N^{1+\varepsilon}\log N\bigr) \ll N^2
+\end{equation}
+(\lean{harper_sparsity_khrapchenko}). Moreover, for all $0 \le s \le \lfloor (n-4)/2 \rfloor$, pairwise YES-distance is $\ge 4$, forcing $s_0 = 1$ and exact $K(\FiveDMCSP_n^{(s)}) = N$ (certified at $n = 3, s = 0$ and $n = 4, s \in \{0, 1\}$, while $\MCSP_4^{(2)}$ has $K \le \sigma_{\max}^2 = 37.38 \ll N^2 = 256$). Meanwhile, random restrictions with any $p < 1 - \omega(N^{\varepsilon-1}\log N)$ kill $\FiveDMCSP_n^{(N^\varepsilon)}$ to $0$ w.p.\ $1 - 2^{-\Omega(N)}$, collapsing H\aa stad--Tal shrinkage~\cite{hastad1998,tal2014} \ep{NULL}.
+\item \emph{Tight OBDD exponential sandwich and $k$-pass bounds:} For every ordering $\pi$ of $[N]$, maintaining YES-prefixes plus one dead sink gives $\width_{\OBDD}^{(\pi)}(\FiveDMCSP_n^{(s)}) \le 1 + A_n(s) = 2^{O(s\log(ns))}$ (hitting exact equality $9 = 1+8$ on $\MCSP_3^{(0)}$ across $60$ orderings). Matching lower bounds hold across four regimes:
+\begin{equation}
+\label{eq:obdd-sandwich}
+2^{s/3} \le \width_{\OBDD}^{(\pi)}\bigl(\GapMCSP[s, s']\bigr) \le 1 + A_n(s) = 2^{O(s\log(ns))}
+\end{equation}
+for a $1 - 2^{-\Omega(N^{1-\varepsilon})}$ fraction of orderings $\pi$ (exact $\log_2 \width = \Theta(s\log s)$ with Lupanov~\cite{lupanov1958}); $2^{\Omega(\sqrt{N^\varepsilon/\log N})}$ on lexicographic order via Nisan's PRG~\cite{nisan1992}; $2^{\Omega(N^{\Omega(\varepsilon)})}$ on all $N!$ orders via Forbes--Kelley~\cite{forbes-kelley2018}; $2^{\Omega(N/\log N)}$ on all $N!$ orders at $s^*$; and $2^{\Omega(N^\varepsilon/k)}$ ($2^{\Omega(N/(k\log N))}$ at $s^*$) for $k$-pass OBDDs. By contrast, removing the read-$k$ restriction hits Hardness Magnification directly via Barrington's theorem~\cite{barrington1989,oliveira-santhanam2018,cjw2019}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~\eqref{eq:harper-khrapchenko}, assume $|F^{-1}(1)| = K_{\min}$; every edge between $A \subseteq F^{-1}(1)$ and $D \subseteq F^{-1}(0)$ lies inside $A \cup D$, so Harper's edge-isoperimetric inequality~\cite{harper1964,hart1976} gives $E \le \frac{1}{2}(|A|+|D|)\log_2(|A|+|D|)$ alongside $E \le N|A|$ and $E \le N|D|$. Three elementary cases---$|D| \le |A|$, $|A| < |D| \le N|A|$, and $|D| > N|A|$---each bound $E^2/(|A||D|) \le N\log_2(2 N K_{\min})$ directly (machine-checked in \lean{harper_sparsity_khrapchenko}). Equation~\eqref{eq:obdd-sandwich} follows from Theorem~\ref{thm:cut-dichotomy-kraft}(2) at the midpoint cut $t = N/2$ (embedding $I_M$, $M \ge 2^{s/3}$), and $k$-pass OBDDs cross the midpoint at most $2k-1$ times, giving $D_{L|R} \le (2k-1)\lceil\log_2 W\rceil$.
+\end{proof}
+
+\subsection{Four computationally sensitive separations and the \textup{MVCT-3**} frontier}
+
+Every black-box ceiling in Theorems~\ref{thm:kparty-nih-halving}--\ref{thm:harper-khrapchenko} depends exclusively on YES-cardinality $K = |\Ycal_s| = 2^{\widetilde{O}(N^\varepsilon)}$ (plus $\Maj_3$-closure for 3-bit NOF). To escape black-box sparsity, we establish four explicit, quantitative, computationally sensitive invariants separating $\Ycal_s$ from uniformly random sparse sets $\Ycal_{\mathrm{rand}} \subset \{0,1\}^N$ of identical cardinality $K$. Let $G_n := B_n \times (\Z/2\Z)$ ($|G_n| = 2^{n+1} n!$) act on $\Bcal_n$ by input flips, coordinate permutations, and output negation; for $\star \in \{\wedge, \vee, \oplus\}$, let $\rho_\star^{\mathrm{off}}(A; B) := \frac{|\{(f,g)\in A^2 : f\neq g, f\star g\in B\}|}{|A|(|A|-1)}$ and $E_\oplus(A) := |\{(f_1,f_2,f_3,f_4)\in A^4 : f_1\oplus f_2 = f_3\oplus f_4\}|$.
+
+\begin{theorem}[Four Computationally Sensitive Separations on $\FiveDMCSP$ and \textup{MVCT-3**}; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL} + \ep{OPEN}]
+\label{thm:mvct3-four-separations}
+Let $s = N^\varepsilon$ ($0 < \varepsilon < 1/6$), $K = |\Ycal_s|$, $K' = |\Ycal_{2s+1}|$, and $K_\oplus = |\Ycal_{s_\oplus}|$ ($s_\oplus = 2s+1$ in $B_2$, $4s+3$ in $\DeM$). Then $\Ycal_s$ separates exponentially from a uniformly random $K$-subset $\Ycal_{\mathrm{rand}} \subset \{0,1\}^N$ across four computationally sensitive invariants:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Hyperoctahedral automorphism collapse:} $|\Stab_{G_n}(\Ycal_s)| = |G_n| = 2^{n+1} n! = 2^{\Theta(n\log n)}$ (at $n = 4$, $|G_4| = 768$ collapses $\MCSP_4^{(2)}$ from $314$ functions to $5$ orbits: a $62.8\times$ compression!), whereas $\Prob[|\Stab_{G_n}(\Ycal_{\mathrm{rand}})| > 1] \le |G_n|\cdot 2(K+1)\cdot 2^{-KN/4} = 2^{-\Omega(KN)}$ ($100\%$ trivial across $260/260$ trials at $n = 3, 4$).
+\item \emph{Exponential $2^{(1-o(1))N}$ algebraic gate-composition closure and additive energy:} $\rho_\wedge^{\mathrm{off}}(\Ycal_s; \Ycal_{2s+1}) = \rho_\vee^{\mathrm{off}}(\Ycal_s; \Ycal_{2s+1}) = \rho_\oplus^{\mathrm{off}}(\Ycal_s; \Ycal_{s_\oplus}) = 100\%$, whereas $\E[\rho_\oplus^{\mathrm{off}}(\Ycal_{\mathrm{rand}}; \Ycal'_{\mathrm{rand}})] \le K_\oplus/(2^N - 1) = 2^{-(1-o(1))N}$ and $\E[\rho_\wedge^{\mathrm{off}}] \le 2(3/4)^N + K'/(2^N - 2)$, yielding an exponential $2^{(1-o(1))N}$ separation (already $936.2\times$ for XOR at $n = 4, N = 16$!) paired with $5.81\times$ higher exact 4-tuple additive energy $E_\oplus(\Ycal_2) = 2{,}560{,}136$ vs.\ $440{,}527.2$.
+\item \emph{Dual communication-matrix rank collapse and LLS boundary-spectral excess:} Across canonical subcube cuts, $\rank_{\Ftwo}(M_{L|R}) \le \rank_{\R}(M_{L|R}) \le A_{n-1}(s) \ll A_n(s)$ (at $n = 4, s = 2$: $95$ canonical and $83.9$ random-cut vs.\ $155.9$ random sparse, a $1.86\times$ rank drop; at $n = 3, s = 3$, strict $\rank_{\Ftwo} = 11 < \rank_{\R} = 14$), while the Laplante--Lee--Szegedy~\cite{lls2006} spectral Karchmer--Wigderson bound $\sigma_{\max}(B_F)^2$ moves in the \emph{opposite} direction ($37.38$ vs.\ $20.78$, $1.80\times$ higher on $\MCSP_4^{(2)}$!).
+\item \emph{Razborov--Rudich escape and honest direction audit for \textup{MVCT-3**} \ep{NULL} + \ep{OPEN}:} $\Ycal_s$ simultaneously violates Razborov--Rudich Largeness~\cite{razborov-rudich1997} double-exponentially ($\mu = 2^{-(1-o(1))N}$) and breaks black-box sparsity exponentially. However, Separations~(1)--(3a) are \emph{regularity signatures} explaining why $\GapMCSP$ is easy on structured cuts, and Separation~(3b)'s boundary matrix remains capped below Harper's $\widetilde{O}(N^{1+\varepsilon})$ ceiling. Bridging to a super-linear $N^{1+\delta}$ circuit lower bound on $\GapMCSP[N^\varepsilon, N^{1-2\varepsilon}]$ (which triggers $\NP \not\subseteq \Ppoly$ via CHOPRS~\cite{choprs2020}) requires computational self-reference---Williams-style circuit-SAT/CAPP, deterministic-vs.-randomized KW separation inside CHOPRS oracles, or Hirahara-style meta-complexity self-reductions~\cite{hirahara2018}---and remains strictly \ep{OPEN} (\textup{MVCT-3**}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), input flips/permutations and output De Morgan duality preserve $\size_{\DeM}$ identically. Any prime-order $\sigma \in G_n \setminus \{\mathrm{id}\}$ moves at least $N/2$ inputs (if nontrivial on inputs) or fixes $0$ truth tables, so $m_1 := |\Fix(\sigma)| \le 2^{3N/4}$; decomposing a $\sigma$-invariant $K$-set into $K - pj$ fixed points and $j$ size-$p$ orbits ($m_p \le 2^N/p$) gives $\Prob[\sigma(\Ycal_{\mathrm{rand}}) = \Ycal_{\mathrm{rand}}] \le 2\sum_{j=0}^{\lfloor K/p\rfloor} (m_1/2^N)^{K-pj}(K^p/(p\cdot 2^{(p-1)N}))^j \le 2(K+1)2^{-KN/4}$ whenever $K \le 2^{N/4}$. Part~(2) follows from DAG composition and conditioning on distinct pairs $(f,g)$ in $\Ycal_{\mathrm{rand}}$. Part~(3) follows because every $f \in \Ycal_s$ restricts on $L = \{x_i = 0\}$ to $\Bcal_{n-1}$ of size $\le s$ (at most $A_{n-1}(s)$ distinct rows), whereas random sparse sets hit distinct rows/columns w.h.p. Table~\ref{tab:mcsp-n4-audit} records the exact $n = 3, 4$ verification data.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact $n = 3, 4$ computationally sensitive audit on $\MCSP_n^{(s)}$ vs.\ random sparse sets of identical cardinality $K$ (exact $\Ftwo$/$\R$ rank, LLS spectral KW $\sigma_{\max}^2$, and $E_\oplus$).}
+\label{tab:mcsp-n4-audit}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Meta-Function & $K$ & $G_n$ Orbits & Canon $\rk_{\Ftwo}/\rk_{\R}$ & Rand-Cut $\rk_{\Ftwo}/\rk_{\R}$ & Rand-Sparse $\rk_{\Ftwo}/\rk_{\R}$ & LLS $\sigma_{\max}^2$ (MCSP/Rand) & $E_\oplus / K^2$ (MCSP/Rand) \\
+\midrule
+$\MCSP_3^{(0)}$ ($N=8$) & $8$ & $2$ & $5/5$ & $7.5/7.5$ & $6.0/6.0$ & $8.00 / 10.72$ & $5.00 / 2.91$ \\
+$\MCSP_3^{(1)}$ ($N=8$) & $32$ & $3$ & $13/13$ & $12.5/12.5$ & $12.5/12.5$ & $23.31 / 16.94$ & $11.94 / 6.23$ \\
+$\MCSP_3^{(2)}$ ($N=8$) & $96$ & $5$ & $13/13$ & $13.3/14.7$ & $15.3/16.0$ & $19.08 / 23.03$ & $40.10 / 37.16$ \\
+$\MCSP_3^{(3)}$ ($N=8$) & $126$ & $7$ & $11/14$ & $10.7/12.7$ & $15.3/15.9$ & $18.00 / 23.82$ & --- \\
+$\MCSP_4^{(0)}$ ($N=16$) & $10$ & $2$ & $7/7$ & $10.0/10.0$ & $9.6/9.6$ & $16.00 / 16.25$ & $5.20 / 2.80$ \\
+$\MCSP_4^{(1)}$ ($N=16$) & $58$ & $3$ & $31/31$ & $40.7/41.0$ & $47.7/47.7$ & $16.00 / 18.47$ & $11.00 / 3.01$ \\
+$\MCSP_4^{(2)}$ ($N=16$) & $314$ & $5$ & $95/95$ & $83.9/84.3$ & $155.9/155.9$ & $37.38 / 20.78$ & $25.97 / 4.47$ \\
+\bottomrule
+\end{tabular}}
+\end{table}

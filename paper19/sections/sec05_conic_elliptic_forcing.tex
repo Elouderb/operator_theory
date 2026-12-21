@@ -1,0 +1,147 @@
+\section{Five-Regime Relativistic--Trigonometric Conic \texorpdfstring{$\Ccal_q$}{Cq} and Elliptic-Relativistic Surface \texorpdfstring{$E_{u,q}$}{Euq}}
+\label{sec:conic-elliptic}
+
+Paper~18~\cite{louderback-paper18} discovered that on the Box--Cox $s = -2$ slice for $q \in (0, 1)$, the generator $\Phi_{-2,q}^{\mathrm{BC}}(x) = \int_1^x ((1-q) + qt^2)^{-1/2}\,dt$ produces a global 1D real algebraic Lie group $(\R, A_{-2,q}^{\mathrm{BC}}) \cong \SO^+(1,1)$ containing the Pell--NSW integer sub-semigroup $\{1, 7, 41, 239, \dots\}$ at $q = 1/2$. We now continue this relativistic slice seamlessly across ALL $q \in \R$ (and into $\Zp$), uncover its compact torsion orbits and $p$-adic Pell--NSW Pisano period laws, and deform $s = -2$ into the smooth genus-$1$ elliptic-relativistic Jacobi surface $E_{u,q}$.
+
+\subsection{The five-regime signed-\texorpdfstring{$q$}{q} conic \texorpdfstring{$\Ccal_q$}{Cq} and compact cyclotomic dichotomy}
+
+To eliminate sign-branch cuts on $R_x = \sqrt{(1-q) + qx^2}$ for $q < 0$ and $q > 1$, lift from $x$ to the affine conic with identity basepoint $P_{\mathrm{id}} := (1, 1)$:
+\begin{equation}
+\label{eq:conic-cq}
+\Ccal_q \;:\; r^2 - q x^2 = 1 - q.
+\end{equation}
+
+\begin{theorem}[Five-Regime Signed-$q$ Conic Unification, Compact Torsion, and Cyclotomic Dichotomy; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:five-regime-conic}
+For every $q \in \R \setminus \{1\}$, define the rational-quadratic binary law $\oplus_q$ and inverse $\ominus_q$ on $\Ccal_q$ by
+\begin{align}
+(x_1, r_1) \oplus_q (x_2, r_2) &:= \biggl(\frac{x_1 r_2 + x_2 r_1 - r_1 r_2 - q x_1 x_2}{1 - q}, \notag\\
+&\qquad\quad \frac{r_1 r_2 + q x_1 x_2 - q(x_1 r_2 + x_2 r_1)}{1 - q}\biggr), \label{eq:conic-mul}\\
+(x, r)^{\ominus_q} &:= \left(\frac{2r - (1+q)x}{1-q},\;\; \frac{(1+q)r - 2qx}{1-q}\right). \label{eq:conic-inv}
+\end{align}
+Then the following global group, torsion, and transcendence laws hold:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Universal Abelian conic group and five-regime phase diagram:} For every $q \neq 1$, $(\Ccal_q, \oplus_q)$ is a smooth 1D Abelian algebraic group with identity $(1,1)$ (\lean{conicMul_mem}, \lean{conicMul_comm}, \lean{conicMul_one_right}, \lean{conicMul_assoc}, \lean{conicMul_inv}). As $q$ sweeps across $(-\infty, +\infty)$, $\Ccal_q(\R)$ realizes a smooth five-regime Lie-group unification (Table~\ref{tab:five-regime-conic}): compact $\SO(2) \cong S^1$ ($q < 0$) $\leftrightarrow$ flat $\Ga$ ($q = 0$, $A_{-2,q}^{\mathrm{BC}}(a,b) = (a+b-1) + \frac{q}{2}(a-1)(b-1)(a+b) + O(q^2)$) $\leftrightarrow$ subluminal $\SO^+(1,1)$ ($0 < q < 1$) $\leftrightarrow$ null light cone $\Gm$ ($q = 1$, $\lim_{q\to 1^\pm} A_{-2,q}^{\mathrm{BC}}(a,b) = ab$ from both sides) $\leftrightarrow$ superluminal/tachyon $\arcosh$ $\SO^+(1,1)$ ($q > 1$).
+\item \emph{Compact $q < 0$ Chebyshev Strip-2 law and integer torsion:} For $q < 0$ and $P = (x, r) \in \Ccal_q(\R)$ with phase $\zeta_q(P) = \frac{r + i\sqrt{-q}\,x}{1 + i\sqrt{-q}} = e^{i\theta_q} \in S^1$, Strip~2 is exact rotation $x(M_{-2,q}^{\mathrm{BC}}(P, b)) = \cos(b\theta_q) + \frac{1}{\sqrt{-q}}\sin(b\theta_q)$. Compactness produces dense finite-order torsion orbits: at $q = -1$, $P = (0, \sqrt{2})$ generates an order-$8$ orbit whose even powers form the all-integer order-$4$ torsion group $\Ccal_{-1}[4] = \{(\pm 1, \pm 1)\} \subset \Z^2$ (\lean{conic_compact_order4_torsion}); at $q = -3$, $P = (0, 2)$ generates the all-integer order-$6$ Eisenstein torsion orbit $\Ccal_{-3}[6] = \{(1,1),(0,2),(-1,1),(-1,-1),(0,-2),(1,-1)\} \subset \Z^2$ (\lean{conic_eisenstein_order6_torsion}).
+\item \emph{Exact $q < 0$ Cyclotomic Gelfond--Schneider Dichotomy:} For every $q \in \Qbar_{<0}$, every $P \in \Ccal_q(\Qbar) \setminus \{(1,1)\}$ (including EVERY non-trivial finite-order torsion point!) with principal angle $\theta_q(P) \in (-\pi, \pi] \setminus \{0\}$, and every $b \in \Qbar$,
+\begin{equation}
+\label{eq:cyclotomic-gs}
+x\bigl(M_{-2,q}^{\mathrm{BC}}(P, b)\bigr) \in \Qbar \iff b \in \Q.
+\end{equation}
+Thus even torsion points force unconditional transcendence at every algebraic irrational $b$ (e.g.\ $x(M_{-2,-1}^{\mathrm{BC}}((-1,1), \sqrt{2})) = \cos(\frac{\pi\sqrt{2}}{2}) - \sin(\frac{\pi\sqrt{2}}{2}) = -1.40139306864629\ldots \in \Tbb$, certified to $135$ dps).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Setting $\chi_q(x, r) := (r + \sqrt{q}\,x)/(1 + \sqrt{q})$ (with $\sqrt{q} = i\sqrt{-q}$ for $q < 0$), multiplying $\chi_q(x_1,r_1)\chi_q(x_2,r_2)$ and rationalizing $(1+\sqrt{q})^2$ by $(1-\sqrt{q})/(1-q)$ produces~\eqref{eq:conic-mul} identically, proving~(1) and the limits as $q \to 0$ and $q \to 1^\pm$. For~(3), $Z := \zeta_q(P)^b$ satisfies the non-degenerate quadratic $(\sqrt{-q}-i)Z^2 - (2\sqrt{-q}\,x_b)Z + (\sqrt{-q}+i) = 0$ over $\Qbar(x_b)$, so $x_b \in \Qbar \iff Z \in \Qbar$. Since $P \neq (1,1)$ forces $\zeta_q(P) \in \Qbar \setminus \{0,1\}$, Gelfond--Schneider~\cite{gelfond1934,schneider1934} proves~\eqref{eq:cyclotomic-gs} even when $\zeta_q(P)$ is a root of unity.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Five-regime real Lie-group phase diagram of the conic $\Ccal_q : r^2 - qx^2 = 1 - q$ as $q$ sweeps across $(-\infty, +\infty)$.}
+\label{tab:five-regime-conic}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Regime & Real Conic $\Ccal_q(\R)$ & Lie Group & Generator $\Phi_{-2,q}^{\mathrm{BC}}(x)$ & Group Character / Limit \\
+\midrule
+$q < 0$ & Ellipse $r^2 + (-q)x^2 = 1-q$ & $\SO(2) \cong S^1$ & $\frac{1}{\sqrt{-q}}(\arcsin(\tilde{\kappa}x)-\arcsin\tilde{\kappa})$ & $\zeta_q = \frac{r+i\sqrt{-q}\,x}{1+i\sqrt{-q}} \in S^1$ \\
+$q = 0$ & Parallel lines $r = \pm 1$ & $\Ga \cong (\R, +)$ & $x - 1$ & $(a+b-1) + \frac{q}{2}(a-1)(b-1)(a+b) + O(q^2)$ \\
+$0 < q < 1$ & Hyperbola $r^2 - qx^2 = 1-q$ & $\SO^+(1,1)$ & $\frac{1}{\sqrt{q}}(\arsinh(\kappa x)-\arsinh\kappa)$ & $\lambda_q = \frac{r+\sqrt{q}\,x}{1+\sqrt{q}} \in \Rpos$ \\
+$q = 1$ & Null lines $r = \pm x$ & $\Gm \cong (\Rpos,\times)$ & $\ln x$ & $\lim_{q\to 1^\pm} A_{-2,q}^{\mathrm{BC}}(a,b) = ab$ \\
+$q > 1$ & Tachyon $qx^2 - r^2 = q-1$ & $\SO^+(1,1)$ & $\frac{1}{\sqrt{q}}(\arcosh(\tilde{\kappa}_t x)-\arcosh\tilde{\kappa}_t)$ & $\lambda_q = \frac{r+\sqrt{q}\,x}{1+\sqrt{q}} > 0$ ($x > 0$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{\texorpdfstring{$p$}{p}-Adic relativistic \texorpdfstring{$\Ccal_q(\Zp)$}{Cq(Zp)} structure, Pell--NSW Pisano periods, and \texorpdfstring{$7$}{7}-adic Mahler transcendence}
+
+\begin{theorem}[$p$-Adic Relativistic $\Ccal_q(\Zp)$, Pell--NSW Pisano Period Law, and $7$-Adic Transcendence; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:padic-pisano-mahler}
+For every prime $p$ and $q \in \Qp \setminus \{1\}$, the $p$-adic relativistic slice satisfies:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Split vs.\ inert $p$-adic torus classification:} For every odd prime $p \nmid q(1-q)$ ($q \in \Zp$), $\lambda_q$ maps $\Ccal_q(\Zp) \xrightarrow{\sim} \Zp^\times$ in the split case $(\frac{q}{p}) = +1$ (certified mod $7^{50}$ at $q = 1/2$) and onto the norm-$1$ torus $\ker(N : \Zp[\sqrt{q}]^\times \to \Zp^\times)$ in the inert case $(\frac{q}{p}) = -1$ (certified mod $5^{50}$ at $q = 1/2$).
+\item \emph{Exact Pell--NSW Pisano period law and Wall--Sun--Sun primes $p = 13, 31$:} Let $\pi_{\mathrm{NSW}}(n)$ be the minimal period modulo $n$ of the Pell--NSW integer sequence $a_0 = 1, a_1 = 7, a_{k+1} = 6a_k - a_{k-1}$ ($\lambda_{1/2}(a_k) = u_0^k$, $u_0 = (1+\sqrt{2})^2 = 3 + 2\sqrt{2}$). For every odd prime $p \ge 3$ with lift exponent $e_p := v_p(u_0^{\pi_{\mathrm{NSW}}(p)} - 1) \ge 1$,
+\begin{align}
+\pi_{\mathrm{NSW}}(p) &\;\Big|\; \begin{cases} (p-1)/2, & p \equiv \pm 1 \pmod 8, \\ p + 1 \;\text{with } v_2(\pi_{\mathrm{NSW}}(p)) = v_2(p+1), & p \equiv \pm 3 \pmod 8, \end{cases} \notag\\
+\pi_{\mathrm{NSW}}(p^m) &= \pi_{\mathrm{NSW}}(p)\cdot p^{\max(0, m - e_p)}, \label{eq:pisano-law}
+\end{align}
+while $\pi_{\mathrm{NSW}}(2) = 1$, $\pi_{\mathrm{NSW}}(4) = 2$, and $\pi_{\mathrm{NSW}}(2^m) = 2^{m-2}$ for all $m \ge 3$. Exhaustive certification across $p \le 31$ uncovers two Pell--NSW Wall--Sun--Sun primes $p = 13$ ($\pi(13) = \pi(169) = 14$, $e_{13} = 2$) and $p = 31$ ($\pi(31) = \pi(961) = 15$, $e_{31} = 2$).
+\item \emph{Unconditional $7$-adic Strip-2 Mahler transcendence:} For every prime $p \equiv \pm 1 \pmod 8$, $a_* := a_{\pi_{\mathrm{NSW}}(p)}$ satisfies $\lambda_{1/2}(a_*) \in 1 + p\Zp$, so $b \mapsto M_{-2,1/2}^{\mathrm{BC}}(a_*, b)$ extends analytically to $\Zp$ and is unconditionally transcendental for every $b \in (\Qbar \cap \Zp) \setminus \Q$ by Mahler~\cite{mahler1935} (certified mod $7^{40}$ at $a_3 = 239$: $M_{-2,1/2}^{\mathrm{BC}}(239, 2) = a_6 = 47321$, while $M_{-2,1/2}^{\mathrm{BC}}(239, 2\sqrt{2}) \equiv 9416 \pmod{7^6} \in \Q_7 \setminus \Qbar$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $a_k = \frac{(1+\sqrt{2})u_0^k + (1-\sqrt{2})u_0^{-k}}{2}$ has Wronskian $4\sqrt{2} \in \Zp[\sqrt{2}]^\times$ for all odd $p$, $\pi_{\mathrm{NSW}}(p^m) = \ord(u_0 \bmod p^m)$. For $p \equiv \pm 1 \pmod 8$, $u_0 = (1+\sqrt{2})^2 \in (\Fp^\times)^2$ has order dividing $(p-1)/2$; for $p \equiv \pm 3 \pmod 8$, Frobenius maps $1+\sqrt{2} \mapsto 1-\sqrt{2} = -(1+\sqrt{2})^{-1}$, forcing $u_0^{(p+1)/2} = -1$ and hence $v_2(\ord(u_0)) = v_2(p+1)$. Hensel lifting yields~\eqref{eq:pisano-law}, and Mahler~\cite{mahler1935} applied to $\exp_p(b\log_p(\lambda_{1/2}(a_*)))$ proves~(3).
+\end{proof}
+
+\subsection{The elliptic-relativistic Jacobi surface \texorpdfstring{$E_{u,q}$}{Euq}, exact CM loci, and W\"ustholz Strip-2 trichotomy}
+
+Turning on the quartic elliptic parameter $u \in \R$ deforms $\Phi_{-2,q}^{\mathrm{BC}}$ into the genus-$1$ elliptic integral
+\begin{equation}
+\label{eq:euq-integral}
+\Phi_{-2,u,q}(x) := \int_1^x \frac{dt}{\sqrt{\bigl((1-q) + qt^2\bigr)(1 + ut^2)}}, \qquad
+E_{u,q} : Y^2 = c_0 + c_2 X^2 + c_4 X^4,
+\end{equation}
+with $c_0 = 1-q$, $c_2 = q + u(1-q)$, $c_4 = qu$, and cross-ratio modulus $\rho := \frac{u(1-q)}{q}$.
+
+\begin{theorem}[Elliptic-Relativistic Jacobi Surface $E_{u,q}$: Invariants, Complete CM Atlas, and Algebraic Addition Law; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NUMERICAL}]
+\label{thm:elliptic-euq-invariants}
+The quartic elliptic family $E_{u,q}$ satisfies the following exact algebraic and modular laws:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact Weierstrass invariants and $j$-invariant:} With $\rho = u(1-q)/q$,
+\begin{align}
+g_2(u,q) &= \frac{q^2}{12}(1 + 14\rho + \rho^2), \qquad
+g_3(u,q) = -\frac{q^3}{216}(1+\rho)(1 - 34\rho + \rho^2), \label{eq:euq-g2g3}\\
+\Delta(u,q) &= \frac{q^6}{16}\rho(1-\rho)^4, \qquad
+j(E_{u,q}) = \frac{16\,(1 + 14\rho + \rho^2)^3}{\rho\,(1 - \rho)^4}, \label{eq:euq-j}
+\end{align}
+exhibiting the exact inversion symmetry $j(\rho^{-1}) = j(\rho)$ (\lean{j_Euq_inv_symm}). The degenerate loci $\Delta = 0$ are $\rho = 0$ ($u = 0$, exact relativistic $s = -2$), $\rho = 1$ (perfect-square $\arctan/\artanh$), and $\rho = \infty$ ($q = 0$).
+\item \emph{Complete exact CM locus atlas (Table~\ref{tab:euq-cm-loci}):} All seven classical CM loci solve $j(\rho) = j_{\mathrm{CM}}$ in closed form, machine-checked in Lean~4: lemniscatic $j = 1728$ at $\rho = -1$ (\lean{j_Euq_lemniscatic}) and $\rho = (3\pm 2\sqrt{2})^2$; equianharmonic $j = 0$ at $\rho = -(7 \pm 4\sqrt{3})$ (\lean{j_Euq_equianharmonic}); all-rational positive-definite CM $\Z[2i]$ with $j = 287496$ at $\rho = 2$ and $\rho = 1/2$ (\lean{j_Euq_rational_CM_two}, \lean{j_Euq_rational_CM_half}); Heegner $j = -3375$ at $\rho = -127 \pm 48\sqrt{7}$; and remarkably, $\Z[\sqrt{-2}]$ with $j = 8000$ at the EXACT Pell--NSW fundamental unit $\rho = 3 \pm 2\sqrt{2}$ (\lean{j_Euq_pell_unit_pos}, \lean{j_Euq_pell_unit_neg})!
+\item \emph{Algebraic Jacobi-quartic Strip-1 addition law:} With basepoint $O_0 = (0, \sqrt{c_0})$, the rational-quadratic Jacobi-quartic addition $(x_1, Y_1) \oplus_0 (x_2, Y_2) = (x_{12}, Y_{12})$ has
+\begin{align}
+x_{12} &= \frac{\sqrt{c_0}\,(x_1 Y_2 + x_2 Y_1)}{c_0 - c_4 x_1^2 x_2^2}, \notag\\
+A_{-2,u,q}(a, b) &= x\Bigl(\bigl((a, Y_a) \oplus_0 (b, Y_b)\bigr) \oplus_0 (-1, \sqrt{1+u})\Bigr), \label{eq:jacobi-addition}
+\end{align}
+which eliminates $\sqrt{1-q}$ identically, reduces verbatim to $A_{-2,q}^{\mathrm{BC}}(a,b)$ at $u = 0$, and satisfies $\Phi_{-2,u,q}(A_{-2,u,q}(a,b)) = \Phi_{-2,u,q}(a) + \Phi_{-2,u,q}(b)$ (certified to $8.6 \times 10^{-137}$ at $135$ dps).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Complete atlas of exact CM loci on the elliptic-relativistic Jacobi surface $E_{u,q}$ ($\rho = u(1-q)/q$), including the Pell--NSW unit hit $j = 8000$ and all-rational positive-definite $j = 287496$.}
+\label{tab:euq-cm-loci}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrll@{}}
+\toprule
+Endomorphism Ring $\End(E)$ & Exact $j$ & Exact $\rho$-Locus & Curve at $q = 1/2$ ($u = \rho$) \\
+\midrule
+Lemniscatic $\Z[i]$ ($D = -4$) & $1728$ & $\rho = -1$ & $Y^2 = \frac{1}{2}(1 - X^4)$ \\
+Lemniscatic $\Z[i]$ ($2$-isog.) & $1728$ & $\rho = 17 \pm 12\sqrt{2} = (3\pm 2\sqrt{2})^2$ & Pell--NSW unit squared \\
+Equianharmonic $\Z[\zeta_3]$ ($D = -3$) & $0$ & $\rho = -(7 \pm 4\sqrt{3}) = -(2\pm\sqrt{3})^2$ & Strictly real $u < 0$ \\
+$\Z[\sqrt{-2}]$ ($D = -8$) & $8000$ & $\rho = 3 \pm 2\sqrt{2} = (1\pm\sqrt{2})^2$ & Exact Pell--NSW unit $u_0$! \\
+Rational CM $\Z[2i]$ ($D = -16$) & $287496$ & $\rho = 2$ and $\rho = 1/2$ & $Y^2 = \frac{1}{2}(1+X^2)(1+2X^2)$ \\
+Heegner $D = -7$ & $-3375$ & $\rho = -127 \pm 48\sqrt{7}$ & Strictly real $u < 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Elliptic CM-vs.-Non-CM Strip-2 Trichotomy on $E_{u,q}$; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NUMERICAL}]
+\label{thm:elliptic-cm-trichotomy}
+Let $q, u \in \Qbar$ with $\Delta(u,q) \neq 0$, let $a \in \Qbar \setminus \{1\}$ have nonzero elliptic logarithm $v_a := \Phi_{-2,u,q}(a) \neq 0$ (whether $P_a \in E_{u,q}(\Qbar)$ is non-torsion OR non-trivial torsion!), and let $b \in \Qbar$. Define $M_{-2,u,q}(a,b) := \Phi_{-2,u,q}^{-1}(b\,\Phi_{-2,u,q}(a))$. Then
+\begin{equation}
+\label{eq:euq-strip2-trichotomy}
+M_{-2,u,q}(a, b) \in \Qbar \iff b \in \End(E_{u,q}) \otimes \Q = \begin{cases} \Q, & E_{u,q}\text{ non-CM}, \\ \Q(\sqrt{-D}), & E_{u,q}\text{ CM by }\Ocal_D. \end{cases}
+\end{equation}
+In particular, EVERY real algebraic irrational $b \in (\Qbar \cap \R) \setminus \Q$ forces $M_{-2,u,q}(a,b) \in \Tbb$ unconditionally (even on CM curves!), whereas exact CM multipliers are algebraic---explicitly certified on lemniscatic $E_{-1/2, 1/3}$ ($\rho = -1, j = 1728$) to residual $2.72 \times 10^{-136}$:
+\[
+M_{-2,-1/2,1/3}\!\left(\frac{1}{2}, i\right) = \frac{(-11 + 48\sqrt{21}) + (91 - 3\sqrt{21})i}{(107 + 6\sqrt{21})(1 + i)} \in \Q(i, \sqrt{21}) \subset \Qbar.
+\]
+\end{theorem}
+
+\begin{proof}
+If $b \in \End(E_{u,q})\otimes\Q$, multiplication by $b$ is a $\Qbar$-isogeny on $E_{u,q}$, so $M_{-2,u,q}(a,b) \in \Qbar$. Conversely, if $M_{-2,u,q}(a,b) \in \Qbar$ for $b \in \Qbar^\times$, then $(v_a, b v_a) \in \Lie(E_{u,q} \times E_{u,q})$ is a logarithm of an algebraic point lying in the $\Qbar$-hyperplane $b z_1 - z_2 = 0$. By W\"ustholz's Analytic Subgroup Theorem~\cite{wustholz1989} (equivalently Schneider~\cite{schneider1937}), $(v_a, b v_a) \in \Lie(H)$ for a connected proper $\Qbar$-algebraic subgroup $H \subsetneq E_{u,q} \times E_{u,q}$; since $v_a, b v_a \neq 0$, $H$ is the graph of an isogeny $\alpha \in \End(E_{u,q})\otimes\Q$, forcing $b = \alpha$.
+\end{proof}

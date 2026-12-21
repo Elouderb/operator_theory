@@ -1,0 +1,94 @@
+\section{Lean~4 Machine Verification and Complete Computational Verification Ledger}
+\label{sec:verification}
+
+Every algebraic, hyperfield, sensitivity, commuting-symmetry, $p$-adic Cauchy, $\Gm$-scaling, $\Fp$-splitting, Catalan-resonance, and Multi-Component $\Qp$-Projection core of Paper~21 has been independently machine-checked in Lean~4 inside \code{lean/Hyperops/Groups/Paper21OperatorSetAndTier15D.lean}, paired with $46/46$ passing deterministic verification check groups across five reproducible Python verification scripts.
+
+\subsection{Lean~4 formalization (\texorpdfstring{$85$}{85} public theorems, \texorpdfstring{$0$}{0} \texorpdfstring{\code{sorry}}{sorry})}
+
+\begin{theorem}[Paper~21 Lean~4 Machine-Verification Certificate; \ep{PROVED (computer-assisted)}]
+\label{thm:paper21-lean-certificate}
+The Lean~4 module \code{Paper21OperatorSetAndTier15D.lean} inside \code{lean/Hyperops/Groups/} compiles cleanly with zero \code{sorry}s, zero custom axioms, and zero warnings, certifying $85$ public theorems (plus $4$ helper lemmas) spanning all five research sections of Paper~21:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Section~1 of the Lean module ($32$ public theorems; Sections~\ref{sec:operator-first}--\ref{sec:minimal-complex}):} Exact field isomorphism $(\Q^2, +, \odot_{-1}) \xrightarrow{\sim} \Q(i)$, order-$4$ integer imaginary unit $I_{\mathrm{conic}}^2 = -P_{\mathrm{id}}$, multiplicativity of conic norm, $\Z[i]$ parity lattice, super-unit phase transition $q_* = \frac{e}{e-1}$ and $(2, 2)$ degeneracy-locus persistence, positive 3-term reparameterization and Universal Rational-Rank Field Collapse, pure Strip-1 $\{2^n\}$ intersection, Bring--Jerrard mod-$2, 3, 19$ $S_5$ certificates, Slice~2 M\"obius/coprimality, and Slice~3 Galois norm products.
+\item \emph{Section~2 of the Lean module ($21$ public theorems; Section~\ref{sec:hyperfields}):} Complete verification of all seven Krasner--Viro hyperfield axioms (H1)--(H7) for both the Krasner hyperfield $\Kbb$ and Viro's tropical hyperfield $\Thyp$ on \code{WithBot} $\R$, surjective homomorphism $\Thyp \twoheadrightarrow \Kbb$, exact Strip-1 sensitivity bounds $\Lambda_{1,q} \le 2$ and crossover $\Lambda_{1,q} > 1 \iff y > ab/e$, relativistic Lorentz bound $\Lambda_{-2,q}^{\mathrm{BC}} \in (1+q, 2]$, Paper~15 height-$h$ barrier decay $\frac{h+2}{2(h+1)} \downarrow \frac{1}{2}$, and the exact $W_2$ branch-tree fixed-point derivative $F'_{k_1,k_2} = -\frac{1}{u(1+t)}$.
+\item \emph{Section~3 of the Lean module ($14$ public theorems; Section~\ref{sec:wn-tier1}):} Exact transition determinants $\det(M_m) = (-1)^{m-1} R_m / (y E_1 \cdots E_{m-1})$ ($m = 1, 2, 3, 4$) and positivity on $\Rpos$, dual-basis verification at $m = 2$, exact algebraic commutators $[D, V_1] = 0$ ($m = 1, 2$) and $[D, V_2] = 0$ ($m = 2$) for arbitrary datum $c = D(g)/g$, sharp $n = 1$ integration $\frac{d}{dx}[x(W_1 - 1 + W_1^{-1})] = W_1$ and $\int_0^1 W_1 = \Om + e^\Om - 2$, and ultrametric $p$-adic $W_n$ Cauchy bounds, valuation separation, and convergence to $0$.
+\item \emph{Section~4 of the Lean module ($18$ public theorems; Section~\ref{sec:four-world-tier1}):} Strict five-step Four-World chain $2 < 3 < 4 < 5 < 6 \le 7$, exact $\Gm$-scaling moduli dimension $= 3$, Weierstrass and cross-ratio $\Gm$-invariance, complete homogeneous symmetric $h_4 \equiv 0 \pmod{7}$, local $\Fp$-splitting at $p \in \{5, 7, 11, 13\}$, good-reduction discriminants, Multi-Component $\Qp$-Projection splitting at $e \in \{2, 4\}$, exact $\Q_3(\sqrt{\pm 3})$ and cyclotomic $\Q_5(\zeta_5)$ ceilings and uniformizer norm, Catalan $C_4 = 14$ divisibility by $7$ and $2$, automatic $\Fbb_7$ $s^5$-collapse, and the exact $3{,}430$ candidate count.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:p21-lean-crossindex} provides the complete $85/85$ verbatim cross-index of every public theorem in \code{Paper21OperatorSetAndTier15D.lean}.
+
+\begin{table}[ht]
+\centering
+\caption{Complete $85/85$ verbatim Lean~4 theorem cross-index for \code{Paper21OperatorSetAndTier15D.lean}.}
+\label{tab:p21-lean-crossindex}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Paper~21 Result & Count & Verbatim Lean~4 Public Theorem Identifiers (\code{Paper21OperatorSetAndTier15D.lean}) \\
+\midrule
+\S\ref{sec:operator-first}: Thms.~\ref{thm:classical-op-first}, \ref{thm:six-slice-atlas} & 5 & \lean{bring\_jerrard\_mod2\_factor}, \lean{bring\_jerrard\_mod3\_irreducible\_witness}, \\
+\quad (Bring--Jerrard $S_5$, Slices~2--3) & & \lean{bring\_jerrard\_disc\_and\_mod19\_double\_root}, \lean{slice2\_mobius\_inv\_and\_coprime}, \lean{slice3\_galois\_norm\_product} \\
+\S\ref{sec:minimal-complex}: Thm.~\ref{thm:conic-Qi-iso} & 15 & \lean{odotC1\_comm}, \lean{odotC1\_assoc}, \lean{odotC1\_one\_right}, \lean{odotC1\_distrib\_left}, \lean{I\_conic\_sq}, \\
+\quad (Conic $\Ccal_{-1} \xrightarrow{\sim} \Q(i)$ & & \lean{zetaC1\_left\_inv}, \lean{zetaC1\_right\_inv}, \lean{zetaC1\_bijective}, \lean{zetaC1\_add}, \lean{zetaC1\_mul}, \\
+\quad \& $\Z[i]$ parity lattice) & & \lean{zetaC1\_id\_and\_I}, \lean{conicNorm\_mul}, \lean{odotC1\_inv\_right}, \lean{pyth\_generator\_norm\_and\_image}, \lean{parity\_lattice\_equiv\_Zi} \\
+\S\ref{sec:minimal-complex}: Thm.~\ref{thm:constA-complex-forcing} & 6 & \lean{qStar\_gt\_one}, \lean{yMaxSuper\_at\_qStar}, \lean{yMaxSuper\_pos\_on\_regimeI}, \\
+\quad (Super-unit $q_*$, $(2,2)\in\lociA$) & & \lean{yMaxSuper\_three\_halves\_pos}, \lean{yMaxSuper\_two\_neg}, \lean{degeneracy\_locus\_two\_two} \\
+\S\ref{sec:minimal-complex}: Thms.~\ref{thm:universal-rational-collapse}, \ref{thm:strip1-antichain} & 6 & \lean{reparam\_pos}, \lean{reparam\_prod\_and\_sum}, \lean{universal\_rational\_rank\_Phi\_collapse}, \\
+\quad (Rank collapse \& $\{2^n\}$ cap) & & \lean{collapse\_half\_in\_third\_witness}, \lean{collapse\_third\_in\_half\_witness}, \lean{strip1\_powers\_of\_two\_intersection} \\
+\midrule
+\S\ref{sec:hyperfields}: Thm.~\ref{thm:maslov-viro-deq} & 15 & \lean{krasner\_H1\_comm}, \lean{krasner\_H2\_assoc}, \lean{krasner\_H3\_zero}, \lean{krasner\_H4\_unique\_neg}, \\
+\quad (Krasner $\Kbb$ \& Viro $\Thyp$ & & \lean{krasner\_H5\_reversible}, \lean{krasner\_H6\_mul\_group}, \lean{krasner\_H7\_distrib}, \lean{trop\_H1\_comm}, \\
+\quad axioms (H1)--(H7) & & \lean{trop\_H2\_assoc}, \lean{trop\_H3\_zero}, \lean{trop\_H4\_unique\_neg}, \lean{trop\_H5\_reversible}, \\
+\quad \& $\Thyp \twoheadrightarrow \Kbb$) & & \lean{trop\_H6\_mul\_group}, \lean{trop\_H7\_distrib}, \lean{trop\_to\_krasner\_hom} \\
+\S\ref{sec:hyperfields}: Thms.~\ref{thm:wn-zn-branch-tree}, \ref{thm:sensitivity-laws}, \ref{thm:paper15-barrier-bridge} & 6 & \lean{LambdaStrip1\_bounds}, \lean{LambdaStrip1\_gt\_one\_iff}, \lean{LambdaRel\_bounds}, \\
+\quad (5D $\Lambda$, $\Thmax$, $W_2$ contraction) & & \lean{thetaMax\_height\_props}, \lean{thetaMax\_height1\_alg\_gt\_one}, \lean{W2\_branch\_contraction\_deriv} \\
+\midrule
+\S\ref{sec:wn-tier1}: Lem.~\ref{lem:commuting-symmetries} & 9 & \lean{symmMatrix1\_det}, \lean{symmMatrix2\_det}, \lean{symmMatrix3\_det}, \lean{symmMatrix4\_det}, \\
+\quad ($M_1..M_4$ dets, dual basis, & & \lean{symmMatrix\_det\_ne\_zero\_pos}, \lean{commutator\_DV1\_m1\_eq\_zero}, \lean{symm\_dual\_basis\_m2}, \\
+\quad $[D, V_j] = 0$) & & \lean{commutator\_DV1\_m2\_eq\_zero}, \lean{commutator\_DV2\_m2\_eq\_zero} \\
+\S\ref{sec:wn-tier1}: Thms.~\ref{thm:sharp-integration-dichotomy}, \ref{thm:padic-wn-transfer} & 5 & \lean{hasDerivAt\_integral\_W1}, \lean{definite\_integral\_W1\_at\_one}, \lean{padic\_Wn\_cauchy\_bound}, \\
+\quad ($\int W_1$, $p$-adic $W_n$ Cauchy) & & \lean{padic\_Wn\_val\_sep\_W1\_W2}, \lean{padic\_Wn\_cauchy\_tendsto\_zero} \\
+\midrule
+\S\ref{sec:four-world-tier1}: Prop.~\ref{prop:rank2-splitting-gm}, Thms.~\ref{thm:elliptic-p5-p11-sharp5}--\ref{thm:elliptic-p7-six-hit} & 8 & \lean{four\_world\_strict\_ceiling\_chain}, \lean{gm\_scaling\_moduli\_dimension}, \lean{gm\_scaling\_weierstrass\_invariance}, \\
+\quad (5-step chain, $\Gm$, $\Fp$-split) & & \lean{elliptic\_cross\_ratio\_gm\_invariant}, \lean{complete\_symm\_h4\_mod7\_vanish}, \lean{Fp\_splitting\_deg5\_p5\_p11\_p13}, \\
+& & \lean{Fp\_splitting\_deg7\_p7}, \lean{elliptic\_witness\_discriminants\_good} \\
+\S\ref{sec:four-world-tier1}: Thms.~\ref{thm:carlitz-deg3-q7-q8}, \ref{thm:multicomp-qp-projection} & 10 & \lean{multicomp\_split\_deg2}, \lean{multicomp\_split\_deg4}, \lean{Q3\_ramified\_m\_pos\_ceiling\_three}, \\
+\quad ($\Qp$-Projection \& Carlitz $C_4$) & & \lean{Q5\_cyclotomic\_m\_neg\_ceiling\_two}, \lean{Q5\_cyclotomic\_m\_pos\_ceiling\_three}, \lean{Q5\_cyclotomic\_uniformizer\_norm}, \\
+& & \lean{catalan4\_eq\_14}, \lean{catalan4\_resonance\_divisibility}, \lean{carlitz\_q7\_c5\_auto\_collapse}, \lean{carlitz\_F7\_candidate\_count} \\
+\midrule
+\textbf{Total Verified Public Theorems} & \textbf{85} & \textbf{85/85 verbatim match, 0 \code{sorry}, 0 custom axioms, 0 warnings} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Complete five-script Python verification ledger (\texorpdfstring{$46/46$}{46/46} check groups)}
+
+\begin{theorem}[Complete $46/46$ Computational Verification Certificate; \ep{PROVED (computer-assisted)}]
+\label{thm:paper21-python-certificate}
+All five verification scripts listed in Table~\ref{tab:p21-python-ledger} execute deterministically under a strict $4$-CPU-thread cap with exit code~$0$ and pass all $46/46$ check groups ($0$ failures).
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Complete $5$-script Python verification ledger for Paper~21 ($46/46$ check groups passed, $0$ failed, strict $4$-thread CPU cap).}
+\label{tab:p21-python-ledger}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+Sec. & Verification Script (\code{scratch/}) & Primary Certified Targets & Precision / Exact Algebra & Time & Checks \\
+\midrule
+\S\ref{sec:operator-first} & \code{verify\_operator\_first\_number\_systems\_5d.py} & Bring--Jerrard $S_5$, SC UFD, 6-Slice Atlas, $E_{8,3/4}$ $\psi_5$, $\gamma\in\Pexp$, 20 landmarks & SymPy + 135 dps ($\le 2.36\times 10^{-123}$) & $12.05\,\mathrm{s}$ & $8/8$ \\
+\S\ref{sec:minimal-complex} & \code{verify\_minimal\_complex\_and\_set\_forcing\_5d.py} & $\Ccal_{-1}\xrightarrow{\sim}\Q(i)$, $q_*$, $10\times 8$ matrix, 144 collapse pairs, Ax traces, 18 landmarks & SymPy + 135 dps ($\le 1.28\times 10^{-135}$) & $1.24\,\mathrm{s}$ & $7/7$ \\
+\S\ref{sec:hyperfields} & \code{verify\_indeterminance\_graded\_hyperfields\_5d.py} & 3-regime $a^b$, 10 $W_2$ + 5 $W_3$ branches, 343-triple $\Thyp$, \code{DeqBoxplus}, $\Lambda$, $\Mcal_{e^e},\Mcal_{W_2}$, 16 Atlas & SymPy + 140 dps ($\le 3.17\times 10^{-140}$) & $2.69\,\mathrm{s}$ & $15/15$ \\
+\S\ref{sec:wn-tier1} & \code{verify\_tier1\_wn\_superroot\_hierarchy\_deep\_5d.py} & $\det(M_{1..4})$, $[D,V_j]=0$, $\int W_1$, 5 definite integrals, $p$-adic $W_1..W_3$ & SymPy + 150 dps + mod $p^{52}$ & $11.17\,\mathrm{s}$ & $4/4$ \\
+\S\ref{sec:four-world-tier1} & \code{verify\_tier1\_four\_world\_ceilings\_deep\_5d.py} & $\Ehat(5\Z_5)$ mod $5^{45}$, $\Ehat(11\Z_{11})$ mod $11^{40}$, $\Ehat(\Q_7)$ 6-hit mod $7^{40}$, $\Fbb_7/\Fbb_8$ scans, $\Q_5(\zeta_5)$ & SymPy + mod $p^{40..45}$ + 82k $\Fq[T]$ & $51.74\,\mathrm{s}$ & $12/12$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Paper~21 Complete Computational Total (5 reproducible suites, 0 failures, exit code 0)}} & $78.89\,\mathrm{s}$ & $\mathbf{46/46}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}

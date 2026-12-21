@@ -1,0 +1,316 @@
+\section{Composed Recursive Integral--Function Transforms on \texorpdfstring{$\Mfive$}{M5}}
+\label{sec:composed}
+
+In this section we develop the analytic, dynamical, 5D-geometric, algebraic, and arithmetic theory of composed recursive integral--function transformations
+\begin{equation}
+\label{eq:comp-def}
+\Tcal_{\Phi,\Psi;c}[f](x) \;:=\; \Phi\!\left(c + \int_0^x \Psi\bigl(f(t)\bigr)\,dt\right), \qquad f_{n+1} := \Tcal_{\Phi,\Psi;c}[f_n],
+\end{equation}
+where $I, J \subset \R$ are open intervals, $\Phi : I \to J$ is a $C^1$-diffeomorphism, $\Psi : J \to \R$ is continuous, and $c \in I$.
+
+\subsection{Autonomous differential law and canonical towers}
+
+\begin{lemma}[Autonomous Differential and Quadrature Law; \ep{PROVED (unconditional)}]
+\label{lem:autonomous-quadrature}
+A continuous function $y : [0, R] \to J$ is a fixed point of $\Tcal_{\Phi,\Psi;c}$ if and only if $y \in C^1([0, R]; J)$ solves the autonomous initial-value problem
+\begin{equation}
+\label{eq:comp-ode}
+\bigl(\Phi^{-1}\bigr)'\bigl(y(x)\bigr)\,y'(x) \;=\; \Psi\bigl(y(x)\bigr), \qquad y(0) \;=\; y_0 \;:=\; \Phi(c).
+\end{equation}
+Whenever $\Psi(w) \neq 0$ along the trajectory, $y(x)$ is uniquely determined by the implicit quadrature
+\begin{equation}
+\label{eq:comp-quad}
+\int_{y_0}^{y(x)} \frac{(\Phi^{-1})'(w)}{\Psi(w)}\,dw \;=\; x.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $y = \Tcal_{\Phi,\Psi;c}[y]$, then $\Phi^{-1}(y(x)) = c + \int_0^x \Psi(y(t))\,dt$ is $C^1$ with $\Phi^{-1}(y(0)) = c$; differentiating yields~\eqref{eq:comp-ode}, and separating variables yields~\eqref{eq:comp-quad}. Conversely, integrating~\eqref{eq:comp-ode} from $0$ to $x$ and applying $\Phi$ recovers $y = \Tcal_{\Phi,\Psi;c}[y]$.
+\end{proof}
+
+We first classify the exponential-integral tower $\Tcal_{\exp;c}[f](x) := \exp(c + \int_0^x f(t)\,dt)$ ($c \in \R$). Its exact fixed point and ODE are machine-checked in Lean~4 by \lean{y\_exp\_zero}, \lean{y\_exp\_pos}, \lean{hasDerivAt\_y\_exp}, and \lean{hasDerivAt\_log\_y\_exp}.
+
+\begin{theorem}[Exponential--Integral Tower: Exact Blowup, Sharp Contraction, Bell EGF, and Seed-Triggered Premature Blowup; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{NUMERICAL}]
+\label{thm:exp-integral-tower}
+Fix $c \in \R$ and consider $\Tcal_{\exp;c}[f](x) := \exp(c + \int_0^x f(t)\,dt)$. Then the following four structural laws hold:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact unique fixed point and finite-time blowup \ep{PROVED (unconditional)}:} The unique fixed point of $\Tcal_{\exp;c}$ is
+\begin{equation}
+\label{eq:yexp-exact}
+y_{\exp;c}(x) \;=\; \frac{1}{e^{-c} - x} \;=\; \frac{e^c}{1 - e^c x}, \qquad x \in [0, x_*), \qquad x_* := e^{-c},
+\end{equation}
+which has a simple pole at $x_* = e^{-c}$. For every $x \ge e^{-c}$, the iterates from $f_0 \equiv 0$ satisfy $\lim_{n\to\infty} f_n(x) = +\infty$.
+\item \emph{Sharp unweighted contraction ($\rho < e^{-c-1}$) vs.\ Bielecki cone contraction ($\rho < e^{-c}$) \ep{PROVED (unconditional)}:} A closed ball $B_M := \{f \in C([0,\rho]) : 0 \le f \le M\}$ is $\Tcal_{\exp;c}$-invariant iff $e^{c+\rho M} \le M$, which is solvable iff $\rho \le e^{-c-1}$. For every $\rho \in (0, e^{-c-1})$, the minimal invariant radius $M_-(\rho) := -\frac{1}{\rho}W_0(-\rho e^c) \in (e^c, e^{c+1})$ makes $\Tcal_{\exp;c} : B_{M_-(\rho)} \to B_{M_-(\rho)}$ an unweighted $\|\cdot\|_\infty$-Banach contraction with sharp constant
+\begin{equation}
+\label{eq:Linf-sharp}
+L_\infty(\rho) \;=\; \rho M_-(\rho) \;=\; -W_0(-\rho e^c) \;\in\; (0,1).
+\end{equation}
+For every $\rho \in (0, e^{-c})$, the pointwise-dominated cone $\Kcal_\rho := \{f \in C([0,\rho]) : 0 \le f(x) \le y_{\exp;c}(x)\}$ is closed, convex, and $\Tcal_{\exp;c}$-invariant, and is a strict Banach contraction (constant $M_\rho/\lambda < 1$) in the Bielecki norm $\|f\|_\lambda := \sup_{x\in[0,\rho]} e^{-\lambda x}|f(x)|$ for every $\lambda > M_\rho := (e^{-c}-\rho)^{-1}$.
+\item \emph{Exact super-exponential factorial bound and Bell-number EGF \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}:} Starting from $f_0 \equiv 0$, each iterate $f_n = \Tcal_{\exp;c}^{\circ n}[0]$ is entire and satisfies $0 = f_0 \le f_1 \le \cdots \le y_{\exp;c}$ on $[0, e^{-c})$ with exact pointwise factorial error bound
+\begin{equation}
+\label{eq:exp-fact-bound}
+0 \;\le\; y_{\exp;c}(x) - f_n(x) \;\le\; \frac{1}{e^{-c}-x}\,\frac{(-\ln(1 - e^c x))^n}{n!} \qquad (\forall x \in [0, e^{-c}),\ \forall n \ge 0),
+\end{equation}
+which is asymptotically exact at $x = 0$: $y_{\exp;c}(x) - f_n(x) = e^{(n+1)c}\frac{x^n}{n!} + O(x^{n+1})$ for $f_0 \equiv 0$, and $(e^c - 1)e^{nc}\frac{x^n}{n!} + O(x^{n+1})$ for $f_0 \equiv 1$ ($c \neq 0$). At $c = 0$, $f_1(x) = 1$, $f_2(x) = e^x$, and $f_3(x) = e^{e^x - 1} = \sum_{k=0}^\infty B_k \frac{x^k}{k!}$ is the exact exponential generating function of the Bell numbers $1,1,2,5,15,52,203,\dots$.
+\item \emph{Seed-triggered premature blowup obstruction \ep{PROVED (unconditional)} + \ep{NULL}:} For every $x_0 \in (0, e^{-c})$ strictly before the pole $x_* = e^{-c}$, there exists an explicit threshold $M_*(x_0, c)$ such that starting from $f_0 \equiv M \ge M_*(x_0, c)$ produces super-exponential divergence $f_n(x_0) \to +\infty$ despite $y_{\exp;c}(x_0) < \infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By Lemma~\ref{lem:autonomous-quadrature}, $y'/y = y \implies y' = y^2$ with $y(0) = e^c$, yielding~\eqref{eq:yexp-exact}. Monotonicity in $x$ forces $f_n(x) \ge f_n(x') \to (e^{-c}-x')^{-1}$ for every $x' < e^{-c} \le x$, so $f_n(x) \to +\infty$.
+(2) Maximizing $(\ln M - c)/M$ gives $M = e^{c+1}$ and $\rho_{\max} = e^{-c-1}$; for $\rho < e^{-c-1}$, $M_-(\rho) = -\frac{1}{\rho}W_0(-\rho e^c)$ solves $e^{c+\rho M_-} = M_-$, and the Mean Value Theorem gives $\|\Tcal[f]-\Tcal[g]\|_\infty \le \rho M_- \|f-g\|_\infty = -W_0(-\rho e^c)\|f-g\|_\infty$. On $\Kcal_\rho$ ($\rho < e^{-c}$), $c + \int_0^x f \le c + \int_0^x \frac{dt}{e^{-c}-t} = \ln y_{\exp;c}(x)$ proves invariance, and MVT yields $|\Tcal[f](x) - \Tcal[g](x)| \le M_\rho\int_0^x e^{\lambda t}\,dt\,\|f-g\|_\lambda \le (M_\rho/\lambda)e^{\lambda x}\|f-g\|_\lambda$.
+(3) Put $E_n(x) := y_{\exp;c}(x) - f_n(x) \ge 0$ and $L(x) := \int_0^x y_{\exp;c}(t)\,dt = -\ln(1-e^c x)$. Since $1 - e^{-u} \le u$ for $u \ge 0$, $E_n(x) = y_{\exp;c}(x)(1 - \exp(-\int_0^x E_{n-1})) \le y_{\exp;c}(x)\int_0^x E_{n-1}$, and induction on $dL = y_{\exp;c}(t)\,dt$ gives~\eqref{eq:exp-fact-bound}; expanding $1 - e^{-u} = u + O(u^2)$ gives the leading $x^n/n!$ discrepancy.
+(4) Fix $x_0 \in (0, e^{-c})$ and set $a_0 := x_0/2$, $\varepsilon_n := \frac{x_0}{4}2^{-n}$, $a_{n+1} := a_n + \varepsilon_n < x_0$. Choose $M > 0$ so that $u_0 := \varepsilon_0 M \ge \max(10, 2|c|+4)$ and $e^{c+u_0} \ge 4M$. If $f_n \ge K_n$ on $[a_n, x_0]$ with $u_n := \varepsilon_n K_n \ge u_0$, then on $[a_{n+1}, x_0]$ we get $f_{n+1}(x) \ge \exp(c + u_n) =: K_{n+1} > 4K_n$ and $u_{n+1} = \frac{1}{2}\varepsilon_n K_{n+1} \ge 2u_n$, closing the induction and forcing $f_n(x_0) \ge 4^n M \to +\infty$.
+\end{proof}
+
+Next we treat the logarithmic-integral tower $\Tcal_{\log;c}[f](x) := \ln(c + \int_0^x f(t)\,dt)$ ($c > 1$) and its decay counterpart $\Tcal_{\log;c}^{(-)}[f](x) := -\ln(c + \int_0^x f(t)\,dt)$ ($c \in (0,1)$).
+
+\begin{theorem}[Logarithmic--Integral Tower ($\Ei$, $\gamma$, $\muR$) and Decay-Log Gompertz $\dGomp$ Bridge; \ep{PROVED (unconditional)} + \ep{NUMERICAL}]
+\label{thm:log-integral-tower}
+The logarithmic towers $\Tcal_{\log;c}$ ($c > 1$) and $\Tcal_{\log;e^{-1}}^{(-)}$ obey the following exact global laws:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact global $\Ei$-solution and sub-algebraic growth \ep{PROVED (unconditional)}:} For every $c > 1$, the unique fixed point of $\Tcal_{\log;c}$ solves $y' = y e^{-y}$, $y(0) = \ln c > 0$, with exact implicit form
+\begin{equation}
+\label{eq:ylog-ei}
+\Ei\bigl(y_{\log;c}(x)\bigr) \;=\; \Ei(\ln c) + x \quad\Longleftrightarrow\quad y_{\log;c}(x) \;=\; \Ei^{-1}\!\bigl(\Ei(\ln c) + x\bigr).
+\end{equation}
+Hence $y_{\log;c}$ is globally real-analytic and strictly positive on all of $\R$ with zero blowup, strictly concave for $y > 1$, and obeys the exact asymptotic expansion
+\begin{equation}
+\label{eq:ylog-asymp}
+y_{\log;c}(x) \;=\; \ln x + \ln\ln x + \frac{\ln\ln x - 1}{\ln x} + O\!\left(\frac{(\ln\ln x)^2}{(\ln x)^2}\right) \quad (x \to +\infty),
+\end{equation}
+while $y_{\log;c}(x) \sim e^{-\gamma + \Ei(\ln c) + x}$ as $x \to -\infty$.
+\item \emph{Global unweighted contraction ($c \ge e$) and global factorial error bound \ep{PROVED (unconditional)}:} On $\Ccal_+ := \{f \in C([0,R]) : f \ge \ln c\}$,
+\[
+\bigl|\Tcal_{\log;c}[f](x) - \Tcal_{\log;c}[g](x)\bigr| \;\le\; \frac{1}{c + x\ln c}\int_0^x |f - g| \;\le\; \frac{R}{c + R\ln c}\|f - g\|_\infty.
+\]
+Thus for $c \ge e$, $\Tcal_{\log;c}$ is an unweighted $\|\cdot\|_\infty$-contraction on every compact $[0, R]$ (and on $C_b([0,\infty)) \cap \{f \ge \ln c\}$ when $c > e$). For every $c > 1$, every $x \ge 0$, and every seed $f_0 \ge \ln c$,
+\begin{equation}
+\label{eq:log-fact-bound}
+\bigl|f_n(x) - y_{\log;c}(x)\bigr| \;\le\; \|f_0 - y_{\log;c}\|_{L^\infty[0,x]}\,\frac{h_c(x)^n}{n!}, \qquad h_c(x) := \frac{1}{\ln c}\ln\!\left(1 + \frac{x\ln c}{c}\right).
+\end{equation}
+\item \emph{Exact bridges to $\gamma$, Ramanujan--Soldner $\muR$, and Gompertz $\dGomp = e E_1(1)$ \ep{PROVED (unconditional)} + \ep{NUMERICAL}:} At $c = e$,
+\begin{align*}
+\gamma &\;=\; \Ei\bigl(y_{\log;e}(x)\bigr) - x - \sum_{k=1}^\infty \frac{1}{k\cdot k!} \qquad (\forall x \in \R), \\
+y_{\log;e}\bigl(-\Ei(1)\bigr) &\;=\; \ln\muR \qquad (\li(\muR) = 0).
+\end{align*}
+For the decay logarithmic tower $z(x) = -\ln(e^{-1} + \int_0^x z(t)\,dt)$, $E_1(z(x)) = E_1(1) + x$ exists globally on $(-E_1(1), +\infty)$, decreases strictly to $0^+$, and satisfies
+\begin{equation}
+\label{eq:gompertz-decay}
+\begin{aligned}
+x_{\mathrm{blow}} &\;=\; -E_1(1) \;=\; -\frac{\dGomp}{e}, \qquad \int_0^\infty z(x)\,dx \;=\; 1 - e^{-1}, \\
+\int_{-E_1(1)}^\infty \frac{z(x)}{1+z(x)}\,dx &\;=\; \dGomp.
+\end{aligned}
+\end{equation}
+(Verified in Check~\code{1.2} at $145$ dps: \code{err\_gamma = 7.01e-146}, \code{err\_gomp\_seg = 0.0}.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Lemma~\ref{lem:autonomous-quadrature} gives $e^y y' = y \implies \int_{\ln c}^y \frac{e^w}{w}\,dw = x$, yielding~\eqref{eq:ylog-ei} since $\Ei : (0,\infty) \xrightarrow{\sim} \R$ is a $C^\omega$-diffeomorphism. Inverting $\Ei(u) = \frac{e^u}{u}(1 + u^{-1} + O(u^{-2}))$ as $u \to +\infty$ and $\Ei(u) = \ln u + \gamma + O(u)$ as $u \to 0^+$ yields~\eqref{eq:ylog-asymp}.
+(2) For $f, g \ge \ln c$, $c + \int_0^x f \ge c + x\ln c$, so MVT on $\ln$ yields the contraction bound and induction on $h_c'(t) = (c + t\ln c)^{-1}$ yields~\eqref{eq:log-fact-bound}.
+(3) The $\gamma$ and $\muR$ identities follow from $\Ei(1) = \gamma + \sum_{k\ge 1} \frac{1}{k\cdot k!}$ and $\li(e^u) = \Ei(u)$. For the decay tower, $-e^{-z} z' = z$ integrates to $E_1(z(x)) = E_1(1) + x$, giving $x_{\mathrm{blow}} = -E_1(1)$ and $\int_0^\infty z = 1 - e^{-1}$; substituting $dx = -\frac{e^{-z}}{z}\,dz$ yields $\int_{-E_1(1)}^\infty \frac{z}{1+z}\,dx = \int_0^\infty \frac{e^{-w}}{1+w}\,dw = e E_1(1) = \dGomp$.
+\end{proof}
+
+Now consider the power/radical tower $\Tcal_{\alpha,\beta;c}[f](x) := (c + \int_0^x f(t)^\alpha\,dt)^\beta$ ($c, \alpha, \beta > 0$). All three regimes and the linear square-root case are machine-checked in Lean~4 by \lean{y\_pow\_crit\_zero}, \lean{hasDerivAt\_y\_pow\_crit}, \lean{hasDerivAt\_y\_pow\_crit\_rpow}, \lean{y\_pow\_sub\_zero}, \lean{hasDerivAt\_y\_pow\_sub\_ode}, \lean{y\_pow\_sup\_zero}, \lean{hasDerivAt\_y\_pow\_sup\_ode}, and \lean{y\_pow\_sqrt\_linear}.
+
+\begin{theorem}[Power/Radical $(\alpha,\beta)$ Three-Regime Trichotomy; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:power-radical-trichotomy}
+Under the bijection $v(x) := f(x)^\alpha$, $\Tcal_{\alpha,\beta;c}$ is exact-conjugate to $\widehat{\Tcal}_{\gamma;c}[v](x) := (c + \int_0^x v(t)\,dt)^\gamma$ with universal exponent product $\gamma := \alpha\beta > 0$. The unique fixed point $y_{\alpha,\beta;c}$ obeys the sharp three-regime trichotomy:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Supercritical blowup ($\alpha\beta > 1$):} $y_{\alpha,\beta;c}(x) = (c^{1-\alpha\beta} - (\alpha\beta - 1)x)^{-\beta/(\alpha\beta - 1)}$ blows up at $x_* = c^{1-\alpha\beta}/(\alpha\beta - 1)$, with Bielecki contraction on $\Kcal_\rho = \{0 \le f \le y\}$ for all $\rho < x_*$.
+\item \emph{Critical exponential ($\alpha\beta = 1$):} $y_{\alpha,\beta;c}(x) = c^{1/\alpha} e^{x/\alpha} = c^\beta e^{\beta x}$ is globally entire on $\R$, and $f_n^{[0]}(x) = (c\sum_{k=0}^{n-1} x^k/k!)^{1/\alpha}$ converges globally for every $f_0 \ge 0$.
+\item \emph{Subcritical global algebraic ($0 < \alpha\beta < 1$):} $y_{\alpha,\beta;c}(x) = (c^{1-\alpha\beta} + (1-\alpha\beta)x)^{\beta/(1-\alpha\beta)}$ exists globally on $(-c^{1-\alpha\beta}/(1-\alpha\beta), \infty)$ with global factorial bound $|v_n - v_*| \le \|v_0 - v_*\|_\infty (\gamma c^{\gamma-1}x)^n/n!$ for every seed $f_0 \ge 0$. In particular, the square-root tower $(\alpha,\beta) = (1,\frac{1}{2})$ has exact linear fixed point $y_{1,1/2;c}(x) = \sqrt{c} + x/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Raising $\Tcal_{\alpha,\beta;c}[f]$ to the power $\alpha$ gives $v_{n+1}(x) = (c + \int_0^x v_n)^\gamma$. By Lemma~\ref{lem:autonomous-quadrature}, $v_*^{1/\gamma - 2} v_*' = \gamma$, integrating to the three regimes according to $\sgn(1 - \gamma)$. When $\gamma = 1$, $\widehat{\Tcal}_{1;c}$ is linear Volterra; when $0 < \gamma < 1$, $0 < (z^\gamma)' \le \gamma c^{\gamma-1}$ on $z \ge c$ yields global factorial convergence; when $\gamma > 1$, $\widehat{\Tcal}_{\gamma;c}$ preserves $\{0 \le v \le v_*\}$ on $[0,\rho]$ ($\rho < x_*$) with Lipschitz constant bounded by $\gamma v_*(\rho)^{1-1/\gamma}$, yielding Bielecki contraction.
+\end{proof}
+
+\subsection{Alternating 2-step towers and lemniscate / golden-modulus blowup}
+
+Composing two distinct canonical towers yields alternating $2$-step operators with exact first integrals and double-factorial $(2n)!$ convergence. Their conserved Hamiltonians and entire Exp--Log solution are machine-checked in Lean~4 by \lean{hasDerivAt\_exp\_log\_first\_integral}, \lean{exp\_log\_entire\_solution}, \lean{hasDerivAt\_sin\_cos\_hamiltonian}, and \lean{hasDerivAt\_sinh\_cosh\_hamiltonian}.
+
+\begin{theorem}[Alternating 2-Step Towers: Blowup Taming, Elliptic Oscillations, and Lemniscate $\varpi/2$ Blowup; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NUMERICAL}]
+\label{thm:alternating-2step}
+The three canonical alternating $2$-step towers satisfy the following exact integrable laws:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Alternating Exp--Log tower $\Acal_{\exp,\log;c_1,c_2}[y](x) := \exp(c_1 + \int_0^x \ln(c_2 + \int_0^t y(s)\,ds)\,dt)$ ($c_2 > 0$):} Setting $z := \ln(c_2 + \int_0^x y)$ gives the autonomous system $y' = yz$, $z' = y e^{-z}$ with exact conserved first integral
+\begin{equation}
+\label{eq:explog-first-int}
+y(x) - \bigl(z(x) - 1\bigr)e^{z(x)} \;\equiv\; K_0 := e^{c_1} - c_2(\ln c_2 - 1), \qquad \int_{\ln c_2}^{z(x)} \frac{dw}{K_0 e^{-w} + w - 1} = x.
+\end{equation}
+Alternating with $\Tcal_{\log}$ completely tames the finite-time blowup of $\Tcal_{\exp}$: $(y, z)$ exists globally on $[0,\infty)$ for all $(c_1,c_2) \in \R\times\Rpos$ with double-exponential growth and double-factorial convergence $|f_n - y| \le \|f_0 - y\|_\infty (y(R)/c_2)^n x^{2n}/(2n)!$ on $\Kcal_R$. On the exact curve $K_0 = 0$, $z(x) = 1 + (\ln c_2 - 1)e^x$ and $y(x) = (\ln c_2 - 1)\exp(x + 1 + (\ln c_2 - 1)e^x)$ (giving the entire solution $y(x) = e^{x+1+e^x}$ at $c_1 = 2, c_2 = e^2$).
+\item \emph{Alternating Sin--Cos tower $\Acal_{\sin,\cos;c_1,c_2}[y](x) := \sin(c_1 + \int_0^x \cos(c_2 + \int_0^t y(s)\,ds)\,dt)$:} Setting $u := c_1 + \int_0^x \cos v$, $v := c_2 + \int_0^x \sin u$ ($y = \sin u$, $z = \cos v$) yields the globally bounded canonical Hamiltonian system $u' = \cos v$, $v' = \sin u$ with conserved energy $H_{\mathrm{trig}}(u,v) := \cos u + \sin v \equiv H_0 := \cos c_1 + \sin c_2$ and elliptic modulus $m(H_0) = 1 - H_0^2/4$. For every seed $f_0 \in C([0,R])$ and every $R > 0$, $|f_n(x) - y(x)| \le \|f_0 - y\|_{L^\infty[0,x]} x^{2n}/(2n)!$. At the separatrix $H_0 = 0$ ($c_1 = \pi/2, c_2 = 0$), $y(x) = z(x) = \sech x$. At the origin $c_1 = c_2 = 0$ ($H_0 = 1, m = 3/4$),
+\begin{equation}
+\label{eq:sincos-origin}
+y(x) \;=\; \frac{2\,\sn(x\mid \tfrac{3}{4})\,\dn(x\mid \tfrac{3}{4})}{2 - \sn^2(x\mid \tfrac{3}{4})}, \qquad z(x) \;=\; \frac{2\,\cn(x\mid \tfrac{3}{4})}{2 - \sn^2(x\mid \tfrac{3}{4})}, \qquad T = 4K(\tfrac{3}{4}),
+\end{equation}
+with nearest complex poles at $z_* = \pm F(\arcsin\sqrt{2/3} \mid \tfrac{3}{4}) \pm i K(\tfrac{1}{4})$.
+\item \emph{Alternating Sinh--Cosh tower $\Acal_{\sinh,\cosh;c_1,c_2}[y](x) := \sinh(c_1 + \int_0^x \cosh(c_2 + \int_0^t y(s)\,ds)\,dt)$:} Setting $u := c_1 + \int_0^x \cosh v$, $v := c_2 + \int_0^x \sinh u$ ($y = \sinh u$, $z = \cosh v$) yields the Hamiltonian system $u' = \cosh v$, $v' = \sinh u$ with conserved energy $H_{\mathrm{hyp}}(u,v) := \cosh u - \sinh v \equiv H_0 := \cosh c_1 - \sinh c_2$, forcing universal finite-time blowup $x_*(c_1,c_2) < \infty$. At $H_0 = 0$ ($c_1 = 0, c_2 = \arsinh 1$), $(w')^2 = w^4 - 1$ ($w = \sinh v$) yields exact lemniscate blowup at half the lemniscate constant $\varpi/2$:
+\begin{equation}
+\label{eq:sinhcosh-lemn}
+\begin{aligned}
+y(x) &\;=\; \scjac\!\bigl(\sqrt{2}\,x \mid \tfrac{1}{2}\bigr), \qquad z(x) \;=\; \sqrt{2}\,\dcjac\!\bigl(\sqrt{2}\,x \mid \tfrac{1}{2}\bigr), \\
+x_* &\;=\; \frac{K(1/2)}{\sqrt{2}} \;=\; \frac{\Gamma(1/4)^2}{4\sqrt{2\pi}} \;=\; \frac{\varpi}{2}.
+\end{aligned}
+\end{equation}
+At the origin $c_1 = c_2 = 0$ ($H_0 = 1$), $(w')^2 = w(w+2)(1+w^2)$ yields the golden-ratio elliptic modulus $m_* = \frac{5+\sqrt{5}}{10}$,
+\begin{equation}
+\label{eq:sinhcosh-golden}
+w(x) \;=\; \frac{2\bigl(1 - \cn(5^{1/4}x \mid m_*)\bigr)}{(\sqrt{5}-1) + (\sqrt{5}+1)\cn(5^{1/4}x \mid m_*)}, \qquad y(x) \;=\; \sqrt{w(w+2)},
+\end{equation}
+blowing up at $x_*(0,0) = 5^{-1/4} F\bigl(\arccos\frac{1-\sqrt{5}}{1+\sqrt{5}} \;\big|\; m_*\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Differentiating $y, z$ gives $y' = yz$, $z' = y e^{-z}$, and $\frac{d}{dx}(y - (z-1)e^z) \equiv 0$. Since $z' = z - 1 + K_0 e^{-z} \le z + |K_0|e^{-z_0}$ on $z \ge z_0$, Gronwall excludes finite-time blowup; $K_0 = 0$ integrates directly to $z = 1 + (\ln c_2 - 1)e^x$. Iterating the double integral bound gives the $(2n)!$ estimate.
+(2) Differentiating gives $u' = \cos v = \partial_v H_{\mathrm{trig}}$, $v' = \sin u = -\partial_u H_{\mathrm{trig}}$, and $w = \sin v$ obeys $(w')^2 = (1-w^2)(1-(H_0-w)^2)$ with cross-ratio $m(H_0) = 1 - H_0^2/4$. At $H_0 = 0$, $w = \tanh x$ gives $y = z = \sech x$. At $H_0 = 1$, $w = s/(2-s)$ with $s = \sn^2(x\mid 3/4)$ verifies $(w')^2 = w(1-w)(1+w)(2-w)$ identically, yielding~\eqref{eq:sincos-origin}. Since $|\sin'|, |\cos'| \le 1$, double integration yields the global $x^{2n}/(2n)!$ bound for every $f_0$.
+(3) Differentiating gives $u' = \cosh v$, $v' = \sinh u$, and $\frac{d}{dx}(\cosh u - \sinh v) \equiv 0$. At $H_0 = 0$, $w = \ncjac(\sqrt{2}x\mid 1/2)$ solves $(w')^2 = w^4 - 1$ with first pole at $\sqrt{2}x_* = K(1/2)$, proving~\eqref{eq:sinhcosh-lemn}. At $H_0 = 1$, Byrd--Friedman reduction of $w(w+2)(w^2+1)$ ($a=0, b=-2, A=1, B=\sqrt{5}$) yields $g = 5^{1/4}$ and $m_* = \frac{(A+B)^2-(a-b)^2}{4AB} = \frac{5+\sqrt{5}}{10}$, proving~\eqref{eq:sinhcosh-golden}.
+\end{proof}
+
+\subsection{5D Master Space conjugated vs.\ unconjugated recursive transforms}
+
+Let $\Phisuq : I \xrightarrow{\sim} J$ be a smooth strictly increasing generator on $\Mfive$ inducing Strip-1 addition $\Asuq(a,b) = \Phisuq^{-1}(\Phisuq(a) + \Phisuq(b))$, neutral element $e_{s,u,q} := \Phisuq^{-1}(0)$ (when $0 \in J$), and Strip-2 scaling $\Msuq(a,b) = \Phisuq^{-1}(b\Phisuq(a))$. Define the \emph{conjugated} and \emph{unconjugated} 5D recursive integral operators
+\begin{equation}
+\label{eq:5d-conj-unconj}
+\begin{aligned}
+\Tsuq[f](x) &\;:=\; \Phisuq^{-1}\!\left(c + \int_0^x \Phisuq(f(t))\,dt\right), \\
+\Tsuqtilde[f](x) &\;:=\; \Phisuq^{-1}\!\left(c + \int_0^x f(t)\,dt\right).
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[5D Conjugated Linearization and Strip-2 Generation Law; \ep{PROVED (unconditional)} + \ep{NUMERICAL}]
+\label{thm:5d-conjugated-strip2}
+Let $\Phi := \Phisuq : I \xrightarrow{\sim} J$ be any 5D Master Space generator, $c \in J$, and $a := \Phi^{-1}(c) \in I$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact linearization:} Under $g = \Phi\circ f$, $\Tsuq = \Phi^{-1}\circ \Vcal_c \circ \Phi$ where $\Vcal_c[g](x) := c + \int_0^x g(t)\,dt$ is linear Volterra integration, so for every $n \ge 1$ and $f_0 \in C([0,R]; I)$,
+\[
+\Tsuq^{\circ n}[f_0](x) \;=\; \Phisuq^{-1}\!\left(c\sum_{k=0}^{n-1}\frac{x^k}{k!} + \int_0^x \frac{(x-t)^{n-1}}{(n-1)!}\,\Phisuq(f_0(t))\,dt\right).
+\]
+\item \emph{Recursive-integral realization of Strip-2 scaling $\Msuq(a, e^x)$:} On every compact $[0,R]$ with $c e^x \in J$, $\Tsuq$ is a global Banach contraction in the $\Phi$-Bielecki metric $d_{\Phi,\lambda}(f,h) := \sup_{[0,R]} e^{-\lambda x}|\Phi(f)-\Phi(h)|$ ($\lambda > 1$) and converges at rate $O(R^n/n!)$ to $f_*(x) = \Phisuq^{-1}(c e^x) = \Msuq(a, e^x)$. Starting from $f_0 \equiv e_{s,u,q}$ yields $\Tsuq^{\circ n}[e_{s,u,q}](x) = \Msuq(a, \sum_{k=0}^{n-1} x^k/k!) \to \Msuq(a, e^x)$ (verified to $\le 3.60 \times 10^{-145}$ across $s=1$, $s=-2$, and quartic Jacobi elliptic slices in Check~\code{2.1}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Immediate from $\Tsuq^{\circ n} = \Phi^{-1}\circ \Vcal_c^{\circ n}\circ \Phi$ and Cauchy's repeated-integration formula.
+\end{proof}
+
+By contrast, $\Tsuqtilde$ is genuinely nonlinear and solves $\Phisuq'(y) y' = y$, $y(0) = y_0 := \Phisuq^{-1}(c)$. The Construction~A ODE and relativistic $\csch$ fixed point are machine-checked in Lean~4 by \lean{constrA\_unconj\_ode\_of\_quadrature}, \lean{R\_rel\_of\_csch}, and \lean{hasDerivAt\_y\_rel\_csch\_ode}.
+
+\begin{theorem}[Unconjugated 5D Fixed-Point Atlas: Lambert-$W_0$ Regularization, Relativistic $\csch$, Quartic Genus Collapse, and Cubic Weierstrass Elliptic Law; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{NUMERICAL}]
+\label{thm:5d-unconjugated-atlas}
+Across the canonical 5D Master Space slices ($q \in (0,1)$, $y_0 > 0$), the unconjugated fixed point of $\Tsuqtilde$ admits the following exact closed forms:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Construction~A ($s=1, u=0$; $\Phi_{1,q}(y) = (1-q)y + q\ln y$):} The ODE $((1-q) + q/y)y' = y$ inverts globally on all of $\R$ via the principal Lambert branch $W_0$~\cite{corless1996}:
+\begin{equation}
+\label{eq:unconj-constrA}
+y_{1,q;c}(x) \;=\; \frac{q}{(1-q)\,W_0\!\left(\dfrac{q}{(1-q)y_0}\exp\!\left(\dfrac{q}{(1-q)y_0} - \dfrac{x}{1-q}\right)\right)} \qquad (\forall x \in \R).
+\end{equation}
+Hence Construction~A ($0 < q < 1$) is a global real-analytic singular-perturbation regularization destroying the finite-time blowup of $\Tcal_{\exp;c}$ ($y_{1,q;c} \to (e^{-c}-x)^{-1}$ as $q \to 1^-$), and converges globally for every continuous seed $f_0 \in C([0,R])$ with $|f_n(x) - y_{1,q;c}(x)| \le \|f_0 - y_{1,q;c}\|_{L^\infty[0,x]} (x/(1-q))^n/n!$.
+\item \emph{Power ($s=0$) and affine ($s=-1$) slices:} At $s=0$, $y_{0,q;c}(x) = (y_0^{-q} - qx)^{-1/q}$ blows up at $x_*^{(0)} = y_0^{-q}/q$. At $s=-1$,
+\[
+y_{-1,q;c}(x) \;=\; \frac{(1-q)y_0 e^{(1-q)x}}{(1-q) + q y_0(1 - e^{(1-q)x})}, \qquad x_*^{(-1)} \;=\; \frac{1}{1-q}\ln\!\left(1 + \frac{1-q}{qy_0}\right).
+\]
+\item \emph{Relativistic Lorentz slice ($s=-2, u=0$; $\Phi'_{-2,q}(y) = R_q(y)^{-1}$, $R_q(y) := \sqrt{(1-q) + q y^2}$):} Setting $a := \sqrt{1-q}$, $b := \sqrt{q}$, and $\tau_0 := \arsinh(a/(b y_0)) > 0$,
+\begin{equation}
+\label{eq:unconj-rel}
+y_{-2,q;c}(x) \;=\; \sqrt{\frac{1-q}{q}}\,\csch\bigl(\tau_0 - \sqrt{1-q}\,x\bigr) \;=\; \frac{2a y_0}{(a - R_q(y_0))e^{ax} + (a + R_q(y_0))e^{-ax}},
+\end{equation}
+blowing up at $x_*^{(-2)} = \tau_0/\sqrt{1-q}$.
+\item \emph{Quartic elliptic deformation ($s=-2, u \neq 0$; $\Phi'_{-2,u,q}(t) = ((1-q) + q t^2 + u t^4)^{-1/2}$) --- Genus-$1 \to 0$ collapse \ep{NULL}:} While the conjugated fixed point $f_*(x) = r_2 \scjac(\sqrt{u}\,r_1 c e^x + \phi_0 \mid m)$ is genuinely genus-$1$ Jacobi elliptic, substituting $w = y^2$ in the unconjugated ODE quotients out the even symmetry $y \mapsto -y$, collapsing the genus-$1$ integral to an elementary closed form across all three discriminant regimes $\Delta := q^2 - 4(1-q)u \lesseqqgtr 0$:
+\begin{equation}
+\label{eq:unconj-quartic}
+y_{-2,u,q;c}(x) \;=\; \begin{cases}
+\sqrt{\dfrac{2(1-q)}{\sigma\sinh(\theta_0 - 2\sqrt{1-q}\,x) - q}}, & \Delta < 0,\ \sigma = \sqrt{-\Delta}, \\[8pt]
+\sqrt{\dfrac{2(1-q)}{\delta\cosh(\tilde{\theta}_0 - 2\sqrt{1-q}\,x) - q}}, & \Delta > 0,\ \delta = \sqrt{\Delta}, \\[8pt]
+\Bigl[\bigl(y_0^{-2} + \tfrac{q}{2(1-q)}\bigr)e^{-2\sqrt{1-q}\,x} - \tfrac{q}{2(1-q)}\Bigr]^{-1/2}, & \Delta = 0,
+\end{cases}
+\end{equation}
+with $\theta_0 = \arsinh((2(1-q)/y_0^2 + q)/\sigma)$ and $\tilde{\theta}_0 = \arcosh((2(1-q)/y_0^2 + q)/\delta)$.
+\item \emph{Cubic elliptic deformation ($s=-2, u > 0$; $\Phi'_{-2,u,q;\mathrm{cub}}(t) = ((1-q) + q t^2 + u t^3)^{-1/2}$) --- Irreducible genus-$1$ Weierstrass law:} Breaking $y \mapsto -y$ symmetry gives a smooth genus-$1$ curve $Y^2 = u y^3 + q y^2 + (1-q)$ with $g_2 = q^2/12$, $g_3 = -q^3/216 - (1-q)u^2/16$, $y(\zeta) = \frac{4}{u}(\wp(\zeta) - \wp(\zeta_0))$ ($\wp(\zeta_0) = q/12$), and irreducible third-kind elliptic solution on $\zeta \in (0, \zeta_{\mathrm{init}}]$ ($\wp(\zeta_{\mathrm{init}}) = q/12 + u y_0/4$):
+\begin{equation}
+\label{eq:unconj-cubic}
+x(\zeta) \;=\; F(\zeta) - F(\zeta_{\mathrm{init}}), \qquad F(\zeta) := \frac{1}{\sqrt{1-q}}\left(\ln\frac{\sigma(\zeta_0 - \zeta)}{\sigma(\zeta_0 + \zeta)} + 2\zeta_W(\zeta_0)\,\zeta\right),
+\end{equation}
+with exact finite-time elliptic blowup $x_*^{\mathrm{cub}} = -F(\zeta_{\mathrm{init}})$ (Check~\code{2.2}: residuals $\le 2.91 \times 10^{-141}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Integrating $((1-q)+q/y)y'=y$ gives $(1-q)\ln(y/y_0) - q(y^{-1}-y_0^{-1}) = x$; setting $\kappa = q/(1-q)$ gives $(\kappa/y)e^{\kappa/y} = (\kappa/y_0)e^{\kappa/y_0 - x/(1-q)}$, inverted uniquely by $W_0$ to yield~\eqref{eq:unconj-constrA}. Since $\Phi'_{1,q} > 1-q$, $(\Phi_{1,q}^{-1})' < (1-q)^{-1}$ everywhere on $\R$, yielding the global factorial bound.
+(2)--(3) Direct integration of $y^{-q-1}\,dy = dx$, $\frac{dy}{y((1-q)+qy)} = dx$, and $\frac{dy}{y\sqrt{a^2+b^2 y^2}} = -\frac{1}{a}\,d(\arsinh(a/(by))) = dx$ yields all formulas.
+(4) Setting $v = y^{-2}$ converts $\frac{dy}{y\sqrt{a^2+q y^2+u y^4}}$ to $-\frac{dv}{2\sqrt{a^2 v^2 + qv + u}}$; completing the square yields~\eqref{eq:unconj-quartic}.
+(5) Setting $y = \frac{4}{u}t - \frac{q}{3u}$ puts $Y^2 = u y^3 + q y^2 + (1-q)$ in Weierstrass form with $Y = -\frac{4}{u}\wp'(\zeta)$, $\wp'(\zeta_0) = -\frac{u}{4}\sqrt{1-q}$, and $\frac{dy}{yY} = \frac{1}{\sqrt{1-q}}\frac{\wp'(\zeta_0)\,d\zeta}{\wp(\zeta)-\wp(\zeta_0)} = F'(\zeta)\,d\zeta$, integrating to~\eqref{eq:unconj-cubic}.
+\end{proof}
+
+\subsection{Commutativity rigidity and unconditional transcendence}
+
+For two unconjugated transforms $\Tcal_j[f](x) := \Phi_j(c_j + \int_0^x f(t)\,dt)$ ($j=1,2$) with $\Phi_j$ real-analytic near $c_j$ and $\Phi_j'(c_j) \neq 0$, let $[\Tcal_1, \Tcal_2] := \Tcal_1\circ\Tcal_2 - \Tcal_2\circ\Tcal_1$.
+
+\begin{theorem}[Exact Commutator Jet and 3-Class Commutativity Rigidity; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:commutativity-rigidity}
+For every constant seed $f \equiv a_0 \in \R$ and every $k \ge 1$, the leading $a_0^k x^{k+1}$ coefficient of $[\Tcal_1, \Tcal_2][a_0](x)$ is identically
+\begin{equation}
+\label{eq:comm-jet}
+\bigl[a_0^k\,x^{k+1}\bigr]\bigl([\Tcal_1,\Tcal_2][a_0](x)\bigr) \;=\; \frac{\Phi_1'(c_1)\Phi_2^{(k)}(c_2) - \Phi_2'(c_2)\Phi_1^{(k)}(c_1)}{(k+1)!}.
+\end{equation}
+Consequently, $[\Tcal_1, \Tcal_2][a_0] \equiv 0$ on a nonempty open interval of constant seeds (equivalently on all continuous functions near $0$) if and only if one of the following exact three classes holds:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Identity:} $\Phi_1(c_1 + z) \equiv \Phi_2(c_2 + z)$ ($\Tcal_1 \equiv \Tcal_2$);
+\item \emph{Zero-centered linear scaling:} $\Phi_1(c_1 + z) = \alpha_1 z$ and $\Phi_2(c_2 + z) = \alpha_2 z$ ($\alpha_1, \alpha_2 \in \R^\times$);
+\item \emph{Odd-parity reflection:} $\Phi_2(c_2 + z) \equiv -\Phi_1(c_1 + z)$ with $\Phi_1(c_1 + z)$ odd in $z$ (e.g.\ $[\Tcal_{\sin;0}, \Tcal_{-\sin;0}] \equiv 0$).
+\end{enumerate}
+In particular \ep{NULL}, no two distinct positive-valued nonlinear transforms---including $[\Tcal_{\exp}, \Tcal_{\log}]$ and any two distinct 5D unconjugated transforms $\Tsuqtilde$---ever commute (though matching $y_0 = 1$ at $q = \frac{1}{2}$ between $s = 1$ and $s = -2$ exhibits exact $3$rd-order osculation $[\widetilde{\Tcal}_{1,1/2;1/2}, \widetilde{\Tcal}_{-2,1/2;0}][f](x) = -\frac{1}{8}x^3 + O(x^4)$).
+\end{theorem}
+
+\begin{proof}
+Expanding $\Tcal_2[a_0](t) = \sum_{k\ge 0} \frac{\Phi_2^{(k)}(c_2)}{k!}a_0^k t^k$ gives $I_2(x) = \sum_{k\ge 0} \frac{\Phi_2^{(k)}(c_2)}{(k+1)!}a_0^k x^{k+1}$; in $\Phi_1(c_1 + I_2(x))$, all powers $I_2^m$ ($m \ge 2$) carry $a_0^j x^{j+m}$ with $j < k$, leaving only $m = 1$ and proving~\eqref{eq:comm-jet}. Vanishing of $[\Tcal_1,\Tcal_2][a_0]$ forces $y_0 := \Phi_1(c_1) = \Phi_2(c_2)$ and $\Phi_2(c_2 + z) = y_0 + \lambda(\Phi_1(c_1 + z) - y_0)$ with $\lambda = \Phi_2'(c_2)/\Phi_1'(c_1) \neq 0$. If $y_0 \neq 0$, the $x^1$-term $y_0\Phi_1'(c_1)(1-\lambda) = 0$ forces $\lambda = 1$ (Class~1). If $y_0 = 0$, comparing $\Phi_1(c_1 + \lambda U)$ and $\lambda \Phi_1(c_1 + U)$ gives $(\lambda^k - \lambda)\Phi_1^{(k)}(c_1) = 0$ for all $k \ge 2$, forcing Class~1 ($\lambda = 1$), Class~3 ($\lambda = -1$, odd), or Class~2 ($\lambda \notin \{0,\pm 1\}$, linear).
+\end{proof}
+
+\begin{theorem}[Unconditional Transcendence and Sharp Arithmetic Phase Boundaries; \ep{PROVED (unconditional)} + \ep{PROVED (conditional)} + \ep{CITED} + \ep{OPEN}]
+\label{thm:composed-transcendence}
+Let $q \in (0,1)\cap\Qbar$, $y_0 \in \Qbar_{>0}$, and $x \in \Qbar^\times$ in the real domain of existence. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Unconjugated 5D slices \ep{PROVED (unconditional)}:} By the Hermite--Lindemann theorem~\cite{hermite1873,lindemann1882} \ep{CITED}, each of $y_{1,q;c}(x)$, $y_{-1,q;c}(x)$, $x_*^{(-1)}$, $y_{-2,q;c}(x)$, $x_*^{(-2)}$, and $y_{-2,u,q;c}(x)$ ($u \in \Qbar^\times$, all $\Delta \lesseqqgtr 0$) is unconditionally transcendental.
+\item \emph{Exact critical-line coincidence \ep{PROVED (unconditional)}:} For $\alpha,\beta \in \Q_{>0}$ and $c, x \in \Qbar_{>0}$, $y_{\alpha,\beta;c}(x) \in \Qbar \iff \alpha\beta \neq 1$, while $y_{\alpha,1/\alpha;c}(x) = c^{1/\alpha} e^{x/\alpha} \notin \Qbar$. For $\Tcal_{\exp;c}$, $y_{\exp;0}(x) = (1-x)^{-1} \in \Qbar$, whereas $y_{\exp;c}(x) \notin \Qbar$ for all $c \in \Qbar^\times$ and $x \in \Qbar$.
+\item \emph{Alternating elliptic towers and $\varpi/2$ \ep{PROVED (unconditional)}:} By Hermite--Lindemann, Schneider~\cite{schneider1937}, and Nesterenko~\cite{nesterenko1996} \ep{CITED}, $\sech x$ ($H_0=0$ Sin--Cos), $y_{\sin,\cos;0,0}(x)$ ($m=3/4$), $y_{\sinh,\cosh;H_0=0}(x)$ ($m=1/2$), $y_{\sinh,\cosh;0,0}(x)$ ($m_* = (5+\sqrt{5})/10$), and the lemniscate blowup time $x_*^{\mathrm{lemn}} = \varpi/2$ are all unconditionally transcendental at every $x \in \Qbar^\times$.
+\item \emph{Relativistic conjugated 4-regime boundary \ep{PROVED (unconditional)} + \ep{PROVED (conditional)} + \ep{OPEN}:} For $a \in \Qbar\setminus\{1\}$ ($\lambda_q(a) \in \Qbar_{>0}\setminus\{1\}$), $f_{-2,q}(x) = M_{-2,q}^{\mathrm{BC}}(a, e^x)$ is algebraic at $x = \ln r$ ($r \in \Q$), unconditionally transcendental at $x = \ln\beta$ ($\beta \in \Qbar\setminus\Q$, Gelfond--Schneider~\cite{gelfond1934,schneider1934} \ep{CITED}), \ep{OPEN} unconditionally at single $x \in \Qbar^\times$ (\ep{PROVED (conditional)} on Schanuel's Conjecture), and satisfies an unconditional $4$-term disjunction: for any multiplicatively independent $\lambda_q(a_1), \lambda_q(a_2)$ and distinct $x_1, x_2 \in \Qbar^\times$, at least one of $\{M_{-2,q}^{\mathrm{BC}}(a_i, e^{x_j})\}_{i,j\in\{1,2\}}$ is transcendental by Lindemann--Weierstrass~\cite{weierstrass1885} and Six Exponentials~\cite{lang1966,ramachandra1968} \ep{CITED}.
+\item \emph{Honest \ep{OPEN} boundary:} Unconditional transcendence (and irrationality) of $y_{\log;e}(1) = \Ei^{-1}(\Ei(1)+1)$, $x_{\mathrm{blow}} = -E_1(1) = -\dGomp/e$, and $x_*^{\mathrm{cub}}$ remains \ep{OPEN}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) At $s=1$, if $y = y_{1,q;c}(x) \in \Qbar_{>0}$ then $y \neq y_0$ and $\ln(y/y_0) = \frac{x + q(y^{-1}-y_0^{-1})}{1-q} \in \Qbar$, contradicting Hermite--Lindemann. At $s=-1$, $e^{(1-q)x}$ is rational in $y$ over $\Qbar$; at $s=-2$ ($u=0$ and $u \neq 0$), $e^{\sqrt{1-q}\,x}$ or $e^{2\sqrt{1-q}\,x}$ solves a nontrivial quadratic over $\Qbar(y)$, forcing $y \notin \Qbar$.
+(2) Immediate from Theorems~\ref{thm:exp-integral-tower} and~\ref{thm:power-radical-trichotomy}.
+(3) Every Jacobi elliptic fixed point with algebraic modulus $m \in \Qbar\setminus\{0,1\}$ and algebraic frequency $\Omega \in \Qbar^\times$ is algebraic over $\wp(x; g_2, g_3)$ with $g_2, g_3 \in \Qbar$, so Schneider (1937) forces transcendence at every $x \in \Qbar^\times$, and Nesterenko (1996) / Schneider (1937) give $\varpi/2 \notin \Qbar$.
+(4) Follows from $\lambda_q(M_{-2,q}^{\mathrm{BC}}(a, e^x)) = \lambda_q(a)^{e^x}$, Gelfond--Schneider, Schanuel's Conjecture on $\{x, \ln\lambda_q(a), e^x\ln\lambda_q(a)\}$, and Six Exponentials applied to $\{\ln\lambda_q(a_1),\ln\lambda_q(a_2)\}$ and $\{1, e^{x_1}, e^{x_2}\}$.
+\end{proof}
+
+Table~\ref{tab:composed-atlas} records key landmarks certified to $\ge 120$ exact decimal digits in Check~\code{3.2} ($145$ dps).
+
+\begin{table}[ht]
+\centering
+\caption{Selected 125-digit certified fixed-point and blowup landmarks from Section~\ref{sec:composed} (\ep{NUMERICAL}, $145$-dps working precision, Check~\code{3.2}).}
+\label{tab:composed-atlas}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Landmark Fixed Point / Blowup Time & Transcendence Status & Certified Prefix (first 42 of 125 certified digits) \\
+\midrule
+$y_{\exp;1}(1/4) = (e^{-1} - 1/4)^{-1}$ & \ep{PROVED (unconditional)} (HL) & \code{8.4832434736911676075076624389379105287997...} \\
+$y_{\log;e}(1) = \Ei^{-1}(\Ei(1)+1)$ & \ep{OPEN} & \code{1.3610922238709553357284604641603864775560...} \\
+$x_{\mathrm{blow}}^{\mathrm{decay}} = -E_1(1) = -\dGomp/e$ & \ep{OPEN} & \code{-0.219383934395520273677163775460121649031...} \\
+$y_{1,1/2;1/2}(1) = 1/W_0(e^{-1})$ & \ep{PROVED (unconditional)} (HL) & \code{3.5911214766686221366492229257416348421030...} \\
+$x_*^{(-2)}(q=1/2, y_0=1) = \sqrt{2}\arsinh(1)$ & \ep{PROVED (unconditional)} (HL) & \code{1.2464504802804610267880401605011360053013...} \\
+$M_{-2,1/2}^{\mathrm{BC}}(2, \sqrt{2})$ & \ep{PROVED (unconditional)} (GS) & \code{2.5799794347048599363023759202678425574296...} \\
+$y_{\sin,\cos;0,0}(1)$ ($m = 3/4$) & \ep{PROVED (unconditional)} (Schn.) & \code{0.8294750067391147929446650665769897297532...} \\
+$x_*^{\mathrm{lemn}} = K(1/2)/\sqrt{2} = \varpi/2$ & \ep{PROVED (unconditional)} (Schn./Nest.) & \code{1.3110287771460599052324197949455597068413...} \\
+$x_*^{\mathrm{cub}}(q=1/2, u=1, y_0=1)$ & \ep{OPEN} (genus-$1$ 3rd-kind) & \code{0.5578451988260871582105730691816837037149...} \\
+\bottomrule
+\end{tabular}}
+\end{table}

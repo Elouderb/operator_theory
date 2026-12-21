@@ -1,0 +1,85 @@
+\section{Introduction, Architectural Overview, Prior-Art Demarcation, and Provenance Ledger}
+\label{sec:intro}
+
+\subsection{Position in the 5D Master Space series}
+
+Across Papers~1--20 of the continuous hyperoperation program~\cite{louderback-paper1,louderback-paper4,louderback-paper5,louderback-paper9,louderback-paper14,louderback-paper15,louderback-paper16,louderback-paper18,louderback-paper19,louderback-paper20}, the 5D elliptic master space $\Mfive = (s, u, r, a, b)$ has functioned as a single geometric and arithmetic arena unifying smooth rank deformations, transcendence forcing, model-theoretic independence, $p$-adic and Carlitz non-Archimedean fibers, and iterated Lambert super-root towers. Paper~4~\cite{louderback-paper4} established the Maslov dequantization \code{DeqBoxplus} of Construction~A Strip~1; Paper~5~\cite{louderback-paper5} launched the functional transcendence study of $W_2$; Paper~14~\cite{louderback-paper14} introduced the formal classical exponential theory $\Tclass$, the Master UFD Ratio-Intersection Criterion for Strong Four Exponentials ($\SfourE$), and fourteen flipping models; Paper~15~\cite{louderback-paper15} derived the universal four-parameter Archimedean zero-estimate barrier $\Thmax(m, \dtr, \delta; r)$ and the Three-World Rosetta Stone; Paper~18~\cite{louderback-paper18} proved the unconditional all-$n$ functional super-root hierarchy $W_{n+1} \notin \Ecal(W_1, \dots, W_n)$, uniform $p$-adic convergence radii $R_p(W_n) = p^{-1/(p-1)}$, and the initial Four-World algebraic-hit ceilings across $\C$, $\Cp$, $\Ehat(\Cp)$, and $\Cinf$; and Papers~19--20~\cite{louderback-paper19,louderback-paper20} developed signed-$q$ relativistic conic group laws, 3D quaternionic Einstein--Ungar gyrogroups, Fermat-residue boundary sealing in ramified $\Cp$, and exact Carlitz degree-$\le 2$ ceilings.
+
+The present volume, Paper~21, synthesizes five post-Paper-20 monographs into two complementary parts and accompanies them with an $85$-theorem zero-\code{sorry} Lean~4 formalization (\code{Paper21OperatorSetAndTier15D.lean}) and $46/46$ passing deterministic verification check groups:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Part~I (Conceptual Unification --- Sections~\ref{sec:operator-first}--\ref{sec:hyperfields}):} Reconstructs classical, transcendental, deformed 5D, and period number systems \emph{operator-first} from minimal seeds and hyperoperation inverses (\S\ref{sec:operator-first}); constructs $\Q(i)$ and $\C$ directly at Strip~1 without rank-3 roots, maps the $10 \times 8$ mixed-set forcing phase diagram, and resolves rational-rank closure comparison via a sharp collapse-versus-antichain dichotomy (\S\ref{sec:minimal-complex}); and builds an \emph{indeterminance-graded hyperfield} and dual-interval framework explaining why single-valuedness, bounded sensitivity, and unconditional transcendence decidability fracture simultaneously at rank $r = 3$ and hit an unyielding analytic/model-theoretic wall at height~$2$ (\S\ref{sec:hyperfields}).
+\item \textbf{Part~II (Audited Tier-1 Capstones, Verification, and Blueprint --- Sections~\ref{sec:wn-tier1}--\ref{sec:open}):} Elevates our two flagship standalone-grade results to journal-ready depth with complete prior-art audits: \textbf{Tier-1 Capstone~A} (\S\ref{sec:wn-tier1}) introduces an Ax-free, Rosenlicht-free Commuting-Symmetry Engine proving $W_m \notin \Lcal(W_1)$ for all $m \ge 2$, $W_{n+1} \notin \Lcal(\Ecal(W_1, \dots, W_n))$, Universal Non-Integrability Persistence, the Sharp $n = 1$ vs.\ $n \ge 2$ Integration Dichotomy, and full $p$-adic transfer to $\Mcal_p(D_p)$; \textbf{Tier-1 Capstone~B} (\S\ref{sec:four-world-tier1}) establishes the strict five-step Four-World Algebraic-Hit Ceiling Dichotomy $2 < 3 < 4 < 5 < 6 \le 7$, saturating $\Ehat(5\Z_5)$ and $\Ehat(11\Z_{11})$ at exact sharp $= 5$ with all five strictly positive rational ranks, shattering $\Ehat(\Q_7)$ ($7 \mid A_E$) to an explicit $6$-hit witness ($6 > 5$), sealing Carlitz degree-$\le 3$ hits at exact sharp $= 4$ in $\Fbb_7$ and $\Fbb_8$, and introducing the Multi-Component $\Qp$-Projection Theorem to slash cyclotomic $\Q_5(\zeta_5)$ from $\le 6$ to $\le 4$. Sections~\ref{sec:verification}--\ref{sec:open} provide the $85/85$ verbatim Lean~4 cross-index, the $46/46$ computational ledger, six sharp open problems, and a standalone publication blueprint.
+\end{enumerate}
+
+\subsection{Prior-art demarcation and originality summary}
+
+Both Tier-1 capstones in Part~II underwent targeted bibliographic audits against the published mathematical literature (detailed in Sections~\ref{sec:wn-tier1} and~\ref{sec:four-world-tier1}). Table~\ref{tab:p21-prior-art-overview} summarizes the exact boundary between established prior art (\ep{CITED}) and the $100\%$ original theorems of Paper~21.
+
+\begin{table}[ht]
+\centering
+\caption{High-level prior-art demarcation separating published foundations (\ep{CITED}) from the original theorems of Paper~21.}
+\label{tab:p21-prior-art-overview}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Domain / Pillar & Established Published Prior Art (\ep{CITED}) & $100\%$ Original in Paper~21 \\
+\midrule
+Operator-first & Cantor~\cite{cantor1874}, Ostrowski~\cite{ostrowski1916}, Galois/Dedekind, & Complete all-$n$ SC tower $W_{n+1}(\alpha)\notin\EL_n$ (Total Absorption \\
+\quad number ladder (\S\ref{sec:operator-first}) & Chow~\cite{chow1999} ($\Om\notin\EL$ under SC), Kirby~\cite{kirby2009-expalg}, KZ~\cite{kontsevich-zagier2001} & + UFD); Six-Slice 5D Atlas ($A_{1/2}$ Jump, $E_{8,3/4}$ $\psi_5$ $A_5$); $\gamma\in\Pexp$ \\
+Strip-1 $\C$-forcing & Hermite--Lindemann~\cite{lindemann1882}, Gelfond--Schneider~\cite{gelfond1934}, & Exact $(\Q^2,+,\odot_{-1})\xrightarrow{\sim}\Q(i)$ conic field; $q_*=\frac{e}{e-1}$ transition; \\
+\quad \& rank collapse (\S\ref{sec:minimal-complex}) & Niven~\cite{niven1956}, Ax~\cite{ax1971} & $\Kbb_{1,q_1}=\Kbb_{1,q_2}$ collapse vs.\ Ax traces vs.\ $\Kbb_{1,q}^{(1)}$ antichain \& $\EL$-disjoint \\
+Hyperfields & Kronecker--Weyl~\cite{weyl1916}, CGHJK~\cite{cghjk1996}, Krasner~\cite{krasner1983}, & $\Z^n$-tree contraction $F'_{k_1,k_2}=-\frac{1}{u(1+t)}$ (10 $W_2$, 5 $W_3$ branches); \\
+\quad \& fracture (\S\ref{sec:hyperfields}) & Litvinov--Maslov~\cite{litvinov-maslov1998}, Viro~\cite{viro2010}, Zilber~\cite{zilber2005} & 5D $\Lambda_{s,u,r}$ bounds $\to \Thmax=\frac{h+2}{2(h+1)}$; new $\Mcal_{e^e},\Mcal_{W_2}$; 16-const.\ Atlas \\
+Tier-1 Capstone~A: & Ritt~\cite{ritt1925,ritt1948}, Rosenlicht~\cite{rosenlicht1969,rosenlicht1972}, BCDJ~\cite{bcdj2008} ($W_1\notin\Lcal$), & Ax-free commuting symmetries $V_1,\dots,V_m$; full interleaved $W_m\notin\Lcal(W_1)$; \\
+\quad $W_n$ hierarchy (\S\ref{sec:wn-tier1}) & Galidakis~\cite{galidakis2004,galidakis2007}, Mez\H{o}~\cite{mezo2018-padic,mezo2022} ($R_p(W_1)$ only) & $W_{n+1}\notin\Lcal(\Ecal(W_1,\dots,W_n))$; Univ.\ Non-Int.; $\int W_n,\int\sroot_{n+1}\notin\Ecal_m$; $\Mcal_p$ \\
+Tier-1 Capstone~B: & Strassmann~\cite{strassmann1928}, Mahler~\cite{mahler1932,mahler1935}, Lutz~\cite{lutz1937}, Brumer~\cite{brumer1967}, & Strict 5-step chain $2<3<4<5<6\le 7$; $\Ehat(5\Z_5),\Ehat(11\Z_{11})$ sharp $=5$ \\
+\quad 4-World ceilings (\S\ref{sec:four-world-tier1}) & Bertrand~\cite{bertrand1977}, W\"ustholz~\cite{wustholz1989}, Yu~\cite{yu1997}, Papanikolas~\cite{papanikolas2008} & ($\Q_{>0}^5$); $\Ehat(\Q_7)$ $6$-hit ($6>5$); Carlitz $d\le 3$ $=4$ ($\Fbb_7,\Fbb_8$); $\Qp$-Proj. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Strict epistemic provenance ledger and master summary}
+
+Every theorem, proposition, lemma, and quantitative evaluation in Paper~21 carries explicit provenance tags matching the seven-class house standard of Papers~15--18~\cite{louderback-paper15,louderback-paper18}:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \ep{PROVED (unconditional)}: complete self-contained proof relying only on elementary, algebraic, Galois, complex-analytic, differential-algebraic, valuation-theoretic, or model-theoretic arguments together with named proved external theorems cited as \ep{CITED}. Where a proof avoids Ax's theorem~\cite{ax1971} entirely, we explicitly note \emph{(Ax-free)}.
+\item \ep{PROVED (conditional)}: complete rigorous proof explicitly conditional on a named open conjecture---chiefly \textbf{Schanuel's Conjecture (SC)} (in Theorems~\ref{thm:all-n-numeric-tower}, \ref{thm:six-slice-atlas}(5), \ref{thm:strip1-antichain}(2), and~\ref{thm:disjointness-transc-escape}).
+\item \ep{PROVED (computer-assisted)}: proof backed by exact \code{SymPy} symbolic algebra, exact modular/Galois factorizations, exhaustive finite-field scans, exact mod-$p^M$ ($M \ge 40$) formal-group Hensel lifting, or Lean~4 kernel verification.
+\item \ep{CITED}: named proved theorem from the published literature or prior verified series papers. Following Papers~5 and~18, Ax's functional Schanuel theorem~\cite{ax1971} carries its secondary-source provenance via Kirby~\cite{kirby2009} where invoked.
+\item \ep{NUMERICAL}: certified $135$--$150$-dps \code{mpmath} evaluation or exact $52$-digit $p$-adic expansion; never substituted for a transcendence or irrationality proof.
+\item \ep{NULL}: proved impossibility, collapse, barrier ceiling ($\Thmax < 1$), or non-forcing obstruction.
+\item \ep{OPEN}: open mathematical problem cleanly isolated and preserved without overclaiming.
+\end{itemize}
+
+\noindent\textbf{Strict non-overclaiming boundary.} Throughout Paper~21, we strictly separate Schanuel-conditional numeric theorems from unconditional functional and algebraic theorems. The following remain strictly \ep{OPEN}: Schanuel's Conjecture (SC); Grothendieck's and Fres\'an--Jossen's Period Conjectures; unconditional transcendence or irrationality of $\pi^\pi$, $e + \pi$, $e^e$, $\gamma$, $G$, $\delta_{\mathrm{Gompertz}}$, and $W_n(1)$ ($n \ge 2$); unconditional $\Om = W_1(1) \notin \EL$ and $A_{1/2}(1,2) \notin \EL$; unconditional transcendence of $\zeta(3)$, $\sroot_3(2)$, $\Ei^{-1}(0)$, $\Ei^{-1}(1)$, and $\VRR(1)$; arbitrarily interleaved $W_{n+1} \notin \Lcal(W_1, \dots, W_n)$ for $n \ge 2$ with non-logarithmic integrals between $\ge 2$ higher $W_k$-steps ($k \ge 2$); Carlitz algebraic-hit ceilings at degree $d \ge 4$; $p$-adic elliptic $N = 7$ hits on $\Ehat(\Q_7)$ ($7 \mid A_E$); and the tiny $m = 0$ residue slivers in ramified $\Q_3(\sqrt{\pm 3})$ ($6/72$) and $\Q_5(\zeta_5)$ ($6/62{,}500$).
+
+Table~\ref{tab:p21-master-summary} provides the complete architectural scorecard of Paper~21 across Sections~\ref{sec:operator-first}--\ref{sec:verification}.
+
+\begin{table}[ht]
+\centering
+\caption{Paper~21 Master Summary uniting all five monographs, $46/46$ automated verification check groups, and $85$ zero-\code{sorry} Lean~4 theorems.}
+\label{tab:p21-master-summary}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Sec. & Theme / Capstone & Headline Proved Breakthrough & Sharp \ep{NULL} / \ep{OPEN} Wall & Provenance & Verification \\
+\midrule
+\S\ref{sec:operator-first} & Operator-First & Bring--Jerrard $S_5$; SC all-$n$ $W_{n+1}(\alpha)\notin\EL_n$; & Countability $\le\aleph_0$ \ep{NULL}; & \ep{PROVED} & 8/8 checks; \\
+& Number Systems & Six-Slice Atlas ($A_{1/2}$ Jump, $E_{8,3/4}$ $\psi_5$ $A_5$); $\gamma\in\Pexp$ & uncond.\ $W_n(1)\notin\EL_{n-1}$, $\gamma,G$ \ep{OPEN} & (uncond./cond.) & 5 Lean \\
+\S\ref{sec:minimal-complex} & Minimal-Prior $\C$ & $(\Q^2,+,\odot_{-1})\xrightarrow{\sim}\Q(i)$; $W_0(-1)$ \& $q_*=\frac{e}{e-1}$; & $\Kbb_{1,q_1}=\Kbb_{1,q_2}$ field collapse \ep{NULL}; & \ep{PROVED} & 7/7 checks; \\
+& \& Rank Collapse & $10\times 8$ matrix; Ax traces; $\Kbb_{1,q}^{(1)}$ antichain; $\cap\EL=\Qbar$ & $A_q(\Rpos^2)$ real ($q\in(0,1)$); SC parts \ep{OPEN} & (uncond./cond.) & 27 Lean \\
+\S\ref{sec:hyperfields} & Indeterminance & 3-regime $a^b$; $\Z^n$-tree $W_n$ (10 $W_2$, 5 $W_3$ branches); & Rank-3 fracture; $\Thmax=\frac{h+2}{2(h+1)}<1$ \ep{NULL}; & \ep{PROVED} & 15/15 checks; \\
+& Hyperfields & $\Thyp$ `(H1)-(H7)` + \code{DeqBoxplus}; $\Lambda\le 2$; $\Mcal_{e^e},\Mcal_{W_2}$ & $\pi^\pi, e+\pi, e^e, W_2(1)$ \ep{OPEN} & (uncond./comp.) & 21 Lean \\
+\S\ref{sec:wn-tier1} & \textbf{Capstone~A:} & Ax-free $[D,V_j]=0 \Rightarrow W_m\notin\Lcal(W_1)$ ($\forall m\ge 2$); & Interleaved $\Lcal(W_1,W_2)$ with $\int$ & \ep{PROVED} & 4/4 groups; \\
+& Ax-Free $W_n$ & $W_{n+1}\notin\Lcal(\Ecal_n)$; Univ.\ Non-Int.; $\int W_n\notin\Ecal_m$; $\Mcal_p(D_p)$ & between $\ge 2$ $W_k$ ($k\ge 2$) \ep{OPEN} & (uncond., Ax-free) & 14 Lean \\
+\S\ref{sec:four-world-tier1} & \textbf{Capstone~B:} & Strict $2<3<4<5<6\le 7$; $\Ehat(5\Z_5),\Ehat(11\Z_{11})=5$ ($\Q_{>0}^5$); & $N=7$ codim-1 \ep{OPEN}; Carlitz $d\ge 4$ \ep{OPEN}; & \ep{PROVED} & 12/12 checks; \\
+& 4-World Ceilings & $\Ehat(\Q_7)$ $6$-hit; Carlitz $d\le 3=4$ ($\Fbb_7,\Fbb_8$); $\Q_5(\zeta_5)\le 4$ & $\Q_3(\sqrt{\pm 3}),\Q_5(\zeta_5)$ $m=0$ sliver \ep{OPEN} & (uncond./comp.) & 18 Lean \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Combined Paper~21 Verification Footprint (5 Python suites, 1 Lean~4 module, 0 failures, 0 \code{sorry})}} & \textbf{Strictly tagged} & \textbf{46/46; 85 Lean} \\
+\bottomrule
+\end{tabular}}
+\end{table}

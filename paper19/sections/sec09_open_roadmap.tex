@@ -1,0 +1,42 @@
+\section{Open Problems and Roadmap to Papers~20--21}
+\label{sec:open-roadmap}
+
+Every theorem proved in Paper~19 sharpens the boundary between unconditional structural mathematics on $\Mfive$ and genuine open frontiers. We close by formulating six concrete open problems and tracing how Paper~19 feeds directly into Papers~20 and~21 of the series.
+
+\begin{openproblem}[Unconditional Forward Collatz $b_k \notin \ACz$ and Parallelizability $Q_k \in \NC$; \ep{OPEN}]
+\label{op:collatz-forward-ac0}
+While Theorem~\ref{thm:collatz-circuit-complexity} proves unconditionally that $Q_k^{-1} \in \TCz \setminus \ACz$ and Theorem~\ref{thm:collatz-coalescence-barrier} isolates the $2$-adic sibling-coalescence barrier ($\mu_2 \ge 129/256$) alongside the unconditional floor $I(b_k) \ge 801/256$ ($\forall\, k \ge 12$), proving either $w_m$--$g_{m+1}$ mixing $E_{m,r} \le 1 - c$ across $\omega(\mathrm{polylog}\,k)$ scales or $\sum_{r=4}^{k-1} \E[\Delta_r^{\min}(3^w \bmod 2^r)] = \omega(\mathrm{polylog}\,k)$ would establish $b_k \notin \ACz$ unconditionally via Tal~\cite{tal2017}. Both unconditional $b_k \notin \ACz$ and deciding $Q_k \in \NC$ (alongside the Collatz Conjecture itself and Langton's Ant Highway Conjecture) remain strictly \ep{OPEN}.
+\end{openproblem}
+
+\begin{openproblem}[Non-Oblivious Correlated $\TCz$-$\SAT$ Beyond $W = n^{3/2}$ on High-Sign-Rank $\MAJ \circ \MAJ$ (\textup{MVCT-1*}); \ep{OPEN}]
+\label{op:mvct1-star}
+Theorems~\ref{thm:powerlaw-golden}, \ref{thm:paired-cancellation-monotone}, and~\ref{thm:lowrank-nullspace-dp} shatter $W = n^{3/2}$ up to $W = \Theta(n^2)$ on power-law, geometric, biased, hub-dominated, dense monotone, complement-sparse, and low-rank signed $\THR \circ \THR$ circuits, while Theorems~\ref{thm:berry-esseen-bottleneck} and~\ref{thm:lowrank-nullspace-dp}(2) prove why oblivious single-bit and paired restrictions stall at $W \le O(n^{3/2})$ on high-sign-rank random-sign $\MAJ \circ \MAJ$. Constructing gate-aware correlated restrictions or subspace decompositions that cross $\lambda_{\mathrm{crit}}^{\mathrm{CT}}(3) = \frac{\sqrt{2}\phiG}{\sqrt{2}\phiG - 1} \approx 1.7762$ at depth~$3$ and $\phiG^2 \approx 2.6180$ as $d \to \infty$ (needed to bootstrap $\NEXP \not\subseteq \TCz$ via~\cite{chen-tell2019}) remains strictly \ep{OPEN}.
+\end{openproblem}
+
+\begin{openproblem}[Computationally Sensitive Super-Linear Circuit Lower Bounds on $\GapMCSP$ (\textup{MVCT-3**}); \ep{OPEN}]
+\label{op:mvct3-double-star}
+Section~\ref{sec:multicut-mcsp} seals every black-box sparsity method---2-party cuts, $k$-party NIH, 3-bit NOF collapse, Valiant depth-reduction, genus-$g$ separators, Harper--Khrapchenko, and OBDD width---while proving four exponential non-black-box separations ($G_n$-symmetry, $2^{(1-o(1))N}$ algebraic closure energy, and dual rank/KW signatures). Converting computational self-reference into a super-linear $N^{1+\delta}$ lower bound on $\GapMCSP[N^\varepsilon, N^{1-2\varepsilon}]$ (implying $\NP \not\subseteq \Ppoly$ and separating $\Pcls$ from $\NP$ via~\cite{choprs2020}) remains strictly \ep{OPEN}.
+\end{openproblem}
+
+\begin{openproblem}[All-Integer 3D Thomas--Wigner $\pi/2$-Resonance and Elliptic 3D Gyrogroups; \ep{OPEN}]
+\label{op:integral-tw-pi2}
+Theorem~\ref{thm:tw-niven-transcendence} constructs all-integer $\Lcal_{1/2}(\Z)^2$ witnesses for $\omega_{\mathrm{TW}} \in \{\pi/3, 2\pi/3\}$ and an infinite rational Pell--NSW family for $\pi/2$, while certifying zero integral $\pi/2$ solutions for $\gamma_a, \gamma_b < 1000$. Does $(A + B + C - 2)^2 = ABC$ admit ANY integral boost pair in $\Lcal_{1/2}(\Z)^2$? Independently, lifting the genus-$1$ Jacobi-quartic surface $E_{u,q}$ of Section~\ref{sec:conic-elliptic} into a 3D non-associative elliptic gyrogroup awaits development.
+\end{openproblem}
+
+\begin{openproblem}[Deeply Ramified $r_1 \le 1$ Rational-Rank Sliver in $\Cp$; \ep{OPEN}]
+\label{op:ramified-cp-sliver}
+Theorem~\ref{thm:ramified-cp-fermat-galois} seals ALL extensions of $\Qp$ ($p \ge 5$) with ramification index $e \le p - 2$ and ALL fields with $r_1(\Q(\alpha_0)) \ge 2$ at odd primes $p \ge 3$ sharply at $= 3$, leaving only deeply ramified ($\delta < \frac{1}{p-2}$ for $p \ge 5$, or $p \in \{2,3\}$ at $\delta \le 1/2$) totally complex or single-negative-real bases ($r_1 \le 1$, where $2{,}399$-base scans find zero $4$-hits). Can any such rational-rank system realize $N_{\mathrm{rat}}^{(1,p)} \in \{4, 5\}$?
+\end{openproblem}
+
+\begin{openproblem}[High-Degree Carlitz Saturation $5 \le N \le q$ and Rational-Rank $5$-Hits in $\Ehat(\Cp)$; \ep{OPEN}]
+\label{op:carlitz-high-deg}
+Theorem~\ref{thm:carlitz-weierstrass-barrier} pins the exact Carlitz ceiling at $= 4$ for $q = 4$ and for all $\deg_T(a_j) \le 2$ across every prime power $q \ge 4$, while proving the unconditional degree barrier $d \ge q - 1$ for $N = q$ saturation ($q \ge 5$). Whether high-degree tuples ($d \ge 4$ in $\Fbb_5$, $d \ge 3$ in $q \ge 7$) can exceed $N = 4$, and whether purely rational ranks $u_j \in \Q^\times$ can reach $N = 5$ on $\Ehat_B(5\Z_5)$ (extending Witness~B's $4$ and Witness~C's algebraic-rank $5$) or $N \in \{5, 6, 7\}$ when $p \mid A_E$, remain \ep{OPEN}, alongside individual irrationality/transcendence of $G$, $\gamma$, and $\pi^\pi$ and generic $\{eb, e[2+q]b\}$.
+\end{openproblem}
+
+\subsection*{Roadmap to Papers~20 and~21}
+
+Paper~19 sets up two immediate next stages of the 5D Master Space program:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Towards Paper~20 (Dynamical Complexity, Algebraic-Geometric Circuits, and Non-Associative Relativity):} The 7D octonionic $G_2$ decoupling law, $p$-adic Pell--NSW Pisano Wall--Sun--Sun primes ($p = 13, 31$), elliptic $E_{u,q}$ CM-vs.-non-CM forcing, and four computationally sensitive $\FiveDMCSP$ invariants provide the launchpad for higher-dimensional Jordan/Albert-algebraic deformations and non-black-box circuit/meta-complexity interactions.
+\item \emph{Towards Paper~21 (Tier-1 Four-World Non-Archimedean Capstone):} Theorem~\ref{thm:padic-elliptic-shatter}'s shattering of unramified $\Ehat_B(5\Z_5)$ to $4$ (positive rational ranks) and exact sharp $= 5$ saturation, paired with Theorem~\ref{thm:ramified-cp-fermat-galois}'s Fermat-residue sealing of $e \le p - 2$ ramified $\Cp$ and Theorem~\ref{thm:carlitz-weierstrass-barrier}'s Carlitz degree-$\le 2$ ceiling $= 4$ and $d \ge q - 1$ barrier, leads directly into Paper~21's definitive Tier-1 synthesis across all four Archimedean and non-Archimedean worlds of $\Mfive$.
+\end{itemize}

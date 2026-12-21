@@ -1,0 +1,45 @@
+\section{Open Problems and Standalone Publication Blueprint}
+\label{sec:open}
+
+We close by isolating six sharp open problems strictly preserved by Paper~21's epistemic boundaries and outlining a concrete standalone publication blueprint for the two audited Tier-1 capstones of Part~II.
+
+\subsection{Six sharp open problems}
+
+\begin{openproblem}[Full Interleaved $\Lcal(W_1, \dots, W_n)$ Hierarchy for $n \ge 2$; \ep{OPEN}]
+\label{op:p21-interleaved-LW12}
+Prove or refute $W_{n+1} \notin \Lcal(W_1, \dots, W_n)$ for $n \ge 2$ when $q \ge 1$ non-logarithmic integrals $\theta' \in F_{i-1}$ are interleaved between $\ge 2$ higher $W_k$-steps ($2 \le k \le n$)---starting with the flagship test case $W_3 \notin \Lcal(W_1, W_2)$. As diagnosed in Remark~\ref{rem:interleaved-open}, resolving this reduces to ruling out partial transcendence drops $\trdeg_{k(\eta, \bE^{(\ell)})} K_{n+1}(\eta, \bE^{(\ell)}) < n + 1$ across higher $W_\ell$-steps over an arbitrary differential base field $k$.
+\end{openproblem}
+
+\begin{openproblem}[Unconditional Numeric $W_n(\alpha)$ Transcendence and $\EL_n$-Separation; \ep{OPEN}]
+\label{op:p21-numeric-wn}
+Remove the Schanuel's Conjecture hypothesis from Theorem~\ref{thm:all-n-numeric-tower}, Theorem~\ref{thm:six-slice-atlas}(5), Theorem~\ref{thm:strip1-antichain}(2), and Theorem~\ref{thm:disjointness-transc-escape}: unconditionally decide whether $\Om = W_1(1) \notin \EL$, $A_{1/2}(1,2) \notin \EL$, $W_2(1) \notin \Qbar$, $W_{n+1}(1) \notin \EL_n$, and $\overline{\Kbb}_{1,\Q}^{\mathrm{fr}} \cap \EL = \Qbar$. By Paper~18~\cite{louderback-paper18} and Theorem~\ref{thm:fracture-rank3-models}(3), even $W_2(1) \notin \Qbar$ is at least as hard as $e^e \notin \Qbar$ and is formally independent of $\Tclass + \SfourE$.
+\end{openproblem}
+
+\begin{openproblem}[Codimension-$1$ Elliptic $N = 7$ Saturation on $\Ehat(\Q_7)$ ($7 \mid A_E$); \ep{OPEN}]
+\label{op:p21-elliptic-N7}
+Determine whether the codimension-$1$ resultant hypersurface for $N = 7$ hits on the $3$-dimensional moduli space of $E_{A_E, 1}(7\Z_7)$ ($7 \mid A_E$, Proposition~\ref{prop:rank2-splitting-gm}(3) and Theorem~\ref{thm:elliptic-p7-six-hit}) admits any discrete integer multiplier tuple $(m_1, \dots, m_7)$ realizing $N = 7$, or whether $N_{\max, \mathrm{rk}\le 2}^{(1, \Ehat_7, 7 \mid A_E)} = 6$ exactly; likewise determine whether $N_{\max}$ exceeds $5$ for arbitrary algebraic ranks $u_j \in \Qbar^\times$ without an inhomogeneous $p$-adic elliptic Baker theorem.
+\end{openproblem}
+
+\begin{openproblem}[Carlitz Strip-2 Ceilings at Degree $d \ge 4$ and $q \ge 9$; \ep{OPEN}]
+\label{op:p21-carlitz-d4}
+Determine whether any degree $d \ge 4$ Carlitz Strip-2 system in $\Fbb_5((1/T))$, $\Fbb_7((1/T))$, or $\Fbb_8((1/T))$---or any degree $d = 3$ system over $\Fq$ with $q \ge 9$ and $\operatorname{char}(\Fq) \nmid 14$ (where Catalan $C_4 = 14$ does not vanish)---can attain $N \ge 5$ algebraic hits inside $D_\infty(\logC)$, or whether $N_{\max}^{(2, C)}(\Fq((1/T))) = 4$ holds for all $q \ge 4$ and all degrees $d$.
+\end{openproblem}
+
+\begin{openproblem}[Closing the Remaining $m = 0$ Residue Slivers in $\Q_3(\sqrt{\pm 3})$ and $\Q_5(\zeta_5)$; \ep{OPEN}]
+\label{op:p21-ramified-m0}
+Close the last two rational-rank $m = 0$ slivers isolated by Theorem~\ref{thm:multicomp-qp-projection}: decide whether the $6/72$ proportional classes in $\Q_3(\sqrt{\pm 3})$ and the $6/62{,}500$ surviving residue tuples in cyclotomic $\Q_5(\zeta_5)$ admit a genuine $4$-hit rational-rank witness or collapse to exact sharp $= 3$ via higher-order Hensel/Weierstrass obstructions.
+\end{openproblem}
+
+\begin{openproblem}[Height-$2$ Transcendence and Classical Period Conjectures; \ep{OPEN}]
+\label{op:p21-periods-height2}
+Establish unconditional irrationality or transcendence for the classical height-$2$ and period landmarks of Table~\ref{tab:16-constant-atlas}---$\pi^\pi, e + \pi, e^e, W_2(1), \gamma, G, \delta_{\mathrm{Gompertz}}$, and transcendence of $\zeta(3)$ and $\sroot_3(2)$---as well as Schanuel's Conjecture and the Kontsevich--Zagier / Grothendieck Period Conjecture ($e, 1/\pi, \gamma \notin \Pcal$).
+\end{openproblem}
+
+\subsection{Standalone publication blueprint for the Tier-1 Capstones}
+
+Because Sections~\ref{sec:wn-tier1} and~\ref{sec:four-world-tier1} are mathematically self-contained, independently machine-verified in Lean~4, and confirmed $100\%$ original by targeted prior-art audits, they separate naturally into two flagship standalone journal manuscripts alongside a third conceptual companion paper from Part~I:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Standalone Paper~A (Differential Algebra, Symbolic Integration, and $p$-Adic Analysis):} Built directly from Section~\ref{sec:wn-tier1} plus Paper~18's exact differential order and $W_{n+1} \notin \Ecal(W_1, \dots, W_n)$ theorems~\cite{louderback-paper18}. Core selling points: the half-page Ax-free, Rosenlicht-free proof of $W_m \notin \Lcal(W_1)$ ($\forall m \ge 2$), Universal Non-Integrability Persistence, the Sharp $n = 1$ vs.\ $n \ge 2$ Integration Dichotomy, and all-$n$ $p$-adic convergence to $x\exp_p(-x)$ extending Mez\H{o}~\cite{mezo2018-padic}. Target venues: \emph{Journal of Algebra}, \emph{Journal of Symbolic Computation}, or \emph{Transactions of the AMS}.
+\item \emph{Standalone Paper~B (Transcendence Theory and Non-Archimedean Diophantine Geometry):} Built directly from Section~\ref{sec:four-world-tier1} plus Papers~18 and~20's unramified/ramified/Carlitz foundations~\cite{louderback-paper18,louderback-paper20}. Core selling points: the strict five-step ceiling chain $2 < 3 < 4 < 5 < 6 \le 7$ across $\C, E_\tau, \Cp, \Ehat(\Cp), \Cinf$, exact sharp $= 5$ saturation on $\Ehat(5\Z_5)$ and $\Ehat(11\Z_{11})$ with purely positive rational ranks, the $6$-hit breakthrough on $\Ehat(\Q_7)$ ($7 \mid A_E$), Carlitz degree-$\le 3$ exact sealing in $\Fbb_7$ and $\Fbb_8$, and the Multi-Component $\Qp$-Projection Theorem. Target venues: \emph{International Journal of Number Theory}, \emph{Journal of Number Theory}, or \emph{Acta Arithmetica}.
+\item \emph{Companion Conceptual Monograph (Part~I Synthesis):} Built from Sections~\ref{sec:operator-first}--\ref{sec:hyperfields}, uniting operator-first number-system reconstruction, the rational-bilinear Strip-1 conic field $(\Q^2, +, \odot_{-1}) \xrightarrow{\sim} \Q(i)$, Universal Rational-Rank Field Collapse versus the pure Strip-1 antichain, Krasner--Viro tropical hyperfields, and Simultaneous Three-Axis Fracture at Rank~$3$.
+\end{enumerate}

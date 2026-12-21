@@ -1,0 +1,232 @@
+% !TEX program = pdflatex
+% !TEX encoding = ASCII
+%
+% Paper 21: Operator-First Number Systems, Minimal-Prior Complex Forcing,
+% Indeterminance-Graded Hyperfields, the Ax-Free W_n Super-Root Liouvillian
+% Hierarchy, and the Four-World Algebraic-Hit Ceiling Dichotomy
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; do not redefine in section files) ----------
+% -- inherited from Papers 1-18 (house style) --
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\Cinf}{\mathbb{C}_\infty}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\Rnn}{\mathbb{R}_{\ge 0}}
+\newcommand{\Abb}{\mathbb{A}}
+\newcommand{\Dbb}{\mathbb{D}}
+\newcommand{\Ebb}{\mathbb{E}}
+\newcommand{\Fbb}{\mathbb{F}}
+\newcommand{\Hbb}{\mathbb{H}}
+\newcommand{\Jbb}{\mathbb{J}}
+\newcommand{\Kbb}{\mathbb{K}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Sbb}{\mathbb{S}}
+\newcommand{\Tbb}{\mathbb{T}}
+\newcommand{\Phiq}{\Phi_q}
+\newcommand{\Aq}{A_q}
+\newcommand{\Mq}{M_q}
+\newcommand{\W}{W}
+\newcommand{\Om}{\Omega}
+\newcommand{\lociA}{\mathcal{L}_1}
+\newcommand{\lociB}{\mathcal{L}_2}
+\newcommand{\loci}{\mathcal{L}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Phis}{\Phi_s}
+\newcommand{\Phisq}{\Phi_{s,q}}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\DeclareRobustCommand{\code}[1]{\textnormal{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\DeclareRobustCommand{\lean}[1]{\textnormal{\ttfamily\small\def\_{\textunderscore\allowbreak}\def\.{.\allowbreak}#1}}
+\newcommand{\ep}[1]{\textup{[#1]}}
+
+% -- calligraphic & 5D master space macros --
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Qcal}{\mathcal{Q}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Ucal}{\mathcal{U}}
+\newcommand{\Vcal}{\mathcal{V}}
+\newcommand{\Wcal}{\mathcal{W}}
+\newcommand{\Zcal}{\mathcal{Z}}
+\newcommand{\Mfive}{\mathcal{M}_5}
+\newcommand{\mfrak}{\mathfrak{m}}
+\newcommand{\pfrak}{\mathfrak{p}}
+
+% -- algebraic, analytic, elliptic, differential, and Carlitz operators --
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\CR}{\operatorname{CR}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Arg}{\operatorname{Arg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\ldim}{\operatorname{ldim}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\sroot}{\operatorname{sroot}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\Ei}{\operatorname{Ei}}
+\newcommand{\Ein}{\operatorname{Ein}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\gyr}{\operatorname{gyr}}
+\newcommand{\expC}{\exp_C}
+\newcommand{\logC}{\log_C}
+
+% -- Paper 14 / 15 / 18 / 21 specific macros --
+\newcommand{\EL}{\mathbb{EL}}
+\newcommand{\CF}{\mathbb{CF}}
+\newcommand{\Qrad}{\mathbb{Q}^{\mathrm{rad}}}
+\newcommand{\Pexp}{\mathcal{P}^{\exp}}
+\newcommand{\Dalg}{\mathcal{D}_{\mathrm{alg}}}
+\newcommand{\Lliou}{\mathcal{L}_{\mathrm{Liou}}}
+\newcommand{\Ppfaff}{\mathcal{P}_{\mathrm{Pfaff}}}
+\newcommand{\Thyp}{\mathbb{T}_{\mathrm{hyp}}}
+\newcommand{\Thmax}{\Theta_{\max}}
+\newcommand{\dtr}{d_{\mathrm{tr}}}
+\newcommand{\Ltilde}{\widetilde{\mathcal{L}}}
+\newcommand{\Tclass}{\mathcal{T}_{\mathrm{class}}}
+\newcommand{\SfourE}{\textup{S4E}}
+\newcommand{\Sch}{\mathrm{Sch}}
+\newcommand{\deltaKZ}{\delta_{\mathrm{KZ}}}
+\newcommand{\Nstr}{N_{\mathrm{Str}}}
+\DeclareRobustCommand{\Ehat}{\widehat{E}}
+\newcommand{\kbar}{\overline{k}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\ba}{\mathbf{a}}
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bz}{\mathbf{z}}
+\newcommand{\omegaTW}{\omega_{\mathrm{TW}}}
+\newcommand{\xBJ}{x_{\mathrm{BJ}}}
+\newcommand{\VRR}{V_{\mathrm{RR}}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\emergencystretch=2.5em
+
+\begin{document}
+
+\title[Operator-first systems, hyperfields, Ax-free $W_n$, and Four-World ceilings]{Operator-First Number Systems, Minimal-Prior Complex Forcing, Indeterminance-Graded Hyperfields, the Ax-Free $W_n$ Super-Root Liouvillian Hierarchy, and the Four-World Algebraic-Hit Ceiling Dichotomy}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+% MSC 2020:
+% Primary 11J81 (transcendence proofs), 12H05 (differential algebra),
+% 11J85 (algebraic independence);
+% Secondary 11J86 (linear forms in logarithms),
+% 11J93 (transcendence in characteristic p),
+% 11S80 (p-adic analytic functions),
+% 11G05 (elliptic curves over global fields),
+% 12K99 (hyperfields / generalizations of fields),
+% 14T10 (tropical geometry),
+% 03C60 (model-theoretic algebra),
+% 33E30 (Lambert W / special functions),
+% 39B22 (functional equations),
+% 68V20 (formalization in theorem provers).
+\subjclass[2020]{Primary 11J81, 12H05, 11J85; Secondary 11J86, 11J93, 11S80, 11G05, 12K99, 14T10, 03C60, 33E30, 39B22, 68V20}
+\keywords{5D elliptic master space, operator-first number systems, Bring--Jerrard $S_5$ separation, Schanuel super-root tower, minimal-prior complex forcing, universal rational-rank field collapse, Krasner--Viro tropical hyperfield, Maslov dequantization, recursive branch trees, logarithmic condition number, height-2 zero-estimate barrier, pseudo-exponentiation flipping models, Ax-free commuting symmetries, Liouvillian $W$-towers, universal non-integrability persistence, $p$-adic $W_n$ hierarchy, Four-World algebraic-hit ceiling dichotomy, 3D Hensel lifting, Carlitz degree-3 ceiling, Multi-Component $\Qp$-Projection, Lean 4 formalization}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/sec01_intro}
+
+\part*{Part I. Operator-First Number Systems, Minimal-Prior Complex Forcing, and Indeterminance-Graded Hyperfields on \texorpdfstring{$\Mfive$}{M5}}
+\input{sections/sec02_operator_first}
+\input{sections/sec03_minimal_complex_forcing}
+\input{sections/sec04_hyperfields_fracture}
+
+\part*{Part II. Tier-1 Capstones: The Ax-Free \texorpdfstring{$W_n$}{Wn} Liouvillian Hierarchy, the Four-World Ceiling Dichotomy, Formal Verification, and Open Problems}
+\input{sections/sec05_tier1_wn_hierarchy}
+\input{sections/sec06_tier1_four_world_ceilings}
+\input{sections/sec07_lean_verification}
+\input{sections/sec08_open_problems}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

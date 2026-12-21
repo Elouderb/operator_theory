@@ -1,0 +1,312 @@
+\section{Collatz Carry Cascades, Generalized \texorpdfstring{$(px+c)/2$}{(px+c)/2} Trichotomy, Conway FRACTRAN, and Cellular Automata Taxonomy}
+\label{sec:collatz-ca}
+
+This section establishes the exact mathematical bridge on $\Mfive$ between \emph{integrable, Lie-algebraically fast-forwardable dynamics} (the relativistic $s = -2$ Lorentz $\SO^+(1,1)$ slice of Paper~18~\cite{louderback-paper18} and $\Ftwo$-linear cellular automata) and \emph{computationally irreducible local dynamics} (Conway's Game of Life, Elementary Cellular Automata Rules~30 and~110, Langton's Ant, Conway FRACTRAN, and the $2$-adic Collatz carry cascade). For any Boolean function $f : \{0,1\}^n \to \{0,1\}$ with spin representation $g(x) := 1 - 2f(x) \in \{-1, +1\}$ and Walsh--Hadamard coefficients $\widehat{g}(S) = 2^{-n}\sum_{x\in\{0,1\}^n} g(x)(-1)^{\langle x, S\rangle}$, we use the exact 5D $s = -1$ multilinear invariants of Paper~17~\cite{louderback-paper17}: total influence $I(f) = \sum_S |S|\widehat{g}(S)^2$, discrete 5D Boolean cube curvature $\Kcube(f) = 4\sum_S |S|(|S|-1)\widehat{g}(S)^2$, continuous solid-cube curvature $\Kcont(f) = 36\sum_S |S|(|S|-1)3^{-|S|}\widehat{g}(S)^2$, Walsh--Hadamard spectral entropy $\Hspec(f) = -\sum_{\widehat{g}(S)\neq 0} \widehat{g}(S)^2 \log_2(\widehat{g}(S)^2) \in [0, n]$, and unique $\Ftwo$-Algebraic Normal Form (ANF) degree $\deg_{\Ftwo}(f)$ and monomial count $M_{\mathrm{ANF}}(f)$.
+
+\subsection{Conway's Game of Life, elementary cellular automata, and Langton's Ant}
+
+Let $x_0 \in \{0,1\}$ denote the center cell and $x' = (x_1, \dots, x_8) \in \{0,1\}^8$ its eight Moore neighbors with Hamming weight $w := \sum_{i=1}^8 x_i$. Conway's Game of Life rule B3/S23 is the $9$-variable Boolean function $\Life(x_0, x') := E_3(x') + x_0 E_2(x')$, where $E_r : \{0,1\}^8 \to \{0,1\}$ is the exact-weight-$r$ indicator. Recall the binary Krawtchouk polynomials $K_r^{(m)}(k) := \sum_{j=0}^r (-1)^j \binom{k}{j}\binom{m-k}{r-j}$; at $m = 8$, exact evaluation yields $K_2^{(8)}(k) = 2(k-4)^2 - 4$ (\lean{K2_8_closed_form}) and $K_3^{(8)}(k) = -\frac{4}{3}(k-4)^3 + \frac{22}{3}(k-4)$ (\lean{K3_8_closed_form}).
+
+\begin{theorem}[Conway's Game of Life $\Life$: Exact Krawtchouk Spectrum, Lucas ANF, and 5D Curvature; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:life9-krawtchouk}
+Splitting any subset $S \subseteq \{0, 1, \dots, 8\}$ as $S' := S \setminus \{0\}$ with $k := |S'| \in \{0, \dots, 8\}$, Conway's Game of Life $\Life$ satisfies the following exact spectral, algebraic, and complexity laws:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact Krawtchouk spectrum and full $512/512$ support:} Exploiting $S_8$-symmetry on $\{x_1, \dots, x_8\}$, every Walsh--Hadamard coefficient of $g_{\mathrm{Life}} = 1 - 2\,\Life$ obeys
+\begin{align}
+\widehat{g}_{\mathrm{Life}}(\emptyset) &= \frac{29}{64}, &
+\widehat{g}_{\mathrm{Life}}(\{0\} \cup S') &= \frac{K_2^{(8)}(k)}{256}, \notag\\
+\widehat{g}_{\mathrm{Life}}(S') &= -\frac{2 K_3^{(8)}(k) + K_2^{(8)}(k)}{256} && (k \ge 1), \label{eq:life9-spectrum}
+\end{align}
+satisfying Parseval's identity (\lean{life9_parseval}). Because $K_2^{(8)}(k) \neq 0$ and $2K_3^{(8)}(k) + K_2^{(8)}(k) \neq 0$ for every $k \in \{0, \dots, 8\}$, $\Life$ has strictly full Fourier support across all $512/512$ modes (\lean{life9_full_support}).
+\item \emph{Exact Lucas $\Ftwo$-ANF closed form:} Letting $e_d(x') := \bigoplus_{|A|=d}\prod_{i\in A} x_i$ over $\Ftwo$,
+\begin{equation}
+\label{eq:life9-anf}
+\Life(x_0, x') = e_3(x') \oplus e_7(x') \oplus x_0\bigl(e_2(x') \oplus e_3(x') \oplus e_6(x') \oplus e_7(x')\bigr),
+\end{equation}
+with exact degree $\deg_{\Ftwo}(\Life) = 8$ (both $e_8$ and $x_0 e_8$ vanish) and exact monomial count $M_{\mathrm{ANF}}(\Life) = \binom{8}{3}+\binom{8}{7}+\binom{8}{2}+\binom{8}{3}+\binom{8}{6}+\binom{8}{7} = 184$ (\lean{life9_anf_monomial_count}).
+\item \emph{Exact 5D curvature, influence, sensitivity, and evasiveness:} One has $\E[\Life] = \frac{35}{128}$,
+\begin{align}
+I(\Life) &= \frac{203}{64}, & \Kcube(\Life) &= \frac{119}{2}, \notag\\
+\Kcont(\Life) &= \frac{3227}{1458}, & \Hspec(\Life) &= 6.191889\text{ bits}, \label{eq:life9-invariants}
+\end{align}
+machine-checked in \lean{life9_total_influence}, \lean{life9_K_cube}, and \lean{life9_K_cont}, together with noise stability $\mathrm{Stab}_{1/2}(g_{\mathrm{Life}}) = \frac{743{,}919}{2{,}097{,}152}$, sensitivity $s(\Life) = bs(\Life) = 8$ (with pointwise $2\times$ gap $s = 3 < bs = 6$ at $(x_0=1, w=2)$), and decision-tree depth $D_{\mathrm{DT}}(\Life) = 9$ (strictly evasive since $\widehat{g}_{\mathrm{Life}}([9]) = \frac{7}{64} \neq 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Substituting $x_0 = \frac{1 - y_0}{2}$ ($y_0 = \chi_{\{0\}}$) into $\Life = E_3 + x_0 E_2$ yields $\Life = (E_3 + \frac{1}{2}E_2) - \frac{1}{2}E_2 y_0$. For any $S' \subseteq \{1,\dots,8\}$ of size $k$, $\widehat{E}_r(S') = 2^{-8}\sum_{|x'|=r} (-1)^{|x'\cap S'|} = 2^{-8} K_r^{(8)}(k)$, establishing~\eqref{eq:life9-spectrum} and Table~\ref{tab:life9-krawtchouk}. By Lucas's theorem over $\Ftwo$, a symmetric function $h(w) = \bigoplus_{d=0}^8 c_d e_d(x')$ has $c_d = \bigoplus_{w \preceq d} h(w)$ (bitwise submask sum). Since $3 = (0011)_2 \preceq d \iff d \in \{3,7\}$ and $2 = (0010)_2 \preceq d \iff d \in \{2,3,6,7\}$,~\eqref{eq:life9-anf} follows immediately. For coordinate influences, $I_0 = \Prob[w=2] = \frac{28}{256} = \frac{7}{64}$ while each neighbor $i \in \{1,\dots,8\}$ flips $\Life$ iff $(x_0=0, w'\in\{2,3\})$ or $(x_0=1, w'\in\{1,3\})$, giving $I_i = \frac{98}{256} = \frac{49}{128}$ and $I(\Life) = \frac{7}{64} + 8\cdot\frac{49}{128} = \frac{203}{64}$. Substituting~\eqref{eq:life9-spectrum} into $\Kcube$ and $\Kcont$ yields $\frac{119}{2}$ and $\frac{3227}{1458}$ identically.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact $S_8$-symmetric Krawtchouk Fourier spectrum of Conway's Game of Life ($\Life$, all $512/512$ modes strictly nonzero).}
+\label{tab:life9-krawtchouk}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$k = |S'|$ & $\binom{8}{k}$ & $K_2^{(8)}(k)$ & $K_3^{(8)}(k)$ & $\widehat{\Life}(S')$ & $\widehat{\Life}(\{0\}\cup S')$ & $\widehat{g}_{\mathrm{Life}}(S')$ & $\widehat{g}_{\mathrm{Life}}(\{0\}\cup S')$ \\
+\midrule
+$0$ & $1$ & $28$ & $56$ & $35/128$ & $-7/128$ & $29/64$ & $7/64$ \\
+$1$ & $8$ & $14$ & $14$ & $21/256$ & $-7/256$ & $-21/128$ & $7/128$ \\
+$2$ & $28$ & $4$ & $-4$ & $-1/128$ & $-1/128$ & $1/64$ & $1/64$ \\
+$3$ & $56$ & $-2$ & $-6$ & $-7/256$ & $1/256$ & $7/128$ & $-1/128$ \\
+$4$ & $70$ & $-4$ & $0$ & $-1/128$ & $1/128$ & $1/64$ & $-1/64$ \\
+$5$ & $56$ & $-2$ & $6$ & $5/256$ & $1/256$ & $-5/128$ & $-1/128$ \\
+$6$ & $28$ & $4$ & $4$ & $3/128$ & $-1/128$ & $-3/64$ & $1/64$ \\
+$7$ & $8$ & $14$ & $-14$ & $-7/256$ & $-7/256$ & $7/128$ & $7/128$ \\
+$8$ & $1$ & $28$ & $-56$ & $-21/128$ & $-7/128$ & $21/64$ & $7/64$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Next we compare $\Ftwo$-linear elementary 1D cellular automata (Rules~90 and~150) against nonlinear chaotic Rule~30 and $\Pcls$-complete Rule~110~\cite{cook2004,neary-woods2006}, where $R^T : \{0,1\}^{2T+1} \to \{0,1\}$ denotes the $T$-step center cell.
+
+\begin{theorem}[Integrable $\Ftwo$-Lie ECA vs.\ Nonlinear Irreducible ECA; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:eca-hierarchy}
+For every $T \ge 1$ with binary popcount $s_2(T)$, the elementary cellular automata Rules~90, 150, 30, and~110 obey the following exact dichotomy:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Lucas--Gould law and $O(\log T)$ Frobenius fast-forwarding:} Rule~90 ($R_{90}(a,b,c) = a \oplus c$, symbol $P_{90}(z) = z^{-1}+z$) and Rule~150 ($P_{150}(z) = z^{-1}+1+z$) satisfy $P(z)^T = \prod_{j:T_j=1} P(z^{2^j}) \pmod 2$ in $O(\log T)$ $\ACz[2]$ depth, with
+\begin{align}
+I(R_{90}^T) &= 2^{s_2(T)}, & \Kcube(R_{90}^T) &= 4\cdot 2^{s_2(T)}\bigl(2^{s_2(T)} - 1\bigr), \notag\\
+\deg_{\Ftwo}(R_{90}^T) &= 1, & \Hspec(R_{90}^T) &= 0. \label{eq:rule90-law}
+\end{align}
+At dyadic times $T = 2^m$, both collapse to constant weight ($I = 2, \Kcube = 8$ for Rule~90; $I = 3, \Kcube = 24$ for Rule~150).
+\item \emph{Curvature-basis warning \ep{NULL}:} At $T = 2^m - 1$, $R_{90}^{2^m-1} = \Parity_{2^m}$ attains quadratic curvature $\Kcube = 4\cdot 2^m(2^m-1) = \Theta(T^2)$ despite being exponentially fast-forwardable. Thus $\Kcube$ alone does not separate linear parities from nonlinear irreducibility; the exact separator is the joint triple $(\Kcube, \deg_{\Ftwo}, \Hspec)$.
+\item \emph{Left-triangularity of Rule~30 and $T=1\dots 5$ nonlinear explosion:} Because $R_{30}(a,b,c) = a \oplus b \oplus c \oplus bc$ is linear in $a$, induction yields $R_{30}^T(x_{-T},\dots,x_T) = x_{-T} \oplus h_T(x_{-T+1},\dots,x_T)$, forcing exact balance $\widehat{g}_{R_{30}^T}(\emptyset) = 0$ and $I_{-T}(R_{30}^T) = 1$ for all $T \ge 1$. Exhaustive certification through $T = 5$ ($2{,}048$ states) gives $(I, \Kcube, \deg_{\Ftwo}, \Hspec) = (\frac{151}{32}, \frac{5017}{64}, 9, 6.8006)$ for Rule~30 and $(\frac{1073}{256}, \frac{7649}{128}, 10, 7.1980)$ for Rule~110.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Over $\Ftwo$, $(z^{-1}+z)^T = \sum_{j=0}^T \binom{T}{j} z^{2j-T}$, which by Lucas's theorem has exactly $w = 2^{s_2(T)}$ odd coefficients; a pure weight-$w$ parity has $|\supp(\widehat{g})| = 1$, $I = w$, $\Kcube = 4w(w-1)$, $\deg_{\Ftwo} = 1$, and $\Hspec = 0$. Part~(3) follows by induction on $T$, since $x_{-T}$ enters the $(T-1)$-step left neighbor linearly and is absent from the center and right neighbors.
+\end{proof}
+
+We now turn to Langton's Ant on $\Scal := \Z^2 \times (\Z/4\Z) \times \{0,1\}^{\Z^2}$ with heading unit vectors $e_0=(0,1)$, $e_1=(1,0)$, $e_2=(0,-1)$, $e_3=(-1,0)$ and update $L_{\mathrm{ant}}(p, d, c) = (p + e_{d'}, d', c \oplus \delta_p)$ where $d' = d + (1 - 2c(p)) \bmod 4$.
+
+\begin{theorem}[Langton's Ant Birkhoff Involution, Universal Unboundedness, and Self-Intersection Curvature; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{PROVED (computer-assisted)} + \ep{OPEN}]
+\label{thm:langton-ant}
+Define the involution $\Jcal(p, d, c) := (p - e_d,\, d + 2 \bmod 4,\, c)$ and bipartite parity charge $\chi_{\mathrm{bip}}(p, d) := (p_x + p_y + d) \bmod 2$ on $\Scal$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact Birkhoff time-reversal conjugacy:} Using $e_{d+2} = -e_d$ (\lean{antDir_add_two}), $\Jcal$ is an exact involution (\lean{J_ant_involutive}) conjugating $L_{\mathrm{ant}}$ to its inverse (\lean{J_ant_conjugates_L_ant}):
+\begin{equation}
+\label{eq:langton-birkhoff}
+\Jcal^2 = \mathrm{id}, \qquad \Jcal \circ L_{\mathrm{ant}} \circ \Jcal = L_{\mathrm{ant}}^{-1}, \qquad L_{\mathrm{ant}} = \Jcal \circ (\Jcal \circ L_{\mathrm{ant}}).
+\end{equation}
+\item \emph{Conserved bipartite parity and universal unboundedness:} $\chi_{\mathrm{bip}}(L_{\mathrm{ant}}(s)) = \chi_{\mathrm{bip}}(s)$ is conserved identically along every orbit (\lean{chi_bip_conserved}). Consequently (Bunimovich--Troubetzkoy~\cite{bunimovich-troubetzkoy1992}), every orbit of Langton's Ant on any initial grid $c_0 \in \{0,1\}^{\Z^2}$ is unconditionally unbounded.
+\item \emph{Local turn-bit 5D curvature and memory-feedback onset:} Starting at $(p_0, d_0) = ((0,0), 0)$, let $u_t(c) := c_t(p_t)$ be the turn bit at step $t$. In the read-once MUX regime $t \in \{0,1,2\}$ ($n = 2^{t+1}-1$ cells), $I(u_t) = 1 + t/2$, $\Kcube(u_t) = t(t+3)$, $\deg_{\Ftwo}(u_t) = t+1$, $M_{\mathrm{ANF}}(u_t) = 3^t$, and $\Hspec(u_t) = 2t$. The first lattice collision at $t = 3$ merges two branches ($13 < 15$ cells, dropping $\Kcube(u_3) = 35/2 < 18$); memory write-read feedback begins at $t = 4$, where the $9$-cell revisit indicator $R_4(c) = \ind[p_4 = (0,0)]$ has $\Kcube(R_4) = 12$ and $M_{\mathrm{ANF}}(R_4) = 25$. On the $3\times 3$ torus, feedback drives $(I, \Kcube, \Hspec)$ from $(1, 0, 0)$ at $t = 0$ to $(239/64, 761/16, 7.7902)$ by $t = 8$.
+\item \emph{Highway emergence \ep{NUMERICAL} + \ep{OPEN}:} Deterministic simulation certifies the $104$-step periodic highway with drift $(-2,-2)$ on the all-white grid across steps $10{,}400\dots 11{,}000$; whether every finite-support initial grid eventually enters a highway remains strictly \ep{OPEN}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), $\Jcal(p', d', c') = (p, d'+2, c')$; since $c'(p) = 1 - c(p)$, applying $L_{\mathrm{ant}}$ rotates $d'+2$ back to $d+2$, restores $c$, and steps to $p + e_{d+2} = p - e_d$, which $\Jcal$ maps to $(p, d, c)$. For~(2), every step flips both $p_x + p_y \bmod 2$ and $d \bmod 2$, conserving $\chi_{\mathrm{bip}}$. If an orbit stayed in a finite set $K \subset \Z^2$, bijectivity of $L_{\mathrm{ant}}$ forces periodicity, so every visited cell $v \in V_{\mathrm{vis}}$ is visited an even number of times per period. At the extreme corner $v^* = (x^*, y^*) \in V_{\mathrm{vis}}$ maximizing $x+y$ (then $x$), neither $v^*+(1,0)$ nor $v^*+(0,1)$ lies in $V_{\mathrm{vis}}$; constancy of $\chi_{\mathrm{bip}}$ forces every arrival heading at $v^*$ to share the same parity (all East or all North), forcing all exits to turn the same way to stay inside $V_{\mathrm{vis}}$, contradicting alternating colors on consecutive visits.
+\end{proof}
+
+\subsection{Collatz carry cascades, Top-Monomial Parity Law, and Lie fast-forwarding vs.\ circuit complexity}
+
+Let $T : \Z_2 \to \Z_2$ denote the accelerated Terras Collatz map $T(x) = x/2$ ($x$ even), $(3x+1)/2$ ($x$ odd), with $k$-step parity vector $Q_k(x) := (b_1(x), \dots, b_k(x))$, $b_j(x) := T^{j-1}(x) \bmod 2$, and odd-step count $w_m(x) := \sum_{j=1}^m b_j(x)$.
+
+\begin{theorem}[Collatz Carry-Shift, $2$-Adic Isometry $\Phi$, and Top-Monomial Parity Law; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{PROVED (computer-assisted)}]
+\label{thm:collatz-triangular-top}
+The accelerated Collatz map $T$ obeys the following exact $2$-adic and Boolean structural laws across all $k \ge 1$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact Carry-Shift Induction and strict $\Ftwo$-triangularity:} For all $x \in \Z_2$ and $0 \le m \le r$,
+\begin{equation}
+\label{eq:collatz-carry-shift}
+T^m(x + 2^r) = T^m(x) + 3^{w_m(x)} 2^{r - m}
+\end{equation}
+(\lean{collatz_carry_shift}, constructive on \code{[propext, Quot.sound]}!). At $r = m = k - 1$, strict upper-bit triangularity holds (\lean{collatz_triangular_bit}): $b_k(x_0, \dots, x_{k-1}) = x_{k-1} \oplus g_k(x_0, \dots, x_{k-2})$, where $g_k(x_0,\dots,x_{k-2}) := T^{k-1}(\sum_{j=0}^{k-2} x_j 2^j) \bmod 2$.
+\item \emph{$2$-Adic isometry $\Phi$ and spectral shift laws:} Each $Q_k : \Z/2^k\Z \to \{0,1\}^k$ is a bijection with inverse $Q_k^{-1}(v) \equiv -3^{-w(v)} \sum_{j=0}^{k-1} v_j 3^{\#\{i>j:v_i=1\}} 2^j \pmod{2^k}$, and its projective limit $\Phi(x) = \sum_{j=0}^\infty b_{j+1}(x) 2^j$ is an exact $2$-adic isometry ($\Phi \circ T = \sigma \circ \Phi$; Terras~\cite{terras1976}, Bernstein--Lagarias~\cite{bernstein-lagarias1996}). For all $k \ge 2$, $b_k$ is balanced with $I(b_k) = 1 + I(g_k)$ and $\Kcube(b_k) = \Kcube(g_k) + 8I(g_k)$.
+\item \emph{Top-Monomial Parity Law ($\forall\, k \ge 3$):} Letting $\Sigma_k := \sum_{x=0}^{2^{k-1}-1} g_k(x)$, one has $3 \mid (2^{k-2} - (-1)^k)$ (\lean{three_dvd_sigmaTop_num}) and
+\begin{equation}
+\label{eq:collatz-top-monomial}
+\Sigma_k \equiv \frac{2^{k-2} - (-1)^k}{3} \equiv 1 \pmod 2 \qquad (\forall\, k \ge 3)
+\end{equation}
+(\lean{sigmaTop_odd}). Consequently, for EVERY $k \ge 3$ unconditionally, $\deg_{\Ftwo}(b_k) = k - 1$, EVERY ONE of the $2^{k-1}$ subsets $S \ni k-1$ satisfies $\widehat{g}_{b_k}(S) \in \frac{2\Z+1}{2^{k-2}} \neq 0$ (full odd-dyadic Fourier support $2^{k-1}$), and $D_{\mathrm{DT}}(b_k) = k$ (strictly evasive).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Equation~\eqref{eq:collatz-carry-shift} follows by induction on $m$: for $m < r$, $2^{r-m}$ is even, so $T^m(x+2^r)$ and $T^m(x)$ share parity $b_{m+1}(x)$ and take the same affine branch, multiplying the difference by $1/2$ or $3/2$. Strict lower-triangularity makes $Q_k$ bijective on $\Z/2^k\Z$, and $g_{b_k}(x) = (1-2x_{k-1})g_{g_k}(x_0,\dots,x_{k-2})$ shifts every character $S' \mapsto S' \cup \{k-1\}$, giving the shift laws for $I$ and $\Kcube$. For~\eqref{eq:collatz-top-monomial}, put $M := 2^{k-2}$ (even for $k \ge 3$) and split $\Sigma_k \pmod 2$ into even $x = 2u$ (summing to $\Sigma_{k-1}$) and odd $x = 2u + 1$, where $T(2u+1) = 3u + 2 = r_u + M q_u$ with $r_u$ permuting $\{0,\dots,M-1\}$ and $q_u = \lfloor (3u+2)/M \rfloor$. Applying~\eqref{eq:collatz-carry-shift} at $r = m = k - 2$ gives $T^{k-2}(r_u + M q_u) \equiv T^{k-2}(r_u) + q_u \pmod 2$. Adding even and odd parts cancels $2\Sigma_{k-1} \equiv 0 \pmod 2$, leaving $\Sigma_k \equiv \sum_{u=0}^{M-1} q_u \equiv \#\{u : M \le 3u+2 < 2M\} = \frac{2^{k-2} - (-1)^k}{3} \equiv 1 \pmod 2$. By $\Ftwo$-M\"obius inversion, the top monomial $x_0\cdots x_{k-2}$ has coefficient $\Sigma_k \bmod 2 = 1$, and adding any linear functional $\langle x, S'\rangle$ (of even weight for $k \ge 3$) preserves odd parity of $\Sigma_k$, forcing $\widehat{g}_{b_k}(S' \cup \{k-1\}) \in \frac{2\Z+1}{2^{k-2}} \neq 0$ and $D_{\mathrm{DT}}(b_k) = k$.
+\end{proof}
+
+Exhaustive certification through $k = 12$ ($4{,}096$ residues; Table~\ref{tab:collatz-atlas}) reveals remarkable pseudorandom convergence: $I(b_k)/k \to \frac{1}{2}$ ($I(b_{12}) = 6205/1024 \approx 0.505\cdot 12$; $I(b_{15}) = 7.4795$) and $\Kcube(b_k)/(k(k-1)) \to 1$ ($\Kcube(b_{12}) = 34209/256 = 133.63 \approx 1.012\cdot 132$).
+
+\begin{table}[ht]
+\centering
+\caption{Exact exhaustive 5D curvature, influence, ANF, and spectral atlas of Collatz parity bits $b_1, \dots, b_{12}$ (all $k \ge 3$ achieve $\deg_{\Ftwo} = k-1$ and full odd-dyadic support $2^{k-1}$).}
+\label{tab:collatz-atlas}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$k$ & $I(b_k)$ & $I(b_k)/k$ & $\Kcube(b_k)$ & $\Kcube/(k(k-1))$ & $\deg_{\Ftwo}$ & $M_{\mathrm{ANF}}$ & $|\supp|/2^{k-1}$ & $\Hspec$ (bits) \\
+\midrule
+$1$ & $1$ & $1.000$ & $0$ & --- & $1$ & $1$ & $1/1$ & $0.0000$ \\
+$2$ & $1$ & $0.500$ & $0$ & $0.000$ & $1$ & $1$ & $1/2$ & $0.0000$ \\
+$3$ & $2$ & $0.667$ & $10$ & $1.667$ & $2$ & $3$ & $4/4$ & $2.0000$ \\
+$4$ & $7/4$ & $0.438$ & $9$ & $0.750$ & $3$ & $5$ & $8/8$ & $2.2169$ \\
+$5$ & $5/2$ & $0.500$ & $19$ & $0.950$ & $4$ & $9$ & $16/16$ & $3.3254$ \\
+$6$ & $43/16$ & $0.448$ & $49/2$ & $0.817$ & $5$ & $17$ & $32/32$ & $3.8292$ \\
+$7$ & $57/16$ & $0.509$ & $357/8$ & $1.063$ & $6$ & $33$ & $64/64$ & $5.0910$ \\
+$8$ & $249/64$ & $0.486$ & $857/16$ & $0.956$ & $7$ & $69$ & $128/128$ & $5.8140$ \\
+$9$ & $287/64$ & $0.498$ & $1149/16$ & $0.997$ & $8$ & $133$ & $256/256$ & $6.7933$ \\
+$10$ & $1287/256$ & $0.503$ & $2909/32$ & $1.010$ & $9$ & $263$ & $512/512$ & $7.7501$ \\
+$11$ & $1419/256$ & $0.504$ & $14153/128$ & $1.005$ & $10$ & $537$ & $1024/1024$ & $8.7471$ \\
+$12$ & $6205/1024$ & $0.505$ & $34209/256$ & $1.012$ & $11$ & $1025$ & $2048/2048$ & $9.6989$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[$2$-Adic Mahler Non-Analyticity of $T$ and B\"ohm--Sontacchi Rational Cycles; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL} + \ep{OPEN}]
+\label{thm:collatz-mahler}
+For every $x \in \Z_2$, the Mahler expansion $T(x) = \sum_{n=0}^\infty a_n(T)\binom{x}{n}$ has exact coefficients
+\begin{equation}
+\label{eq:collatz-mahler}
+a_0(T) = 0, \qquad a_1(T) = 2, \qquad a_n(T) = (-1)^{n-1}(n + 1)2^{n-2} \quad (\forall\, n \ge 2).
+\end{equation}
+Consequently, $|a_n(T)|_2 \to 0$ ($T$ is continuous on $\Z_2$), yet at every dyadic index $n = 2^m$ ($m \ge 1$), Legendre's formula gives $v_2(a_{2^m}(T)/(2^m)!) = (2^m - 2) - (2^m - 1) = -1 < 0$. By Amice's theorem~\cite{amice1964}, $T$ is not globally $2$-adic analytic on $\Z_2$ \ep{NULL}. Moreover, every $k$-periodic binary sequence $\overline{v}$ with $m$ ones maps under $\Phi^{-1}$ to the $2$-adic rational cycle $x(\overline{v}) = (\sum_{j=0}^{k-1} v_j 3^{\#\{i>j:v_i=1\}} 2^j)/(2^k - 3^m)$ (B\"ohm--Sontacchi~\cite{bohm-sontacchi1978}), collapsing for Steiner $1$-cycles $(1^m, 0^\ell)$ to $(3^m - 2^m)/(2^{m+\ell} - 3^m)$ (ruled out for $m \ge 2$ by Baker~\cite{baker1966} and Steiner~\cite{steiner1977}), while general positive cycle non-existence and orbit boundedness (the Collatz Conjecture) remain strictly \ep{OPEN}.
+\end{theorem}
+
+\begin{proof}
+Writing $T(x) = x + \frac{1}{4} - \frac{2x+1}{4}(-1)^x$, expanding $(-1)^x = \sum_{n=0}^\infty (-2)^n \binom{x}{n}$, and applying $x\binom{x}{n} = (n+1)\binom{x}{n+1} + n\binom{x}{n}$ yields $a_n(T) = -\frac{1}{4}(2n(-2)^{n-1} + (2n+1)(-2)^n) = (-1)^{n-1}(n+1)2^{n-2}$ for $n \ge 2$. Since $v_2((2^m)!) = 2^m - 1$, $v_2(a_{2^m}(T)/(2^m)!) = -1 < 0$.
+\end{proof}
+
+\begin{theorem}[Integrable Lie Fast-Forwarding vs.\ Free Rank-2 Collatz Semigroup; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:lie-fastforward-obstruction}
+Compare the relativistic $s = -2$ slice of Paper~18~\cite{louderback-paper18} against the Collatz affine branches $L_0(x) := x/2$ and $L_1(x) := (3x+1)/2$ in $\Aff_1(\Q)$ (with exact inverses \lean{L0_L0_inv}, \lean{L1_L1_inv}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exponential Lie fast-forwarding on $s = -2$:} On the Pell--NSW sub-semigroup ($q = 1/2$, $a_{k+1} = 6a_k - a_{k-1}$, $\lambda_{1/2}(a_T) = (1+\sqrt{2})^{2T}$), $T$-step iteration collapses to $O(\log T)$ $2\times 2$ matrix squarings (certified for $T = 10^{18} \bmod (10^9+7) \mapsto 725{,}205{,}599$ in $60$ squarings): $\TCz$ for fixed modulus $M$~\cite{hab2002} and $\NCone$ for $\mathrm{poly}(\log T)$-bit modulus.
+\item \emph{Solvable group vs.\ Free Rank-2 forward semigroup:} Inside $\Aff_1(\Q)$, $[L_0, L_1](x) = x - \frac{1}{4}$ (\lean{collatz_commutator}) and $G = \langle L_0, L_1 \rangle$ is metabelian ($G'' = \{1\}$, \lean{collatz_metabelian_translations}). Yet for every binary word $w \in \{0,1\}^*$, $L_w(x) = (3^{|w|_1} x + \mathrm{num}(w))/2^{|w|}$ (\lean{collatz_L_apply_closed_form}, \lean{collatz_L_apply_append}), and the forward semigroup $\langle L_0, L_1 \rangle^+$ is \emph{unconditionally free of rank $2$}: distinct words $w_1 \neq w_2$ always induce distinct affine maps (\lean{collatz_free_semigroup_rank2}).
+\item \emph{Triple Lie-conjugacy obstruction \ep{NULL}:} State-dependent switching $x \mapsto L_{x \bmod 2}(x)$ blocks global analytic Lie fast-forwarding simultaneously via Archimedean multiple integer cycles ($0, -1, 1\leftrightarrow 2, -5, -17$), $2$-adic Amice non-analyticity ($v_2 = -1 < 0$), and linear $\Ftwo$-degree explosion ($\deg_{\Ftwo}(b_k) = k - 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(2), if $L_{w_1} = L_{w_2}$ on $\Q$, equating slopes $3^{|w_1|_1}/2^{|w_1|} = 3^{|w_2|_1}/2^{|w_2|}$ forces $|w_1| = |w_2|$ and $|w_1|_1 = |w_2|_1$ by unique prime factorization of $2$ and $3$; equating intercepts forces $\mathrm{num}(w_1) = \mathrm{num}(w_2)$, and comparing parity of $\mathrm{num}(b::u)$ (even if $b=0$, odd if $b=1$) yields $w_1 = w_2$ by induction on length.
+\end{proof}
+
+\begin{theorem}[Unconditional $Q_k^{-1} \in \TCz \setminus \ACz$ and Forward-Parity Conjugacy; \ep{PROVED (unconditional)} + \ep{PROVED (conditional)} + \ep{CITED} + \ep{OPEN}]
+\label{thm:collatz-circuit-complexity}
+The forward and inverse Collatz parity maps satisfy the following exact circuit-complexity relations:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact unconditional separation $Q_k^{-1} \in \TCz \setminus \ACz$:} Given $v \in \{0,1\}^k$, parallel suffix weights $w_j^+(v)$, table lookup of $3^{w_j^+} \bmod 2^k$, iterated addition, and modular multiplication place $Q_k^{-1} \in \TCz$~\cite{csv1984,hab2002}. Conversely, for every $m \ge 1$ and $v \in \{0,1\}^m$,
+\begin{equation}
+\label{eq:qk-inv-parity}
+\Parity_m(v) = \bigl(Q_{m+2}^{-1}(v, 1, 0)\bigr)_{m+1} \oplus \bigl(Q_{m+2}^{-1}(v, 0, 0)\bigr)_{m+1} \oplus \bigl(Q_{m+2}^{-1}(v, 0, 0)\bigr)_m,
+\end{equation}
+forcing $M_{\ACz}(Q_k^{-1}, d) \ge 2^{\Omega(k^{1/(d+1)})}$ by H\aa stad~\cite{hastad1986} and Tal~\cite{tal2017}.
+\item \emph{Exact One-Call Parity-Bit Conjugacy and constant-modulus lift:} For every $k \ge 2$ and $x \in \Z_2$, the 3-call forward identity $w_m(x)\bmod 2 = b_{m+2}(x) \oplus b_{m+2}(x+2^m) \oplus b_{m+1}(x)$ collapses at $m = k-2$ to the exact single-call involution
+\begin{equation}
+\label{eq:one-call-conjugacy}
+w_k(x) \bmod 2 = x_{k-2} \oplus b_k(x \oplus 2^{k-2}),
+\end{equation}
+forcing $\Inf_j(w_k \bmod 2) = \Inf_j(b_k)$ ($j \neq k-2$), $\Inf_{k-2}(w_k \bmod 2) = 1 - \Inf_{k-2}(b_k)$, and $|\widehat{g}_{w_k\bmod 2}(S)| = |\widehat{g}_{b_k}(S \triangle \{k-2\})|$. Moreover, since $\ord_{2^{t+2}}(3) = 2^t$, $b_k \in \ACz \implies w_m(x)\bmod 2^t \in \ACz$ for every fixed constant $t \ge 1$.
+\item \emph{Conditional lower bound and \ep{OPEN} frontier for forward $b_k$:} Any polynomial influence lower bound $I(b_k) = \Omega(k^\alpha)$ ($\alpha > 0$) implies $b_k \notin \ACz$ via Tal~\cite{tal2017} \ep{PROVED (conditional)}; proving unconditional forward $b_k \notin \ACz$ or deciding $Q_k \in \NC$ remains strictly \ep{OPEN}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~\eqref{eq:qk-inv-parity}, $Q_{m+2}^{-1}(v,1,0) - Q_{m+2}^{-1}(v,0,0) \equiv -3^{-(w+1)} 2^m \equiv (1 + 2(w\bmod 2)) 2^m \pmod{2^{m+2}}$, flipping bit $m$ and flipping bit $m+1$ by $(w\bmod 2) \oplus (Q_{m+2}^{-1}(v,0,0))_m$. For~\eqref{eq:one-call-conjugacy}, applying $b_k(z) \oplus b_k(z+2^{k-2}) = w_{k-1}(z)\bmod 2$ directly when $x_{k-2}=0$ and to $y = x - 2^{k-2}$ when $x_{k-2}=1$ (using $b_{k-1}(y) = b_{k-1}(x) \oplus 1$) yields~\eqref{eq:one-call-conjugacy} in both cases.
+\end{proof}
+
+\subsection{Coset-influence decomposition, \texorpdfstring{$2$}{2}-adic sibling coalescence, generalized \texorpdfstring{$(px+c)/2$}{(px+c)/2} trichotomy, and FRACTRAN}
+
+Define the $r$-step coset-shift disagreement rate $\Delta_r(a, \epsilon) := \Prob_{z \equiv \epsilon \pmod 2}[b_r(z) \neq b_r(z+a)]$ on $z \in \Z/2^r\Z$ ($a$ odd, $\epsilon \in \{0,1\}$), with subgroup $H_r := \langle 3 \rangle \subset (\Z/2^r\Z)^\times$ ($|H_r| = 2^{r-2}$ for $r \ge 3$) and $\Delta_r^{\min}(a) := \min_\epsilon \Delta_r(a, \epsilon)$.
+
+\begin{theorem}[Coset-Influence Decomposition and $2$-Adic Sibling-Coalescence Barrier; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{OPEN}]
+\label{thm:collatz-coalescence-barrier}
+For all $m \ge 0$ and $r \ge 1$ ($k = m + r$), the coordinate influences of $b_k$ obey:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact coset decomposition and $\Delta_r$ algebra:} One has the exact identity
+\[
+\Inf_m(b_{m+r}) = \E_{u\in\Z/2^m\Z}\bigl[\Delta_r(3^{w_m(u)}\bmod 2^r,\, T^m(u)\bmod 2)\bigr],
+\]
+where $\Delta_r(a, 0) = \Delta_r(-a, 1)$, $\Delta_r(a, \epsilon) + \Delta_r(a + 2^{r-1}, \epsilon) = 1$ ($r \ge 2$), $\E_{H_r}[\Delta_r(\cdot, \epsilon)] = \frac{1}{2}$ ($r \ge 4$), and $\Delta_r(a, 0) \in \frac{2\Z+1}{2^{r-2}}$ for $a \equiv 1 \pmod 4$. Pairing $c$ with $c + 2^{r-3}$ gives $\Inf_m(b_{m+r}) \ge \frac{1}{2} - \frac{1}{2} E_{m,r}$, and exhaustive certification for $r = 4 \dots 11$ yields the unconditional total-influence floor $I(b_k) \ge \frac{801}{256}$ for ALL $k \ge 12$.
+\item \emph{Infinite $2$-adic sibling-coalescence barrier \ep{NULL}:} Let $C_s := \{u \in \Z_2 : T^s(2u) = T^s(2u+1),\, w_s(2u)=w_s(2u+1)\}$. For every $s \ge 3$, the pairwise-disjoint clopen cosets $2u \equiv 2^{s-2}-2$ ($s \ge 4$ even) and $2u \equiv 3\cdot 2^{s-2}-2$ ($s \ge 3$ odd) $\pmod{2^s}$ coalesce identically at step $s$ with $w = s - 2$; adjoining the disjoint $s = 9$ coset $2u \equiv 368 \pmod{512}$ yields
+\begin{equation}
+\label{eq:coalescence-measure}
+\mu_2(C_s) \ge \frac{1}{2} - 2^{1-s} \;\;(\forall\, s \ge 3), \qquad
+\mu_2\!\left(\bigcup_{s \ge 3} C_s\right) \ge \frac{129}{256} > \frac{1}{2}
+\end{equation}
+(exact $\mu_2(C_{14}) = 4354/8192 = 53.15\%$). Coalescence forces $\Inf_0(b_k)$ below $\frac{1}{4}$ for $k \ge 14$ ($0.24014$ at $k = 17$) and $\min_{H_r}\Delta_r^{\min}$ to $0.23383$ at $r = 17$, while carry-coupling $3^{\text{odd}} \equiv 3 \not\equiv 1 \pmod 4$ saturates maximum exact $\Parity_r$ subcubes of $b_k$ at $r = 4$ ($k = 7 \dots 10$), keeping unconditional $b_k \notin \ACz$ strictly \ep{OPEN}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Writing $x = u + 2^{m+1}M'$ ($x_m = 0$) in~\eqref{eq:collatz-carry-shift} yields $T^m(x) = T^m(u) + 2\cdot 3^{w_m(u)}M'$ and $T^m(x+2^m) = T^m(x) + 3^{w_m(u)}$; since $3^{w_m(u)}$ is odd, $T^m(x)\bmod 2^r$ is uniform on the parity coset of $T^m(u)\bmod 2$, proving~(1). For~(2), at even $s = 2m \ge 4$, $2u + 1 = 2^{2m}v + 2^{2m-2} - 1$ takes $2m-2$ odd steps to $3^{2m-2}\cdot 4v + (3^{2m-2}-1)$ followed by $2$ even steps to $3^{2m-2}v + \frac{3^{2m-2}-1}{4}$; $2u$ takes $1$ even, $2m-3$ odd, $1$ even, and $1$ odd step to the identical image. Odd $s = 2m+1$ is symmetric, and $v_2(2u+2) = s-2$ guarantees disjointness across all $s \ge 3$ and from $368 \equiv 0 \pmod 8$.
+\end{proof}
+
+Now consider generalized maps $T_{p,c}(x) = x/2$ ($x$ even), $(px+c)/2$ ($x$ odd) for any odd integers $p, c \ge 1$, with parity vector $Q_k^{(p,c)}$ and odd-branch affine map $L_{p,c}(x) = (px+c)/2$.
+
+\begin{theorem}[Universal $T_{p,c}$ Top-Monomial Law and Exact Three-Way Complexity Trichotomy; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:gen-tpc-trichotomy}
+For every pair of odd integers $p, c \ge 1$ and every $k \ge 3$, the generalized Collatz map $T_{p,c}$ obeys the following exact laws:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Universal Top-Monomial Parity Law:} $\Sigma_k^{(p,c)} \equiv \frac{c+1}{2} \pmod 2$ independently of $p$. Hence $\deg_{\Ftwo}(b_k^{(p,c)}) = k - 1$ with full odd-dyadic support $2^{k-1}$ whenever $c \equiv 1 \pmod 4$, whereas $\deg_{\Ftwo}(b_k^{(p,c)}) \le k - 2$ whenever $c \equiv 3 \pmod 4$.
+\item \emph{Three-way complexity trichotomy:}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Tier~1 ($p = 1, c = 1$):} $T_{1,1}(x) = \lceil x/2 \rceil$ (\lean{T11_eq_ceil_half}) collapses identically to $T_{1,1}^k(x) = \lceil x/2^k \rceil$ (\lean{T11_iter_collapse}), $Q_k^{(1,1)}(x) \equiv -x \pmod{2^k}$ is an $\ACz$ involution, and $I(b_k^{(1,1)}) = 1 + \frac{k-1}{2^{k-2}} \to 1$, $\Kcube(b_k^{(1,1)}) = \frac{(k-1)(k+2)}{2^{k-3}} \to 0$ despite $\deg_{\Ftwo} = k - 1$ (refuting degree-alone hardness \ep{NULL}!).
+\item \emph{Tier~2 ($p = 1, c \ge 3$ odd, reversed separation):} While $(Q_k^{(1,c)})^{-1}(v) \equiv -cv \pmod{2^k} \in \ACz$, the \emph{forward} map $Q_k^{(1,c)}(x) \equiv -c^{-1}x \pmod{2^k}$ lies strictly in $\TCz \setminus \ACz[2]$ unconditionally (embedding $\MOD_{q_{\mathrm{odd}}} \notin \ACz[2]$~\cite{razborov1987,smolensky1987} on the sparse subcube $x(y) = \sum_{j=0}^{m-1} y_j 2^{dj}$, $d = \ord_c(2)$, while lying in $\TCz$ by~\cite{hab2002}).
+\item \emph{Tier~3 ($p \ge 3, c \ge 1$ odd):} Direction reverses: $(Q_k^{(p,c)})^{-1} \in \TCz \setminus \ACz$ unconditionally via Lifting the Exponent at $t = 1$ ($p \equiv 3 \pmod 4$) or $t = v_2(p-1) \ge 2$ ($p \equiv 1 \pmod 4$), extracting $\Parity_m(v)$ in $O(1)$ depth. In $\Aff_1(\Q)$, $[L_0, L_{p,c}](x) = x - \frac{c}{4}$ (\lean{gen_collatz_commutator}, independent of $p \neq 0$!) and $\langle L_0, L_{p,c}\rangle^+$ is free of rank $2$, while the slope group jumps from rank~$1$ ($2^{\Z}$ at $p = 1$) to rank~$2$ ($2^{\Z} \times p^{\Z}$ at $p \ge 3$).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Writing $pu + \frac{p+c}{2} = M q_u + r_u$ ($M = 2^{k-2}$) and summing over $0 \le u < M$ yields $\sum q_u = \frac{(p-1)M + c + 1}{2} \equiv \frac{c+1}{2} \pmod 2$. For $p = 1$, $T_{1,c}^k(x) = (x + c Q_k^{(1,c)}(x))/2^k \in \Z_2$ forces $Q_k^{(1,c)}(x) \equiv -c^{-1}x \pmod{2^k}$; restricting $x(y) = \sum y_j 2^{dj}$ puts $x(y) \equiv \sum y_j \pmod c$, whose residue mod $c$ is decoded uniquely by the top $\lceil\log_2 c\rceil + 1$ bits of $-c^{-1}x(y) \bmod 2^k$. For $p \ge 3$, $p^{-w} \equiv 1 + 2^t(w\bmod 2) \pmod{2^{t+1}}$ extracts $\Parity_m(v)$ from $(Q_{m+t+1}^{(p,c)})^{-1}(v,1,0^{t-1}) - (Q_{m+t+1}^{(p,c)})^{-1}(v,0,0^{t-1}) \equiv -c p^{-(w+1)} 2^m \pmod{2^{m+t+1}}$.
+\end{proof}
+
+\begin{theorem}[Conway FRACTRAN Prime-Exponent State-Manifold Algebra; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{PROVED (computer-assisted)}]
+\label{thm:fractran-algebra}
+Under the prime-exponent chart $\Ecal(N) = (v_1, \dots, v_\pi) \in \Z_{\ge 0}^\pi$ ($N = \prod_{i=1}^\pi \pfrak_i^{v_i}$), a FRACTRAN program $\Fcal = [p_1/q_1, \dots, p_m/q_m]$ acts as priority-guarded lattice translation $v \mapsto v + \Delta^{(j^*)}$ where $j^*(v) = \min\{j : v \ge d^{(j)}\}$. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Single-fraction $\TCz$ integrability:} Every single-fraction program $[p/q]$ ($\gcd(p,q)=1, q > 1$) halts in exact closed form $T_{\mathrm{halt}}(v) = \min_{\Delta_i < 0} \lfloor v_i / |\Delta_i| \rfloor$ with $v_{\mathrm{final}} = v + T_{\mathrm{halt}}(v)\Delta \in \TCz$ (certified for Conway \code{ADD} $= [3/2]$ and $[15/14]$).
+\item \emph{Priority-guard non-commutativity and universality:} Overlapping guards break commutativity (Conway~\cite{conway1972,conway1987}): in Conway \code{MULT} $= [\frac{455}{33}, \frac{11}{13}, \frac{1}{11}, \frac{3}{7}, \frac{11}{2}, \frac{1}{3}]$, $[f_{455/33}, f_{1/11}](33)$ gives $455 \neq 3$ and $2^a 3^b \mapsto 5^{ab}$ halts in exact quadratic time $3ab + 2a + b$ (certified $\forall\, 0 \le a, b \le 6$), while 14-fraction \code{PRIMEGAME} hits primes $2, 3, 5, 7, 11, 13$ at exact step counts $(19, 69, 280, 707, 2363, 3876)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Rule 184 tropical \texorpdfstring{$(\min, +)$}{(min, +)} separation and the 4-tier CA taxonomy}
+
+Elementary cellular automaton Rule~184 ($R_{184}(a,b,c) = (a \wedge \neg b) \vee (b \wedge c) = a \oplus ab \oplus bc$) models nonlinear 1D traffic flow (\code{10 -> 01}) yet linearizes in the tropical $(\min, +)$ semiring.
+
+\begin{theorem}[Rule~184 Tropical Fast-Forwarding, Uniform Influence, and Unconditional $\TCz \setminus \ACz$ Separation; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{PROVED (computer-assisted)}]
+\label{thm:rule184-tropical}
+For every $T \ge 1$ and light-cone input $x = (x_0, \dots, x_{2T}) \in \{0,1\}^{2T+1}$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Tropical min-parity closed form:} The Burgers height walk $\phi_0(v) := \sum_{i=0}^{v-1}(1 - 2x_i)$ satisfies $\phi_{t+1}(v) = \min(\phi_t(v-1), \phi_t(v+1)) + 1$, collapsing the $T$-step center cell to
+\begin{equation}
+\label{eq:rule184-minparity}
+R_{184}^T(x_0, \dots, x_{2T}) = \left(\min_{0 \le v \le 2T+1} \sum_{i=0}^{v-1} (1 - 2x_i)\right) \bmod 2 \in \TCz.
+\end{equation}
+\item \emph{Exact uniform influence and unconditional $\TCz \setminus \ACz$ separation:} Every coordinate $j \in \{0, \dots, 2T\}$ has identical influence $\Inf_j(R_{184}^T) = 2^{-2T}\binom{2T}{T}$, yielding the exact identity $I(R_{184}^T) = (2T+1)2^{-2T}\binom{2T}{T} = I(\Maj_{2T+1})$ (\lean{rule184_influence_eq_maj}, with step ratio $\frac{2T+3}{2T+2}$ in \lean{rule184_influence_ratio}, exact benchmark $I(R_{184}^5) = 693/256$ in \lean{rule184_influence_T5}, and unconditional lower bound $I(R_{184}^T)^2 \ge T + 1$ in \lean{rule184_influence_sq_ge}). By Boppana~\cite{boppana1997} and Tal~\cite{tal2017}, every depth-$d$ $\ACz$ circuit for $R_{184}^T$ requires size $2^{\Omega(T^{1/(2(d-1))})}$, proving $R_{184}^T \in \TCz \setminus \ACz$ unconditionally.
+\item \emph{Complete four-tier CA taxonomy:} As certified in Table~\ref{tab:ca-4tier}, the joint four-invariant signature $(I, \Kcube, \deg_{\Ftwo}, \Hspec)$ cleanly separates all four tiers: Tier~1 ($\ACz$: $I = O(1), \Kcube = 0$), Tier~2 ($\ACz[2]$: $\deg_{\Ftwo} = 1, \Hspec = 0$), Tier~3 (tropical $\TCz$ Rule~184: $\deg_{\Ftwo}, \Hspec = \Theta(T)$ yet $I = \Theta(\sqrt{T})$ and $\Kcube < \Kcube(\Maj) = \Theta(T^{3/2})$), and Tier~4 ($\Pcls$-complete/chaotic Rules~110, 30, $\Life$, and Collatz: linear $I = \Theta(T)$ and quadratic $\Kcube = \Theta(T^2)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct check on all four pairs $(x_{v-1}, x_v)$ verifies $\phi_{t+1}(v) = \min(\phi_t(v-1), \phi_t(v+1)) + 1$, giving $\phi_T(T) = T + M_{\mathrm{even}}(x)$ and $\phi_T(T+1) = T + M_{\mathrm{odd}}(x)$; since $\phi_0(v) \equiv v \pmod 2$, $M_{\mathrm{odd}} < M_{\mathrm{even}} \iff \min_v \phi_0(v)$ is odd, proving~\eqref{eq:rule184-minparity} (cf.\ Fuk\'s~\cite{fuks1997}). Fixing $j$ and putting $L := \min_{v \le j} \phi_0(v)$, $R := \min_{v \ge j+1} \phi_0(v)$, flipping $x_j : 0 \mapsto 1$ shifts $R \mapsto R - 2$, flipping $\min(L, R)\bmod 2$ iff $R = L + 1$, i.e., iff independent walk maxima $A = \max_{v \le j}(\phi_0(j)-\phi_0(v))$ (length $j$) and $B = \max_{v \ge j+1}(\phi_0(j+1)-\phi_0(v))$ (length $2T-j$) are equal. By the reflection principle, $\Prob[A=k] = p_j(k)+p_j(k+1)$; since $j \equiv 2T-j \pmod 2$, $\Inf_j(R_{184}^T) = \sum_{k \ge 0} \Prob[A=k]\Prob[B=k] = \sum_{r\in\Z} p_j(r)p_{2T-j}(r) = \Prob[S_{2T}=0] = 2^{-2T}\binom{2T}{T}$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact four-tier cellular automaton complexity and 5D curvature benchmark at $T = 5$ ($n = 11$, $2{,}048$ states; Margolus \code{SWAP}/\code{CNOT} certified through $T = 6$).}
+\label{tab:ca-4tier}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrl@{}}
+\toprule
+Tier \& Automaton & Algebraic Structure & $I(R^5)$ & $\Kcube(R^5)$ & $\deg_{\Ftwo}$ & $M_{\mathrm{ANF}}$ & $|\supp|/2^{11}$ & $\Hspec$ & Exact Class \\
+\midrule
+Tier~1: ECA 204/51/15 & Reversible shift/NOT & $1$ & $0$ & $1$ & $1$ & $1/2048$ & $0.0000$ & $\ACz$ \ep{PROVED} \\
+Tier~1: Margolus \code{SWAP} & Reversible 2-cell block & $1$ & $0$ & $1$ & $1$ & $1/2^n$ & $0.0000$ & $\ACz$ \ep{PROVED} \\
+Tier~2: Margolus \code{CNOT} & $\Ftwo$-linear block & $5$ & $80$ & $1$ & $5$ & $1/1024$ & $0.0000$ & $\ACz[2]$ \ep{PROVED} \\
+Tier~2: ECA Rule~90 & Abelian $\Ftwo$-Lie & $4$ & $48$ & $1$ & $4$ & $1/2048$ & $0.0000$ & $\ACz[2]\setminus\ACz$ \ep{PROVED} \\
+Tier~2: ECA Rule~150 & Abelian $\Ftwo$-Lie & $9$ & $288$ & $1$ & $9$ & $1/2048$ & $0.0000$ & $\ACz[2]\setminus\ACz$ \ep{PROVED} \\
+Tier~3: ECA Rule~184 & Tropical $(\min,+)$ & $693/256$ & $1795/64$ & $9$ & $259$ & $1187/2048$ & $6.9357$ & $\TCz\setminus\ACz$ \ep{PROVED} \\
+Tier~4: ECA Rule~110 & Cubic universal CA & $1073/256$ & $7649/128$ & $10$ & $192$ & $1024/2048$ & $7.1980$ & $\Pcls$-complete \ep{CITED} \\
+Tier~4: ECA Rule~30 & Left-triang.\ chaotic & $151/32$ & $5017/64$ & $9$ & $346$ & $878/2048$ & $6.8006$ & $\Pcls$ (conj.\ $\notin\NC$) \\
+\bottomrule
+\end{tabular}}
+\end{table}

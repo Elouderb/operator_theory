@@ -1,0 +1,138 @@
+\section{Quaternionic 3D Special Relativity (\texorpdfstring{$\SO^+(1,3)$}{SO+(1,3)}), 7D Octonionic \texorpdfstring{$G_2$}{G2} Relativity, and Thomas--Wigner Transcendence}
+\label{sec:quat-oct-relativity}
+
+We now lift the 1D relativistic $s = -2$ conic $\Ccal_q$ of Section~\ref{sec:conic-elliptic} into 3D Special Relativity on $\R^3 \cong \im(\Hbb)$ (where non-commutativity manifests as Einstein--Ungar gyrogroups and Thomas--Wigner precession) and 7D non-associative octonionic relativity on $\R^7 \cong \im(\Obb)$ (governed by $G_2 = \Aut(\Obb)$ and a universal orthogonal decoupling from the octonion associator), concluding with the complete transcendence theory of 3D Thomas--Wigner precession angles.
+
+\subsection{3D Einstein--Ungar gyrogroup, spinor Thomas--Wigner quaternion, and signed-\texorpdfstring{$q$}{q} Gauss--Bonnet unification}
+
+Identify $\R^3 \cong \im(\Hbb)$ with Euclidean dot product $\ba \cdot \bb$, cross product $\ba \times \bb$ (obeying Lagrange's identity $\|\ba\times\bb\|^2 + (\ba\cdot\bb)^2 = \|\ba\|^2\|\bb\|^2$, \lean{lagrange_identity_3D}), and 3D quadric $\Hcal_q^3 : r^2 - q\|\bx\|^2 = 1 - q$, $R_q(\bx) := \sqrt{(1-q) + q\|\bx\|^2}$. For $q \in (0, 1)$, the unit 4-velocity $u_q(\bx) = (R_q(\bx)/\sqrt{1-q},\; \sqrt{q/(1-q)}\,\bx)^T \in \Hbb^3$ induces Einstein's 3-velocity $\bv_q(\bx) := \sqrt{q}\,\bx / R_q(\bx) \in \BbbBall^3$.
+
+\begin{theorem}[Quaternionic 3D Einstein--Ungar Gyrogroup and $\SL(2,\C)$ Spinor Thomas--Wigner Precession; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]
+\label{thm:quat-3d-gyrogroup}
+For $q \in (0, 1)$ and $\ba, \bb, \bc \in \R^3$, define the $\sqrt{q}$-free algebraic 3D relativistic addition law and Thomas--Wigner gyroautomorphism ($R_a := R_q(\ba)$, $R_b := R_q(\bb)$, $D := D_q(\ba,\bb) := (R_a+\sqrt{1-q})(R_b+\sqrt{1-q}) + q(\ba\cdot\bb) > 0$, $\bN := q(\ba\times\bb)$):
+\begin{align}
+\ba \oplus_{-2,q} \bb &:= \frac{R_b}{\sqrt{1-q}}\,\ba + \bb + \frac{q(\ba\cdot\bb)}{\sqrt{1-q}\,(R_a + \sqrt{1-q})}\,\ba, \label{eq:oplus3d}\\
+\gyr[\ba,\bb]\,\bc &:= \bc - \frac{2D}{D^2+\|\bN\|^2}(\bN\times\bc) + \frac{2}{D^2+\|\bN\|^2}\,\bN\times(\bN\times\bc). \label{eq:gyr3d}
+\end{align}
+Then the following geometric, spinor, and algebraic laws hold:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact Lorentz-factor composition and Einstein isomorphism:} $R_q(\ba \oplus_{-2,q} \bb) = (R_a R_b + q(\ba\cdot\bb))/\sqrt{1-q}$ (\lean{R3_oplus3D_sq}, \lean{R3_oplus3D}), $\bv_q(\ba\oplus_{-2,q}\bb) = \bv_q(\ba) \oplus_E \bv_q(\bb)$, and left-translation by $-\be_1$ recovers Box--Cox 1D $A_{-2,q}^{\mathrm{BC}}$ identically along $\R\be_1$.
+\item \emph{$\SO^+(1,3)$ boost factorization and $\SL(2,\C)$ spinor polar decomposition:} Letting $B_q(\ba) \in \SO^+(1,3)$ be the pure boost and $H_q(\ba) = \frac{(\gamma_a+1)I_2 + \bu_a\cdot\bsigma}{\sqrt{2(\gamma_a+1)}} \in \SL(2,\C)$ its Hermitian spinor lift,
+\begin{align}
+B_q(\ba) B_q(\bb) &= B_q(\ba\oplus_{-2,q}\bb)\diag\bigl(1, \gyr[\ba,\bb]\bigr), \notag\\
+H_q(\ba) H_q(\bb) &= H_q(\ba\oplus_{-2,q}\bb)\,\phi\bigl(U_q(\ba,\bb)\bigr), \label{eq:spinor-polar}
+\end{align}
+where $U_q(\ba,\bb) = \widetilde{U}_q(\ba,\bb)/\|\widetilde{U}_q(\ba,\bb)\| \in S^3 \subset \Hbb$ is the unit Thomas--Wigner quaternion with unnormalized spinor $\widetilde{U}_q(\ba,\bb) = D - q(\ba\times\bb)$, exact squared norm
+\begin{align}
+\|\widetilde{U}_q(\ba,\bb)\|^2 &= D^2 + q^2\|\ba\times\bb\|^2 \notag\\
+&= 2(R_a+\sqrt{1-q})(R_b+\sqrt{1-q})(R_{a\oplus b}+\sqrt{1-q})\sqrt{1-q} \label{eq:tw-quat-norm}
+\end{align}
+(\lean{thomas_wigner_quat_norm_sq}), adjoint action $\gyr[\ba,\bb]\bc = U_q\bc U_q^{-1}$, and exact precession angle $\omega_{\mathrm{TW}} \in [0,\pi)$ given by
+\begin{align}
+\tan\frac{\omega_{\mathrm{TW}}(\ba,\bb;q)}{2} &= \frac{q\,\|\ba\times\bb\|}{(R_a+\sqrt{1-q})(R_b+\sqrt{1-q}) + q(\ba\cdot\bb)}, \notag\\
+\cos\omega_{\mathrm{TW}} &= \frac{D^2 - \|\bN\|^2}{D^2 + \|\bN\|^2}. \label{eq:tw-angle}
+\end{align}
+\item \emph{All Ungar gyrogroup axioms:} $(\R^3, \oplus_{-2,q})$ is a gyrocommutative gyrogroup~\cite{ungar2008}: left identity $\bzero$, left inverse $-\ba$, left gyroassociativity $\ba\oplus(\bb\oplus\bc) = (\ba\oplus\bb)\oplus\gyr[\ba,\bb]\bc$, gyrocommutativity $\ba\oplus\bb = \gyr[\ba,\bb](\bb\oplus\ba)$, left loop property $\gyr[\ba\oplus\bb,\bb] = \gyr[\ba,\bb]$, and left cancellation (certified to $3.30\times 10^{-134}$ at $135$ dps).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Applying $B_q(\ba)$ to $u_q(\bb)$ and dividing the spatial part by $\sqrt{q/(1-q)}$ yields~\eqref{eq:oplus3d} and $R_q(\ba\oplus\bb) = (R_a R_b + q(\ba\cdot\bb))/\sqrt{1-q}$. In the biquaternion algebra $\Hbb \otimes_\R \C \cong \C^{2\times 2}$, writing $H_q(\ba) = c_a + i\bw_a$ and taking the real-quaternion part $\re_\C(H_q(\ba)H_q(\bb)) = (c_a c_b + \bw_a\cdot\bw_b) - (\bw_a\times\bw_b)$ immediately yields $\widetilde{U}_q(\ba,\bb) = D - q(\ba\times\bb)$, whose squared norm~\eqref{eq:tw-quat-norm} follows from Lagrange's identity. All Ungar gyrogroup axioms follow from associativity and transposition ($B_q(\bx)^T = B_q(\bx)$) of the polar factorization~\eqref{eq:spinor-polar} in $\SO^+(1,3)$.
+\end{proof}
+
+\begin{theorem}[Signed-$q$ 3D Geometric Unification ($\Hbb^3 \leftrightarrow \R^3 \leftrightarrow S^3$) and Gauss--Bonnet Area Law; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:signed-q-3d-gauss-bonnet}
+As $q$ sweeps continuously across $(-\infty, 1)$, the SINGLE algebraic pair $(\oplus_{-2,q}, \gyr[\ba,\bb])$ smoothly unifies all three constant-curvature 3D spaces with sectional curvature $K_q = -\frac{q}{1-q}$: hyperbolic $\Hbb^3 = \SO^+(1,3)/\SO(3)$ ($0 < q < 1$, Thomas precession), flat $\R^3$ ($q = 0$, $\ba \oplus_{-2,0}\bb = \ba + \bb$, $\omega_{\mathrm{TW}} \equiv 0$), and the 3-sphere $S^3 = \SO(4)/\SO(3)$ ($q < 0$, exact $\SO(4)$ boost factorization $B_{\mathrm{sph}}(\ba)B_{\mathrm{sph}}(\bb) = B_{\mathrm{sph}}(\ba\oplus\bb)\diag(1,\gyr)$ with opposite-sign Euler--Rodrigues holonomy, certified to $8.60\times 10^{-137}$ at $q = -1/3$). For infinitesimal boosts $\varepsilon\ba, \varepsilon\bb$, the signed holonomy angle obeys the universal Gauss--Bonnet area law
+\begin{equation}
+\label{eq:gauss-bonnet-3d}
+\omega_{\mathrm{signed}}(\varepsilon\ba, \varepsilon\bb; q) = \frac{q}{2(1-q)}\,\|\ba\times\bb\|\,\varepsilon^2 + O(\varepsilon^4) = -K_q\cdot \mathrm{Area}\bigl(\triangle(\bzero, \varepsilon\ba, \varepsilon\bb)\bigr) + O(\varepsilon^4).
+\end{equation}
+\end{theorem}
+
+\subsection{3D Strip-2 scalar multiplication and the rational \texorpdfstring{$\SO(3,\Q)$}{SO(3,Q)} boost lattice}
+
+Define 3D Strip-2 scalar multiplication along rays by $M_{-2,q}^{\mathrm{3D}}(\ba, b) = b \otimes_{-2,q} \ba := \sqrt{\frac{1-q}{q}}\sinh(b\,\eta_q(\ba))\hat{\ba}$ ($\eta_q(\ba) = \arsinh(\sqrt{q/(1-q)}\|\ba\|)$), and for rational $q \in \Q\setminus\{1\}$ ($K := q/(1-q)$) define the rational and integral Lorentz-factor boost lattices $\Lcal_q(\Q) := \{\bx \in \Q^3 : \gamma_q(\bx) = \sqrt{1+K\|\bx\|^2} \in \Q_{>0}\}$ and $\Lcal_{1/2}(\Z) := \{\bx \in \Z^3 : \sqrt{1+\|\bx\|^2} \in \Z_{\ge 1}\}$.
+
+\begin{theorem}[3D Strip-2 Gelfond--Schneider Dichotomy, Rational $\SO(3,\Q)$ Lattice Closure, and Integral Anatomy; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]
+\label{thm:strip2-3d-lattice}
+The 3D Strip-2 action and rational/integral boost lattices satisfy:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Associativity, Chebyshev--Lucas law, and 3D Gelfond--Schneider dichotomy:} $M_{-2,q}^{\mathrm{3D}}(\ba, n) = U_{n-1}(\gamma_a)\ba$ for all $n \in \Z_{\ge 1}$, and for all $q \in ((-\infty,1)\setminus\{0\})\cap\Qbar$, $\ba \in \Qbar^3\setminus\{\bzero\}$, and $b \in \Qbar$, $M_{-2,q}^{\mathrm{3D}}(\ba, b) \in \Qbar^3 \iff b \in \Q$ (every nonzero coordinate is individually transcendental for $b \in \Qbar\setminus\Q$ by~\cite{gelfond1934,schneider1934}, e.g.\ $M_{-2,1/2}^{\mathrm{3D}}((1,1,1),\sqrt{2})_i = \frac{(2+\sqrt{3})^{\sqrt{2}}-(2+\sqrt{3})^{-\sqrt{2}}}{2\sqrt{3}} = 1.81411151\ldots \in \Tbb$).
+\item \emph{Exact rational sub-gyrogroup and $\SO(3,\Q)$ Thomas--Wigner matrices:} Via the birational M\"obius map $\bt \mapsto (\frac{1+K\|\bt\|^2}{1-K\|\bt\|^2}, \frac{2\bt}{1-K\|\bt\|^2})$, $\Lcal_q(\Q)$ is closed under $\oplus_{-2,q}$, and rescaling $\widetilde{U}_q$ by $(1-q)^{-1}$ yields a $100\%$ rational quaternion $\widehat{U}_q(\ba,\bb) = ((\gamma_a+1)(\gamma_b+1)+K(\ba\cdot\bb)) - K(\ba\times\bb) \in \Hbb(\Q)^\times$ and rational rotation matrix $\gyr[\ba,\bb] \in \SO(3,\Q)$!
+\item \emph{Integral $\Lcal_{1/2}(\Z)$ anatomy and \ep{NULL} non-closure:} By Legendre's three-square theorem, $\gamma \ge 1$ occurs in $\Lcal_{1/2}(\Z)$ iff $\gamma^2 - 1 \neq 4^a(8b+7)$. Unlike 1D, $\Lcal_{1/2}(\Z)$ is NOT closed under 3D $\oplus_{-2,1/2}$ \ep{NULL}: $(1,1,1) \oplus_{-2,1/2} (2,2,0) = (\frac{19}{3}, \frac{19}{3}, \frac{13}{3}) \notin \Z^3$ because $(\gamma_a+1) = 3 \nmid 4 = \ba\cdot\bb$. Closure holds on all orthogonal pairs, all integer $\SO^+(1,3,\Z)$ boosts (e.g.\ $(2,2,0)\oplus(0,2,2) = (8,10,2)$), and universally under Strip-2 $n\otimes\ba = U_{n-1}(\gamma_a)\ba$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{7D octonionic \texorpdfstring{$G_2$}{G2} relativity and the Universal Orthogonal Decoupling Theorem}
+
+Equip $\Obb = \Hbb \oplus \Hbb e_4$ with Cayley--Dickson multiplication $(a,b)(c,d) = (ac - \bar{d}b,\, da + b\bar{c})$ and oriented Fano triples $(1,2,3)$, $(1,4,5)$, $(2,4,6)$, $(3,4,7)$, $(6,1,7)$, $(2,5,7)$, $(5,3,6)$, yielding $[e_1, e_2, e_4]_{\Obb} = 2e_7 \neq 0$ (\lean{octonionic_fano_witness}). Lifting~\eqref{eq:oplus3d} to $\im(\Obb) \cong \R^7$ together with the dimension-free gyroautomorphism
+\[
+\gyr_7[\ba,\bb]\bc = \bc + 2\frac{A\ba + B\bb}{D^2 + q^2(\|\ba\|^2\|\bb\|^2 - \langle\ba,\bb\rangle^2)}
+\]
+yields the following 7D theory:
+
+\begin{theorem}[7D Octonionic $G_2$-Equivariant Relativity, Moufang Double-Reflection, and Universal Orthogonal Decoupling; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:oct-orthogonal-decoupling}
+On pure-imaginary Cayley--Dickson octonions $\im(\Obb) \cong \R^7$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{$G_2$-equivariance and $\SO^+(1,7)$ gyrogroup axioms:} Every $g \in G_2 = \Aut(\Obb) \subset \SO(7)$ satisfies $g(\ba\oplus_{-2,q}\bb) = g(\ba)\oplus_{-2,q} g(\bb)$ and $g(\gyr_7[\ba,\bb]\bc) = \gyr_7[g(\ba),g(\bb)]g(\bc)$. Despite non-associativity of $\Obb$, $(\im(\Obb), \oplus_{-2,q})$ obeys ALL Ungar gyrogroup axioms unconditionally via $8\times 8$ $\SO^+(1,7)$ boost factorization (certified to $6.88\times 10^{-136}$ at $135$ dps), with $\gyr_7[\ba,\bb]$ rotating $\spann(\ba,\bb)$ by $\omega_{\mathrm{TW}}$ and fixing the 5D orthogonal complement $\spann(\ba,\bb)^\perp$ pointwise.
+\item \emph{Moufang double-reflection vs.\ single-octonion conjugation leakage \ep{NULL}:} Setting $\bu_1 := \hat{\bb}$ and $\bu_2 := \cos(\frac{\omega_{\mathrm{TW}}}{2})\hat{\bb} + \sin(\frac{\omega_{\mathrm{TW}}}{2})\hat{\ba}_\perp$, the Moufang double-reflection $\gyr_7[\ba,\bb]\bc = \bu_2(\bu_1\bc\bu_1)\bu_2$ realizes $\gyr_7$ identically on all of $\im(\Obb)$ ($\Spin(7)$). By contrast, naive single-octonion conjugation $U_q\bc U_q^{-1}$ fails outside the Artin quaternionic slice $\spann(\ba,\bb,\ba\times_{\Obb}\bb)$ \ep{NULL}: at $q = 1/2$, $U_q(e_1,e_2)\, e_4\, U_q(e_1,e_2)^{-1}$ leaks into $e_7$ with exact coefficient $-1/3 \neq 0$.
+\item \emph{Universal Orthogonal Decoupling Theorem ($21$ symbolic variables, constructive):} Define the 3-boost gyro-defect $\Delta_{\mathrm{gyro}}(\ba,\bb,\bc) := (\ba\oplus(\bb\oplus\bc)) - ((\ba\oplus\bb)\oplus\bc)$ and the octonionic associator $[\ba,\bb,\bc]_{\Obb} := (\ba\bb)\bc - \ba(\bb\bc)$. Over ANY commutative ring $R$, the scalar part of $[\ba,\bb,\bc]_{\Obb}$ vanishes (\lean{assoc7_scalar_zero}) and $[\ba,\bb,\bc]_{\Obb}$ is identically orthogonal to $\ba$, $\bb$, and $\bc$ (\lean{assoc7_perp_left}, \lean{assoc7_perp_mid}, \lean{assoc7_perp_right}), hence orthogonal to ALL of $\spann_R(\ba,\bb,\bc)$ (\lean{octonionic_universal_orthogonal_decoupling}, constructive on \code{[propext, Quot.sound]}!). Since $\Delta_{\mathrm{gyro}}(\ba,\bb,\bc) \in \spann_\R(\ba,\bb,\bc)$,
+\begin{equation}
+\label{eq:oct-decoupling}
+\bigl\langle \Delta_{\mathrm{gyro}}(\ba, \bb, \bc),\;\; [\ba, \bb, \bc]_{\Obb} \bigr\rangle \equiv 0 \qquad (\forall\, q \in \R,\;\; \forall\, \ba, \bb, \bc \in \im(\Obb))
+\end{equation}
+(\lean{octonionic_gyro_defect_orthogonal_to_associator}). At $(e_1, e_2, e_4)$, $\Delta_{\mathrm{gyro}} = \bzero$ while $[e_1,e_2,e_4]_{\Obb} = 2e_7$; at $(e_1, e_2, e_1+e_4)$, both are nonzero and strictly orthogonal.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(2), Artin's alternativity makes $S_{\bu}(\bc) = \bu\bc\bu = \bc - 2\langle\bu,\bc\rangle\bu$ an exact hyperplane reflection across $\bu^\perp$, so composing $S_{\bu_2} \circ S_{\bu_1}$ rotates $\spann(\ba,\bb)$ by $\omega_{\mathrm{TW}}$ and fixes $\spann(\ba,\bb)^\perp$. For~(3), using $\langle xy, z\rangle = \langle x, z\bar{y}\rangle$ and $\bar{\bc} = -\bc$ gives $\langle (\ba\bb)\bc, \ba\rangle = -\|\ba\|^2\langle\bb,\bc\rangle = \langle\ba(\bb\bc),\ba\rangle$, so $\langle[\ba,\bb,\bc]_{\Obb},\ba\rangle = 0$; total alternation yields orthogonality to $\spann(\ba,\bb,\bc) \ni \Delta_{\mathrm{gyro}}(\ba,\bb,\bc)$.
+\end{proof}
+
+\subsection{Unconditional transcendence of Thomas--Wigner angles, exact resonances, and Baker--W\"ustholz bounds}
+
+For non-collinear algebraic boosts $\ba, \bb \in \Qbar^3$ at $q \in ((-\infty,1)\setminus\{0\})\cap\Qbar$, set $\zeta_{\mathrm{TW}} := e^{i\omega_{\mathrm{TW}}} = \frac{D^2 - \|\bN\|^2 + 2iD\|\bN\|}{D^2 + \|\bN\|^2} \in (S^1 \cap \Qbar) \setminus \{\pm 1\}$.
+
+\begin{theorem}[Niven--Gelfond--Schneider Transcendence, Exact Resonances, and Baker--W\"ustholz Bounds; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{OPEN}]
+\label{thm:tw-niven-transcendence}
+For every non-collinear algebraic boost pair $(\ba, \bb)$ at algebraic $q < 1$ ($q \neq 0$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Universal angle transcendence and ratio dichotomy:} Hermite--Lindemann~\cite{hermite1873,lindemann1882} implies $\omega_{\mathrm{TW}} = -i\log\zeta_{\mathrm{TW}} \in \Tbb$ unconditionally, and Gelfond--Schneider~\cite{gelfond1934,schneider1934} applied to $\zeta_{\mathrm{TW}} = (-1)^{\omega_{\mathrm{TW}}/\pi}$ gives
+\begin{equation}
+\label{eq:tw-dichotomy}
+\frac{\omega_{\mathrm{TW}}}{\pi} \in \Qbar \iff \frac{\omega_{\mathrm{TW}}}{\pi} \in \Q \iff \zeta_{\mathrm{TW}} \in \mu_\infty.
+\end{equation}
+\item \emph{Exact Niven classification on $\Lcal_q(\Q)^2$ and all three resonance witnesses:} On the rational boost lattice $\Lcal_q(\Q)^2$, $\cos\omega_{\mathrm{TW}} \in \Q$ (Theorem~\ref{thm:strip2-3d-lattice}(2)), so Niven's theorem~\cite{niven1956} proves $\omega_{\mathrm{TW}}/\pi \in \Tbb$ unconditionally iff $\cos\omega_{\mathrm{TW}} \notin \{\frac{1}{2}, 0, -\frac{1}{2}\}$, i.e.\ $\omega_{\mathrm{TW}} \notin \{\frac{\pi}{3}, \frac{\pi}{2}, \frac{2\pi}{3}\}$. All three resonances are realized at $q = 1/2$ (Table~\ref{tab:tw-resonances}):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item $\omega_{\mathrm{TW}} = \pi/3$ ($\ord(U_q) = 12$): all-integer orthogonal boosts $\ba = (2,2,0)$ ($\gamma=3$) and $\bb = (2,-2,4)$ ($\gamma=5$), certified in \lean{thomas_wigner_resonance_pi_div_3};
+\item $\omega_{\mathrm{TW}} = 2\pi/3$ ($\ord(U_q) = 6$): all-integer boosts $\ba = (12,-12,0)$ ($\gamma=17$) and $\bb = (-4,12,-8)$ ($\gamma=15$), certified in \lean{thomas_wigner_resonance_2pi_div_3};
+\item $\omega_{\mathrm{TW}} = \pi/2$ ($\ord(U_q) = 8$): minimal coplanar rational pair $(\frac{60}{11},0,0)$ and $(-\frac{30}{7},\frac{30}{7},0)$, together with the infinite Pell--NSW family $\ba^{(k)} = (\frac{a_k r_k}{r_k-1}, a_k, 0)$ and $\bb^{(k)} = (-\frac{a_k r_k}{r_k-1}, a_k, 0)$ ($a_k^2 + 1 = 2r_k^2$, $k \ge 1$).
+\end{itemize}
+\item \emph{2D coplanar obstruction \ep{NULL} and integral $\pi/2$ problem \ep{OPEN}:} In any 2-plane with rational unit normal $\hat{\bn} \in \Q^3$, $\tan(\omega_{\mathrm{TW}}/2) \in \Q$ cannot equal $1/\sqrt{3}$ or $\sqrt{3}$, proving $\pi/3, 2\pi/3$ are strictly 3D phenomena \ep{NULL}. For $\pi/2$ in $\Lcal_{1/2}(\Z)^2$, exhaustive search for $\gamma_a, \gamma_b < 1000$ yields $0$ solutions; existence of an all-integer $\pi/2$ witness remains \ep{OPEN}.
+\item \emph{Certified non-resonant witnesses and Baker--W\"ustholz effective separation:} On $\Lcal_q(\Q)^2$, non-resonant $\zeta_{\mathrm{TW}}$ has quadratic minimal polynomial $cZ^2 - bZ + c = 0$ and Weil height $h(\zeta_{\mathrm{TW}}) = \frac{1}{2}\ln c$, yielding the explicit Baker--W\"ustholz~\cite{baker-wustholz1993} rational bound $|\frac{\omega_{\mathrm{TW}}}{\pi} - \frac{p}{r}| > \frac{1}{\pi r}\exp(-C_{\mathrm{BW}}(2,2)\frac{\pi}{2} h'(\zeta_{\mathrm{TW}})\ln B')$ ($C_{\mathrm{BW}}(2,2) = 3.0142575\times 10^{10}$; algebraic transcendence measure via Waldschmidt~\cite{waldschmidt1993,waldschmidt2000}). Explicitly certified to $135$ dps (err $\le 4.30\times 10^{-136}$): $\mathrm{W1}$ at $(1,1,1),(2,-2,0)$ ($\cos\omega = 5/7$, $\omega/\pi = 0.2467517144\ldots$), $\mathrm{W2}$ at $(2,2,0),(0,2,2)$ ($\cos\omega = 11/14$, $\omega/\pi = 0.2122956150\ldots$), and spherical $\mathrm{W3}$ ($q=-1$) and $\mathrm{W4}$ ($q=-1/3$, $\cos\omega = 40/41$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Complete rational Thomas--Wigner resonance atlas ($\pi/3, \pi/2, 2\pi/3$) and certified non-resonant transcendental witnesses W1--W4 at $q = 1/2, -1, -1/3$.}
+\label{tab:tw-resonances}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Case / Witness & Parameters $(q;\, \ba,\, \bb)$ & Exact $\cos\omega_{\mathrm{TW}}$ & Orders / Min.\ Poly & Status / Value \\
+\midrule
+Resonance $\pi/3$ & $\frac{1}{2};\, (2,2,0), (2,-2,4)$ & $1/2$ & $\ord(\gyr, U_q) = (6, 12)$ & All-integer $\Lcal_{1/2}(\Z)^2$ \\
+Resonance $\pi/2$ (min) & $\frac{1}{2};\, (\frac{60}{11},0,0), (-\frac{30}{7},\frac{30}{7},0)$ & $0$ & $\ord(\gyr, U_q) = (4, 8)$ & Minimal rational (2D) \\
+Resonance $\pi/2$ (Pell) & $\frac{1}{2};\, (\pm\frac{a_k r_k}{r_k-1}, a_k, 0)$ & $0$ & $\ord(\gyr, U_q) = (4, 8)$ & Infinite Pell--NSW family \\
+Resonance $2\pi/3$ & $\frac{1}{2};\, (12,-12,0), (-4,12,-8)$ & $-1/2$ & $\ord(\gyr, U_q) = (3, 6)$ & All-integer $\Lcal_{1/2}(\Z)^2$ \\
+Witness W1 (int.\ orth.) & $\frac{1}{2};\, (1,1,1), (2,-2,0)$ & $5/7$ & $7Z^2 - 10Z + 7$ & $\omega/\pi = 0.2467517144\ldots \in \Tbb$ \\
+Witness W2 ($\SO^+(1,3,\Z)$) & $\frac{1}{2};\, (2,2,0), (0,2,2)$ & $11/14$ & $7Z^2 - 11Z + 7$ & $\omega/\pi = 0.2122956150\ldots \in \Tbb$ \\
+Witness W3 (spherical) & $-1;\, (\frac{1}{2},0,0), (0,\frac{1}{2},0)$ & $4\sqrt{14}/15$ & $225X^2 - 896$ ($2\cos$) & $\omega/\pi = 0.0212364096\ldots \in \Tbb$ \\
+Witness W4 (spherical) & $-\frac{1}{3};\, (\frac{6}{5},0,0), (0,\frac{6}{5},0)$ & $40/41$ & $41Z^2 - 80Z + 41$ & $\omega/\pi = 0.0704465750\ldots \in \Tbb$ \\
+\bottomrule
+\end{tabular}}
+\end{table}

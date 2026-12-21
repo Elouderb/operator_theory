@@ -1,0 +1,165 @@
+\section{The ``\texorpdfstring{$\infty$}{Infinity}-th Derivative'', \texorpdfstring{$\Jinf(\Mfive)/\Jinf(\Mseven)$}{J\^{}inf(M5)/J\^{}inf(M7)} Attractors, and Continuous 5D Fixed-Point Manifolds}
+\label{sec:infjet}
+
+We now classify the renormalized ``$\infty$-th derivative'' $D^\infty f(x) = \lim_{n\to\infty} c_n D^n f(x)$ across all four universal analytic regimes, construct the smooth $4$-parameter and $5$-parameter 5D fixed-point manifolds generalizing $e^x$ on $\Mfive$, establish their $6$-slice unconditional transcendence atlas, prove the quantized $\alpha \to \infty$ Mittag--Leffler staircase, and bridge directly to Paper~13's real and complex Weil jet bundles~\cite{louderback-paper13}.
+
+\subsection{The four-regime \texorpdfstring{$D^\infty$}{D\^{}inf} attractor classification}
+
+\begin{theorem}[Four-Regime $\infty$-th Derivative Attractor Classification; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NUMERICAL}]
+\label{thm:dinf-4regime}
+For an analytic germ $f$ near $x \in \C$ and $D := \frac{d}{dx}$, the renormalized jet $c_n D^n f(x)$ obeys the following exact four-regime classification:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Regime~1 --- Exponential-type entire functions (P\'olya--Borel~\cite{polya1929,boas1954} \ep{CITED}):} If $f$ has exponential type $\sigma > 0$ and Borel transform $B_f(\zeta) = \sum a_k \zeta^{-k-1}$ meromorphic on $\{|\zeta| > \sigma - \delta\}$ with dominant outer poles $\Lambda_{\max} = \{\lambda_1,\dots,\lambda_m\}$ ($|\lambda_j| = \sigma$) of maximal order $p \ge 1$ and leading coefficients $c_j$, then uniformly on compacta,
+\begin{equation}
+\label{eq:dinf-reg1}
+\frac{D^n f(x)}{\sigma^n n^{p-1}} \;=\; \sum_{j=1}^m \frac{c_j}{(p-1)!\,\lambda_j^{p-1}}\left(\frac{\lambda_j}{\sigma}\right)^n e^{\lambda_j x} + O(n^{-1}).
+\end{equation}
+Thus finite exponential sums exhaust all $D^\infty$ attractors (projective fixed points for $\Lambda_{\max} = \{\sigma\}$ with Jordan blocks $P(x)e^{\sigma x}$ collapsing projectively to $e^{\sigma x}$; period-$k$ orbits for $\Lambda_{\max} \subseteq \sigma\mu_k$; quasi-periodic torus orbits for irrational angles; and $D^n J_0(x) \sim \sqrt{\frac{2}{\pi n}}\cos(x + \frac{n\pi}{2})$ for continuous branch-point Borel spectra, Check~\code{1.1}).
+\item \emph{Regime~2 --- Meromorphic functions (Darboux--Cauchy~\cite{darboux1878,flajolet-sedgewick2009} \ep{CITED}):} If $f$ has a unique nearest pole $z_0$ of order $m \ge 1$ with principal term $c_m(z_0 - z)^{-m}$, then macroscopically $\frac{(z_0 - x)^{n+m}}{(n+m-1)!}D^n f(x) = \frac{c_m}{(m-1)!} + O(n^{-1})$ (universal pole-jet attractor), while zooming in at microscopic scale $x = x_0 + h/n$ restores the exponential fixed point:
+\begin{equation}
+\label{eq:dinf-micro}
+\lim_{n\to\infty}\frac{(z_0 - x_0)^{n+m}}{(n+m-1)!}\,D^n f\!\left(x_0 + \frac{h}{n}\right) \;=\; \frac{c_m}{(m-1)!}\,\exp\!\left(\frac{h}{z_0 - x_0}\right).
+\end{equation}
+\item \emph{Regime~3 --- Algebraic branch points ($W_1$ and $W_2$, Checks~\code{1.3}--\code{1.4}):} On the nested exponential inverse ladder $W_n = N_n^{-1}$~\cite{louderback-paper18}:
+  (a) For Lambert $W_1(x)$ (real branch point $-e^{-1}$), for every $x \in \C\setminus(-\infty,-e^{-1}]$,
+  \begin{equation}
+  \label{eq:dinf-w1}
+  D^n W_1(x) \;=\; (-1)^{n-1}\sqrt{\frac{e}{2\pi}}\,\frac{n!}{n^{3/2}(x + e^{-1})^{n-1/2}}\left(1 + \frac{9 - 11(1 + ex)}{24n} + O(n^{-2})\right)
+  \end{equation}
+  (at $x=0$, $2$-term relative error $8.72\times 10^{-8}$ at $n=200$).
+  (b) For Super-Root $W_2(x)$ (globally real-analytic on $\R$ with complex conjugate nearest branch points $z_*^{(2)} = N_2(t_*^{(2)})$ and $\overline{z_*^{(2)}}$ solving $1 + (t_* + t_*^2)e^{t_*} = 0$), summing the conjugate pair yields the exact oscillatory cosine-modulated factorial attractor
+  \begin{equation}
+  \label{eq:dinf-w2}
+  \begin{aligned}
+  D^n W_2(x) \;=\; &\frac{A_2\,n!}{n^{3/2}|z_*^{(2)} - x|^{n-1/2}}\cos\!\Bigl((n - \tfrac{1}{2})\arg(z_*^{(2)} - x) - \phi_0\Bigr) \\
+  &+ O\!\left(\frac{n!}{n^{5/2}|z_*^{(2)} - x|^{n-1/2}}\right),
+  \end{aligned}
+  \end{equation}
+  with $135$-dps certified constants $R(W_2) = |z_*^{(2)}| = \mathtt{0.44954411303079239129}\dots$, $A_2 = \mathtt{0.70774865704241908594}\dots$, and $\phi_0 = \mathtt{0.16424733354811570388}\dots$ ($2$-term residual $7.52\times 10^{-6}$ at $x=0$, $n\in[140,160]$).
+\item \emph{Regime~4 --- Order-$\rho$ entire functions (Check~\code{1.5}):} For $\rho = 2$, steepest descent on $e^{x^2}$ gives
+\begin{align*}
+D^n(e^{x^2}) \;=\; &\frac{1}{\sqrt{2}}\left(\frac{2n}{e}\right)^{n/2}e^{x^2/2}\biggl[\left(1+\frac{3x+x^3}{6\sqrt{2n}}\right)e^{\sqrt{2n}x} \\
+&\quad + (-1)^n\left(1-\frac{3x+x^3}{6\sqrt{2n}}\right)e^{-\sqrt{2n}x}\biggr]\bigl(1+O(n^{-1})\bigr),
+\end{align*}
+collapsing microscopically at $x = h/\sqrt{2n}$ to $\cosh(h)$ ($n$ even) and $\sinh(h)$ ($n$ odd). For $\rho = \frac{1}{2}$, $D^n(\cos\sqrt{x}) = \frac{(-1)^n n!}{(2n)!}\,{}_0 F_1(; n+\frac{1}{2}; -\frac{x}{4})$ (err $9.73\times 10^{-141}$) decays super-geometrically as $(e/(4n))^n$ while collapsing projectively to the constant function $1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Deforming P\'olya's contour $D^n f(x) = \frac{1}{2\pi i}\oint_\Gamma \zeta^n e^{\zeta x} B_f(\zeta)\,d\zeta$ to $|\zeta| = \sigma - \delta/2$ extracts the residues~\eqref{eq:dinf-reg1}.
+(2) Differentiating the principal part gives the macroscopic law, and $(1 - \frac{h}{n(z_0-x_0)})^{-(n+m)} \to \exp(\frac{h}{z_0-x_0})$ proves~\eqref{eq:dinf-micro}.
+(3) Differentiating the square-root Puiseux expansions $(z_0 - z)^{1/2}, (z_0 - z)^{3/2}$ via Darboux's transfer theorem and Stirling's ratio $\Gamma(n-\frac{1}{2})/\Gamma(n) = n^{-1/2}(1 + \frac{3}{8n} + O(n^{-2}))$ yields~\eqref{eq:dinf-w1} and, upon summing the conjugate pair,~\eqref{eq:dinf-w2}.
+(4) Two-saddle steepest descent on $\psi(u) = u^2 - n\ln(u - x)$ at $u_\pm = \frac{x\pm\sqrt{x^2+2n}}{2}$ gives $D^n(e^{x^2})$, while reindexing $\cos\sqrt{x} = \sum (-1)^k x^k/(2k)!$ yields the exact ${}_0 F_1$ identity.
+\end{proof}
+
+\subsection{Continuous 4-parameter and 5-parameter 5D fixed-point manifolds}
+
+Replacing $D = \frac{d}{dx}$ by the intrinsic 5D Lie derivative $\Lsuq = (\Phisuq'(x))^{-1}\frac{d}{dx}$ (Box--Cox gauge $\Phisuq(1) = 0$) yields a smooth connected 4-parameter deformation of $e^x$. The general eigenvalue theorem and its Euclidean, Construction~A, harmonic, and relativistic slices are machine-checked in Lean~4 by \lean{hasDerivAt\_5d\_jet\_fixed\_point}, \lean{lie\_deriv\_5d\_jet\_eigenvalue}, \lean{hasDerivAt\_5d\_jet\_euclidean}, \lean{hasDerivAt\_5d\_jet\_constrA}, \lean{hasDerivAt\_5d\_jet\_harmonic}, \lean{hasDerivAt\_lam\_rel}, and \lean{hasDerivAt\_5d\_jet\_relativistic}.
+
+\begin{theorem}[Universal 4-Parameter Smooth 5D Fixed-Point Manifold; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]
+\label{thm:5d-4param-manifold}
+On the regular 5D domain $\Omega_{s,u,q}$ where $\Phisuq' > 0$ and $\Phisuq(1) = 0$, the unique solution of $\Lsuq f = \lambda f$, $f(1) = 1$ ($\lambda \in \C$) is
+\begin{equation}
+\label{eq:5d-4param-fp}
+f_{s,u,q;\lambda}(x) \;=\; \exp\bigl(\lambda\,\Phisuq(x)\bigr),
+\end{equation}
+forming a smooth connected $4$-parameter manifold of continuous group characters of Strip~1 and Strip~2 ($f(\Asuq(a,b)) = f(a)f(b)$, $f(\Msuq(a,c)) = f(a)^c$) that deforms $e^{\lambda(x-1)}$ continuously across all six landmark slices of $\Mfive$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item Flat Euclidean ($q=0$): $e^{\lambda(x-1)}$;
+\item Weibull ($s=0, q\in(0,1)$): $\exp(\lambda\frac{x^{1-q}-1}{1-q})$;
+\item Construction~A ($s=1, q\in(0,1)$): $x^{\lambda q} e^{\lambda(1-q)(x-1)}$ (exact Gamma/Laguerre kernel);
+\item Harmonic ($s=-1, q\in(0,1)$): $((1-q)+qx)^{\lambda/q}$;
+\item Relativistic ($s=-2, u=0, q\in(0,1)$) and circular ($q<0$): $\lambda_q(x)^{\lambda/\sqrt{q}}$ ($\lambda_q(x) = \frac{\sqrt{q}x + R_x}{1+\sqrt{q}}$) and $\zeta_q(x,R_x)^{-i\lambda/\sqrt{-q}}$;
+\item Elliptic Jacobi $E_{u,q}$ ($s=-2, u\neq 0$): Floquet--Lam\'e eigenfunction $\exp(\lambda\Phi_{-2,u,q}(x))$ (Check~\code{2.1}: $6/6$ slices symbolic + Jacobi addition err $1.58\times 10^{-140}$).
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Under $w = \Phisuq(x)$ ($x=1 \mapsto w=0$), $\Lsuq = \frac{d}{dw}$, uniquely giving~\eqref{eq:5d-4param-fp}; the character laws follow immediately from $\Phi(A(a,b)) = \Phi(a)+\Phi(b)$ and $\Phi(M(a,c)) = c\Phi(a)$.
+\end{proof}
+
+Extending $\Lsuq$ to the 5D $\Phi$-Caputo fractional derivative~\cite{kilbas2006,louderback-paper13} (with $m := \lceil\alpha\rceil$),
+\[
+\bigl({}^C\Lsuq^\alpha f\bigr)(x) \;:=\; \frac{1}{\Gamma(m-\alpha)}\int_1^x \bigl(\Phisuq(x)-\Phisuq(t)\bigr)^{m-\alpha-1}(\Lsuq^m f)(t)\Phisuq'(t)\,dt,
+\]
+produces the $5$-parameter Mittag--Leffler manifold and the quantized $\alpha \to \infty$ staircase, whose exact critical radii $u_1 = 4, u_2 = 27/4, u_3 = 256/27$, strict monotonicity, and tie-circle identity are machine-checked in Lean~4 by \lean{u\_stair\_one}, \lean{u\_stair\_two}, \lean{u\_stair\_three}, \lean{u\_stair\_pos}, \lean{u\_stair\_strictMono}, and \lean{u\_stair\_tie\_identity}.
+
+\begin{theorem}[5-Parameter 5D Mittag--Leffler Manifold and Quantized $\alpha \to \infty$ Phase-Transition Staircase; \ep{PROVED (unconditional)} + \ep{NULL} + \ep{NUMERICAL}]
+\label{thm:5d-mittagleffler-staircase}
+For every regular $(s,u,q) \in \Mfive$, $\lambda \in \C$, and $\alpha > 0$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Exact 5-parameter fixed-point manifold \ep{PROVED (unconditional)}:} The unique analytic-in-$w^\alpha$ solution of ${}^C\Lsuq^\alpha f = \lambda f$ ($f(1)=1$, $(\Lsuq^k f)(1) = 0$ for $1 \le k < \lceil\alpha\rceil$) is $f_{s,u,q;\lambda,\alpha}(x) = E_\alpha(\lambda\Phisuq(x)^\alpha)$ (interpolating $(1-z)^{-1}$ as $\alpha\to 0^+$, $e^{\lambda^2\Phi}\erfc(-\lambda\Phi^{1/2})$ at $\alpha=\frac{1}{2}$, $e^{\lambda\Phi}$ at $\alpha=1$, $\cosh(\sqrt{\lambda}\Phi)$ at $\alpha=2$, and $\frac{1}{n}\sum_{j=0}^{n-1} e^{\zeta_n^j\lambda^{1/n}\Phi}$ at $\alpha=n$; direct $t$-integral Caputo verification $\le 9.18\times 10^{-56}$, Check~\code{2.2}).
+\item \emph{Honest \ep{NULL} collapse at fixed $z$ vs.\ quantized $\alpha\to\infty$ staircase \ep{PROVED (unconditional)} + \ep{NULL}:} At every fixed $z$ or fixed $x$, $\lim_{\alpha\to\infty} E_\alpha(z) = 1$ and $\lim_{\alpha\to\infty} E_\alpha(\lambda\Phisuq(x)^\alpha) = 1$ \ep{NULL}. Under Stirling rescaling $\Phisuq(x_\alpha) = \frac{\alpha}{e}u$ ($u \in \C$, $\lambda \in \C^\times$), $E_\alpha(\lambda(\frac{\alpha}{e}u)^\alpha)$ exhibits an infinite quantized staircase of phase transitions at the strictly increasing critical radii $u_0 := 1$ and $u_k := \frac{(k+1)^{k+1}}{k^k}$ ($k \ge 1$: $u_1 = 4$, $u_2 = \frac{27}{4}$, $u_3 = \frac{256}{27}, \dots$):
+\begin{equation}
+\label{eq:ml-staircase}
+\lim_{\alpha\to\infty} E_\alpha\!\left(\lambda\left(\frac{\alpha}{e}u\right)^\alpha\right) \;=\; \begin{cases}
+1, & |u| \le 1, \\
+\infty\ \text{in modulus }\bigl(\sim \frac{\lambda^k(u/k)^{\alpha k}}{\sqrt{2\pi\alpha k}}\bigr), & u_{k-1} < |u| < u_k,
+\end{cases}
+\end{equation}
+for every integer $k \ge 1$, with exact tie-circle identity $k\ln(u_k/k) = (k+1)\ln(u_k/(k+1))$ at $|u| = u_k$ (Check~\code{2.3}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Substituting $w = \Phisuq(t)$ reduces ${}^C\Lsuq^\alpha$ to ${}^C D_{0^+}^\alpha$, proving~(1). For~(2), $\Gamma(\alpha k + 1) \ge (\alpha k/e)^{\alpha k}$ ($\alpha \ge 2$) annihilates all $k \ge 1$ terms at fixed $z$. Under $\Phi = \frac{\alpha}{e}u$, Stirling gives term $T_k(\alpha) = \frac{\lambda^k}{\sqrt{2\pi\alpha k}}(u/k)^{\alpha k}(1+O((\alpha k)^{-1}))$; comparing exponential rates $r_{k+1}(|u|) - r_k(|u|) = \ln(|u|/u_k)$ isolates the unique dominant term $T_k(\alpha)$ on every open annulus $u_{k-1} < |u| < u_k$ and establishes~\eqref{eq:ml-staircase}.
+\end{proof}
+
+\subsection{Infinite-jet shift dynamics, Paper~13 Weil Jordan blocks, and 6-slice transcendence}
+
+On the 5D infinite jet bundle $\Jinf_{x_0}(\Mfive) \cong \C^{\Z_{\ge 0}}$, associate to $f \in C^\omega(x_0)$ its intrinsic jet $\mathbf{j}^\infty_{s,u,q}(f;x_0) := (f_0, f_1, \dots)$ with $f_n := (\Lsuq^n f)(x_0)$ and shift operator $\Jcal_{s,u,q}(f_0,f_1,\dots) := (f_1,f_2,\dots)$.
+
+\begin{theorem}[Infinite-Jet Shift $\Jcal_{s,u,q}$, Paper~13 Limit $\delta_\infty \equiv 0$, and 7D Complex-Weil Jordan Blocks; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]
+\label{thm:7d-weil-jordan}
+Connecting directly to Paper~13~\cite{louderback-paper13}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Projective fixed points and Paper~13 retraction limit:} Projective fixed points $\Jcal_{s,u,q}(\mathbf{f}) = \lambda\mathbf{f}$ ($\mathbf{f} \neq 0$) are precisely the geometric rays $f_0(1,\lambda,\lambda^2,\dots) \leftrightarrow f_0\exp(\lambda(\Phisuq(x) - \Phisuq(x_0)))$, and $\ker((\Jcal_{s,u,q} - \lambda I)^p)$ ($p \ge 1$) consists of the $p$-dimensional space of polynomial-exponential jets $P(\Phisuq(x)-\Phisuq(x_0))e^{\lambda(\Phisuq(x)-\Phisuq(x_0))}$. Paper~13's Taylor-resummation retraction $\Ecal_h$ incurs defect $\delta_n(h) = O(|\lambda h|^{n+1}/(n+1)!) \to 0$ in $\Jinf(\Mfive) = \varprojlim J^n(\Mfive)$ (Check~\code{3.1}: $|\delta_{35}| = 2.09\times 10^{-59}$).
+\item \emph{Weil algebras $\DC$ and $\JmC = \C[\varepsilon]/(\varepsilon^{m+1})$ generate the Jordan tower:} Lifting $L_\varepsilon := (\Phisuq'(z))^{-1}\partial_z$ to $\Ocal(\Omega^\C)\otimes_\C \JmC$, solving $L_\varepsilon f_\varepsilon = (\lambda + \sum_{r=1}^m \mu_r\varepsilon^r)f_\varepsilon$ ($f_\varepsilon(1) = 1$) yields $f_\varepsilon(z) = \exp(\lambda\Phisuq(z))\sum_{r=0}^m \frac{\varepsilon^r}{r!} B_r(1!\mu_1\Phi,\dots,r!\mu_r\Phi) \pmod{\varepsilon^{m+1}}$ (at $m=1$: $(1 + \varepsilon(c_1 + \mu\Phi))e^{\lambda\Phi}$), whose $\varepsilon^r$-coefficients form a basis of $\ker((\Lsuq - \lambda I)^{m+1})$ whenever $\mu_1 \neq 0$.
+\item \emph{7D CR $S^9$ imaginary-eigenvalue rigidity \ep{PROVED (unconditional)} + \ep{NULL}:} Along a complex-dual ray $Z_\varepsilon(t) = e^{(\lambda+\varepsilon\mu)t}z_0$ ($\|z_0\|=1$), the real-parameter Hermitian norm expands as $\langle Z_\varepsilon(t), Z_\varepsilon(t)\rangle = e^{2\re(\lambda)t}(1 + 2\varepsilon\re(\mu)t) \pmod{\varepsilon^2}$. Hence $Z_\varepsilon(t)$ stays on $J^1 S^9$ (and $\Sigtr = \Mfive^\C \cap S^9$) iff $\re(\lambda) = \re(\mu) = 0$---isolating Paper~13's weighted-$U(1)$ CR orbits and proving a sharp \ep{NULL} obstruction against real-eigenvalue fixed points on compact $\Sigtr$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Statements~(1) and~(2) follow directly from linear constant-coefficient recurrences and Bell-polynomial expansion of $\exp(\tilde{\lambda}(\varepsilon)\Phi)$. Equation~(3) follows from real-parameter conjugation fixing $\varepsilon$ while mapping $i \mapsto -i$, so $\overline{e^{(\lambda+\varepsilon\mu)t}} = e^{(\bar{\lambda}+\varepsilon\bar{\mu})t}$.
+\end{proof}
+
+\begin{theorem}[6-Slice Unconditional Transcendence Classification of 5D Jet Fixed Points; \ep{PROVED (unconditional)} + \ep{PROVED (conditional)} + \ep{CITED} + \ep{OPEN}]
+\label{thm:6slice-transcendence}
+Fix algebraic $x \in \Qbar_{>0}\setminus\{1\}$ (in the real domain of $\Phi$) and $\lambda \in \Qbar^\times$. Then $f_{s,u,q;\lambda}(x) = \exp(\lambda\Phisuq(x))$ and $E_\alpha(\lambda\Phisuq(x)^\alpha)$ satisfy the exact $6$-slice arithmetic classification:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Euclidean ($q=0$) and rational-$q$ Weibull ($s=0, q\in[0,1)\cap\Q$):} $f_{0,0,q;\lambda}(x) \notin \Qbar$ (Hermite--Lindemann) and $E_n(\lambda\Phi_{0,0,q}(x)^n) \notin \Qbar$ for every integer $n \ge 1$ (Lindemann--Weierstrass~\cite{weierstrass1885} \ep{CITED}). For irrational algebraic $q \in (\Qbar\setminus\Q)\cap(0,1)$, transcendence is \ep{OPEN} unconditionally and \ep{PROVED (conditional)} on Schanuel's Conjecture.
+\item \emph{Construction~A ($s=+1, q\in(0,1)\cap\Qbar$):} $f_{1,0,q;\lambda}^{\mathrm{BC}}(x) = x^{\lambda q} e^{\lambda(1-q)(x-1)} \notin \Qbar$ unconditionally for \emph{all} $\lambda \in \Qbar^\times$ (Hermite--Lindemann when $\lambda q \in \Q$, Baker's Theorem~\cite{baker1966} \ep{CITED} for all $\lambda q \in \Qbar\setminus\Q$).
+\item \emph{Harmonic ($s=-1$) and relativistic/circular ($s=-2, u=0$):} By Gelfond--Schneider~\cite{gelfond1934,schneider1934} \ep{CITED}, $f_{-1,0,q;\lambda}(x) \in \Qbar \iff \lambda/q \in \Q$; $f_{-2,0,q;\lambda}(x) = \lambda_q(x)^{\lambda/\sqrt{q}} \in \Qbar \iff \lambda/\sqrt{q} \in \Q$ (Pell--NSW witness $f_{-2,1/2;\sqrt{2}}(7) = 17 + 12\sqrt{2} \in \Qbar$); and for $q < 0$, $f_{-2,0,q;\lambda}(x) \in \Qbar \iff -i\lambda/\sqrt{-q} \in \Q$ (hence transcendental for every real $\lambda \in \Qbar^\times\cap\R$).
+\item \emph{Elliptic Jacobi $E_{u,q}$ ($s=-2, u\in\Qbar^\times, \Delta(E_{u,q}) \neq 0$):} $f_{-2,u,q;\lambda}(x) = \exp(\lambda\Phi_{-2,u,q}(x)) \notin \Qbar$ unconditionally for all $\lambda \in \Qbar^\times$ whenever $\Phi_{-2,u,q}(x) \neq 0$, by W\"ustholz's Analytic Subgroup Theorem~\cite{wustholz1989} \ep{CITED} on $G = E_{u,q} \times \Gm^2$.
+\item \emph{$E_2$ equivalence and honest \ep{OPEN} fractional boundary:} $E_2(\lambda\Phisuq(x)^2) \in \Qbar \iff f_{s,u,q;\sqrt{\lambda}}(x) \in \Qbar$ (with integer witness $E_2(2\Phi_{-2,1/2}(7)^2) = 17$). By contrast, unconditional transcendence of $E_{1/2}(\lambda\Phisuq(x)^{1/2})$ (where $1/\sqrt{\pi}$ couples to the Dawson $E$-function~\cite{shidlovskii1989}) and general non-integer $\alpha \notin \Z_{\ge 1}$ remains \ep{OPEN}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(1), (3), and~(5) follow directly from Hermite--Lindemann, Lindemann--Weierstrass, Gelfond--Schneider, and $Z + Z^{-1} = 2\cosh(\sqrt{\lambda}\Phi)$. For~(2), assuming $x^{\lambda q} e^{\lambda(1-q)(x-1)} = \gamma \in \Qbar^\times$ yields $\lambda(1-q)(x-1) + \lambda q\ln x - \operatorname{Log}\gamma - 2k\ln(-1) = 0$; passing to a maximal $\Q$-independent subset of logarithms contradicts Baker's Theorem~\cite{baker1966} since $\lambda(1-q)(x-1) \neq 0$. For~(4), assuming $e^{\lambda u_1} = \gamma \in \Qbar^\times$ ($u_1 = \Phi_{-2,u,q}(x) \neq 0$) places $v = (u_1, \operatorname{Log}\gamma, \ln(-1)) \in \Lie(E_{u,q}\times\Gm^2)$ inside the $\Qbar$-hyperplane $\{\lambda w_1 - w_2 - 2k w_3 = 0\}$; by W\"ustholz~\cite{wustholz1989}, $v \in \Lie(H_1\times H_2)$ with $H_1 = E_{u,q}$ (as $\Hom(E_{u,q},\Gm)=0$ and $u_1 \neq 0$), forcing $\lambda = 0$, contradiction.
+\end{proof}
+
+Table~\ref{tab:infjet-atlas} records the $140$-dps dual-method certified landmarks of Section~\ref{sec:infjet} (Check~\code{3.3/4.1}, max residual $2.77\times 10^{-138}$).
+
+\begin{table}[ht]
+\centering
+\caption{Selected 140-dps certified 5D fixed-point and Mittag--Leffler landmarks from Section~\ref{sec:infjet} (\ep{NUMERICAL}, Check~\code{3.3/4.1}).}
+\label{tab:infjet-atlas}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+5D Slice \& Parameters & Closed Form & Certified Prefix (first 40 of 120+ digits) & Arithmetic Status \\
+\midrule
+$s=0, q=1/2$ ($x=2, \lambda=1$) & $\exp(2(\sqrt{2}-1))$ & \code{2.28971447124435857863726411079391225786...} & $\notin\Qbar$ (\ep{PROVED} HL) \\
+$s=1, q=1/2$ ($x=2, \lambda=\sqrt{2}$) & $2^{1/\sqrt{2}}e^{1/\sqrt{2}}$ & \code{3.31095230325531409348151268906127762688...} & $\notin\Qbar$ (\ep{PROVED} Baker) \\
+$s=-1, q=1/2$ ($x=2, \lambda=\sqrt{2}$) & $(3/2)^{2\sqrt{2}}$ & \code{3.14819259850453734538607847914420769974...} & $\notin\Qbar$ (\ep{PROVED} GS) \\
+$s=-2, u=0, q=1/2$ ($x=2, \lambda=1$) & $\lambda_{1/2}(2)^{\sqrt{2}}$ & \code{2.21479176510910270205461484136254330987...} & $\notin\Qbar$ (\ep{PROVED} GS) \\
+$s=-2, u=0, q=-1/2$ ($x=0, \lambda=1$) & $e^{-\sqrt{2}\arcsin(1/\sqrt{3})}$ & \code{0.41877573066471902895941783902982895957...} & $\notin\Qbar$ (\ep{PROVED} GS) \\
+$s=-2, u=1/2, q=1/2$ ($x=2, \lambda=1$) & $\exp(\Phi_{-2,1/2,1/2}(2))$ & \code{1.74338029815802098108158464340136930579...} & $\notin\Qbar$ (\ep{PROVED} W\"ustholz) \\
+$E_3$ at $s=0, q=1/2$ ($x=2, \lambda=1$) & $\hyp_{3,0}(2(\sqrt{2}-1))$ & \code{1.09520653437693851637488479140717461752...} & $\notin\Qbar$ (\ep{PROVED} LW) \\
+$E_{1/2}$ at $s=1, q=1/2$ ($x=2, \lambda=1$) & $e^{\Phi}\erfc(-\sqrt{\Phi})$ & \code{4.21284554203364731817257075563556719315...} & \ep{OPEN} \\
+\bottomrule
+\end{tabular}}
+\end{table}
