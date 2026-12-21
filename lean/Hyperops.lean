@@ -27,3 +27,8 @@ import Hyperops.Groups.Paper18AnalyticAndWn5D
 import Hyperops.Groups.Paper19DynamicsRelativity5D
 import Hyperops.Groups.Paper20RecursiveCalculus5D
 import Hyperops.Groups.Paper21OperatorSetAndTier15D
+import Hyperops.Paper22OpenNeedles5D
+import Hyperops.Paper23AbelianLawvereWn5D
+import Hyperops.Paper24MineEisensteinCyclotomic5D
+import Hyperops.Paper25OrbifoldsSiegelNeedles5D
+import Hyperops.Paper26FinslerCollatzSiegel5D
