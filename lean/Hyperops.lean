@@ -37,3 +37,6 @@ import Hyperops.Paper28SchwarzianOctonionicPadic5D
 import Hyperops.Paper29TilingsBuildingsFractals5D
 import Hyperops.Paper30InfinityEisensteinFusion5D
 import Hyperops.Paper31SwappableCoresE8Weyl5D
+import Hyperops.Paper32GoldenPentagonAdicPositional5D
+import Hyperops.Paper33SchlafliSiegelMPhiBeyondS25D
+import Hyperops.Paper34MetaNewtonTaylorCollapse5D
