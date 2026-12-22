@@ -40,3 +40,6 @@ import Hyperops.Paper31SwappableCoresE8Weyl5D
 import Hyperops.Paper32GoldenPentagonAdicPositional5D
 import Hyperops.Paper33SchlafliSiegelMPhiBeyondS25D
 import Hyperops.Paper34MetaNewtonTaylorCollapse5D
+import Hyperops.Paper35PhiPqRadixQuadrupleFusion5D
+import Hyperops.Paper36LeechCDTDeligneSupergyro5D
+import Hyperops.Paper37RealComplex7DRoyConjecture5D

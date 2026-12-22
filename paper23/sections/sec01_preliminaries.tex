@@ -1,0 +1,134 @@
+% ==============================================================================
+% Section 1: Preliminaries -- Strip-1/Strip-2 Deformations & Formal-Group Maps
+% ==============================================================================
+
+\section{Preliminaries: Strip-1/Strip-2 Deformations and Formal-Group Logarithms}\label{sec:prelim}
+
+This section sets up the unified affine-logarithmic equation \eqref{eq:intro-master} across all six arithmetic geometries studied in this paper, collects the non-Archimedean zero-counting machinery (Strassmann's theorem and Weierstrass preparation), and proves the foundational Double-Collinearity and Rank-1 Collapse paradigm.
+
+\subsection{Strip-1 and Strip-2 binary deformations}\label{subsec:strip1-strip2}
+
+On $\R_{>0}^2$, the classical binary operations of addition $a + b$, multiplication $ab$, and exponentiation $a^b$ are linked by continuous rank-interpolating deformations parametrized by $q \in (0, 1)$, equivalently by the positive rank coordinate
+\[
+u \;:=\; \frac{q}{1 - q} \;\in\; (0, \infty) \qquad \left(q = \frac{u}{1 + u}\right).
+\]
+\begin{definition}[Strip-1 and Strip-2 deformations]\label{def:strip12}
+Let $(a, b) \in \R_{>0}^2$ and $q \in (0, 1)$ with $u = q/(1-q)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item The \emph{Strip-1 deformation} $y = A_q(a, b) \in \R_{>0}$ interpolating $a + b$ ($q \to 0^+$) and $ab$ ($q \to 1^-$) is the unique positive solution of
+  \begin{equation}\label{eq:prelim-strip1}
+  (1 - q)\,y + q \ln y \;=\; (1 - q)(a + b) + q \ln(ab)
+  \quad\Longleftrightarrow\quad
+  y + u \ln y \;=\; S + u \ln P,
+  \end{equation}
+  where $S := a + b$ and $P := ab$, solved explicitly via the principal Lambert~$W$ branch as $y(u) = u\,W_0((P/u)\,e^{S/u})$. The stationary (degenerate) locus is $\Lcal_1 := \{(a, b) : a + b = ab\}$, on which $y(u) \equiv S$ is constant.
+  \item The \emph{Canonical Strip-2 deformation} $y = M_q(a, b) \in \R_{>0}$ interpolating $ab$ ($q \to 0^+$) and $a^b$ ($q \to 1^-$) solves
+  \begin{equation}\label{eq:prelim-strip2}
+  y + u \ln y \;=\; S_2 + u \ln P_2, \qquad S_2 := ab,\quad P_2 := a^b,
+  \end{equation}
+  with degenerate locus $\Lcal_2 := \{ab = a^b\}$.
+\end{enumerate}
+\end{definition}
+
+The algebraic-logarithmic coupling in \eqref{eq:prelim-strip1}--\eqref{eq:prelim-strip2} admits a completely uniform formulation for any commutative algebraic or formal group $G$ over a local or global field equipped with an analytic logarithm $\log_G : U_G \to \Lie(G)$.
+
+\begin{definition}[Universal affine-logarithmic equation and algebraic-hit counts]\label{def:universal-hit-count}
+Let $K$ be a field of characteristic $0$ or $p > 0$ endowed with an absolute value $|\cdot|_v$, let $\C_v$ be a complete algebraically closed extension of $K$, and let $G$ be a $1$-dimensional commutative algebraic or formal group with analytic logarithm $\log_G : U_G \to \C_v$ on a disk $U_G \subset \C_v$. Given $(S, L) \in \C_v^2$, a \emph{non-degenerate algebraic hit} of
+\begin{equation}\label{eq:universal-master}
+y + u \log_G(y) \;=\; S + u L
+\end{equation}
+over a rank set $R \subset \overline{K}^\times$ and a domain $U \subseteq U_G$ is a solution $(u, y) \in R \times (\overline{K} \cap U)$ such that the family of solutions $\{(u_j, y_j)\}_{j=1}^N$ has pairwise distinct $u_j$ and does not collapse to a constant output $y_1 = \dots = y_N$ (which occurs only on the degenerate locus $y \equiv S$, $L = \log_G(S)$). We denote the maximum cardinality of such a non-degenerate set by
+\[
+N_{R}^{(G)}(S, L;\; U) \;:=\; \Bigl|\bigl\{(u, y) \in R \times (\overline{K} \cap U) : y + u\log_G(y) = S + u L\bigr\}\Bigr|,
+\]
+writing $N_{\mathrm{rat}}^{(1, p)}$, $N_{\mathrm{alg}}^{(2, C)}$, $N_{\mathrm{rat}}^{(1, \Ehat_p)}$, and $N_{\mathrm{rat}}^{(1, \Dcal_{p, d})}$ for the $p$-adic multiplicative, Carlitz, $p$-adic elliptic, and curved $p$-adic hyperbolic fibers respectively.
+\end{definition}
+
+\subsection{The six arithmetic group fibers}\label{subsec:six-fibers}
+
+We briefly fix conventions for the six group fibers appearing across the Eight-Step Ladder \eqref{eq:intro-ladder}.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+  \item \emph{Archimedean multiplicative $\Gbb_m(\C)$:} $U_G = \R_{>0}$ (or $\C \setminus (-\infty, 0]$), $\log_G(y) = \ln y$, with $S \in \R$ and $L = \ln P$ ($P > 0$).
+  \item \emph{Archimedean elliptic $E_\tau(\C)$ and higher-genus Abelian varieties $A(\C)$:} For $E/\Qbar$ with period lattice $\Lambda_E = \Z(2\omega_1) + \Z(2\omega_2)$ and Weierstrass functions $(\wp, \wp', \zeta)$, the complex elliptic Strip-1 equation reads $y - u\zeta(y) = S - u Z$ with $\exp_E(y) \in E(\Qbar)$; more generally, for a $g$-dimensional Abelian variety $A/\Qbar$ with $\exp_A : \C^g \to A(\C) \cong \C^g/\Lambda_A$ and algebraic-logarithm locus $\Lcal_A := \exp_A^{-1}(A(\Qbar))$, we study two-scalar affine rays $\bz(r) = (S + r L)\bv$ and $\bz(r) = S\bv_1 + r L\bv_2$ with $\bv_i \in T_0 A(\Qbar)$.
+  \item \emph{$p$-Adic multiplicative $\Gbb_m(\Cp)$:} For any prime $p \ge 2$, normalize $v_p(p) = 1$ and $|x|_p = p^{-v_p(x)}$ on $\Cp = \widehat{\Qbar_p}$ with valuation ring $\Ocal_{\Cp} = \{v_p \ge 0\}$ and maximal ideal $\mfrak_{\Cp} = \{v_p > 0\}$. The $p$-adic logarithm $\log_p(1 + w) = \sum_{n=1}^\infty (-1)^{n-1} w^n/n$ converges on $1 + \mfrak_{\Cp}$ with kernel $\mu_{p^\infty}$ ($p$-power roots of unity), while $\exp_p(z) = \sum_{n=0}^\infty z^n/n!$ converges on $D_p(\exp_p) := \{z \in \Cp : v_p(z) > \frac{1}{p-1}\}$.
+  \item \emph{Carlitz function-field module $C(\Cinf)$ \cite{carlitz1935}:} Let $q$ be a prime power, $k := \Fbb_q(T)$ with infinity valuation $v_\infty(P/Q) := \deg_T Q - \deg_T P$, and $\Cinf := \widehat{\overline{\Fbb_q((1/T))}}$. Set $L_0 := 1$ and $L_n := \prod_{i=1}^n (T^{q^i} - T)$ ($\deg_T L_n = \frac{q^{n+1}-q}{q-1}$). The Carlitz logarithm
+  \[
+  \log_C(x) \;=\; \sum_{n=0}^\infty \frac{(-1)^n}{L_n}\, x^{q^n}
+  \]
+  converges on $D_\infty(\log_C) := \{x \in \Cinf : v_\infty(x) > -\frac{q}{q-1}\}$, where it is an $\Fbb_q$-linear isometric bijection ($v_\infty(\log_C(x)) = v_\infty(x)$) inverting $\exp_C(z) = \sum_{n=0}^\infty z^{q^n}/D_n$ ($D_n = \prod_{i=0}^{n-1}(T^{q^n} - T^{q^i})$). Every $a \in \Fbb_q[T]$ acts via the $\Fbb_q$-linear Carlitz polynomial $C_a(Y) = \sum_{k=0}^{\deg a} \phi_k(a) Y^{q^k}$ satisfying $\log_C(C_a(y)) = a \log_C(y)$ on $D_\infty(\log_C)$ (when $C_a(y) \in D_\infty(\log_C)$).
+  \item \emph{$p$-Adic elliptic formal group $\Ehat(\Cp)$ \cite{lutz1937,silverman2009}:} For a short Weierstrass cubic $E/\Qbar : Y^2 = X^3 + A_E X + B_E$ with good reduction at a prime $p \ge 5$ ($\Delta = -16(4A_E^3 + 27B_E^2) \in \Ocal_{\Cp}^\times$), the formal coordinates $z = -X/Y$, $w = -1/Y$ satisfy $w = z^3 + A_E z w^2 + B_E w^3 \in \Zp[A_E, B_E][[z]]$. The invariant differential $\omega_E = \frac{dx}{2y} = \sum_{n=1}^\infty c_n z^{n-1}\,dz$ ($c_n \in \Z[A_E, B_E]$, $c_1 = 1$, $c_2 = c_3 = c_4 = c_6 = 0$, $c_5 = 2A_E$, $c_7 = 3B_E$) integrates to $\log_{\Ehat}(z) = \sum_{n=1}^\infty \frac{c_n}{n} z^n$, converging on $\mfrak_{\Cp}$ and inverting $\exp_{\Ehat}(t)$ on $p\Ocal_{\Cp}$. By Lutz \cite{lutz1937}, $\Ehat(p\Ocal_{\Cp})$ is strictly torsion-free for every $p \ge 3$.
+  \item \emph{Curved $p$-adic hyperbolic disk $\Dcal_{p, d}$:} For any prime $p \ge 2$, let $\Q_{p^2}$ be the unique unramified quadratic extension of $\Qp$ ($\Qp(\sqrt{d})$ with $\left(\frac{d}{p}\right) = -1$ for odd $p \ge 3$, and $\Q_2(\omega)$ with $\omega^2 + \omega + 1 = 0$ for $p = 2$), with Galois involution $z \mapsto \bar{z}$ and norm $N(z) = z\bar{z}$. On $\Dcal_{p, d} := p\Ocal_{\Q_{p^2}}$, $\artanh_p(z) = \sum_{k=0}^\infty \frac{z^{2k+1}}{2k+1} = \frac{1}{2}\log_p(\frac{1+z}{1-z})$ and $\tanh_p(w) = \frac{\exp_p(2w)-1}{\exp_p(2w)+1}$ are mutual isometric bijections (Section~\ref{sec:curved}).
+\end{enumerate}
+
+\subsection{Non-Archimedean zero counting and Strassmann's theorem}\label{subsec:strassmann}
+
+All non-Archimedean upper bounds in Sections~\ref{sec:rung3}--\ref{sec:rungs67} combine transcendence reduction with ultrametric zero counting. We record the exact form used throughout.
+
+\begin{theorem}[Strassmann's theorem and Weierstrass preparation \cite{strassmann1928}; \ep{CITED}]\label{thm:strassmann}
+Let $(\C_v, v)$ be a complete algebraically closed non-Archimedean valued field, let $\delta \in \R$, and let $f(w) = \sum_{n=0}^\infty a_n w^n \in \C_v[[w]]$ be a nonzero power series converging on the closed disk $D_\delta := \{w \in \C_v : v(w) \ge \delta\}$ (equivalently, $v(a_n) + n\delta \to +\infty$ as $n \to \infty$). Set
+\[
+N_{\mathrm{Str}}(f, \delta) \;:=\; \max\Bigl\{n \ge 0 \;:\; v(a_n) + n\delta = \min_{k \ge 0}\bigl(v(a_k) + k\delta\bigr)\Bigr\}.
+\]
+Then the following hold.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item $f$ factors uniquely on $D_\delta$ as $f(w) = U(w)\,W(w)$, where $U(w)$ is an analytic unit on $D_\delta$ (no zeros in $D_\delta$) and $W(w)$ is a monic polynomial of degree $N_{\mathrm{Str}}(f, \delta)$ whose roots all lie in $D_\delta$.
+  \item In particular, $f$ has at most $N_{\mathrm{Str}}(f, \delta)$ zeros in $D_\delta$ counted with multiplicity.
+  \item More finely, if $\pi_0 \in \C_v$ has $v(\pi_0) = \delta$, then scaling $w = \pi_0 x$ and dividing by a scalar of valuation $\min_k(v(a_k) + k\delta)$ yields a residual polynomial $P(x) \in \overline{\Fbb}_v[x]$ of degree $N_{\mathrm{Str}}(f, \delta)$ whose root multiplicity at any residue $\bar{r} \in \overline{\Fbb}_v$ equals the exact number of zeros of $f$ in $D_\delta$ satisfying $\overline{w/\pi_0} = \bar{r}$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Universal double-collinearity and rank-\texorpdfstring{$1$}{1} collapse}\label{subsec:double-collinearity}
+
+A pivotal structural insight behind the entire ladder is that for \emph{rational} ranks $u_j \in \Q^\times$, eliminating $(S, L)$ from any triple of hits collapses a linear combination of three logarithms into a \emph{single} logarithm of an algebraic point. Consequently, only $1$-variable Hermite--Lindemann theorems (Mahler 1932/1935 \cite{mahler1932} for $\Gbb_m(\Cp)$ and $\Dcal_{p, d}$; Bertrand 1977 \cite{bertrand1977} for $\Ehat(\Cp)$) are required---completely bypassing the still-open inhomogeneous $p$-adic Baker conjecture for $n \ge 2$!
+
+\begin{lemma}[Unconditional Double-Collinearity and Rank-$1$ Collapse; \ep{PROVED (unconditional)} + \ep{CITED} \cite{mahler1932,bertrand1977,yu1997}]\label{lem:double-collinearity}
+Suppose $(u_1, y_1), \dots, (u_N, y_N)$ ($N \ge 3$, distinct $u_j$) are non-degenerate algebraic solutions of $y_j + u_j \log_G(y_j) = S + u_j L$ in any of the following four settings:
+\begin{itemize}[leftmargin=2em]
+  \item $G = \Gbb_m(\C)$ with $u_j \in \Qbar^\times$ (via Baker \cite{baker1966}, or Hermite--Lindemann \cite{lindemann1882} when $u_j \in \Q^\times$);
+  \item $G = \Gbb_m(\Cp)$ on $1 + \mfrak_{\Cp}$ with $u_j \in \Q^\times$ (via Mahler \cite{mahler1932} alone);
+  \item $G = \Ehat(\Cp)$ on $p\Ocal_{\Cp}$ ($p \ge 5$, good reduction) with $u_j \in \Q^\times$ (via Bertrand \cite{bertrand1977} + Lutz \cite{lutz1937} alone);
+  \item $G = C(\Cinf)$ on $D_\infty(\log_C)$ with arbitrary algebraic ranks $u_j \in \overline{k}^\times$ (via Yu \cite{yu1997}).
+\end{itemize}
+Then the following hold unconditionally.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Double collinearity:} There exist unique algebraic $A, B$ ($B \neq 0$) and constants $C, D$ such that for every $j \in \{1, \dots, N\}$,
+  \begin{equation}\label{eq:double-collinear}
+  y_j \;=\; A + B u_j \qquad\text{and}\qquad u_j \log_G(y_j) \;=\; C + D u_j.
+  \end{equation}
+  \item \emph{Automatic rank-$1$ collapse:} Setting $s_j := \frac{u_2(u_j - u_1)}{u_j(u_2 - u_1)}$ and $r_j := \frac{u_j - u_1}{u_2 - u_1}$, we have the exact identity $\frac{u_1(u_2 - u_j)}{u_j(u_2 - u_1)} + s_j \equiv 1$, whence for every $j \in \{1, \dots, N\}$,
+  \begin{equation}\label{eq:rank1-collapse}
+  \log_G(y_j) - \log_G(y_1) \;=\; s_j \bigl(\log_G(y_2) - \log_G(y_1)\bigr).
+  \end{equation}
+  In particular: in $\Gbb_m(\Cp)$, $y_j/y_1 = 1 + r_j(\alpha_0 - 1) = \zeta_j \alpha_0^{s_j}$ ($\alpha_0 := y_2/y_1$, $\zeta_j \in \mu_{p^\infty}$); in $\Ehat(\Cp)$, $\log_{\Ehat}(y_j) = t_1 + s_j(t_2 - t_1)$ (Rank-$\le 2$ affine locus); and in $C(\Cinf)$, $s_j \in k = \Fbb_q(T)$ forces $y_j - y_1 = C_{a_j}(\tilde{y}_0)$ for polynomials $a_j \in \Fbb_q[T]$.
+  \item \emph{Re-centered analytic equation in $\Gbb_m(\Cp)$:} Setting $w_j := (y_j - y_1)/y_1 = \frac{B}{y_1}(u_j - u_1) \in \mfrak_{\Cp}$ and $\lambda := B u_1/y_1 \in \Qbar_p$, all $N$ distinct points $w_1 = 0, w_2, \dots, w_N$ are roots of the convergent power series
+  \begin{equation}\label{eq:G-series-cp}
+  G(w) \;:=\; (\lambda + w)\log_p(1 + w) - c_0 - c_1 w \;=\; a_0 + a_1 w + \sum_{n=2}^\infty (-1)^n \!\left(\frac{1}{n-1} - \frac{\lambda}{n}\right) w^n,
+  \end{equation}
+  whose quadratic and cubic coefficients $a_2 = 1 - \frac{\lambda}{2}$ and $a_3 = -(\frac{1}{2} - \frac{\lambda}{3})$ satisfy the $\lambda$-free syzygy
+  \begin{equation}\label{eq:syzygy-3a3-2a2}
+  3 a_3 + 2 a_2 \;=\; \frac{1}{2}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For any triple $(i, j, k)$, the elimination weights $(c_i, c_j, c_k) := (u_k - u_j, -(u_k - u_i), u_j - u_i)$ satisfy $\sum_\ell c_\ell = \sum_\ell c_\ell u_\ell = 0$, cancelling $(S, L)$ identically to give
+\[
+\underbrace{\bigl(c_i y_i + c_j y_j + c_k y_k\bigr)}_{=:\,\beta_0} \;+\; \sum_{\ell \in \{i, j, k\}} c_\ell u_\ell \log_G(y_\ell) \;=\; 0.
+\]
+In the $p$-adic multiplicative and elliptic cases, $u_\ell \in \Q^\times$ implies $c_\ell u_\ell \in \Q$; clearing a common denominator $M \in \Z_{>0}$ puts $m_\ell := M c_\ell u_\ell \in \Z$ and collapses the sum into a \emph{single} logarithm:
+\begin{gather*}
+\log_p\bigl(y_i^{m_i} y_j^{m_j} y_k^{m_k}\bigr) \;=\; -M \beta_0 \in \Qbar, \\
+\log_{\Ehat}\bigl([m_i]P_{y_i} \oplus [m_j]P_{y_j} \oplus [m_k]P_{y_k}\bigr) \;=\; -M \beta_0 \in \Qbar.
+\end{gather*}
+By Mahler \cite{mahler1932} (for $\Gbb_m(\Cp)$) or Bertrand \cite{bertrand1977} together with Lutz \cite{lutz1937} (for $\Ehat(\Cp)$), the logarithm of an algebraic point is algebraic if and only if that point is torsion, forcing $\beta_0 = 0$ and the logarithm sum to vanish simultaneously. In $\Gbb_m(\C)$ and $C(\Cinf)$, Baker's theorem \cite{baker1966} and Yu's full Carlitz submodule theorem \cite{yu1997} respectively force $\beta_0 = 0$ even for arbitrary algebraic ranks. Since $\beta_0 = 0$ for every triple, all $(u_j, y_j)$ lie on a line $y_j = A + B u_j$ ($B \neq 0$ by non-degeneracy), and hence $u_j \log_G(y_j) = (S - A) + (L - B)u_j =: C + D u_j$, proving~(i).
+
+For~(ii), solving $u_1 \log_G(y_1) = C + D u_1$ and $u_2 \log_G(y_2) = C + D u_2$ for $(C, D)$ and substituting into $u_j \log_G(y_j) = C + D u_j$ gives
+\[
+\log_G(y_j) \;=\; \frac{u_1(u_2 - u_j)}{u_j(u_2 - u_1)}\log_G(y_1) + \frac{u_2(u_j - u_1)}{u_j(u_2 - u_1)}\log_G(y_2).
+\]
+Direct algebra gives $\frac{u_1(u_2 - u_j)}{u_j(u_2 - u_1)} + s_j = \frac{u_1 u_2 - u_1 u_j + u_2 u_j - u_1 u_2}{u_j(u_2 - u_1)} = 1$, so subtracting $\log_G(y_1)$ yields \eqref{eq:rank1-collapse}. In $C(\Cinf)$, Yu \cite{yu1986,yu1997} forces $s_j \in \End(C) \otimes k = k = \Fbb_q(T)$; clearing a polynomial denominator $d \in \Fbb_q[T]$ ($s_j = a_j/d$) and setting $\tilde{y}_0 := \exp_C(\frac{1}{d}\log_C(y_2 - y_1))$ gives $y_j - y_1 = C_{a_j}(\tilde{y}_0)$.
+
+For~(iii), substituting $u = u_1 + \frac{y_1}{B} w = \frac{y_1}{B}(\lambda + w)$ and $\log_p(y) = \log_p(y_1) + \log_p(1 + w)$ into $u \log_p(y) = C + D u$ and dividing by $y_1/B$ gives \eqref{eq:G-series-cp}. Expanding $(\lambda + w)\sum_{k \ge 1}\frac{(-1)^{k-1}}{k} w^k$ gives $a_n = (-1)^n(\frac{1}{n-1} - \frac{\lambda}{n})$, and $3a_3 + 2a_2 = -\frac{3}{2} + \lambda + 2 - \lambda = \frac{1}{2}$.
+\end{proof}

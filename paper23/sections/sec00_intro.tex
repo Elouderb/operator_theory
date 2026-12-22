@@ -1,0 +1,112 @@
+% ==============================================================================
+% Section 0: Introduction, Main Theorems, 8-Step Ladder, and Provenance Ledger
+% ==============================================================================
+
+\section*{Introduction}\label{sec:intro}
+
+A central theme of transcendence theory is that an analytic homomorphism $\exp_G : \Lie(G) \to G$ attached to a commutative algebraic or formal group $G$ severely restricts how often an algebraic relation can coincide with an additive relation in the Lie algebra. In the classical Archimedean setting, the theorems of Hermite--Lindemann \cite{hermite1873,lindemann1882}, Gelfond--Schneider \cite{gelfond1934,schneider1934}, Baker \cite{baker1966}, Schneider--Masser--Chudnovsky \cite{schneider1937,masser1975,chudnovsky1976}, and W\"ustholz \cite{wustholz1989} control linear forms in logarithms over $\C$. In non-Archimedean worlds, Mahler \cite{mahler1932crelle,mahler1932}, Brumer \cite{brumer1967}, Lutz \cite{lutz1937}, Bertrand \cite{bertrand1977,bertrand1983}, and Yu \cite{yu1986,yu1997} establish parallel $p$-adic, $p$-adic elliptic, and Carlitz function-field transcendence laws, while Strassmann's theorem \cite{strassmann1928} bounds zeros of convergent ultrametric power series via Newton polygons.
+
+This paper investigates a single, universal deformation family uniting all of these geometries: for a commutative algebraic or formal group $G$ with analytic logarithm $\log_G$, consider the affine-logarithmic equation
+\begin{equation}\label{eq:intro-master}
+y + u \log_G(y) \;=\; S + u L,
+\end{equation}
+where $(S, L)$ is a fixed non-degenerate transcendental pair and $u$ varies over distinct rational (or algebraic) rank parameters. Equation~\eqref{eq:intro-master} arises directly from continuous Strip-1 and Strip-2 binary deformations $A_q(a, b)$ and $M_q(a, b)$ interpolating addition, multiplication, and exponentiation via $u = q/(1-q)$ (Section~\ref{sec:prelim}). For fixed generic $(S, L)$, we ask: \emph{what is the exact sharp maximum number $N_{\max}(G)$ of distinct non-degenerate algebraic hits $(u_j, y_j)$ solving \eqref{eq:intro-master}?}
+
+Remarkably, the answer is neither uniform across arithmetic worlds nor arbitrary: it stratifies into a rigid, consecutive \emph{Eight-Step Arithmetic-Ceiling Ladder}
+\begin{equation}\label{eq:intro-ladder}
+0 \;<\; 1 \;<\; 2 \;<\; 3 \;<\; 4 \;<\; 5 \;<\; 6 \;\le\; 7
+\end{equation}
+spanning simple higher-genus Abelian varieties, complex and $p$-adic elliptic curves (with good and bad Kodaira reduction), Archimedean multiplicative $\Gbb_m(\C)$, unramified and wildly ramified cyclotomic towers $\Qp(\zeta_{p^k})$, Carlitz function-field modules $C(\Cinf)$, and curved $p$-adic hyperbolic gyrovector disks $\Dcal_{p, d}$.
+
+This manuscript is written to be completely standalone and self-contained. An arithmetic geometer or $p$-adic analyst with no prior exposure to other papers in this research program can read every definition, lemma, and theorem cover-to-cover and verify every proof directly. Furthermore, every core algebraic, valuation-theoretic, formal-group, and geometric identity has been machine-checked in Lean~4 ($625$ public theorems/lemmas across seven companion modules, zero \code{sorry}, zero custom axioms; Section~\ref{sec:lean}).
+
+\subsection*{Epistemic provenance conventions}
+To maintain an exact boundary between unconditional analytic/algebraic proofs, computer-assisted symbolic or exact mod-$p^M$ certifications, high-precision numerical verifications, negative obstructions, and open problems, every headline claim carries an explicit provenance tag:
+\begin{itemize}[leftmargin=2em]
+  \item \ep{PROVED (unconditional)}: complete self-contained proof relying only on algebra, valuation theory, analysis, and explicitly cited published theorems;
+  \item \ep{PROVED (conditional)}: proof contingent on an explicitly named open conjecture (used only when extending $p$-adic elliptic or curved-disk upper bounds from rational/rank-$\le 2$ ranks to arbitrary algebraic ranks via the inhomogeneous $p$-adic Baker conjecture);
+  \item \ep{PROVED (computer-assisted)}: proof incorporating exact symbolic algebra (\code{SymPy}, Lean~4), exhaustive finite-field scans, or exact mod-$p^M$ / Laurent-series Hensel verification;
+  \item \ep{CITED}: named proved theorem from the published literature;
+  \item \ep{NUMERICAL}: high-precision \code{mpmath} certification ($50$--$140$ decimal digits; never substituted for a transcendence or simplicity proof);
+  \item \ep{NULL}: proved impossibility, sharp ceiling wall, codimension rigidity, or negative obstruction;
+  \item \ep{OPEN}: genuine open problem cleanly isolated by our theorems.
+\end{itemize}
+
+\subsection*{Overview of the six Main Theorems}
+
+\medskip
+\noindent\textbf{Main Theorem A (Rungs $0, 1, 2$: Higher-Genus Abelian Descent, Eisenstein $E_0$, and Archimedean $\C$; Section~\ref{sec:rungs012}, Theorems~\ref{thm:higher-genus-trichotomy}, \ref{thm:simple-g2}, \ref{thm:simple-picard-g3}, \ref{thm:eisenstein-gaussian-log}, \ref{thm:eisenstein-locked-drop}, \ref{thm:bianchi-volumes}, \ref{thm:arch-strip1}, and \ref{thm:arch-elliptic-2}).} \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}
+Over $\C$, W\"ustholz's analytic subgroup theorem \cite{wustholz1989} forces a three-tier higher-genus ceiling trichotomy: while $2g$ free scalar parameters always interpolate $2$ algebraic points \ep{NULL}, a two-scalar two-direction ray $\bz(r) = S\bv_1 + r L\bv_2$ on a simple Abelian variety $A/\Qbar$ drops strictly to exact sharp $= 1$ when $g = 2$ (certified on $\Jac(y^2 = x(x-1)(x-2)(x-3)(x-5))$ via Weil--Frobenius simplicity at $p = 11$ and $125$-dps $\Omega_2 \in \Hbb_2$) and collapses to exact $= 0$ when $g \ge 3$ (certified on the Eisenstein-CM Picard genus-$3$ curve $C_{\mathrm{Pic}} : y^3 = x^4 + x + 1$, $\Delta = 229$, via Weil--Frobenius simplicity at $p = 13$ and $130$-dps $\Omega_{\mathrm{Pic}} \in \Hbb_3$). For the pure Eisenstein elliptic curve $E_0 : y^2 = x^3 + B_E$ ($j = 0$), Lagrange--B\"urmann inversion proves $c_n = 0$ for all $n \not\equiv 1 \pmod 6$ and $c_{6k+1} = \binom{3k}{k} B_E^k$, locking $S_E = \omega L_E$ drops complex real-rank hits from $2$ to exact sharp $= 1$, and the native Eisenstein Bianchi lattice $\PSL_2(\Z[\omega])$ resolves the $\frac{2\pi}{3}$ and $\frac{\pi}{3}$ spinor lifts via $\Dic_3$ and $\PGL_2(\Z[\omega])$ with exact Humbert--Clausen covolume $\frac{1}{6}\Cl_2(\frac{\pi}{3}) = \frac{1}{4}\Cl_2(\frac{2\pi}{3}) = \frac{\sqrt{3}}{8}L(2,\chi_{-3})$ alongside $\Vol(\Hbb^3/\PSL_2(\Z[i])) = \frac{1}{3}G$. At rung~$2$, an exact Strip-1 curvature identity $y''(u) = -y(y-S)(y+S+2u)/(u(u+y)^3)$ establishes the exact positive real ceiling $= 2$ (and signed-real $= 3$ with unique inflection point), matching W\"ustholz's global Archimedean elliptic ceiling $= 2$ on $E_\tau(\C)$.
+
+\medskip
+\noindent\textbf{Main Theorem B (Rung $3$: The Universal Non-Archimedean Cyclotomic and Curved-Disk Seal; Section~\ref{sec:rung3}, Theorems~\ref{thm:unramified-cp-3}, \ref{thm:tot-ram-epm1}, \ref{thm:q2-quad-zeta8}, \ref{thm:qp-zeta-p2}, \ref{thm:all-k-uniformizer}, \ref{thm:q2-zeta16}, \ref{thm:carlitz-global-bound}, and \ref{thm:curved-artanh-3}).} \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}
+Using Mahler's $p$-adic Hermite--Lindemann theorem \cite{mahler1932} alone (zero open inhomogeneous $p$-adic Baker!), rational-rank hits satisfy unconditional double-collinearity and the syzygy $3a_3 + 2a_2 = \frac{1}{2}$, sealing the exact sharp ceiling $= 3$ ($4$ \ep{NULL}) across:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item $1 + p\Ocal_{\Cp}$ for every prime $p \ge 2$ (universal prime-by-prime $3$-hit family);
+  \item every totally ramified $K/\Qp$ with $e \le p - 1$ for all odd $p \ge 3$ (via rational-$q_0$ invariance and a $10$-line derivative obstruction, sealing every $\Qp(\zeta_p)$ and every quadratic $\Q_3(\sqrt{d})$);
+  \item all seven quadratic extensions of $\Q_2$ (including $\Q_2(\zeta_4)$), $\Q_2(\zeta_8)$, $\Q_2(\zeta_{16})$ (all $8$ valuation slices, naive Strassmann $= 17$), every odd prime-power cyclotomic field $\Qp(\zeta_{p^2})$ ($e = p(p-1)$), and every uniformizer ($v = 1$) of every $\Qp(\zeta_{p^k})$ ($p \ge 2, k \ge 1$) via Hilbert's different formula (plus $\le 2$ for uniformizers of proper non-cyclotomic subfields);
+  \item Carlitz $\Fbb_2((1/T))$ and $\Fbb_3((1/T))$ for all algebraic ranks $u_j \in \overline{k}^\times$ via Yu \cite{yu1997};
+  \item the curved $p$-adic hyperbolic disk $\Dcal_{p, d} = p\Ocal_{\Q_{p^2}}$ under $z + u\artanh_p(z) = S + u L$ for every prime $p \ge 2$, via both a direct Strassmann inequality and a degree-$1$ M\"obius Cayley bridge, with positive-rational curved $3$-hit witnesses in $\Dcal_{p, d} \setminus \Qp$ and unconditional transcendence of geodesic distances.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Main Theorem C (Rungs $4$ and $5$: Carlitz Higher-Degree Sealing and Ramified Golden-Ratio $\Q_5(\sqrt{5})$; Section~\ref{sec:rungs45}, Theorems~\ref{thm:carlitz-three-shape}, \ref{thm:carlitz-deg2-4}, \ref{thm:carlitz-weierstrass-barrier}, \ref{thm:carlitz-f9-deg3}, \ref{thm:carlitz-f5-deg4}, and \ref{thm:ramified-cp-dichotomy}).} \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}
+In Carlitz $\Cinf$, a three-shape Newton-polygon classification forces every $N \ge 5$ system into Shape~$2$, a $2$D-subspace B\'ezout conic lemma seals exact sharp $= 4$ for all $\deg_T(a_j) \le 2$ across every prime power $q \ge 4$ (with exact rational-rank $4$-hit witness in $\Fbb_4((1/T))$ and universal equal-degree-$2$ $4$-hit family), and a Weierstrass $e_1\cdots e_{q-2}$ valuation law imposes the unconditional $N = q$ degree barrier $d \ge q - 1$. At degree $\le 3$, Catalan-resonance collapse seals exact sharp $= 4$ in $\Fbb_7, \Fbb_8$ and in $\Fbb_9((1/T))$ (where $3 \nmid C_4 = 14$, sealed via $C_5 = 42 \equiv 0 \pmod 3$ and exhaustive certification of all $59{,}049$ tuples). A universal Frobenius-$h_{q-3}$ factorization
+\[
+(T^q - T)\,c_1 \;=\; -A_2 A_3 A_4 (A_2 - A_3)(A_2 - A_4)(A_3 - A_4)\,h_{q-3}(A_2, A_3, A_4)
+\]
+seals $\Fbb_5((1/T))$ unconditionally at exact sharp $= 4$ through degree $\le 4$ including all fractional valuations $v_\infty(Z) \in \Q$. In arbitrarily ramified $\Cp$, an Archimedean complex-embedding Rolle bound proves $N_{\mathrm{rat}}^{(1, p)}(1 + \mfrak_{\Cp}) \le 5$ unconditionally (independent of $p$ and $e$), while for algebraic ranks $u_j \in \Qbar^\times$ the unramified ceiling $\le 3$ shatters via an explicit Golden-Ratio $5$-hit witness in $\Q_5(\sqrt{5}) \subset D_5(\exp_5)$ ($x = -\phi^{-2} = \frac{-3+\sqrt{5}}{2}$, $k \in \{0, 1, 3, 5, 6\}$, certified mod $5^{30} = 60$ $\sqrt{5}$-adic digits).
+
+\medskip
+\noindent\textbf{Main Theorem D (Rungs $6$ and $\le 7$: $p$-Adic Elliptic Formal Groups, Kodaira Classification, and the $7^{-12}$ SNF Wall; Section~\ref{sec:rungs67}, Theorems~\ref{thm:elliptic-universal-7}, \ref{thm:elliptic-sharp-5}, \ref{thm:elliptic-6hit-universal}, \ref{thm:kodaira-ladder}, \ref{thm:e0-codim-rigidity}, and \ref{thm:q7-snf-wall}).} \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{OPEN}
+Combining Bertrand's $p$-adic elliptic Schneider--Lang theorem \cite{bertrand1977}, Lutz's torsion-freeness theorem \cite{lutz1937}, and formal-group Strassmann bounds proves that for every prime $p \ge 5$ and every good-reduction Weierstrass curve $E/\Qp : Y^2 = X^3 + A_E X + B_E$, $N_{\max} \le 5$ if $p \nmid A_E$ and $N_{\max} \le 7$ if $p \mid A_E$. Rank-$\le 2$ $3$D Hensel lifting breaks Archimedean elliptic $\le 2$ (starting at $3$ hits on $E_{23}(\Q_5)$ and $E_1(\Q_5)$), achieves exact sharp $= 5$ with all five strictly positive rational ranks $u_j \in \Q_{>0}^5$ at both $p = 5$ (mod $5^{45}$) and $p = 11$ (mod $11^{40}$), and realizes universal $6$-hit witnesses across both residue classes $\pm 1 \pmod 6$ for $p \mid A_E$ at $p = 7$ (mod $7^{40}$), $p = 13$ (mod $13^{38}$ via $x^7 - x$), and $p = 11$ (mod $11^{38}$ via $x^7 + x^2$ double-root splitting). We classify all Kodaira reduction types (Good $I_0$: $= 5$ / $6 \le N \le 7$; Multiplicative $I_n$: $= 3$ intrinsic $\Ghat_m$ and $\le 5$ in Weierstrass $z$; Additive cuspidal $II$: $= 1$ linear collapse), prove exact $+1$ codimension rigidity on pure Eisenstein $A_E \equiv 0$, and establish the complete mod-$7^k$ Diophantine anatomy separating $6$ from $7$ on $\Ehat(\Q_7)$: zero local mod-$7^k$ obstruction ($h_4 = h_5 \equiv 0 \pmod 7$), odd/$C_6$ \ep{NULL} obstructions, exact $\Gbb_m$-Euler rank-$3$ collapse ($\det J_4 \equiv 0$), unconditional valuation floor $v_7(A_E) \ge 2$ ($v_7(A_E) = 1$ \ep{NULL}), exact $343/16{,}807$ mod-$7^2$ Fermat-quotient locus, universal $7$-adic Smith Normal Form $\SNF_{\Z_7}(J_5) = \operatorname{diag}(7^1, 7^1, 7^2, 7^8)$ imposing a $7^{-12}$ local Haar-measure wall, and unconditional mod-$7^3$ impossibility \ep{NULL} of consecutive integers $(0, 1, 2, 3, 4, 5, 6)$.
+
+\medskip
+\noindent\textbf{Main Theorem E (Curved Non-Archimedean Extensions: Gyrovector Disks, $p = 3$ Binomial Continuation Past $\tanh_3$, $A_2$ Bruhat--Tits Buildings, and Bourdon $I_{p+1, 5}$; Section~\ref{sec:curved}, Theorems~\ref{thm:gyrovector-disk}, \ref{thm:drinfeld-cayley}, \ref{thm:eisenstein-trichotomy}, \ref{thm:bt-tree}, \ref{thm:a2-building}, and \ref{thm:bourdon-building}).} \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}
+We prove that the unramified quadratic disk $\Dcal_{p, d} = p\Ocal_{\Q_{p^2}}$ equipped with M\"obius addition $z_1 \oplus_{p, d} z_2 = (z_1 + z_2)/(1 + \bar{z}_1 z_2)$ and square-root-free norm-coupled binomial scalar multiplication $r \otimes_{p, d} z$ forms a complete $15$-axiom $\Zp$-gyrovector space for every prime $p \ge 2$ (including $\tanh \in \Z_2[[w]]$, contrasting with the \ep{NULL} failure of naive holomorphic $\tanh_p(r\artanh_p(z))$ off $p\Zp$) reducing via a unimodular Cayley map to the basepoint $v_0$ of Drinfeld's $\Omega^2(\Cp) \to |\Tcal_p|$. Extending $\Z[\omega]$ to $\Qp \otimes \Z[\omega]$ yields a sharp three-way trichotomy: inert hexagonal $\Dcal_{p,\omega}$ ($p \equiv 2 \pmod 3$), split $(1+1)$D Lorentzian Minkowski lightcone algebra ($p \equiv 1 \pmod 3$), and ramified $p = 3$ ($\Q_3(\sqrt{-3})$, $\pi = 1 - \omega$), where all $15$ axioms and zero $3$-torsion hold on the full maximal ideal $\pi\Ocal$ even though $\tanh_3(r\artanh_3(\sqrt{N(z)}))$ diverges on $v_\pi(z) = 1$ ($v_3(T_{2n_m-1} w^{2n_m-1}) = \frac{1}{2}$ at $n_m = (3^m+1)/2$, \ep{NULL}) and $\Q_3(\sqrt{+3})$ suffers exact $3$-torsion \ep{NULL}. On discrete higher-rank buildings, we establish the $A_2$ Bruhat--Tits building $\Bcal_p(A_2)$ of branching Eisenstein $\{3, 6\}$ triangles (Fano/Heawood link at $p = 2$, exact $3 \times 3$ SNF Weyl distance, associative Rank-$2$ Hecke hypergroup, and universal $n \times n$ trivial-centralizer \ep{NULL} no-go) together with the $\mathrm{CAT}(-1)$ hyperbolic Bourdon building $I_{p+1, 5}$ (exact Steinberg growth series $W_r(pt)$, unconditional transcendence of $\dim_H(\partial I_{p+1,5}) = 1 + \frac{\ln p}{2\ln\varphi}$ via Gelfond--Schneider, and exact $(1,2)$ fractal window).
+
+\medskip
+\noindent\textbf{Main Theorem F (Machine-Verified Lean~4 Certificate and Open Frontier; Section~\ref{sec:lean}, Theorem~\ref{thm:lean-certificate}).} \ep{PROVED (computer-assisted)}
+Every core algebraic, valuation-theoretic, formal-group, cyclotomic, Carlitz, gyrogroup, and building identity supporting Main Theorems~A--E is formally verified in Lean~4 / Mathlib with zero \code{sorry} and zero custom axioms across seven companion modules totaling $625$ public theorems/lemmas.
+
+\begin{table}[ht]
+\centering
+\caption{The Eight-Step Arithmetic-Ceiling Ladder ($0 < 1 < 2 < 3 < 4 < 5 < 6 \le 7$) across Archimedean, Abelian, cyclotomic, function-field, elliptic, and curved $p$-adic worlds.}
+\label{tab:eight-step-ladder}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}cp{3.25cm}p{2.30cm}p{1.95cm}p{3.55cm}@{}}
+\toprule
+Rung & Arithmetic World / Fiber & Domain \& Ranks & Exact Ceiling & Core Engine / Next Integer \\
+\midrule
+\textbf{0} & Simple Picard $g = 3$ $\Jac(y^3 = x^4 + x + 1)$ & $2$-scalar $2$-dir.\ ray $(S,L) \in (\C^\times)^2$ & \textbf{$= 0$} & W\"ustholz \cite{wustholz1989} + $f_{13}(T)$ simplicity; $1$ \ep{NULL} \\
+\textbf{1} & Simple $g = 2$ $\Jac(\Ccal_2^{\mathrm{simp}})$; locked $E_0(\C)$; Kodaira cusp $\Ghat_a$ & $2$-dir.\ ray / real $r$ / transc.\ $(S_E, L_E)$ & \textbf{$= 1$} & W\"ustholz / Masser / $\log_{\Ghat_a}(z) \equiv z$; $2$ \ep{NULL} \\
+\textbf{2} & Complex elliptic $E_\tau(\C)$; positive $\Gbb_m(\C)$ ($S \ge 0$) & All $r \in \R$ / $u_j \in \Qbar_{>0}$ & \textbf{$= 2$} & W\"ustholz / Baker + $y'' \neq 0$; $3$ \ep{NULL} \\
+\textbf{3} & Unram.\ $\Cp$; all $e \le p-1$; $\Q_2(\zeta_{4,8,16})$; all $\Qp(\zeta_{p^2})$; all-$k$ unif.; $C(\Fbb_{2,3})$; curved $\Dcal_{p,d}$; nodal $\Ghat_m$ & Rational $u_j \in \Q^\times$ (all $\overline{k}^\times$ for $C$) & \textbf{$= 3$} & Mahler + Strassmann + Hilbert different + Yu + Cayley bridge; $4$ \ep{NULL} \\
+\textbf{4} & Carlitz $C(\Fbb_4)$, $\deg \le 2$ ($\forall q \ge 4$), $\deg \le 3$ ($q \in \{5..9\}$), $\deg \le 4$ ($\Fbb_5$) & All $D_\infty(\log_C)$, all $u_j \in \overline{k}^\times$ & \textbf{$= 4$} & Yu + 2D B\'ezout + Catalan + Frobenius-$h_{q-3}$; $5$ \ep{NULL} \\
+\textbf{5} & Good elliptic $\Ehat(\Qp)$ ($p \nmid A_E$, $p=5,11$); ram.\ $\Q_5(\sqrt{5})$ Golden Ratio & $p\Ocal_{\Cp}$ ($u_j \in \Q_{>0}^5$) / $u_j \in \Qbar^\times$ & \textbf{$= 5$} ($\ge 5$ ram.) & Bertrand + Lutz + 3D Hensel / Rolle $\le 5$; $6$ \ep{NULL} ($p \nmid A_E$) \\
+\textbf{6} & Good elliptic $\Ehat(\Qp)$ ($p \mid A_E$, $p \in \{7, 11, 13\}$) & $p\Ocal_{\Cp}$, Rank $\le 2$ & \textbf{$6 \le N \le 7$} & 3D Hensel ($x^7-x$ \& $x^7+x^2$); pure $A_E=0$ codim-$1$ \\
+\textbf{$\le 7$} & Universal good-reduction elliptic ceiling ($\forall p \ge 5$) & $p\Ocal_{\Cp}$, $p \mid A_E$, $p \nmid B_E$ & \textbf{$\le 7$} & Strassmann ($c_7 = 3B_E$); $7^{-12}$ SNF wall; $7$ \ep{OPEN} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Originality demarcation and provenance ledger of Paper~23.}
+\label{tab:intro-originality}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.15cm}p{2.85cm}p{4.55cm}p{2.25cm}@{}}
+\toprule
+Topic & Prior Art \ep{CITED} & New in Paper~23 & Epistemic Tag \\
+\midrule
+Complex Abelian & W\"ustholz \cite{wustholz1989}; Tate \cite{tate1966}; Howe--Zhu \cite{howe-zhu2002} & $2$-scalar ray descent $2 \to 1 \to 0$; certified simple $g=2,3$ & \ep{PROVED (uncond.)} \\
+Eisenstein $E_0$ & Masser \cite{masser1975}; Humbert \cite{humbert1919}; Meyerhoff \cite{meyerhoff1985} & $c_{6k+1} = \binom{3k}{k}B_E^k$; locked drop $2 \to 1$; $\Dic_3$ spinor lifts & \ep{PROVED (uncond.)} \\
+Cyclotomic $\Cp$ & Strassmann \cite{strassmann1928}; Mahler \cite{mahler1932}; Hilbert \cite{hilbert1897} & Universal $=3$ for unram., $e \le p-1$, $\Qp(\zeta_{p^2})$, $\Q_2(\zeta_{16})$, all-$k$ unif. & \ep{PROVED (un./comp.)} \\
+Carlitz $\Cinf$ & Carlitz \cite{carlitz1935}; Yu \cite{yu1997}; Papanikolas \cite{papanikolas2008} & Global $\le \max(3,q)$; exact $=4$ for $\Fbb_4$, $\deg \le 2$, $\Fbb_{5..9}$ $\deg \le 3$, $\Fbb_5$ $\deg \le 4$ & \ep{PROVED (un./comp.)} \\
+$p$-Adic elliptic & Lutz \cite{lutz1937}; Bertrand \cite{bertrand1977}; Silverman \cite{silverman2009} & Universal $\le 5 / \le 7$; sharp $=5$ ($p=5,11$); $6$-hit ($p=7,11,13$); Kodaira ladder; $7^{-12}$ SNF wall & \ep{PROVED (un./comp.)} \\
+Curved $p$-adic & Bruhat--Tits \cite{bruhat-tits1972}; Drinfeld \cite{drinfeld1974}; Bourdon \cite{bourdon1997}; Ungar \cite{ungar2008} & Binomial $\Zp$-gyrovector disk $\Dcal_{p,d}$; $\artanh_p$ ceiling $=3$; $p=3$ continuation past $\tanh_3$; $A_2$ centralizer no-go & \ep{PROVED (un./comp.)} \\
+\bottomrule
+\end{tabular}
+\end{table}

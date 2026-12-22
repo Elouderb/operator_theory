@@ -1,0 +1,168 @@
+% ==============================================================================
+% Section 4: Rungs 4 and 5 -- Carlitz Higher-Degree Witnesses & Golden-Ratio Q_5(sqrt(5))
+% ==============================================================================
+
+\section{Rungs \texorpdfstring{$4$}{4} and \texorpdfstring{$5$}{5}: Carlitz Higher-Degree Sealing and Ramified Golden-Ratio \texorpdfstring{$\Q_5(\sqrt{5})$}{Q5(sqrt(5))}}\label{sec:rungs45}
+
+We now climb past Rung~$3$ onto Rungs~$4$ and~$5$. In function-field Carlitz arithmetic ($q \ge 4$), the ceiling breaks cleanly from $3$ to exact sharp $= 4$ in $\Fbb_4((1/T))$ and across all bounded-degree regimes up to $\deg \le 4$ in $\Fbb_5((1/T))$ and $\deg \le 3$ in $\Fbb_{5,7,8,9}((1/T))$. In ramified $p$-adic $\Cp$, an Archimedean complex-embedding Rolle bound caps rational ranks globally at $\le 5$ independent of $p$ and $e$, while algebraic ranks saturate $5$ constructively via a Golden-Ratio witness in $\Q_5(\sqrt{5})$.
+
+\subsection{Carlitz Three-Shape classification and universal degree-\texorpdfstring{$\le 2$}{<= 2} sealing (\texorpdfstring{$= 4$}{= 4})}\label{subsec:carlitz-shapes}
+
+Recall from Lemma~\ref{lem:double-collinearity} and Theorem~\ref{thm:carlitz-global-bound} that any $N \ge 3$ Carlitz Strip-2 hits in $D_\infty(\log_C) = \{v_\infty(x) > -\frac{q}{q-1}\}$ take the form $w_j = y_j - y_1 = C_{a_j}(y_0)$ ($a_1 = 0, a_2, \dots, a_N \in \Fbb_q[T]$ distinct) solving $G_C(w) = a_1 w + w^2 + \sum_{n \ge 1}\frac{(-1)^n}{L_n}(\lambda w^{q^n} + w^{q^n + 1}) = 0$ on $D_\delta$ ($\delta = \min_{j \ge 2} v_\infty(w_j) > -\frac{q}{q-1}$, $\varepsilon := \delta + \frac{q}{q-1} > 0$). Inside $D_\infty(\log_C)$, $v_\infty(y_0) > d - \frac{q}{q-1}$ ($d := \max_j \deg_T a_j$), so setting $\varepsilon_d := v_\infty(y_0) - d + \frac{q}{q-1} > 0$ gives zero leading-term cancellation:
+\begin{equation}\label{eq:carlitz-zero-cancel}
+v_\infty\bigl(C_{a_j}(y_0) - a_j y_0\bigr) \;\ge\; v_\infty(a_j y_0) + (q - 1)\varepsilon_d \;>\; v_\infty(a_j y_0).
+\end{equation}
+In particular, any two hits of equal valuation $\delta$ satisfy $\overline{w_i/w_j} = \lc(a_i)/\lc(a_j) \in \Fbb_q^\times$.
+
+\begin{theorem}[Carlitz Three-Shape Newton-polygon classification; \ep{PROVED (unconditional)} + \ep{NULL}]\label{thm:carlitz-three-shape}
+Let $q \ge 4$ be any prime power. Dividing $G_C(w)$ by $w$, every term of $Q(w) := G_C(w)/w$ of degree $\ge q$ is strictly beaten on $D_\delta$ by the trinomial $a_1 + w - \frac{\lambda}{L_1} w^{q-1}$, whose Newton polygon on $[0, q-1]$ has vertices drawn from $\{(0, v_\infty(a_1)), (1, 0), (q-1, v_\infty(\lambda) + q)\}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Shape $1$ ($(1, 0)$ strictly below the chord $(0, v_\infty(a_1)) \to (q-1, v_\infty(\lambda)+q)$):} $N \le 3$ for every odd $q \ge 5$, and $N \le 4$ for every even $q = 2^m \ge 4$.
+  \item \emph{Shape $3$ (the three points collinear):} $N \le 3$ for every odd $q \ge 5$, and $N \le 2$ for every even $q = 2^m \ge 4$.
+  \item \emph{Shape $2$ ($(1, 0)$ strictly above the chord):} Every $N \ge 5$ system (for any $q \ge 5$, even or odd) and every $N \ge 4$ system in odd characteristic must lie in Shape~$2$. In Shape~$2$, all $N - 1$ nonzero polynomials $a_2, \dots, a_N \in \Fbb_q[T]$ have the \emph{exact same degree $d \ge 1$} and \emph{pairwise distinct leading coefficients} $\lc(a_j) \in \Fbb_q^\times$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In Shape~$1$, Segment~$1$ has length~$1$ (at most $1$ root of valuation $> \delta$), while Segment~$2$ has residual equation $w^{q-2} = \bar{c}$ ($\bar{c} \in \overline{\Fbb}_q^\times$). Any two roots $w_i, w_j$ on Segment~$2$ satisfy $(\overline{w_i/w_j})^{q-2} = 1$ and $\overline{w_i/w_j} \in \Fbb_q^\times$ (order dividing $q - 1$). Since $\gcd(q - 1, q - 2) = 1$, $\overline{w_i/w_j} = 1$. If $q$ is odd, $w^{q-2} - \bar{c}$ is separable ($\le 1$ root on Segment~$2$, so $N \le 3$); if $q = 2^m$, $w^{q-2} - \bar{c} = (w^{2^{m-1}-1} - \bar{c}^{1/2})^2$ has multiplicity~$2$ ($\le 2$ roots on Segment~$2$, so $N \le 4$).
+
+In Shape~$3$, scaling $w = w_2 u$, every residue $u_j \in \Fbb_q^\times$ solves $P_{\mathrm{res}}(u) := \alpha + u - \beta u^{q-1} = 0$, which collapses on $\Fbb_q^\times$ ($u^{q-1} = 1$) to the unique residue $u = \beta - \alpha$. For odd $q$, $P_{\mathrm{res}}''(u) = -2\beta u^{q-3} \neq 0$ caps multiplicity at $2$ ($N \le 3$); for even $q = 2^m$, shifting $u = u_0 + t$ in $u P_{\mathrm{res}}(u) = \beta u^q + u^2 + \alpha u$ leaves linear coefficient $\alpha \neq 0$, so $u_0$ is simple ($N \le 2$). In Shape~$2$, the residual equation $w^{q-1} = \bar{c}$ is separable with $q - 1$ simple roots whose ratios form $\Fbb_q^\times$, forcing equal degree $d$ and distinct leading coefficients.
+\end{proof}
+
+\begin{theorem}[2D-subspace B\'ezout lemma, exact $\Fbb_4$ ceiling $= 4$, and universal degree-$\le 2$ seal $= 4$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:carlitz-deg2-4}
+Let $q \ge 4$ be any prime power.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{2D-subspace B\'ezout conic lemma:} For any $2$-dimensional $\Fbb_q$-subspace $V = \spann_{\Fbb_q}\{P, Q\} \subset \Fbb_q[T]$ (arbitrary degree), at most $4$ Carlitz Strip-2 hits can satisfy $a_j \in V$ ($5$ \ep{NULL}).
+  \item \emph{Exact sharp $= 4$ in $\Fbb_4((1/T))$ and universal equal-degree-$2$ $4$-hit witness:} In $\Fbb_4((1/T))$, the degree-$1$ tuple $(a_1, a_2, a_3, a_4) = (0, 1, T, T + \omega)$ ($\omega^2 + \omega + 1 = 0$) realizes $4$ rational-rank hits strictly inside $D_\infty(\log_C)$ (certified to $O(T^{-43})$), establishing exact sharp $N_{\max}^{(2, C)}(\Fbb_4((1/T))) = 4$ (matching Theorem~\ref{thm:carlitz-global-bound}). For every prime power $q \ge 4$ and distinct $c, e \in \Fbb_q \setminus \{0, 1\}$, the degree-$2$ tuple $(0, T^2, c T^2 + c(c-1)T + 2c(c-1)(c-e), e T^2 + e(e-1)T)$ yields a simple Hensel root $Z = y_0^{q-1}$ with $v_\infty(Z) \ge q - 1 > q - 2$ and $v_\infty(C_{a_j}(y_0)) \ge -1 > -\frac{q}{q-1}$ (certified to $O(T^{-39})$ in $\Fbb_5$ and $\Fbb_7$ at $(c, e) = (2, 3)$), proving $N_{\max}^{(2, C)}(\Fbb_q((1/T))) \ge 4$ for every $q \ge 4$.
+  \item \emph{Universal exact sharp degree-$\le 2$ ceiling $= 4$:} Across every prime power $q \ge 4$ (characteristic $2$, characteristic $5$, and every odd characteristic $p \notin \{2, 5\}$),
+  \begin{equation}\label{eq:carlitz-deg2-4}
+  \max_{\deg_T(a_j) \le 2} N_{\mathrm{alg}}^{(2, C)}\bigl(S_2, L_2;\; \Fbb_q((1/T))\bigr) \;=\; 4 \qquad (\text{$5$ \ep{NULL}!}).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), writing $a_j = x_j P + y_j Q$ ($x_j, y_j \in \Fbb_q$), $\Fbb_q$-linearity puts $C_{a_j}(y_0) = x_j C_P(y_0) + y_j C_Q(y_0)$, so $(a_j - \gamma) C_{a_j}(y_0) + \lambda a_j = 0$ defines an irreducible conic $\Hcal \subset \Abb^2(\Cinf)$ whose quadratic part factors as $(Px + Qy)(C_P x + C_Q y)$. Because $Q/P \in \Fbb_q(T) \setminus \Fbb_q$ is transcendental over $\Fbb_q$, $\Hcal$ is not defined over $\Fbb_q$; taking two $\Fbb_q$-linearly independent $\Fbb_q$-projections produces two distinct conics over $\Fbb_q$ containing all $(x_j, y_j) \in \Fbb_q^2$, so B\'ezout's theorem forces $|\Hcal \cap \Fbb_q^2| \le 2 \times 2 = 4$.
+
+For~(iii), suppose $N \ge 5$ with $\max_j \deg_T a_j \le 2$ ($q \ge 5$). By Theorem~\ref{thm:carlitz-three-shape}, the system lies in Shape~$2$ with $a_1 = 0$ and $a_j = c_j T^2 + b_j T + d_j$ ($c_2 = 1$, pairwise distinct $c_j \in \Fbb_q^\times$). Putting $Q := T^q$ and $g_j(Z) := C_{a_j}(y_0)/y_0$, the cross-ratio elimination $E_{234}(Z)/Z = c_1 + c_2 Z + c_{q+1} Z^q + c_{q+2} Z^{q+1} + c_{2q+2} Z^{2q+1} = 0$ inside $D_\infty(\log_C)$ ($v_\infty(Z) > q - 2$) forces $Z = -c_1/c_2 + O(T^{-(q^2 + q - 4)})$ with $[Q^2 T^3] c_2 = [Q^1 T^5] c_1 = 0$ and $[Q^1 T^4] c_1 = 0$:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Characteristic $2$ ($q = 2^m \ge 8$):} Vanishing of $[Q^2 T^3] c_2$ and $[Q^1 T^4] c_1$ over $\Fbb_2$ forces $b_j = b_2 c_j + \beta c_j(c_j + 1)$ and $d_j = d_2 c_j + \delta c_j(c_j + 1)$ for all $j$, placing all $a_j$ in the $2$D $\Fbb_q$-subspace $\spann_{\Fbb_q}\{T^2 + b_2 T + d_2, \beta T + \delta\}$, whence~(i) forces $N \le 4$.
+  \item \emph{Odd characteristic $p \notin \{2, 5\}$:} Shifting $T \mapsto T + t_0$ sets $b_2 = 0$; then $b_j = \beta c_j(c_j - 1)$ and $d_j = c_j d_2 + c_j(c_j - 1)(2\beta^2 c_j + \gamma)$. If $\beta = 0$, then $v_\infty(-c_1/c_2) = q - 2$ lands on the divergence boundary (outside $D_\infty(\log_C)$). If $\beta \neq 0$, $[Q^{-1} T] Z_{234} = (5\beta^2(c + e) - \beta^2 + 4\gamma)/\beta$; since $5\beta \neq 0$, distinct $e \neq f$ force $Z_{234} \neq Z_{235}$, contradiction.
+  \item \emph{Characteristic $5$ ($q = 5^m \ge 5$):} Scaling $T \mapsto \beta T$ sets $\beta = 1$ ($\beta = 0$ again hits $v_\infty(Z) = q - 2$). Exact expansion of $-c_1/c_2$ modulo $5$ yields the $(\gamma, d_2)$-independent invariant
+  \[
+  [Q^{-2} T^2]\,Z_{234} \;=\; c + e - 1 \pmod 5,
+  \]
+  untouched by the $O(Z^q)$ tail (valuation $\ge q^2 + q - 4 > 2q - 2$). Distinct $e \neq f$ again force $Z_{234} \neq Z_{235}$, contradiction. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Weierstrass degree barrier, \texorpdfstring{$\Fbb_9$}{F9} degree-\texorpdfstring{$\le 3$}{<= 3}, and \texorpdfstring{$\Fbb_5$}{F5} degree-\texorpdfstring{$\le 4$}{<= 4} sealing}\label{subsec:carlitz-f9-f5}
+
+\begin{theorem}[Weierstrass $e_1\cdots e_{q-2}$ valuation law and unconditional $N = q$ degree barrier $d \ge q - 1$; \ep{PROVED (unconditional)} + \ep{NULL}]\label{thm:carlitz-weierstrass-barrier}
+Let $q \ge 5$ be a prime power and let $w_1 = 0, w_2, \dots, w_q \in D_\delta$ be all $q$ roots of $G_C(w) = 0$ in Shape~$2$, with $\varepsilon = \delta + \frac{q}{q-1} > 0$ and Shape-$2$ gap $\eta := \delta - v_\infty(a_1) > 0$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item For every $j \in \{1, \dots, q - 2\}$, the $j$-th elementary symmetric polynomial $e_j(w_2, \dots, w_q)$ is nonzero and satisfies
+  \begin{equation}\label{eq:weierstrass-ej}
+  v_\infty\bigl(e_j(w_2, \dots, w_q)\bigr) \;=\; j\delta + (q - 2 - j)(q - 1)\varepsilon + (q - 1 - j)\eta.
+  \end{equation}
+  \item If $w_j = C_{a_j}(y_0)$ for $a_2, \dots, a_q \in \Fbb_q[T]$ of degree $d$, then $\eta \in \Z_{\ge 1}$, $S := \sum_{j=2}^q a_j \neq 0$, and $v_\infty(e_1) = \delta + d - \deg_T(S) \le \delta + d$ forces unconditionally
+  \begin{equation}\label{eq:carlitz-deg-barrier}
+  d \;\ge\; (q - 3)(q - 1)\varepsilon + (q - 2)\eta \;>\; q - 2 \quad\Longrightarrow\quad d \;\ge\; q - 1.
+  \end{equation}
+  In particular, $N = 5$ in $\Fbb_5((1/T))$ is \ep{NULL} for all $d \le 3$ (and for $d = 4$ whenever $v_\infty(Z) \in \Z$, since then $8\varepsilon + 3\eta \ge 5$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Dividing $-G_C(w)/w$ by the unit $(\lambda + w)/L_1$ on $D_\delta$ ($v_\infty(\lambda) = \delta - (q - 1)\varepsilon - \eta < \delta$) splits $H(w) = U_0(w^{q-1})(w^{q-1} - u_0) + \frac{L_1 c_1}{\lambda}\sum_{k=1}^\infty(-w/\lambda)^k = 0$, where $U_0(w^{q-1}) = 1 + O(\frac{L_1}{L_2} w^{q^2 - q})$ has $v_\infty(U_0 - 1) \ge q(q - 1)\varepsilon > 0$. Reducing modulo $W(w) = \prod_{j=2}^q (w - w_j)$, the leading contribution to $e_j$ ($1 \le j \le q - 2$) comes uniquely from the $k = q - 1 - j$ term of the geometric tail, yielding $v_\infty(e_j) = -q - (q - 1 - j)v_\infty(\lambda)$, which simplifies to \eqref{eq:weierstrass-ej}. Writing $P_j(s) = a_j(T)/(c_j T^d) = 1 + r_{j,1} s + \cdots$ ($s = 1/T$), the lowest $j$-dependent term of $u/(P_j(s) + u)$ enters at valuation $\ge v_\infty(u) + 1$, forcing $\eta \ge 1$; setting $j = 1$ in \eqref{eq:weierstrass-ej} proves \eqref{eq:carlitz-deg-barrier}.
+\end{proof}
+
+At degree $d = 3$ for $q \in \{7, 8, 9\}$, testing $N = 5 < q$ bypasses \eqref{eq:carlitz-deg-barrier}. In the Shape-$2$ expansion $(\ell_0 s + \ell_1 s^2 + \cdots) c_j P_j(s) + (P_j(s) + u(s))^{-1} \equiv m(s) \pmod{s^{q-1}}$, $\ell_0 = 0$ immediately forces all $a_j$ into a $2$D $\Fbb_q$-subspace ($N \le 4$ by Theorem~\ref{thm:carlitz-deg2-4}(i)), while the leading solution for $\ell_0 \neq 0$ is the Catalan generating function $\sum (-1)^k C_k(\ell_0 c_j s)^k$ ($C_k = \frac{1}{k+1}\binom{2k}{k}$). Moreover, for every non-degenerate degree-$3$ triple, $c_2 \not\equiv 0$ and $[Q^4] c_2 \equiv 0$ forces $-c_1/c_2 = Q - T$ (outside $D_\infty(\log_C)$), guaranteeing integer valuation $v_\infty(Z) \in \Z$.
+
+\begin{theorem}[Exact sharp degree-$\le 3$ Carlitz ceiling $= 4$ across $q \in \{4, 5, 7, 8, 9\}$; \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:carlitz-f9-deg3}
+Across all five prime powers $q \in \{4, 5, 7, 8, 9\}$ (spanning all four prime characteristics $p \in \{2, 3, 5, 7\}$),
+\begin{equation}\label{eq:carlitz-deg3-4}
+\max_{\deg_T(a_j) \le 3} N_{\mathrm{alg}}^{(2, C)}\bigl(S_2, L_2;\; \Fbb_q((1/T))\bigr) \;=\; 4 \qquad (\text{$5$ \ep{NULL}!}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+$q = 4$ is Theorem~\ref{thm:carlitz-deg2-4}(ii) and $q = 5$ is Theorem~\ref{thm:carlitz-weierstrass-barrier}(ii). For $q = 7$ and $q = 8$, the Catalan resonance $C_4 = 14 \equiv 0 \pmod{7, 2}$ drops $c_4(c) - m_4$ to degree $\le 3$ in $c$, forcing $c_4 \equiv 0$ identically; exhaustive exact evaluation of $Z_{234}$ vs.\ $Z_{235}$ across all $3{,}430$ candidate $5$-tuples in $\Fbb_7[T]$ (max agreement $18$ at $v_\infty(Z) = 17$) and all $78{,}848$ candidate $5$-tuples in $\Fbb_8[T]$ (max agreement $21$ at $v_\infty(Z) = 21$) yields $0$ solutions.
+
+In $\Fbb_9((1/T))$ ($\operatorname{char} = 3$), $3 \nmid C_4 = 14$ so $D(c) := -(c_4(c) - m_4)$ is genuinely monic of degree~$4$ in $c$; however, $C_5 = 42 \equiv 0 \pmod 3$ collapses $c_5(c) - m_5$ to degree $\le 4$. Using the characteristic-independent normalization $\ell_0 = 1, \ell_1 = 0$ (via $T \mapsto \ell_0 T$ and $T \mapsto T + \ell_1$) with all $m_1, \ell_2, u_1, \dots, u_7 \in \Fbb_9$ unrestricted, divisibility $D(c) \mid (c_k(c) - m_k)$ for $k = 5, 6, 7$ solves uniquely for $m_2, m_3, \ell_4, m_5, \ell_3, m_4, \ell_5, m_6, u_5$ and leaves a single $u_4$-independent polynomial obstruction $R_7[c^3](m_1, \ell_2, u_1, u_2, u_3) = 0$ on $\Fbb_9^5$. Exhaustive exact evaluation across all $9^5 = 59{,}049$ tuples yields $7{,}209$ zeros of $R_7[c^3]$ and (scanning all $d_0 \in \Fbb_9^\times$) exactly $1{,}010$ tuples where $D(c) = 0$ has $4$ distinct roots in $\Fbb_9^\times$. Every single one has $v_\infty(Z) \ge 16$ and separates at $v_\infty(Z_{234} - Z_{235}) \le 24$, strictly below the $O(Z^{10})$ tail threshold $\ge 30$ (safety margin $\ge 6$), yielding $0$ solutions.
+\end{proof}
+
+We now close the fractional-valuation gap at degree $d = 4$ in $\Fbb_5((1/T))$ via a pure seven-line algebraic proof based on a universal Frobenius factorization.
+
+\begin{theorem}[Universal Frobenius-$h_{q-3}$ factorization and unconditional degree-$\le 4$ seal $= 4$ in $\Fbb_5((1/T))$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:carlitz-f5-deg4}
+The Carlitz cross-ratio coefficients obey the following exact Frobenius identities and degree-$\le 4$ sealing law.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Universal Frobenius factorization:} For every prime power $q$ and any $A_2, A_3, A_4 \in \Fbb_q[T]$, since $A_j(T^q) = A_j(T)^q$ we have $p_{1,j} = (A_j^q - A_j)/(T^q - T)$, yielding identically (with $w_2 = A_2(A_3 - A_4)$, etc.)
+  \begin{align}
+  (T^q - T)\,c_1(A_2, A_3, A_4) &\;=\; -A_2 A_3 A_4 (A_2 - A_3)(A_2 - A_4) \nonumber\\
+  &\qquad\quad \times (A_3 - A_4)\,h_{q-3}(A_2, A_3, A_4), \label{eq:frob-c1}\\
+  (T^q - T)^2\,c_2(A_2, A_3, A_4) &\;=\; \bigl(w_2 A_3^q A_4^q + w_3 A_2^q A_4^q + w_4 A_2^q A_3^q\bigr) \nonumber\\
+  &\qquad\quad - (T^q - T)\,c_1(A_2, A_3, A_4). \label{eq:frob-c2}
+  \end{align}
+  \item \emph{Unconditional degree-$\le 4$ exact sharp ceiling $= 4$ in $\Fbb_5((1/T))$ (including all fractional valuations $v_\infty(Z) \in \Q$):}
+  \begin{equation}\label{eq:carlitz-f5-deg4}
+  \max_{\deg_T(a_j) \le 4} N_{\mathrm{alg}}^{(2, C)}\bigl(S_2, L_2;\; \Fbb_5((1/T))\bigr) \;=\; 4
+  \end{equation}
+  ($5$ \ep{NULL}, raising the degree barrier for $N = 5$ in $\Fbb_5((1/T))$ to $d \ge 5$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Identity \eqref{eq:frob-c1} follows by expanding $\sum_{\mathrm{cyc}} A_2(A_3 - A_4)(A_3^q - A_3 + A_4^q - A_4)$ into the $3 \times 3$ alternant determinant divided by the Vandermonde determinant, which equals $-A_2 A_3 A_4 \Delta(A_2, A_3, A_4) h_{q-3}(A_2, A_3, A_4)$; \eqref{eq:frob-c2} is direct algebra.
+
+For~(ii), suppose $N = 5$ at $d = 4$ in $\Fbb_5((1/T))$. By Theorems~\ref{thm:carlitz-three-shape} and~\ref{thm:carlitz-weierstrass-barrier}, $A_2, A_3, A_4, A_5 \in \Fbb_5[T]$ all have degree~$4$ with pairwise distinct leading coefficients $\{1, 2, 3, 4\} = \Fbb_5^\times$, $S := A_2 + A_3 + A_4 + A_5 \neq 0$, and $4 \ge 8\varepsilon + 3\eta$ ($\eta \ge 1$) forces $\eta = 1$ and $v_\infty(Z) = 11 + \theta$ with $0 < \theta \le \frac{1}{2}$ (in particular, $v_\infty(Z) \notin \Z$). For any triple $(A_i, A_j, A_k)$, every tail term $c_m Z^m$ ($m \ge 5$) in $E_{ijk}(Z)/Z = c_1 + c_2 Z + \sum_{m \ge 5} c_m Z^m = 0$ satisfies $v_\infty(c_m Z^m) \ge 11 m - \deg(c_m) + m\theta \ge -7 + 5\theta > -7$. On the other hand, since $A_i, A_j, A_k$ have degree~$4$ and distinct leading coefficients, $\deg(A_i A_j A_k(A_i - A_j)(A_i - A_k)(A_j - A_k)) = 24$ exactly. By \eqref{eq:frob-c1}, if $h_2(A_i, A_j, A_k) \neq 0$, then $\deg(c_1) = 24 - 5 + \deg(h_2) \ge 19$, so
+\[
+v_\infty(c_1) \;\le\; -19 \;<\; -7 \;<\; v_\infty(c_m Z^m) \qquad (\forall\, m \ge 5),
+\]
+a $12$-unit valuation gap! Hence only $c_2 Z$ can balance $c_1$, forcing $v_\infty(Z) = \deg(c_2) - \deg(c_1) \in \Z$, contradicting $v_\infty(Z) \in (11, 11.5]$. Therefore $h_2(A_2, A_3, A_4) = h_2(A_2, A_3, A_5) = 0$ identically; subtracting yields
+\[
+0 \;=\; h_2(A_2, A_3, A_4) - h_2(A_2, A_3, A_5) \;=\; (A_4 - A_5)(A_2 + A_3 + A_4 + A_5) \;\Longrightarrow\; S = 0,
+\]
+contradicting Theorem~\ref{thm:carlitz-weierstrass-barrier}(ii).
+\end{proof}
+
+\subsection{Rung \texorpdfstring{$5$}{5}: global ramified \texorpdfstring{$\Cp$}{Cp} ceiling \texorpdfstring{$\le 5$}{<= 5} and the Golden-Ratio \texorpdfstring{$5$}{5}-hit witness}\label{subsec:golden-ratio-5}
+
+Returning to $p$-adic $\Cp$ on the entire open disk $1 + \mfrak_{\Cp}$ with \emph{arbitrary} ramification index $e$, we prove a sharp dichotomy between rational ranks ($u_j \in \Q^\times$, globally bounded by $\le 5$ independent of $p$ and $e$) and algebraic ranks ($u_j \in \Qbar^\times$, shattering $\le 3$ to an explicit $5$-hit witness in $\Q_5(\sqrt{5})$).
+
+\begin{theorem}[Global ramified $\Cp$ dichotomy: rational-rank ceiling $\le 5$ vs.\ Golden-Ratio $5$-hit witness in $\Q_5(\sqrt{5})$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:ramified-cp-dichotomy}
+Across the entire ramified open disk $1 + \mfrak_{\Cp}$, rational and algebraic ranks obey the following sharp dichotomy.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Unconditional global rational-rank ceiling $\le 5$ across all of $1 + \mfrak_{\Cp}$:} For every prime $p \ge 2$, every non-degenerate $(S, L) \in \Cp^2$, and arbitrary ramification,
+  \begin{equation}\label{eq:global-ramified-5}
+  N_{\mathrm{rat}}^{(1, p)}\bigl(S, L;\; 1 + \mfrak_{\Cp}\bigr) \;\le\; 5.
+  \end{equation}
+  Setting $\alpha_0 := y_2/y_1 \in \Qbar$, this tightens to $\le 2$ whenever $\alpha_0 \in \mu_{p^\infty}$ or $\alpha_0$ has a complex conjugate on the unit circle $|\iota(\alpha_0)| = 1$, and to $\le 3$ whenever $\alpha_0 \in \Q$ or ($p \ge 3$ and $\alpha_0$ has a positive real conjugate $\iota(\alpha_0) \in \R_{>0}$).
+  \item \emph{Constructive Golden-Ratio $5$-hit algebraic-rank witness in $\Q_5(\sqrt{5}) \subset D_5(\exp_5)$:} Let $x := -\phi^{-2} = \frac{-3 + \sqrt{5}}{2} \in \Q(\sqrt{5}) \subset \Q_5(\sqrt{5})$ ($x^2 + 3x + 1 = 0$, $v_5(x - 1) = \frac{1}{2} > \frac{1}{4}$). For all five exponents $k \in \{0, 1, 3, 5, 6\}$, set
+  \begin{equation}\label{eq:golden-5hit}
+  y_k \;:=\; x^k \;\in\; 1 + \sqrt{5}\,\Ocal_{\Q_5(\sqrt{5})} \subset D_5(\exp_5), \qquad
+  u_k \;:=\; 2(x^k + x^3) \;\in\; \Q(\sqrt{5})^\times,
+  \end{equation}
+  with $L_5 := \frac{1}{2} + (3 - \frac{6\sqrt{5}}{5})\log_5(x) \in \sqrt{5}\,\Ocal_{\Q_5(\sqrt{5})} \subset D_5(\exp_5)$, $P_5 := \exp_5(L_5)$, and $S_5 := -x^3 + 2(48 - \frac{108\sqrt{5}}{5})\log_5(x)$. Then all five Strip-1 equations $y_k + u_k \log_5(y_k) = S_5 + u_k \log_5(P_5)$ ($k \in \{0, 1, 3, 5, 6\}$) hold identically in $\Q_5(\sqrt{5})$ (certified mod $5^{30} = 60$ $\sqrt{5}$-adic digits), matching both the ramified Strassmann degree $N_{\mathrm{Str}}(5, \frac{1}{2}) = 5$ and the $5$-zero saturation of the Archimedean Rolle bound in~(i)!
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), assume $N \ge 3$. By Lemma~\ref{lem:double-collinearity}(ii), $t_j = 1 + r_j(\alpha_0 - 1) = \zeta_j \alpha_0^{s_j}$ with $r_j = \frac{u_j - u_1}{u_2 - u_1} \in \Q$, $s_j = \frac{u_2(u_j - u_1)}{u_j(u_2 - u_1)} \in \Q$, and $\zeta_j \in \mu_{p^\infty}$. Putting $\kappa := (u_2 - u_1)/u_2 \in \Q^\times$ gives the exact M\"obius inversion $r_j = \frac{(1 - \kappa)s_j}{1 - \kappa s_j}$. Pick any complex embedding $\iota : \Q(\alpha_0, \zeta_3, \dots, \zeta_N) \hookrightarrow \C$.
+\begin{itemize}[leftmargin=2em]
+  \item If $|\iota(\alpha_0)| = 1$, then $|1 + r_j(\iota(\alpha_0) - 1)| = 1$ for all $j$; a real line intersects $S^1$ in at most $2$ points, giving $N \le 2$.
+  \item If $\alpha_0 \in \Q$, then $\alpha_0 \in 1 + p\Zp$ and Theorem~\ref{thm:unramified-cp-3} gives $N \le 3$.
+  \item If $p \ge 3$ and $\iota(\alpha_0) \in \R_{>0} \setminus \{1\}$, then $\iota(\zeta_j) = +1$ (the unique real $p$-power root of unity), so all $s_j$ are real roots of $g(s) := (1 - \kappa s)\iota(\alpha_0)^s - (1 + z s)$ ($z := (1-\kappa)(\iota(\alpha_0)-1)-\kappa \in \R$). Since $g''(s) = (\ln\iota(\alpha_0))(\ln\iota(\alpha_0)(1-\kappa s) - 2\kappa)\iota(\alpha_0)^s$ has a unique real zero, Rolle's theorem forces $N \le 3$.
+  \item In full generality ($|\iota(\alpha_0)| \neq 1$), put $\beta := 2\ln|\iota(\alpha_0)| \in \R^\times$ and $z := (1-\kappa)(\iota(\alpha_0)-1)-\kappa \in \C$. Taking squared moduli of $1 + r_j(\iota(\alpha_0) - 1) = \zeta_j \alpha_0^{s_j}$ and clearing $(1 - \kappa s_j)^2$ shows that all $N$ distinct rationals $s_1, \dots, s_N$ are real zeros of
+  \[
+  f(s) \;:=\; |1 + z s|^2 - (1 - \kappa s)^2 e^{\beta s}.
+  \]
+  Differentiating three times annihilates the quadratic $|1 + z s|^2$ identically:
+  \[
+  f'''(s) \;=\; -\beta\Bigl(\beta^2(1 - \kappa s)^2 - 6\beta\kappa(1 - \kappa s) + 6\kappa^2\Bigr) e^{\beta s}.
+  \]
+  Since the quadratic factor in $X = \beta(1 - \kappa s)$ has discriminant $\Delta = 12\kappa^2 > 0$, $f'''(s)$ has at most $2$ real zeros. Applying Rolle's theorem three times shows $f(s)$ has at most $5$ real zeros on $\R$, proving \eqref{eq:global-ramified-5}.
+\end{itemize}
+
+For~(ii), putting $a_0 := -x^3 = 9 - 4\sqrt{5}$, the M\"obius map $s(t) := \frac{(x - a_0)(t - 1)}{(t - a_0)(x - 1)}$ obeys the involution symmetry $(t, s) \mapsto (x^6/t, 6 - s)$ and satisfies $s(x^k) = k$ identically for all five $k \in \{0, 1, 3, 5, 6\}$ (checked symbolically in $\Z[x]/(x^2 + 3x + 1)$). Thus $y_k = \frac{1}{2}u_k - x^3$ and $u_k k = 2 C_0 + D_0 u_k$ with $C_0 = 48 - \frac{108\sqrt{5}}{5}$ and $D_0 = 3 - \frac{6\sqrt{5}}{5}$. Since $D_0 \log_5(x) \equiv 2 + 4\sqrt{5} \pmod 5$, adding $\frac{1}{2} \equiv 3 \pmod 5$ gives $L_5 \in \sqrt{5}\,\Ocal_{\Q_5(\sqrt{5})} \subset D_5(\exp_5)$ ($v_5(\sqrt{5}) = \frac{1}{2} > \frac{1}{4}$), and all five Strip-1 equations hold identically (certified mod $5^{30}$).
+\end{proof}

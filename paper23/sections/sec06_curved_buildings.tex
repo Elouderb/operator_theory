@@ -1,0 +1,125 @@
+% ==============================================================================
+% Section 6: Curved Non-Archimedean Extensions -- Gyrovector Disks, p=3 Continuation,
+%            A_2 Bruhat--Tits Buildings, & Bourdon I_{p+1,5}
+% ==============================================================================
+
+\section{Curved Non-Archimedean Extensions: Gyrovector Disks, \texorpdfstring{$p = 3$}{p = 3} Binomial Continuation Past \texorpdfstring{$\tanh_3$}{tanh3}, and \texorpdfstring{$A_2$}{A2}/Bourdon Buildings}\label{sec:curved}
+
+In Section~\ref{sec:rung3} (Theorem~\ref{thm:curved-artanh-3}), we showed that the curved $p$-adic hyperbolic disk $\Dcal_{p, d} = p\Ocal_{\Q_{p^2}}$ locks onto Rung~$3$ ($= 3$) under $\artanh_p$ across all primes $p \ge 2$. Here we develop the complete curved non-Archimedean geometry underlying this fiber: the square-root-free binomial $\Zp$-gyrovector space on $\Dcal_{p, d}$, its Drinfeld reduction to the Bruhat--Tits tree $\Tcal_p$, the three-way $p$-adic Eisenstein trichotomy (featuring the $p = 3$ binomial analytic continuation past the $\tanh_3$ divergence wall with zero $3$-torsion), the higher-rank $A_2$ Bruhat--Tits building $\Bcal_p(A_2)$, and the $\mathrm{CAT}(-1)$ hyperbolic Bourdon building $I_{p+1, 5}$.
+
+\subsection{Square-root-free binomial \texorpdfstring{$\Zp$}{Zp}-gyrovector space on \texorpdfstring{$\Dcal_{p, d}$}{D(p,d)} and Drinfeld reduction}\label{subsec:gyrovector-disk}
+
+For any prime $p \ge 2$, let $\Q_{p^2}$ be the unramified quadratic extension ($\Qp(\sqrt{d})$ for odd $p \ge 3$; $\Q_2(\omega)$ with $\omega^2 + \omega + 1 = 0$ for $p = 2$) with Galois involution $z \mapsto \bar{z}$, anisotropic norm $N(z) = z\bar{z}$ ($v_p(N(z)) = 2 v_p(z)$), norm-$1$ circle $U_1(\Q_{p^2}) = \{u : u\bar{u} = 1\}$, and open disk $\Dcal_{p, d} := p\Ocal_{\Q_{p^2}}$. Define M\"obius gyro-addition, unitary gyration, and square-root-free norm-coupled scalar multiplication ($r \in \Zp$):
+\begin{align}
+z_1 \oplus_{p, d} z_2 &\;:=\; \frac{z_1 + z_2}{1 + \bar{z}_1 z_2}, \qquad
+\gyr[z_1, z_2](w) \;:=\; \frac{1 + z_1\bar{z}_2}{1 + \bar{z}_1 z_2}\,w, \nonumber\\
+r \otimes_{p, d} z &\;:=\; \frac{\displaystyle\sum_{k=0}^\infty \binom{r}{2k+1}\,N(z)^k}{\displaystyle\sum_{k=0}^\infty \binom{r}{2k}\,N(z)^k}\,z. \label{eq:gyro-ops}
+\end{align}
+
+\begin{theorem}[Complete non-Archimedean $\Zp$-gyrovector space $(\Dcal_{p, d}, \oplus_{p, d}, \otimes_{p, d})$ across all $p \ge 2$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{CITED} \cite{ungar2008}]\label{thm:gyrovector-disk}
+Let $p \ge 2$ be any prime.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Universal convergence including $\tanh \in \Z_2[[w]]$:} Both $\artanh_p(z)$ and $\tanh_p(w)$ converge on all of $\Dcal_{p, d}$ and are mutual isometric bijections. In particular, at $p = 2$, von Staudt--Clausen ($v_2(B_{2n}) = -1$) and Legendre's formula ($v_2((2n)!) = 2n - s_2(2n)$) give $v_2(2^{2n}(2^{2n}-1)B_{2n}/(2n)!) = s_2(2n) - 1 \ge 0$, proving $\tanh_2(w) \in \Z_2[[w]]$.
+  \item \emph{All $15$ Ungar gyrovector-space axioms:} For all $a, b, x, y, z \in \Dcal_{p, d}$ and $r, s \in \Zp$, $|1 + \bar{a}x|_p = 1$ (zero poles), left gyro-translation is an exact ultrametric isometry $|(a \oplus x) - (a \oplus y)|_p = |x - y|_p$, $\gyr[a, b] \in U_1(\Q_{p^2}) \cap (1 + p^2\Ocal_{\Q_{p^2}})$ is an automorphism, and $(\Dcal_{p, d}, \oplus_{p, d}, \otimes_{p, d})$ satisfies all $10$ gyrocommutative gyrogroup axioms plus all $5$ gyrovector-space axioms---scalar identity ($1 \otimes z = z$), scalar distributivity ($(r + s) \otimes z = (r \otimes z) \oplus (s \otimes z)$), scalar associativity ($(rs) \otimes z = r \otimes (s \otimes z)$), gyro-equivariance ($\gyr[a, b](r \otimes z) = r \otimes \gyr[a, b](z)$), and exact norm homogeneity $|r \otimes_{p, d} z|_p = |r|_p |z|_p$ (certified mod $p^{60}$ for $p \in \{2, 3, 5, 7\}$). Moreover, $(a \oplus z_1) \ominus (a \oplus z_2) = \gyr[a, z_1](z_1 \ominus z_2)$ yields exact $\PU(1,1)$-isometry $D_{p, d}(a \oplus z_1, a \oplus z_2) = D_{p, d}(z_1, z_2)$ and $D_{p, d}(0, r \otimes z) = r^2 D_{p, d}(0, z)$.
+  \item \emph{Failure of naive holomorphic scalar multiplication off $p\Zp$ \ep{NULL}:} For every $z \in \Dcal_{p, d} \setminus p\Zp$ ($z \neq \bar{z}$), the naive holomorphic map $z \mapsto \tanh_p(r\artanh_p(z))$ fails both scalar distributivity ($\tanh_p(2\artanh_p(z)) = \frac{2z}{1+z^2} \neq \frac{2z}{1+\bar{z}z} = z \oplus_{p, d} z$) and gyro-equivariance. Only the Galois-norm-coupled binomial law \eqref{eq:gyro-ops} forms a $\Zp$-gyrovector space.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) is immediate from $v_p(2w) \ge 1 > \frac{1}{p-1}$ (odd $p$) and the $v_2$-formula above ($p = 2$). For~(ii), left gyroassociativity is the direct rational identity
+\[
+a \oplus (b \oplus c) \;=\; \frac{(a + b) + (1 + a\bar{b})c}{(1 + \bar{a}b) + (\bar{a} + \bar{b})c} \;=\; (a \oplus b) \oplus \gyr[a, b](c),
+\]
+and the left loop property follows because $1 + (a \oplus b)\bar{b} = \frac{1 + \bar{a}b + a\bar{b} + b\bar{b}}{1 + \bar{a}b}$ has Galois-invariant numerator, cancelling in $\gyr[a \oplus b, b] = \gyr[a, b]$. Formally setting $\rho := \sqrt{N(z)}$ and $f_r(\rho) := \frac{(1+\rho)^r - (1-\rho)^r}{(1+\rho)^r + (1-\rho)^r} = \tanh_p(r\artanh_p(\rho))$, expanding $(1 \pm \rho)^r$ cancels $2\rho$ cleanly into \eqref{eq:gyro-ops}. Since $\binom{r}{m} \in \Zp$ and $N(z) \in p^2\Zp$, both series converge unconditionally in $\Zp$ for all $p \ge 2$; for every $k \ge 1$, $v_p(\binom{r}{2k+1} N(z)^k) \ge v_p(r) + 2k - v_p(2k+1) \ge v_p(r) + 1 > v_p(r)$, yielding $|r \otimes_{p,d} z|_p = |r|_p |z|_p$. Since $A_r := f_r(\rho)/\rho \in \Zp$ is Galois-invariant, $(A_r z) \oplus (A_s z) = \frac{A_r + A_s}{1 + A_r A_s N(z)} z = \frac{f_{r+s}(\rho)}{\rho} z = (r + s) \otimes z$, and similarly for scalar associativity and gyro-equivariance. Part~(iii) is immediate from $z^2 \neq \bar{z} z$.
+\end{proof}
+
+\begin{theorem}[Unimodular Cayley equivalence and Drinfeld $\Omega^2(\Cp)$ reduction; \ep{PROVED (unconditional)} + \ep{CITED} \cite{goldman-iwahori1963,drinfeld1974}]\label{thm:drinfeld-cayley}
+Define $C := \left(\begin{smallmatrix} 1 & 1 \\ \sqrt{d} & -\sqrt{d} \end{smallmatrix}\right)$ (odd $p \ge 3$) and $C_2 := \left(\begin{smallmatrix} 1 & 1 \\ \omega & \bar{\omega} \end{smallmatrix}\right)$ ($p = 2$). Then $C \in \GL_2(\Ocal_{\Q_{p^2}})$ is unimodular for every prime $p \ge 2$, satisfies $C\SU(1, 1; \Q_{p^2})C^{-1} = \SL_2(\Qp)$ and $C\SU(1, 1; \Ocal_{\Q_{p^2}})C^{-1} = \SL_2(\Zp)$, embeds $\Dcal_{p, d}$ into Drinfeld's upper half-plane $\Omega^2(\Cp) = \Pbb^1(\Cp) \setminus \Pbb^1(\Qp)$ with exact reduction $\red(\Ccal(\Dcal_{p, d})) = \{v_0\}$ onto the basepoint vertex $v_0 = [\Zp^2]$ of the Bruhat--Tits tree $\Tcal_p$, and translates $\Dcal_{p, d}$ equivariantly under $\SU(1, 1; \Q_{p^2})$ across the entire even subtree $\Tcal_p^{\mathrm{even}}$ (and under $\GU(1, 1; \Q_{p^2})$ across all of $\Tcal_p$).
+\end{theorem}
+
+\begin{proof}
+Putting $J = \left(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\right)$, $\bar{C} = C J$ implies $\overline{C M C^{-1}} = C J \bar{M} J C^{-1} = C M C^{-1} \in \SL_2(\Qp)$ for every $M \in \SU(1, 1; \Q_{p^2})$. Unimodularity ($v_p(-2\sqrt{d}) = 0$ for odd $p$; $N(\bar{\omega} - \omega) = 3 \in \Z_2^\times$ for $p = 2$) preserves integral matrices identically. For $z \in \Dcal_{p, d}$, $\Ccal(z) \equiv -1/\sqrt{d}$ (odd $p$) or $\omega$ ($p = 2$) mod $p\Ocal_{\Q_{p^2}}$, so the Goldman--Iwahori norm $\nu_{\Ccal(z)}(a, b) = \min(v_p(a), v_p(b))$ has unit ball $\Zp^2$, giving $\red(\Ccal(z)) = v_0$.
+\end{proof}
+
+\subsection{The three-way \texorpdfstring{$p$}{p}-adic Eisenstein trichotomy and \texorpdfstring{$p = 3$}{p = 3} continuation past \texorpdfstring{$\tanh_3$}{tanh3}}\label{subsec:eisenstein-trichotomy}
+
+Extending the Eisenstein ring $\Z[\omega] = \Z[X]/(X^2 + X + 1)$ ($\Delta = -3$) to $\Qp \otimes_{\Z} \Z[\omega]$ yields three sharply distinct non-Archimedean gyrovector geometries governed by $\left(\frac{-3}{p}\right) \in \{-1, +1, 0\}$.
+
+\begin{theorem}[Complete three-way $p$-adic Eisenstein trichotomy and $p = 3$ binomial continuation past $\tanh_3$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:eisenstein-trichotomy}
+Under the uniform laws \eqref{eq:gyro-ops} on $\Qp \otimes \Z[\omega]$ (all certified mod $p^{60}$):
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Regime $1$ (Inert $p \equiv 2 \pmod 3$: $p = 2, 5, 11$):} $\Qp(\omega) \cong \Q_{p^2}$ yields the hexagonal $p$-adic hyperbolic gyrovector space $(\Dcal_{p, \omega}, \oplus_{p, \omega}, \otimes_{p, \omega})$ on $p\Zp[\omega]$, satisfying all $15$ Ungar axioms with faithful $6$-fold hexagonal automorphism group $\mu_6 = \{\pm 1, \pm\omega, \pm\omega^2\} \subset U_1(\Qp(\omega))$.
+  \item \emph{Regime $2$ (Split $p \equiv 1 \pmod 3$: $p = 7, 13$):} Hensel-lifting $\Phi_3(X) = X^2 + X + 1$ to $\alpha_p, \beta_p \in \Zp^\times$ constructs orthogonal lightcone idempotents $e_+ = \frac{\omega - \beta_p}{\alpha_p - \beta_p}$, $e_- = \frac{\alpha_p - \omega}{\alpha_p - \beta_p}$ ($\overline{e_+} = e_-$) identifying $\Zp[\omega] \cong \Zp \times \Zp$ with the $(1+1)$D Lorentzian Minkowski quadratic form $N(u e_+ + v e_-) = u v$. On $\Lcal_p = (p\Zp)^2$,
+  \begin{align*}
+  (u_1, v_1) \oplus_{\mathrm{Lor}} (u_2, v_2) &\;=\; \left(\frac{u_1 + u_2}{1 + v_1 u_2},\; \frac{v_1 + v_2}{1 + u_1 v_2}\right), \\
+  \gyr[z_1, z_2](w_+, w_-) &\;=\; \bigl(\lambda w_+,\; \lambda^{-1} w_-\bigr)
+  \end{align*}
+  ($\lambda = \frac{1 + u_1 v_2}{1 + v_1 u_2} \in 1 + p^2\Zp$) satisfies all $15$ Ungar axioms with non-compact $\SO^+(1, 1; \Qp)$ boost gyration, closed abelian linear null rays ($u = 0$ and $v = 0$), exact $\artanh_p$ rapidity addition on $u = v$, exact $\arctan_p$ addition on $v = -u$, and null-cone pseudo-distance degeneracy $N((0, v_1) \ominus (0, v_2)) = 0$ \ep{NULL}.
+  \item \emph{Regime $3$ (Ramified $p = 3$: $\Q_3(\omega) = \Q_3(\sqrt{-3})$, $\pi = 1 - \omega$, $e = 2$, $N(\pi) = +3$):}
+  \begin{itemize}[leftmargin=1.8em]
+    \item \emph{Full-ideal $15$-axiom gyrovector space with zero $3$-torsion:} All $15$ Ungar axioms---including exact $\pi$-adic norm homogeneity $v_\pi(r \otimes_{3, \omega} z) = 2 v_3(r) + v_\pi(z)$ and \emph{zero $3$-torsion}---hold on the \emph{entire maximal ideal} $\pi\Ocal_{\Q_3(\omega)}$, including the boundary shell $v_\pi(z) = 1$ (certified mod $\pi^{120} = 3^{60}$)!
+    \item \emph{Sharp analytic $\tanh_3$ divergence wall at $v_\pi(z) = 1$ \ep{NULL}:} Whereas $\tanh_3(r\artanh_3(\sqrt{N(z)}))/\sqrt{N(z)} \cdot z$ agrees identically on $3\Ocal = \pi^2\Ocal$, on the boundary shell $v_\pi(z) = 1$ ($v_3(\sqrt{N(z)}) = \frac{1}{2}$) the series $\tanh_3(w) = \sum_{n=1}^\infty T_{2n-1} w^{2n-1}$ satisfies at every index $n_m := (3^m + 1)/2$ ($m \ge 1$, $n_m \in \{2, 5, 14, 41, \dots\}$)
+    \begin{equation}\label{eq:tanh3-divergence}
+    v_3\bigl(T_{2 n_m - 1}\, w^{2 n_m - 1}\bigr) \;=\; v_3(n_m) + \frac{s_3(2 n_m) - 1}{2} \;=\; 0 + \frac{2 - 1}{2} \;=\; \frac{1}{2} \;\not\to\; \infty,
+    \end{equation}
+    so $\tanh_3(r\artanh_3(\sqrt{N(z)}))$ diverges on $v_\pi(z) = 1$! Thus the square-root-free binomial law \eqref{eq:gyro-ops} is the exact non-Archimedean analytic continuation past the $\exp_3/\tanh_3$ convergence boundary.
+    \item \emph{Sign-sensitivity contrast with $\Q_3(\sqrt{+3})$ \ep{NULL}:} In $\Q_3(\sqrt{+3})$ ($\pi' = \sqrt{3}$), $N(\sqrt{3}) = -3 \equiv -3 \pmod 9$ forces exact $3$-torsion $\sqrt{3} \oplus \sqrt{3} = -\sqrt{3} \implies 3 \otimes \sqrt{3} = 0$, breaking norm homogeneity at $v_{\pi'} = 1$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(i) and~(ii) follow from Theorem~\ref{thm:gyrovector-disk} and direct algebra in $\Zp \times \Zp$. For~(iii), for every $z \in \pi\Ocal_K$ ($v_3(N(z)) \ge 1$), Mahler integrality $\binom{r}{m} \in \Z_3$ ensures uniform convergence of \eqref{eq:gyro-ops} in $r \in \Z_3$ with denominator in $1 + 3\Z_3 \subset \Z_3^\times$; since the $15$ axioms hold algebraically for $r, s \in \Z$ and $\Z$ is dense in $\Z_3$, they hold identically on $\pi\Ocal_K$. For norm homogeneity at $v_\pi(z) = 1$: write $z = \pi u$ ($u \in \Z_3[\omega]^\times$). Because $N(u) = a^2 - ab + b^2 \equiv (a + b)^2 \equiv +1 \pmod 3$, we have $N(z) = 3(1 + 3c) \equiv +3 \pmod 9$. Every $k \ge 2$ satisfies $v_3(\binom{r}{2k+1} N(z)^k) \ge v_3(r) + k - v_3(2k+1) \ge v_3(r) + 2 > v_3(r)$, leaving only $k = 0, 1$:
+\[
+\binom{r}{1} + \binom{r}{3} N(z) \;=\; r + \frac{r(r-1)(r-2)}{2}(1 + 3c).
+\]
+If $3 \nmid r$, then $3 \mid (r-1)(r-2)$ so the sum is $\equiv r \not\equiv 0 \pmod 3$; if $r = 3t$, the sum is $3t(1 + 1 + O(3)) = 3t(2 + O(3))$, of exact valuation $v_3(r)$ in every case! This proves $v_\pi(r \otimes_{3,\omega} z) = 2v_3(r) + v_\pi(z)$ and zero $3$-torsion. For \eqref{eq:tanh3-divergence}, von Staudt--Clausen ($v_3(B_{2n}) = -1$), Lifting the Exponent ($v_3(4^n - 1) = 1 + v_3(n)$), and Legendre's formula ($v_3((2n)!) = \frac{2n - s_3(2n)}{2}$) give $v_3(T_{2n-1}) = v_3(n) - n + \frac{s_3(2n)}{2}$, hence at $v_3(w) = \frac{1}{2}$, $v_3(T_{2n-1} w^{2n-1}) = v_3(n) + \frac{s_3(2n) - 1}{2}$. At $n_m = (3^m + 1)/2$, $2 n_m = 3^m + 1$ has $v_3(n_m) = 0$ and base-$3$ digit sum $s_3(3^m + 1) = 2$, proving \eqref{eq:tanh3-divergence}. Finally, in $\Q_3(\sqrt{+3})$, $(1 - 3) = -2$ immediately gives $\sqrt{3} \oplus \sqrt{3} = 2\sqrt{3}/(-2) = -\sqrt{3}$, so $3 \otimes \sqrt{3} = 0$.
+\end{proof}
+
+\subsection{Discrete buildings: Bruhat--Tits \texorpdfstring{$\Tcal_p$}{Tp}, \texorpdfstring{$A_2$}{A2} building \texorpdfstring{$\Bcal_p(A_2)$}{Bp(A2)}, and Bourdon \texorpdfstring{$I_{p+1, 5}$}{I(p+1,5)}}\label{subsec:buildings}
+
+We conclude Section~\ref{sec:curved} by contrasting the continuous $\Zp$-gyrovector disk $\Dcal_{p, d}$ with the discrete non-Archimedean buildings sitting beneath it: the rank-$1$ Bruhat--Tits tree $\Tcal_p$, the rank-$2$ $A_2$ building $\Bcal_p(A_2)$ of branching Eisenstein triangles, and the hyperbolic Bourdon building $I_{p+1, 5}$.
+
+\begin{theorem}[Bruhat--Tits tree $\Tcal_p$: Gromov $\delta = 0$, parity/cut-edge dichotomy, and centralizer no-go; \ep{PROVED (unconditional)} + \ep{CITED} \cite{serre1980} + \ep{NULL}]\label{thm:bt-tree}
+On the $(p+1)$-regular Bruhat--Tits tree $\Tcal_p = \PGL_2(\Qp)/\PGL_2(\Zp)$ with canonical upper-triangular vertices $g(k, u) = \left(\begin{smallmatrix} p^k & u \\ 0 & 1 \end{smallmatrix}\right)\PGL_2(\Zp)$ ($k \in \Z$, $u \in \Qp/p^k\Zp$):
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item The graph metric is $d_{\Tcal_p}((k_1, u_1), (k_2, u_2)) = k_1 + k_2 - 2\min(k_1, k_2, v_p(u_1 - u_2))$, every triple has a unique tripod median, and $(\Tcal_p, d_{\Tcal_p})$ satisfies exact Gromov $\delta = 0$.
+  \item Even-subtree pairs ($v_1, v_2 \in \Tcal_p^{\mathrm{even}} = \PSL_2(\Qp)\cdot v_0$) have unique vertex midpoints, while odd-distance pairs have no vertex midpoint \ep{NULL} and instead a canonical size-$2$ cut-edge hyper-midpoint $\{m_-, m_+\}$.
+  \item For every $v \in \Tcal_p^{\mathrm{even}} \setminus \{v_0\}$ at distance $2n \ge 2$, $\Stab_K(v) \cong \Gamma^0(p^{2n})$ ($K = \PSL_2(\Zp)$) has trivial centralizer $Z_{\PSL_2(\Qp)}(\Gamma^0(p^{2n})) = \{1\}$, obstructing \ep{NULL} any $K$-equivariant single-valued Cartan-transvection gyrogroup on $\Tcal_p^{\mathrm{even}}$ (replaced canonically by the $K$-equivariant pure-transvection hyperloop $\boxplus_{\mathrm{tr}}$---non-associative \ep{NULL}---and the strictly associative Hecke-spherical hypergroup on $K\backslash G/K$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Higher-rank $A_2$ Bruhat--Tits building $\Bcal_p(A_2)$: Eisenstein apartments, Hecke hypergroup, and universal $n \times n$ centralizer no-go; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} \cite{bruhat-tits1972,tits1974,satake1963,macdonald1995} + \ep{NULL}]\label{thm:a2-building}
+Let $\Bcal_p(A_2) = \PGL_3(\Qp)/\PGL_3(\Zp)$ ($G = \PGL_3(\Qp)$, $K = \PGL_3(\Zp)$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item Every vertex admits a unique upper-triangular matrix representative $g(k_1, k_2; u_{12}, u_{13}, u_{23})$ and vector-valued Weyl distance $\delta_W(v_1, v_2) = (d_1, d_2) = (e_1 - e_3, e_2 - e_3)$ ($d_1 \ge d_2 \ge 0$) computed via the $3 \times 3$ Smith Normal Form exponents $e_3 = m_1$, $e_2 = m_2 - m_1$, $e_1 = m_3 - m_2$ of $g_1^{-1} g_2$.
+  \item Every vertex has degree $2(p^2 + p + 1) \in \{14, 26, 62\}$ ($p = 2, 3, 5$), every edge (panel) lies in $p + 1 \in \{3, 4, 6\}$ equilateral triangles (chambers), and every vertex link $\Lk(v)$ is the Levi incidence graph of $\PG(2, \Fbb_p)$ (girth $6$, diameter $3$, angular systole $6 \cdot \frac{\pi}{3} = 2\pi \implies \mathrm{CAT}(0)$)---specifically the $14$-vertex, $21$-edge Heawood/Fano plane graph at $p = 2$.
+  \item The standard apartment $\Acal_0 = \{\operatorname{diag}(p^m, p^n, 1)\cdot v_0\}$ maps via $\Phi(m, n) = m + n\omega$ \emph{isometrically} onto the $2$D Eisenstein $\{3, 6\}$ tiling:
+  \[
+  d_{\mathrm{Euc}}(x, y)^2 \;=\; d_1^2 - d_1 d_2 + d_2^2 \;=\; (\Delta m)^2 - (\Delta m)(\Delta n) + (\Delta n)^2 \;=\; \bigl|\Phi(y) - \Phi(x)\bigr|^2,
+  \]
+  with Weyl $3$-cycle acting literally as multiplication by $\omega$ and Cartan $K A^+ K$ placing any two vertices in a shared Eisenstein apartment.
+  \item The Rank-$2$ $A_2$ Hecke--Spherical fusion algebra ($T_{[1,0]}^2 = T_{[2,0]} + (p+1)T_{[1,1]}$, $T_{[1,0]} T_{[1,1]} = T_{[2,1]} + (p^2+p+1)T_{[0,0]}$, $T_{[1,0]} T_{[2,0]} = T_{[3,0]} + p T_{[2,1]}$, $T_{[1,0]} T_{[2,1]} = T_{[3,1]} + (p+1)T_{[2,2]} + p(p+1)T_{[1,0]}$) defines a commutative, strictly associative Marty hypergroup (certified on $375$ triples for $p = 2, 3, 5$), whereas for every $v \neq v_0$ in $\Bcal_p(A_{n-1})$ ($n \ge 2$), $Z_{\PGL_n(\Qp)}(\Stab_K(v)) = \{1\}$ obstructs \ep{NULL} any $K$-equivariant single-valued Cartan gyro-addition!
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(i)--(iii) follow from Iwasawa reduction, Cauchy--Binet on $r \times r$ minors, and the $S_3$-invariance of $\frac{1}{2}[(a-b)^2 + (b-c)^2 + (a-c)^2]$. For the centralizer no-go in~(iv) (which simultaneously proves Theorem~\ref{thm:bt-tree}(iii) at $n = 2$), conjugating $v \neq v_0$ to $a_\lambda\cdot v_0$ shows $\Stab_K(v)$ contains all off-diagonal elementary unipotents $E_{ij}(t_{ij})$ ($t_{ij} \neq 0$, $i \neq j$). If $g \in \GL_n(\Qp)$ satisfies $g E_{ij}(t_{ij}) = \mu E_{ij}(t_{ij}) g$ for $\mu \in \Qp^\times$, comparing the unique eigenvalue $1$ of $E_{ij}(t_{ij})$ with the unique eigenvalue $\mu$ of $\mu E_{ij}(t_{ij})$ forces $\mu = 1$. Hence $g$ commutes with every off-diagonal matrix unit $e_{ij}$ ($i \neq j$), forcing $g$ to be scalar ($g = 1 \in \PGL_n(\Qp)$), contradiction.
+\end{proof}
+
+\begin{theorem}[Hyperbolic Bourdon building $I_{p+1, 5}$: $\mathrm{CAT}(-1)$, Steinberg growth, and transcendental boundary Hausdorff dimension; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} \cite{moussong1988,bourdon1997,steinberg1968,gelfond1934} + \ep{NUMERICAL}]\label{thm:bourdon-building}
+Let $r \ge 5$, $p \ge 2$, and let $I_{p+1, r}$ be the right-angled Fuchsian Bourdon building whose apartments are $\Hbb^2$ tiled by regular right-angled $r$-gons $\{r, 4\}$ branching $p + 1$ per edge.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item Every vertex link is $\Lk(v) \cong K_{p+1, p+1}$ (girth $4$, diameter $2$, angular systole $4 \cdot \frac{\pi}{2} = 2\pi$), making $I_{p+1, r}$ globally $\mathrm{CAT}(-1)$ by Moussong \cite{moussong1988}. At $r = 5$, the regular right-angled pentagon satisfies $\cosh(\ell_5) = \varphi = \frac{1+\sqrt{5}}{2}$, $\Area(P_5) = \frac{\pi}{2}$, and $\cosh(2\rho_5) = 1 + \frac{2}{\sqrt{5}}$.
+  \item By Steinberg's formula \cite{steinberg1968}, the Coxeter Poincar\'e series and building chamber-growth series are $W_r(x) = \frac{(1+x)^2}{1 - (r-2)x + x^2}$ and $F_{p, r}(t) = W_r(pt)$ (verified term-for-term against ShortLex BFS of $W_5$ through length $8$: $1, 5, 15, 40, 105, 275, 720, 1885, 4935$), with apartment growth rate $\lambda_5 = \varphi^2$ and building growth rate $\Lambda_{p, 5} = p\varphi^2$.
+  \item By Bourdon \cite{bourdon1997}, the visual/conformal Hausdorff dimension of the Menger-curve boundary $\partial I_{p+1, 5}$ is
+  \begin{equation}\label{eq:bourdon-dimH}
+  \dim_H\bigl(\partial I_{p+1, 5}\bigr) \;=\; 1 + \frac{\ln p}{2\ln\varphi},
+  \end{equation}
+  which is \emph{unconditionally transcendental} for every integer $p \ge 2$! Moreover, $\dim_H(\partial I_{p+1, r}) \in (1, 2) \iff 1 < p < \lambda_r$: at $r = 5$ ($\lambda_5 = \varphi^2 \approx 2.6180$), \emph{only $p = 2$} lies in $(1, 2)$ ($1.720210\ldots$), whereas $p = 3, 5$ lie in $(2, 3)$ ($2.141506\ldots, 2.672276\ldots$) and $p = 7$ exceeds $3$ ($3.021885\ldots$) \ep{NULL}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(i) and~(ii) follow from hyperbolic right-triangle trigonometry ($\cosh(\ell_r/2) = \sqrt{2}\cos(\pi/r)$) and Steinberg's alternating sum over finite parabolic subgroups of $W_r$: $W_r(x)^{-1} = 1 - \frac{r}{1+x^{-1}} + \frac{r}{(1+x^{-1})^2} = \frac{1-(r-2)x+x^2}{(1+x)^2}$. For transcendence of \eqref{eq:bourdon-dimH}, suppose $s := \frac{\ln p}{\ln(\varphi^2)} \in \Qbar$ ($p \ge 2$). If $s = a/b \in \Q_{>0}$, then $(\varphi^2)^a = p^b \in \Z$; applying the Galois conjugate $\sqrt{5} \mapsto -\sqrt{5}$ gives $(\varphi^{-2})^a = p^b \implies \varphi^{4a} = 1$, impossible since $\varphi > 1$. If $s \in \Qbar \setminus \Q$, then $(\varphi^2)^s = p \in \Qbar$ contradicts the Gelfond--Schneider theorem \cite{gelfond1934,schneider1934} since $\varphi^2 \in \Qbar \setminus \{0, 1\}$.
+\end{proof}

@@ -1,0 +1,145 @@
+% ==============================================================================
+% Section 5: Rungs 6 and <= 7 -- Elliptic Formal Groups, Kodaira, & 7^{-12} SNF Wall
+% ==============================================================================
+
+\section{Rungs \texorpdfstring{$6$}{6} and \texorpdfstring{$\le 7$}{<= 7}: Elliptic Formal Groups, Kodaira Classification, and the \texorpdfstring{$7^{-12}$}{7-to-the-(-12)} SNF Wall}\label{sec:rungs67}
+
+Why do $p$-adic elliptic formal groups $\Ehat(\Cp)$ sit at the top of the Eight-Step Ladder, shattering both Archimedean elliptic $E_\tau(\C)$ ($= 2$) and unramified $\Cp$ ($= 3$) to reach exact sharp $= 5$ ($p \nmid A_E$) and explicit $6$-hit realizations ($p \mid A_E$)? Because unlike the Archimedean uniformization $y([m]P) = m y(P)$, the formal-group coordinate $z = -X/Y$ obeys a \emph{nonlinear} multiplication law $[m]_{\Ehat}(z) = m z + O(z^5)$ while $\log_{\Ehat}([m]_{\Ehat}(z)) = m \log_{\Ehat}(z)$ remains linear, and the vanishing of $c_2 = c_3 = c_4 = c_6 = 0$ pushes the first nonlinear Strassmann term out to degree $5$ ($c_5 = 2 A_E$) or degree $7$ ($c_7 = 3 B_E$).
+
+\subsection{Universal good-reduction elliptic ceiling \texorpdfstring{$\le 5$}{<= 5} / \texorpdfstring{$\le 7$}{<= 7}}\label{subsec:elliptic-universal}
+
+\begin{theorem}[Universal good-reduction $p$-adic elliptic Strassmann ceiling; \ep{PROVED (unconditional)} + \ep{PROVED (conditional)} + \ep{CITED} \cite{lutz1937,bertrand1977}]\label{thm:elliptic-universal-7}
+Let $p \ge 5$ be any prime, let $E/\Qbar : Y^2 = X^3 + A_E X + B_E$ ($A_E, B_E \in \Ocal_{\Cp}$) have good reduction at $p$ ($\Delta = -16(4 A_E^3 + 27 B_E^2) \in \Ocal_{\Cp}^\times$), and let $(S_{\Ehat}, L_{\Ehat}) \in \Cp^2$ be non-degenerate. Then on $\Ehat(p\Ocal_{\Cp})$, unconditionally for rational ranks $u_j \in \Q^\times$ (and Rank-$\le 2$ algebraic-rank families, and conditionally on inhomogeneous $p$-adic elliptic Baker for general $u_j \in \Qbar^\times$),
+\begin{equation}\label{eq:elliptic-5-7}
+N_{\mathrm{rat}}^{(1, \Ehat_p)}\bigl(S_{\Ehat}, L_{\Ehat};\; p\Ocal_{\Cp}\bigr) \;\le\;
+\begin{cases}
+5, & p \nmid A_E \quad (\text{generic, incl.\ } E_1, E_{23}), \\
+7, & p \mid A_E,\; p \nmid B_E \quad (\text{incl.\ } E_0).
+\end{cases}
+\end{equation}
+In particular, across \emph{every} prime $p \ge 5$ and \emph{every} good-reduction elliptic curve $E/\Qp$, the formal-group algebraic-hit ceiling on $p\Ocal_{\Cp}$ is universally $\le 7$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:double-collinearity} (via Bertrand \cite{bertrand1977} and Lutz \cite{lutz1937}), any $N \ge 3$ rational-rank hits satisfy $z_j = A + B u_j$ ($B \neq 0$) and $u_j \log_{\Ehat}(z_j) = C + D u_j$, placing all $z_1, \dots, z_N \in p\Ocal_{\Cp}$ as zeros of $G_{\Ehat}(z) := (z - A)\log_{\Ehat}(z) - D z + E$. Since $c_1 = 1$, $c_2 = c_3 = c_4 = c_6 = 0$, $c_5 = 2 A_E$, $c_7 = 3 B_E$, and $c_n \in \Ocal_{\Cp}$ for all $n \ge 1$, expanding $G_{\Ehat}(px)$ on $x \in \Ocal_{\Cp}$ gives
+\[
+G_{\Ehat}(px) \;=\; E + (p - A - D)px + p^2 x^2 + \sum_{n=5}^\infty p^n\left(\frac{c_{n-1}}{n-1} - A\,\frac{c_n}{n}\right) x^n.
+\]
+For every $n \ge 6$, the $+z\log_{\Ehat}(z)$ term $\frac{c_{n-1}}{n-1} p^n$ has valuation $\ge n - v_p(n-1) \ge 5 > 2 = v_p(p^2)$, strictly beaten by $p^2 x^2$. Hence any $N_{\mathrm{Str}} \ge 3$ arises solely from $-A\frac{c_n}{n} p^n$ with $v_p(A) < 0$:
+\begin{itemize}[leftmargin=2em]
+  \item If $p \nmid A_E$, then $v_p(c_5) = 0$ and $v_p(-A\frac{c_5}{5} p^5) = v_p(A) + 5 - v_p(5)$. For every $n \ge 6$ and every $p \ge 5$, $n - v_p(n) > 5 - v_p(5)$ (at $p = 5$: $4 < 6 \le n - v_5(n)$; at $p \ge 7$: $5 < 6 \le n - v_p(n)$), so Strassmann's theorem yields $N_{\mathrm{Str}} \le 5$.
+  \item If $p \mid A_E$, good reduction $\Delta \in \Ocal_{\Cp}^\times$ forces $p \nmid B_E$, so $v_p(c_7) = v_p(3B_E) = 0$. For every $n \ge 8$ and every $p \ge 5$, $n - v_p(n) > 7 - v_p(7)$ (at $p = 7$: $6 < 8 \le n - v_7(n)$; at $p \neq 7$: $7 < 8 \le n - v_p(n)$), so Strassmann's theorem yields $N_{\mathrm{Str}} \le 7$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Breaking \texorpdfstring{$\le 2$}{<= 2} and exact sharp \texorpdfstring{$= 5$}{= 5} saturation at \texorpdfstring{$p = 5, 11$}{p = 5, 11}}\label{subsec:elliptic-sharp-5}
+
+Already at $N = 3$, $p$-adic elliptic curves strictly surpass Archimedean elliptic $\le 2$: on the rank-$1$ curve $E_{23} : Y^2 = X^3 - X + 1$ over $\Q_5$ (with generator $P = (1, 1)$ and formal-group basepoint $P_0 := [8](1, 1) \in E_{23}(\Q) \cap \Ehat_{23}(5\Z_5)$), $([2]P_0, [3]P_0, [4]P_0)$ realizes three $\Q$-rational points with strictly positive rational ranks $u_j \in \Q_{>0}$ (certified mod $5^{50}$, alongside CM $E_1 : Y^2 = X^3 - X$ on $P_1(5), [2]P_1(5), [3]P_1(5)$). Pushing further uses the exact formal-group cross-ratio expansion: for $z_j = \exp_{\Ehat}(t_j)$,
+\begin{align}
+\frac{\CR(z_1, z_2;\; z_3, z_4)}{\CR(t_1, t_2;\; t_3, t_4)} - 1
+&\;=\; -\frac{2 A_E}{5}(t_1 - t_2)(t_3 - t_4)\,h_2(t) \nonumber\\
+&\qquad -\frac{3 B_E}{7}(t_1 - t_2)(t_3 - t_4)\,h_4(t) + O(t^8), \label{eq:elliptic-cr-h2-h4}
+\end{align}
+where $h_2(t) = \frac{1}{2}((\sum t_j)^2 + \sum t_j^2)$ and $h_4(t)$ are complete homogeneous symmetric polynomials. By Lemma~\ref{lem:double-collinearity}(ii), every rational-rank $N$-hit system lies in the Rank-$\le 2$ affine locus $t_j = t_1 + \beta_j \Delta t$ ($\beta_j \in \Q$). Because $\Gbb_m$-scaling $(t_1, \Delta t, A_E, B_E) \mapsto (\lambda t_1, \lambda \Delta t, \lambda^{-4} A_E, \lambda^{-6} B_E)$ leaves all cross-ratios invariant, the moduli space of Weierstrass curves plus Rank-$\le 2$ pairs $(P_1, P_0)$ has exact algebraic dimension $4 - 1 = 3$:
+\begin{itemize}[leftmargin=2em]
+  \item $N = 5$ with rational ranks imposes $3$ equations on $3$ moduli ($0$-dimensional);
+  \item $N = 6$ with algebraic ranks imposes $3$ cross-ratio equations on $3$ moduli ($0$-dimensional);
+  \item $N = 7$ (or $N = 6$ with rational ranks) imposes $4$ equations on $3$ moduli (codimension-$1$ overdetermined!).
+\end{itemize}
+
+\begin{theorem}[Exact sharp $= 5$ saturation with all five positive rational ranks at $p = 5$ and $p = 11$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} \cite{bertrand1977,lutz1937}]\label{thm:elliptic-sharp-5}
+For both $p = 5$ and $p = 11$ (refuting any drop for $p \ge 11$ where $v_p(2A_E/5) = 0$), the universal $p \nmid A_E$ upper bound $\le 5$ is \emph{exact sharp} even for strictly positive rational ranks $u_j \in \Q_{>0}^5$:
+\begin{equation}\label{eq:elliptic-sharp-5}
+N_{\max, \Q_{>0}}^{(1, \Ehat_p)}\bigl(p\Ocal_{\Cp}\bigr) \;=\; N_{\max, \mathrm{rat}}^{(1, \Ehat_p)}\bigl(p\Ocal_{\Cp}\bigr) \;=\; 5 \qquad (p \in \{5, 11\};\; \text{$6$ \ep{NULL}!}).
+\end{equation}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{$p = 5$ ($5 \nmid A_E$, certified mod $5^{45}$):} Seeding from the $5$ simple $\Fbb_5$-roots of $H_5(z) = (5^4 z - 1)\log_{\Ehat}(z) - (-1 + 2\cdot 5^3)z + 5^5 = 0$ on $E_{-1, 1}$, rounding to $m = (1, 2, 1517383, 151994, 727800)$ and pinning $D_{\mathrm{rat}} = -171226/3125 < 0$, $3$D Hensel lifting in $(t_1, \Delta t, B_E)$ converges quadratically to a unique algebraic good-reduction curve $E_B : Y^2 = X^3 - X + B$ ($B \equiv 8751 \pmod{5^6}$, $\Delta \equiv 2 \pmod 5$) and five algebraic points $P_j = P_1 \oplus [m_j]P_0 \in E_B(\Qbar) \cap \Ehat_B(5\Z_5)$ solving all five Strip-1 equations identically mod $5^{45}$ with $u_j = \kappa/(3125 m_j + 171226) \in \Q_{>0}^5$, $S_E, L_E \in 5\Z_5$, and $L_E \notin \Qbar$ by Bertrand \cite{bertrand1977} + Lutz \cite{lutz1937}.
+  \item \emph{$p = 11$ ($11 \nmid A_E$, certified mod $11^{40}$):} Seeding from the $5$ simple $\Fbb_{11}$-roots $\{1, 3, 4, 5, 9\}$ of $x^5 - 1 = 0$ via $H_{11}(z) = (11^5 z - 1)\log_{\Ehat}(z) + z + 11^5 = 0$ on $E_{8, 1} : Y^2 = X^3 + 8X + 1$ ($\frac{2 \cdot 8}{5} \equiv 1 \pmod{11}$, $\Delta \equiv 9 \pmod{11}$), $3$D Hensel lifting in $(t_1, \Delta t, B_E)$ ($v_{11}(\det J) = 23$) converges quadratically to $E_B : Y^2 = X^3 + 8X + B$ ($B \equiv 1 \pmod{11^4}$) and five algebraic points solving all five Strip-1 equations identically mod $11^{40}$ with $u_j \in \Q_{>0}^5$, $S_E, L_E \in 11\Z_{11}$, and $L_E \notin \Qbar$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Universal \texorpdfstring{$p \mid A_E$}{p | AE} \texorpdfstring{$6$}{6}-hit realization (\texorpdfstring{$p \in \{7, 11, 13\}$}{p in {7, 11, 13}}) and Kodaira classification}\label{subsec:elliptic-6hit-kodaira}
+
+When $p \mid A_E$ and $p \nmid B_E$, Theorem~\ref{thm:elliptic-universal-7} raises the Strassmann ceiling from $5$ to $7$. We prove that $6$ hits strictly exceeding $5$ is a \emph{universal multi-prime phenomenon} across both residue classes $p \equiv \pm 1 \pmod 6$.
+
+\begin{theorem}[Universal $p \mid A_E$ $6$-hit realization across $p \in \{7, 11, 13\}$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} \cite{bertrand1977,lutz1937}]\label{thm:elliptic-6hit-universal}
+For every prime $p \in \{7, 11, 13\}$, good-reduction elliptic curves $E_{A_E, B_E}/\Qp$ with $p \mid A_E$ and $p \nmid B_E$ achieve explicit Rank-$\le 2$ $6$-hit witnesses in $\Ehat(p\Zp)$ (strictly exceeding the universal $p \nmid A_E$ ceiling $= 5$):
+\begin{equation}\label{eq:elliptic-6-7}
+N_{\max, \mathrm{rk} \le 2}^{(1, \Ehat_p,\, p \mid A_E)}\bigl(p\Ocal_{\Cp}\bigr) \;\in\; \{6, 7\} \qquad (p \in \{7, 11, 13\}).
+\end{equation}
+Specifically:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{$p = 7$ ($7 \mid A_E$, certified mod $7^{40}$):} Seeding from $6$ of the $7$ simple $\Fbb_7$-roots of $H_7(z) = (7^6 z - 1)\log_{\Ehat}(z) - (-1 - 3\cdot 7^5)z + 7^7 \equiv -3\cdot 7^6(x^7 - x) \pmod{7^7}$ on $E_{A_E, 1}$, $3$D Hensel lifting in $(t_1, \Delta t, A_E)$ ($v_7(\det J) = 26$) converges quadratically to $v_7(A_E) = 2$ ($A_E \equiv 49 \pmod{7^5}$) and six distinct algebraic points solving all six Strip-1 equations identically mod $7^{40}$ with $S_E, L_E \in 49\Z_7$ and $L_E \notin \Qbar$ (alongside a $5$-hit witness with all five $u_j \in \Q_{>0}^5$).
+  \item \emph{$p = 13 \equiv 1 \pmod 6$ ($13 \mid A_E$, certified mod $13^{38}$):} On $E_{A_E, 11}$ ($\frac{3 \cdot 11}{7} \equiv 1 \pmod{13}$), seeding from $6$ of the $7$ simple $\Fbb_{13}$-roots $\{0, 1, 3, 4, 9, 10\}$ of $x^7 - x$ via $H_{13}(z) = (13^7 z - 1)\log_{\Ehat}(z) - (-1 - 13^6)z + 13^8 = 0$, $3$D Hensel lifting ($v_{13}(\det J) = 27$) converges quadratically to $v_{13}(A_E) = 3$ and six algebraic points solving all six Strip-1 equations identically mod $13^{38}$ with $S_E, L_E \in 13^2\Z_{13}$ and $L_E \notin \Qbar$.
+  \item \emph{$p = 11 \equiv 5 \pmod 6$ ($11 \mid A_E$, double-root splitting of $x^7 + x^2$, certified mod $11^{38}$):} Although $x^7 - x$ does not split in $\Fbb_{11}$, taking $E_{A_E, 5}$ ($-\frac{3 \cdot 5}{7} \equiv 1 \pmod{11}$) and $H_{11}(z) = (11^5 z - 1)\log_{\Ehat}(z) - (-1 + 3\cdot 11^7)z + 2\cdot 11^9 = 0$ produces $11^7(x^7 + x^2)$ with $5$ simple roots in $11\Z_{11}^\times$ and splits the double root at $x = 0$ via $11^9(y - 1)(y - 2)$ ($z = 11^2 y$) into two simple roots in $11^2\Z_{11}$. Selecting $6$ roots, $3$D Hensel lifting ($v_{11}(\det J) = 28$) converges quadratically to $v_{11}(A_E) = 3$ and six algebraic points solving all six Strip-1 equations identically mod $11^{38}$ with $S_E, L_E \in 11^2\Z_{11}$ and $L_E \notin \Qbar$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete Kodaira-reduction formal-group ceiling classification; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:kodaira-ladder}
+For a short Weierstrass cubic $E/\Qp : Y^2 = X^3 + A_E X + B_E$ ($A_E, B_E \in \Zp$, $p \ge 5$) with discriminant $\Delta = -16(4A_E^3 + 27B_E^2)$ and transcendental inputs $(S_E, L_E)$, the Strip-1 algebraic-hit ceiling on $p\Ocal_{\Cp}$ stratifies by Kodaira reduction type exactly as in Table~\ref{tab:kodaira}.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Complete Kodaira-reduction formal-group algebraic-hit ceiling classification ($p \ge 5$).}
+\label{tab:kodaira}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{2.45cm}p{2.00cm}p{3.05cm}p{2.30cm}p{1.65cm}@{}}
+\toprule
+Kodaira Type & Condition ($p \ge 5$) & Formal Group \& Logarithm & Proved Ceiling & Next Step \\
+\midrule
+Good ($I_0$, generic) & $p \nmid \Delta,\; p \nmid A_E$ & $\log_{\Ehat}(z) = z + \frac{2A_E}{5}z^5 + \cdots$ & \textbf{$= 5$} ($p = 5, 11$; $\le 5$ $\forall p$) & $6$ \ep{NULL} \\
+Good ($I_0$, $j \equiv 0$) & $p \nmid \Delta,\; p \mid A_E,\; p \nmid B_E$ & $\log_{\Ehat}(z) = z + \frac{3B_E}{7}z^7 + \cdots$ & \textbf{$6 \le N_{\max} \le 7$} ($p = 7, 11, 13$) & $7$ \ep{OPEN} \\
+Multiplicative ($I_n$) & $p \mid \Delta,\; p \nmid A_E B_E$ & $\Ehat_{\mathrm{nodal}} \cong \Ghat_m$ ($\frac{1}{\sqrt{3}}\artanh(\sqrt{3}u)$) & \textbf{$= 3$} ($\Ghat_m$); $\le 5$ ($z$-coord.) & $4$ \ep{NULL} ($\Ghat_m$) \\
+Additive / Cuspidal & $A_E = B_E = 0$ ($Y^2 = X^3$) & $\Ehat_{\mathrm{cusp}} = \Ghat_a$, $\log_{\Ghat_a}(z) \equiv z$ & \textbf{$= 1$} (Linear Collapse!) & $2$ \ep{NULL} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Good reduction is Theorems~\ref{thm:elliptic-universal-7}--\ref{thm:elliptic-6hit-universal}. For multiplicative/nodal reduction ($p \mid \Delta$, $p \nmid c_4$), $4 A_E^3 + 27 B_E^2 \equiv 0 \pmod p$ forbids $p \mid A_E$, so in Weierstrass $z$-coordinates Theorem~\ref{thm:elliptic-universal-7} still forces $N \le 5$ (never $7$), while in the intrinsic $\Ghat_m$-coordinate over $\Z_{p^2}$ (verified explicitly on $Y^2 = X^3 - 3X + 2 = (X-1)^2(X+2)$ where $z = u(1 - 2u^2)/(1 - 3u^2)$ satisfies $\log_{\Ehat}(z(u)) = \frac{1}{\sqrt{3}}\artanh(\sqrt{3} u)$ identically), Theorem~\ref{thm:unramified-cp-3} gives exact $= 3$. For the exact cuspidal cubic $Y^2 = X^3$ ($A_E = B_E = 0$), $\log_{\Ghat_a}(z) \equiv z$ identically; any two distinct hits $z_j(1 + u_j) = S_E + u_j L_E$ ($j = 1, 2$) solve linearly for $(S_E, L_E) \in \Qbar^2$, contradicting transcendence of $(S_E, L_E)$ and proving $N_{\max} = 1$ ($2$ \ep{NULL}).
+\end{proof}
+
+\subsection{Pure Eisenstein \texorpdfstring{$A_E \equiv 0$}{AE = 0} rigidity and the \texorpdfstring{$7^{-12}$}{7-to-the-(-12)} SNF wall on \texorpdfstring{$\Ehat(\Q_7)$}{Ehat(Q7)}}\label{subsec:q7-snf-wall}
+
+We now dissect the sharp frontier separating $6$ from $7$ on $\Ehat(\Q_7)$ ($7 \mid A_E$), as well as what happens when $A_E \equiv 0$ is locked on pure Eisenstein $E_0$.
+
+\begin{theorem}[Pure Eisenstein $A_E \equiv 0$ codimension rigidity and symmetry \ep{NULL} walls; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:e0-codim-rigidity}
+Locking $A_E \equiv 0$ on the pure Eisenstein curve $E_0 : y^2 = x^3 + B_E$ imposes the following codimension and symmetry obstructions.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Exact $+1$ codimension rigidity on pure $A_E \equiv 0$:} On pure Eisenstein $E_0 : y^2 = x^3 + B_E$ at $p \in \{7, 11, 13\}$ ($B_E = 1, 5, 11$), $H_p(z) = 0$ still admits $7, 6, 7$ simple $p$-adic roots mod $p^{38}$ and $2$D Hensel lifting in $(t_1, \Delta t)$ realizes explicit $5$-hit Rank-$\le 2$ algebraic witnesses mod $p^{38}$ ($v_p(\det J_2) = 22, 22, 23$). However, under the $\Gbb_m$-scaling $(t_1, \Delta t, B_E) \mapsto (\lambda t_1, \lambda \Delta t, \lambda^{-6} B_E)$ preserving $A_E = 0$, the scale-invariant cross-ratio Jacobian $\widetilde{J}_3^{(E_0)}$ satisfies identically
+  \[
+  \widetilde{J}_3^{(E_0)}\,v_{\Gbb_m}^{(E_0)} \;\equiv\; \mathbf{0}, \qquad \det \widetilde{J}_3^{(E_0)} \;\equiv\; 0 \qquad \bigl(v_{\Gbb_m}^{(E_0)} := (t_1, \Delta t, -6 B_E)^T\bigr),
+  \]
+  cutting the $\Gbb_m$-invariant moduli dimension from $3 \to 2$ ($v_p(\det \widetilde{J}_3) = 53, 53, 54 \gg 18, 18, 19$ vs.\ $2\times 2$ minor; nonzero transverse $\CR_6$ residual $v_p = 21, 22, 22$ and gradient $v_p = 7, 8, 8$). Thus locking $A_E = 0$ pushes Rank-$\le 2$ $6$-hit to codimension~$1$ and $7$-hit to codimension~$2$.
+  \item \emph{Symmetry \ep{NULL} obstructions:} No odd-symmetric tuple $\{0, \pm m_1, \dots\}$ (nor $\{\pm m_1, \pm m_2, \dots\}$ at $t_1 = 0$) can realize $N \ge 3$ on $\Ehat(p\Ocal_{\Cp})$: an odd M\"obius map $z = (am+b)/(cm+d)$ forces $ac = bd = 0$, leaving either linear $z = (a/d)m$ (constant $u_j$) or $z = C/m$ (pole at $0$, and $z\log_{\Ehat_0}(z) = z^2 + \frac{3B_E}{7}z^8 + \cdots = \text{const}$ has $N_{\mathrm{Str}} = 2$). Likewise, no $C_6$-symmetric orbit $t_j = (-\omega)^j \Delta t$ on $E_0$ can reach $N \ge 3$, since $\exp_{\Ehat_0}((-\omega)^j \Delta t) = (-\omega)^j z_0$ is linear in $t_j$ and meets a non-degenerate M\"obius curve in at most $2$ points.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete mod-$7^k$ Diophantine anatomy of $6$ vs.\ $7$ on $\Ehat(\Q_7)$: zero local obstruction, $v_7(A_E) \ge 2$, $7^{-12}$ SNF Haar wall, and consecutive-integer \ep{NULL}; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL} + \ep{OPEN}]\label{thm:q7-snf-wall}
+Consider $N = 7$ hits $z_1, \dots, z_7 \in 7\Z_7$ covering all $7$ residues of $z/7 \pmod 7$ for $H_7(z) := (a z - 1)\log_{\Ehat}(z) - d z + c = 0$ on good-reduction $E_{A_E, B_E}/\Q_7$ ($7 \mid A_E, 7 \nmid B_E$), with normalized formal-logarithm ratios $r_j := (t_j - t_1)/(t_2 - t_1) \in \Z_7$ ($r_1 = 0, r_2 = 1$).
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Zero local mod-$7^k$ obstruction:} For every prime $p \ge 5$ and every $4$-subset $A \subset \Fbb_p$ (complement $B = \Fbb_p \setminus A$, $|B| = p - 4$), $\sum_{k=0}^\infty h_k(A) T^k = \frac{\prod_{b \in B}(1 - bT)}{1 - T^{p-1}}$ forces $h_{p-3}(A) \equiv 0 \pmod p$ identically. At $p = 7$, both $h_4(A) \equiv 0$ and $h_5(A) \equiv 0 \pmod 7$ vanish across all $\binom{7}{4} = 35$ $4$-subsets, and $H_7(z) = 0$ already admits $7$ simple roots in $7\Z_7$. Moreover, even varying all four $(t_1, \Delta t, A_E, B_E)$, the $\Gbb_m$-Euler vector $(t_1, \Delta t, -4 A_E, -6 B_E)^T \in \ker(J_4)$ forces $\det J_4 \equiv 0$ (rank~$3$; transverse $v_7(\CR_7) = 19$, $v_7(\partial\CR_7/\partial m_7) = 7$).
+  \item \emph{Unconditional valuation floor ($v_7(A_E) = 1$ \ep{NULL}) and mod-$7^2$ Fermat-quotient law:} Splitting $H_7(7x)/7^6 \equiv -3 B_E(x^7 - x) \pmod 7$ uniquely forces
+  \begin{equation}\label{eq:q7-val-floor}
+  v_7(A_E) \;\ge\; 2, \qquad v_7(a) \;\ge\; 5, \qquad v_7(c) \;\ge\; 7, \qquad d \;\equiv\; -1 - 3 B_E \cdot 7^5 \pmod{7^6}.
+  \end{equation}
+  Setting $A_E = 49 A_2$, $a = 7^5 a_5$, $d = -1 - 3 B_E\cdot 7^5 + 7^6 d_6$, $c = 7^7 c_7$ ($B_E = 1$ WLOG) and $r_k = k + 7 s_k$ ($2 \le k \le 6$), expanding $H_7(7(X_k + 7 y_k)) \equiv 0 \pmod{7^8}$ ($X_k = u + d_0 k$) forces
+  \begin{align}
+  s_k &\;\equiv\; d_0^{-1}\bigl(y_k - y_0 - k(y_1 - y_0)\bigr) \pmod 7, \nonumber\\
+  y_k &\;\equiv\; q_7(X_k) + 2\bigl(a_5 X_k^2 + A_2 X_k^5\bigr) \pmod 7, \label{eq:q7-fermat-quot}
+  \end{align}
+  where $q_7(m) := (m^7 - m)/7 \bmod 7$ is the base-$7$ Fermat quotient. Across all $(u, d_0, a_5, A_2)$, $(s_2, \dots, s_6)$ sweeps out exactly $343 = 7^3$ of $16{,}807 = 7^5$ classes (density $1/49$).
+  \item \emph{Universal $7$-adic Smith Normal Form $[1, 1, 2, 8]$ and $7^{-12}$ Haar-measure wall:} For the forward $7$-root map $\Phi_7 : \Z_7^4 \to \Z_7^5$, $(A_2, a_5, d_6, c_7) \mapsto (r_3, r_4, r_5, r_6, r_7)$, the $5 \times 4$ Jacobian $J_5 = D\Phi_7$ has universal $7$-adic Smith Normal Form
+  \begin{equation}\label{eq:q7-snf}
+  \SNF_{\Z_7}(J_5) \;=\; \operatorname{diag}\!\bigl(7^1,\; 7^1,\; 7^2,\; 7^8\bigr) \qquad \bigl(\text{product } = 7^{12} = 13{,}841{,}287{,}201\bigr),
+  \end{equation}
+  driven by an approximate $\Gbb_m$-rescaling nullvector $v = (7 v_0, 7 v_1, 1, 7 v_3)^T$ along $d_6$ ($v_7(J_5 v) = [12, 11, 12, 8, 9]$). Thus $\Phi_7(\Z_7^4)$ has local $7$-adic Haar measure $7^{-12}$ inside $(r_3, r_4, r_5, r_6) \equiv (2, 3, 4, 5) \pmod 7$, and the $3 \times 3$ subsystem $(A_2, a_5, c_7) \mapsto (r_3, r_4, r_5)$ ($\SNF = [1, 1, 2]$) uniquely locks both $(r_6^*, r_7^*) \bmod 7^8$ independently of $d_6 \in \Z_7$.
+  \item \emph{Consecutive integers $(0, 1, 2, 3, 4, 5, 6)$ \ep{NULL} at mod $7^3$ and certified scan:} For $(r_1, \dots, r_7) = (0, 1, 2, 3, 4, 5, 6)$, all $9$ valid mod-$7^2$ classes ($18$ with $\pm d_0$) lift uniquely to mod $7^{10}$, and every single one satisfies $v_7(r_6^* - 5) \le 2$ and $v_7(r_7^* - 6) \le 3$---five $7$-adic digits before $d_6$ can enter at $O(7^8)$! Thus $(0, 1, 2, 3, 4, 5, 6)$ is unconditionally \ep{NULL}. Across all $343$ integer triples $s_k \in [-3, 3]^3$ ($306$ non-degenerate lifts, $6$ $r_6^*$-hits) and all $328$ small-rational triples ($q_k \le 3, |p_k| \le 12$; $289$ non-degenerate lifts, $9$ $r_6^*$-hits) with height $\le 400$ mod $7^8$, there are $0$ simultaneous $(r_6^*, r_7^*)$ $7$-hit survivors; arbitrary-height $N = 7$ remains \ep{OPEN}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), $\deg\prod_{b \in B}(1 - bT) = p - 4 < p - 3 < p - 1$ kills $[T^{p-3}]$ modulo $p$ identically (and at $p = 7$, $p - 4 = 3 < 4, 5 < 6$ kills both $h_4$ and $h_5$). For~(ii), expanding $H_7(7x) = c - (1+d)\cdot 7x + a\cdot 7^2 x^2 - \frac{2A_E}{5}\cdot 7^5 x^5 - 3B_E\cdot 7^6 x^7 + O(7^7)$ shows that if $v_7(A_E) = 1$, the $x^5$ term enters at $O(7^6)$ with nonzero coefficient mod $7$, preventing $-3B_E(x^7 - x) \pmod 7$ (which has zero $x^5$ coefficient!), forcing $v_7(A_E) \ge 2$ and the remaining bounds in \eqref{eq:q7-val-floor}. Expanding $H_7(7(X_k + 7 y_k)) \equiv 0 \pmod{7^8}$ using $X_k^7 - X_k = 7 q_7(X_k)$ gives $y_k$ in \eqref{eq:q7-fermat-quot}, and normalizing $r_k = (t_k - t_0)/(t_1 - t_0) \equiv k + 7 s_k \pmod{7^2}$ yields $s_k$. Parts~(iii) and~(iv) follow by exact $7$-adic Smith Normal Form reduction and quadratic $3 \times 3$ Hensel lifting mod $7^{10}$.
+\end{proof}

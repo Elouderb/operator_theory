@@ -1,0 +1,130 @@
+% ==============================================================================
+% Section 7: Lean 4 Machine-Verification Appendix, [NULL] Ledger, & [OPEN] Frontier
+% ==============================================================================
+
+\section{Lean~4 Machine-Verification Appendix, \ep{NULL} Ledger, and \ep{OPEN} Frontier}\label{sec:lean}
+
+This concluding section records the exact verbatim Lean~4 theorem map and reproducible Python verification ledger backing Main Theorems~A--E, consolidates all proved \ep{NULL} obstructions, and isolates the sharp \ep{OPEN} problems at the frontier of the Eight-Step Ladder.
+
+\subsection{Lean~4 machine-verification certificate}\label{subsec:lean-map}
+
+\begin{theorem}[Machine-checked Lean~4 formalization certificate; \ep{PROVED (computer-assisted)}]\label{thm:lean-certificate}
+All core algebraic, valuation-theoretic, formal-group, cyclotomic, Carlitz, gyrogroup, and Bruhat--Tits / Bourdon building identities underlying Sections~\ref{sec:prelim}--\ref{sec:curved} have been formally verified in Lean~4 / Mathlib with zero \code{sorry} placeholders, zero custom axioms, and zero warnings across the seven companion modules summarized in Tables~\ref{tab:lean-map}--\ref{tab:lean-map-2} ($625$ total public theorems/lemmas across the seven modules, with the Paper~23 capstone subset listed verbatim).
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Verbatim Lean~4 public theorem map for Paper~23, Part~I (modules \code{Paper18}--\code{Paper24}; $0$ \code{sorry}, $0$ custom axioms).}
+\label{tab:lean-map}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.10cm}p{2.95cm}p{6.75cm}@{}}
+\toprule
+Paper~23 Result & Lean~4 Module & Verbatim Verified Lean~4 Theorem Identifiers \\
+\midrule
+Sec.~\ref{sec:prelim}--\ref{sec:rungs45}: Strip-1 curvature, double collinearity, $3a_3+2a_2=\frac{1}{2}$, Golden Ratio $5$-hit, Carlitz $\le\max(3,q)$, $E_1$ log &
+\code{Paper18Transcend\-ence5D} ($76$ thms) &
+\lean{strip1\_first\_deriv}, \lean{strip1\_second\_deriv}, \lean{strip1\_strict\_concave}, \lean{strip1\_strict\_convex}, \lean{strip1\_signed\_inflection\_sign}, \lean{signed\_real\_three\_hit\_witness}, \lean{double\_collinearity\_det\_split}, \lean{rank1\_coeff\_sum\_eq\_one}, \lean{strassmann\_syzygy}, \lean{padic\_unramified\_strassmann\_dominance}, \lean{padic\_universal\_three\_hit\_family}, \lean{padic\_three\_hit\_witness\_p2\_p3\_p5\_p7}, \lean{golden\_ratio\_five\_hit\_ring}, \lean{golden\_ratio\_five\_hit\_real}, \lean{formal\_group\_E1\_central\_binomial\_rec}, \lean{elliptic\_padic\_strassmann\_dominance}, \lean{carlitz\_strassmann\_val\_dominance\_ge3}, \lean{carlitz\_strassmann\_val\_dominance\_q2} \\
+\addlinespace[3pt]
+Sec.~\ref{sec:rung3}--\ref{sec:rungs67}: $\Gbb_m$-scaling, $\Fbb_p$-splitting, multi-comp.\ $\Q_3, \Q_5$, Catalan $C_4$ &
+\code{Paper21Operator\-SetAndTier15D} ($89$ thms) &
+\lean{four\_world\_strict\_ceiling\_chain}, \lean{gm\_scaling\_moduli\_dimension}, \lean{gm\_scaling\_weierstrass\_invariance}, \lean{elliptic\_cross\_ratio\_gm\_invariant}, \lean{complete\_symm\_h4\_mod7\_vanish}, \lean{Fp\_splitting\_deg5\_p5\_p11\_p13}, \lean{Fp\_splitting\_deg7\_p7}, \lean{elliptic\_witness\_discriminants\_good}, \lean{multicomp\_split\_deg2}, \lean{multicomp\_split\_deg4}, \lean{Q3\_ramified\_m\_pos\_ceiling\_three}, \lean{Q5\_cyclotomic\_m\_neg\_ceiling\_two}, \lean{Q5\_cyclotomic\_m\_pos\_ceiling\_three}, \lean{catalan4\_eq\_14}, \lean{catalan4\_resonance\_divisibility}, \lean{carlitz\_q7\_c5\_auto\_collapse}, \lean{carlitz\_F7\_candidate\_count} \\
+\addlinespace[3pt]
+Sec.~\ref{sec:rung3}--\ref{sec:rungs67}: Universal $e \le p-1$ $P_1'$, Frobenius-$h_2$, mod-$7$ $h_4=h_5=0$, Kodaira cusp &
+\code{Paper22Open\-Needles5D} ($86$ thms) &
+\lean{six\_step\_arithmetic\_ceiling\_chain}, \lean{universal\_P1\_deriv\_sum\_subcase3a}, \lean{universal\_P1\_deriv\_sum\_ne\_zero}, \lean{universal\_P1\_deriv\_cyclotomic\_general}, \lean{universal\_P1\_deriv\_cyclotomic\_at\_r3}, \lean{universal\_cyclotomic\_collision\_forces\_m0\_neg\_one}, \lean{carlitz\_F5\_frobenius\_c1\_factorization}, \lean{carlitz\_F5\_frobenius\_c2\_identity}, \lean{h2\_difference\_factorization}, \lean{carlitz\_F5\_h2\_cancellation\_lemma}, \lean{universal\_mod7\_h4\_h5\_vanish}, \lean{elliptic\_odd\_mobius\_obstruction}, \lean{weierstrass\_gm\_euler\_scaling}, \lean{weierstrass\_gm\_euler\_tangent}, \lean{multi\_prime\_p\_div\_AE\_splitting\_witnesses}, \lean{carlitz\_catalan\_C4\_C5\_divisibility}, \lean{kodaira\_cuspidal\_linear\_collapse} \\
+\addlinespace[3pt]
+Sec.~\ref{sec:rungs012}--\ref{sec:rung3}: 8-step ladder, $E_0$/$E_i$ log, Bianchi $\Dic_3$/$N_6$, $\Q_2(\zeta_8)$, $\Qp(\zeta_{p^2})$ &
+\code{Paper24Mine\-Eisenstein\-Cyclotomic5D} ($86$ thms) &
+\lean{master\_ceiling\_ladder\_8step}, \lean{eisensteinLogCoeff\_values}, \lean{eisenstein\_fuss\_catalan\_and\_diff\_trunc}, \lean{gaussianLogCoeff\_values}, \lean{eisenstein\_gm\_euler\_null\_and\_det\_zero}, \lean{picard\_disc\_prime\_and\_bielliptic\_nonsquare}, \lean{eisenstein\_locked\_ray\_det\_ne\_zero}, \lean{eisenstein\_locked\_ray\_unique\_irrational\_hit}, \lean{bianchi\_dic3\_relations}, \lean{spinor2pi3\_su2\_conjugate\_bianchiA6}, \lean{spinorPi3\_su2\_conjugate\_normalizerN6}, \lean{eisenstein\_hermite\_covering\_forces\_unit}, \lean{humbert\_clausen\_volume\_ratios}, \lean{unit\_circle\_collinearity\_cap\_two}, \lean{q2\_quadratic\_power\_basis\_u2\_to\_u5}, \lean{q2\_zeta8\_c52\_formula}, \lean{q2\_zeta8\_mod2\_polynomial\_factorizations}, \lean{cyclotomic\_F3\_universal\_derivative\_obstructions}, \lean{cyclotomic\_F3\_obstruction\_odd\_prime} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Verbatim Lean~4 public theorem map for Paper~23, Part~II (modules \code{Paper25}--\code{Paper29}; $0$ \code{sorry}, $0$ custom axioms).}
+\label{tab:lean-map-2}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.10cm}p{2.95cm}p{6.75cm}@{}}
+\toprule
+Paper~23 Result & Lean~4 Module & Verbatim Verified Lean~4 Theorem Identifiers \\
+\midrule
+Sec.~\ref{sec:rung3} \&~\ref{sec:rungs67}: All-$k$ Hilbert different, $\Ehat(\Q_7)$ $v_7(A_E) \ge 2$, $7^{-12}$ SNF, Fermat quotient &
+\code{Paper25Orbifolds\-SiegelNeedles5D} ($95$ thms) &
+\lean{hilbertDifferent\_eq\_ke\_sub}, \lean{hilbertDifferent\_concrete}, \lean{proper\_subfield\_different\_examples}, \lean{hilbertDifferent\_pairwise\_distinct\_mod\_e}, \lean{cyclotomic\_p2\_unique\_jstar}, \lean{cyclotomic\_odd\_p\_unique\_jstar}, \lean{snf\_E\_Q7\_product}, \lean{fermat\_quotient\_locus\_density}, \lean{E\_Q7\_mod7\_splitting\_forces\_vanishing}, \lean{E\_Q7\_valuation\_floor\_v7\_AE\_ge\_2}, \lean{fermat\_div\_seven}, \lean{fermatQuot7\_mul}, \lean{fermatLocus\_d0\_invariant}, \lean{fermatLocus\_track2\_witness} \\
+\addlinespace[3pt]
+Sec.~\ref{sec:rung3} \&~\ref{sec:curved}: $\Tcal_p$, $\Dcal_{p,d}$ $10$ axioms, Cayley bridge, $\artanh_p$ ceiling $= 3$ &
+\code{Paper28Schwarzian\-OctonionicPadic5D} ($99$ thms) &
+\lean{btDist\_gromov\_zero}, \lean{btDist\_parity\_dichotomy}, \lean{bt\_trivial\_centralizer\_nogo}, \lean{mobGyr\_norm\_one}, \lean{mobGyr\_is\_aut}, \lean{mobAdd\_left\_gyroassoc}, \lean{mobGyr\_left\_loop}, \lean{mobAdd\_gyrocomm}, \lean{mobAdd\_ultrametric\_diff}, \lean{mobAdd\_distance\_invariance}, \lean{gyro\_scalar\_two\_eq\_double}, \lean{gyro\_scalar\_naive\_holomorphic\_null}, \lean{gyro\_scalar\_three\_eq\_triple}, \lean{cayley\_conjugacy\_odd\_p}, \lean{cayley\_conjugacy\_p2\_eisenstein}, \lean{strassmann\_artanh\_universal\_ceiling\_three}, \lean{strassmann\_ramified\_p5\_e2\_tie}, \lean{cayley\_bridge\_strip1\_artanh}, \lean{strip1\_curved\_3hit\_witness\_algebraic} \\
+\addlinespace[3pt]
+Sec.~\ref{sec:curved}: $p$-adic Eisenstein trichotomy, $p=3$ zero torsion, $\Bcal_p(A_2)$, Bourdon $I_{p+1,5}$ &
+\code{Paper29Tilings\-Buildings\-Fractals5D} ($94$ thms) &
+\lean{phi3\_no\_root\_zmod2}, \lean{phi3\_no\_root\_zmod5}, \lean{phi3\_no\_root\_zmod11}, \lean{split\_eisenstein\_idempotents\_zmod7}, \lean{split\_eisenstein\_idempotents\_zmod13}, \lean{lorAdd\_left\_gyroassoc}, \lean{lorGyr\_left\_loop}, \lean{lorAdd\_null\_rays\_and\_degeneracy}, \lean{lorAdd\_diag\_and\_antidiag}, \lean{ramified\_three\_factorization}, \lean{q3\_sqrt\_plus3\_three\_torsion}, \lean{q3\_sqrt\_minus3\_no\_three\_torsion\_mod3}, \lean{a2\_branching\_values}, \lean{a2\_eisenstein\_norm\_isometry}, \lean{a2\_weyl\_3cycle\_eq\_mul\_omega}, \lean{centralizer\_unipotent\_3x3\_scalar}, \lean{bourdonW5\_certified\_values}, \lean{bourdonW5\_generating\_identity}, \lean{bourdon\_dimH\_windows} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All symbolic, finite-field, exact mod-$p^M$, and high-precision certifications in this manuscript are independently reproduced by seven deterministic Python verification scripts (100\% passing, zero failures):
+\begin{itemize}[leftmargin=2em]
+  \item \code{verify\_nonarchimedean\_three\_world\_ceiling\_5d.py} ($13/13$ PASS): unramified $\Cp$ mod $p^{50}$, Golden-Ratio $5$-hit mod $5^{30}$, Carlitz $\Fbb_{2,3,5}$, $E_{23}, E_1$ mod $5^{50}$;
+  \item \code{verify\_four\_world\_ceilings\_finale\_5d.py} ($9/9$ PASS): $p = 7, 11, 13$ $6$-hit witnesses mod $p^{38\dots 40}$, Kodaira nodal/cuspidal, $\Fbb_9$ $59{,}049$-tuple scan, $\Fbb_5$ Frobenius-$h_2$, universal $e \le p - 1$ sealing;
+  \item \code{verify\_eisenstein\_bianchi\_picard\_ceilings\_5d.py} ($9/9$ PASS): $E_0/E_i$ logs to $z^{25}$, pure $A_E = 0$ codim-$1$ mod $p^{38}$, $125$--$130$-dps simple $g = 2, 3$ period matrices, $\Dic_3/N_6$ spinor lifts, $140$-dps Humbert--Clausen volumes;
+  \item \code{verify\_roots\_of\_unity\_cyclotomic\_multisection\_5d.py} ($11/11$ PASS): all $7$ quadratic $\Q_2$, $\Q_2(\zeta_8)$, all odd $\Qp(\zeta_{p^2})$ ($0/1{,}404$ $\Q_3(\zeta_9)$, $0/90$ $\Q_5(\zeta_{25})$), mod-$\pi^{88\dots 160}$ witnesses;
+  \item \code{verify\_cyclotomic\_allk\_and\_mphi\_needles\_5d.py} ($12/12$ PASS): all-$k$ Hilbert different, complete $8$-slice $\Q_2(\zeta_{16})$ ($0/2{,}304$, mod $\pi^{152}$), $\Q_3(\zeta_{27})$ ($0/57$, mod $\pi^{216}$), $\Ehat(\Q_7)$ $7^{-12}$ SNF, consecutive-integer \ep{NULL}, and $595$-lift rational scan;
+  \item \code{verify\_padic\_bruhat\_tits\_drinfeld\_gyro\_5d.py} ($7/7$ PASS): $\Tcal_p$ Gromov $\delta = 0$, $\Dcal_{p, d}$ all $15$ axioms mod $p^{60}$ ($p = 2, 3, 5, 7$), Drinfeld reduction, $\artanh_p$ ceiling $= 3$ and curved $3$-hit witnesses mod $p^{60}$;
+  \item \code{verify\_bruhat\_tits\_a2\_building\_padic\_eisenstein\_5d.py} ($8/8$ PASS): $3$-way $p$-adic Eisenstein trichotomy mod $p^{60}$ ($p = 3$ mod $\pi^{120}$ vs.\ $\tanh_3$ divergence), $\Bcal_p(A_2)$ branching/isometry/Hecke/$3 \times 3$ centralizer no-go, and Bourdon $I_{p+1, 5}$ ShortLex BFS and $50$-dps $\dim_H$.
+\end{itemize}
+
+\subsection{Consolidated \ep{NULL} ledger and \ep{OPEN} frontier}\label{subsec:null-open}
+
+Table~\ref{tab:null-ledger} collects the fourteen sharp \ep{NULL} obstructions proved in this paper, followed by five crisp \ep{OPEN} problems cleanly isolated by our results.
+
+\begin{table}[ht]
+\centering
+\caption{Consolidated ledger of proved \ep{NULL} obstructions in Paper~23.}
+\label{tab:null-ledger}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}clp{8.65cm}@{}}
+\toprule
+\# & Location & Sharp \ep{NULL} Obstruction \\
+\midrule
+1 & Thm.~\ref{thm:higher-genus-trichotomy}(i) & Full $2g$-scalar free lift $(\bS, \bL) \in \C^g \times \C^g$ always interpolates $2$ algebraic points on any $g$-dimensional Abelian variety (cannot drop below $2$). \\
+2 & Thm.~\ref{thm:eisenstein-locked-drop}(i) & Over non-real complex ranks $r \in \Qbar \setminus \R$, the locked ray $z(r) = (\omega + r)L_E$ admits infinitely many hits $r_2 = \lambda r_1 + (\lambda - 1)\omega$ ($\lambda \in \Q(\omega)^\times$). \\
+3 & Thm.~\ref{thm:bianchi-volumes}(i) & $\Tr(U_{\mathrm{spin}}^{(\pi/3)}) = \sqrt{3} \notin \Z[\omega]$ bars a literal $\SL_2(\Z[\omega])$ lift (resolved in index-$2$ normalizer $\PGL_2(\Z[\omega])$). \\
+4 & Thm.~\ref{thm:arch-strip1}--\ref{thm:arch-elliptic-2} & $N \ge 3$ impossible on $\R_{>0}^2$ ($S \ge 0$) and globally on $E_\tau(\C)$; $N \ge 4$ impossible globally on $\R_{<0}^2$ ($S < 0$). \\
+5 & Thm.~\ref{thm:unramified-cp-3}--\ref{thm:q2-zeta16} & $N \ge 4$ impossible for rational ranks across $1 + p\Ocal_{\Cp}$ ($\forall p \ge 2$), all $e \le p-1$, all quadratic $\Q_2, \Q_3$, $\Q_2(\zeta_{8,16})$, all $\Qp(\zeta_{p^2})$, and all uniformizers of $\Qp(\zeta_{p^k})$. \\
+6 & Thm.~\ref{thm:carlitz-global-bound}, \ref{thm:curved-artanh-3} & $N \ge 4$ impossible in Carlitz $\Fbb_2, \Fbb_3$ (all alg.\ ranks) and on unramified $\Dcal_{p, d}$ under $\artanh_p$ ($\forall p \ge 2$, rat.\ ranks). \\
+7 & Thm.~\ref{thm:carlitz-deg2-4}--\ref{thm:carlitz-f5-deg4} & $N \ge 5$ impossible in Carlitz $\Fbb_4$, $\deg \le 2$ ($\forall q \ge 4$), $\deg \le 3$ ($q \in \{5..9\}$), $\deg \le 4$ ($\Fbb_5$, all fractional $Z$), and for $N = q$ at $d \le q - 2$. \\
+8 & Thm.~\ref{thm:elliptic-universal-7}, \ref{thm:kodaira-ladder} & On good-reduction $\Ehat(p\Ocal_{\Cp})$ ($p \ge 5$), $N \ge 6$ impossible if $p \nmid A_E$; $N \ge 8$ impossible universally; $N \ge 2$ impossible on cuspidal $\Ghat_a$. \\
+9 & Thm.~\ref{thm:e0-codim-rigidity} & Odd-symmetric and $C_6$-symmetric tuples are barred from $N \ge 3$ on $\Ehat(p\Ocal_{\Cp})$; locking $A_E \equiv 0$ drops Rank-$\le 2$ moduli dimension $3 \to 2$. \\
+10 & Thm.~\ref{thm:q7-snf-wall} & On $\Ehat(\Q_7)$, $v_7(A_E) = 1$ is barred for $N = 7$, and consecutive integers $(0, 1, 2, 3, 4, 5, 6)$ are unconditionally barred at mod $7^3$. \\
+11 & Thm.~\ref{thm:gyrovector-disk}(iii) & Naive holomorphic $\tanh_p(r\artanh_p(z))$ fails scalar distributivity and gyro-equivariance off $p\Zp$ in $\Dcal_{p, d}$. \\
+12 & Thm.~\ref{thm:eisenstein-trichotomy}(ii)--(iii) & Null-cone pseudo-distance $N = 0$ in split $\Lcal_p$; $\tanh_3(r\artanh_3(\sqrt{N}))$ diverges at $v_\pi = 1$ in $\Q_3(\sqrt{-3})$; exact $3$-torsion $3 \otimes \sqrt{3} = 0$ in $\Q_3(\sqrt{+3})$. \\
+13 & Thm.~\ref{thm:bt-tree}, \ref{thm:a2-building} & $Z_{\PGL_n(\Qp)}(\Stab_K(v)) = \{1\}$ ($\forall n \ge 2$) bars any $K$-equivariant single-valued Cartan gyro-addition on $\Tcal_p^{\mathrm{even}}$ and $\Bcal_p(A_{n-1})$. \\
+14 & Thm.~\ref{thm:bourdon-building}(iii) & At $r = 5$, $\dim_H(\partial I_{p+1, 5}) < 2$ fails for every prime $p \ge 3$ (holds only for $p = 2$). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{openproblem}[Does $N = 7$ ever occur on a good-reduction elliptic curve?; \ep{OPEN}]\label{op:elliptic-7}
+Theorem~\ref{thm:elliptic-universal-7} proves $N_{\max} \le 7$ universally across all primes $p \ge 5$ and good-reduction $E/\Qp$, Theorem~\ref{thm:elliptic-6hit-universal} realizes $N = 6$ at $p \in \{7, 11, 13\}$, and Theorem~\ref{thm:q7-snf-wall} shows zero local mod-$7^k$ obstruction yet uncovers a codimension-$1$ unlikely-intersection barrier with a $7^{-12}$ Smith Normal Form Haar-measure wall and $0$ small-height survivors. Determining whether any discrete rational $7$-tuple ever realizes $N = 7$ on a good-reduction elliptic formal group (or whether $N_{\max} = 6$ globally) is the flagship open problem of the Eight-Step Ladder.
+\end{openproblem}
+
+\begin{openproblem}[Universal Rational-Rank $\Cp$ Ceiling $= 3$ Conjecture; \ep{OPEN}]\label{op:universal-cp-3}
+Theorem~\ref{thm:ramified-cp-dichotomy}(i) bounds $N_{\mathrm{rat}}^{(1, p)}(1 + \mfrak_{\Cp}) \le 5$ globally, while Section~\ref{sec:rung3} seals exact $= 3$ across all unramified extensions, all $e \le p - 1$, all quadratic $\Q_2, \Q_3$, $\Q_2(\zeta_{8,16})$, all odd $\Qp(\zeta_{p^2})$, and all uniformizers of every $\Qp(\zeta_{p^k})$. Closing the remaining non-uniformizer band $2 \le v \le p^{k-2}$ ($k \ge 3$, e.g.\ $v \in \{2, 3\}$ in $\Q_3(\zeta_{27})$) and arbitrary finite extensions $K/\Qp$ to decide whether $N_{\mathrm{rat}}^{(1, p)}(1 + \mfrak_{\Cp}) \le 3$ globally remains open.
+\end{openproblem}
+
+\begin{openproblem}[Carlitz higher-degree $N \ge 5$ for $q \ge 5$; \ep{OPEN}]\label{op:carlitz-q5}
+Theorems~\ref{thm:carlitz-deg2-4}--\ref{thm:carlitz-f5-deg4} prove exact sharp $= 4$ for all $\deg \le 2$ ($q \ge 4$), $\deg \le 3$ ($q \in \{5..9\}$), and $\deg \le 4$ ($\Fbb_5$, all fractional $Z$). Whether any high-degree equal-degree tuple ($d \ge 5$ in $\Fbb_5((1/T))$, or $d \ge 4$ in $\Fbb_7((1/T))$ where $C_5 = 42 \equiv 0 \pmod 7$ collapses $c_5 - m_5$ to degree $\le 3$) can realize $5 \le N \le q$ strictly inside $D_\infty(\log_C)$ remains open.
+\end{openproblem}
+
+\begin{openproblem}[Higher-genus $p$-adic formal groups $\widehat{\Jac}(C_{\mathrm{Pic}})(\Cp)$; \ep{OPEN}]\label{op:padic-picard}
+Theorem~\ref{thm:simple-picard-g3} establishes the exact complex ceiling $= 0$ on the two-direction ray of the simple Eisenstein-CM Picard genus-$3$ Jacobian $\Jac(y^3 = x^4 + x + 1)$. Determining the non-Archimedean algebraic-hit ceiling of its $3$-dimensional formal group $\widehat{\Jac}(C_{\mathrm{Pic}})(p\Ocal_{\Cp})$ via $p$-adic Abelian logarithms and multivariable Strassmann / tropical intersection theory remains open.
+\end{openproblem}
+
+\begin{openproblem}[Higher-rank $p$-adic Hermitian gyrovector balls and Drinfeld $\Omega^3(\Cp)$; \ep{OPEN}]\label{op:drinfeld-omega3}
+Extending Theorem~\ref{thm:gyrovector-disk}--\ref{thm:drinfeld-cayley} from the $1$-dimensional disk $\Dcal_{p, d} \hookrightarrow \Omega^2(\Cp) \to |\Tcal_p|$ to the $2$-dimensional $p$-adic Hermitian ball $\mathbb{B}^2_{p, \omega} = (p\Ocal_{\Q_{p^2}})^2$ reducing equivariantly onto $\Bcal_p(A_2)$ or the Bruhat--Tits building of $\PU(2, 1; \Qp)$, and determining the Strip-1 ceiling of the split Lorentzian lightcone algebra $\Lcal_p = (p\Zp)^2$ coupling simultaneous $\artanh_p$ and $\arctan_p$ channels, remain open.
+\end{openproblem}

@@ -1,0 +1,213 @@
+% ==============================================================================
+% Section 2: Rungs 0, 1, 2 -- Higher-Genus Abelian Varieties, Eisenstein E_0, & C
+% ==============================================================================
+
+\section{Rungs \texorpdfstring{$0, 1, 2$}{0, 1, 2}: Simple Higher-Genus Abelian Varieties, Eisenstein \texorpdfstring{$E_0$}{E0}, and Archimedean \texorpdfstring{$\C$}{C}}\label{sec:rungs012}
+
+On a $1$-dimensional complex algebraic group $G$ ($\dim\Lie(G) = 1$), two free complex scalar parameters $(S, L) \in \C^2$ can always interpolate two algebraic points $u_1 = S + r_1 L$ and $u_2 = S + r_2 L$, placing an information-theoretic floor at $2$. In this section we establish the first three rungs $0 < 1 < 2$ of the Eight-Step Ladder: first by descending strictly below $2$ down to $1$ and $0$ on higher-genus simple Abelian varieties and Eisenstein-locked $E_0(\C)$, and then by establishing the exact sharp Archimedean ceiling $= 2$ for positive real $\Gbb_m(\C)$ and complex elliptic $E_\tau(\C)$.
+
+\subsection{Higher-genus Abelian W\"ustholz ceiling trichotomy}\label{subsec:higher-genus}
+
+Let $A/\Qbar$ be a complex Abelian variety of dimension $g \ge 2$ with Lie algebra $\Lie(A) \cong \C^g$, $\Qbar$-structure $T_0 A(\Qbar) \cong \Qbar^g$, exponential map $\exp_A : \C^g \to A(\C) \cong \C^g/\Lambda_A$, and algebraic-logarithm locus $\Lcal_A := \exp_A^{-1}(A(\Qbar))$. Recall W\"ustholz's analytic subgroup theorem \cite{wustholz1989} \ep{CITED}: if $V \subseteq \Lie(G)$ is a $\Qbar$-subspace of a connected commutative algebraic group $G/\Qbar$ and $\bu \in V$ satisfies $\exp_G(\bu) \in G(\Qbar)$, then there exists a connected algebraic subgroup $H \subseteq G$ defined over $\Qbar$ such that $\bu \in \Lie(H) \subseteq V$.
+
+\begin{theorem}[Higher-genus Abelian W\"ustholz ceiling trichotomy; \ep{PROVED (unconditional)} + \ep{CITED} \cite{wustholz1989} + \ep{NULL}]\label{thm:higher-genus-trichotomy}
+Let $A/\Qbar$ be a complex Abelian variety of dimension $g \ge 2$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Full $2g$-scalar free lift \ep{NULL}:} Along $\bz(r) = \bS + r \bL$ with unconstrained $(\bS, \bL) \in \C^g \times \C^g$, any two algebraic points $P_1, P_2 \in A(\Qbar)$ and any distinct $r_1, r_2 \in \Qbar$ can be interpolated via $\bL = (\bu_2 - \bu_1)/(r_2 - r_1)$ and $\bS = (r_2\bu_1 - r_1\bu_2)/(r_2 - r_1)$. Thus $2g$ free parameters cannot drop the ceiling below $2$.
+  \item \emph{Two-scalar single-direction ray ($= 0$ non-identity hits):} Fix $\bv \in T_0 A(\Qbar) \setminus \{\mathbf{0}\}$ such that no $1$-dimensional Abelian subvariety $E \subsetneq A$ satisfies $\Lie(E) = \C\bv$ (automatic for every $\bv \neq \mathbf{0}$ whenever $A$ is simple). Then for every $(S, L) \in \C^2$ ($L \neq 0$) and every $r \in \C$,
+  \begin{equation}\label{eq:single-dir-0}
+  \exp_A\bigl((S + r L)\bv\bigr) \in A(\Qbar) \;\Longrightarrow\; S + r L = 0,
+  \end{equation}
+  yielding $0$ non-identity algebraic hits (and $0$ total hits whenever $-S/L \notin \Qbar$).
+  \item \emph{Bielliptic non-isogeny specialization:} For the genus-$2$ bielliptic curve $\Ccal_2 : w^2 = -\lambda(\lambda-1)(\lambda-2)(\lambda-8)(\lambda-16)$ with Richelot elliptic quotients $E_+ : Y_+^2 = -(u-17)(u-10)(u-8)$ and $E_- : Y_-^2 = -(u-17)(u-10)(u+8)$, we have $\Hom_{\Qbar}(E_+, E_-) = 0$ unconditionally. Hence the sole $1$-dimensional Abelian subvarieties of $\Jac(\Ccal_2)$ are $E_+$ and $E_-$ (with eigendirections $\bv_\pm = (\pm 4, 1)^T$), and along every non-eigen algebraic vector $\bv \notin \C\bv_+ \cup \C\bv_-$ the single-direction ceiling drops to $0$ non-identity hits.
+  \item \emph{Two-scalar two-direction ray ($2 \to 1 \to 0$ descent):} Suppose $A/\Qbar$ is simple of dimension $g \ge 2$, let $\bv_1, \bv_2 \in T_0 A(\Qbar)$ be $\C$-linearly independent, and let $(S, L) \in (\C^\times)^2$. Then:
+  \begin{align}
+  \max_{(S, L) \in (\C^\times)^2} \Bigl|\bigl\{r \in \C : \exp_A(S\bv_1 + r L\bv_2) \in A(\Qbar)\bigr\}\Bigr| &\;=\; 1 \qquad (g = 2), \label{eq:g2-exact-1}\\
+  \Bigl|\bigl\{r \in \C : \exp_A(S\bv_1 + r L\bv_2) \in A(\Qbar)\bigr\}\Bigr| &\;=\; 0 \qquad (g \ge 3). \label{eq:g3-exact-0}
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) is immediate linear algebra. For~(ii), if $\bu = (S + r L)\bv \in V_{\bv} := \C\bv \subsetneq \Lie(A)$ satisfies $\exp_A(\bu) \in A(\Qbar)$, W\"ustholz's theorem \cite{wustholz1989} provides a connected algebraic subgroup $H \subseteq A$ over $\Qbar$ with $\bu \in \Lie(H) \subseteq V_{\bv}$. Since $\dim V_{\bv} = 1$ and no elliptic subvariety has tangent line $\C\bv$, we must have $\dim H = 0$, so $\bu = \mathbf{0}$ and $S + r L = 0$.
+
+For~(iii), direct point counting at the good ordinary primes $p = 17$ and $p = 29$ yields Frobenius traces $a_{17}(E_+) = 2$, $a_{17}(E_-) = -6$ with discriminant product $\Delta_{17}^+ \Delta_{17}^- = (2^2 - 68)((-6)^2 - 68) = (-64)(-32) = 2048 = 2^{11}$ (non-square!), and $a_{29}(E_+) = 6$, $a_{29}(E_-) = -2$ with $\Delta_{29}^+ \Delta_{29}^- = (-80)(-112) = 8960 = 2^8 \cdot 5 \cdot 7$ (non-square!). If $E_+$ and $E_-$ were isogenous over $\Qbar$, their Frobenius eigenvalues $\alpha_p, \beta_p$ at a good ordinary prime $p \ge 5$ would satisfy $\alpha_p^k = \beta_p^k$ for some $k \ge 1$; since $0 < |a_p| < 2\sqrt{p}$ forbids $a_p^2/p \in \{0, 1, 2, 3, 4\}$, $\alpha_p/\bar{\alpha}_p$ is not a root of unity, forcing $\Q(\alpha_p) = \Q(\alpha_p^k) = \Q(\beta_p)$ and hence $\Delta_p^+ \Delta_p^- \in (\Z^\times)^2$ \cite{tate1966}, a contradiction. Thus $\End^0(\Jac(\Ccal_2)) = \End^0(E_+) \times \End^0(E_-)$, and~(ii) applies to every non-eigen $\bv$.
+
+For~(iv), first suppose $g = 2$ and two distinct $r_1 \neq r_2 \in \C$ give $\bu_1 = S\bv_1 + r_1 L\bv_2 \in \Lcal_A$ and $\bu_2 = S\bv_1 + r_2 L\bv_2 \in \Lcal_A$. Subtracting eliminates $S$ identically:
+\[
+\bu_1 - \bu_2 \;=\; (r_1 - r_2) L\bv_2 \;\in\; \C\bv_2 \;\subsetneq\; \Lie(A),
+\]
+while $\exp_A(\bu_1 - \bu_2) = \exp_A(\bu_1) \ominus \exp_A(\bu_2) \in A(\Qbar)$. Since $A$ is simple of dimension $2$, W\"ustholz's theorem applied to $V = \C\bv_2$ forces $\bu_1 - \bu_2 = \mathbf{0}$, contradicting $r_1 \neq r_2$ and $L \neq 0$. Sharpness $= 1$ is realized by picking any $\bu_1 = u_{1,1}\bv_1 + u_{1,2}\bv_2 \in \Lcal_A$ with $u_{1,1}, u_{1,2} \neq 0$ and setting $(S, L) = (u_{1,1}, u_{1,2})$, hitting $\exp_A(\bu_1)$ at $r = 1$. Finally, when $g \ge 3$, every point $\bz(r) = S\bv_1 + r L\bv_2$ already lies in the proper $2$-dimensional $\Qbar$-subspace $V_{12} := \spann_{\C}(\bv_1, \bv_2) \subsetneq \Lie(A)$. If $\exp_A(\bz(r)) \in A(\Qbar)$, W\"ustholz's theorem produces a connected algebraic subgroup $H \subseteq A$ with $\bz(r) \in \Lie(H) \subseteq V_{12}$. Because $A$ is simple of dimension $g \ge 3 > 2 = \dim V_{12}$, we must have $H = \{0\}$, forcing $\bz(r) = \mathbf{0}$ and hence $S = 0$ by linear independence of $\bv_1, \bv_2$, contradicting $S \neq 0$.
+\end{proof}
+
+\subsection{Certified geometrically simple genus-\texorpdfstring{$2$}{2} and Picard genus-\texorpdfstring{$3$}{3} witnesses}\label{subsec:simple-g2-g3}
+
+To certify that Rungs $1$ and $0$ of Theorem~\ref{thm:higher-genus-trichotomy}(iv) are realized by explicit curves over $\Q$, we verify geometric simplicity unconditionally via the Tate--Howe--Zhu Weil--Frobenius criterion \cite{tate1966,howe-zhu2002} \ep{CITED}: if $A/\Q$ has good reduction at a prime $p$ and its Frobenius characteristic polynomial $f_p(T) \in \Z[T]$ is irreducible over $\Q$ with no root-of-unity ratios $\alpha_i/\alpha_j \in \mu_\infty$ among distinct roots (which holds automatically whenever the reduced resultant $Q_p(X) := \Res_T(f_p(T), f_p(X T))/(X - 1)^{2g} \in \Z[X]$ factors exclusively into non-monic irreducible polynomials, so none of its roots are algebraic integers), then $f_{p^k}(T)$ is irreducible over $\Q$ for every $k \ge 1$ and $A_{\Qbar}$ is geometrically simple.
+
+\begin{theorem}[Certified geometrically simple genus-$2$ Jacobian and exact sharp $= 1$ witness; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NUMERICAL}]\label{thm:simple-g2}
+Consider the smooth hyperelliptic genus-$2$ curve
+\[
+\Ccal_2^{\mathrm{simp}} / \Q \;:\; y^2 \;=\; x(x - 1)(x - 2)(x - 3)(x - 5)
+\]
+with holomorphic differential basis $\omega_1 = \frac{dx}{y}$, $\omega_2 = \frac{x\,dx}{y}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item At the good prime $p = 11$, the Weil Frobenius polynomial of $\Jac(\Ccal_2^{\mathrm{simp}})$ is
+  \[
+  f_{11}(T) \;=\; T^4 - 4 T^3 + 6 T^2 - 44 T + 121 \;\in\; \Z[T],
+  \]
+  which is irreducible over $\Q$, and $Q_{11}(X) = \Res_T(f_{11}(T), f_{11}(XT))/(X - 1)^4$ factors in $\Z[X]$ strictly into non-monic irreducible factors with leading coefficients $121$ and $11$. Hence $\Jac(\Ccal_2^{\mathrm{simp}})$ is unconditionally geometrically simple over $\Qbar$.
+  \item Integrating over canonical $A$-cycles $[0, 1], [2, 3]$ and dual $B$-cycles $[1, 2], [3, 5]$ at $135$-dps precision certifies the Riemann period matrix $\Omega_2 \in \Hbb_2$ with symmetry error $0.00 \times 10^0$ and $\im\Omega_2 \succ 0$:
+  \[
+  \Omega_2 \;=\; i\begin{pmatrix} 1.340294556280582\ldots & 0.618561007271182\ldots \\ 0.618561007271182\ldots & 1.163973079455730\ldots \end{pmatrix}.
+  \]
+  For $P_1 = (6, 6\sqrt{10}) \in \Ccal_2^{\mathrm{simp}}(\Q(\sqrt{10}))$, the Abel--Jacobi logarithm from $(5, 0)$ is $\bu(P_1) = (0.15238203279834\ldots,\, 0.8055143133194\ldots)^T \in \R_{>0}^2$. Setting $(S, L) = (u_1(P_1), u_2(P_1))$ on $\bz(r) = S\be_1 + r L\be_2$ hits $P_1$ at $r = 1$ and, by Theorem~\ref{thm:higher-genus-trichotomy}(iv), hits zero other algebraic points across all $r \in \C$ (exact sharp $= 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Certified geometrically simple Eisenstein-CM Picard genus-$3$ Jacobian and exact $= 0$ collapse; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NUMERICAL}]\label{thm:simple-picard-g3}
+Consider the smooth plane quartic Picard genus-$3$ curve
+\[
+C_{\mathrm{Pic}} / \Q \;:\; y^3 \;=\; x^4 + x + 1,
+\]
+whose discriminant $\Delta(x^4 + x + 1) = 256 - 27 = 229$ is prime.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item The holomorphic differentials $\omega_1 = \frac{dx}{y^2}$, $\omega_2 = \frac{x\,dx}{y^2}$, $\omega_3 = \frac{dx}{y}$ form a $\Q$-basis of $H^0(C_{\mathrm{Pic}}, \Omega^1)$ (vanishing orders $4, 1, 0$ at $\infty$). The order-$3$ automorphism $\sigma_\omega : (x, y) \mapsto (x, \omega y)$ induces $\Z[\omega] \hookrightarrow \End(\Jac(C_{\mathrm{Pic}}))$ acting on $\Lie(\Jac(C_{\mathrm{Pic}})) \cong \C^3$ with diagonal signature-$(2, 1)$ eigenvalues $(\omega, \omega, \omega^2)$.
+  \item At the good prime $p = 13 \equiv 1 \pmod 3$, exact point counts
+  \[
+  \bigl(\#C_{\mathrm{Pic}}(\Fbb_{13}),\; \#C_{\mathrm{Pic}}(\Fbb_{13^2}),\; \#C_{\mathrm{Pic}}(\Fbb_{13^3})\bigr) \;=\; (13, 157, 2380)
+  \]
+  yield the ordinary Weil Frobenius polynomial
+  \[
+  f_{13}(T) \;=\; T^6 - T^5 - 6 T^4 + 67 T^3 - 78 T^2 - 169 T + 2197 \;\in\; \Z[T],
+  \]
+  which is irreducible over $\Q$, and $Q_{13}(X) = \Res_T(f_{13}(T), f_{13}(XT))/(X - 1)^6$ factors in $\Z[X]$ strictly into non-monic irreducible factors with leading coefficients $2197, 13, 169$. Hence $\Jac(C_{\mathrm{Pic}})$ is unconditionally geometrically simple over $\Qbar$.
+  \item Forming the closed homology basis $\{\delta_k = (1 - \sigma_\omega)\gamma_k, \sigma_\omega\delta_k\}_{k=1}^3$ over the three branch-point segments $\gamma_k$ of $x^4 + x + 1 = 0$ and applying an explicit Darboux symplectic transformation $S \in \GL_6(\Z)$ ($S^T E S = J_6$) yields at $135$-dps precision a normalized $3 \times 3$ Riemann period matrix $\Omega_{\mathrm{Pic}} \in \Hbb_3$ with symmetry error $\|\Omega_{\mathrm{Pic}} - \Omega_{\mathrm{Pic}}^T\|_\infty = 8.68 \times 10^{-136}$, positive spectrum $\operatorname{spec}(\im\Omega_{\mathrm{Pic}}) = \{0.2421, 0.9974, 1.6898\}$, and $\Z[\omega]$-symplectic compatibility error $2.20 \times 10^{-135}$.
+  \item Consequently, by Theorem~\ref{thm:higher-genus-trichotomy}(iv), for every $2$-dimensional $\Qbar$-plane $V_{12} = \spann(\bv_1, \bv_2) \subsetneq \C^3$ and every $(S, L) \in (\C^\times)^2$, the two-direction ray $\bz(r) = S\bv_1 + r L\bv_2$ achieves \emph{exact ceiling $= 0$} ($1$ \ep{NULL}) across all $r \in \C$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Pure Eisenstein \texorpdfstring{$E_0$}{E0}, locked-ray drop \texorpdfstring{$2 \to 1$}{2 to 1}, and Bianchi covolumes}\label{subsec:eisenstein-bianchi}
+
+We now connect Rung~$1$ directly to the Eisenstein ring $\Z[\omega]$ ($\omega = e^{2\pi i/3}$), proving both the exact formal-group logarithm closed forms that drive Section~\ref{sec:rungs67}'s $p \mid A_E$ regime and the complex locked-ray drop $2 \to 1$ on $E_0(\C)$.
+
+\begin{theorem}[Exact Eisenstein $E_0$ and Gaussian $E_i$ formal logarithms; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:eisenstein-gaussian-log}
+Let $z = -x/y$ and $w = -1/y$ be the standard formal-group coordinates of a short Weierstrass curve $y^2 = x^3 + A_E x + B_E$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Pure Eisenstein $E_0 : y^2 = x^3 + B_E$ ($A_E = 0$, $j = 0$, $\End(E_0) = \Z[\omega]$):} The invariant differential and formal logarithm satisfy $c_n = 0$ identically for all $n \not\equiv 1 \pmod 6$, and
+  \begin{align}
+  w(z) &\;=\; \sum_{k=0}^\infty \frac{\binom{3k}{k}}{2k+1}\,B_E^k\, z^{6k+3}, \qquad
+  \omega_{E_0} \;=\; \frac{dz}{1 - 3 B_E w(z)^2}, \nonumber\\
+  \log_{\Ehat_0}(z) &\;=\; \sum_{k=0}^\infty \frac{\binom{3k}{k}}{6k+1}\,B_E^k\, z^{6k+1}. \label{eq:e0-closed-form}
+  \end{align}
+  In particular, $c_1 = 1$, $c_7 = 3 B_E$, $c_{13} = 15 B_E^2$, $c_{19} = 84 B_E^3$, $c_{25} = 495 B_E^4$, making $E_0$ the universal geometric generator of the $p \mid A_E$ Strassmann regime ($\le 7$) across every prime $p \ge 5$ with $p \nmid B_E$.
+  \item \emph{Pure Gaussian $E_i : y^2 = x^3 + A_E x$ ($B_E = 0$, $j = 1728$, $\End(E_i) = \Z[i]$):} Here $c_n = 0$ identically for all $n \not\equiv 1 \pmod 4$, and
+  \begin{align}
+  w(z) &\;=\; \sum_{k=0}^\infty \frac{\binom{2k}{k}}{k+1}\,A_E^k\, z^{4k+3}, \qquad
+  \omega_{E_i} \;=\; \frac{dz}{1 - 2 A_E z w(z)}, \nonumber\\
+  \log_{\Ehat_i}(z) &\;=\; \sum_{k=0}^\infty \frac{\binom{2k}{k}}{4k+1}\,A_E^k\, z^{4k+1}, \label{eq:ei-closed-form}
+  \end{align}
+  locking $E_i$ strictly at $N_{\mathrm{Str}} \le 5$ for every good prime $p \ge 5$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $E_0$, the order-$6$ automorphism $\alpha_6(x, y) = (\omega x, -y)$ acts by $(z, w) \mapsto (-\omega z, -w)$ and satisfies $\alpha_6^*(\omega_{E_0}) = -\omega\,\omega_{E_0}$. Comparing pullbacks,
+\[
+\alpha_6^*\!\left(\sum_{n=1}^\infty c_n z^{n-1}\,dz\right) \;=\; \sum_{n=1}^\infty c_n (-\omega)^n z^{n-1}\,dz \;=\; -\omega\sum_{n=1}^\infty c_n z^{n-1}\,dz,
+\]
+gives $c_n((-\omega)^{n-1} - 1) = 0$; since $-\omega = e^{-i\pi/3}$ is a primitive $6$th root of unity, $c_n = 0$ for all $n \not\equiv 1 \pmod 6$. Differentiating $w = z^3 + B_E w^3$ gives $dw = \frac{3z^2}{1 - 3B_E w^2}\,dz$, whence
+\begin{align*}
+\omega_{E_0} \;=\; \frac{z\,dw - w\,dz}{2w}
+&\;=\; \frac{3z^3 - w + 3B_E w^3}{2w(1 - 3B_E w^2)}\,dz \\
+&\;=\; \frac{2w}{2w(1 - 3B_E w^2)}\,dz \;=\; \frac{dz}{1 - 3B_E w(z)^2}.
+\end{align*}
+Setting $u := w/z^3$ and $t := B_E z^6$ yields the Fuss--Catalan equation $u = 1 + t u^3$. By Lagrange--B\"urmann inversion \cite{lagrange1770}, $u(t) = \sum_{k=0}^\infty \frac{1}{2k+1}\binom{3k}{k} t^k$ and $(1 - 3 t u^2)^{-1} = \sum_{k=0}^\infty \binom{3k}{k} t^k$; termwise integration proves \eqref{eq:e0-closed-form}. For $E_i$, $\alpha_4(x, y) = (-x, i y)$ kills $n \not\equiv 1 \pmod 4$, and Lagrange--B\"urmann inversion on $u = 1 + (A_E z^4)u^2$ proves \eqref{eq:ei-closed-form}.
+\end{proof}
+
+\begin{theorem}[Complex Eisenstein-locked ray and Strip-1 drop $2 \to 1$; \ep{PROVED (unconditional)} + \ep{CITED} \cite{masser1975,wustholz1989} + \ep{NULL} + \ep{NUMERICAL}]\label{thm:eisenstein-locked-drop}
+Let $E_0/\Qbar : y^2 = x^3 + B_E$ with $K = \Q(\omega) = \Q(\sqrt{-3})$ and algebraic-logarithm lattice $\Lcal_{E_0} = \exp_{E_0}^{-1}(E_0(\Qbar)) \subset \C$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Locked linear ray $S_E = \omega L_E$:} For any $L_E \in \C \setminus (K \cdot \Lcal_{E_0})$, no rational $r \in \Q$ satisfies $\exp_{E_0}((\omega + r)L_E) \in E_0(\Qbar)$, and at most one real algebraic rank $r \in \R \cap \Qbar$ can hit $E_0(\Qbar)$:
+  \begin{equation}\label{eq:e0-locked-ray-1}
+  \max_{L_E \notin K\cdot\Lcal_{E_0}} \Bigl|\bigl\{r \in \R \cap \Qbar : \exp_{E_0}((\omega + r)L_E) \in E_0(\Qbar)\bigr\}\Bigr| \;=\; 1.
+  \end{equation}
+  Sharpness $= 1$ is certified at $125$-dps on $E_0 : y^2 = x^3 + 1$ with $P_1 = (2, 3)$ ($v_1 = \omega_1/3 = 0.70109105266\ldots$), $r_1 = \sqrt{2}$, $L_E = v_1/(\omega + \sqrt{2})$ ($|\wp(z(\sqrt{2})) - 2| = 6.95 \times 10^{-136}$). By contrast \ep{NULL}, over complex algebraic ranks $r \in \Qbar \setminus \R$, $r_2 = \lambda r_1 + (\lambda - 1)\omega$ ($\lambda \in K^\times$) yields infinitely many hits.
+  \item \emph{Locked elliptic Strip-1 curve $S = \omega Z$:} For any $Z \in \C$, the equation $y - u\zeta(y) = (\omega - u)Z$ admits at most one hit with $u \in \R \cap \Qbar^\times$ and $y \in (0, 2\omega_1) \cap \Lcal_{E_0}$ ($2$ \ep{NULL}; exact sharp $= 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), if $r \in \Q$ hit $v \in \Lcal_{E_0}$ then $L_E = (\omega + r)^{-1}v \in K\cdot\Lcal_{E_0}$, contradiction. If two distinct $r_1, r_2 \in (\R \cap \Qbar) \setminus \Q$ hit $v_1, v_2 \in \Lcal_{E_0} \setminus \{0\}$, then $(\omega + r_2)v_1 - (\omega + r_1)v_2 = 0$. By Masser--W\"ustholz CM elliptic linear forms \cite{masser1975,wustholz1989}, $\frac{\omega + r_2}{\omega + r_1} = \lambda = a + b\omega \in K^\times$ ($a, b \in \Q$). Taking the imaginary part of $r_2 = \lambda r_1 + (\lambda - 1)\omega$ (dividing by $\sqrt{3}/2$) yields $b(r_1 - 1) + (a - 1) = 0$. Since $r_1 \notin \Q$, this forces $b = 0$ and $a = 1$, i.e.\ $r_2 = r_1$, contradiction.
+
+For~(ii), eliminating $Z$ from two hits $(u_1, y_1), (u_2, y_2)$ gives $(\omega - u_2)(y_1 - u_1\zeta(y_1)) - (\omega - u_1)(y_2 - u_2\zeta(y_2)) = 0$. Expanding $y_j$ in a maximal $\End(E_0)$-independent basis modulo $\Q\omega_1$ and applying W\"ustholz \cite{wustholz1989} forces both $(\omega - u_2)r_{1, m} - (\omega - u_1)r_{2, m} = 0$ and $(\omega - u_2)u_1 r_{1, m} - (\omega - u_1)u_2 r_{2, m} = 0$ for every coordinate $m$. The $2 \times 2$ determinant is $(\omega - u_1)(\omega - u_2)(u_1 - u_2) \neq 0$ (as $u_1, u_2 \in \R$ are distinct and $\im\omega \neq 0$), forcing $y_1 = y_2 = 0$, contradiction.
+\end{proof}
+
+As a geometric counterpart to Eisenstein $\Z[\omega]$ arithmetic, we record the native Bianchi hyperbolic $3$-orbifold $\Hbb^3/\PSL_2(\Z[\omega])$ and its exact Humbert--Clausen covolume alongside Gaussian $\Z[i]$.
+
+\begin{theorem}[Native Eisenstein Bianchi lattice {$\PSL_2(\Z[\omega])$} and Humbert--Clausen covolumes; \ep{PROVED (unconditional)} + \ep{CITED} \cite{humbert1919,meyerhoff1985,maclachlan-reid2003} + \ep{NULL} + \ep{NUMERICAL}]\label{thm:bianchi-volumes}
+Let $\zeta_6 := -\omega^2 = e^{i\pi/3}$, let $G := L(2, \chi_{-4}) = \Cl_2(\frac{\pi}{2})$ be Catalan's constant, and let $\Cl_2(\theta) := \sum_{k=1}^\infty \frac{\sin(k\theta)}{k^2}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item The unitary basepoint stabilizer $\SU(2) \cap \SL_2(\Z[\omega])$ has exact order $12$ and is isomorphic to the dicyclic group $\Dic_3 = \langle A_6, B_4 \rangle$ ($A_6 = \operatorname{diag}(-\omega^2, -\omega)$, $A_6^3 = -I_2$; $B_4 = \left(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\right)$), descending to $D_3 \cong S_3$ (order $6$) in $\PSL_2(\Z[\omega])$. The all-integer $\frac{2\pi}{3}$ fermionic spinor $\frac{1}{2}\left(\begin{smallmatrix} 1+i & 1+i \\ -1+i & 1-i \end{smallmatrix}\right)$ is explicitly $\SU(2)$-conjugate to $A_6 \in \SL_2(\Z[\omega])$, whereas the $\frac{\pi}{3}$ spinor $\frac{1}{2\sqrt{3}}\left(\begin{smallmatrix} 3-i & -1+i \\ 1+i & 3+i \end{smallmatrix}\right)$ has trace $\sqrt{3} \notin \Z[\omega]$ \ep{NULL} and lifts instead to $i^{-1} N_6$ ($N_6 = \operatorname{diag}(\omega, -\omega^2) \in \GL_2(\Z[\omega])$, $\det = -1$) in the index-$2$ normalizer $\PGL_2(\Z[\omega])$ (basepoint stabilizer $D_6$, order $12$). Moreover, $\Z[\omega]$'s hexagonal covering radius $1/\sqrt{3} < 1$ forces every positive-definite unimodular Hermitian $H \in \SL_2(\Z[\omega])$ into the basepoint orbit $\PSL_2(\Z[\omega]) \cdot I_2$ ($235/235$ integral lifts certified for $\gamma \le 12$).
+  \item By Humbert's covolume formula $\Vol(\Hbb^3/\PSL_2(\Ocal_K)) = \frac{|D|^{3/2}}{4\pi^2}\zeta_K(2)$ with $\zeta_K(2) = \frac{\pi^2}{6} L(2, \chi_D)$, the Gaussian ($D = -4$) and Eisenstein ($D = -3$) Bianchi covolumes satisfy (certified simultaneously with direct Ford $2$D integrals and $\Li_2(e^{i\theta}) = \pi^2 B_2(\frac{\theta}{2\pi}) + i\Cl_2(\theta)$ to $140$ dps, max error $2.62 \times 10^{-141}$):
+  \begin{align}
+  \Vol\bigl(\Hbb^3/\PSL_2(\Z[i])\bigr) &\;=\; \frac{1}{3}\,G \;=\; \frac{1}{3}\Cl_2\!\left(\frac{\pi}{2}\right) \;=\; \int_0^{1/2}\!\!\int_0^{1/2} \frac{dx\,dy}{1 - x^2 - y^2}, \label{eq:vol-zi}\\
+  \Vol\bigl(\Hbb^3/\PSL_2(\Z[\omega])\bigr) &\;=\; \frac{\sqrt{3}}{8}\,L(2, \chi_{-3}) \;=\; \frac{1}{6}\Cl_2\!\left(\frac{\pi}{3}\right) \;=\; \frac{1}{4}\Cl_2\!\left(\frac{2\pi}{3}\right) \nonumber\\
+  &\;=\; 2\int_0^{1/2}\!\!\int_0^{x/\sqrt{3}} \frac{dy\,dx}{1 - x^2 - y^2}, \label{eq:vol-zomega}
+  \end{align}
+  and $\Vol(\Hbb^3/\PGL_2(\Z[\omega])) = \frac{1}{12}\Cl_2(\frac{\pi}{3})$ attains Meyerhoff's minimum volume among all non-compact orientable hyperbolic $3$-orbifolds \cite{meyerhoff1985}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) is direct matrix algebra in $\SU(2)$ and $\SL_2(\Z[\omega])$: since $|a|^2 + |b|^2 = 1$ for $a, b \in \Z[\omega]$ forces one entry to be $0$ and the other in $\mu_6$, $|\SU(2) \cap \SL_2(\Z[\omega])| = 12$; Hermite reduction on $H = \left(\begin{smallmatrix} a & b \\ \bar{b} & c \end{smallmatrix}\right)$ yields $|b|^2 \le \frac{1}{3}a^2 \implies 1 = ac - |b|^2 \ge \frac{2}{3}a^2 \implies a = 1$. For~(ii), $\frac{4^{3/2}}{4\pi^2}\frac{\pi^2}{6}G = \frac{1}{3}G$ and $\frac{3\sqrt{3}}{4\pi^2}\frac{\pi^2}{6}L(2,\chi_{-3}) = \frac{\sqrt{3}}{8}L(2,\chi_{-3})$; $\sin(\frac{2\pi k}{3}) = \frac{\sqrt{3}}{2}\chi_{-3}(k)$ gives $\Cl_2(\frac{2\pi}{3}) = \frac{\sqrt{3}}{2}L(2,\chi_{-3})$, and Clausen's duplication law $\Cl_2(2\theta) = 2\Cl_2(\theta) - 2\Cl_2(\pi - \theta)$ at $\theta = \frac{\pi}{3}$ yields $\Cl_2(\frac{\pi}{3}) = \frac{3}{2}\Cl_2(\frac{2\pi}{3})$. Integrating $\int_{\sqrt{1-|z|^2}}^\infty t^{-3}\,dt = \frac{1}{2(1-|z|^2)}$ over $\frac{1}{2}$ of the Gaussian Ford square and $\frac{1}{3}$ of the Eisenstein Voronoi hexagon (quotienting by the order-$2$ and order-$3$ cusp stabilizers) gives the exact $2$D integrals in \eqref{eq:vol-zi}--\eqref{eq:vol-zomega}.
+\end{proof}
+
+\subsection{Rung \texorpdfstring{$2$}{2}: Archimedean \texorpdfstring{$\Gbb_m(\C)$}{Gm(C)} strict curvature and elliptic \texorpdfstring{$E_\tau(\C)$}{Etau(C)}}\label{subsec:rung2}
+
+We now complete Rung~$2$ by proving both the exact Strip-1 curvature ceiling in $\Gbb_m(\C)$ and the global ceiling $= 2$ on Archimedean elliptic curves $E_\tau(\C)$.
+
+\begin{lemma}[Universal Strip-1 strict curvature lemma; \ep{PROVED (unconditional)}]\label{lem:strip1-curvature}
+For every $S \in \R$ and $P > 0$ with $S \neq P$, the unique positive solution $y(u)$ of $y + u\ln y = S + u\ln P$ on $u \in (0, \infty)$ is real-analytic, strictly monotone, and satisfies
+\begin{equation}\label{eq:strip1-ypp}
+y'(u) \;=\; \frac{y(\ln P - \ln y)}{y + u} \;=\; \frac{y(y - S)}{u(y + u)}, \qquad
+y''(u) \;=\; -\frac{y\,(y - S)\,(y + S + 2u)}{u\,(u + y)^3}.
+\end{equation}
+Consequently:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item If $S \ge 0$, then $y''(u)$ never vanishes on $(0, \infty)$ (strictly concave when $0 \le S < P$; strictly convex when $S > P > 0$).
+  \item If $S < 0 < P$, then $y(u) + S + 2u$ increases strictly from $S < 0$ to $+\infty$ (derivative $y' + 2 > 2$), so $y(u)$ has a unique inflection point $u_{\mathrm{infl}} \in (0, \infty)$ solving $y(u_{\mathrm{infl}}) + 2 u_{\mathrm{infl}} = |S|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Differentiating $y + u\ln y = S + u\ln P$ gives $(1 + u/y)y' = L := \ln(P/y) = (y - S)/u$, so $y' = y L/(u + y)$. Differentiating again with $L' = -y'/y = -L/(u + y)$ yields
+\begin{align*}
+y'' &\;=\; \frac{(y' L + y L')(u + y) - y L(1 + y')}{(u + y)^2} \\
+&\;=\; -\frac{y L\bigl(2y + 2u - u L\bigr)}{(u + y)^3} \;=\; -\frac{y(y - S)(y + S + 2u)}{u(u + y)^3},
+\end{align*}
+since $u L = y - S$. Because $y > 0$ and $u > 0$, parts~(i) and~(ii) follow directly from the signs of $y - S$ and $y + S + 2u$.
+\end{proof}
+
+\begin{theorem}[Archimedean $\Gbb_m(\C)$ algebraic-hit ceiling: exact $= 2$ on $\R_{>0}^2$ and exact $= 3$ on $\R_{<0}^2$; \ep{PROVED (unconditional)} + \ep{CITED} \cite{lindemann1882,baker1966} + \ep{NULL}]\label{thm:arch-strip1}
+Let $(S, P) \in \R \times \R_{>0}$ with $S \neq P$, and let $\overline{N}_{\mathrm{int}}^{(1)}(S, P)$ count algebraic hits $(u, y) \in \Qbar_{>0}^2$ solving $y + u\ln y = S + u\ln P$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Nonnegative sum ($S \ge 0$, covering all $(a, b) \in \R_{>0}^2 \setminus \Lcal_1$):} $\overline{N}_{\mathrm{int}}^{(1)}(S, P) \le 2$ unconditionally ($3$ \ep{NULL}), stratified sharply as $0$ when $S, P \in \Qbar$, $\le 1$ (sharp) when exactly one of $S, P$ is algebraic (and also $\le 1$ when $\ln P \in \Qbar_{>0}, S \ge 1$, e.g.\ $(e, e)$), and $= 2$ (sharp, witnessed by $u = (1, \frac{1}{2}), y = (5, 6)$) when $S, P \notin \Qbar$.
+  \item \emph{Signed-real negative sum ($S < 0 < P$, e.g.\ $(a, b) \in \R_{<0}^2$):} $\overline{N}_{\mathrm{int}}^{(1)}(S, P) \le 3$ unconditionally ($4$ \ep{NULL}), sharply attained by $(u_1, y_1) = (6, 1)$, $(u_2, y_2) = (8, 2)$, $(u_3, y_3) = (12, 4)$ ($S = -2 - 24\ln 2$, $P = 16 e^{1/2}$, $S^2 - 4P > 0$, $u_{\mathrm{infl}} \in (8, 12)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If $S, P \in \Qbar$, then $e^{(y-S)/u} = P/y \in \Qbar^\times$ with $(y-S)/u \in \Qbar^\times$, contradicting Hermite--Lindemann \cite{lindemann1882}. If $S \in \Qbar, P \notin \Qbar$ and two hits exist, $\frac{y_1 - S}{u_1} - \frac{y_2 - S}{u_2} = \ln(y_2/y_1)$ contradicts Hermite--Lindemann; if $S \notin \Qbar, P \in \Qbar$, $(y_1 - y_2) + u_1\ln(y_1/P) - u_2\ln(y_2/P) = 0$ contradicts Baker \cite{baker1966}. For general $S, P \notin \Qbar$, Lemma~\ref{lem:double-collinearity}(i) forces any $N \ge 3$ algebraic hits $(u_j, y_j)$ to lie on a single line $L(u) = A + B u$. Applying Rolle's theorem twice to $y(u) - L(u)$ produces at least $N - 2$ distinct zeros of $y''$ in $(u_1, u_N) \subset (0, \infty)$. By Lemma~\ref{lem:strip1-curvature}, $y''$ has $0$ zeros when $S \ge 0$ (forcing $N \le 2$) and at most $1$ zero when $S < 0$ (forcing $N \le 3$). Direct substitution confirms the witnesses $(u, y) = (1, 5), (\frac{1}{2}, 6)$ and $(6, 1), (8, 2), (12, 4)$.
+\end{proof}
+
+\begin{theorem}[Global Archimedean elliptic ceiling $= 2$ on $E_\tau(\C)$; \ep{PROVED (unconditional)} + \ep{CITED} \cite{wustholz1989} + \ep{NULL}]\label{thm:arch-elliptic-2}
+Let $E/\Qbar$ be any complex elliptic curve (CM or non-CM) with Weierstrass lattice $\Lambda_E$ and real half-period $\omega_1$. For every transcendental pair $(S, Z) \in \C^2$, the elliptic Strip-1 equation $y - u\zeta(y) = S - u Z$ admits at most $2$ non-degenerate algebraic hits $(u_j, y_j) \in \Qbar^\times \times (\Lcal_E \cap (0, 2\omega_1))$ across all $u_j \in \Qbar^\times$ ($3$ \ep{NULL}; sharp $= 2$ on $E_i : Y^2 = 4X^3 - 4X$ via $y = (\omega_1/2, \omega_1)$, $u = (1, 1/5)$).
+\end{theorem}
+
+\begin{proof}
+Suppose $N = 3$ distinct algebraic hits $(u_j, y_j)$ exist. Eliminating $(S, Z)$ yields $\sum_{j=1}^3 c_j y_j - \sum_{j=1}^3 c_j u_j \zeta(y_j) = 0$ with $c_1 = u_3 - u_2$, $c_2 = -(u_3 - u_1)$, $c_3 = u_2 - u_1 \in \Qbar^\times$. Expanding $y_1, y_2, y_3$ in a maximal $\End(E)$-independent basis $\{v_1, \dots, v_d\}$ modulo $\Q\omega_1$ and applying W\"ustholz's theorem \cite{wustholz1989} (which guarantees linear independence over $\Qbar$ of $\{1, \omega_1, \eta_1, v_1, \dots, v_d, \zeta(v_1), \dots, \zeta(v_d)\}$ modulo $\End(E)$-relations) forces simultaneously
+\[
+\sum_{j=1}^3 c_j y_j \;=\; 0 \qquad\text{and}\qquad \sum_{j=1}^3 c_j u_j y_j \;=\; 0
+\]
+because the elliptic coordinate $y$ is \emph{linear} in the group law ($y([m]P) = m y(P)$) simultaneously with $\zeta([m]P) = m\zeta(P) + \text{alg}$. Eliminating $y_3$ gives $c_1(u_3 - u_1)y_1 + c_2(u_3 - u_2)y_2 = (u_3 - u_2)(u_3 - u_1)(y_1 - y_2) = 0$, forcing $y_1 = y_2 = y_3$ (degenerate!), contradiction.
+\end{proof}
