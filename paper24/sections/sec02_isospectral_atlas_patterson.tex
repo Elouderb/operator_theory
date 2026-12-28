@@ -1,0 +1,228 @@
+% ==============================================================================
+% Section 2: Isospectral Norm-7 Atlas, Observation Algebra, & Patterson Twins
+% ==============================================================================
+
+\section{Isospectral Norm-\texorpdfstring{$7$}{7} Perturbation Atlas, Observation--Evolution Algebra, and Non-Congruent Patterson Tiling Twins}\label{sec:atlas}
+
+In this section we map the full geometric zoo hidden behind Wall~1 at $\beta = 3 + \omega$, prove that the Koopman--rotation--resolution operator algebra on $L^2(\Sigma_\beta)$ resolves all six angular sectors yet remains digit-blind, and then pierce Wall~1 with modulus-only diffraction---only to uncover Wall~2 via an explicit pair of non-congruent Patterson homometric tiling twins.
+
+\subsection{Exact Markov \texorpdfstring{$0$}{0}-reachability tiling criterion and prime-norm law}\label{subsec:markov-tiling}
+
+Let $\beta \in E$ be expanding ($N(\beta) > 1$) and let $D' \subset E$ be any complete residue system (CRS) modulo $\beta E$, with compact self-affine attractor
+\[
+F' \;:=\; \left\{\sum_{j=1}^{\infty} d_j \beta^{-j} \;:\; d_j \in D'\right\} \;\subset\; \C
+\]
+and normalized self-similar probability measure $\mu_{F'}$ characterized by $\mu_{F'} = \frac{1}{N(\beta)}\sum_{d \in D'} (\beta^{-1}(\cdot + d))_* \mu_{F'}$. Define the diameter bound $R_{\diam} := \frac{\diam(D')}{|\beta| - 1}$ and the finite lattice ball $V_0 := \{v \in E : |v| \le R_{\diam}\}$.
+
+\begin{theorem}[Exact Markov $0$-reachability tiling criterion and prime-norm multiplicity law; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{PROVED (computer-assisted)}]\label{thm:markov-tiling}
+Define the $N(\beta)$-regular directed graph $G_{\mathrm{inv}}$ on $V_0$ by placing, for each $v \in V_0$ and each $d \in D'$, a directed edge $v \to \beta^{-1}(v + e - d)$ where $e \in D'$ is the unique digit satisfying $e \equiv d - v \pmod{\beta E}$. Let $\Ncal \subseteq V_0 \setminus \{0\}$ denote the Bandt--Wang neighbor set (vertices supporting infinite forward paths in $V_0 \setminus \{0\}$ under $v \mapsto \beta v + e - d$) and let $M_{\Ncal}$ be the nonnegative integer adjacency matrix of the forward Bandt--Wang graph on $\Ncal$ (the transpose restriction of $G_{\mathrm{inv}}$ to $\Ncal$). The following hold.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Closure and integer tiling multiplicity:} The ball $V_0$ is invariant under $G_{\mathrm{inv}}$, $0 \in V_0$ is an absorbing state (all $N(\beta)$ outgoing edges map $0 \to 0$), and there exists a positive integer $m(F') \in \Z_{\ge 1}$ such that $\sum_{v \in E} \One_{F'}(x + v) = m(F')$ for Lebesgue-a.e.\ $x \in \C$, whence $\Leb_2(F') = m(F')\frac{\sqrt{3}}{2}$.
+  \item \emph{Exact spectral and Markov equivalence for multiplicity-$1$ tiling:} The four conditions below are unconditionally equivalent:
+  \begin{align}\label{eq:markov-equiv}
+  m(F') = 1 \;&\Longleftrightarrow\; \rho(M_{\Ncal}) < N(\beta) \;\Longleftrightarrow\; 0 \text{ is reachable from every } v \in V_0 \text{ in } G_{\mathrm{inv}} \nonumber \\
+  &\Longleftrightarrow\; G_{\mathrm{inv}} \text{ has no closed class } C \subseteq V_0 \setminus \{0\}.
+  \end{align}
+  When $m(F') = 1$, the exact boundary Hausdorff dimension is $\dimH(\partial F') = \frac{2\ln\rho(M_{\Ncal})}{\ln N(\beta)}$ \cite{bandt-wang2001}; when $m(F') > 1$, $\rho(M_{\Ncal}) = N(\beta)$ identically.
+  \item \emph{Prime-norm multiplicity formula for $\beta = 3 + \omega$:} Because $N(\beta) = 7$ is prime and $\Z[\beta] = E$, every $B$-invariant sublattice $\Z[B, D'] := \spann_\Z\{B^j(d - d_0) : j \ge 0, d \in D'\}$ is a principal ideal $g E$ with $g := \gcd_{d \in D'}(d - d_0)$. By Lagarias--Wang \cite{lagarias-wang1996,lagarias-wang1997} and Kenyon \cite{kenyon1992}, $F'$ tiles $\C$ by $\Z[B, D'] = g E$ with multiplicity $1$, so its exact $E$-tiling multiplicity is
+  \begin{align}\label{eq:prime-norm-mult}
+  m(F') &= \bigl[E : \Z[B, D']\bigr] = N\!\bigl(\gcd_{d \in D'}(d - d_0)\bigr), \nonumber \\
+  m(F') = 1 &\Longleftrightarrow \gcd_{d \in D'}(d - d_0) \in E^\times.
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If $|v| \le R_{\diam}$, then $|\beta^{-1}(v + e - d)| \le |\beta|^{-1}(R_{\diam} + \diam(D')) = R_{\diam}$, so $G_{\mathrm{inv}}$ maps $V_0 \to V_0$. At $v = 0$, $e \equiv d \pmod{\beta E}$ forces $e = d$, so all $N(\beta)$ edges loop $0 \to 0$. To prove $\Leb_2(F') > 0$ and integer multiplicity, identify $\C$ with $\R^2$ via the basis $(1, \omega)$ and let $m_{D'}(\xi) := N(\beta)^{-1}\sum_{d \in D'} e^{-2\pi i \langle d, \xi \rangle}$. For every nonzero dual lattice point $\xi \in \Z^2 \setminus \{0\}$, write $\xi = (B^\top)^k \eta$ with $k \ge 0$ maximal so that $\eta \in \Z^2 \setminus B^\top \Z^2$; then $(B^\top)^{-(k+1)}\xi = (B^\top)^{-1}\eta \notin \Z^2$, and since $D'$ is a CRS mod $B\Z^2$, $m_{D'}((B^\top)^{-(k+1)}\xi) = 0$. Therefore $\widehat{\mu_{F'}}(\xi) = \prod_{j=1}^\infty m_{D'}((B^\top)^{-j}\xi) = 0$ for all $\xi \in \Z^2 \setminus \{0\}$. By Fourier uniqueness on $\C/E$, the periodized measure $\sum_{v \in E}\mu_{F'}(\cdot + v)$ equals normalized Haar measure $\frac{2}{\sqrt{3}}\Leb_2$, forcing $\mu_{F'} \ll \Leb_2$ and $\Leb_2(F') \ge \sqrt{3}/2 > 0$. Since $\Leb_2(\beta F') = N(\beta)\Leb_2(F') = \sum_{d \in D'}\Leb_2(F' + d)$, pairwise overlaps $(F' + d) \cap (F' + e)$ ($d \neq e$) are null. Hence $f(x) := \sum_{v \in E}\One_{F'}(x + v) \in L^1(\C/E)$ satisfies $f(\beta x) = f(x)$ a.e.; ergodicity of multiplication by $\beta$ on the torus $\C/E$ forces $f(x) = m(F') \in \Z_{\ge 1}$ a.e.
+
+(ii) Set $A_v := \Leb_2(F' \cap (F' + v))$ for $v \in V_0$. Null-overlap self-similarity gives $N(\beta) A_v = \sum_{d, e \in D'} A_{\beta v + e - d}$. Since $D'$ is a CRS mod $\beta E$, $\beta v + e - d = 0$ is impossible for $v \neq 0$, so the vector $\ba = (A_v)_{v \in \Ncal}$ satisfies $M_{\Ncal}\ba = N(\beta)\ba$. Furthermore, for fixed $v$ and fixed $(d_1, \dots, d_n) \in (D')^n$, the map $(e_1, \dots, e_n) \mapsto \sum_{j=1}^n e_j \beta^{n-j}$ is injective, so at most $|V_0|$ paths remain in $V_0$, giving $\sum_w (M_{\Ncal}^n)_{v,w} \le |V_0| N(\beta)^n$ and thus $\rho(M_{\Ncal}) \le N(\beta)$ unconditionally.
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{$0$-reachability $\implies \rho(M_{\Ncal}) < N(\beta)$:} Let $P := N(\beta)^{-1} A(G_{\mathrm{inv}})$ be the transition matrix of the finite Markov chain on $V_0$. Since $0$ is absorbing and reachable from every $v \in V_0$, every transient state in $V_0 \setminus \{0\}$ absorbs with probability $1$, so $(P|_{V_0 \setminus \{0\}})^k \to 0$ and $\rho(M_{\Ncal}) \le N(\beta)\rho(P|_{V_0 \setminus \{0\}}) < N(\beta)$.
+  \item \emph{$\rho(M_{\Ncal}) < N(\beta) \implies m(F') = 1$:} The eigenrelation $M_{\Ncal}\ba = N(\beta)\ba$ with $\rho(M_{\Ncal}) < N(\beta)$ forces $\ba = \mathbf{0}$, so $A_v = 0$ for all $v \neq 0$, hence $m(F') = 1$.
+  \item \emph{$m(F') = 1 \implies 0$-reachability:} Contrapositively, suppose a closed communicating class $C \subseteq V_0 \setminus \{0\}$ of $G_{\mathrm{inv}}$ exists. Fix $w_0 \in C$ and any $x = \sum_{j=1}^\infty d_j \beta^{-j} \in F'$. For each $n \ge 1$, step $n$ times inside $C$ using $d_n, d_{n-1}, \dots, d_1$ in reverse: $w_k := \beta^{-1}(w_{k-1} + e_{n+1-k} - d_{n+1-k}) \in C$. Telescoping gives $\sum_{j=1}^n d_j \beta^{-j} + w_n = \sum_{j=1}^n e_j \beta^{-j} + \beta^{-n} w_0$. By finiteness of $C$ and compactness of $F'$, passing to a subsequence yields $c \in C$ and $y \in F'$ with $x + c = y \in F'$. Since $x \in F'$ was arbitrary, $F' \subseteq \bigcup_{c \in C}(F' - c)$, whence $0 < \Leb_2(F') \le \sum_{c \in C} A_{-c}$. Thus $A_{-c} > 0$ for some $c \in C \subset E \setminus \{0\}$, forcing $m(F') \ge 2$.
+\end{itemize}
+The boundary dimension formula $\dimH(\partial F') = 2\ln\rho(M_{\Ncal})/\ln N(\beta)$ when $m(F') = 1$ is Bandt--Wang \cite{bandt-wang2001}, since $\beta$ is a similarity of scaling factor $\sqrt{N(\beta)}$.
+
+(iii) By Lagarias--Wang \cite{lagarias-wang1996,lagarias-wang1997} (building on Kenyon \cite{kenyon1992}), whenever $|\det B| = p$ is prime, any CRS self-affine tile $F'$ tiles $\R^2$ by its difference lattice $\Z[B, D']$ with multiplicity $1$. Since $\Z[\beta] = E$ is a PID, $\Z[B, D'] = g E$ with $g = \gcd_{d \in D'}(d - d_0)$, giving $m(F') = [E : g E] = N(g)$.
+\end{proof}
+
+\begin{remark}[Decidability of global lattice termination]\label{rem:termination-decidable}
+For any CRS $D'$ modulo $\beta E$ with $R_{D'} := \max_{d \in D'} |d|$, every $z \in E$ with $|z| > R_{D'}/(|\beta| - 1)$ satisfies $|(z - d)/\beta| \le (|z| + R_{D'})/|\beta| < |z|$ strictly. Hence every orbit of the digit-extraction map $z \mapsto (z - d)/\beta$ enters the finite ball $B_{\mathrm{term}} := \{z \in E : |z| \le R_{D'}/(|\beta| - 1)\}$ in finitely many steps. Global finite termination on all of $E$ is therefore $100\%$ decidable by exhaustive cycle detection on $B_{\mathrm{term}}$ (provided $0 \in D'$; if $0 \notin D'$, $0$ itself never terminates).
+\end{remark}
+
+\subsection{The \texorpdfstring{$20$}{20}-entry norm-\texorpdfstring{$7$}{7} isospectral perturbation atlas}\label{subsec:atlas-20}
+
+Applying Theorem~\ref{thm:markov-tiling} and exact Faddeev--LeVerrier characteristic polynomial computation with symbolic factorization over $\Z[x]$ to twenty coset-preserving CRS perturbations of $D_0$ at $\beta = 3 + \omega$ certifies the complete structural landscape behind Wall~1.
+
+\begin{theorem}[Systematic $20$-entry atlas of norm-$7$ isospectral digit perturbations; \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:atlas-20}
+Every one of the $20$ complete residue systems $D'$ modulo $\beta E$ ($\beta = 3 + \omega$) in Table~\ref{tab:atlas-20} shares the exact base $\beta = 3 + \omega$ and identical twisted loop counts $P_{N,k}$ for all $N \ge 1$, $k \in \{0, \dots, 5\}$, yet exhibits the exact tiling multiplicity $m$, global termination status, neighbor count $\#\Ncal$, automorphism groups $\Aut_D / \Aut_{\Ncal}$, Perron eigenvalue $\rho(M_{\Ncal})$, boundary dimension $\dimH(\partial F')$, and irreducible Perron minimal polynomial listed in Table~\ref{tab:atlas-20}. In particular, four sharp phenomena occur within this single isospectral class:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Exact integer Perron boundary ladder ($\rho = 3, 4, 5$):} Three multiplicity-$1$ tilers achieve exact integer Perron roots: canonical Gosper $D_0$ ($\rho = 3$, $\#\Ncal = 6$, $\dimH = \frac{2\ln 3}{\ln 7} \approx 1.129150$, terminating), the single-digit shift $\mathrm{S1}_{u4}$ ($1 \mapsto 1 - \beta(1+\omega) = -1 - 3\omega$; $\rho = 4$, $\#\Ncal = 10$, $\dimH = \frac{4\ln 2}{\ln 7} \approx 1.424829$, terminating), and the $C_3$-symmetric shift $\mathrm{C3}_{u3}$ ($\{1, \omega, \omega^2\} \mapsto \{1, \omega, \omega^2\}(1 - \beta)$; $\rho = 5$, $\#\Ncal = 12$, $\dimH = \frac{2\ln 5}{\ln 7} \approx 1.654175$).
+  \item \emph{Golden-ratio fractal boundary:} The terminating single-digit shift $\mathrm{S1}_{u2}$ ($1 \mapsto 1 + \beta\omega$) tiles with multiplicity $1$, $\#\Ncal = 8$, and exact Perron polynomial $x^2 - 5x + 5$, giving $\rho = \frac{5+\sqrt{5}}{2} = 1 + \varphi^2$ and $\dimH(\partial F') = 1.321675\dots$
+  \item \emph{The $6$-neighbor non-Gosper twin ($\mathrm{S1}_{u3}$):} Shifting the single digit $1 \mapsto 1 - \beta = -2 - \omega$ preserves multiplicity-$1$ tiling and the exact same six hexagonal neighbors $\Ncal = \{\pm 1, \pm\omega, \pm\omega^2\}$ ($\Aut_{\Ncal} = C_6$ despite $\Aut_D = C_1$), yet breaks uniform out-degree $3$ into row sums $(4, 4, 2, 2, 4, 4)$: ordered by $[(-1,-1), (-1,0), (0,-1), (0,1), (1,0), (1,1)]$,
+  \begin{equation}\label{eq:s1u3-matrices}
+  M_{\Ncal}(D_0) = \begin{pmatrix} 2&0&1&0&0&0\\ 1&2&0&0&0&0\\ 0&0&2&0&1&0\\ 0&1&0&2&0&0\\ 0&0&0&0&2&1\\ 0&0&0&1&0&2 \end{pmatrix}, \qquad
+  M_{\Ncal}(\mathrm{S1}_{u3}) = \begin{pmatrix} 2&0&2&0&0&0\\ 1&2&0&1&0&0\\ 0&0&1&0&1&0\\ 0&1&0&1&0&0\\ 0&0&1&0&2&1\\ 0&0&0&2&0&2 \end{pmatrix},
+  \end{equation}
+  with characteristic polynomials $\chi_{D_0}(x) = (x - 3)(x - 1)(x^2 - 5x + 7)(x^2 - 3x + 3)$ and $\chi_{\mathrm{S1}_{u3}}(x) = x(x^2 - 5x + 7)(x^3 - 5x^2 + 7x - 4)$, jumping $\dimH(\partial F')$ from $1.129150\dots$ to $1.197270\dots$ ($\rho = 3.205569\dots$) while destroying global termination via the fixed point $1 = (1 - \beta) + \beta \cdot 1$.
+  \item \emph{Non-terminating tiling cycles and coset-preserving non-tilers \ep{NULL}:} Multiplicity-$1$ tilers can fail finite lattice termination via explicit periodic cycles of lengths $1$ ($\mathrm{S1}_{u1}: \{-2-\omega\}$, $\mathrm{S1}_{u3}: \{1\}$, $\mathrm{S1}_{u5}: \{2\omega\}$, $\mathrm{C3}_{u3}: \{1\}, \{\omega\}, \{-1-\omega\}$), $2$ ($\mathrm{S2}_{\mathrm{sym3}}: \{-1 \leftrightarrow 1\}$), and $3$ ($\mathrm{C3}_{u5}: \{-1-\omega \to 1 \to \omega \to -1-\omega\}$). Moreover, because $1-\beta$, $1+\beta\omega = 2\omega$, and $1-\beta\omega$ are all $\equiv 1 \pmod{\beta E}$ with norms $3, 4, 12$ respectively, multiplying $D_0$ (or $\mathrm{S1}_{u4}$) by these factors keeps every digit in its exact original coset mod $\beta E$ yet produces overlap non-tilers with $m \in \{3, 4, 12\}$ and $\rho(M_{\Ncal}) = 7$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Exact $20$-entry atlas of isospectral norm-$7$ complete residue systems for $\beta = 3 + \omega$ (all sharing identical $P_{N,k}$).}
+\label{tab:atlas-20}
+\tiny
+\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{@{}lccccrr>{\raggedright\arraybackslash}p{3.45cm}@{}}
+\toprule
+Perturbation $D'$ & $m$ & Tm. & $\#\Ncal$ & $\Aut$ & $\rho(M_{\Ncal})$ & $\dimH$ & Irreducible Min.\ Poly.\ of $\rho$ \\
+\midrule
+$D_0$ (canonical Gosper) & $1$ & Y & $6$ & $C_6/C_6$ & $3.000000$ & $1.129150$ & $x - 3$ \\
+$D_0 + 1$ (rigid shift) & $1$ & N & $6$ & $C_6/C_6$ & $3.000000$ & $1.129150$ & $x - 3$ \\
+$\mathrm{S1}_{u0}$: $1 \mapsto 1+\beta$ & $1$ & Y & $12$ & $C_1/C_2$ & $4.582200$ & $1.564491$ & $x^5-7x^4+11x^3+3x^2-11x-5$ \\
+$\mathrm{S1}_{u1}$: $1 \mapsto 1+\beta\rho$ & $1$ & N & $8$ & $C_1/C_2$ & $4.425110$ & $1.528637$ & $x^4-6x^3+6x^2+7x-12$ \\
+$\mathrm{S1}_{u2}$: $1 \mapsto 1+\beta\omega$ & $1$ & Y & $8$ & $C_1/C_2$ & $3.618034$ & $1.321675$ & $x^2 - 5x + 5$ ($\frac{5+\sqrt{5}}{2}$) \\
+$\mathrm{S1}_{u3}$: $1 \mapsto 1-\beta$ & $1$ & N & $6$ & $C_1/C_6$ & $3.205569$ & $1.197270$ & $x^3 - 5x^2 + 7x - 4$ \\
+$\mathrm{S1}_{u4}$: $1 \mapsto 1-\beta\rho$ & $1$ & Y & $10$ & $C_1/C_2$ & $4.000000$ & $1.424829$ & $x - 4$ \\
+$\mathrm{S1}_{u5}$: $1 \mapsto 1-\beta\omega$ & $1$ & N & $10$ & $C_1/C_2$ & $4.449490$ & $1.534284$ & $x^2 - 4x - 2$ ($2+\sqrt{6}$) \\
+$\mathrm{S2}_{\mathrm{sym1}}$: $\pm 1 \mapsto \pm(1-\beta)$ & $1$ & N & $8$ & $C_2/C_2$ & $3.819121$ & $1.377268$ & $x^3 - 4x^2 + 2x - 5$ \\
+$\mathrm{S2}_{\mathrm{sym2}}$: $\pm 1 \mapsto \pm(1-\beta\omega)$ & $1$ & N & $18$ & $C_2/C_2$ & $5.402058$ & $1.733667$ & $x^6-6x^5+4x^4-11x^3+26x^2+54x+28$ \\
+$\mathrm{S2}_{\mathrm{sym3}}$: $\pm 1 \mapsto \pm(1+\beta)$ & $1$ & N & $16$ & $C_2/C_2$ & $5.749690$ & $1.797766$ & $x^7-9x^6+18x^5+11x^4-47x^3+48x^2-64x+18$ \\
+$\mathrm{C3}_{u0}$: $\{1,\omega,\omega^2\}(1+\beta)$ & $1$ & Y & $48$ & $C_3/C_6$ & $6.278031$ & $1.888121$ & $x^5-10x^4+19x^3+38x^2-62x-28$ \\
+$\mathrm{C3}_{u3}$: $\{1,\omega,\omega^2\}(1-\beta)$ & $1$ & N & $12$ & $C_3/C_6$ & $5.000000$ & $1.654175$ & $x - 5$ \\
+$\mathrm{C3}_{u5}$: $\{1,\omega,\omega^2\}(1-\beta\omega)$ & $1$ & N & $42$ & $C_3/C_6$ & $6.131225$ & $1.863801$ & $x^3 - 5x^2 - 4x - 18$ \\
+$\mathrm{C6}_{m3}$: $(1-\beta)D_0$ & $3$ & N & $18$ & $C_6/C_6$ & $7.000000$ & \ep{NULL} & $x - 7$ (overlap $m=3$) \\
+$\mathrm{C6}_{m4}$: $(1+\beta\omega)D_0$ & $4$ & N & $18$ & $C_6/C_6$ & $7.000000$ & \ep{NULL} & $x - 7$ (overlap $m=4$) \\
+$\mathrm{Def}_{m3}$: $(1-\beta)\mathrm{S1}_{u4}$ & $3$ & N & $26$ & $C_1/C_2$ & $7.000000$ & \ep{NULL} & $x - 7$ (overlap $m=3$) \\
+$\mathrm{C6}_{m12}$: $(1-\beta\omega)D_0$ & $12$ & N & $60$ & $C_6/C_6$ & $7.000000$ & \ep{NULL} & $x - 7$ (overlap $m=12$) \\
+$\mathrm{SNF}_{\mathrm{lin}}$: $\{0,1,2,3,4,5,6\}$ & $1$ & N & $10$ & $C_2/C_2$ & $4.734676$ & $1.598135$ & $x^3 - 4x^2 - 2x - 7$ \\
+$\mathrm{SNF}_{\mathrm{bal}}$: $\{-3,-2,-1,0,1,2,3\}$ & $1$ & N & $10$ & $C_2/C_2$ & $4.734676$ & $1.598135$ & $x^3 - 4x^2 - 2x - 7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof and certification]
+For each of the $20$ digit sets $D'$, we verify $|D' \bmod \beta E| = 7$, compute $g = \gcd_{d \in D'}(d - d_0)$ in $E$ to obtain $m = N(g)$ via \eqref{eq:prime-norm-mult}, construct the exact finite ball $V_0$ and inverse Markov graph $G_{\mathrm{inv}}$, confirm the $0$-reachability equivalence \eqref{eq:markov-equiv} identically across all $20$ cases, prune to the exact forward Bandt--Wang neighbor graph $\Ncal$, compute the exact integer characteristic polynomial $\det(x I - M_{\Ncal})$ by Faddeev--LeVerrier, factor over $\Z[x]$ to isolate the exact irreducible minimal polynomial of the Perron eigenvalue $\rho(M_{\Ncal})$, and run exhaustive cycle detection on $B_{\mathrm{term}}$ to certify termination or exhibit explicit periodic cycles. For $\mathrm{S1}_{u3}$, direct multiplication verifies the two $6 \times 6$ matrices in \eqref{eq:s1u3-matrices} and their characteristic polynomials. For the four non-tilers, $N(1-\beta) = N(-2-\omega) = 3$, $N(1+\beta\omega) = N(2\omega) = 4$, and $N(1-\beta\omega) = N(2-2\omega) = 12$, confirming \eqref{eq:prime-norm-mult} and $\rho(M_{\Ncal}) = 7$.
+\end{proof}
+
+\subsection{Observation--evolution algebra and resolution of all six angular sectors}\label{subsec:caoa-sectors}
+
+On the solenoid Hilbert space $\Hcal := L^2(\Sigma_\beta, \mu_H)$ with orthonormal Pontryagin character basis $\{e_\xi : \xi \in \widehat{\Sigma}_\beta\}$ ($\widehat{\Sigma}_\beta = \bigcup_{j \ge 0} (B^\top)^{-j} \Z^2 \subset \Q^2$), define the unitary Koopman shift $(U f)(x) := f(T x)$ ($U e_\xi = e_{B^\top \xi}$), the $C_6$ rotational unitary $(S f)(x) := f(R x)$ ($S e_\xi = e_{R^\top \xi}$, $S^6 = I$, $U S = S U$), the Weyl modulation $(W_\xi f)(x) := e_\xi(x) f(x)$, the translation $(V_y f)(x) := f(x + y)$, the nested topological resolution projections
+\[
+E_j \;:=\; \Proj\bigl(\overline{\spann}\{e_\xi : \xi \in (B^\top)^{-j} \Z^2\}\bigr) \qquad (j \in \Z),
+\]
+the resolution-band projections $D_j := E_j - E_{j-1}$, and the six $C_6$ angular-sector projections $\Pi_m := \frac{1}{6}\sum_{k=0}^5 \rho^{-mk} S^k$ ($m \in \Z/6\Z$).
+
+\begin{theorem}[Eisenstein observation--evolution algebra, full $6$-sector non-emptiness, and \ep{NULL} digit-blindness; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:caoa-sectors}
+Let $\beta \in E$ be any expanding Eisenstein integer. Then the following hold on $\Hcal = L^2(\Sigma_\beta, \mu_H)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Exact multiresolution and angular commutation:} For all $j, k \in \Z$, $r \ge 1$, and $m, m' \in \{0, \dots, 5\}$,
+  \begin{align}\label{eq:caoa-comm}
+  E_j E_k &= E_{\min(j,k)}, \qquad U E_j U^{-1} = E_{j-1}, \nonumber \\
+  [E_j, U]U^{-1} &= D_j, \qquad [E_j, U^r]U^{-r} = \sum_{s=0}^{r-1} D_{j-s},
+  \end{align}
+  \begin{equation}\label{eq:caoa-angular}
+  [S, E_j] = 0, \quad [\Pi_m, E_j] = [\Pi_m, D_j] = 0, \quad \Pi_m \Pi_{m'} = \delta_{m,m'}\Pi_m, \quad \sum_{m=0}^5 \Pi_m = I.
+  \end{equation}
+  \item \emph{All six angular sectors $\Pi_m D_j \Hcal$ are equally infinite-dimensional:} Although the loop-count DFT $\widehat{P}_{N,m}$ vanishes identically for $m \in \{2, 3, 4\}$ (Theorem~\ref{thm:c6-c4-dft}), none of the Hilbert-space sectors $\Pi_m D_j \Hcal$ vanish. Every nonzero frequency $\xi \in (B^\top)^{-j}\Z^2 \setminus (B^\top)^{-(j-1)}\Z^2$ generates a free $C_6$-orbit $\{(R^\top)^k \xi : k = 0, \dots, 5\} \subset (B^\top)^{-j}\Z^2 \setminus (B^\top)^{-(j-1)}\Z^2$, producing six explicit pairwise orthonormal unit vectors spanning all six angular sectors:
+  \begin{equation}\label{eq:sector-basis}
+  \psi_{j,m}(\xi) \;:=\; \sqrt{6}\,\Pi_m e_\xi \;=\; \frac{1}{\sqrt{6}}\sum_{k=0}^5 \rho^{-mk} e_{(R^\top)^k \xi} \;\in\; \Pi_m D_j \Hcal.
+  \end{equation}
+  Moreover, on the finite periodic models $\ell^2(C_{N,0})$, the exact sector dimensions obey the character trace law
+  \begin{equation}\label{eq:finite-sector-dim}
+  \dim\bigl(\Pi_m \ell^2(C_{N,0})\bigr) = \frac{1}{6}\sum_{r=0}^5 \rho^{-mr}\, N\!\bigl(\gcd_E(\beta^N - 1, \rho^r - 1)\bigr) = \frac{P_{N,0}}{6} + O(1)
+  \end{equation}
+  for all $m \in \{0, \dots, 5\}$, which for $\beta = 3 + \omega$ are strictly positive for every $N \ge 2$ and asymptotically equipartitioned across all six sectors (Table~\ref{tab:sector-dims}).
+  \item \emph{Sharp \ep{NULL} digit-blindness of the algebraic observation algebra:} The entire $C^*$-algebra $\Acal_{\mathrm{alg}} := C^*\langle U, S, \{E_j\}_{j \in \Z}, \{W_\xi\}_{\xi \in \widehat{\Sigma}_\beta}, \{V_y\}_{y \in \Sigma_\beta} \rangle \subseteq B(L^2(\Sigma_\beta))$ is strictly independent of the digit set $D'$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Exact angular-sector dimensions $\dim(\Pi_m \ell^2(C_{N,0}))$ for $\beta = 3 + \omega$ ($N = 1, \dots, 6$).}
+\label{tab:sector-dims}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrlrrrrrr@{}}
+\toprule
+$N$ & $P_{N,0}$ & $|\Fix_{C_{N,0}}(R^r)|_{r=0..5}$ & $\Pi_0$ & $\Pi_1$ & $\Pi_2$ & $\Pi_3$ & $\Pi_4$ & $\Pi_5$ \\
+\midrule
+1 & $3$ & $[3, 1, 3, 1, 3, 1]$ & $2$ & $0$ & $0$ & $1$ & $0$ & $0$ \\
+2 & $39$ & $[39, 1, 3, 1, 3, 1]$ & $8$ & $6$ & $6$ & $7$ & $6$ & $6$ \\
+3 & $324$ & $[324, 1, 3, 4, 3, 1]$ & $56$ & $53$ & $54$ & $54$ & $54$ & $53$ \\
+4 & $2{,}379$ & $[2379, 1, 3, 1, 3, 1]$ & $398$ & $396$ & $396$ & $397$ & $396$ & $396$ \\
+5 & $16{,}833$ & $[16833, 1, 3, 1, 3, 1]$ & $2{,}807$ & $2{,}805$ & $2{,}805$ & $2{,}806$ & $2{,}805$ & $2{,}805$ \\
+6 & $117{,}936$ & $[117936, 1, 3, 4, 3, 1]$ & $19{,}658$ & $19{,}655$ & $19{,}656$ & $19{,}656$ & $19{,}656$ & $19{,}655$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+(i) On each basis character $e_\xi$, $(U E_j U^{-1}) e_\xi = \One_{(B^\top)^{-1}\xi \in (B^\top)^{-j}\Z^2} e_\xi = \One_{\xi \in (B^\top)^{-(j-1)}\Z^2} e_\xi = E_{j-1} e_\xi$. Hence $[E_j, U]U^{-1} = E_j - U E_j U^{-1} = E_j - E_{j-1} = D_j$, and telescoping gives $[E_j, U^r]U^{-r} = \sum_{s=0}^{r-1} D_{j-s}$. Since $R^\top \in \GL_2(\Z)$ commutes with $B^\top$, $R^\top$ preserves every lattice $(B^\top)^{-j}\Z^2$, so $[S, E_j] = 0$ and \eqref{eq:caoa-angular} follows from sixth-root orthogonality.
+
+(ii) The eigenvalues of $R^\top = \left(\begin{smallmatrix} 1 & 1 \\ -1 & 0 \end{smallmatrix}\right)$ are $e^{\pm i\pi/3}$, so $(R^\top)^k - I$ is invertible for every $k \in \{1, \dots, 5\}$. Thus every nonzero $\xi \in (B^\top)^{-j}\Z^2 \setminus (B^\top)^{-(j-1)}\Z^2$ has a $6$-element free $C_6$-orbit contained inside the same band $D_j\Hcal$. Character orthogonality gives $\langle \psi_{j,m}(\xi), \psi_{j',m'}(\xi') \rangle = \delta_{j,j'}\delta_{m,m'}$ for distinct orbits (and infinitely many distinct orbits exist in every band $D_j\Hcal$). On $\ell^2(C_{N,0})$, $\dim(\Pi_m \ell^2(C_{N,0})) = \Tr(\Pi_m) = \frac{1}{6}\sum_{r=0}^5 \rho^{-mr} \Tr(S^r)$, and $\Tr(S^r) = |\Fix_{C_{N,0}}(R^r)| = N(\gcd_E(\beta^N - 1, \rho^r - 1))$, proving \eqref{eq:finite-sector-dim}. For $\beta = 3 + \omega$, $1 - \omega \mid (\beta - 1) = 2 + \omega$ gives $|\Fix(R^{\pm 2})| = 3$ for all $N \ge 1$, while $2 \mid (\beta^N - 1) \iff 3 \mid N$ gives $|\Fix(R^3)| = 4$ if $3 \mid N$ and $1$ otherwise, and $|\Fix(R^{\pm 1})| = 1$.
+
+(iii) Every generator of $\Acal_{\mathrm{alg}}$ is constructed purely from the topological group $(\Sigma_\beta, \mu_H)$ and the automorphisms $(T, R)$, without reference to any digit set $D'$.
+\end{proof}
+
+\begin{remark}[Why $\widehat{P}_{N,2} = \widehat{P}_{N,3} = \widehat{P}_{N,4} = 0$ while all six sectors $\Pi_m D_j$ are full]\label{rem:dft-vs-sectors}
+The count DFT $\widehat{P}_{N,m}$ transforms the \emph{twist index} $k \mapsto |\Fix(T^N R^{-k})|$, which is a pure degree-$1$ trigonometric polynomial $s_N - 2 \cdot 7^{N/2}\cos(N\theta - k\pi/3)$ in $k$ and therefore has zero harmonics at $m \in \{2, 3, 4\}$. By contrast, $\dim(\Pi_m \ell^2(C_{N,0}))$ transforms the \emph{group element} $r \mapsto |\Fix_{C_{N,0}}(R^r)|$, whose $\delta_{r,0}$ spike of height $P_{N,0}$ populates all six angular sectors equally.
+\end{remark}
+
+\subsection{Wall~2: modulus-only rigidity and non-congruent Patterson homometric tiling twins}\label{subsec:patterson-twins}
+
+To pierce Wall~1, one must adjoin digit-dependent spectral observables. On $L^2(F', \mu_{F'})$, define the Fourier mask $m_{D'}(\xi) := \frac{1}{7}\sum_{d \in D'} e^{-2\pi i \langle d, \xi \rangle}$ and the tile Fourier transform $\widehat{\mu_{F'}}(\xi) = \prod_{k=1}^\infty m_{D'}((B^\top)^{-k}\xi)$ \cite{fuglede1974,jorgensen-pedersen1998}. In X-ray crystallography and inverse scattering, phase is often lost and only the \emph{modulus-only diffraction intensity} $|m_{D'}(\xi)|^2$ (the Patterson function \cite{patterson1944,rosenblatt-seymour1982}) is measured. Our Main Theorem~B shows that modulus-only diffraction completely breaks Wall~1 for boundary dimension, yet hits an unconditional second wall (Wall~2) for tile congruence.
+
+\begin{theorem}[Modulus-only boundary-dimension rigidity and unconditional non-congruent Patterson homometric tiling twins; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:patterson-twins}
+Fix $\beta = 3 + \omega$ and let $D_1, D_2 \subset E$ be any two complete residue systems modulo $\beta E$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Modulus-only diffraction constructively recovers $M_{\Ncal}$, $m(F')$, and $\dimH(\partial F')$:} Let $\mu_D(\delta) := \#\{(d, e) \in D^2 : e - d = \delta\}$ be the difference multiplicity function of $D$. For any integer $k \ge 2$ with $7^k > 4\diam(D)^2$, finite Fourier inversion on the dual quotient $(B^\top)^{-k}\Z^2/\Z^2$ recovers $\mu_D$ verbatim from $|m_D(\xi)|^2$:
+  \begin{equation}\label{eq:diff-mult-inversion}
+  \mu_D(\delta) \;=\; \frac{49}{7^k}\sum_{\xi \in (B^\top)^{-k}\Z^2/\Z^2} |m_D(\xi)|^2\, e^{2\pi i \langle \delta, \xi \rangle}.
+  \end{equation}
+  Because the forward Bandt--Wang transition matrix entry is literally $(M_{\mathrm{fwd}})_{v, w} = \mu_D(w - \beta v)$, any two homometric digit sets ($|m_{D_1}|^2 \equiv |m_{D_2}|^2$) possess identical inverse Markov graphs $G_{\mathrm{inv}}$, identical Bandt--Wang neighbor sets $\Ncal$, identical integer transition matrices $M_{\Ncal}$, identical tiling multiplicities $m(F_1) = m(F_2)$, and identical boundary Hausdorff dimensions $\dimH(\partial F_1) = \dimH(\partial F_2)$.
+  \item \emph{Wall~2 (Non-congruent Patterson homometric tiling twins, \ep{NULL}):} Modulus-only diffraction $|m_{D'}|^2$ (and $|\widehat{\One_{F'}}|^2$) cannot determine $D'$ or the tile $F'$ even up to Euclidean isometry $\Isom(\R^2)$. Explicitly, the two primitive ($\gcd = 1 \implies m = 1$) complete residue systems modulo $\beta E$ supported on $\Z \subset E$,
+  \begin{equation}\label{eq:patterson-twins}
+  D_A \;=\; \{0, 1, 3, 6, 11, 12, 16\}, \qquad D_B \;=\; \{0, 1, 5, 10, 11, 13, 16\},
+  \end{equation}
+  have generating polynomials $P_D(t) := \sum_{d \in D} t^d \in \Z[t]$ factoring with the palindromic cyclotomic factor $\Phi_7(t) = \sum_{j=0}^6 t^j$ as
+  \begin{equation}\label{eq:patterson-factorization}
+  P_{D_A}(t) \;=\; \Phi_7(t)\,(t^3 - t^2 + 1)\,(t^7 - t^4 + 1), \qquad P_{D_B}(t) \;=\; \Phi_7(t)\,(t^3 - t^2 + 1)\,(t^7 - t^3 + 1),
+  \end{equation}
+  where $G(t) := t^7 - t^4 + 1$ and $G^*(t) := t^7 G(t^{-1}) = t^7 - t^3 + 1$ are mutual reciprocals. Consequently:
+  \begin{itemize}[leftmargin=1.6em]
+    \item $D_A$ and $D_B$ share identical loop counts $P_{N,k}$ for all $N, k$, identical mask power spectra $|m_{D_A}(\xi)|^2 \equiv |m_{D_B}(\xi)|^2$, and identical tile diffraction moduli $|\widehat{\One_{F_A}}(\xi)| \equiv |\widehat{\One_{F_B}}(\xi)|$ for all $\xi \in \R^2$;
+    \item both $F_A$ and $F_B$ tile $\C$ by $E$ with multiplicity $1$ and share the exact same $56$-neighbor Bandt--Wang transition matrix, with Perron root $\rho = 6.70003032\dots$ (degree-$16$ irreducible minimal polynomial) and $\dimH(\partial F_A) = \dimH(\partial F_B) = 1.95498446\dots$;
+    \item yet $F_A$ and $F_B$ are \emph{strictly non-congruent} under every Euclidean isometry of $\R^2$ (no translation, rotation, or reflection maps $F_A$ to $F_B$), proved unconditionally by their Euclidean-isometry-invariant third central moments
+    \begin{align}\label{eq:kappa3-separation}
+    &\kappa_3(D_A) = +42, \qquad \kappa_3(D_B) = -30, \nonumber \\
+    &\left|\int_{F_A}(z - \bar z)^3\, d\mu_{F_A}\right| = \frac{42}{|\beta^3 - 1|} \neq \frac{30}{|\beta^3 - 1|} = \left|\int_{F_B}(z - \bar z)^3\, d\mu_{F_B}\right|.
+    \end{align}
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Expanding $49|m_D(\xi)|^2 = \sum_{d, e \in D} e^{-2\pi i \langle e - d, \xi \rangle} = \sum_{\delta \in E} \mu_D(\delta) e^{-2\pi i \langle \delta, \xi \rangle}$ shows that $49|m_D(\xi)|^2$ is the finite-group Fourier transform of $\mu_D$ pushed forward to $R_k = E/\beta^k E$. When $7^k > 4\diam(D)^2$, every difference $\delta = e - d$ satisfies $N(\delta) \le \diam(D)^2 < 7^k/4$, so all differences occupy distinct minimal-norm representatives in the open Voronoi cell of $\beta^k E$, and finite Fourier inversion recovers $\mu_D(\delta)$ verbatim via \eqref{eq:diff-mult-inversion}. By definition, the number of forward Bandt--Wang edges from $v$ to $w$ is $\#\{(d, e) \in D^2 : \beta v + e - d = w\} = \mu_D(w - \beta v)$. Since $G_{\mathrm{inv}}$ is the transpose of the forward graph on $V_0$ (and $\diam(D) = \max\{|\delta| : \mu_D(\delta) > 0\}$ is itself determined by $\mu_D$), $|m_D|^2$ determines $G_{\mathrm{inv}}$, $\Ncal$, $M_{\Ncal}$, $m(F')$, and $\dimH(\partial F')$ completely by Theorem~\ref{thm:markov-tiling}.
+
+(ii) Direct polynomial multiplication in $\Z[t]$ verifies \eqref{eq:patterson-factorization}:
+\[
+\Phi_7(t)(t^3 - t^2 + 1) = t^9 + t^6 + t^5 + t^4 + t^3 + 1,
+\]
+and multiplying by $t^7 - t^4 + 1$ (resp.\ $t^7 - t^3 + 1$) yields $1 + t + t^3 + t^6 + t^{11} + t^{12} + t^{16}$ (resp.\ $1 + t + t^5 + t^{10} + t^{11} + t^{13} + t^{16}$). Because $\Phi_7(t) \mid P_{D_A}(t)$ and $\Phi_7(t) \mid P_{D_B}(t)$, both $D_A$ and $D_B$ reduce to $\{0, 1, 2, 3, 4, 5, 6\} \pmod 7$, hence are CRS modulo $\beta E$ (since $E/(\beta) \cong \Fbb_7$ restricts to the identity on $\Z$). Since $0, 1 \in D_A \cap D_B$, $\gcd(D_A) = \gcd(D_B) = 1$, so $m(F_A) = m(F_B) = 1$ by \eqref{eq:prime-norm-mult}. Since $G(t) G(t^{-1}) \equiv G^*(t) G^*(t^{-1})$ identically in $\Z[t, t^{-1}]$, we have $P_{D_A}(t) P_{D_A}(t^{-1}) \equiv P_{D_B}(t) P_{D_B}(t^{-1})$, whence $|m_{D_A}(\xi)|^2 \equiv |m_{D_B}(\xi)|^2$ for all $\xi \in \R^2$ (substituting $t = e^{-2\pi i \xi_1}$). Consequently $|\widehat{\One_{F_A}}(\xi)| = \frac{\sqrt{3}}{2}\prod_{k=1}^\infty |m_{D_A}((B^\top)^{-k}\xi)| \equiv |\widehat{\One_{F_B}}(\xi)|$ identically, and by part~(i) they share the exact same $56$-neighbor Bandt--Wang graph and $\dimH(\partial F_A) = \dimH(\partial F_B) = 1.95498446\dots$
+
+To prove non-congruence under $\Isom(\R^2)$, observe that a random point $z \sim \mu_F$ satisfies $z \stackrel{d}{=} \beta^{-1}(z' + d)$ with $z' \sim \mu_F$ independent of uniform $d \in D$. Letting $\bar z := \mathbb{E}_{\mu_F}[z] = \bar d/(\beta - 1)$ where $\bar d := \frac{1}{7}\sum_{d \in D} d$, the centered variables satisfy $z - \bar z \stackrel{d}{=} \beta^{-1}((z' - \bar z) + (d - \bar d))$. Cubing and taking expectations cancels the linear and quadratic cross-terms by independence and zero mean, yielding $\mathbb{E}[(z - \bar z)^3] = \beta^{-3}(\mathbb{E}[(z' - \bar z)^3] + \kappa_3(D))$, hence
+\[
+\int_F (z - \bar z)^3\, d\mu_F(z) \;=\; \frac{\kappa_3(D)}{\beta^3 - 1}, \qquad \kappa_3(D) \;:=\; \frac{1}{7}\sum_{d \in D}(d - \bar d)^3.
+\]
+Direct arithmetic gives $\bar d_A = (0+1+3+6+11+12+16)/7 = 7$, $\bar d_B = (0+1+5+10+11+13+16)/7 = 8$, and
+\[
+\kappa_3(D_A) = \frac{(-7)^3 + (-6)^3 + (-4)^3 + (-1)^3 + 4^3 + 5^3 + 9^3}{7} = \frac{294}{7} = +42,
+\]
+\[
+\kappa_3(D_B) = \frac{(-8)^3 + (-7)^3 + (-3)^3 + 2^3 + 3^3 + 5^3 + 8^3}{7} = \frac{-210}{7} = -30.
+\]
+If any Euclidean isometry $\phi \in \Isom(\R^2)$ mapped $F_A$ onto $F_B$, then $\phi_* \mu_{F_A} = \mu_{F_B}$ (both being normalized Lebesgue measure on the respective tiles), so $\phi(z) - \phi(\bar z_A) = e^{i\theta}(z - \bar z_A)$ or $e^{i\theta}\overline{(z - \bar z_A)}$. In either case, $\left|\int_{F_B}(w - \bar z_B)^3\, d\mu_{F_B}(w)\right| = \left|\int_{F_A}(z - \bar z_A)^3\, d\mu_{F_A}(z)\right|$. Equation~\eqref{eq:kappa3-separation} contradicts this equality ($42 \neq 30$), proving $F_A \not\cong F_B$ under $\Isom(\R^2)$ unconditionally.
+\end{proof}

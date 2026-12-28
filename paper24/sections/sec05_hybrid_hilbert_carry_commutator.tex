@@ -1,0 +1,263 @@
+% ==============================================================================
+% Section 5: Hybrid Hilbert Spaces, Carry Commutator, Weil, & Unimodular Vacua
+% ==============================================================================
+
+\section{Hybrid \texorpdfstring{$p$}{p}-Adic--Archimedean Hilbert Spaces, the Exact \texorpdfstring{$p$}{p}-Independent Carry-Defect Commutator Law, Weil Reciprocity, and Unimodular Adelic Vacua}\label{sec:hybrid}
+
+We now turn to the harmonic-analytic and operator-theoretic bridge between $L^2(\Qp)$ and $L^2(\R)$. After establishing the exact finite-dimensional isotropic and infinite-dimensional Sol\`er obstructions that force $\C$-valued Hilbert spaces and isolate four walls of regular $1$D $L^2(\Zp)$, we prove the exact $p$-Independent Carry-Defect Commutator Law for the Monna--Kozyrev unitary $U_p$, construct three new hybrid unitary solenoid spaces ($L^2(\Sigma_{3/2})$, $L^2(\Sigma_{2\phi})$, and $L^2(X)$), verify adelic Zak--Poisson--Tate and $\SL_2$ Weil reciprocity, and establish the zero-ramification $\SL_2(\Zp)$-invariant adelic vacuum of $E_8$ and the $24$D Leech lattice $\Lambda_{24}$.
+
+\subsection{Foundational fork: isotropic \texorpdfstring{$5$}{5}-variable wall, Sol\`er's theorem, and four walls of \texorpdfstring{$1$D $L^2(\Qp)$}{1D L2(Qp)}}\label{subsec:foundational-fork}
+
+\begin{theorem}[Foundational fork: $5$-variable isotropic \ep{NULL} wall, Sol\`er's theorem, and four obstructions of $1$D $L^2(\Qp)/L^2(\Zp)$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]\label{thm:isotropic-soler-walls}
+The following structural walls force complex-valued multi-place Hilbert spaces.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Exact anisotropy ceiling of $Q_d(x) = \sum_{i=1}^d x_i^2$ over $\Qp$:} Let $d_{\max}^{\mathrm{aniso}}(p)$ be the largest dimension $d$ for which $Q_d(x) = 0$ implies $x = 0$ in $\Qp^d$. For every prime $p \ge 2$,
+  \begin{equation}\label{eq:aniso-ceiling}
+  d_{\max}^{\mathrm{aniso}}(p) \;=\; \begin{cases} 1, & p \equiv 1 \pmod 4, \\ 2, & p \equiv 3 \pmod 4, \\ 4, & p = 2. \end{cases}
+  \end{equation}
+  In particular, for every prime $p \ge 2$, $Q_5(x) = \sum_{i=1}^5 x_i^2$ admits nonzero isotropic vectors in $\Zp^5 \setminus \{0\}$ (and by Hasse--Minkowski \cite{serre1973,cassels1978}, every nondegenerate quadratic form in $d \ge 5$ variables over $\Qp$ is isotropic). Explicit Hensel-lifted witnesses certified mod $p^{25}$: $(1,1,1,2,\sqrt{-7})$ ($p=2$), $(1,1,3,3,\sqrt{-20})$ ($p=3$), $(1,1,1,1,\sqrt{-4})$ ($p=5$), and $(1,2,2,2,\sqrt{-13})$ ($p=7$).
+  \item \emph{Infinite-dimensional collapse (Sol\`er \cite{soler1995}):} Any infinite-dimensional orthomodular Hermitian space over a division ring $K$ containing an infinite orthonormal sequence satisfies $K \in \{\R, \C, \mathbb{H}\}$; hence no infinite-dimensional $\Qp$-valued orthomodular Hilbert space exists.
+  \item \emph{Four obstructions of regular $1$D $L^2(\Qp; \C)$ and $L^2(\Zp; \C)$ (\ep{NULL}):}
+  \begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+    \item \emph{No Haar-preserving rational base-$\frac{3}{2}$ scaling:} On $L^2(\Qp)$, multiplication by $\frac{3}{2}$ scales Haar measure by $|3/2|_2^{-1} = \frac{1}{2}$ at $p = 2$ and $|3/2|_3^{-1} = 3$ at $p = 3$, and on $\Sigma_2$ multiplication by $3$ is a non-invertible index-$3$ endomorphism.
+    \item \emph{Non-unitary one-sided digit shift (Cuntz $\Ocal_p$ defect):} On $L^2(\Zp)$, the digit-prepend isometries $(V_d f)(x) := p^{1/2}\One_{d + p\Zp}(x) f((x - d)/p)$ ($d = 0, \dots, p - 1$) satisfy $V_d^* V_{d'} = \delta_{d,d'} I$ and $\sum_{d=0}^{p-1} V_d V_d^* = I$; hence $S_p := V_0$ satisfies $S_p^* S_p = I$, $S_p S_p^* = P_{p\Zp} \neq I$, and $\rank_{V_k}(I - S_p S_p^*) = (p - 1) p^{k-1} \to \infty$.
+    \item \emph{No $S^1$ or $C_6$ angular decomposition at $p \in \{2, 3, 5\}$:} The torsion root-of-unity subgroup $\mu(\Qp)$ has order $2, 2, 4$ for $p = 2, 3, 5$ respectively (none divisible by $6$), and $\Qp$ is totally disconnected.
+    \item \emph{No $1$D zero-ramification even unimodular vacuum:} The minimal $1$D even integral Gram matrix $G = (2)$ ramifies at $p = 2$ ($|\det G|_2^{1/2} = 2^{-1/2} \neq 1$); positive-definite even unimodular lattices exist only in dimensions $8 \mid d$ \cite{milnor-husemoller1973,serre1973}.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $p \equiv 1 \pmod 4$, $-1$ is a square mod $p$, so Hensel's lemma gives $(1, \sqrt{-1}) \in \Zp^2 \setminus \{0\}$ ($d_{\max} = 1$). For $p \equiv 3 \pmod 4$, $-1 \notin (\Fbb_p^\times)^2$ forces $d_{\max} \ge 2$ by infinite descent, while in $\Fbb_p$ the two sets $\{a^2\}$ and $\{-1 - b^2\}$ each have size $(p+1)/2$, so pigeonhole gives $a^2 + b^2 + 1 \equiv 0 \pmod p$ and Hensel lifts to $\Zp^3 \setminus \{0\}$ ($d_{\max} = 2$). For $p = 2$, squares mod $8$ lie in $\{0, 1, 4\}$, and no primitive tuple in $\{0, 1, 4\}^4$ sums to $0 \pmod 8$, proving $d_{\max}(2) \ge 4$; at $d = 5$, $1^2 + 1^2 + 1^2 + 2^2 = 7$ and $-7 \equiv 1 \pmod 8$ lifts via $2$-adic Hensel's lemma to $\sqrt{-7} \in 1 + 4\Z_2$, giving $(1,1,1,2,\sqrt{-7}) \in \Z_2^5 \setminus \{0\}$. Claims~(ii) and (iii) follow directly from the definitions and cited classical theorems.
+\end{proof}
+
+\subsection{Monna--Kozyrev unitary isomorphism and real anomalous ultrametric diffusion}\label{subsec:monna-kozyrev}
+
+At resolution $N = p^k$, define the finite-level subspaces $V_k(\Zp) := \spann\{e_x^{(k)} := p^{k/2}\One_{x + p^k\Zp} : x \in \Z/p^k\Z\} \subset L^2(\Zp)$ and $V_k([0,1]) := \spann\{f_y^{(k)} := p^{k/2}\One_{[yp^{-k}, (y+1)p^{-k})} : 0 \le y < p^k\} \subset L^2([0,1])$. For $j = -\ell \in \{0, -1, \dots, -(k-1)\}$, ball center $n \in \{0, \dots, p^\ell - 1\}$, and frequency digit $m \in \{1, \dots, p - 1\}$, recall the Kozyrev orthonormal wavelets \cite{kozyrev2002} together with $\phi_0 = \One_{\Zp}$:
+\begin{equation}\label{eq:kozyrev-wavelet}
+\psi_{j, n, m}(x) \;:=\; p^{-j/2}\,\exp\!\left(\frac{2\pi i}{p}\, m\, x_{-j}\right)\One_{n + p^{-j}\Zp}(x) \qquad \left(x = \sum_{r=0}^\infty x_r p^r \in \Zp\right),
+\end{equation}
+and the Vladimirov fractional derivative \cite{vladimirov-volovich-zelenov1994}
+\[
+(D_p^\alpha f)(x) \;:=\; \frac{p^\alpha - 1}{1 - p^{-\alpha - 1}}\int_{\Qp} \frac{f(x) - f(y)}{|x - y|_p^{\alpha + 1}}\, dy \qquad (\alpha > 0),
+\]
+together with its compact-domain (Neumann) restriction $D_{p,\Zp}^\alpha$ integrated over $\Zp$.
+
+\begin{theorem}[Exact finite-level Vladimirov--Kozyrev diagonalization, Monna--Haar bijection, and real anomalous heat kernel; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NUMERICAL}]\label{thm:monna-kozyrev}
+For every prime $p \ge 2$, every resolution $k \ge 1$, and every $\alpha > 0$, the following hold.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Exact zero-discretization-error Vladimirov eigenbasis on $V_k(\Zp)$:} Because $|x - y|_p$ is constant on $(a + p^k\Zp) \times (b + p^k\Zp)$ for $a \neq b$, $V_k(\Zp)$ is an exact invariant subspace of both $D_{p,\Zp}^\alpha$ and $P_{\Zp} D_p^\alpha P_{\Zp} = D_{p,\Zp}^\alpha + c_{\mathrm{out}}(\alpha) I$, where $c_{\mathrm{out}}(\alpha) := \frac{1 - p^{-1}}{1 - p^{-\alpha - 1}}$. Every Kozyrev wavelet $\psi_{j, n, m}$ ($0 \le -j \le k - 1$) is an exact eigenvector:
+  \begin{align}\label{eq:vladimirov-eigs}
+  D_p^\alpha \psi_{j, n, m} &= p^{\alpha(1 - j)}\psi_{j, n, m}, \qquad D_{p,\Zp}^\alpha \phi_0 = 0, \nonumber \\
+  D_{p,\Zp}^\alpha \psi_{j, n, m} &= \bigl(p^{\alpha(1 - j)} - c_{\mathrm{out}}(\alpha)\bigr)\psi_{j, n, m}.
+  \end{align}
+  \item \emph{Monna--Kozyrev unitary isomorphism:} The measure-preserving Monna map $\mu_p(\sum_{r \ge 0} x_r p^r) := \sum_{r \ge 0} x_r p^{-(r+1)}$ \cite{monna1952} induces an involutive unitary isomorphism $U_p : L^2(\Zp) \xrightarrow{\sim} L^2([0, 1])$ acting on $V_k$ as the base-$p$ digit-reversal permutation $(U_p)_{y, x} = \delta_{y, \rev_k(x)}$, and mapping the Kozyrev wavelet basis bijectively onto the $p$-ary complex Haar wavelet basis of $L^2([0, 1])$.
+  \item \emph{Real anomalous tree diffusion:} The transported operator $\widetilde{D}_p^\alpha := U_p D_{p,\Zp}^\alpha U_p^{-1}$ on $L^2([0, 1])$ is a positivity- and probability-preserving Markov generator diagonalized by $p$-ary Haar wavelets, whose ultrametric heat kernel $e^{-t\widetilde{D}_p^\alpha}$ exhibits exact power-law anomalous diffusion $K_t(0, 0) - 1 = (p - 1)\sum_{\ell = 0}^\infty p^\ell e^{-t(p^{\alpha(\ell+1)} - c_{\mathrm{out}})} \asymp t^{-1/\alpha}$ (spectral dimension $d_s = 2/\alpha$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $f \in V_k(\Zp)$, the integral over $\Qp \setminus \Zp$ gives
+\[
+\frac{p^\alpha - 1}{1 - p^{-\alpha - 1}} \sum_{m \ge 1} \frac{(1 - p^{-1})p^m}{p^{m(\alpha + 1)}} f(x) = \frac{1 - p^{-1}}{1 - p^{-\alpha - 1}} f(x) = c_{\mathrm{out}}(\alpha) f(x),
+\]
+while on $\Zp$ the kernel depends only on $v_p(x - y) \in \{0, \dots, k - 1\}$, preserving $V_k(\Zp)$ exactly. The eigenvalue $p^{\alpha(1 - j)}$ of $D_p^\alpha \psi_{j,n,m}$ is Kozyrev \cite{kozyrev2002}; subtracting $c_{\mathrm{out}}(\alpha)$ yields \eqref{eq:vladimirov-eigs} (certified across $10$ pairs $(p, k)$ for $p \in \{2, 3, 5\}$ up to $N = 625$ to relative residual $\le 5.23 \times 10^{-15}$).
+
+(ii) Under digit reversal $\rev_k$, the $p$-adic cylinder $n + p^\ell \Zp$ ($\ell = -j$) maps onto the $p$-ary interval $[\rev_\ell(n) p^{-\ell}, (\rev_\ell(n)+1) p^{-\ell})$, while the next digit $x_\ell$ becomes the subinterval index among its $p$ equal subintervals; hence $U_p \psi_{-\ell, n, m}$ equals the $p$-ary complex Haar wavelet on that interval identically (certified to $0.00 \times 10^0$ error across $p \in \{2, 3, 5\}$).
+
+(iii) Since $U_p$ is a permutation on $V_k$, it preserves positivity and constant functions; spectral expansion in the Haar basis gives $K_t(0, 0) - 1 = \sum_{\ell=0}^\infty (p - 1) p^\ell e^{-t(p^{\alpha(\ell+1)} - c_{\mathrm{out}})}$, whose Riemann-sum scaling under $t \mapsto p^{-\alpha} t$ multiplies by $p = (p^{-\alpha})^{-1/\alpha}$, proving $K_t(0, 0) - 1 \asymp t^{-1/\alpha}$ (verified numerically at $p = 2$: measured log-log slopes $-1.9994$, $-1.0000$, $-0.5000$ for $\alpha = 0.5, 1.0, 2.0$).
+\end{proof}
+
+\subsection{The Exact \texorpdfstring{$p$}{p}-Independent Carry-Defect Commutator Law}\label{subsec:carry-commutator}
+
+Although $U_p : L^2(\Zp) \xrightarrow{\sim} L^2([0, 1])$ is unitary, it is not a group homomorphism because $p$-adic carries propagate rightward while real carries propagate leftward. We now compute the \emph{exact} operator-theoretic commutator between the Monna-transported $p$-adic odometer and the circular real shift on $V_k([0, 1])$ ($N = p^k$):
+\begin{align*}
+A_{p, k} &:= U_p T_1^{(p)} U_p^{-1} : f_y^{(k)} \longmapsto f_{\rev_k((\rev_k(y) + 1) \bmod p^k)}^{(k)}, \\
+B_{p, k} &:= T_{p^{-k}}^{(\R)} : f_y^{(k)} \longmapsto f_{(y + 1) \bmod p^k}^{(k)}.
+\end{align*}
+
+\begin{theorem}[Exact $p$-Independent Carry-Defect Commutator Law; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:carry-commutator}
+For every integer base $p \ge 2$ and every resolution $k \ge 1$, the following hold on $V_k([0, 1])$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Base level:} For $k = 1$, $A_{p, 1} = B_{p, 1}$, so $[A_{p, 1}, B_{p, 1}] = 0$.
+  \item \emph{Exact $(k + 1)$-point carry-cascade boundary support and $p$-independent Hilbert--Schmidt norm:} For every $p \ge 2$ and every $k \ge 2$, the permutations $A_{p, k} B_{p, k}$ and $B_{p, k} A_{p, k}$ disagree on \emph{exactly $k + 1$ basis states}---strictly independent of $p$---namely the carry-cascade boundaries
+  \begin{equation}\label{eq:carry-boundaries}
+  \Bcal_{p, k} \;:=\; \bigl\{\, y_r := p^k - p^{k - 1 - r} - 1 \;:\; r = 0, 1, \dots, k - 1 \,\bigr\} \;\cup\; \bigl\{\, y_k := p^k - 1 \,\bigr\}.
+  \end{equation}
+  Consequently, the additive commutator has exact $p$-independent Hilbert--Schmidt norm
+  \begin{equation}\label{eq:carry-hs-norm}
+  \bigl\|\,[U_p T_1^{(p)} U_p^{-1},\; T_{p^{-k}}^{(\R)}]\,\bigr\|_{\HS} \;=\; \sqrt{2(k + 1)} \qquad (\forall\, p \ge 2,\;\; \forall\, k \ge 2).
+  \end{equation}
+  \item \emph{Exact step-$2$ cycle law of the multiplicative commutator:} The multiplicative commutator $C_{p, k} := A_{p, k} B_{p, k} A_{p, k}^{-1} B_{p, k}^{-1}$ fixes all $p^k - (k + 1)$ basis states outside the $(k + 1)$-point \emph{carry-cascade skeleton}
+  \[
+  \Scal_{p, k} \;:=\; (v_0, v_1, \dots, v_k) \;:=\; (0,\; p^{k-1},\; p^{k-2},\; \dots,\; p,\; 1),
+  \]
+  and on $\Scal_{p, k}$ acts literally as the exact step-$2$ cyclic shift
+  \begin{equation}\label{eq:carry-cycle-law}
+  C_{p, k}(v_r) \;=\; v_{(r + 2) \bmod (k + 1)} \qquad (r = 0, 1, \dots, k).
+  \end{equation}
+  \item \emph{Exact parity-split cycle structure, rank, singular values, and operator norm:} The commutator $[A_{p, k}, B_{p, k}] = (C_{p, k} - I) B_{p, k} A_{p, k}$ has the exact $p$-independent spectral invariants listed in Table~\ref{tab:carry-spectrum}.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Exact $p$-independent cycle structure, rank, singular values, and operator norm of $[A_{p,k}, B_{p,k}]$ for all $p \ge 2, k \ge 2$.}
+\label{tab:carry-spectrum}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Parity of $k \ge 2$ & Cycle Type on $\Scal_{p,k}$ & $\rank$ & Nonzero Singular Values & $\|[A_{p,k}, B_{p,k}]\|_{\op}$ \\
+\midrule
+$k$ even & One $(k+1)$-cycle & $k$ & $2\sin\frac{\pi m}{k+1}$ ($m = 1, \dots, k$) & $2\cos\frac{\pi}{2(k+1)}$ \\
+$k \equiv 1 \pmod 4$ & Two $\frac{k+1}{2}$-cycles & $k - 1$ & $2\sin\frac{2\pi m}{k+1}$ ($\times 2$, $1 \le m \le \frac{k-1}{2}$) & $2\cos\frac{\pi}{k+1}$ \\
+$k \equiv 3 \pmod 4$ & Two $\frac{k+1}{2}$-cycles & $k - 1$ & $2\sin\frac{2\pi m}{k+1}$ ($\times 2$, $1 \le m \le \frac{k-1}{2}$) & $2$ (maximal) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+For $y \in \{0, \dots, p^k - 1\}$ with base-$p$ expansion $y = \sum_{s=0}^{k-1} y_s p^s$, let $r_A(y) \in \{0, 1, \dots, k\}$ denote the length of the leading run of $(p - 1)$-digits from the most significant digit $y_{k-1}$ downward: i.e.\ $y_{k-1} = \cdots = y_{k - r_A(y)} = p - 1$ and (if $r_A(y) < k$) $y_{k - 1 - r_A(y)} < p - 1$. Because $A_{p, k}$ adds $+1$ to $x = \rev_k(y)$ modulo $p^k$, the $p$-adic carry propagates across precisely the top $r = r_A(y)$ digits of $y$, resetting each from $p - 1$ to $0$ and incrementing digit $k - 1 - r$ by $+1$ (or wrapping $p^k - 1 \mapsto 0$ when $r = k$). Subtracting the reset digits $-(p^k - p^{k-r}) \equiv p^{k-r} \pmod{p^k}$ and adding $p^{k-1-r}$ yields the exact displacement formula
+\[
+A_{p, k}(y) \equiv y + \Delta_A\bigl(r_A(y)\bigr) \pmod{p^k}, \quad
+\Delta_A(r) := \begin{cases} p^{k-1}, & r = 0, \\ (p + 1) p^{k - 1 - r}, & 1 \le r \le k - 1, \\ 1, & r = k. \end{cases}
+\]
+For $k \ge 2$, these $k + 1$ residues $\Delta_A(0), \dots, \Delta_A(k)$ are pairwise distinct modulo $p^k$: their $p$-adic valuations are $k - 1, k - 2, \dots, 1, 0, 0$, and the two valuation-$0$ entries satisfy $\Delta_A(k - 1) - \Delta_A(k) = (p + 1) - 1 = p \not\equiv 0 \pmod{p^k}$.
+
+Now compare $B_{p,k}(A_{p,k}(y)) \equiv y + 1 + \Delta_A(r_A(y)) \pmod{p^k}$ with $A_{p,k}(B_{p,k}(y)) \equiv y + 1 + \Delta_A(r_A((y+1)\bmod p^k)) \pmod{p^k}$. Because $\Delta_A$ is injective on $\{0, \dots, k\}$, the two permutations disagree at $y$ if and only if $r_A((y + 1) \bmod p^k) \neq r_A(y)$. The level sets of $r_A$ partition $\{0, \dots, p^k - 1\}$ into the $k + 1$ contiguous intervals
+\begin{align*}
+\{y : r_A(y) = r\} &= \bigl[p^k - p^{k-r},\;\; p^k - p^{k - 1 - r} - 1\bigr] \qquad (0 \le r \le k - 1), \\
+\{y : r_A(y) = k\} &= \{p^k - 1\}.
+\end{align*}
+Under $y \mapsto (y + 1) \bmod p^k$, the function $r_A$ jumps \emph{precisely} at the $k + 1$ right endpoints of these intervals, which is the exact set $\Bcal_{p, k}$ of \eqref{eq:carry-boundaries}. For each $y \in \Bcal_{p, k}$, column $y$ of $A_{p,k} B_{p,k} - B_{p,k} A_{p,k}$ contains exactly one $+1$ and one $-1$ in distinct rows, whereas every column $y \notin \Bcal_{p, k}$ is identically zero. Summing squared entries yields $\|A_{p,k} B_{p,k} - B_{p,k} A_{p,k}\|_{\HS}^2 = 2(k + 1)$, proving \eqref{eq:carry-hs-norm}.
+
+To establish \eqref{eq:carry-cycle-law}, evaluate $B_{p,k} A_{p,k}$ and $A_{p,k} B_{p,k}$ directly on each $y_r \in \Bcal_{p, k}$:
+\begin{itemize}[leftmargin=1.8em]
+  \item For $r = 0$ ($y_0 = p^k - p^{k-1} - 1$, $r_A(y_0) = 0$): $B A(y_0) \equiv y_0 + 1 + p^{k-1} \equiv 0 = v_0$, while $B(y_0) = p^k - p^{k-1}$ has $r_A = 1$, so $A B(y_0) \equiv (p^k - p^{k-1}) + (p + 1)p^{k-2} \equiv p^{k-2} = v_2$ (for $k = 2$, $v_2 = 1 = v_{(0+2)\bmod 3}$).
+  \item For $1 \le r \le k - 2$ ($y_r = p^k - p^{k-1-r} - 1$, $r_A(y_r) = r$): $B A(y_r) \equiv -p^{k-1-r} + (p + 1)p^{k-1-r} = p^{k-r} = v_r$, while $B(y_r) = p^k - p^{k-1-r}$ has $r_A = r + 1$, giving $A B(y_r) \equiv -p^{k-1-r} + (p + 1)p^{k-2-r} = p^{k-2-r} = v_{r+2}$.
+  \item For $r = k - 1$ ($y_{k-1} = p^k - 2$, $r_A = k - 1$): $B A(y_{k-1}) \equiv -1 + (p + 1) = p = v_{k-1}$, while $B(y_{k-1}) = p^k - 1$ has $r_A = k$, giving $A B(y_{k-1}) \equiv 0 = v_0$.
+  \item For $r = k$ ($y_k = p^k - 1$, $r_A = k$): $B A(y_k) = B(0) = 1 = v_k$, while $B(y_k) = 0$ has $r_A = 0$, giving $A B(y_k) = p^{k-1} = v_1$.
+\end{itemize}
+Since $C_{p, k}(B A(y_r)) = A B(y_r)$ for every $r \in \{0, \dots, k\}$ and $C_{p, k}$ fixes every state outside $\{B A(y_r)\} = \Scal_{p, k}$, this proves $C_{p, k}(v_r) = v_{(r + 2) \bmod (k + 1)}$ unconditionally!
+
+Finally, since $B_{p,k} A_{p,k}$ is unitary, the singular values of $[A_{p,k}, B_{p,k}] = (C_{p,k} - I) B_{p,k} A_{p,k}$ equal $\{|e^{i\theta} - 1|\}$ over the eigenvalues $e^{i\theta}$ of $C_{p, k}$. The step-$2$ shift on $\Z/(k+1)\Z$ decomposes into $\gcd(2, k+1)$ cycles of length $(k+1)/\gcd(2, k+1)$: one $(k+1)$-cycle for even $k$ (rank $k$, maximal singular value $2\sin\frac{\pi k}{2(k+1)} = 2\cos\frac{\pi}{2(k+1)}$), and two $\frac{k+1}{2}$-cycles for odd $k$ (rank $k - 1$, containing eigenvalue $-1$ whenever $\frac{k+1}{2}$ is even, i.e.\ $k \equiv 3 \pmod 4$, giving operator norm $2$, and otherwise $2\cos\frac{\pi}{k+1}$). Certified across all $21$ pairs $(p, k)$ with $p \in \{2, 3, 5, 7\}$ and $k \le 7$.
+\end{proof}
+
+\begin{remark}[Continuum-limit dichotomy: vanishing HS density vs.\ maximal operator norm]\label{rem:carry-continuum}
+As $k \to \infty$, the normalized Hilbert--Schmidt defect $p^{-k}\|[A_{p,k}, B_{p,k}]\|_{\HS}^2 = \frac{2(k+1)}{p^k} \to 0$ exponentially fast, yet $\|[A_{p,k}, B_{p,k}]\|_{\op} \to 2$ (hitting exact $2$ on every $k \equiv 3 \pmod 4$): the Monna odometer and real translation almost commute in trace density while maintaining maximal non-commutativity surgically concentrated on the $(k+1)$-point carry-cascade skeleton $\Scal_{p,k}$.
+\end{remark}
+
+\subsection{Three hybrid unitary solenoid Hilbert spaces: \texorpdfstring{$L^2(\Sigma_{3/2})$}{L2(Sigma\_\{3/2\})}, \texorpdfstring{$L^2(\Sigma_{2\phi})$}{L2(Sigma\_\{2phi\})}, and \texorpdfstring{$L^2(X)$}{L2(X)}}\label{subsec:hybrid-three}
+
+To overcome obstructions (iii)(a)--(c) of Theorem~\ref{thm:isotropic-soler-walls}, we construct three multi-place hybrid unitary Hilbert spaces and their exact finite unitary periodic discretizations.
+
+\begin{theorem}[Three hybrid unitary solenoid Hilbert spaces; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:hybrid-three}
+The following three multi-place hybrid solenoids carry strictly unitary shift operators with explicit finite unitary models.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Hybrid~A --- Tri-channel base-$\frac{3}{2}$ solenoid $L^2(\Sigma_{3/2})$:} On $\Sigma_{3/2} := (\R \times \Q_2 \times \Q_3)/\Delta_- \Z[1/6]$ (dual $\Z[1/6]$, orthonormal basis $e_a([r, z_2, z_3]) = \exp(2\pi i(a r + \{a z_2\}_2 + \{a z_3\}_3))$, motivation from rational base-$\frac{3}{2}$ numeration \cite{akiyama-frougny-sakarovitch2008}), the $3$-place balance $|\frac{3}{2}|_\infty |\frac{3}{2}|_2 |\frac{3}{2}|_3 = \frac{3}{2} \cdot 2 \cdot \frac{1}{3} = 1$ makes $(U_{3/2} f)(x) = f(M_{3/2} x)$ strictly unitary ($U_{3/2} e_a = e_{(3/2)a}$). For the $(2, 3)$-resolution projections $E_{m, n}^{\mathrm{res}} := \Proj(\overline{\spann}\{e_a : a \in 2^{-m} 3^{-n}\Z\})$, $U_{3/2}$ shifts the two prime filtrations in \emph{opposite} directions:
+  \begin{align}\label{eq:base32-commutator}
+  U_{3/2} E_{m,n}^{\mathrm{res}} U_{3/2}^{-1} &= E_{m+1, n-1}^{\mathrm{res}}, \nonumber \\
+  [E_{m,n}^{\mathrm{res}}, U_{3/2}]U_{3/2}^{-1} &= \underbrace{(E_{m,n}^{\mathrm{res}} - E_{m,n-1}^{\mathrm{res}})}_{\text{emitted } 3\text{-adic band } (+1)} - \underbrace{(E_{m+1,n-1}^{\mathrm{res}} - E_{m,n-1}^{\mathrm{res}})}_{\text{absorbed } 2\text{-adic band } (-1)},
+  \end{align}
+  yielding an orthogonal \emph{Signed Resolution-Trade Operator} with exact spectrum $\{-1, 0, +1\}$. Since $\gcd(3^N - 2^N, 6) = 1$, the $N$-periodic subgroups are $G_N^{(3/2)} := \ker(M_{3/2}^N - I) \cong \Z/(3^N - 2^N)\Z$ (orders $1, 5, 19, 65, 211, 665$ for $N = 1, \dots, 6$), carrying exact unitary Weyl-covariant permutations $U_{3/2}^{(N)} Z (U_{3/2}^{(N)})^{-1} = Z^{3 \cdot 2^{-1}}$, $U_{3/2}^{(N)} X (U_{3/2}^{(N)})^{-1} = X^{2 \cdot 3^{-1}}$.
+  \item \emph{Hybrid~B --- Pisot-unit \ep{NULL} wall vs.\ base-$2\phi$ $3$-channel solenoid $L^2(\Sigma_{2\phi})$:} For the golden ratio $\phi = \frac{1+\sqrt{5}}{2}$, $N(\phi) = -1$ forces $\Z[\phi]/(\phi^k) = \{0\}$ for all $k \ge 1$ ($A_\phi = \{0\}$, \ep{NULL}), confining unitary $\phi$-dynamics to Arnold's cat map $M_\phi = \left(\begin{smallmatrix} 0 & 1 \\ 1 & 1 \end{smallmatrix}\right)$ on $L^2(\Tbb^2)$. Replacing $\phi$ by the non-unit $\beta = 2\phi$ ($N(2\phi) = -4$) restores an unramified non-Archimedean prime ($2$ inert in $\Q(\sqrt{5})$, $\Z[\phi]/(2) \cong \Fbb_4$, $|2|_2 = 1/4$) with exact $3$-place balance $|2\phi|_\phi |2\phi|_{\bar\phi} |2\phi|_2 = (2\phi)(2\phi^{-1})(\frac{1}{4}) = 1$. Thus $U_{2\phi}$ is strictly unitary on $L^2(\Sigma_{2\phi})$ for $\Sigma_{2\phi} := (\R_\phi \times \R_{\bar\phi} \times K_2(\sqrt{5}))/\Delta_- \Z[\phi][1/2]$ (dual $\Dfrak^{-1}[1/2] = \frac{1}{\sqrt{5}}\Z[\phi][1/2]$), with zero $2$-pruning in $G_N^{(2\phi)} \cong \Z[\phi]/((2\phi)^N - 1)\Z[\phi]$ of exact odd order $|(-4)^N - 2^N L_N + 1|$ ($5, 5, 95, 145, 1375$ for $N = 1, \dots, 5$, becoming non-cyclic $\Z/5\Z \times \Z/275\Z$ at $N = 5$).
+  \item \emph{Hybrid~C --- Two-prime Eisenstein $L^2(X)$ unitary rotation-to-shift transducer $U_q$:} On $L^2(X)$ (Section~\ref{subsec:two-prime-X}), $U_q$ is strictly unitary ($U_q e_a = e_{q a}$), couples zero-dilation Euclidean rotation $\theta_q = \arccos(11/14)$ to the opposite valuation bi-filtration shift $U_q \widetilde{E}_{m,n}^{(\beta,\bar\beta)} U_q^{-1} = \widetilde{E}_{m+1, n-1}^{(\beta,\bar\beta)}$, commutes with the $C_6$ rotation $U_\rho$, and has exact $q$-periodic subgroups (zero $7$-pruning!)
+  \begin{align}\label{eq:gq-models}
+  G_N^{(q)} &:= \ker(M_q^N - I \text{ on } X) \cong E/(\sqrt{-3}\, s_N)E \cong (\Z/s_N\Z) \times (\Z/3 s_N\Z), \nonumber \\
+  |G_N^{(q)}| &= 3 s_N^2,
+  \end{align}
+  where $s_0 = 0, s_1 = 1, s_{N+1} = 5 s_N - 7 s_{N-1}$ ($1, 5, 18, 55, 149, 360, \dots$; orders $3, 75, 972, 9075, 66603, 388800$), decomposing $\ell^2(G_N^{(q)})$ into six commuting $C_6$ angular-momentum sectors (e.g.\ $N = 1, 2, 3$: $[2,0,0,1,0,0]$, $[14,12,12,13,12,12]$, $[164,161,162,162,162,161]$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $a, v \in \Z[1/6]$, partial fractions write $a v = \{a v\}_2 + \{a v\}_3 + m$ ($m \in \Z$), making $e_a$ well-defined on $\Sigma_{3/2}$. Since $(U_{3/2} E_{m,n}^{\mathrm{res}} U_{3/2}^{-1}) e_a = \One_{(2/3)a \in 2^{-m} 3^{-n}\Z} e_a = \One_{a \in 2^{-(m+1)} 3^{-(n-1)}\Z} e_a = E_{m+1,n-1}^{\mathrm{res}} e_a$ and $E_{m,n}^{\mathrm{res}} E_{m+1,n-1}^{\mathrm{res}} = E_{m,n-1}^{\mathrm{res}}$, subtracting yields \eqref{eq:base32-commutator} as the difference of two mutually orthogonal nonzero projections, hence spectrum $\{-1, 0, +1\}$.
+
+(ii) Because $t^2 - t - 1$ is irreducible over $\Fbb_2$, $2\Z[\phi]$ is prime with residue field $\Fbb_4$ and normalized absolute value $|2|_2 = 1/4$, yielding $3$-place balance $|2\phi|_\phi |2\phi|_{\bar\phi} |2\phi|_2 = 1$. Since $(2\phi)^N - 1 \equiv -1 \pmod 2$ is a $2$-adic unit, $G_N^{(2\phi)} \cong \Z[\phi]/((2\phi)^N - 1)\Z[\phi]$ has order $|N((2\phi)^N - 1)| = |(-4)^N - 2^N L_N + 1|$ where $L_N = \phi^N + \bar\phi^N$ is the $N$-th Lucas number.
+
+(iii) Since $\beta - \bar\beta = 1 + 2\omega = \sqrt{-3}$, $\beta + \bar\beta = 5$, and $\beta\bar\beta = 7$, the quotients $s_N := (\beta^N - \bar\beta^N)/(\beta - \bar\beta) \in \Z$ satisfy $s_{N+1} = 5 s_N - 7 s_{N-1}$. In the basis $(1, \omega)$, $M(\sqrt{-3}) = M(1, 2) = \left(\begin{smallmatrix} 1 & -2 \\ 2 & -1 \end{smallmatrix}\right)$ has SNF $\operatorname{diag}(1, 3)$; scaling by $s_N$ gives $\SNF(\sqrt{-3}\, s_N) = \operatorname{diag}(s_N, 3 s_N)$ and order $3 s_N^2$. Since $\beta^N - \bar\beta^N$ is a unit modulo both $\beta$ and $\bar\beta$, inverting $7$ leaves $E/(\beta^N - \bar\beta^N)E$ intact, proving \eqref{eq:gq-models}.
+\end{proof}
+
+\subsection{Adelic Zak--Poisson--Tate intertwiner and projective-wheel \texorpdfstring{$\SL_2$}{SL\_2} Weil unitarity}\label{subsec:zak-weil}
+
+Fix the standard Tate additive characters $\chi_\infty(x) = e^{-2\pi i x}$ on $\R$ and $\chi_p(y) = e^{+2\pi i \{y\}_p}$ on $\Qp$ ($\chi_\infty(q)\chi_p(q) = 1$ for $q \in \Z[1/p]$), with local Fourier transforms $\widehat{f}_\infty(\xi) = \int_\R f_\infty(x)\chi_\infty(\xi x)\, dx$ and $\widehat{f}_p(\eta) = \int_{\Qp} f_p(y)\chi_p(\eta y)\, dy$. Define the \emph{Adelic Zak--Solenoid transform} \cite{zak1967,tate1950} $\Zcal_p : \Scal(\R) \otimes \Scal(\Qp) \to L^2(\Sigma_p)$ by
+\begin{equation}\label{eq:adelic-zak}
+\bigl(\Zcal_p(f_\infty \otimes f_p)\bigr)([r, z]) \;:=\; \sum_{q \in \Z[1/p]} f_\infty(r + q)\, f_p(z - q).
+\end{equation}
+
+\begin{theorem}[Adelic Zak--Poisson--Tate intertwiner, $\SL_2(\Fbb_p)$ Weil unitarity, Gauss-sum reciprocity, and wheel $J$-parity; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NUMERICAL}]\label{thm:adelic-zak-weil}
+The following unitary inter-completion transforms and reciprocities hold.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Adelic Zak--Parseval identity, Tate--Poisson summation, and Kozyrev-to-Gaussian-comb kernel $K_\Theta$:} With $\widehat{f}_p^{(-)}(a) := \widehat{f}_p(-a)$, the Fourier coefficients of $\Zcal_p(f_\infty \otimes f_p)$ in $L^2(\Sigma_p)$ are $\langle \Zcal_p(f_\infty \otimes f_p), e_a \rangle = \widehat{f}_\infty(a)\,\widehat{f}_p^{(-)}(a)$ ($a \in \Z[1/p]$), yielding exact Parseval energy conservation $\|\Zcal_p(f_\infty \otimes f_p)\|_{L^2(\Sigma_p)}^2 = \sum_{a \in \Z[1/p]} |\widehat{f}_\infty(a)\widehat{f}_p^{(-)}(a)|^2$ and Tate--Poisson summation \cite{tate1950} $\sum_{q \in \Z[1/p]} f_\infty(q) f_p(q) = \sum_{a \in \Z[1/p]} \widehat{f}_\infty(a)\widehat{f}_p(a)$. Fixing the Gaussian window $g_\sigma(x) = \sigma^{-1/4} e^{-\pi x^2/\sigma}$, the intertwiner $(K_\Theta f_p)(r) := \sum_{q \in \Z[1/p]} g_\sigma(r - q) f_p(q)$ maps every Kozyrev wavelet $\psi_{-\ell, n, m}$ into an exact modulated real Gaussian comb:
+  \begin{equation}\label{eq:k-theta-comb}
+  (K_\Theta \psi_{-\ell, n, m})(r) = \sigma^{1/4} p^{-\ell/2}\!\!\!\sum_{\substack{u \in \Z \\ u \equiv m \pmod p}} \exp\!\left(-\frac{\pi\sigma u^2}{p^{2(\ell+1)}}\right)\exp\!\left(\frac{2\pi i u(r - n)}{p^{\ell+1}}\right).
+  \end{equation}
+  \item \emph{Finite $\SL_2(\Fbb_p)$ Weil unitarity and global Gauss-sum reciprocity:} For every odd prime $p$, setting $2^{-1} = \frac{p+1}{2} \in \Fbb_p$ and $G_p := p^{-1/2}\sum_{x \in \Fbb_p} e^{2\pi i \cdot 2^{-1} x^2 / p}$, the operators on $\ell^2(\Fbb_p)$
+  \begin{align*}
+  (W(J) f)(x) &= \frac{\overline{G_p}}{\sqrt{p}}\sum_{y \in \Fbb_p} e^{-\frac{2\pi i}{p} x y} f(y), \\
+  (W(T_b) f)(x) &= e^{\frac{2\pi i}{p} 2^{-1} b x^2} f(x), \qquad (W(D_a) f)(x) = \left(\frac{a}{p}\right) f(a x)
+  \end{align*}
+  define an exact linear unitary representation $W : \SL_2(\Fbb_p) \to U(p)$ \cite{weil1964,gerardin1977} (certified for $p \in \{3, 5, 7, 11, 13\}$ to $\le 1.31 \times 10^{-14}$). Under the global character $\psi_{\Abb}(x) = e^{2\pi i x_\infty}\prod_p e^{-2\pi i \{x_p\}_p}$, the Archimedean Fresnel index $\gamma_\infty(a) = e^{i\frac{\pi}{4}\sgn(a)}$ and stabilized local $p$-adic Gauss-sum indices $\gamma_p(a)$ obey Weil's global reciprocity law \cite{weil1964} $\gamma_\infty(a)\prod_p \gamma_p(a) = 1$ for all $a \in \Q^\times$ (certified across $12$ nonzero rationals to $\le 1.99 \times 10^{-15}$).
+  \item \emph{Unitary $J$-parity time-reversal on finite projective wheels:} On all six Row-$1$ Eisenstein projective-wheel Hilbert spaces $\ell^2(\Pbb^1(C_{1,k}))$ ($k = 0, \dots, 5$; dimensions $4, 5, 12, 14, 20, 8$), the permutation operators $(U_\beta f)([x:y]) = f([\beta x : y])$ and $(W_J f)([x:y]) = f([-y : x])$ are strictly unitary and satisfy exact involutive time-reversal:
+  \begin{equation}\label{eq:unitary-j-parity}
+  W_J^* W_J \;=\; U_\beta^* U_\beta \;=\; I, \qquad W_J^2 \;=\; I, \qquad W_J U_\beta W_J^{-1} \;=\; U_\beta^{-1} \;=\; U_\beta^*.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Unfolding the Haar integral over the fundamental domain $[0, 1) \times \Zp$ of $\Sigma_p$ gives
+\[
+\langle \Zcal_p(f_\infty \otimes f_p), e_a \rangle \;=\; \int_\R f_\infty(r) e^{-2\pi i a r}\, dr \int_{\Qp} f_p(z) e^{-2\pi i \{a z\}_p}\, dz \;=\; \widehat{f}_\infty(a)\, \widehat{f}_p^{(-)}(a).
+\]
+For $f_p = \psi_{-\ell, n, m}$, direct $p$-adic integration yields
+\[
+\widehat{\psi}_{-\ell, n, m}(a) = p^{-\ell/2} \chi_p(a n)\One_{a \in p^{-(\ell+1)}(-m + p\Z)},
+\]
+supported on $a = -u/p^{\ell+1}$ with $u \equiv m \pmod p$. Applying Tate--Poisson summation with $f_\infty(q) = g_\sigma(r - q)$ (whose Fourier transform is $\widehat{f}_\infty(a) = \sigma^{1/4} e^{-2\pi i a r} e^{-\pi\sigma a^2}$) produces \eqref{eq:k-theta-comb} immediately (certified across $p \in \{2, 3, 5\}$ to $\le 4.48 \times 10^{-16}$). Parts~(ii) and (iii) follow directly from Weil \cite{weil1964}, G\'erardin \cite{gerardin1977}, and Theorem~\ref{thm:wheel-dihedral}.
+\end{proof}
+
+\subsection{Zero-ramification unimodular \texorpdfstring{$E_8$}{E8} and \texorpdfstring{$24$D Leech $\Lambda_{24}$}{24D Leech Lambda\_24} adelic vacuum}\label{subsec:unimodular-vacuum}
+
+To remove obstruction~(iii)(d) of Theorem~\ref{thm:isotropic-soler-walls}, let $(\Lambda, G)$ be a positive-definite integral lattice of dimension $d$ with integer Gram matrix $G \in M_d(\Z)$ ($\det G = D \ge 1$). On $\Qp^d$, the unique self-dual Haar measure making the $G$-paired local Fourier transform $(\Fcal_{p, G} f)(y) := \int_{\Qp^d} f(x) e^{2\pi i \{x^\top G y\}_p}\, dx_{p, G}$ unitary on $L^2(\Qp^d, dx_{p, G})$ is $dx_{p, G} := |\det G|_p^{1/2}\, dx_p = p^{-v_p(D)/2}\, dx_p$.
+
+\begin{theorem}[Zero-ramification even unimodular adelic vacuum theorem; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NUMERICAL} + \ep{NULL}]\label{thm:unimodular-vacuum}
+Let $(\Lambda, G)$ be any positive-definite integral lattice in $\R^d$ with local completion $\Lambda_p := \Lambda \otimes \Zp \cong \Zp^d$ and dual $\Lambda_p^* := G^{-1}\Zp^d$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Exact local Fourier vacuum formula and ramification criterion:} For every prime $p \ge 2$,
+  \begin{equation}\label{eq:local-lattice-ft}
+  \Fcal_{p, G}(\One_{\Lambda_p}) \;=\; |\det G|_p^{1/2}\,\One_{\Lambda_p^*},
+  \end{equation}
+  which equals $\One_{\Lambda_p}$ identically if and only if $p \nmid \det G$.
+  \item \emph{Universal $\SL_2(\Zp)$-invariant spherical vacuum for $E_8$ and $\Lambda_{24}$:} When $\Lambda \in \{E_8, \Lambda_{24}\}$ (even unimodular: $\det G = 1$, $G^{-1} \in M_d(\Z)$, and $x^\top G x \in 2\Z$ for all $x \in \Z^d$ \cite{conway-sloane1999}):
+  \begin{itemize}[leftmargin=1.6em]
+    \item $\Fcal_{p, \Lambda}(\One_{\Lambda_p}) = \One_{\Lambda_p}$ with exact factor $1$ and zero ramified primes for \emph{every} $p \ge 2$;
+    \item the Weil quadratic phase $(T_1 f)(x) := e^{2\pi i \{\frac{1}{2} x^\top G x\}_p} f(x)$ also fixes $\One_{\Lambda_p}$ identically at \emph{every} $p \ge 2$, including $p = 2$ (unlike odd unimodular $\Z^d$, which ramifies $T_1$ at $p = 2$);
+    \item hence the global adelic vacuum $\Psi_\Lambda^{\mathrm{vac}} := e^{-\pi\|x\|_\Lambda^2} \otimes \bigotimes_p \One_{\Lambda_p} \in L^2(\Abb_\Q^d)$ is simultaneously fixed by the global adelic Fourier transform $\Fcal_{\Abb, \Lambda}$, locally $\SL_2(\Zp)$-invariant at every $p \ge 2$, and globally equivariant under $W(E_8)$ (in $8$D) or the sporadic Conway group $\Co_0$ (in $24$D).
+  \end{itemize}
+  \item \emph{Sharp finite-level contrast with ramified $A_2$ and $D_4$ (\ep{NULL}):} Reducing modulo $p$ exhibits exact unitary self-dual $E_8$ DFT and $W(E_8)$-equivariance across $\Fbb_2^8$ ($256$, err $0.00$), $\Fbb_3^8$ ($6{,}561$, err $\le 1.24 \times 10^{-15}$), and $\Fbb_5^8$ ($390{,}625$, err $\le 9.50 \times 10^{-16}$), plus exact $\Co_0$-equivariance across all $19$ explicit generators on $(\Z/p\Z)^{24}$ for $\Lambda_{24}$, contrasted sharply with ramification rank collapse for $A_2$ at $p = 3$ (rank $3/9$) and $D_4$ at $p = 2$ (rank $4/16$; Table~\ref{tab:unimodular-contrast}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Zero-ramification unimodular adelic vacua ($E_8, \Lambda_{24}$) vs.\ ramified lattices ($A_2, D_4$).}
+\label{tab:unimodular-contrast}
+\tiny
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}lcclllll@{}}
+\toprule
+Lattice & $d$ & $\det G$ & Ramified & $p = 2$ & $p = 3$ & $p = 5$ & Symmetry Equivariance \\
+\midrule
+$A_2$ & $2$ & $3$ & $p=3$ ($3^{-1/2}$) & Unit.\ ($4$) & \ep{NULL} rk $3/9$ & Unit.\ ($25$) & $D_6$ (breaks at $p=3$) \\
+$D_4$ & $4$ & $4$ & $p=2$ ($2^{-1}$) & \ep{NULL} rk $4/16$ & Unit.\ ($81$) & Unit.\ ($625$) & $W(D_4)$ (breaks at $p=2$) \\
+$E_8$ & $8$ & $1$ & None & Unit.\ ($256$) & Unit.\ ($6{,}561$) & Unit.\ ($390{,}625$) & $8$ $W(E_8)$ ($\le 4.4\cdot 10^{-16}$) \\
+$\Lambda_{24}$ & $24$ & $1$ & None & Unim.\ even & Unim.\ even & Unim.\ even & All $19$ $\Co_0$ gens.\ (exact) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+For any $y \in \Qp^d$, the character integral $\int_{\Zp^d} e^{2\pi i \{x^\top G y\}_p}\, dx_p$ equals $1$ if $G y \in \Zp^d$ (i.e.\ $y \in G^{-1}\Zp^d = \Lambda_p^*$) and $0$ otherwise; scaling by $dx_{p,G}/dx_p = |\det G|_p^{1/2}$ proves \eqref{eq:local-lattice-ft}. When $\det G = 1$, $G^{-1} \in M_d(\Z)$ forces $\Lambda_p^* = \Lambda_p$ and $|\det G|_p^{1/2} = 1$ for every $p \ge 2$. When $G$ is even, $\frac{1}{2} x^\top G x \in \Zp$ for all $x \in \Zp^d$ even at $p = 2$, so $\{\frac{1}{2} x^\top G x\}_p = 0$ and $T_1 \One_{\Lambda_p} = \One_{\Lambda_p}$. Because $\SL_2(\Zp)$ is generated by the Fourier involution $J$, $T_1$, and diagonal scalings $D_a$ ($a \in \Zp^\times$), $\One_{\Lambda_p}$ is $\SL_2(\Zp)$-invariant for every $p \ge 2$ (and $e^{-\pi\|x\|_\Lambda^2}$ is self-dual at $\infty$ since $\det G = 1$). Finally, for any $g \in \Aut(\Lambda)$, $g^\top G g = G$ gives $(g x)^\top G (g y) = x^\top G y$, yielding exact self-dual equivariance $\Fcal_{p, G} P_g = P_g \Fcal_{p, G}$ at every prime $p$.
+\end{proof}

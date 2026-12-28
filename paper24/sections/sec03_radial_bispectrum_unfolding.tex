@@ -1,0 +1,209 @@
+% ==============================================================================
+% Section 3: Radial Unfolding, Bispectrum, 5-Tier Hierarchy, & Rohlin Entropy
+% ==============================================================================
+
+\section{Universal Single-Radius Radial Unfolding, Bispectrum Separation, the \texorpdfstring{$5$}{5}-Tier Hierarchy, and Rohlin Collision-Entropy Conservation}\label{sec:radial}
+
+The Patterson homometric collision $S_{D_A}(1, \theta) \equiv S_{D_B}(1, \theta)$ of Theorem~\ref{thm:patterson-twins} lives exclusively on the unit circle $|z| = 1$. In this section we prove that moving to \emph{any single} off-unit radius $q \in (0, \infty) \setminus \{1\}$ shatters the entire Patterson ambiguity across all finite sets $D \subset \Z_{\ge 0}$ (Main Theorem~C), derive the exact radial bifurcation law for $D_A, D_B$, establish translation-invariant bispectrum unfolding, complete the $5$-tier inverse-geometry hierarchy via complex-phase and Cuntz--Weyl observables, and prove the Rohlin collision-entropy conservation law lifting non-unitary expanding torus maps to invertible solenoid codecs.
+
+\subsection{Exact radial bifurcation law for the Patterson twins \texorpdfstring{$D_A, D_B$}{DA, DB}}\label{subsec:radial-splitting}
+
+For any finite nonempty set $D \subset \Z_{\ge 0}$ with generating polynomial $P_D(z) := \sum_{d \in D} z^d$, define its \emph{radial deformed Fourier mask} and \emph{radial power spectrum} at radius $q \in (0, \infty)$ and angle $\theta \in \R$ by
+\begin{equation}\label{eq:radial-spectrum}
+M_D(q, \theta) := \frac{1}{|D|} P_D(q e^{i\theta}), \quad S_D(q, \theta) := \bigl|M_D(q, \theta)\bigr|^2 = \frac{1}{|D|^2} P_D(q e^{i\theta}) P_D(q e^{-i\theta}).
+\end{equation}
+For the norm-$7$ Patterson twins \eqref{eq:patterson-twins}, write $P_{D_A}(z) = A(z) G(z)$ and $P_{D_B}(z) = A(z) G^*(z)$ with $A(z) := \Phi_7(z)(z^3 - z^2 + 1)$ ($\deg A = 9$), $G(z) := z^7 - z^4 + 1$, and $G^*(z) := z^7 - z^3 + 1$.
+
+\begin{theorem}[Exact radial bifurcation and splitting law for $D_A, D_B$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:radial-splitting}
+Set $\Delta S(q, \theta) := S_{D_A}(q, \theta) - S_{D_B}(q, \theta)$ and $\delta := q - 1$. Then the following hold.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Unit-circle collision:} $\Delta S(1, \theta) \equiv 0$ identically for all $\theta \in \R$.
+  \item \emph{Exact closed-form radial splitting law:} For every $q \in (0, \infty)$ and every $\theta \in \R$,
+  \begin{equation}\label{eq:radial-splitting-exact}
+  49\,\Delta S(q, \theta) \;=\; \bigl|A(q e^{i\theta})\bigr|^2\,\Bigl[\, q^6(q^2 - 1) - 2 q^3(q^8 - 1)\cos 3\theta + 2 q^4(q^6 - 1)\cos 4\theta \,\Bigr].
+  \end{equation}
+  \item \emph{Exact leading bifurcation order $m_* = 1$:} Expanding $\Delta S(1 + \delta, \theta) = \sum_{m=1}^{32} c_m(\theta)\,\delta^m$ in powers of $\delta = q - 1$, the leading non-vanishing bifurcation order is $m_* = 1$, with closed-form first-order cosine polynomial
+  \begin{equation}\label{eq:c1-closed}
+  49\, c_1(\theta) \;=\; 2\,\bigl|A(e^{i\theta})\bigr|^2\,\bigl(1 - 8\cos 3\theta + 6\cos 4\theta\bigr),
+  \end{equation}
+  expanding explicitly into $13$ nonzero harmonics ($\cos 7\theta$ and $\cos k\theta$ for $k \ge 14$ vanish identically):
+  \begin{align}
+  49\, c_1(\theta) =\;& -14 + 4\cos\theta - 40\cos 2\theta - 80\cos 3\theta + 44\cos 4\theta + 8\cos 5\theta \nonumber \\
+  & - 36\cos 6\theta - 8\cos 8\theta + 8\cos 9\theta + 24\cos 10\theta - 16\cos 11\theta \nonumber \\
+  & - 4\cos 12\theta + 12\cos 13\theta, \label{eq:c1-harmonics}
+  \end{align}
+  and exact quadratic term
+  \begin{align}
+  49\, c_2(\theta) =\;& -203 + 86\cos\theta - 540\cos 2\theta - 1240\cos 3\theta + 726\cos 4\theta + 84\cos 5\theta \nonumber \\
+  & - 554\cos 6\theta - 124\cos 8\theta + 100\cos 9\theta + 372\cos 10\theta - 264\cos 11\theta \nonumber \\
+  & - 50\cos 12\theta + 186\cos 13\theta. \label{eq:c2-harmonics}
+  \end{align}
+  At $\theta = 0$, $c_1(0) = -2$ and $c_2(0) = -29$, while $\max_\theta |c_1(\theta)| = 3.863708\dots$
+  \item \emph{Global off-unit separation:} For every single $q \in (0, \infty) \setminus \{1\}$, $S_{D_A}(q, \cdot) \not\equiv S_{D_B}(q, \cdot)$ as functions of $\theta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $z = q e^{i\theta}$, so $z\bar z = q^2$ and $z^k + \bar z^k = 2 q^k \cos(k\theta)$. Expanding the two factor moduli gives
+\begin{align*}
+|G(z)|^2 &= (z^7 - z^4 + 1)(\bar z^7 - \bar z^4 + 1) \\
+         &= q^{14} + q^8 + 1 - q^8(z^3 + \bar z^3) + (z^7 + \bar z^7) - (z^4 + \bar z^4), \\
+|G^*(z)|^2 &= (z^7 - z^3 + 1)(\bar z^7 - \bar z^3 + 1) \\
+           &= q^{14} + q^6 + 1 - q^6(z^4 + \bar z^4) + (z^7 + \bar z^7) - (z^3 + \bar z^3).
+\end{align*}
+Subtracting cancels $q^{14} + 1 + (z^7 + \bar z^7)$ identically and leaves
+\[
+|G(q e^{i\theta})|^2 - |G^*(q e^{i\theta})|^2 = q^6(q^2 - 1) - 2 q^3(q^8 - 1)\cos 3\theta + 2 q^4(q^6 - 1)\cos 4\theta.
+\]
+Multiplying by $|A(q e^{i\theta})|^2$ yields \eqref{eq:radial-splitting-exact}, which vanishes identically at $q = 1$. Substituting $q = 1 + \delta$ gives $q^2 - 1 = 2\delta + O(\delta^2)$, $q^8 - 1 = 8\delta + O(\delta^2)$, and $q^6 - 1 = 6\delta + O(\delta^2)$, establishing \eqref{eq:c1-closed}; expanding the exact integer Laurent polynomial yields \eqref{eq:c1-harmonics}--\eqref{eq:c2-harmonics}. At $\theta = 0$, $A(1) = 7$, so $49 c_1(0) = 2 \cdot 49(1 - 8 + 6) = -98 \implies c_1(0) = -2$ (equivalently from the means $\bar d_A = 7, \bar d_B = 8$: $(1 + 7\delta)^2 - (1 + 8\delta)^2 = -2\delta + O(\delta^2)$). Finally, for any $q \in (0, \infty) \setminus \{1\}$, the bracketed trigonometric polynomial in \eqref{eq:radial-splitting-exact} has nonzero $\cos 4\theta$ coefficient $2q^4(q^6 - 1) \neq 0$, while $A(qe^{i\theta})$ has at most $9$ zeros on $|z| = q$, proving $\Delta S(q, \cdot) \not\equiv 0$.
+\end{proof}
+
+\subsection{The Universal Single-Radius Radial Patterson Unfolding Theorem}\label{subsec:single-radius-unfolding}
+
+Theorem~\ref{thm:radial-splitting} is a special case of a universal complex-analytic rigidity phenomenon: a \emph{single} off-unit radius $q \neq 1$ separates \emph{every} pair of distinct finite sets in $\Z_{\ge 0}$, including reversals $D \leftrightarrow N - D$, shifts $D \leftrightarrow D + c$, and all non-palindromic factor reversals---and the monic/$|P(0)| = 1$ hypothesis is sharp.
+
+\begin{theorem}[Universal Single-Radius Radial Patterson Unfolding Theorem and sharp non-monic boundary; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:single-radius-unfolding}
+Fix any single radial parameter $q \in (0, \infty) \setminus \{1\}$. The following hold.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Universal set uniqueness from a single $q \neq 1$:} For any two finite nonempty sets $D_1, D_2 \subset \Z_{\ge 0}$ (without assuming $|D_1| = |D_2|$ or $0 \in D_j$),
+  \begin{equation}\label{eq:universal-unfolding}
+  \bigl|P_{D_1}(q e^{i\theta})\bigr|^2 \;\equiv\; \bigl|P_{D_2}(q e^{i\theta})\bigr|^2 \quad (\forall\,\theta \in \R) \qquad\Longleftrightarrow\qquad D_1 \;=\; D_2.
+  \end{equation}
+  When $0 \in D_1 \cap D_2$, the same equivalence holds for the normalized spectra: $S_{D_1}(q, \cdot) \equiv S_{D_2}(q, \cdot) \iff D_1 = D_2$. In particular, any single $q \neq 1$ separates every non-palindromic set $D_1$ from its reversal $\max(D_1) - D_1$.
+  \item \emph{General factor-reversal criterion over $\R[z]$:} For any nonzero polynomials $A, B \in \R[z]$ with $B(0) \neq 0$, $\deg B = m \ge 1$, and reciprocal $B^*(z) := z^m B(z^{-1})$,
+  \begin{equation}\label{eq:factor-reversal-iff}
+  \bigl|A(q e^{i\theta}) B(q e^{i\theta})\bigr|^2 \equiv \bigl|A(q e^{i\theta}) B^*(q e^{i\theta})\bigr|^2 \;\; (\forall\,\theta \in \R) \;\Longleftrightarrow\; B^*(z) = \pm B(z).
+  \end{equation}
+  \item \emph{Single-scalar DC-mode uniqueness:} Whenever $q \in (0, 1/\sqrt{2}] \cup [\sqrt{2}, \infty)$ or $q > 0$ is transcendental, even the single scalar Parseval DC mode $c_0(D; q) := \frac{1}{2\pi}\int_0^{2\pi} |P_D(qe^{i\theta})|^2\, d\theta = \sum_{d \in D} q^{2d}$ uniquely determines $D \subset \Z_{\ge 0}$.
+  \item \emph{Sharpness witness (\ep{NULL} non-monic Blaschke collision):} For general integer polynomials with $|P(0)| \neq |\lc(P)|$, a single $q \neq 1$ can suffer an exact Blaschke-reflection collision $B(z) \mapsto q^{-m} z^m B(q^2 z^{-1})$. Explicitly, $P_1(z) = 4 + z$ and $P_2(z) = 2 + 2z$ satisfy $|P_1(2e^{i\theta})|^2 \equiv 20 + 16\cos\theta \equiv |P_2(2e^{i\theta})|^2$ identically at $q = 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Put $c_j := \min D_j \ge 0$ and factor $P_{D_j}(z) = z^{c_j} Q_j(z)$, where $Q_j \in \Z[z]$ is monic with $Q_j(0) = 1$ and $n_j := \deg Q_j$. Because $P_{D_j}$ has real coefficients, $\overline{P_{D_j}(qe^{i\theta})} = P_{D_j}(qe^{-i\theta})$. Thus the Laurent polynomial $P_{D_1}(qz)P_{D_1}(qz^{-1}) - P_{D_2}(qz)P_{D_2}(qz^{-1}) \in \C[z, z^{-1}]$ vanishes on the entire unit circle $S^1$, hence vanishes identically in $\C[z, z^{-1}]$:
+\[
+q^{2c_1} Q_1(qz) Q_1(qz^{-1}) \;\equiv\; q^{2c_2} Q_2(qz) Q_2(qz^{-1}).
+\]
+The highest positive power of $z$ on side $j$ is $q^{2c_j + n_j} z^{n_j}$ (using $\lc(Q_j) = Q_j(0) = 1$). Equating degrees and leading coefficients forces $n_1 = n_2$ and $q^{2c_1} = q^{2c_2}$, hence $c_1 = c_2$ because $q \neq 1$. (For normalized $S_{D_j}$ with $0 \in D_1 \cap D_2$, $c_1 = c_2 = 0$ and the leading $z^{n_j}$ coefficient is $q^{n_j}/|D_j|^2$, forcing $n_1 = n_2$ and $|D_1| = |D_2|$.) Thus $Q_1(qz)Q_1(qz^{-1}) \equiv Q_2(qz)Q_2(qz^{-1})$.
+
+Let $A := \gcd_{\Z[z]}(Q_1, Q_2)$ (monic by Gauss's Lemma), and write $Q_1 = A B_1$, $Q_2 = A B_2$ with $B_1, B_2 \in \Z[z]$ monic, $\gcd_{\C[z]}(B_1, B_2) = 1$, $m := \deg B_1 = \deg B_2$, and $|B_1(0)| = |B_2(0)| = 1$ (since $A(0) B_j(0) = Q_j(0) = 1$). Cancelling $A(qz)A(qz^{-1})$ yields $B_1(qz)B_1(qz^{-1}) \equiv B_2(qz)B_2(qz^{-1})$. Let $Z(f)$ denote the zero multiset of $f$ in $\C^*$. Equating zero multisets gives
+\[
+q^{-1} Z(B_1) \;\sqcup\; q Z(B_1)^{-1} \;=\; q^{-1} Z(B_2) \;\sqcup\; q Z(B_2)^{-1}.
+\]
+Because $\gcd(B_1, B_2) = 1$, the multisets $q^{-1} Z(B_1)$ and $q^{-1} Z(B_2)$ have disjoint supports; hence every element of $q^{-1} Z(B_1)$ (counting multiplicity) must belong to $q Z(B_2)^{-1}$. Because both multisets have the same cardinality $m$, this forces exact multiset equality $Z(B_2) = q^2 Z(B_1)^{-1}$. Taking the product of moduli and invoking Vieta's formula $\prod_{\alpha \in Z(B_j)} |\alpha| = |B_j(0)| = 1$ yields
+\[
+1 \;=\; \prod_{\gamma \in Z(B_2)} |\gamma| \;=\; \prod_{\alpha \in Z(B_1)} \frac{q^2}{|\alpha|} \;=\; q^{2m}.
+\]
+Since $q \in (0, \infty) \setminus \{1\}$, this forces $m = 0$, whence $B_1 = B_2 = 1$, $Q_1 = Q_2$, and $D_1 = D_2$.
+
+(ii) Dividing by $|A(qz)|^2$ on $S^1$ and continuing analytically gives $B(qz)B(qz^{-1}) \equiv B^*(qz)B^*(qz^{-1})$. In the group ring $\Z[\C^*]$, write $\mu := \sum_{\alpha \in Z(B)} [\alpha]$ and let $T_q[\alpha] := [q\alpha]$ and $\mu^{-1} := \sum_{\alpha \in Z(B)} [\alpha^{-1}]$. Zero-multiset equality reads
+\[
+T_{q^{-1}}\mu + T_q\mu^{-1} \;=\; T_{q^{-1}}\mu^{-1} + T_q\mu \;\Longleftrightarrow\; (T_q - T_{q^{-1}})(\mu - \mu^{-1}) \;=\; 0.
+\]
+Suppose $\nu := \mu - \mu^{-1} \neq 0$. If $q > 1$, choose $\alpha_0 \in \supp(\nu)$ maximizing $|\alpha_0|$ (if $q < 1$, choose $\alpha_0$ minimizing $|\alpha_0|$). Then $q\alpha_0 \in \supp(T_q \nu)$ has modulus strictly greater (resp.\ smaller) than every element of $\supp(T_{q^{-1}}\nu)$, a contradiction. Hence $\mu = \mu^{-1}$, so $Z(B) = Z(B)^{-1}$, giving $B^* = c B$ for some $c \in \R^\times$; applying $^*$ again yields $c^2 = 1$, so $B^* = \pm B$.
+
+(iii) If $b := q^2 \ge 2$ and $D_1 \neq D_2$ with $M := \max(D_1 \triangle D_2) \in D_1 \setminus D_2$, then $\sum_{d \in D_1} b^d - \sum_{d \in D_2} b^d \ge b^M - \sum_{j=0}^{M-1} b^j = \frac{(b-2)b^M + 1}{b-1} > 0$. The case $0 < b \le 1/2$ follows symmetrically by taking $\min(D_1 \triangle D_2)$, and for transcendental $q$, $P_{D_1}(q^2) = P_{D_2}(q^2)$ forces $P_{D_1} \equiv P_{D_2}$.
+
+(iv) Direct expansion at $q = 2$ gives $|4 + 2e^{i\theta}|^2 = 16 + 4 + 16\cos\theta = 20 + 16\cos\theta = |2 + 4e^{i\theta}|^2$.
+\end{proof}
+
+\subsection{Translation-invariant bispectrum unfolding and \texorpdfstring{$\kappa_3$}{kappa\_3} extraction}\label{subsec:bispectrum}
+
+Radial continuation $q \neq 1$ breaks translation invariance ($S_{D+c}(q,\theta) = q^{2c} S_D(q,\theta)$). When an observer requires a strictly translation-invariant unit-circle observable that still pierces Wall~2, the minimal higher-order correlator is the \emph{bispectrum}
+\begin{equation}\label{eq:bispectrum-def}
+\Bcal_D(\xi_1, \xi_2) \;:=\; m_D(\xi_1)\, m_D(\xi_2)\, m_D(-\xi_1 - \xi_2), \qquad m_D(\xi) := \frac{1}{|D|}\sum_{d \in D} e^{-2\pi i d \xi}.
+\end{equation}
+
+\begin{theorem}[Translation-invariant bispectrum unfolding and cubic $\kappa_3$ extraction; \ep{PROVED (unconditional)} + \ep{NUMERICAL}]\label{thm:bispectrum}
+Let $D \subset \Z$ be any finite nonempty set. Then the following hold.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Exact Euclidean symmetries:} For every shift $c \in \Z$, $\Bcal_{D + c}(\xi_1, \xi_2) \equiv \Bcal_D(\xi_1, \xi_2)$, while central inversion satisfies $\Bcal_{-D + c}(\xi_1, \xi_2) \equiv \overline{\Bcal_D(\xi_1, \xi_2)}$. In particular, $|\im\Bcal_D(\xi_1, \xi_2)|$ is invariant under the full $1$D Euclidean isometry group $D \mapsto \pm D + c$.
+  \item \emph{Exact order-$3$ cumulant extraction:} Near $(\xi_1, \xi_2) = (0, 0)$, the imaginary part of $\Bcal_D$ vanishes to order $2$ and isolates the third central moment $\kappa_3(D)$ at exact leading cubic order $m_* = 3$:
+  \begin{align}\label{eq:bispectrum-taylor}
+  \im\Bcal_D(\xi_1, \xi_2) &= -4\pi^3 \kappa_3(D)\,\xi_1\xi_2(\xi_1 + \xi_2) + O(\|\xi\|^5), \nonumber \\
+  \im\Bcal_D(\varepsilon, \varepsilon) &= -8\pi^3 \kappa_3(D)\,\varepsilon^3 + O(\varepsilon^5).
+  \end{align}
+  For the Patterson twins $D_A, D_B$, evaluating at $\varepsilon = 10^{-16}$ ($80$-dps arithmetic) extracts $\kappa_3(D_A) = +42$ and $\kappa_3(D_B) = -30$ to residual $< 10^{-27}$, and over $(\R/\Z)^2$ the bispectrum achieves macroscopic separation $\max|\im(\Bcal_{D_A} - \Bcal_{D_B})| = 0.160949\dots$, $\max|\im(\Bcal_{D_A} - \Bcal_{-D_B})| = 0.150851\dots$, and $\max|\Bcal_{D_A} - \Bcal_{D_B}| = 0.185563\dots$
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $m_{D+c}(\xi) = e^{-2\pi i c \xi} m_D(\xi)$, the three phase factors in \eqref{eq:bispectrum-def} multiply to $e^{-2\pi i c(\xi_1 + \xi_2 - \xi_1 - \xi_2)} = 1$, while $m_{-D}(\xi) = \overline{m_D(\xi)}$ gives $\Bcal_{-D} = \overline{\Bcal_D}$.
+
+(ii) Near $\xi = 0$, the cumulant expansion reads $\ln m_D(\xi) = \sum_{n \ge 1} \frac{\kappa_n(D)}{n!}(-2\pi i\xi)^n$, where $\kappa_1 = \bar d$, $\kappa_2 = \operatorname{Var}(D)$, and $\kappa_3(D) = \frac{1}{|D|}\sum_{d \in D}(d - \bar d)^3$. Summing $\ln m_D$ at $\xi_1, \xi_2$, and $-\xi_1 - \xi_2$ cancels $\kappa_1$ identically, leaves the purely real quadratic term $-4\pi^2 \kappa_2(\xi_1^2 + \xi_1\xi_2 + \xi_2^2)$, and using $\xi_1^3 + \xi_2^3 + (-\xi_1 - \xi_2)^3 = -3\xi_1\xi_2(\xi_1 + \xi_2)$ yields the cubic term $\frac{(-2\pi i)^3}{6}(-3)\kappa_3(D)\xi_1\xi_2(\xi_1+\xi_2) = -4\pi^3 i \kappa_3(D)\xi_1\xi_2(\xi_1+\xi_2)$. Exponentiating gives \eqref{eq:bispectrum-taylor}.
+\end{proof}
+
+\subsection{The exact \texorpdfstring{$5$}{5}-tier inverse-geometry reconstruction hierarchy}\label{subsec:five-tier}
+
+To recover an arbitrary digit set $D' \subset E$ verbatim (breaking both Wall~1 and Wall~2 in two dimensions), adjoin the digit-dependent Cuntz $\Ocal_7$ isometries \cite{cuntz1977,bratteli-jorgensen2002} on $L^2(F', \mu_{F'})$,
+\begin{equation}\label{eq:cuntz-isometries}
+\bigl(V_d^{(D')} f\bigr)(x) \;:=\; \sqrt{7}\,\One_{\beta^{-1}(F'+d)}(x)\, f(\beta x - d) \qquad (d \in D'),
+\end{equation}
+satisfying $(V_d^{(D')})^* V_e^{(D')} = \delta_{d,e} I$ and $\sum_{d \in D'} V_d^{(D')}(V_d^{(D')})^* = I$. Testing against the ground state $\psi_0 := \One_{F'}$ and Euclidean Weyl modulations $(W_\xi f)(x) = e^{-2\pi i \langle x, \xi \rangle} f(x)$ yields the single-branch Cuntz--Weyl correlations and one-scale tile-FT ratio
+\begin{equation}\label{eq:cuntz-weyl-corr}
+\bigl\langle \psi_0, W_\xi V_d^{(D')} \psi_0 \bigr\rangle = \frac{1}{\sqrt{7}} e^{-2\pi i \langle d, (B^\top)^{-1}\xi \rangle} \widehat{\mu_{F'}}\bigl((B^\top)^{-1}\xi\bigr), \quad m_{D'}(\eta) = \frac{\widehat{\mu_{F'}}(B^\top \eta)}{\widehat{\mu_{F'}}(\eta)}.
+\end{equation}
+
+\begin{theorem}[Exact $5$-tier inverse-geometry reconstruction hierarchy and level-$1$ blindness; \ep{PROVED (unconditional)} + \ep{NUMERICAL} + \ep{NULL}]\label{thm:five-tier-hierarchy}
+Fix the Eisenstein lattice $E$ and an unknown expanding norm-$7$ radix tiling $(B, E, D', F')$ ($\beta = 3 + \omega$). Observational reconstruction stratifies strictly into the five tiers summarized in Table~\ref{tab:five-tier}. In particular:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Level-$1$ mask blindness (\ep{NULL}):} For every CRS $D'$ modulo $\beta E$ and every $\xi \in (B^\top)^{-1}\Z^2/\Z^2$, $m_{D'}(\xi) = \delta_{\xi, 0}$ identically; thus level-$1$ mask data certifies only that $D'$ is a CRS and is completely blind to all coset-preserving perturbations.
+  \item \emph{Verbatim level-$k \ge 2$ complex-phase and Cuntz--Weyl recovery:} On the finite ring $R_k = E/\beta^k E$ (order $7^k$, Pontryagin dual $(B^\top)^{-k}\Z^2/\Z^2$), finite Fourier inversion recovers the indicator of $D' \bmod \beta^k E$ exactly:
+  \begin{equation}\label{eq:levelk-inversion}
+  \One_{D' \bmod \beta^k}(x) \;=\; \frac{7}{7^k}\sum_{\xi \in (B^\top)^{-k}\Z^2/\Z^2} m_{D'}(\xi)\, e^{2\pi i \langle x, \xi \rangle} \qquad (\forall\, x \in R_k).
+  \end{equation}
+  Whenever $N(d) < 7^k/4$ for all $d \in D'$ (e.g.\ $N(d) \le 85$ at $k = 3$), lifting each recovered coset in $R_k$ to its unique minimal-norm representative in $E$ reconstructs $D' \subset E$ verbatim (with zero translation or Patterson ambiguity), and Theorem~\ref{thm:markov-tiling} then deterministically recovers $(B, E, D', m(F'), \Ncal(F'), \dimH(\partial F'))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{The exact $5$-tier inverse-geometry reconstruction hierarchy for $(B, E, D', F')$.}
+\label{tab:five-tier}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lp{3.35cm}p{3.65cm}p{3.55cm}@{}}
+\toprule
+Tier & Measured Observable & Uniquely Recovered Data & Sharp Blind Spot \ep{NULL} \\
+\midrule
+\textbf{Tier 0} & Unlabeled counts $\{P_{N,k}\}$ & Norm $N(\beta)$ and $|\Tr(B)|$ & Ambiguous up to $\beta \leftrightarrow \bar\beta$, $C_6$, and all $D'$ \\
+\textbf{Tier 1} & Labeled $P_{N,k}$ + entire algebra $\{U, S, E_j, \Pi_m\}$ & Oriented base $B$ via $3$ counts (Thm.~\ref{thm:c6-c4-dft}) & Completely blind to $D'$, $m$, $\Ncal$, $\dimH$ (Thms.~\ref{thm:isospectral-null}, \ref{thm:atlas-20}, \ref{thm:caoa-sectors}) \\
+\textbf{Tier 1.5} & Tier 1 + level-$1$ mask $m_{D'}|_{(B^\top)^{-1}\Z^2/\Z^2}$ & Certifies $D'$ is a CRS mod $\beta E$ & Still $100\%$ blind to all coset perturbations ($m_{D'} \equiv \delta_{\xi, 0}$) \\
+\textbf{Tier 2A} & Tier 1 + modulus-only $|m_{D'}(\xi)|^2$ ($7^k > 4\diam(D')^2$) & Exact $\mu_{D'}$, $M_{\Ncal}$, $m(F')$, $\dimH(\partial F')$ (Thm.~\ref{thm:patterson-twins}) & Blind to Patterson twins ($D_A$ vs.\ $D_B$, $|\kappa_3|=42 \neq 30$) and $D' \leftrightarrow -D'$ \\
+\textbf{Tier 2B/3} & Tier 1 + radial $|P_{D'}(qe^{i\theta})|^2$ ($q \neq 1$), bispectrum $\Bcal_{D'}$, complex $m_{D'}$ ($k \ge 2$), or Cuntz--Weyl \eqref{eq:cuntz-weyl-corr} & Verbatim $D' \subset E$ (radial/phase/Cuntz--Weyl) or $\Isom$-class via $\Bcal_{D'}$, hence full $(B, E, D', m, \Ncal, \dimH)$ & None (verbatim recovery certified to $\le 1.11 \times 10^{-15}$ on $9$ atlas sets at $k = 3$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+(i) If $\xi \in (B^\top)^{-1}\Z^2$, then $B^\top \xi \in \Z^2$, so for any $c_d \in E$, $e^{-2\pi i \langle d + B c_d, \xi \rangle} = e^{-2\pi i \langle d, \xi \rangle} e^{-2\pi i \langle c_d, B^\top \xi \rangle} = e^{-2\pi i \langle d, \xi \rangle}$. Hence $m_{D'}(\xi) = m_{D_0}(\xi) = \delta_{\xi \in \Z^2}$ for every CRS $D'$ modulo $\beta E$.
+
+(ii) For $\xi \in (B^\top)^{-k}\Z^2/\Z^2$, $7 m_{D'}(\xi) = \sum_{x \in R_k} \One_{D' \bmod \beta^k}(x)\, e^{-2\pi i \langle x, \xi \rangle}$ is the finite-group Fourier transform on $R_k$. Orthogonality of characters on $R_k$ yields \eqref{eq:levelk-inversion}. Whenever every $d \in D'$ satisfies $N(d) < 7^k/4$, the minimal-norm representative of each coset $d + \beta^k E$ is uniquely $d$ itself (since any nonzero $w \in \beta^k E$ has $|w| \ge 7^{k/2} > 2|d|$).
+\end{proof}
+
+\subsection{Rohlin natural extension and collision-entropy conservation}\label{subsec:rohlin-conservation}
+
+We conclude Section~\ref{sec:radial} by placing the non-invertible expanding torus map $T(x) = Bx \bmod \Z^d$ ($D := |\det B| > 1$) alongside its solenoid lift $T_\Sigma([x, z]) = [Bx, Bz]$ on $\Sigma_B = (\R^d \times V_B)/\Delta_- \Z^d[B^{-1}]$ in the same unfolding framework: here the frozen variable is the $B$-adic history fiber $z \in A_B$, and restoring it converts forward collision entropy into lossless unitary dynamics.
+
+\begin{theorem}[Rohlin collision-entropy conservation law and invertible solenoid codecs; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{PROVED (computer-assisted)}]\label{thm:rohlin-conservation}
+Let $B \in M_d(\Z)$ be an expanding matrix with $D := |\det B| > 1$, let $T(x) = Bx \bmod \Z^d$ on $(\Tbb^d, \mu)$, and let $T_\Sigma$ be its Rohlin natural extension \cite{rohlin1961} on $(\Sigma_B, \mu_\Sigma)$ with complete residue digit set $\Dcal \subset \Z^d$ modulo $B\Z^d$. Then the following hold.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Forward collision loss equals metric entropy:} Every $x \in \Tbb^d$ has $|T^{-1}(x)| = D$, the conditional collision entropy per step is $H_{\mathrm{coll}}(T) := H_\mu(\Pcal_{\Dcal} \mid T^{-1}\Bcal_{\Tbb^d}) = \ln|\det B| = h_\mu(T)$ nats/step, and the Koopman isometry $U_T f = f \circ T$ on $L^2(\Tbb^d)$ is strictly non-unitary with finite-level Cuntz defect rank $(D - 1) D^{k-1}$ at resolution $D^k$.
+  \item \emph{Exact conservation on $\Sigma_B$:} On $\Sigma_B$, $T_\Sigma$ is a measure-preserving bijection with strictly unitary Koopman operator $U_\Sigma$ and zero total information loss:
+  \begin{align}\label{eq:collision-conservation}
+  |\det B|_\infty |\det B|_B &= D \cdot D^{-1} = 1, \nonumber \\
+  H_{\mathrm{coll}}(T) &= H_{\mathrm{fiber}}(T_\Sigma) = \ln|\det B|, \qquad \Delta I_{\mathrm{total}}(T_\Sigma) = 0.
+  \end{align}
+  \item \emph{Zero-collision exact stream codecs:} In the Gosper solenoid $\Sigma_\beta$ ($\beta = 3 + \omega$), the transfer law \eqref{eq:gosper-transfer} encodes arbitrary $7$-symbol streams $(d_0, \dots, d_{N-1}) \in D_0^N$ with payload tail $x_{\mathrm{tail}} \in F_0$ into a single solenoid point $[x_N, z_N] = T_\Sigma^N(\sum_{j=1}^N d_{j-1}\beta^{-j} + \beta^{-N} x_{\mathrm{tail}}, 0)$ and decodes via $T_\Sigma^{-N}$ with zero collisions (certified on $1{,}500$ streams, $N = 1, \dots, 20$). Similarly, on the tri-channel base-$\frac{3}{2}$ solenoid $\Sigma_{3/2} = (\R \times \Q_2 \times \Q_3)/\Delta_- \Z[1/6]$ (Section~\ref{subsec:hybrid-three}), the exact rational fundamental-domain map
+  \begin{equation}\label{eq:base32-codec}
+  M_{3/2}(r, z_2, z_3) = \bigl(\tfrac{3}{2}r - v,\; \tfrac{3}{2}z_2 + v,\; \tfrac{3}{2}z_3 + v\bigr), \qquad v = \tfrac{b_2}{2} + \bigl\lfloor \tfrac{3}{2}r - \tfrac{b_2}{2}\bigr\rfloor,\;\; b_2 = z_2 \bmod 2,
+  \end{equation}
+  and its symmetric inverse $M_{3/2}^{-1}$ ($w = \frac{t_3}{3} + \lfloor \frac{2}{3}r' - \frac{t_3}{3}\rfloor$, $t_3 = z_3' \bmod 3$) encode arbitrary ternary streams via $M_{3/2}^{-N}$ and unwind via $M_{3/2}^{+N}$ with zero collisions (certified on $1{,}200$ exact rational streams, $N = 1, \dots, 20$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)--(ii) Since $T$ is a $D$-to-$1$ local homeomorphism preserving Haar measure $\mu$ with constant Jacobian $D$, the conditional measure on $T^{-1}(x)$ is uniform over all $D$ preimages, giving $H_{\mathrm{coll}}(T) = \ln D = h_\mu(T)$ \cite{rohlin1961}. On $\Sigma_B = (\R^d \times V_B)/\Delta_- \Z^d[B^{-1}]$, multiplication by $B$ is an invertible automorphism scaling Haar measure on $\R^d$ by $D$ and on $V_B$ by $D^{-1}$, so their product is $1$ and $U_\Sigma$ is unitary. On a fundamental domain $F \times A_B$ with $BF = \bigsqcup_{d \in \Dcal}(F + d)$ a.e., $T_\Sigma(x, z) = (Bx - d, Bz + d)$ uniquely stores the ejected digit $d \in \Dcal$ as the mod-$B$ residue of $z' = Bz + d$, absorbing $\ln D$ nats/step into $A_B$ with zero net loss.
+
+(iii) For \eqref{eq:base32-codec}, choosing $v \in \frac{b_2}{2} + \Z$ gives $2(\frac{3}{2} z_2 + v) = 3 z_2 + b_2 + 2k \equiv 0 \pmod 2$, so $\frac{3}{2} z_2 + v \in \Z_2$, while $v \in \frac{1}{2}\Z \subset \Z_3$ preserves $\Z_3$ and $k = \lfloor \frac{3}{2} r - \frac{b_2}{2}\rfloor$ places $\frac{3}{2} r - v \in [0, 1)$. Symmetrically for $M_{3/2}^{-1}$. Because both formulas compute the unique fundamental-domain representative of multiplication by $\frac{3}{2}$ and $\frac{2}{3}$ on $\Sigma_{3/2}$, they are exact mutual inverses.
+\end{proof}

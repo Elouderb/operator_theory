@@ -1,0 +1,38 @@
+\contentsline {section}{\tocsection {}{}{Introduction}}{3}{section*.2}%
+\contentsline {subsection}{\tocsubsection {}{}{Epistemic provenance conventions}}{4}{section*.3}%
+\contentsline {subsection}{\tocsubsection {}{}{Statement of Main Theorems A--E}}{4}{section*.4}%
+\contentsline {subsection}{\tocsubsection {}{}{Roadmap}}{7}{section*.5}%
+\contentsline {section}{\tocsection {}{1}{Eisenstein Solenoids, Twisted Loops, General $C_6$/$C_4$-DFT Reconstruction, and Isospectral Ambiguity}}{7}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{Eisenstein lattice, Gosper base, and single-prime solenoid $\Sigma _\beta $}}{8}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{General $C_6$-DFT and minimal twist-pair reconstruction}}{9}{subsection.1.2}%
+\contentsline {subsection}{\tocsubsection {}{1.3}{Exact $\gcd $-M\"obius $T$-orbit decomposition on twisted loops $C_{N,k}$}}{11}{subsection.1.3}%
+\contentsline {subsection}{\tocsubsection {}{1.4}{Wall\nonbreakingspace 1: the sharp isospectral ambiguity theorem}}{11}{subsection.1.4}%
+\contentsline {section}{\tocsection {}{2}{Isospectral Norm-$7$ Perturbation Atlas, Observation--Evolution Algebra, and Non-Congruent Patterson Tiling Twins}}{12}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{Exact Markov $0$-reachability tiling criterion and prime-norm law}}{12}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{The $20$-entry norm-$7$ isospectral perturbation atlas}}{14}{subsection.2.2}%
+\contentsline {subsection}{\tocsubsection {}{2.3}{Observation--evolution algebra and resolution of all six angular sectors}}{16}{subsection.2.3}%
+\contentsline {subsection}{\tocsubsection {}{2.4}{Wall\nonbreakingspace 2: modulus-only rigidity and non-congruent Patterson homometric tiling twins}}{18}{subsection.2.4}%
+\contentsline {section}{\tocsection {}{3}{Universal Single-Radius Radial Unfolding, Bispectrum Separation, the $5$-Tier Hierarchy, and Rohlin Collision-Entropy Conservation}}{20}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{Exact radial bifurcation law for the Patterson twins $D_A, D_B$}}{20}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{The Universal Single-Radius Radial Patterson Unfolding Theorem}}{21}{subsection.3.2}%
+\contentsline {subsection}{\tocsubsection {}{3.3}{Translation-invariant bispectrum unfolding and $\kappa _3$ extraction}}{23}{subsection.3.3}%
+\contentsline {subsection}{\tocsubsection {}{3.4}{The exact $5$-tier inverse-geometry reconstruction hierarchy}}{24}{subsection.3.4}%
+\contentsline {subsection}{\tocsubsection {}{3.5}{Rohlin natural extension and collision-entropy conservation}}{24}{subsection.3.5}%
+\contentsline {section}{\tocsection {}{4}{Two-Prime Adelic Eisenstein Solenoids, $S$-Integer LTE Pruning, Expanding Matrix-Adic Systems, and Projective-Wheel Time-Reversal}}{26}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Two-prime adelic Eisenstein solenoid $X$ and the pure-rotation transfer engine $M_q$}}{26}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{Complete homoclinic and expansiveness trichotomy on $X$}}{28}{subsection.4.2}%
+\contentsline {subsection}{\tocsubsection {}{4.3}{Eisenstein $S$-integer loop pruning, exact LTE law, and broken-DFT second-prime recovery}}{28}{subsection.4.3}%
+\contentsline {subsection}{\tocsubsection {}{4.4}{Four-class taxonomy of expanding matrix-adic solenoids and $4$D $M_2(\mathbb {Z}[\omega ])$ Bruhat--Tits dynamics}}{30}{subsection.4.4}%
+\contentsline {subsection}{\tocsubsection {}{4.5}{Double-loop projective-wheel time-reversal and the additive-solenoid lift wall}}{33}{subsection.4.5}%
+\contentsline {section}{\tocsection {}{5}{Hybrid $p$-Adic--Archimedean Hilbert Spaces, the Exact $p$-Independent Carry-Defect Commutator Law, Weil Reciprocity, and Unimodular Adelic Vacua}}{35}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{Foundational fork: isotropic $5$-variable wall, Sol\`er's theorem, and four walls of $1$D $L^2(\mathbb {Q}_p)$}}{36}{subsection.5.1}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{Monna--Kozyrev unitary isomorphism and real anomalous ultrametric diffusion}}{37}{subsection.5.2}%
+\contentsline {subsection}{\tocsubsection {}{5.3}{The Exact $p$-Independent Carry-Defect Commutator Law}}{38}{subsection.5.3}%
+\contentsline {subsection}{\tocsubsection {}{5.4}{Three hybrid unitary solenoid Hilbert spaces: $L^2(\Sigma _{3/2})$, $L^2(\Sigma _{2\phi })$, and $L^2(X)$}}{40}{subsection.5.4}%
+\contentsline {subsection}{\tocsubsection {}{5.5}{Adelic Zak--Poisson--Tate intertwiner and projective-wheel $\operatorname {SL}_2$ Weil unitarity}}{41}{subsection.5.5}%
+\contentsline {subsection}{\tocsubsection {}{5.6}{Zero-ramification unimodular $E_8$ and $24$D Leech $\Lambda _{24}$ adelic vacuum}}{43}{subsection.5.6}%
+\contentsline {section}{\tocsection {}{6}{Computational Certification, Lean\nonbreakingspace 4 Formalization Status, \textup {[NULL]} Ledger, and Open Problems}}{44}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{Reproducible computational certification and Lean\nonbreakingspace 4 status}}{44}{subsection.6.1}%
+\contentsline {subsection}{\tocsubsection {}{6.2}{Consolidated \textup {[NULL]} obstruction ledger}}{45}{subsection.6.2}%
+\contentsline {subsection}{\tocsubsection {}{6.3}{Six sharp open problems}}{45}{subsection.6.3}%
+\contentsline {section}{\tocsection {}{}{References}}{47}{section*.6}%

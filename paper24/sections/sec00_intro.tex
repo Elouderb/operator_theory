@@ -1,0 +1,102 @@
+% ==============================================================================
+% Section 0: Introduction, Motivation, Main Theorems A--E, and Roadmap
+% ==============================================================================
+
+\section*{Introduction}\label{sec:intro}
+
+Three classical questions sitting at the crossroads of discrete geometry, algebraic dynamics, harmonic analysis, and operator theory turn out to be different facets of a single adelic architecture:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{Closing positional infinities reversibly.} Ordinary base-$p$ real expansions extend infinitely toward negative powers while $p$-adic expansions extend infinitely toward positive powers. Joining them via an anti-diagonal lattice quotient produces the compact $p$-adic solenoid $\Sigma_p = (\R \times \Qp)/\Delta_- \Z[1/p]$ and, in higher dimensions, expanding matrix-adic solenoids $\Sigma_B = (\R^n \times V_B)/\Delta_- L_B$. How does this reversible closure behave over algebraic rings such as the Eisenstein integers $E = \Z[\omega]$, over multiple primes simultaneously, over non-diagonalizable or non-commutative matrix bases $B \in M_2(\Z[\omega])$, and when coupled to value-infinity projective wheels $\Pbb^1(R)$ where $\infty = -\infty$?
+  \item \emph{Inverse geometry from dynamical and spectral observations.} Suppose an observer measures finite twisted periodic loop counts $P_{N,k} = |\Fix(T^N R^{-k})|$, the Koopman--rotation--resolution operator algebra on $L^2(\Sigma_\beta)$, or modulus-only X-ray diffraction $|m_{D'}(\xi)|^2$ of a self-affine digit tile $F' = \{\sum_{j \ge 1} d_j \beta^{-j}\}$. Exactly how much geometry---base matrix $B$, tiling multiplicity $m(F')$, Bandt--Wang neighbor graph $\Ncal(F')$, boundary Hausdorff dimension $\dimH(\partial F')$, and the Euclidean congruence class of $F'$---is determined at each observational tier, and what minimal analytic continuation shatters the resulting ambiguities?
+  \item \emph{Bridging $L^2(\Qp)$ and $L^2(\R)$ without losing unitarity or information.} Over $\Qp$, quadratic forms become isotropic in dimension $5$ and Sol\`er's theorem \cite{soler1995} rules out infinite-dimensional $\Qp$-valued orthomodular Hilbert spaces, forcing complex-valued $L^2$ spaces \cite{vladimirov-volovich-zelenov1994}. Yet $L^2(\Zp)$ alone suffers four sharp walls: no Haar-preserving base-$\frac{3}{2}$ scaling, non-unitary one-sided Cuntz shifts, no continuous $S^1$ or hexagonal $C_6$ angular decomposition at $p \in \{2,3,5\}$, and no zero-ramification even unimodular vacuum. What is the exact operator-theoretic obstruction when the Monna unitary map $U_p : L^2(\Zp) \xrightarrow{\sim} L^2([0,1])$ transports $p$-adic shifts into real shifts, and which hybrid multi-place solenoids and even unimodular adelic spaces remove all four walls?
+\end{enumerate}
+
+This monograph develops a self-contained, unified answer to all three questions. Its backbone is a sequence of five unconditional headline theorems (Main Theorems~A--E), complemented by explicit sharp impossibility witnesses (marked \ep{NULL}) and reproducible exact algebraic and numerical certifications. Every section is written to be read cover-to-cover by an external mathematician without reference to unpublished background notes; classical foundations---including Vince \cite{vince2000}, Kenyon \cite{kenyon1992}, Lagarias--Wang \cite{lagarias-wang1996,lagarias-wang1997}, Bandt--Wang \cite{bandt-wang2001}, Patterson \cite{patterson1944}, Rosenblatt--Seymour \cite{rosenblatt-seymour1982}, Rohlin \cite{rohlin1961}, Yuzvinskii \cite{yuzvinskii1965}, Lind--Ward \cite{lind-ward1988}, Lind--Schmidt \cite{lind-schmidt1999}, Chothi--Everest--Ward \cite{chothi-everest-ward1997}, Serre \cite{serre1973,serre1980}, Monna \cite{monna1952}, Vladimirov--Volovich--Zelenov \cite{vladimirov-volovich-zelenov1994}, Sol\`er \cite{soler1995}, Kozyrev \cite{kozyrev2002}, Tate \cite{tate1950}, Weil \cite{weil1964}, Cuntz \cite{cuntz1977}, and Conway--Sloane \cite{conway-sloane1999}---are separated explicitly from our new theorems and constructions.
+
+\subsection*{Epistemic provenance conventions}
+Every headline theorem, obstruction, and numerical check carries an explicit provenance tag:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,topsep=3pt]
+  \item \ep{PROVED (unconditional)}: complete, self-contained algebraic, harmonic-analytic, dynamical, or operator-theoretic proof relying only on first principles and explicitly cited published results;
+  \item \ep{PROVED (computer-assisted)}: proof backed by exact integer, Eisenstein, rational (\code{Fraction}), Smith/Hermite Normal Form, Faddeev--LeVerrier, symbolic polynomial factorization, or exhaustive finite-ball/finite-ring verification;
+  \item \ep{CITED}: standard theorem from the published literature;
+  \item \ep{NUMERICAL}: double-precision ($< 10^{-12}$) or high-precision ($80$-dps) cross-check of an exact identity (never substituted for an algebraic proof);
+  \item \ep{NULL}: proved impossibility, observational blindness, homoclinic collapse, non-tiling certificate, or lift obstruction accompanied by an explicit witness;
+  \item \ep{OPEN}: genuine open problem cleanly isolated by our theorems (Section~\ref{sec:verification}).
+\end{itemize}
+
+\subsection*{Statement of Main Theorems A--E}
+
+\smallskip
+\noindent\textbf{Main Theorem A (Twisted Loop $C_6$/$C_4$-DFT Reconstruction, $\gcd$-M\"obius Orbits, Resolution Algebra, and Norm-$7$ Atlas; Sections~\ref{sec:twisted}--\ref{sec:atlas}, Theorems~\ref{thm:c6-c4-dft}--\ref{thm:caoa-sectors}).} \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}
+For any expanding Eisenstein integer $\beta \in E = \Z[\omega]$ ($N(\beta) > 1$) acting on $\Sigma_\beta = (\C \times K_\beta)/\Delta_- E[1/\beta]$ with twisted fixed-point groups $C_{N,k} = E/(\beta^N - \rho^k)E$ and counts $P_{N,k} = |C_{N,k}|$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em,itemsep=1pt,topsep=2pt]
+  \item The $C_6$-DFT $\widehat{P}_{N,m} = \frac{1}{6}\sum_{k=0}^5 P_{N,k}\rho^{mk}$ extracts $N(\beta)^N + 1$ ($m=0$), $-\beta^N$ ($m=1$), and $-\bar\beta^N$ ($m=5$) with three vanishing checksums $m \in \{2,3,4\}$ (versus one for Gaussian $C_4$-DFT on $\Z[i]$). Every non-antipodal pair ($k_1 \not\equiv k_2 \pmod 3$) has determinant $\pm 3$, so three counts $(P_{N,k_1}, P_{N,k_2}, P_{N,k_1+3})$ reconstruct $\beta^N$ in exact integer arithmetic (two counts given $N(\beta)$).
+  \item For every $d \mid M_{N,k} = N \cdot 6/\gcd(6,k)$, the exact number of period-$d$ elements in $C_{N,k}$ is $E^{(T)}_{N,k}(d) = \sum_{c \mid d} \mu(d/c)\, N(\gcd_E(\beta^N - \rho^k, \beta^c - 1))$.
+  \item On $L^2(\Sigma_\beta)$, $[E_j, U]U^{-1} = D_j$ and $[\Pi_m, D_j] = 0$; despite $\widehat{P}_{N,2..4} = 0$, all six sectors $\Pi_m D_j L^2(\Sigma_\beta)$ are equally infinite-dimensional (explicit orthonormal basis on free $C_6$-orbits) and asymptotically equipartitioned on $\ell^2(C_{N,0})$.
+  \item \emph{Wall~1 (\ep{NULL}):} All $P_{N,k}$, orbit counts, and the operator algebra $\Acal_{\mathrm{alg}} = C^*\langle U, S, \{E_j\}, \{W_\xi\}, \{V_y\} \rangle$ are strictly digit-blind. At $\beta = 3+\omega$, a $20$-entry atlas of isospectral norm-$7$ perturbations realizes an integer Perron ladder $\rho \in \{3,4,5\}$, a golden-ratio boundary $\rho = \frac{5+\sqrt{5}}{2}$, a $6$-neighbor non-Gosper twin ($\rho = 3.205569\dots$), period-$1,2,3$ non-terminating cycles, and overlap non-tilers ($m \in \{3,4,12\}$), governed by $m(F') = 1 \iff \rho(M_{\Ncal}) < N(\beta) \iff 0$ is reachable from all of $V_0$ in $G_{\mathrm{inv}}$.
+\end{enumerate}
+
+\smallskip
+\noindent\textbf{Main Theorem B (Modulus-Only Boundary-Dimension Rigidity and Unconditional Non-Congruent Patterson Homometric Tiling Twins; Section~\ref{sec:atlas}, Theorem~\ref{thm:patterson-twins}).} \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}
+For any complete residue system $D' \subset E$ modulo $\beta E$ ($\beta = 3 + \omega$), modulus-only diffraction $|m_{D'}(\xi)|^2$ constructively recovers the difference multiplicity function $\mu_{D'}(\delta)$, the Bandt--Wang transition matrix $(M_{\mathrm{fwd}})_{v,w} = \mu_{D'}(w - \beta v)$, the tiling multiplicity $m(F')$, and the exact boundary Hausdorff dimension $\dimH(\partial F')$. Nevertheless, \emph{Wall~2 (Patterson Obstruction, \ep{NULL})} holds: modulus-only diffraction cannot determine $F'$ even up to Euclidean congruence $\Isom(\R^2)$. Explicitly, the two primitive ($\gcd = 1$, multiplicity-$1$ tiling) complete residue systems
+\[
+D_A = \{0, 1, 3, 6, 11, 12, 16\}, \qquad D_B = \{0, 1, 5, 10, 11, 13, 16\}
+\]
+factor in $\Z[t]$ as $P_{D_A}(t) = \Phi_7(t)(t^3 - t^2 + 1)(t^7 - t^4 + 1)$ and $P_{D_B}(t) = \Phi_7(t)(t^3 - t^2 + 1)(t^7 - t^3 + 1)$, hence share all loop counts $P_{N,k}$, identical mask power spectra $|m_{D_A}(\xi)|^2 \equiv |m_{D_B}(\xi)|^2$, identical tile diffraction moduli $|\widehat{\One_{F_A}}(\xi)| \equiv |\widehat{\One_{F_B}}(\xi)|$, and identical $56$-neighbor Bandt--Wang graphs ($\rho = 6.700030\dots$, $\dimH = 1.954984\dots$), yet $F_A \not\cong F_B$ under $\Isom(\R^2)$ because their Euclidean-isometry-invariant third central moments satisfy $|\kappa_3(D_A)| = 42 \neq 30 = |\kappa_3(D_B)|$.
+
+\smallskip
+\noindent\textbf{Main Theorem C (Universal Single-Radius Radial Patterson Unfolding, Bispectrum Unfolding, 5-Tier Hierarchy, and Rohlin Collision-Entropy Conservation; Section~\ref{sec:radial}, Theorems~\ref{thm:radial-splitting}, \ref{thm:single-radius-unfolding}, \ref{thm:bispectrum}, \ref{thm:five-tier-hierarchy}, and \ref{thm:rohlin-conservation}).} \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}
+Unit-circle Patterson collisions occur exclusively on the singular radius $q = 1$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em,itemsep=1pt,topsep=3pt]
+  \item \emph{Universal Single-Radius Unfolding:} For \emph{any single} $q \in (0, \infty) \setminus \{1\}$ and \emph{any} two finite nonempty sets $D_1, D_2 \subset \Z_{\ge 0}$ (without assuming equal cardinalities or $0 \in D_j$),
+  \[
+  \bigl|P_{D_1}(q e^{i\theta})\bigr|^2 \;\equiv\; \bigl|P_{D_2}(q e^{i\theta})\bigr|^2 \quad (\forall\,\theta \in \R) \qquad\Longleftrightarrow\qquad D_1 = D_2.
+  \]
+  More generally, for nonzero $A, B \in \R[z]$ with $B(0) \neq 0$, $|A(qe^{i\theta})B(qe^{i\theta})|^2 \equiv |A(qe^{i\theta})B^*(qe^{i\theta})|^2$ if and only if $B^* = \pm B$. The monic/$|P(0)|=1$ hypothesis is sharp \ep{NULL}: $P_1(z) = 4+z$ and $P_2(z) = 2+2z$ collide identically at $q = 2$ via Blaschke reflection. For $D_A, D_B$, the exact closed-form splitting law
+  \[
+  49\,\Delta S(q,\theta) = \bigl|A(qe^{i\theta})\bigr|^2\bigl[q^6(q^2-1) - 2q^3(q^8-1)\cos 3\theta + 2q^4(q^6-1)\cos 4\theta\bigr]
+  \]
+  bifurcates at exact leading order $m_* = 1$ with $c_1(0) = -2$ and $c_2(0) = -29$.
+  \item \emph{Translation-Invariant Bispectrum and $5$-Tier Hierarchy:} The shift-invariant bispectrum $\Bcal_D(\xi_1,\xi_2) = m_D(\xi_1)m_D(\xi_2)m_D(-\xi_1-\xi_2)$ satisfies $\im\Bcal_D(\varepsilon,\varepsilon) = -8\pi^3 \kappa_3(D)\varepsilon^3 + O(\varepsilon^5)$, extracting $\kappa_3(D_A) = +42$ vs.\ $\kappa_3(D_B) = -30$. Together with level-$1$ mask blindness ($m_{D'}|_{(B^\top)^{-1}\Z^2/\Z^2} \equiv \delta_{\xi,0}$, \ep{NULL}) and verbatim complex-phase / Cuntz--Weyl recovery at level $k \ge 2$, this establishes a sharp $5$-tier inverse-geometry hierarchy.
+  \item \emph{Rohlin Collision-Entropy Conservation:} For any expanding torus map $T(x) = Bx \bmod \Z^d$ ($D = |\det B| > 1$), forward collision loss equals fiber absorption entropy on the Rohlin solenoid $\Sigma_B$: $H_{\mathrm{coll}}(T) = \ln|\det B| = H_{\mathrm{fiber}}(T_\Sigma)$ with $\Delta I_{\mathrm{total}}(T_\Sigma) = 0$, realized concretely as zero-collision exact stream codecs on $\Sigma_\beta$ and $\Sigma_{3/2}$.
+\end{enumerate}
+
+\smallskip
+\noindent\textbf{Main Theorem D (Two-Prime Solenoid, Eisenstein LTE Pruning, Broken-DFT Detector, $4$-Class Matrix Taxonomy, and Projective-Wheel Time-Reversal; Section~\ref{sec:twoprime}, Theorems~\ref{thm:two-prime-mq}--\ref{thm:profinite-wheel-null}).} \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em,itemsep=1pt,topsep=2pt]
+  \item On $X = (\C \times K_\beta \times K_{\bar\beta})/\Delta_- E[1/7]$, $q = \beta/\bar\beta = (8+5\omega)/7$ ($7t^2 - 11t + 7 = 0$, $\theta_q = \arccos(11/14)$) has zero Archimedean Lyapunov exponents yet purely non-Archimedean entropy $\htop(M_q) = \ln 7$. Homoclinic orbits obey a trichotomy: $\Delta(X, M_\alpha) \cong E[1/7]$ when no place is neutral, vs.\ $\Delta(X, M_\beta) = \Delta(X, M_{\bar\beta}) = \Delta(X, M_q) = \{0\}$ whenever any single place is isometric \ep{NULL}.
+  \item From $\beta = (-\omega)(1 + \omega\bar\beta)$, $v_{\bar\beta}(\beta^N - \rho^k) = 1 + v_7(N)$ at the unique twist $k^*(N) \equiv -N \pmod 6$ (else $0$), breaking all three $C_6$-DFT checksums to $\widehat{P}_{N,m}^{(7)} = -\frac{\Delta_N}{6}\rho^{-mN}$ ($m \in \{2,3,4\}$) and enabling blind recovery of $\beta^N = (-1)^N \widehat{P}_{N,4}^{(7)} - \widehat{P}_{N,1}^{(7)}$ and $7^{1+v_7(N)}$.
+  \item Expanding matrices split into four classes: companion/ring, anisotropic real-quadratic ($B_{\mathrm{ram}}$ vs.\ $B_{\mathrm{split}}$), non-diagonalizable Jordan $B_J = \left(\begin{smallmatrix} 2 & 1 \\ 0 & 2 \end{smallmatrix}\right)$ (parity-oscillating SNF, cofinal $\Z_2^2$, fixed-point group separating $B_J$ from $2I$ at $N=6$), and non-commutative $4$D $M_2(\Z[\omega])$ bases (hyperbolic $B_1, B_2$ of Bruhat--Tits speed $d_{\mathrm{BT}} = k$ and cross-matrix carry non-commutativity vs.\ period-$4$ elliptic $B_3$).
+  \item On every $\Pbb^1(C_{N,k})$, $J([x:y]) = [-y:x]$ reverses $T([x:y]) = [\beta x:y]$ via $J T J^{-1} = T^{-1}$ ($\langle T, J \rangle \cong D_{M_{N,k}}$), Row~$1$ exhausts $\Fbb_3, \Fbb_4, \Fbb_3[\varepsilon]/(\varepsilon^2), \Fbb_{13}, \Fbb_4 \times \Fbb_3, \Fbb_7$, and $\langle T, J \rangle$ lifts continuously to $\widehat{\Pbb^1_\beta} = \varprojlim_N \Pbb^1(C_{N,0})$, while componentwise $J(x,z) = (-1/x,-1/z)$ cannot descend to $\Sigma_\beta$ \ep{NULL}.
+\end{enumerate}
+
+\smallskip
+\noindent\textbf{Main Theorem E (The $p$-Independent Carry-Defect Commutator Law, Hybrid Unitary Solenoids, Weil Reciprocity, and Unimodular Adelic Vacua; Section~\ref{sec:hybrid}, Theorems~\ref{thm:isotropic-soler-walls}--\ref{thm:unimodular-vacuum}).} \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em,itemsep=1pt,topsep=2pt]
+  \item Exact $p$-adic anisotropy thresholds $d_{\max}^{\mathrm{aniso}}(p) \in \{1, 2, 4\}$ (isotropic in $d=5$ for all $p$, \ep{NULL}) and Sol\`er's theorem \cite{soler1995} force $\C$-valued $L^2$ spaces; the Monna unitary $U_p : L^2(\Zp) \xrightarrow{\sim} L^2([0,1])$ maps Kozyrev Vladimirov-$D_p^\alpha$ eigenfunctions bijectively onto $p$-ary Haar wavelets and induces an exact real ultrametric diffusion $e^{-t\widetilde{D}_p^\alpha}$ ($t^{-1/\alpha}$).
+  \item \emph{Exact $p$-Independent Carry-Defect Commutator Law:} For all $p \ge 2$ and $k \ge 2$, $[U_p T_1^{(p)} U_p^{-1}, T_{p^{-k}}^{(\R)}]$ is supported on exactly $k+1$ carry-cascade boundaries $\Bcal_{p,k}$ with $p$-independent Hilbert--Schmidt norm $\sqrt{2(k+1)}$, while $C_{p,k} = A_{p,k} B_{p,k} A_{p,k}^{-1} B_{p,k}^{-1}$ acts on $\Scal_{p,k} = (0, p^{k-1}, \dots, 1)$ as $v_r \mapsto v_{(r+2)\bmod(k+1)}$, giving exact parity-split rank, singular values, and operator norm ($\|[\cdot,\cdot]\|_{\op} = 2$ for $k \equiv 3 \pmod 4$).
+  \item Three hybrid unitary solenoids overcome the walls of $1$D $L^2(\Zp)$: $L^2(\Sigma_{3/2})$ (Signed Resolution-Trade Commutator, spec $\{-1,0,+1\}$), $L^2(\Sigma_{2\phi})$ (escaping Pisot-unit collapse \ep{NULL} via inert $\Fbb_4$), and $L^2(X)$ (unitary rotation-to-shift transducer $U_q$, $G_N^{(q)} \cong \Z/s_N \times \Z/3s_N$).
+  \item Adelic Zak--Poisson--Tate intertwiners map Kozyrev wavelets to modulated Gaussian combs; $\SL_2(\Fbb_p)$ Weil unitarity, $\gamma_\infty(a)\prod_p \gamma_p(a) = 1$, and wheel $J$-parity hold unitarily; and $\Fcal_{p,G}(\One_{\Lambda_p}) = |\det G|_p^{1/2}\One_{\Lambda_p^*}$ proves that even unimodular $E_8$ and $\Lambda_{24}$ carry a zero-ramification $\SL_2(\Zp)$-invariant vacuum for all $p \ge 2$, equivariant under $W(E_8)$ and $\Co_0$, contrasting with ramified $A_2$ ($p=3$) and $D_4$ ($p=2$).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Originality demarcation and provenance ledger of the present manuscript.}
+\label{tab:intro-originality}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.05cm}p{2.90cm}p{4.70cm}p{2.15cm}@{}}
+\toprule
+Domain & Prior Art \ep{CITED} & New Results in This Paper & Epistemic Tag \\
+\midrule
+Twisted loops \& CAOA & Vince \cite{vince2000}; Lind--Schmidt \cite{lind-schmidt1999} & General $C_6$/$C_4$-DFT minimal $2$-/$3$-count recovery, $\gcd$-M\"obius orbits, all $6$ sectors $\Pi_m D_j$ infinite-dim., $20$-entry norm-$7$ atlas & \ep{PROVED (un./comp.)} \\
+Patterson tile geometry & Patterson \cite{patterson1944}; Rosenblatt--Seymour \cite{rosenblatt-seymour1982}; Bandt--Wang \cite{bandt-wang2001} & Modulus-only $\dimH$ rigidity; non-congruent norm-$7$ tiling twins $D_A, D_B$ ($|\kappa_3| = 42 \neq 30$) & \ep{PROVED (un.)} + \ep{NULL} \\
+Radial \& Rohlin unfolding & Rohlin \cite{rohlin1961}; Cuntz \cite{cuntz1977}; Fuglede \cite{fuglede1974} & Universal single-radius unfolding ($q \neq 1$), exact $49\Delta S(q,\theta)$, Blaschke \ep{NULL}, bispectrum $\kappa_3$, $5$-tier hierarchy & \ep{PROVED (un.)} + \ep{NULL} \\
+Two-prime, $M_2$, \& wheels & Lind--Ward \cite{lind-ward1988}; Chothi--Everest--Ward \cite{chothi-everest-ward1997}; Serre \cite{serre1980} & $M_q$ pure-rotation $\htop = \ln 7$, homoclinic trichotomy, Eisenstein LTE \& broken-DFT detector, $4$-class matrix taxonomy, wheel $J T J^{-1} = T^{-1}$ & \ep{PROVED (un./comp.)} + \ep{NULL} \\
+Hybrid $L^2$ \& carry law & Monna \cite{monna1952}; Kozyrev \cite{kozyrev2002}; Sol\`er \cite{soler1995}; Tate \cite{tate1950}; Weil \cite{weil1964} & Exact $p$-independent carry-defect commutator ($\sqrt{2(k+1)}$, step-$2$ skeleton cycle), $L^2(\Sigma_{3/2}), L^2(\Sigma_{2\phi}), L^2(X)$, zero-ramification $E_8$/$\Lambda_{24}$ vacuum & \ep{PROVED (un./comp.)} + \ep{NULL} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Roadmap}
+Section~\ref{sec:twisted} constructs the single-prime Eisenstein solenoid $\Sigma_\beta$ and proves the general $C_6$/$C_4$-DFT reconstruction, $\gcd$-M\"obius orbit, and isospectral ambiguity theorems. Section~\ref{sec:atlas} proves the Markov $0$-reachability tiling criterion, establishes the $20$-entry norm-$7$ perturbation atlas, resolves all six angular sectors of the observation--evolution algebra, and constructs the non-congruent Patterson homometric tiling twins $D_A, D_B$. Section~\ref{sec:radial} proves the Universal Single-Radius Radial Patterson Unfolding Theorem, the exact splitting law for $D_A, D_B$, bispectrum unfolding, the $5$-tier inverse-geometry hierarchy, and Rohlin collision-entropy conservation. Section~\ref{sec:twoprime} develops the two-prime solenoid $X$, the homoclinic trichotomy, Eisenstein $S$-integer LTE pruning and broken-DFT recovery, the $4$-class expanding matrix-adic taxonomy (including non-commutative $M_2(\Z[\omega])$ Bruhat--Tits dynamics), and projective-wheel time-reversal vs.\ the additive-solenoid lift wall. Section~\ref{sec:hybrid} establishes the isotropic/Sol\`er foundational fork, the Monna--Kozyrev unitary isomorphism, the exact $p$-independent carry-defect commutator law, the three hybrid unitary solenoids, adelic Zak--Poisson--Tate and $\SL_2$ Weil reciprocity, and zero-ramification $E_8$/$\Lambda_{24}$ adelic vacua. Section~\ref{sec:verification} summarizes reproducible computational certifications, Lean~4 formalization status, the consolidated \ep{NULL} obstruction ledger, and six open problems.

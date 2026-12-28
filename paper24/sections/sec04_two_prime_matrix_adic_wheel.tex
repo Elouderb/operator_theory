@@ -1,0 +1,357 @@
+% ==============================================================================
+% Section 4: Two-Prime Solenoid, S-Integer LTE, 4-Class Matrices, & Wheels
+% ==============================================================================
+
+\section{Two-Prime Adelic Eisenstein Solenoids, \texorpdfstring{$S$}{S}-Integer LTE Pruning, Expanding Matrix-Adic Systems, and Projective-Wheel Time-Reversal}\label{sec:twoprime}
+
+We now extend the single-prime Eisenstein solenoid $\Sigma_\beta$ in three orthogonal directions: (i) coupling both split primes $\beta, \bar\beta$ above $7$ inside a two-prime adelic solenoid $X$, (ii) classifying non-scalar and non-commutative matrix bases $B \in M_n(\Z)$ and $M_2(\Z[\omega])$, and (iii) fusing scale-infinity loops $C_{N,k}$ with value-infinity projective wheels $\Pbb^1(C_{N,k})$.
+
+\subsection{Two-prime adelic Eisenstein solenoid \texorpdfstring{$X$}{X} and the pure-rotation transfer engine \texorpdfstring{$M_q$}{M\_q}}\label{subsec:two-prime-X}
+
+In the PID $E = \Z[\omega]$, the rational prime $7$ splits into two conjugate Eisenstein primes
+\[
+\beta := 3 + \omega, \qquad \bar\beta := 2 - \omega, \qquad \beta + \bar\beta = 5, \qquad \beta\bar\beta = 7.
+\]
+Let $A_\beta := \varprojlim_m E/\beta^m E \cong \Z_7$ ($\omega \equiv 4 \pmod\beta$) and $A_{\bar\beta} := \varprojlim_m E/\bar\beta^m E \cong \Z_7$ ($\omega \equiv 2 \pmod{\bar\beta}$), with fraction fields $K_\beta = A_\beta[1/\beta]$ and $K_{\bar\beta} = A_{\bar\beta}[1/\bar\beta]$. Using the anti-diagonal embedding $\Delta_-(v) := (v, -v, -v)$ of $E[1/7] = \Z[\omega][1/7]$, define the \emph{two-prime simultaneous adelic Eisenstein solenoid}
+\begin{equation}\label{eq:two-prime-solenoid}
+X \;:=\; (\C \times K_\beta \times K_{\bar\beta}) \big/\, \Delta_- E[1/7].
+\end{equation}
+Because $E[1/7] \cap A_\beta \cap A_{\bar\beta} = E$, strong approximation reduces every coset in $X$ into $F_{\mathrm{fund}} \times A_\beta \times A_{\bar\beta}$ (where $F_{\mathrm{fund}} := [0,1) + [0,1)\omega$, or the Gosper tile $F_0$). Thus $X$ is a compact connected abelian group with discrete Pontryagin dual $\widehat{X} \cong E[1/7]$ and exact dihedral automorphism group
+\[
+G_X \;:=\; E[1/7]^\times \rtimes \langle J_{\mathrm{conj}} \rangle \;\cong\; (\Z^2 \times C_6) \rtimes C_2,
+\]
+where $J_{\mathrm{conj}}([x, z_\beta, z_{\bar\beta}]) := [\bar x, \bar z_{\bar\beta}, \bar z_\beta]$ exchanges $K_\beta \leftrightarrow K_{\bar\beta}$, conjugates $M_\beta \leftrightarrow M_{\bar\beta}$, and inverts $R \mapsto R^{-1}$ and $M_q \mapsto M_q^{-1}$.
+
+\begin{theorem}[$3$-place product formula, pure-rotation transfer multiplier $q$, and purely non-Archimedean entropy; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}]\label{thm:two-prime-mq}
+Define normalized valuations at $\{\infty, \beta, \bar\beta\}$ by $|z|_\infty^{\mathrm{norm}} := |z|_\C^2 = N_{K/\Q}(z)$, $|z|_\beta := 7^{-v_\beta(z)}$, and $|z|_{\bar\beta} := 7^{-v_{\bar\beta}(z)}$. Then the following hold.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Exact $3$-place product formula:} For every $z \in E[1/7] \setminus \{0\}$,
+  \begin{equation}\label{eq:three-place-prod}
+  |z|_\C^2 \cdot |z|_\beta \cdot |z|_{\bar\beta} \;=\; \prod_{\pfrak \nmid 7} N(\pfrak)^{v_{\pfrak}(z)} \;\ge\; 1,
+  \end{equation}
+  with exact equality $= 1$ if and only if $z \in E[1/7]^\times$ (certified across all $1{,}014$ units $\rho^c \beta^a \bar\beta^b$ with $|a|,|b| \le 6$).
+  \item \emph{Exact arithmetic of the pure-rotation multiplier $q = \beta/\bar\beta$:} The ratio $q := \beta/\bar\beta = \beta^2/7 \in E[1/7]^\times$ satisfies
+  \begin{align}\label{eq:q-arithmetic}
+  q &= \frac{8 + 5\omega}{7}, \qquad 7 t^2 - 11 t + 7 = 0, \nonumber \\
+  \theta_q &= \arccos\!\left(\frac{11}{14}\right) = 2\arctan\!\left(\frac{\sqrt{3}}{5}\right) \approx 38.2132107^\circ.
+  \end{align}
+  Because $v_\beta(q^n) = +n \neq 0$ for all $n \ge 1$, $q$ has infinite multiplicative order; hence $\langle q \rangle$ is dense in $S^1$, $\theta_q/\pi \notin \Q$, and $J_{\mathrm{conj}} M_q J_{\mathrm{conj}}^{-1} = M_q^{-1}$.
+  \item \emph{Purely non-Archimedean entropy:} By the Yuzvinskii--Lind--Ward $S$-arithmetic entropy formula \cite{yuzvinskii1965,lind-ward1988}, $\htop(M_\alpha \text{ on } X) = \log^+|\alpha|_\C^2 + \log^+|\alpha|_\beta + \log^+|\alpha|_{\bar\beta}$ for every $\alpha \in E[1/7]^\times$ (Table~\ref{tab:two-prime-entropy}). In particular, $M_q$ has zero Archimedean Lyapunov exponents $(0, 0)$ (pure irrational rotation on $\C$), yet strictly positive topological entropy $\htop(M_q) = \ln 7$ arising $100\%$ from the $\bar\beta$-adic place while contracting $K_\beta$ by $1/7$.
+  \item \emph{Explicit reversible fundamental-domain transfer law:} The Gosper digit set $D_0 = \{0\} \cup \mu_6$ is simultaneously a CRS modulo both $\beta E$ and $\bar\beta E$. On $(x, z_\beta, z_{\bar\beta}) \in F_{\mathrm{fund}} \times A_\beta \times A_{\bar\beta}$, let $d := z_{\bar\beta} \bmod \bar\beta \in D_0$ and let $u \in E$ be the unique lattice shift with $q(x + d) - u \in F_{\mathrm{fund}}$. Then
+  \begin{equation}\label{eq:mq-transfer}
+  M_q(x, z_\beta, z_{\bar\beta}) \;=\; \bigl(q(x + d) - u,\;\; q(z_\beta - d) + u,\;\; q(z_{\bar\beta} - d) + u\bigr),
+  \end{equation}
+  with $M_{q^{-1}}$ given symmetrically by $d' := z_\beta \bmod \beta \in D_0$ and $q \leftrightarrow q^{-1}$ (certified to satisfy $M_{q^{-1}} \circ M_q = M_q \circ M_{q^{-1}} = \id$ on $200$ exact rational states).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Local magnitudes, Lyapunov exponents, and topological entropy of $M_\alpha$ on $X$.}
+\label{tab:two-prime-entropy}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Multiplier $\alpha$ & $|\alpha|_\C^2$ & $|\alpha|_\beta$ & $|\alpha|_{\bar\beta}$ & Prod. & Arch.\ Lyap. & Non-Arch.\ $(\beta, \bar\beta)$ & $\htop(M_\alpha)$ \\
+\midrule
+$\beta = 3+\omega$ & $7$ & $1/7$ & $1$ (neut.) & $1$ & $(\frac{1}{2}\ln 7, \frac{1}{2}\ln 7)$ & $(-\ln 7, 0)$ & $\ln 7$ \\
+$\bar\beta = 2-\omega$ & $7$ & $1$ (neut.) & $1/7$ & $1$ & $(\frac{1}{2}\ln 7, \frac{1}{2}\ln 7)$ & $(0, -\ln 7)$ & $\ln 7$ \\
+$7 = \beta\bar\beta$ & $49$ & $1/7$ & $1/7$ & $1$ & $(\ln 7, \ln 7)$ & $(-\ln 7, -\ln 7)$ & $2\ln 7$ \\
+$q = \beta/\bar\beta$ & $1$ (rot.) & $1/7$ & $7$ & $1$ & $(0, 0)$ & $(-\ln 7, +\ln 7)$ & $\ln 7$ (non-Arch.) \\
+$\beta^2/\bar\beta$ & $7$ & $1/49$ & $7$ & $1$ & $(\frac{1}{2}\ln 7, \frac{1}{2}\ln 7)$ & $(-2\ln 7, +\ln 7)$ & $2\ln 7$ \\
+$\rho^k$ & $1$ & $1$ & $1$ & $1$ & $(0, 0)$ & $(0, 0)$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+(i) Unique factorization in $E$ writes any $z \in E[1/7] \setminus \{0\}$ as $z = \rho^c \beta^a \bar\beta^b \prod_{\pfrak \nmid 7} \pfrak^{v_{\pfrak}(z)}$, so $|z|_\C^2 |z|_\beta |z|_{\bar\beta} = 7^{a+b} 7^{-a} 7^{-b} \prod_{\pfrak \nmid 7} N(\pfrak)^{v_{\pfrak}(z)}$, proving \eqref{eq:three-place-prod}.
+
+(ii) Since $\beta^2 = (3 + \omega)^2 = 9 + 6\omega + (-1 - \omega) = 8 + 5\omega$, we get $q = (8 + 5\omega)/7$, $\bar q = (3 - 5\omega)/7$, $q + \bar q = 11/7$, and $q\bar q = (64 - 40 + 25)/49 = 1$, proving $7t^2 - 11t + 7 = 0$ and $\cos\theta_q = \re(q) = 11/14$. If $q^n = 1$ ($n \ge 1$), then $0 = v_\beta(q^n) = n$, contradiction.
+
+(iii)--(iv) Equation~\eqref{eq:mq-transfer} follows from subtracting $\Delta_-(-qd + u)$ from $(qx, qz_\beta, qz_{\bar\beta})$: since $v_{\bar\beta}(z_{\bar\beta} - d) \ge 1$, $q(z_{\bar\beta} - d) = \beta \frac{z_{\bar\beta} - d}{\bar\beta} \in A_{\bar\beta}$, while $\bar\beta \in A_\beta^\times$ keeps $q(z_\beta - d) \in A_\beta$, and $u \in E$ places the complex coordinate inside $F_{\mathrm{fund}}$.
+\end{proof}
+
+\subsection{Complete homoclinic and expansiveness trichotomy on \texorpdfstring{$X$}{X}}\label{subsec:homoclinic-trichotomy}
+
+While the single-prime solenoid $\Sigma_\beta$ possesses a dense homoclinic group $\Delta(\Sigma_\beta, M_\beta) \cong E[1/\beta]$, passing to the two-prime solenoid $X$ triggers a complete collapse of homoclinic orbits whenever any single place in $\{\infty, \beta, \bar\beta\}$ becomes isometric.
+
+\begin{theorem}[Complete homoclinic and expansiveness trichotomy on $X$; \ep{PROVED (unconditional)} + \ep{NULL}]\label{thm:homoclinic-trichotomy}
+Let $\alpha = \rho^c \beta^a \bar\beta^b \in E[1/7]^\times$ ($a, b \in \Z$, $c \in \{0, \dots, 5\}$) act on $X$ by $M_\alpha$, with homoclinic subgroup $\Delta(X, M_\alpha) := \{h \in X : \lim_{n \to \pm\infty} M_\alpha^n h = 0\}$. Then $M_\alpha$ falls into exactly one of three regimes:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Strictly hyperbolic / expansive regime ($a \neq 0$, $b \neq 0$, and $a + b \neq 0$, e.g.\ $\alpha = 7$ or $\beta^2/\bar\beta$):} No place in $\{\infty, \beta, \bar\beta\}$ has $|\alpha|_v = 1$. Then $M_\alpha$ is expansive on $X$ and $\Delta(X, M_\alpha) \cong E[1/7]$ is dense and maximal (explicitly, $h_v = [v, 0, 0] = [0, v, v]$ for $M_7$, and $h_v = [0, v, 0] = [v, 0, -v]$ for $M_{\beta^2/\bar\beta}$).
+  \item \emph{One-place-neutral regime (exactly one of $a = 0$, $b = 0$, or $a + b = 0$ holds, i.e.\ $M_\beta$, $M_{\bar\beta}$, and $M_q$):} Although $\htop(M_\alpha) > 0$, $M_\alpha$ is \emph{not} expansive on $X$ and its homoclinic group collapses strictly to zero \ep{NULL}:
+  \begin{equation}\label{eq:homoclinic-collapse}
+  \Delta(X, M_\beta) \;=\; \Delta(X, M_{\bar\beta}) \;=\; \Delta(X, M_q) \;=\; \{0\}.
+  \end{equation}
+  For $M_q$, $h_v^{(q)} := [0, v, 0] = [v, 0, -v]$ ($v \neq 0$) converges to $0$ as $n \to +\infty$, while as $n \to -\infty$ its $\bar\beta$-coordinate vanishes and its $\C$-coordinate orbits densely on the circle $|z| = |v|$.
+  \item \emph{Elliptic finite-order regime ($a = b = 0$, $\alpha = \rho^c$):} All three places are neutral; $M_\alpha^6 = \id$, $\htop = 0$, and $\Delta(X, M_\alpha) = \{0\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $h = [x, y, w] \in \Delta(X, M_\alpha)$. Because $M_\alpha^n h \to 0$ as $n \to \pm\infty$, there exist $v_n \in E[1/7]$ such that $(\alpha^n x + v_n, \alpha^n y - v_n, \alpha^n w - v_n) \to (0, 0, 0)$ in $\C \times K_\beta \times K_{\bar\beta}$ as $n \to \pm\infty$. Multiplying the $n$-th vector by $\alpha$ and subtracting the $(n+1)$-th shows $\Delta_-(\alpha v_n - v_{n+1}) \to (0, 0, 0)$ as $n \to \pm\infty$. By \eqref{eq:three-place-prod}, $\Delta_- E[1/7]$ is discrete in $\C \times K_\beta \times K_{\bar\beta}$ (any $u \in E[1/7]$ with $|u|_\C < 1$ and $|u|_\beta, |u|_{\bar\beta} \le 1$ lies in $E$ with $N(u) < 1$, hence $u = 0$). Therefore there exist $N_\pm \ge 0$ and fixed elements $v_+, v_- \in E[1/7]$ such that $v_n = \alpha^n v_+$ for all $n \ge N_+$ and $v_n = \alpha^n v_-$ for all $n \le -N_-$.
+
+At each place $v \in \{\infty, \beta, \bar\beta\}$:
+\begin{itemize}[leftmargin=1.8em]
+  \item as $n \to +\infty$, $|\alpha|_v \ge 1$ forces the $v$-coordinate of $(x + v_+, y - v_+, w - v_+)$ to vanish identically;
+  \item as $n \to -\infty$, $|\alpha|_v \le 1$ forces the $v$-coordinate of $(x + v_-, y - v_-, w - v_-)$ to vanish identically.
+\end{itemize}
+In regime~(ii), at the unique neutral place $v_0$ with $|\alpha|_{v_0} = 1$, both inequalities hold simultaneously, forcing $v_+ = v_-$. The other two places (one expanding, one contracting) then force the remaining two coordinates to equal $\pm v_+ = \pm v_-$, so $(x, y, w) = \Delta_-(-v_+) \in \Delta_- E[1/7]$, proving $h = 0$ and \eqref{eq:homoclinic-collapse}. Arbitrarily small perturbations supported purely in the $v_0$-coordinate remain uniformly bounded for all $n \in \Z$, disproving expansiveness. In regime~(i), every place lies strictly in $S_+ = \{v : |\alpha|_v > 1\}$ or $S_- = \{v : |\alpha|_v < 1\}$; translating by $\Delta_-(-v_+)$ shifts $v_+ \mapsto 0$ and parametrizes $h$ uniquely by $v := v_- - v_+ \in E[1/7]$, giving $\Delta(X, M_\alpha) \cong E[1/7]$ \cite{lind-schmidt1999}.
+\end{proof}
+
+\subsection{Eisenstein \texorpdfstring{$S$}{S}-integer loop pruning, exact LTE law, and broken-DFT second-prime recovery}\label{subsec:lte-broken-dft}
+
+On the two-prime solenoid $X$, the twisted fixed-point subgroup $\ker(M_\beta^N - R^k \text{ on } X) \cong E[1/7]/(\beta^N - \rho^k)E[1/7]$ has cardinality obtained from the single-prime count $P_{N,k} = N(\beta^N - \rho^k)$ by stripping the exact $\bar\beta$-primary factor \cite{chothi-everest-ward1997}:
+\begin{equation}\label{eq:two-prime-pruned}
+P_{N,k}^{(7)} \;:=\; \bigl|\ker(M_\beta^N - R^k \text{ on } X)\bigr| \;=\; N(\beta^N - \rho^k)\,|\beta^N - \rho^k|_{\bar\beta} \;=\; \frac{P_{N,k}}{7^{v_{\bar\beta}(\beta^N - \rho^k)}}.
+\end{equation}
+
+\begin{theorem}[Eisenstein Lifting-The-Exponent (LTE) law for $v_{\bar\beta}(\beta^N - \rho^k)$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:eisenstein-lte}
+In $E = \Z[\omega]$, the exact identity
+\begin{equation}\label{eq:beta-lte-identity}
+\beta \;=\; (-\omega)(1 + \omega\bar\beta) \;=\; \rho^{-1}(1 + \omega\bar\beta)
+\end{equation}
+holds identically. Consequently, for every $N \ge 1$ and every twist $k \in \{0, 1, 2, 3, 4, 5\}$,
+\begin{align}\label{eq:eisenstein-lte}
+v_{\bar\beta}(\beta^N - \rho^k) &= \begin{cases} 1 + v_7(N), & k \equiv -N \pmod 6, \\ 0, & \text{otherwise,} \end{cases} \nonumber \\
+P_{N,k}^{(7)} &= \begin{cases} P_{N,k} / 7^{1 + v_7(N)}, & k \equiv -N \pmod 6, \\ P_{N,k}, & \text{otherwise.} \end{cases}
+\end{align}
+Thus inverting $\bar\beta$ prunes \emph{precisely one} twist $k^*(N) \equiv -N \pmod 6$ at every loop length $N \ge 1$ (by $7$ if $7 \nmid N$, by $49$ at $N = 7$ where $P_{7,5} = 825{,}307 \mapsto 16{,}843$, etc.) and leaves all five other twists untouched.
+\end{theorem}
+
+\begin{proof}
+Direct expansion verifies \eqref{eq:beta-lte-identity}: $(-\omega)(1 + \omega(2 - \omega)) = (-\omega)(2 + 3\omega) = -2\omega + 3(1 + \omega) = 3 + \omega = \beta$. Modulo $\bar\beta = 2 - \omega$, we have $\omega \equiv 2 \pmod{\bar\beta}$ and $\rho = 1 + \omega \equiv 3 \pmod{\bar\beta}$, which has multiplicative order $6$ in $\Fbb_7^\times$. Hence $\beta^N - \rho^k \equiv \rho^{-N} - \rho^k \pmod{\bar\beta}$ vanishes mod $\bar\beta$ if and only if $k \equiv -N \pmod 6$. At $k \equiv -N \pmod 6$, \eqref{eq:beta-lte-identity} gives $\beta^N - \rho^k = \rho^{-N}((1 + \omega\bar\beta)^N - 1)$. In the unramified odd-prime DVR $A_{\bar\beta} \cong \Z_7$ (uniformizer $\bar\beta$, $v_{\bar\beta}(7) = 1$, $v_{\bar\beta}(\omega) = 0$), write $N = 7^e m$ with $7 \nmid m$. For any $x \in A_{\bar\beta}$ with $v_{\bar\beta}(x) = r \ge 1$, the binomial expansion $(1 + x)^7 - 1 = 7x + \sum_{j=2}^6 \binom{7}{j} x^j + x^7$ has leading term $7x$ of valuation $r + 1$, whereas every remaining term has valuation at least $\min(1 + 2r, 7r) \ge r + 2$. Inducting on $e = v_7(N)$ yields $v_{\bar\beta}((1 + \omega\bar\beta)^{7^e} - 1) = 1 + e$; raising to the $m$-th power ($7 \nmid m$) preserves the valuation since $(1 + y)^m - 1 \equiv m y \pmod{y^2}$. Certified exhaustively across all $720$ pairs $N = 1, \dots, 120$, $k = 0, \dots, 5$.
+\end{proof}
+
+\begin{theorem}[Broken-$C_6$-DFT second-prime detector, blind recovery of $\beta^N$, and full adelic collapse; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:broken-dft}
+Set $k^*(N) := (-N) \bmod 6$, $\Delta_N := P_{N, k^*(N)} - P_{N, k^*(N)}^{(7)} > 0$, and $\widehat{P}_{N,m}^{(7)} := \frac{1}{6}\sum_{k=0}^5 P_{N,k}^{(7)}\rho^{mk}$. Then for every $N \ge 1$, the following hold.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Rank-one broken checksum signature:} The three previously vanishing consistency modes $m \in \{2, 3, 4\}$ of Theorem~\ref{thm:c6-c4-dft} become strictly nonzero with exact closed form
+  \begin{equation}\label{eq:broken-checksum}
+  \widehat{P}_{N,m}^{(7)} \;=\; -\frac{\Delta_N}{6}\,\rho^{-mN} \qquad (m \in \{2, 3, 4\}).
+  \end{equation}
+  \item \emph{Blind exact recovery of $\beta^N$ and the hidden second prime:} From the six pruned counts $P_{N,0}^{(7)}, \dots, P_{N,5}^{(7)}$ and $N$ alone, an observer recovers algebraically:
+  \begin{equation}\label{eq:blind-recovery}
+  \Delta_N = -6(-1)^N \widehat{P}_{N,3}^{(7)}, \qquad \rho^{k^*(N)} = \frac{\widehat{P}_{N,4}^{(7)}}{\widehat{P}_{N,3}^{(7)}}, \qquad \frac{P_{N,k^*(N)}^{(7)} + \Delta_N}{P_{N,k^*(N)}^{(7)}} = 7^{1 + v_7(N)},
+  \end{equation}
+  and the exact base power (automatically cancelling the pruned twist)
+  \begin{equation}\label{eq:blind-betaN}
+  \beta^N \;=\; (-1)^N \widehat{P}_{N,4}^{(7)} - \widehat{P}_{N,1}^{(7)} \;=\; -\frac{1}{3}\sum_{\substack{0 \le k \le 5 \\ k \not\equiv N \pmod 2}} P_{N,k}^{(7)}\,\rho^k.
+  \end{equation}
+  \item \emph{Multi-prime pruning and full adelic collapse:} For any finite set of Eisenstein primes $S \ni \beta$, on $X_S = (\C \times \prod_{\pfrak \in S} K_{\pfrak})/\Delta_- E[S^{-1}]$ one has $P_{N,k}^{(S)} = N(\beta^N - \rho^k)\prod_{\pfrak \in S}|\beta^N - \rho^k|_{\pfrak}$ (Table~\ref{tab:s-pruning}) while $\htop(M_\beta) = \ln 7$ stays constant. In the full adelic solenoid $\Abb_K / K$ (dual $K = \Q(\omega)$), every $\beta^N - \rho^k \in K^\times$ is invertible, collapsing all twisted loops to $P_{N,k}^{(\mathrm{all})} = 1$ at constant entropy $\htop(M_\beta) = \ln 7$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Exact multi-prime Eisenstein $S$-pruning progression ($N = 1, \dots, 6$; pruned twist $k^*$ indicated for $S = \{\beta, \bar\beta\}$).}
+\label{tab:s-pruning}
+\tiny
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}rll@{}}
+\toprule
+$N$ & $S = \{\beta\}$ ($P_{N,k}$) & $S = \{\beta, \bar\beta\}$ ($P_{N,k}^{(7)}$, pruned $k^*$, $\div 7$) \\
+\midrule
+1 & $[3,4,9,13,12,7]$ & $[3,4,9,13,12,1]$ ($k^*=5$) \\
+2 & $[39,37,48,61,63,52]$ & $[39,37,48,61,9,52]$ ($k^*=4$) \\
+3 & $[324,307,327,364,381,361]$ & $[324,307,327,52,381,361]$ ($k^*=3$) \\
+4 & $[2379,2308,2331,2425,2496,2473]$ & $[2379,2308,333,2425,2496,2473]$ ($k^*=2$) \\
+5 & $[16833,16597,16572,16783,17019,17044]$ & $[16833,2371,16572,16783,17019,17044]$ ($k^*=1$) \\
+6 & $[117936,117253,116967,117364,118047,118333]$ & $[16848,117253,116967,117364,118047,118333]$ ($k^*=0$) \\
+\midrule
+$N$ & $S \cup \{1 - \omega\}$ (norm $3$) & $S \cup \{1 - \omega, 2\}$ (norm $4$) \\
+\midrule
+1 & $[1,4,1,13,4,1]$ & $[1,1,1,13,1,1]$ \\
+2 & $[13,37,16,61,1,52]$ & $[13,37,1,61,1,13]$ \\
+3 & $[4,307,109,52,127,361]$ & $[1,307,109,13,127,361]$ \\
+4 & $[793,2308,37,2425,832,2473]$ & $[793,577,37,2425,13,2473]$ \\
+5 & $[5611,2371,5524,16783,1891,17044]$ & $[5611,2371,1381,16783,1891,4261]$ \\
+6 & $[208,117253,38989,117364,39349,118333]$ & $[13,117253,38989,29341,39349,118333]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+By Theorem~\ref{thm:eisenstein-lte}, $P_{N,k}^{(7)} = P_{N,k} - \Delta_N \delta_{k, k^*(N)}$. Taking the $C_6$-DFT gives $\widehat{P}_{N,m}^{(7)} = \widehat{P}_{N,m} - \frac{\Delta_N}{6}\rho^{m k^*(N)} = \widehat{P}_{N,m} - \frac{\Delta_N}{6}\rho^{-mN}$. Because $\widehat{P}_{N,m} = 0$ for $m \in \{2, 3, 4\}$, \eqref{eq:broken-checksum} and \eqref{eq:blind-recovery} follow immediately (using $\rho^{-3N} = (-1)^N$). Since $\rho^{-4N} = (-1)^N \rho^{-N}$, subtracting gives $(-1)^N \widehat{P}_{N,4}^{(7)} - \widehat{P}_{N,1}^{(7)} = (-1)^N(-\frac{\Delta_N}{6}\rho^{-4N}) - (-\beta^N - \frac{\Delta_N}{6}\rho^{-N}) = \beta^N$, and expanding $\frac{1}{6}((-1)^N\rho^{4k} - \rho^k) = \frac{1}{6}\rho^k((-1)^{N+k} - 1)$ yields the second equality of \eqref{eq:blind-betaN}. Part~(iii) follows from the $S$-integer localization $\ker(M_\beta^N - R^k) \cong E[S^{-1}]/(\beta^N - \rho^k)E[S^{-1}]$.
+\end{proof}
+
+\subsection{Four-class taxonomy of expanding matrix-adic solenoids and \texorpdfstring{$4$D $M_2(\Z[\omega])$}{4D M\_2(Z[omega])} Bruhat--Tits dynamics}\label{subsec:matrix-taxonomy}
+
+Moving beyond conformal scalar multiplication $M(\beta)$, an expanding integer or Eisenstein matrix $B$ generates a matrix-adic completion $A_B := \varprojlim_k L/B^k L$, localized space $V_B = A_B[B^{-1}]$, localized lattice $L_B = \bigcup_{j \ge 0} B^{-j} L$, and solenoid $\Sigma_B = (\R^n \times V_B)/\Delta_- L_B$. Expanding matrices stratify into four distinct structural classes (Table~\ref{tab:matrix-4class}): (I)~companion/ring, (II)~anisotropic real-quadratic hyperbolic, (III)~non-diagonalizable Jordan block, and (IV)~non-commutative $4$D $M_2(\Z[\omega])$ bases.
+
+\begin{table}[ht]
+\centering
+\caption{Complete $4$-class taxonomy of expanding matrix-adic bases.}
+\label{tab:matrix-4class}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{1.90cm}p{2.50cm}cp{2.15cm}p{1.55cm}p{2.85cm}@{}}
+\toprule
+Class & Canonical Witness $B$ & $\dim_\R$ & $\SNF(B^k)$ ($L/B^k L$) & Completion $A_B$ & Structural Phenomenon \\
+\midrule
+\textbf{I.} Companion & $\left(\begin{smallmatrix} 0 & 2 \\ 1 & 0 \end{smallmatrix}\right)$ / $M(3,1)$ & $2$ & $(2^{\lfloor k/2\rfloor}, 2^{\lceil k/2\rceil})$ / $(1, 7^k)$ & $\Z_2[\sqrt{2}]$ / $\Z_7$ & Commutative algebraic-integer completion \\
+\textbf{II.} Anisotropic & $B_{\mathrm{ram}} = \left(\begin{smallmatrix} 3 & 1 \\ 1 & 2 \end{smallmatrix}\right)$ vs.\ $B_{\mathrm{split}} = \left(\begin{smallmatrix} 4 & 1 \\ 1 & 3 \end{smallmatrix}\right)$ & $2$ & $(5^{\lfloor k/2\rfloor}, 5^{\lceil k/2\rceil})$ vs.\ $(1, 11^k)$ & $\Z_5[\sqrt{5}]$ vs.\ $\Z_{11}$ & Distinct real Lyap.\ exp.\ ($\ln\lambda_+ \neq \ln\lambda_-$), ramified vs.\ split \\
+\textbf{III.} Jordan & $B_J = \left(\begin{smallmatrix} 2 & 1 \\ 0 & 2 \end{smallmatrix}\right)$ & $2$ & $(2^{k-1}, 2^{k+1})$ odd $k$; $(2^k, 2^k)$ even $k$ & $\Z_2^2$ (cofinal) & Parity-oscillating SNF; $\Fix(T^N)$ separates $B_J$ from $2I$ at $N=6$ \\
+\textbf{IV.} $M_2(\Z[\omega])$ & $B_1, B_2$ ($|\det_\R|=7$), $B_3$ ($|\det_\R|=49$) & $4$ & Cyclic $\Z/7^k\Z$ ($B_{1,2}$); rank-$2$ ($B_3$) & $\Z_7$ ($B_{1,2}$); $\Z_7^2$ ($B_3$) & $[B_1, B_2] \neq 0$, cross-matrix carries, hyperbolic ($d_{\mathrm{BT}}=k$) vs.\ elliptic (period $4$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Classes II--III: anisotropic real-quadratic completions and Jordan-block shearing; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:matrix-classes-123}
+The following exact classifications hold for the canonical Class~II and Class~III witnesses acting on $L = \Z^2$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Anisotropic ramified vs.\ split real-quadratic dichotomy:} For $B_{\mathrm{ram}} = \left(\begin{smallmatrix} 3 & 1 \\ 1 & 2 \end{smallmatrix}\right)$ ($\chi(t) = t^2 - 5t + 5$, $\lambda_\pm = \frac{5 \pm \sqrt{5}}{2} > 1$, $\htop = \ln 5$), one has $B_{\mathrm{ram}}^2 = 5 U$ with $U = B_{\mathrm{ram}} - I \in \SL_2(\Z)$, whence $\SNF(B_{\mathrm{ram}}^k) = (5^{\lfloor k/2 \rfloor}, 5^{\lceil k/2 \rceil})$ for all $k \ge 1$ and $A_{B_{\mathrm{ram}}} \cong \Z_5[\sqrt{5}]$. By contrast, for $B_{\mathrm{split}} = \left(\begin{smallmatrix} 4 & 1 \\ 1 & 3 \end{smallmatrix}\right)$ ($\chi(t) = t^2 - 7t + 11$, $\lambda_\pm = \frac{7 \pm \sqrt{5}}{2} > 1$), $11$ splits in $\Q(\sqrt{5})$, so $\SNF(B_{\mathrm{split}}^k) = (1, 11^k)$ is cyclic for all $k \ge 1$ and $A_{B_{\mathrm{split}}} \cong \Z_{11}$.
+  \item \emph{Non-diagonalizable Jordan block $B_J = \left(\begin{smallmatrix} 2 & 1 \\ 0 & 2 \end{smallmatrix}\right) = 2I + N$ ($N^2 = 0$):} For all $k \ge 1$, $B_J^k = \left(\begin{smallmatrix} 2^k & k 2^{k-1} \\ 0 & 2^k \end{smallmatrix}\right)$ has parity-oscillating quotient
+  \begin{equation}\label{eq:jordan-snf}
+  L / B_J^k L \;\cong\; \begin{cases} \Z/2^{k-1}\Z \times \Z/2^{k+1}\Z, & k \text{ odd}, \\ \Z/2^k\Z \times \Z/2^k\Z, & k \text{ even}. \end{cases}
+  \end{equation}
+  Because $B_J^{k+1} L \subseteq 2^k L \subseteq B_J^{k-1} L$ for all $k \ge 1$, the filtrations are cofinal, proving $A_{B_J} \cong \Z_2^2$ and $V_{B_J} \cong \Q_2^2$ as additive topological groups, while $\Z_2[B_J] \cong \Z_2[\varepsilon]/(\varepsilon^2)$ is non-reduced. Although $B_J$ and $2I$ share identical fixed-point counts $(2^N - 1)^2$ and identical entropy $2\ln 2$, their finite fixed-point groups separate sharply via $g_N := \gcd(N, 2^N - 1)$:
+  \begin{equation}\label{eq:jordan-fix}
+  \Fix(T_{B_J}^N) \;\cong\; \Z/g_N\Z \times \Z/\bigl((2^N - 1)^2/g_N\bigr)\Z,
+  \end{equation}
+  which is cyclic for $N = 1, \dots, 5$ and first splits at $N = 6$ into $\Z/3\Z \times \Z/1323\Z$ (versus $(\Z/63\Z)^2$ for $2I$). With digits $D = \{0, 1\}^2$, $B_J^{-j} = 2^{-j}\left(\begin{smallmatrix} 1 & -j/2 \\ 0 & 1 \end{smallmatrix}\right)$ generates the sheared unit-area tile $\Tcal_{B_J} = \{(u - s(y), y) : u, y \in [0, 1]\}$, $s(y) = \frac{1}{2}\sum_{j \ge 1} j 2^{-j} b_j(y) \in [0, 1]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any $2 \times 2$ integer matrix $M$, $\SNF(M) = (\gcd(M), |\det M|/\gcd(M))$. For $B_J^k$, $\gcd(2^k, k 2^{k-1}, 0, 2^k) = 2^{k-1}\gcd(2, k)$, yielding \eqref{eq:jordan-snf}. Direct check gives $B_J^{k+1} = 2^k\left(\begin{smallmatrix} 2 & k+1 \\ 0 & 2 \end{smallmatrix}\right) \in 2^k M_2(\Z)$ and $2^{k+1} B_J^{-k} = \left(\begin{smallmatrix} 2 & -k \\ 0 & 2 \end{smallmatrix}\right) \in M_2(\Z)$, establishing cofinality $B_J^{k+1} L \subseteq 2^k L \subseteq B_J^{k-1} L$. For $B_J^N - I = \left(\begin{smallmatrix} 2^N - 1 & N 2^{N-1} \\ 0 & 2^N - 1 \end{smallmatrix}\right)$, since $2^N - 1$ is odd, $\gcd(2^N - 1, N 2^{N-1}) = \gcd(N, 2^N - 1) = g_N$, proving \eqref{eq:jordan-fix}.
+\end{proof}
+
+Now pass to $4$ real dimensions $L := \Z[\omega]^2$ and consider three non-scalar expanding matrices in $M_2(\Z[\omega])$:
+\begin{equation}\label{eq:class4-matrices}
+B_1 := \begin{pmatrix} 0 & -\beta \\ 1 & 1 \end{pmatrix}, \qquad B_2 := \begin{pmatrix} 1 & -\beta \\ 1 & 0 \end{pmatrix}, \qquad B_3 := \begin{pmatrix} \beta & 1 \\ \beta^2 & \beta\rho \end{pmatrix} \;\in\; M_2(\Z[\omega]),
+\end{equation}
+embedded into $M_4(\Z)$ via $z \mapsto M(z)$ so that $|\det_\R(B)| = N(\det_E B) = |L/B L|$.
+
+\begin{theorem}[Class~IV: non-commutative $4$D {$M_2(\Z[\omega])$} systems, cross-matrix carries, and Bruhat--Tits tree dichotomy; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}]\label{thm:matrix-class-4}
+Let $B_1, B_2, B_3 \in M_2(\Z[\omega])$ be given by \eqref{eq:class4-matrices}, and let $\Bcal_7$ denote the $8$-valent Bruhat--Tits tree of homothety classes of $A_\beta$-lattices in $K_\beta^2$ \cite{serre1980}, with exact vertex distance $d_{\mathrm{BT}}([A_\beta^2], [g A_\beta^2]) = v_\beta(\det g) - 2\min_{i,j} v_\beta(g_{ij})$. Then the following hold.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Expansion and non-commutativity:} $\det_E(B_1) = \det_E(B_2) = \beta$ ($|\det_\R| = 7$ cosets in $\R^4$), with common characteristic polynomial $t^2 - t + \beta$ and strictly expanding eigenvalues $|\lambda_1| \approx 1.71597 > 1$, $|\lambda_2| \approx 1.54184 > 1$, yet $[B_1, B_2] = \left(\begin{smallmatrix} 0 & 2\beta \\ 2 & 0 \end{smallmatrix}\right) \neq 0$. Meanwhile $\det_E(B_3) = \beta^2\omega$ ($|\det_\R| = 49$) with $|\lambda_1| \approx 4.55621 > 1$, $|\lambda_2| \approx 1.53637 > 1$.
+  \item \emph{Exact carry $2$-cocycle and cross-matrix non-commutativity:} The $7$-element set $D = \{(d, 0) : d \in D_0\}$ is a complete coset system for both $B_1$ ($x \in B_1 L \iff \beta \mid x_1$) and $B_2$ ($x \in B_2 L \iff \beta \mid (x_1 - x_2)$). Defining $\delta_B(x) \in D$, $T_B(x) := B^{-1}(x - \delta_B(x))$, $S_B(x) := Bx$, and $c_B(x, y) := B^{-1}(\delta_B(x) + \delta_B(y) - \delta_B(x+y)) \in L$, we have $T_B(x + y) = T_B(x) + T_B(y) + c_B(x, y)$ and the exact $2$-cocycle identity $c_B(x, y) + c_B(x + y, z) = c_B(y, z) + c_B(x, y + z)$ for all $x, y, z \in L$. Cross-matrix carries fail sharply to commute: at $w = (1, \omega) \in L$, $[T_{B_1}, S_{B_2}](w) = (1 - 2\omega, 0) \neq (3\omega, -\omega) = [T_{B_2}, S_{B_1}](w)$ and $T_{B_1}(T_{B_2}(w)) \neq T_{B_2}(T_{B_1}(w))$.
+  \item \emph{Bruhat--Tits tree hyperbolic vs.\ period-$4$ elliptic dichotomy:} Both $B_1$ and $B_2$ are \emph{hyperbolic} of translation speed $1$ along two distinct geodesic axes of $\Bcal_7$: $d_{\mathrm{BT}}([A_\beta^2], [B_1^k A_\beta^2]) = d_{\mathrm{BT}}([A_\beta^2], [B_2^k A_\beta^2]) = k$ for all $k \ge 1$ and $d_{\mathrm{BT}}([A_\beta^2], [B_1 B_2 A_\beta^2]) = 2$. Because $t^2 - t + \beta \equiv t(t - 1) \pmod\beta$ Hensel-splits into one contracting root $\mu_1 \in \beta A_\beta$ and one unit root $\mu_2 \in 1 + \beta A_\beta$, the completion $A_{B_1} \cong A_\beta \cong \Z_7$ is $1$-dimensional over $A_\beta$ inside a $4$D real solenoid $\Sigma_{B_1} = (\C^2 \times K_\beta)/\Delta_- L_{B_1}$ with $\htop = \ln 7$. By contrast, $B_3$ is \emph{elliptic} of exact period $4$ in $\Bcal_7$: $d_{\mathrm{BT}}([A_\beta^2], [B_3^k A_\beta^2]) = 0$ if $4 \mid k$ and $2$ if $4 \nmid k$ (since $B_3^4 \in \beta^4 \GL_2(A_\beta)$), with rank-$2$ completion $A_{B_3} \cong \Z_7^2$ and $\htop = 2\ln 7$.
+  \item \emph{Localization non-pruning and \ep{NULL} non-central twist obstruction:} Although $v_\beta(\det_E(B_1^N - I_2)) = 1$ for all $N \ge 1$, the $\mu_2$-eigenline is not inverted in $L_{B_1} = \bigcup_{j \ge 0} B_1^{-j} L$, so $B_1^N - I_2$ is \emph{not} pruned on $\Sigma_{B_1}$: $|\ker(T_{B_1}^N - \rho^k I_2 \text{ on } \Sigma_{B_1})| = |\det_\R(B_1^N - \rho^k I_2)|$ (e.g.\ $N = 1$: $[7, 3, 7, 21, 13, 3]$). Moreover, the non-central swap $U_{\mathrm{swap}} = \left(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\right)$ fails to preserve the $\mu_1$-eigenline mod $\beta^2$, hence does not preserve $L_{B_1}$ ($U_{\mathrm{swap}} B_1^{-2} e_1 \notin L_{B_1}$, \ep{NULL}); it acts only on $\C^2/L$ or on the full $\beta$-localized solenoid $(\C^2 \times K_\beta^2)/\Delta_- L[1/\beta]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)--(ii) Direct matrix multiplication computes $\det_E(B_1) = \det_E(B_2) = \beta$, $\det_E(B_3) = \beta^2(\rho - 1) = \beta^2\omega$, and $[B_1, B_2] = \left(\begin{smallmatrix} 0 & 2\beta \\ 2 & 0 \end{smallmatrix}\right)$. The carry $2$-cocycle identity follows identically from the definition $c_B(x, y) = T_B(x + y) - T_B(x) - T_B(y)$ (a coboundary on $L$ restricted to digit defects), and evaluation at $w = (1, \omega)$ confirms the non-commuting cross-matrix witness.
+
+(iii) Since $B_1^k \equiv \left(\begin{smallmatrix} 0 & 0 \\ 1 & 1 \end{smallmatrix}\right) \pmod\beta$ for all $k \ge 1$, $\min_{i,j} v_\beta((B_1^k)_{ij}) = 0$ while $v_\beta(\det B_1^k) = k$, proving $d_{\mathrm{BT}}([A_\beta^2], [B_1^k A_\beta^2]) = k$ for all $k \ge 1$ (and identically for $B_2$). By Hensel's lemma, $t^2 - t + \beta$ splits over $A_\beta$ with $\mu_1 \in \beta A_\beta$ and $\mu_2 \in 1 + \beta A_\beta$, diagonalizing $B_1$ over $A_\beta$ to $\operatorname{diag}(\mu_1, \mu_2)$, so $A_\beta^2 / B_1^k A_\beta^2 \cong A_\beta/\beta^k A_\beta$ and $A_{B_1} \cong A_\beta$. For $B_3$, direct computation yields $B_3 \equiv \left(\begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix}\right) \pmod\beta$ and $B_3^2 = \beta\left(\begin{smallmatrix} 2\beta & 1+\rho \\ \beta^2(1+\rho) & \beta(1+\rho^2) \end{smallmatrix}\right)$, with $v_\beta(\det B_3^k) = 2k$ and $\min_{i,j} v_\beta((B_3^k)_{ij}) = k - 1$ for $4 \nmid k$ and $= k$ for $4 \mid k$, giving the period-$4$ orbit $[2, 2, 2, 0]$.
+
+(iv) In the $A_\beta$-eigenbasis $(v_1, v_2)$ of $B_1$, $B_1 - I_2 = \operatorname{diag}(\mu_1 - 1, \mu_2 - 1)$ with $\mu_1 - 1 \in A_\beta^\times$ and $v_\beta(\mu_2 - 1) = 1$, while $L_{B_1}$ inverts only $\mu_1$ along $v_1$ and never inverts $\beta$ along $v_2$; hence $v_\beta$ is never stripped on $L_{B_1}$. Because $v_1 \equiv (0, 1)^\top \pmod\beta$ is swapped by $U_{\mathrm{swap}}$ onto $(1, 0)^\top$, $U_{\mathrm{swap}} B_1^{-2} e_1$ acquires a $\beta^{-1}$ denominator along $v_2$, proving $U_{\mathrm{swap}} B_1^{-2} e_1 \notin L_{B_1}$.
+\end{proof}
+
+\subsection{Double-loop projective-wheel time-reversal and the additive-solenoid lift wall}\label{subsec:wheel-fusion}
+
+We now couple the finite scale-infinity loop rings $C_{N,k} = E/(\beta^N - \rho^k)E$ (where $\beta \in C_{N,k}^\times$ has exact multiplicative order $M_{N,k} := \ord_{C_{N,k}^\times}(\beta) \mid 6N$) with the value-infinity projective wheel
+\[
+\Pbb^1(C_{N,k}) \;:=\; \bigl\{(x, y) \in C_{N,k}^2 : x C_{N,k} + y C_{N,k} = C_{N,k}\bigr\} \big/\, C_{N,k}^\times,
+\]
+equipped with the solenoid shift $T([x:y]) := [\beta x : y]$, value-infinity M\"obius inversion $J([x:y]) := [-y : x]$ (affine $x \mapsto -1/x$, swapping $0 \leftrightarrow \infty$), and homogeneous curved projective addition
+\begin{equation}\label{eq:wheel-add}
+[x_1 : y_1] \oplus_{\mu,\lambda} [x_2 : y_2] \;:=\; [x_1 y_2 + y_1 x_2 + \mu x_1 x_2 \;:\; y_1 y_2 - \lambda x_1 x_2].
+\end{equation}
+
+\begin{theorem}[Double-loop dihedral time-reversal law and scaling covariance; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:wheel-dihedral}
+For every $N \ge 1$ and every $k \in \{0, \dots, 5\}$, the operators $T([x:y]) = [\beta x : y]$ and $J([x:y]) = [-y : x]$ on $\Pbb^1(C_{N,k})$ satisfy the following exact laws.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Exact dihedral time-reversal:} Value-infinity inversion $J$ is an exact involution that reverses the solenoid shift:
+  \begin{equation}\label{eq:wheel-dihedral}
+  J \circ T \circ J^{-1} = T^{-1}, \quad J^2 = \id, \quad T^{M_{N,k}} = \id, \quad \langle T, J \rangle \cong D_{M_{N,k}} \;\;(\text{order } 2 M_{N,k}).
+  \end{equation}
+  In particular, $T^{-n} = J \circ T^n \circ J$ for all $n \in \Z$.
+  \item \emph{Scaling covariance of curved projective addition:} For all $(\mu, \lambda) \in C_{N,k} \times C_{N,k}^\times$ and all $p, q \in \Pbb^1(C_{N,k})$,
+  \begin{equation}\label{eq:wheel-cov}
+  T(p \oplus_{\mu,\lambda} q) \;=\; T(p) \oplus_{\beta^{-1}\mu,\; \beta^{-2}\lambda} T(q).
+  \end{equation}
+  Because $\beta^{-2} \in (C_{N,k}^\times)^2$ is a square, $T$ preserves the quadratic class of $\lambda$ and induces a group isomorphism $(\Pbb^1(C_{N,k}), \oplus_{\mu,\lambda}) \xrightarrow{\sim} (\Pbb^1(C_{N,k}), \oplus_{\beta^{-1}\mu, \beta^{-2}\lambda})$, preserving global pole-freeness.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $\beta \in C_{N,k}^\times$, $T$ is a bijection on $\Pbb^1(C_{N,k})$ with $T^{-1}([x:y]) = [\beta^{-1}x : y] = [x : \beta y]$. Direct evaluation gives $J^2([x:y]) = [-x : -y] = [x : y]$ and
+\[
+(J \circ T \circ J^{-1})([x:y]) \;=\; J([-\beta y : x]) \;=\; [-x : -\beta y] \;=\; [x : \beta y] \;=\; T^{-1}([x:y]).
+\]
+Because $P_{N,k} = |\beta^N - \rho^k|^2 \ge (\sqrt{7}-1)^2 > 2$, $0 = [0:1] \neq [1:0] = \infty$; every $T^r$ fixes $[0:1]$ whereas $J([0:1]) = [1:0]$, so $J \notin \langle T \rangle$, and $T$ acts faithfully on $\{[u:1] : u \in C_{N,k}^\times\}$ with exact order $M_{N,k}$, yielding $\langle T, J \rangle \cong D_{M_{N,k}}$ of order $2 M_{N,k}$ ($D_1 = C_2$ when $M_{N,k} = 1$).
+
+(ii) Multiplying the first coordinate of \eqref{eq:wheel-add} by $\beta$ yields
+\begin{align*}
+&\bigl[\beta(x_1 y_2 + y_1 x_2 + \mu x_1 x_2) : y_1 y_2 - \lambda x_1 x_2\bigr] \\
+&\qquad = \bigl[(\beta x_1)y_2 + y_1(\beta x_2) + (\beta^{-1}\mu)(\beta x_1)(\beta x_2) : y_1 y_2 - (\beta^{-2}\lambda)(\beta x_1)(\beta x_2)\bigr],
+\end{align*}
+which is \eqref{eq:wheel-cov}.
+\end{proof}
+
+\begin{theorem}[Complete Row-$1$ and Row-$2$ atlases of $\Pbb^1(C_{N,k})$ and divisibility projections; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:wheel-atlas}
+For $\beta = 3 + \omega$, the six Row-$1$ twisted loop rings $C_{1,k} = E/(\beta - \rho^k)E$ ($k = 0, \dots, 5$) automatically exhaust six distinct arithmetic ring regimes---ramified $\Fbb_3$, inert $\Fbb_4$, dual-number local ring $\Fbb_3[\varepsilon]/(\varepsilon^2)$, split $1 \bmod 4$ field $\Fbb_{13}$, CRT hybrid $\Fbb_4 \times \Fbb_3$, and split $3 \bmod 4$ field $\Fbb_7$---with exact projective wheel orders, pole-free curved group laws, and dihedral $\langle T, J \rangle$ decompositions given in Table~\ref{tab:wheel-row1}. On $C_{1,5} \cong \Fbb_7$, adjoining the wheel shift $S_1(x) = x \oplus_1 1$ generates the full group $\langle T, J, S_1 \rangle = \PGL_2(\Fbb_7)$ of exact order $336$. Furthermore, whenever $d \ge 1$ and $k' \equiv d k \pmod 6$, the divisibility $(\beta^N - \rho^k) \mid (\beta^{dN} - \rho^{k'})$ induces a surjective $\langle T, J \rangle$-equivariant projection $\Pbb^1(C_{dN, k'}) \twoheadrightarrow \Pbb^1(C_{N,k})$ (certified across all six Row-$2$ $\to$ Row-$1$ projections; Table~\ref{tab:wheel-row2}).
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Complete Row-$1$ atlas of $\Pbb^1(C_{1,k})$ for $\beta = 3 + \omega$ ($k = 0, \dots, 5$).}
+\label{tab:wheel-row1}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}cllccclll@{}}
+\toprule
+$k$ & $\beta - \rho^k$ & Ring $C_{1,k}$ & $|C_{1,k}|$ & $|\Pbb^1|$ & $\oplus_1$ OK? & Pole-Free Law & $\langle T, J \rangle$ (ord.) & Orbit Sizes \\
+\midrule
+0 & $2+\omega$ & $\Fbb_3$ (ram.) & $3$ & $4$ & YES & $\oplus_1 \implies C_4$ & $D_1 = C_2$ ($2$) & $[2, 2]$ \\
+1 & $2$ & $\Fbb_4$ (inert) & $4$ & $5$ & \ep{NULL} & $\oplus_{1,\omega} \implies C_5$ & $D_3 \cong S_3$ ($6$) & $[2, 3]$ \\
+2 & $3$ & $\Fbb_3[\varepsilon]/(\varepsilon^2)$ & $9$ & $12$ & YES & $\oplus_1 \implies C_{12}$ & $D_3$ ($6$) & $[2, 2, 2, 6]$ \\
+3 & $4+\omega$ & $\Fbb_{13}$ ($1\bmod 4$) & $13$ & $14$ & \ep{NULL} & $\oplus_2 \implies C_{14}$ & $D_2 \cong C_2^2$ ($4$) & $[2, 2, 2, 4, 4]$ \\
+4 & $2(2+\omega)$ & $\Fbb_4 \times \Fbb_3$ (CRT) & $12$ & $20$ & \ep{NULL} & $\oplus_{3,\omega} \implies C_{20}$ & $D_3$ ($6$) & $[2, 2, 2, 2, 6, 6]$ \\
+5 & $\bar\beta\rho$ & $\Fbb_7$ ($3\bmod 4$) & $7$ & $8$ & YES & $\oplus_1 \implies C_8$ & $D_6$ ($12$) & $[2, 6]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Complete Row-$2$ atlas of $\Pbb^1(C_{2,k})$ for $\beta = 3 + \omega$ ($k = 0, \dots, 5$).}
+\label{tab:wheel-row2}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}rclcccl@{}}
+\toprule
+$k$ & $|C_{2,k}|$ & Exact Ring Structure $C_{2,k}$ & $|\Pbb^1|$ & $\oplus_1$ OK? & $\langle T, J \rangle$ (ord.) & Equivariant Projections \\
+\midrule
+0 & $39$ & $C_{1,0} \times C_{1,3} \cong \Fbb_3 \times \Fbb_{13}$ & $56$ & \ep{NULL} & $D_2$ ($4$) & $\Pbb^1(C_{1,0}),\, \Pbb^1(C_{1,3})$ \\
+1 & $37$ & $\Fbb_{37}$ (prime $1\bmod 4$) & $38$ & \ep{NULL} & $D_{12}$ ($24$) & --- \\
+2 & $48$ & $E/(4) \times \Fbb_3$ & $80$ & \ep{NULL} & $D_6$ ($12$) & $\Pbb^1(C_{1,1}),\, \Pbb^1(C_{1,4})$ \\
+3 & $61$ & $\Fbb_{61}$ (prime $1\bmod 4$) & $62$ & \ep{NULL} & $D_4$ ($8$) & --- \\
+4 & $63$ & $C_{1,2} \times C_{1,5} \cong \Fbb_3[\varepsilon]/(\varepsilon^2) \times \Fbb_7$ & $96$ & YES ($C_{12}\times C_8$) & $D_6$ ($12$) & $\Pbb^1(C_{1,2}),\, \Pbb^1(C_{1,5})$ \\
+5 & $52$ & $\Fbb_4 \times \Fbb_{13}$ & $70$ & \ep{NULL} & $D_{12}$ ($24$) & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof and certification]
+Direct arithmetic on $\beta = 3 + \omega$ gives $\beta - 1 = 2 + \omega$ (norm $3$), $\beta - (1+\omega) = 2$ (inert, $\Fbb_4$), $\beta - \omega = 3 = -\omega^2(1-\omega)^2$ ($\Fbb_3[\varepsilon]/(\varepsilon^2)$), $\beta + 1 = 4 + \omega$ (norm $13$, $\Fbb_{13}$), $\beta + (1+\omega) = 2(2+\omega)$ ($\Fbb_4 \times \Fbb_3$), and $\beta + \omega = 3 + 2\omega = \bar\beta\rho$ (norm $7$, $\Fbb_7$). On a finite field $\Fbb_q$, \eqref{eq:wheel-add} is pole-free if and only if $t^2 + \mu t + \lambda$ is irreducible over $\Fbb_q$, yielding a cyclic norm-$1$ torus group of order $q + 1$. Bare $\oplus_1$ ($t^2 + 1$) is irreducible over $\Fbb_3$ and $\Fbb_7$, lifts cleanly to $\Fbb_3[\varepsilon]/(\varepsilon^2)$ ($C_{12}$), and hits poles over $\Fbb_4$ ($t^2 + 1 = (t+1)^2$) and $\Fbb_{13}$ ($5^2 + 1 \equiv 0$, pole $[5:1] \oplus_1 [8:1]$). Replacing by Artin--Schreier $t^2 + t + \omega$ over $\Fbb_4$ ($C_5$), non-square $t^2 + 2$ over $\Fbb_{13}$ ($C_{14}$), and the CRT-coupled parameter $(\mu, \lambda) = (3, \omega)$ on $\Fbb_4 \times \Fbb_3$ (reducing to $(1, \omega) \bmod 2$ and $(0, 1) \bmod (2+\omega)$, yielding $C_5 \times C_4 \cong C_{20}$) eliminates every pole. All Row-$1$ and Row-$2$ group laws, orbit decompositions, $\PGL_2(\Fbb_7)$ generation, and equivariant projections were verified exhaustively by exact finite-ring enumeration.
+\end{proof}
+
+Finally, we isolate the sharp functorial boundary separating projective rings from additive solenoids.
+
+\begin{theorem}[Profinite projective solenoid $\widehat{\Pbb^1_\beta}$ vs.\ the \ep{NULL} additive-solenoid lift wall; \ep{PROVED (unconditional)} + \ep{NULL}]\label{thm:profinite-wheel-null}
+The following dichotomy governs global infinite lifts of $(T, J)$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Continuous lift to the profinite projective solenoid:} Ordering $\N$ by divisibility ($N \mid M \implies C_{M,0} \twoheadrightarrow C_{N,0}$), the inverse limit
+  \begin{equation}\label{eq:profinite-wheel}
+  \widehat{\Pbb^1_\beta} \;:=\; \varprojlim_{(N,\, \mid)} \Pbb^1\bigl(E/(\beta^N - 1)E\bigr)
+  \end{equation}
+  is a compact totally disconnected space carrying a continuous, faithful dihedral action $\langle T, J \rangle \cong \widehat{\Z} \rtimes C_2$ satisfying $J T J^{-1} = T^{-1}$ and $J^2 = \id$ globally.
+  \item \emph{Sharp \ep{NULL} obstruction on $\Sigma_\beta$ and $\Abb_K / K$:} Componentwise M\"obius inversion $\widetilde{J}(x, z) := (-1/x, -1/z)$ on $(\C \setminus \{0\}) \times (K_\beta \setminus \{0\})$ cannot descend to a well-defined map on $\Sigma_\beta = (\C \times K_\beta)/\Delta_- E[1/\beta]$ (nor on $\Abb_K/K$), even on any dense open subset. Explicit witness: $(1, 3) \equiv (2, 2) \pmod{\Delta_- E[1/\beta]}$ via $\Delta_-(1) = (1, -1)$, yet
+  \begin{equation}\label{eq:j-lift-witness}
+  \widetilde{J}(2, 2) - \widetilde{J}(1, 3) \;=\; \left(\frac{1}{2},\; -\frac{1}{6}\right) \;\notin\; \Delta_- K \;\supset\; \Delta_- E[1/\beta].
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Every divisibility projection $\Pbb^1(C_{M,0}) \twoheadrightarrow \Pbb^1(C_{N,0})$ is continuous and commutes with $T$ and $J$ by Theorem~\ref{thm:wheel-atlas}, so $(T, J)$ passes continuously to $\widehat{\Pbb^1_\beta}$ with $J T J^{-1} = T^{-1}$ coordinatewise.
+
+(ii) For $\widetilde{J}(2, 2) = (-1/2, -1/2)$ and $\widetilde{J}(1, 3) = (-1, -1/3)$ to represent the same coset modulo $\Delta_- K$, there would need to exist $w \in K$ satisfying both $w = -\frac{1}{2} - (-1) = \frac{1}{2}$ and $-w = -\frac{1}{2} - (-\frac{1}{3}) = -\frac{1}{6}$, i.e.\ $\frac{1}{2} = w = \frac{1}{6}$, a contradiction (and in addition $\frac{1}{2} \notin E[1/\beta]$). Conceptually, $\Pbb^1(R)$ is a functor of commutative rings $R$ (every $C_{N,k}$ is a ring), whereas $\Sigma_\beta$ is an additive group quotient whose subgroup $\Delta_- E[1/\beta]$ is not an ideal of $\C \times K_\beta$.
+\end{proof}

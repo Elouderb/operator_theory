@@ -1,0 +1,149 @@
+% ==============================================================================
+% Section 1: Eisenstein Solenoids, Twisted Loops, General C_6/C_4 DFT, & Orbits
+% ==============================================================================
+
+\section{Eisenstein Solenoids, Twisted Loops, General \texorpdfstring{$C_6$/$C_4$}{C6/C4}-DFT Reconstruction, and Isospectral Ambiguity}\label{sec:twisted}
+
+This section establishes the algebraic and dynamical foundation for expanding Eisenstein solenoids, proves the general $C_6$-DFT and Gaussian $C_4$-DFT minimal count reconstruction theorems, derives the exact $\gcd$-M\"obius orbit decomposition on twisted loop groups $C_{N,k}$, and isolates the first inverse-geometry obstruction (Wall~1: isospectral digit-blindness).
+
+\subsection{Eisenstein lattice, Gosper base, and single-prime solenoid \texorpdfstring{$\Sigma_\beta$}{Sigma\_beta}}\label{subsec:eisenstein-setup}
+
+Let $\omega := e^{2\pi i/3}$ ($\omega^2 + \omega + 1 = 0$, $\bar\omega = -1 - \omega$) and let $E := \Z[\omega]$ denote the ring of Eisenstein integers inside $K = \Q(\omega)$, a Euclidean domain with norm $N(a + b\omega) = a^2 - ab + b^2$ and cyclic unit group $E^\times = \mu_6 = \langle \rho \rangle$, where $\rho := 1 + \omega = e^{i\pi/3}$ satisfies $\rho^3 = -1$ and $\rho^6 = 1$. In the ordered $\Z$-basis $(1, \omega)$, multiplication by $z = a + b\omega \in E$ is represented by the $2 \times 2$ integer matrix
+\begin{equation}\label{eq:eisenstein-matrix}
+M(a, b) \;=\; \begin{pmatrix} a & -b \\ b & a - b \end{pmatrix}, \qquad G \;=\; \begin{pmatrix} 1 & -1/2 \\ -1/2 & 1 \end{pmatrix},
+\end{equation}
+satisfying $M(z) M(w) = M(zw)$, $M(z)^\top G M(z) = N(z) G$, and $\det M(z) = N(z)$. The $60^\circ$ rotation matrix is $R := M(1, 1) = \left(\begin{smallmatrix} 1 & -1 \\ 1 & 0 \end{smallmatrix}\right)$ ($R^6 = I$, $R^3 = -I$), and complex conjugation is $J_{\mathrm{conj}} = \left(\begin{smallmatrix} 1 & -1 \\ 0 & -1 \end{smallmatrix}\right)$ ($J_{\mathrm{conj}}^2 = I$, $J_{\mathrm{conj}} R J_{\mathrm{conj}} = R^{-1}$).
+
+An element $\beta \in E$ is \emph{expanding} if $N(\beta) = |\beta|^2 > 1$, so that all eigenvalues of $B := M(\beta)$ have modulus strictly greater than $1$. Our flagship norm-$7$ base is the Gosper base
+\begin{equation}\label{eq:gosper-base}
+\beta := 3 + \omega, \quad B = M(3, 1) = \begin{pmatrix} 3 & -1 \\ 1 & 2 \end{pmatrix}, \quad \chi_B(t) = t^2 - 5t + 7, \quad N(\beta) = 7.
+\end{equation}
+Multiplying by the $60^\circ$ unit $\rho = 1 + \omega$ produces the rotated Gosper base $\beta' := \rho\beta = (1+\omega)(3+\omega) = 2 + 3\omega$. Both $\beta$ and $\beta'$ generate the same prime ideal $(\beta) = (\beta') \subset E$ above $7$, with identical residue homomorphism $E/(\beta) \xrightarrow{\sim} \Fbb_7$ given by $a + b\omega \mapsto a - 3b \equiv a + 4b \pmod 7$, since $3 + \omega \equiv 0 \implies \omega \equiv -3 \equiv 4 \pmod 7$.
+
+Let $D_0 := \{0\} \cup \mu_6 = \{0, 1, 1+\omega, \omega, -1, -1-\omega, -\omega\}$ be the canonical $C_6$-symmetric complete residue system (CRS) modulo $\beta E$, representing residues $0, 1, 5, 4, 6, 2, 3 \pmod 7$ respectively. For every $z \in E \setminus \{0\}$, choosing the unique digit $d \in D_0$ with $z \equiv d \pmod{\beta E}$ gives $|(z - d)/\beta| \le (|z| + 1)/\sqrt{7} < |z|$, so the integer norm $N(z)$ decreases strictly at every step. Consequently every Eisenstein integer $z \in E$ has a unique finite terminating base-$\beta$ expansion $z = \sum_{j=0}^{L} d_j \beta^j$ ($d_j \in D_0$). By Vince's lattice digit tiling theorem \cite{vince2000} (and proved in greater generality in Theorem~\ref{thm:markov-tiling}), the compact self-affine attractor
+\[
+F_0 \;:=\; \left\{\sum_{j=1}^{\infty} d_j \beta^{-j} \;:\; d_j \in D_0\right\} \;\subset\; \C
+\]
+is the classical Gosper island: it satisfies $\beta F_0 = \bigcup_{d \in D_0}(F_0 + d)$ with null pairwise overlaps and tiles $\C$ by translates of $E$ with multiplicity $1$ and area $\Leb_2(F_0) = \sqrt{3}/2$.
+
+To close the opposing real (negative-exponent) and adic (positive-exponent) expansion directions into a single reversible dynamical system, form the $\beta$-adic completion $A_\beta := \varprojlim_m E/\beta^m E$ (for $\beta = 3+\omega$, Hensel lifting of $t^2 + t + 1 \equiv 0 \pmod 7$ yields $A_\beta \cong \Z_7$ with $\omega \equiv 4 \pmod 7$), its fraction field $K_\beta := A_\beta[1/\beta]$, and the localized ring $E[1/\beta] := \bigcup_{j \ge 0} \beta^{-j} E$. Using the anti-diagonal embedding $\Delta_-(v) := (v, -v)$, define the \emph{single-prime Eisenstein solenoid}
+\begin{equation}\label{eq:single-prime-solenoid}
+\Sigma_\beta \;:=\; (\C \times K_\beta) \big/\, \Delta_- E[1/\beta], \qquad T[x, z] \;:=\; [\beta x, \beta z], \qquad R[x, z] \;:=\; [\rho x, \rho z].
+\end{equation}
+Because $E[1/\beta] \cap A_\beta = E$, every coset in $\Sigma_\beta$ admits a representative in $F_0 \times A_\beta$ (subtracting a principal part in $\Delta_- E[1/\beta]$ moves $z$ into $A_\beta$, and subtracting an element of $\Delta_- E$ moves $x$ into a fundamental domain of $\C/E$). Since $\Delta_- E[1/\beta]$ is discrete in $\C \times K_\beta$ and $F_0 \times A_\beta$ is compact, $\Sigma_\beta$ is a compact connected abelian group with Pontryagin dual $\widehat{\Sigma}_\beta \cong E[1/\beta] \cong \bigcup_{j \ge 0} (B^\top)^{-j} \Z^2$ \cite{rudin1962,schmidt1995}. Both $T$ and $R$ are continuous Haar-measure-preserving automorphisms of $\Sigma_\beta$ with $TR = RT$ and $R^6 = \id$. On fundamental-domain coordinates $(x, z) \in F_0 \times A_\beta$, the shift transfers the leading fractional digit $d \in D_0$ (determined almost everywhere by $\beta x - d \in F_0$) into the adic register:
+\begin{equation}\label{eq:gosper-transfer}
+T(x, z) \;=\; (\beta x - d,\; \beta z + d), \qquad T^{-1}(y, w) \;=\; \left(\frac{y + d'}{\beta},\; \frac{w - d'}{\beta}\right),
+\end{equation}
+where $d' \in D_0$ is the unique digit satisfying $d' \equiv w \pmod{\beta A_\beta}$. For every $v \in E[1/\beta] \setminus \{0\}$, the single-pulse point $h_v := [v, 0] = [0, v] \in \Sigma_\beta$ is \emph{homoclinic} \cite{lind-schmidt1999}: $T^{-n} h_v = [\beta^{-n} v, 0] \to 0$ and $T^n h_v = [0, \beta^n v] \to 0$ as $n \to +\infty$, rigorously closing the two infinite ends of a bilateral digit string.
+
+\subsection{General \texorpdfstring{$C_6$}{C6}-DFT and minimal twist-pair reconstruction}\label{subsec:c6-c4-dft}
+
+At each loop length $N \ge 1$ and rotational twist $k \in \{0, 1, 2, 3, 4, 5\}$, consider the twisted periodic subgroup $\Fix(T^N R^{-k}) = \{X \in \Sigma_\beta : T^N X = R^k X\}$.
+
+\begin{theorem}[General expanding Eisenstein $C_6$-DFT and minimal reconstruction vs.\ Gaussian $C_4$-DFT; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:c6-c4-dft}
+Let $\beta \in E$ be any expanding Eisenstein integer ($N(\beta) > 1$), write $\beta^N = a_N + b_N\omega$ in the basis $(1, \omega)$, and set $s_N := N(\beta)^N + 1$. The following hold for every $N \ge 1$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \emph{Exact twisted fixed-point counts:} For every $k \in \{0, \dots, 5\}$, the element $a_{N,k} := \beta^N - \rho^k$ is coprime to $\beta$ in $E$, so localization leaves $E/a_{N,k} E$ unchanged and
+  \begin{equation}\label{eq:pnk-formula}
+  \Fix(T^N R^{-k}) \;\cong\; C_{N,k} := E/(\beta^N - \rho^k)E, \qquad P_{N,k} := |C_{N,k}| = s_N - \beta^N \rho^{-k} - \bar\beta^N \rho^k.
+  \end{equation}
+  \item \emph{Exact $C_6$-DFT and three vanishing consistency modes:} Defining $\widehat{P}_{N,m} := \frac{1}{6}\sum_{k=0}^5 P_{N,k}\rho^{mk}$ for $m \in \Z/6\Z$, one has
+  \begin{equation}\label{eq:c6-dft}
+  \widehat{P}_{N,m} \;=\; \begin{cases} s_N, & m = 0, \\ -\beta^N, & m = 1, \\ -\bar\beta^N, & m = 5, \\ 0, & m \in \{2, 3, 4\}, \end{cases}
+  \qquad \sum_{k=0}^5 P_{N,k} = 6 s_N, \qquad \prod_{k=0}^5 P_{N,k} = N(\beta^{6N} - 1).
+  \end{equation}
+  \item \emph{Complete characterization of minimal measurement schemes:} For each $k \in \{0, \dots, 5\}$, put $t_k := s_N - P_{N,k} = \Tr_{K/\Q}(\beta^N \rho^{-k}) = c_k a_N + d_k b_N$, where $c_k = \Tr_{K/\Q}(\rho^{-k})$ and $d_k = \Tr_{K/\Q}(\omega\rho^{-k})$. For any pair $(k_1, k_2) \in \{0, \dots, 5\}^2$,
+  \begin{equation}\label{eq:twist-pair-det}
+  \det\begin{pmatrix} c_{k_1} & d_{k_1} \\ c_{k_2} & d_{k_2} \end{pmatrix} \;=\; \begin{cases} 0 & \text{if } k_1 \equiv k_2 \pmod 3 \;\;(\text{equal or antipodal}), \\ \pm 3 & \text{if } k_1 \not\equiv k_2 \pmod 3 \;\;(\text{all } 12 \text{ non-antipodal pairs}). \end{cases}
+  \end{equation}
+  Consequently, given $N(\beta)$ (hence $s_N$), any non-antipodal pair $(P_{N,k_1}, P_{N,k_2})$ uniquely reconstructs $(a_N, b_N)$ in exact integer arithmetic (e.g.\ for $(0, 1)$: $a_N = (2 s_N - P_{N,0} - P_{N,1})/3$, $b_N = s_N - P_{N,1} - a_N$). Without knowing $N(\beta)$, any non-antipodal pair plus one antipodal partner $(P_{N,k_1}, P_{N,k_2}, P_{N,k_1+3 \bmod 6})$ recovers $s_N = (P_{N,k_1} + P_{N,k_1+3})/2$ and $(a_N, b_N)$, with $a_N^2 - a_N b_N + b_N^2 = s_N - 1$ as an exact norm certificate.
+  \item \emph{Comparison with Gaussian $C_4$-DFT on $\Z[i]$:} For any expanding Gaussian integer $\gamma = a + bi \in \Z[i]$ ($N(\gamma) = a^2 + b^2 > 1$) and $90^\circ$ rotation $R_4 = \left(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\right)$, the twisted counts $P_{N,k}^{(4)} = |\Z[i]/(\gamma^N - i^k)\Z[i]|$ satisfy
+  \begin{equation}\label{eq:c4-dft}
+  \widehat{P}_{N,m}^{(4)} := \frac{1}{4}\sum_{k=0}^3 P_{N,k}^{(4)} i^{mk} = \begin{cases} N(\gamma)^N + 1, & m = 0, \\ -\gamma^N, & m = 1, \\ 0, & m = 2, \\ -\bar\gamma^N, & m = 3, \end{cases}
+  \qquad \prod_{k=0}^3 P_{N,k}^{(4)} = N(\gamma^{4N} - 1),
+  \end{equation}
+  with minimal recovery $s_N = (P_{N,0}^{(4)} + P_{N,2}^{(4)})/2$, $a_N = (s_N - P_{N,0}^{(4)})/2$, $b_N = (s_N - P_{N,1}^{(4)})/2$ (determinant $\pm 2$). Thus Eisenstein $C_6$ carries three vanishing consistency modes ($m \in \{2, 3, 4\}$) compared to one ($m = 2$) for Gaussian $C_4$, while both require exactly $3$ labeled counts without prior knowledge of the norm (or $2$ non-antipodal counts given the norm).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $|\beta|^N > 1 = |\rho^k|$, multiplication by $a_{N,k} = \beta^N - \rho^k \neq 0$ is an invertible automorphism of $\C \times K_\beta$. A coset $[x, z] \in \Sigma_\beta$ lies in $\Fix(T^N R^{-k})$ if and only if $(a_{N,k} x, a_{N,k} z) \in \Delta_- E[1/\beta]$, i.e.\ $(x, z) \in a_{N,k}^{-1} \Delta_- E[1/\beta]$. Multiplying by $a_{N,k}$ yields an additive group isomorphism $\Fix(T^N R^{-k}) \cong E[1/\beta] / a_{N,k} E[1/\beta]$. Because $a_{N,k} \equiv -\rho^k \pmod{\beta E}$ is a unit modulo $\beta E$, $\gcd_E(a_{N,k}, \beta) = 1$, so localization at $\beta$ induces an isomorphism $E/a_{N,k} E \xrightarrow{\sim} E[1/\beta]/a_{N,k} E[1/\beta]$. Expanding the norm gives
+\[
+P_{N,k} \;=\; N(\beta^N - \rho^k) \;=\; (\beta^N - \rho^k)(\bar\beta^N - \rho^{-k}) \;=\; s_N - \beta^N \rho^{-k} - \bar\beta^N \rho^k.
+\]
+(ii) Multiplying \eqref{eq:pnk-formula} by $\rho^{mk}$ and averaging over $k = 0, \dots, 5$ invokes sixth-root orthogonality $\frac{1}{6}\sum_{k=0}^5 \rho^{(m - r)k} = \delta_{m \equiv r \pmod 6}$, yielding \eqref{eq:c6-dft} directly. The product identity follows from $\prod_{k=0}^5 (t - \rho^k) = t^6 - 1$ and norm multiplicativity.
+
+(iii) Since $\Tr_{K/\Q}(z) = z + \bar z$, we have $c_k = \rho^{-k} + \rho^k$ and $d_k = \omega\rho^{-k} + \bar\omega\rho^k$. Therefore the $2 \times 2$ coefficient matrix factors as
+\[
+\begin{pmatrix} c_{k_1} & d_{k_1} \\ c_{k_2} & d_{k_2} \end{pmatrix} \;=\; \begin{pmatrix} \rho^{-k_1} & \rho^{k_1} \\ \rho^{-k_2} & \rho^{k_2} \end{pmatrix} \begin{pmatrix} 1 & \omega \\ 1 & \bar\omega \end{pmatrix}.
+\]
+Taking determinants yields $(\rho^{k_2 - k_1} - \rho^{k_1 - k_2})(\bar\omega - \omega) = \bigl(2i\sin\frac{(k_2 - k_1)\pi}{3}\bigr)(-i\sqrt{3}) = 2\sqrt{3}\sin\frac{(k_2 - k_1)\pi}{3} \in \{0, \pm 3\}$, which vanishes if and only if $3 \mid (k_2 - k_1)$. Since $\rho^{k_1+3} = -\rho^{k_1}$, we have $P_{N,k_1} + P_{N,k_1+3} = 2 s_N$, recovering $s_N$ directly. For $(k_1, k_2) = (0, 1)$, $c_0 = 2, d_0 = -1, c_1 = 1, d_1 = 1$ give $2a_N - b_N = s_N - P_{N,0}$ and $a_N + b_N = s_N - P_{N,1}$, whence $a_N = (2s_N - P_{N,0} - P_{N,1})/3$ and $b_N = s_N - P_{N,1} - a_N$.
+
+(iv) Expanding $N(\gamma^N - i^k) = N(\gamma)^N + 1 - \gamma^N i^{-k} - \bar\gamma^N i^k$ and applying $C_4$-orthogonality yields \eqref{eq:c4-dft}, with coefficient matrix determinant $2\sin\frac{(k_2-k_1)\pi}{2} \in \{0, \pm 2\}$. All formulas were additionally certified across $10$ Eisenstein bases and $6$ Gaussian bases over $N = 1, \dots, 12$, plus $N = 1, \dots, 64$ at $\beta = 3 + \omega$ (Section~\ref{sec:verification}).
+\end{proof}
+
+\begin{example}[Row $N = 1$ for $\beta = 3 + \omega$]\label{ex:row1-counts}
+At $N = 1$, $s_1 = 8$ and $(P_{1,0}, \dots, P_{1,5}) = (3, 4, 9, 13, 12, 7)$, with sum $48 = 6 \cdot 8$ and product $117{,}936 = N(\beta^6 - 1)$. Using only $(P_{1,0}, P_{1,1}, P_{1,3}) = (3, 4, 13)$ recovers $s_1 = (3+13)/2 = 8$, $a_1 = (16 - 3 - 4)/3 = 3$, and $b_1 = 8 - 4 - 3 = 1$, i.e.\ $\beta = 3 + \omega$ verbatim.
+\end{example}
+
+\subsection{Exact \texorpdfstring{$\gcd$}{gcd}-M\"obius \texorpdfstring{$T$}{T}-orbit decomposition on twisted loops \texorpdfstring{$C_{N,k}$}{C\_\{N,k\}}}\label{subsec:gcd-mobius}
+
+Because $T$ commutes with $T^N R^{-k}$, the shift $T$ restricts to a group automorphism of every finite twisted loop group $C_{N,k} = E/(\beta^N - \rho^k)E$, acting by multiplication by $\beta$ modulo $\beta^N - \rho^k$. Since $T^N = R^k$ on $C_{N,k}$ and $\ord(R^k) = 6/\gcd(6, k)$, every element of $C_{N,k}$ is fixed by $T^{M_{N,k}}$, where
+\begin{equation}\label{eq:mnk-def}
+M_{N,k} \;:=\; N \cdot \frac{6}{\gcd(6, k)}.
+\end{equation}
+However, torsion collapses inside $C_{N,k}$ can prevent elements from realizing the maximal period $M_{N,k}$. The exact orbit spectrum is governed by a Euclidean $\gcd$-M\"obius law.
+
+\begin{theorem}[Exact $\gcd$-M\"obius $T$-orbit formula on twisted loops $C_{N,k}$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:gcd-mobius}
+For every expanding $\beta \in E$, every $N \ge 1$, every $k \in \{0, \dots, 5\}$, and every divisor $d \mid M_{N,k}$, the exact number $E^{(T)}_{N,k}(d)$ of elements in $C_{N,k}$ of exact $T$-period $d$ and the exact number $O^{(T)}_{N,k}(d)$ of $T$-orbits of length $d$ in $C_{N,k}$ are given by
+\begin{equation}\label{eq:gcd-mobius}
+E^{(T)}_{N,k}(d) \;=\; \sum_{c \mid d} \mu(d/c)\, N\!\Bigl(\gcd_E\bigl(\beta^N - \rho^k,\; \beta^c - 1\bigr)\Bigr), \qquad O^{(T)}_{N,k}(d) \;=\; \frac{E^{(T)}_{N,k}(d)}{d} \;\in\; \Z_{\ge 0},
+\end{equation}
+satisfying $\sum_{d \mid M_{N,k}} E^{(T)}_{N,k}(d) = P_{N,k}$. In particular, for untwisted loops ($k = 0$, $M_{N,0} = N$), $\gcd_E(\beta^N - 1, \beta^c - 1) = \beta^c - 1$ for $c \mid N$, recovering classical M\"obius inversion $E_{N,0} = \sum_{c \mid N} \mu(N/c)\, P_{c,0}$.
+\end{theorem}
+
+\begin{proof}
+Inside $\Sigma_\beta$, the subgroup of $C_{N,k} = \Fix(T^N R^{-k})$ fixed by $T^c$ is precisely $C_{N,k} \cap C_{c,0}$. Lifting to $E$ (where both $\beta^N - \rho^k$ and $\beta^c - 1$ are coprime to $\beta$), an element $x \in E/(\beta^N - \rho^k)E$ satisfies $(\beta^c - 1)x \equiv 0 \pmod{\beta^N - \rho^k}$ if and only if $x$ lies in the annihilator of $\beta^c - 1$ in $E/(\beta^N - \rho^k)E$. Because $E = \Z[\omega]$ is a Euclidean domain, this annihilator has order equal to the index of the ideal sum $(\beta^N - \rho^k)E + (\beta^c - 1)E = \gcd_E(\beta^N - \rho^k, \beta^c - 1)E$, which is $N(\gcd_E(\beta^N - \rho^k, \beta^c - 1))$. Partitioning $C_{N,k} \cap C_{c,0}$ by exact $T$-period $d \mid c$ gives $\sum_{d \mid c} E^{(T)}_{N,k}(d) = N(\gcd_E(\beta^N - \rho^k, \beta^c - 1))$. Applying M\"obius inversion on the divisor poset of $M_{N,k}$ yields \eqref{eq:gcd-mobius}. Every exact-period-$d$ element belongs to a free $T$-orbit of size $d$, so $O^{(T)}_{N,k}(d) = E^{(T)}_{N,k}(d)/d \in \Z_{\ge 0}$. The formula was verified against brute-force ring enumeration of every element of $C_{N,k}$ for all $N \in \{1, \dots, 4\}$, $k \in \{0, \dots, 5\}$ at $\beta = 3 + \omega$ (Table~\ref{tab:orbit-decomp}).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact untwisted ($k=0$, $N=1,\dots,8$) and twisted ($N=1,2$, $k=0,\dots,5$) $T$-orbit decompositions for $\beta = 3 + \omega$.}
+\label{tab:orbit-decomp}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrr@{\hspace{10pt}}cccl@{}}
+\toprule
+$N$ & $P_{N,0}$ & $E_{N,0}$ & $O_{N,0}$ & $(N,k)$ & $P_{N,k}$ & $M_{N,k}$ & Exact $T$-orbits `(len: count)` \\
+\midrule
+1 & $3$ & $3$ & $3$ & $(1,0)$ & $3$ & $1$ & $\{1:3\}$ \\
+2 & $39$ & $36$ & $18$ & $(1,1)$ & $4$ & $6$ & $\{1:1,\, 3:1\}$ ($T^3=I$ on $E/2E$) \\
+3 & $324$ & $321$ & $107$ & $(1,2)$ & $9$ & $3$ & $\{1:3,\, 3:2\}$ \\
+4 & $2{,}379$ & $2{,}340$ & $585$ & $(1,3)$ & $13$ & $2$ & $\{1:1,\, 2:6\}$ \\
+5 & $16{,}833$ & $16{,}830$ & $3{,}366$ & $(1,4)$ & $12$ & $3$ & $\{1:3,\, 3:3\}$ \\
+6 & $117{,}936$ & $117{,}576$ & $19{,}596$ & $(1,5)$ & $7$ & $6$ & $\{1:1,\, 6:1\}$ \\
+7 & $824{,}799$ & $824{,}796$ & $117{,}828$ & $(2,1)$ & $37$ & $12$ & $\{1:1,\, 12:3\}$ \\
+8 & $5{,}769{,}075$ & $5{,}766{,}696$ & $720{,}837$ & $(2,5)$ & $52$ & $12$ & $\{1:1,\, 3:1,\, 12:4\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Torsion collapse at $(N,k) = (1,1)$]\label{rem:torsion-collapse}
+At $(N,k) = (1,1)$ for $\beta = 3 + \omega$, we have $\beta - \rho = 2$, so $C_{1,1} = E/2E \cong \Fbb_4$ has upper period bound $M_{1,1} = 6$. Yet $\beta = 3 + \omega \equiv 1 + \omega \pmod 2$ is a primitive cube root of unity in $\Fbb_4^\times$, yielding one fixed point ($0$) and one period-$3$ orbit, with zero period-$6$ orbits. Equation~\eqref{eq:gcd-mobius} captures every such arithmetic collapse automatically.
+\end{remark}
+
+\subsection{Wall~1: the sharp isospectral ambiguity theorem}\label{subsec:wall1-isospectral}
+
+Although Theorem~\ref{thm:c6-c4-dft} recovers the linear base $\beta$ from three labeled counts, every twisted loop count sits behind a complete observational barrier with respect to digit geometry.
+
+\begin{theorem}[Sharp \ep{NULL} isospectral ambiguity theorem; \ep{PROVED (unconditional)} + \ep{NULL}]\label{thm:isospectral-null}
+Fix any expanding $\beta \in E$ ($N(\beta) > 1$), and let $D, D' \subset E$ be any two finite digit sets (in particular, any coset-preserving digit perturbation $D' = \{d + \beta c_d : d \in D\}$ of a complete residue system $D$ modulo $\beta E$). Then the following hold.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item Every twisted fixed-point group $C_{N,k}$, every loop count $P_{N,k}$ ($N \ge 1$, $k \in \{0,\dots,5\}$), every exact-period orbit count $O^{(T)}_{N,k}(d)$, and every Artin--Mazur dynamical zeta function $\zeta_{T,k}(z) := \exp\bigl(\sum_{N \ge 1} \frac{P_{N,k}}{N} z^N\bigr)$ are strictly identical for $(B, D)$ and $(B, D')$.
+  \item As established constructively in Section~\ref{sec:atlas} (Theorem~\ref{thm:atlas-20}), coset-preserving perturbations $D'$ of $D_0$ at $\beta = 3 + \omega$ can simultaneously shift $F' = F_0 + c/(\beta-1)$, break rotational symmetry from $C_6$ to $C_3, C_2$, or $C_1$, destroy finite lattice termination (creating cycles of lengths $1, 2, 3$), vary the neighbor count $\#\Ncal(F')$ and exact boundary Hausdorff dimension $\dimH(\partial F') \in [1.129, 1.955]$ across multiplicity-$1$ plane tilers, and break plane tiling altogether (producing overlap multiplicities $m(F') \in \{3, 4, 12\}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The solenoid $\Sigma_\beta = (\C \times K_\beta)/\Delta_- E[1/\beta]$ and its commuting automorphisms $T[x,z] = [\beta x, \beta z]$ and $R[x,z] = [\rho x, \rho z]$ depend solely on $(E, \beta, \rho)$ and make zero reference to any digit set $D$. Claim~(ii) is proved constructively in Theorem~\ref{thm:atlas-20}.
+\end{proof}
