@@ -1,0 +1,38 @@
+\contentsline {section}{\tocsection {}{1}{Introduction}}{4}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{}{Epistemic discipline}}{5}{section*.2}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{Part I: Functional and differential transcendence}}{5}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Part II: Numeric transcendence of the $\pi $-tower and Construction\nonbreakingspace A at $\pi $}}{6}{subsection.1.2}%
+\contentsline {part}{\tocpart {Part}{1}{Functional and Differential Transcendence of Iterated Lambert Functions and Construction\nonbreakingspace A}}{8}{part.1}%
+\contentsline {section}{\tocsection {}{2}{Preliminaries and Setup}}{8}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{Nested exponentials and iterated Lambert functions}}{8}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{$W_S$-elementary towers and cited differential-algebraic tools}}{9}{subsection.2.2}%
+\contentsline {section}{\tocsection {}{3}{Exact Differential Order}}{10}{section.3}%
+\contentsline {section}{\tocsection {}{4}{Pair-Saturation, Order Dichotomy, and Complete Independence}}{13}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Differential exponential pairs and elimination of linear relations}}{13}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{Minimal-pair presentations and proof of Theorem\nonbreakingspace \ref {thm:main-indep}}}{15}{subsection.4.2}%
+\contentsline {section}{\tocsection {}{5}{Liouville Descent Past $W_m$-Steps and Non-Integrability}}{18}{section.5}%
+\contentsline {section}{\tocsection {}{6}{Functional Ax--Schanuel Independence and Non-Integrability of Construction\nonbreakingspace A}}{21}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{Functional Ax--Schanuel independence of power towers and rank deformations}}{22}{subsection.6.1}%
+\contentsline {subsection}{\tocsubsection {}{6.2}{Non-Liouvillianity and non-integrability of $M_q(x,x)$}}{25}{subsection.6.2}%
+\contentsline {part}{\tocpart {Part}{2}{Numeric Transcendence of the $\pi $-Tower and Construction\nonbreakingspace A at $\pi $}}{28}{part.2}%
+\contentsline {section}{\tocsection {}{7}{The Universal Two-Point Algebraicity Bound and Hermite--Lindemann $\pi ^\pi $ Disjunctions}}{28}{section.7}%
+\contentsline {subsection}{\tocsubsection {}{7.1}{Standing notation for Part II}}{28}{subsection.7.1}%
+\contentsline {subsection}{\tocsubsection {}{7.2}{Exact strict convexity/concavity of $\alpha \DOTSB \mapstochar \rightarrow \alpha \,y(\alpha )$}}{29}{subsection.7.2}%
+\contentsline {subsection}{\tocsubsection {}{7.3}{The Universal Two-Point Algebraicity Bound and its sharpness}}{30}{subsection.7.3}%
+\contentsline {subsection}{\tocsubsection {}{7.4}{Immediate Hermite--Lindemann disjunctions for $\pi ^\pi $ and the $\pi $-tower}}{32}{subsection.7.4}%
+\contentsline {subsection}{\tocsubsection {}{7.5}{Individual transcendence of $M_q(1,\pi )$ and the $(s,q)$ surface contrast}}{33}{subsection.7.5}%
+\contentsline {section}{\tocsection {}{8}{Strong Exponentials Around $\pi ^\pi $ and Nesterenko's Elliptic Bridge}}{34}{section.8}%
+\contentsline {subsection}{\tocsubsection {}{8.1}{Gelfond--Schneider and Roy's Strong Six Exponentials (unconditional)}}{35}{subsection.8.1}%
+\contentsline {subsection}{\tocsubsection {}{8.2}{Conditional reductions under Strong Four Exponentials}}{37}{subsection.8.2}%
+\contentsline {subsection}{\tocsubsection {}{8.3}{Nesterenko's elliptic $(s,u,q)$ and Construction\nonbreakingspace A bridge (unconditional)}}{37}{subsection.8.3}%
+\contentsline {section}{\tocsection {}{9}{Complete Schanuel-Conditional Theory of the $\pi $-Tower}}{40}{section.9}%
+\contentsline {subsection}{\tocsubsection {}{9.1}{Arbitrary-height $\pi $-tower independence}}{40}{subsection.9.1}%
+\contentsline {subsection}{\tocsubsection {}{9.2}{Joint Construction\nonbreakingspace A rank-deformation independence at $\pi $}}{41}{subsection.9.2}%
+\contentsline {subsection}{\tocsubsection {}{9.3}{Deformed $\pi $-tetration $T_q(\pi ,n)$ and inverse ranks}}{43}{subsection.9.3}%
+\contentsline {subsection}{\tocsubsection {}{9.4}{Arbitrary-order super-root towers of $\pi $}}{44}{subsection.9.4}%
+\contentsline {section}{\tocsection {}{10}{Barrier Hierarchy, High-Precision Diagnostics, and Lean\nonbreakingspace 4 Certificates}}{45}{section.10}%
+\contentsline {subsection}{\tocsubsection {}{10.1}{The structural barrier hierarchy for $\pi ^\pi \notin \overline {\mathbb {Q}}$}}{45}{subsection.10.1}%
+\contentsline {subsection}{\tocsubsection {}{10.2}{High-precision constants and 95-digit PSLQ diagnostics}}{45}{subsection.10.2}%
+\contentsline {subsection}{\tocsubsection {}{10.3}{Machine-checked Lean\nonbreakingspace 4 certificates}}{46}{subsection.10.3}%
+\contentsline {section}{\tocsection {}{11}{Open Problems}}{47}{section.11}%
+\contentsline {section}{\tocsection {}{}{References}}{49}{section*.3}%

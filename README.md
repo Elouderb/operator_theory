@@ -1,15 +1,39 @@
 # Continuous Hyperoperations & the 5D Master Space
 
-Research program treating hyperoperation rank as a continuous variable — originating in **Construction A**
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0003--2902--7856-A6CE39?logo=orcid)](https://orcid.org/0009-0003-2902-7856)
+[![License: GPL v3](https://img.shields.io/badge/Code-GPLv3-blue.svg)](LICENSE)
+[![Preprints: CC BY 4.0](https://img.shields.io/badge/Preprints-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+
+Research program by **Ethan Louderback** ([ORCID: 0009-0003-2902-7856](https://orcid.org/0009-0003-2902-7856)) treating hyperoperation rank as a continuous variable — originating in **Construction A**
 $$\Phi_q(x) = (1 - q)x + q\ln x, \qquad A_q(a,b) = \Phi_q^{-1}\!\bigl(\Phi_q(a) + \Phi_q(b)\bigr), \qquad M_q(a,b) = \Phi_q^{-1}\!\bigl(b\,\Phi_q(a)\bigr),$$
-and unifying rank interpolation, elliptic pencils, curved & non-Archimedean number systems, higher-genus Finsler & tropical limits, adic positional operator algebras, Boolean/algebraic complexity, and transcendence theory inside the **collapsed 5D Master Space** $\mathcal{M}_5(\tau) = (s, u, r, a, b)$ and its complexified 7D extension $\mathcal{M}_7$.
+and unifying rank interpolation, elliptic pencils, superelliptic Cartier/Jacobian delays & Hodge–Tate geometry, quasicrystal stealth phasons & ADE root lattices, curved $s = -2$ relativistic QYBE kernels, continuous rank-homotopy solvers, adic positional operator algebras, and transcendence theory inside the **collapsed 5D Master Space** $\mathcal{M}_5(\tau) = (s, u, r, a, b)$ and its complexified 7D extension $\mathcal{M}_7$.
 
 ### At a Glance
 
-- **23 compiled LaTeX manuscripts** (`1,059` pages total, zero build errors): [`paper/`](paper/) through [`paper23/`](paper23/) (including standalone Tier-1 Capstone A in [`paper22/main.pdf`](paper22/main.pdf) and standalone Tier-1 Capstone B in [`paper23/main.pdf`](paper23/main.pdf)).
-- **215 Markdown documents** in [`theorems/`](theorems/) (`193` theorem monographs + `21` adversarial `*_REFEREE.md` reports + [`DEFINITIONS.md`](theorems/DEFINITIONS.md)).
-- **100 `sorry`-free Lean 4 + Mathlib (`v4.34.0-rc2`) modules** in [`lean/Hyperops/`](lean/Hyperops/) (`101` `.lean` files including root [`lean/Hyperops.lean`](lean/Hyperops.lean); **`3,576` public theorems**, **`65,906` lines**, `0` `sorry`, `0` custom axioms, standard axioms `[propext, Classical.choice, Quot.sound]` only — **`1,668` theorems** across `Paper22`–`Paper37` alone).
-- **26 core test suites** in [`tests/`](tests/) (`tests/run_all.py`) plus **375 Python scripts** in [`scratch/`](scratch/) (including **`160` standalone `verify_*.py` suites**).
+- **10 Published Zenodo Preprints (Wave 1, permanent DOIs + standalone GitHub companion repos):** [`Papers 1–5`](#published-wave-1-zenodo-preprint-series) (foundations) and [`Papers 23–27`](#published-wave-1-zenodo-preprint-series) (curated flagship series).
+- **27 compiled LaTeX manuscripts** (`1,216` pages total, zero build errors): [`paper/`](paper/) through [`paper27/`](paper27/).
+- **241 Markdown documents** in [`theorems/`](theorems/) (`219` theorem monographs + `21` adversarial `*_REFEREE.md` reports + [`DEFINITIONS.md`](theorems/DEFINITIONS.md)).
+- **112 `sorry`-free Lean 4 + Mathlib (`v4.34.0-rc2`) modules** in [`lean/Hyperops/`](lean/Hyperops/) (`113` `.lean` files including root [`lean/Hyperops.lean`](lean/Hyperops.lean); **`5,424` public theorems**, **`109,950` lines**, `0` `sorry`, `0` custom axioms, `0` `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only — **`3,411` theorems** across `Paper22`–`Paper49` alone).
+- **26 core test suites** in [`tests/`](tests/) (`tests/run_all.py`) plus **401 Python scripts** in [`scratch/`](scratch/) (including **`186` standalone `verify_*.py` suites**).
+
+---
+
+## Published Wave 1 Zenodo Preprint Series
+
+Ten standalone preprints (`CC-BY-4.0`) paired with ten self-contained public GitHub companion repositories (`GNU GPL v3.0`; Lean 4 modules preserve `Apache-2.0` headers):
+
+| Paper | Title | Zenodo DOI | Companion Repo |
+|---:|---|---|---|
+| **1** | *A Lambert-$W$ Deformation of the Hyperoperation Ladder* | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25767806.svg)](https://doi.org/10.5281/zenodo.25767806) | [`lambert-w-hyperoperation-ladder`](https://github.com/Elouderb/lambert-w-hyperoperation-ladder) |
+| **2** | *Selection, Wobbles, and Obstructions in Construction A* | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25767974.svg)](https://doi.org/10.5281/zenodo.25767974) | [`construction-a-selection-wobbles`](https://github.com/Elouderb/construction-a-selection-wobbles) |
+| **3** | *Rank as a Variable: One Degeneracy Locus, Five Descriptions* | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25768045.svg)](https://doi.org/10.5281/zenodo.25768045) | [`rank-as-a-variable-degeneracy-locus`](https://github.com/Elouderb/rank-as-a-variable-degeneracy-locus) |
+| **4** | *Ambient Structures and Calculus of a Deformed Arithmetic* | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25768158.svg)](https://doi.org/10.5281/zenodo.25768158) | [`deformed-arithmetic-ambient-structures`](https://github.com/Elouderb/deformed-arithmetic-ambient-structures) |
+| **5** | *Functional and Numeric Transcendence of Iterated Lambert Functions, Construction A, and the $\pi$-Tower* | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25768196.svg)](https://doi.org/10.5281/zenodo.25768196) | [`iterated-lambert-pi-tower-transcendence`](https://github.com/Elouderb/iterated-lambert-pi-tower-transcendence) |
+| **23** | *The Eight-Step Arithmetic-Ceiling Ladder* | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25768230.svg)](https://doi.org/10.5281/zenodo.25768230) | [`eight-step-arithmetic-ceiling-ladder`](https://github.com/Elouderb/eight-step-arithmetic-ceiling-ladder) |
+| **24** | *Eisenstein Matrix-Adic Solenoids, Patterson Twins, Radial Unfolding, and the Carry-Defect Commutator Law* | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25768407.svg)](https://doi.org/10.5281/zenodo.25768407) | [`eisenstein-solenoids-patterson-twins-carry-commutators`](https://github.com/Elouderb/eisenstein-solenoids-patterson-twins-carry-commutators) |
+| **25** | *Universal Kummer-Orbit Cartier Delays, $r = 24$ Extremality, Jacobian Union-Delay, Spin-Double-Cover Flows, and Hopf Integrality* | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25768428.svg)](https://doi.org/10.5281/zenodo.25768428) | [`superelliptic-cartier-delays-r24-jacobians-hopf`](https://github.com/Elouderb/superelliptic-cartier-delays-r24-jacobians-hopf) |
+| **26** | *Non-Liouville Hilbert's Hotels, Fibonacci–Tribonacci–Penrose Quasicrystal Phasons, ADE Kac-Support Laws, and 2D–8D Patterson Twins* | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25768464.svg)](https://doi.org/10.5281/zenodo.25768464) | [`nonliouville-hotels-quasicrystal-phasons-ade-patterson`](https://github.com/Elouderb/nonliouville-hotels-quasicrystal-phasons-ade-patterson) |
+| **27** | *Triangular-Hermite $C_\infty = 2$ Measures, Curved $s = -2$ QYBE Dagger Kernels, and Continuous Rank-Homotopy with Monodromy* | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25768483.svg)](https://doi.org/10.5281/zenodo.25768483) | [`triangular-hermite-curved-qybe-rank-homotopy`](https://github.com/Elouderb/triangular-hermite-curved-qybe-rank-homotopy) |
 
 ---
 
@@ -46,9 +70,9 @@ Every major finding in the repository is explicitly tagged by provenance (`[PROV
 
 ---
 
-## Post-Paper-21 Verified Research Atlas (53 Monographs, 42 Lean-Backed)
+## Post-Paper-21 Verified Research Atlas (79 Monographs, `Paper22`–`Paper49` Lean-Backed)
 
-Every monograph below has a standalone zero-failure Python verification script (`scratch/verify_*.py`), with `42` formalized in `sorry`-free Lean 4 across `lean/Hyperops/Paper22..37` and `11` newly verified monographs ready for `Paper38..40`:
+Every monograph below has a standalone zero-failure Python verification script (`scratch/verify_*.py`), with `Paper22`–`Paper49` (`28` modules, `3,411` public theorems) formalized in `sorry`-free Lean 4:
 
 | Lean Capstone | Public Thms | Verified Source Monographs (`theorems/`) |
 |---|---:|---|
@@ -68,13 +92,15 @@ Every monograph below has a standalone zero-failure Python verification script (
 | [`Paper35PhiPqRadixQuadrupleFusion5D.lean`](lean/Hyperops/Paper35PhiPqRadixQuadrupleFusion5D.lean) | 134 | [`phi_pq_simultaneous_transcendence_base32_5d.md`](theorems/phi_pq_simultaneous_transcendence_base32_5d.md), [`radix_tiling_solenoid_gosper_e8_cuntz_weyl_5d.md`](theorems/radix_tiling_solenoid_gosper_e8_cuntz_weyl_5d.md), [`quadruple_fusion_fractal_tile_wheel_5d.md`](theorems/quadruple_fusion_fractal_tile_wheel_5d.md) |
 | [`Paper36LeechCDTDeligneSupergyro5D.lean`](lean/Hyperops/Paper36LeechCDTDeligneSupergyro5D.lean) | 116 | [`leech_24d_self_dual_weyl_golay_5d.md`](theorems/leech_24d_self_dual_weyl_golay_5d.md), [`adelic_gfunction_holonomy_catalan_gamma_5d.md`](theorems/adelic_gfunction_holonomy_catalan_gamma_5d.md), [`s_minus_7_siegel_h3_deligne_supergyro_5d.md`](theorems/s_minus_7_siegel_h3_deligne_supergyro_5d.md) |
 | [`Paper37RealComplex7DRoyConjecture5D.lean`](lean/Hyperops/Paper37RealComplex7DRoyConjecture5D.lean) | 119 | [`real_7d_jacobian_orbifold_collapse_5d.md`](theorems/real_7d_jacobian_orbifold_collapse_5d.md), [`complex_7d_jacobian_igusa_kummer_collapse_5d.md`](theorems/complex_7d_jacobian_igusa_kummer_collapse_5d.md), [`roys_conjecture_fibonacci_extremal_padic_functional_5d.md`](theorems/roys_conjecture_fibonacci_extremal_padic_functional_5d.md), [`roys_conjecture_darboux_templates_n2_barrier_5d.md`](theorems/roys_conjecture_darboux_templates_n2_barrier_5d.md) |
-| *(Pending `Paper38`)* | — | [`diophantine_functional_newton_curved_taylor_5d.md`](theorems/diophantine_functional_newton_curved_taylor_5d.md), [`diophantine_hermite_pade_curved_shafer_5d.md`](theorems/diophantine_hermite_pade_curved_shafer_5d.md), [`roy_schanuel_von_neumann_newton_continuum_5d.md`](theorems/roy_schanuel_von_neumann_newton_continuum_5d.md), [`roys_conjecture_n3_cubic_extremals_templates_5d.md`](theorems/roys_conjecture_n3_cubic_extremals_templates_5d.md), [`padic_n3_roy_cubic_resultant_chains_5d.md`](theorems/padic_n3_roy_cubic_resultant_chains_5d.md) |
-| *(Pending `Paper39`)* | — | [`eisenstein_isospectral_tiles_neighbor_reconstruction_5d.md`](theorems/eisenstein_isospectral_tiles_neighbor_reconstruction_5d.md), [`two_prime_matrix_adic_solenoid_wheel_fusion_5d.md`](theorems/two_prime_matrix_adic_solenoid_wheel_fusion_5d.md), [`hybrid_padic_basebeta_adelic_hilbert_transforms_5d.md`](theorems/hybrid_padic_basebeta_adelic_hilbert_transforms_5d.md) (executing [`cyclic_adelic_operator_algebra_handoff.md`](cyclic_adelic_operator_algebra_handoff.md) & [`eisenstein_matrix_adic_handoff.md`](eisenstein_matrix_adic_handoff.md)) |
-| *(Pending `Paper40`)* | — | [`collision_free_unfolding_invertible_operator_collapse_5d.md`](theorems/collision_free_unfolding_invertible_operator_collapse_5d.md), [`infinite_nested_radicals_complex_rank_inversion_5d.md`](theorems/infinite_nested_radicals_complex_rank_inversion_5d.md), [`multipoint_puiseux_collision_roots_schwarzian_uniformizer_5d.md`](theorems/multipoint_puiseux_collision_roots_schwarzian_uniformizer_5d.md) |
+| [`Paper38DiophantineRoyN3StrongSchanuel5D.lean`](lean/Hyperops/Paper38DiophantineRoyN3StrongSchanuel5D.lean) | 148 | [`diophantine_functional_newton_curved_taylor_5d.md`](theorems/diophantine_functional_newton_curved_taylor_5d.md), [`diophantine_hermite_pade_curved_shafer_5d.md`](theorems/diophantine_hermite_pade_curved_shafer_5d.md), [`roy_schanuel_von_neumann_newton_continuum_5d.md`](theorems/roy_schanuel_von_neumann_newton_continuum_5d.md), [`roys_conjecture_n3_cubic_extremals_templates_5d.md`](theorems/roys_conjecture_n3_cubic_extremals_templates_5d.md), [`padic_n3_roy_cubic_resultant_chains_5d.md`](theorems/padic_n3_roy_cubic_resultant_chains_5d.md) |
+| [`Paper39EisensteinPattersonSolenoidHilbert5D.lean`](lean/Hyperops/Paper39EisensteinPattersonSolenoidHilbert5D.lean) | 132 | [`eisenstein_isospectral_tiles_neighbor_reconstruction_5d.md`](theorems/eisenstein_isospectral_tiles_neighbor_reconstruction_5d.md), [`two_prime_matrix_adic_solenoid_wheel_fusion_5d.md`](theorems/two_prime_matrix_adic_solenoid_wheel_fusion_5d.md), [`hybrid_padic_basebeta_adelic_hilbert_transforms_5d.md`](theorems/hybrid_padic_basebeta_adelic_hilbert_transforms_5d.md) |
+| [`Paper40CollisionUnfoldingRadicalsBringSchwarzian5D.lean`](lean/Hyperops/Paper40CollisionUnfoldingRadicalsBringSchwarzian5D.lean) | 123 | [`collision_free_unfolding_invertible_operator_collapse_5d.md`](theorems/collision_free_unfolding_invertible_operator_collapse_5d.md), [`infinite_nested_radicals_complex_rank_inversion_5d.md`](theorems/infinite_nested_radicals_complex_rank_inversion_5d.md), [`multipoint_puiseux_collision_roots_schwarzian_uniformizer_5d.md`](theorems/multipoint_puiseux_collision_roots_schwarzian_uniformizer_5d.md) |
+| [`Paper41HilbertHotelAllOrdersCrossovers5D.lean`](lean/Hyperops/Paper41HilbertHotelAllOrdersCrossovers5D.lean) – [`Paper49SuperellipticJacobianPisotADE5D.lean`](lean/Hyperops/Paper49SuperellipticJacobianPisotADE5D.lean) | 1,319 | Non-Liouville Mahler/Quasicrystal/Penrose/ADE $E_6$–$E_8$ Hotels & 4D/8D Patterson Twins; Triangular-Hermite $C_\infty=2$ & $4d_R$ Measures; Superelliptic Kummer-Orbit Cartier Delays, $r=24$ Extremality, & $100\%$ Jacobian Union-Delay; Spin-Double-Cover $2$-Adic Flows & Faà di Bruno Hopf Integrality; Curved $s=-2$ QYBE Dagger Kernels & Continuous Rank-Homotopy with Monodromy; $p$-Adic Catalan $G_p$ / Dwork–Boyarsky Crystals (`Paper41`–`Paper49`) |
+| *(Pending `Paper50`)* | — | [`master_maze_six_metawalls_obstruction_atlas_5d.md`](theorems/master_maze_six_metawalls_obstruction_atlas_5d.md), [`catalan_g_gp_subhalf_holonomy_overconvergent_5d.md`](theorems/catalan_g_gp_subhalf_holonomy_overconvergent_5d.md), [`superelliptic_kummer_hodge_tate_exotic_cycles_r24_5d.md`](theorems/superelliptic_kummer_hodge_tate_exotic_cycles_r24_5d.md) |
 
 ---
 
-## Compiled Manuscripts (Papers 1–23 — 1,059 Pages Total)
+## Compiled Manuscripts (Papers 1–27 — 1,216 Pages Total)
 
 | Paper | Pages | Title | Source |
 |---|---:|---|---|
@@ -100,9 +126,13 @@ Every monograph below has a standalone zero-failure Python verification script (
 | **Paper 20** | 44 | *Composed Recursive Integral Transforms, Ramanujan–Gauss Nested Operators, Symplectic and Painlevé Nested-Operator ODEs, Infinite-Order 5D/7D Differential Series, and $\infty$-Jet Fixed-Point Manifolds* | `paper20/` |
 | **Paper 21** | 44 | *Operator-First Number Systems, Minimal-Prior Complex Forcing, Indeterminance-Graded Hyperfields, the Ax-Free $W_n$ Super-Root Liouvillian Hierarchy, and the Four-World Algebraic-Hit Ceiling Dichotomy* | `paper21/` |
 | **Paper 22** | 45 | *Unconditional Liouvillian Closure, Hopf Call-Forest Grading, and Certified Siegel-Disk Bounds for the Iterated Lambert-$W$ Hierarchy* *(Standalone Tier-1 Capstone A)* | `paper22/` |
-| **Paper 23** | 48 | *The Eight-Step Arithmetic-Ceiling Ladder: Consecutive Algebraic-Hit Dichotomies Across Archimedean, Cyclotomic, Function-Field, Elliptic, and Curved $p$-Adic Worlds* *(Standalone Tier-1 Capstone B)* | `paper23/` |
+| **Paper 23** | 48 | *The Eight-Step Arithmetic-Ceiling Ladder: Consecutive Algebraic-Hit Dichotomies Across Archimedean, Cyclotomic, Function-Field, Elliptic, and Curved $p$-Adic Worlds* *(Zenodo DOI `10.5281/zenodo.25768230`)* | `paper23/` |
+| **Paper 24** | 48 | *Eisenstein Matrix-Adic Solenoids, Non-Congruent Patterson Homometric Tiling Twins, Single-Radius Radial Unfolding, and the $p$-Independent Carry-Defect Commutator Law* *(Zenodo DOI `10.5281/zenodo.25768407`)* | `paper24/` |
+| **Paper 25** | 36 | *Universal Kummer-Orbit Cartier Delays, Superelliptic Class-Number and $r = 24$ Extremality Laws, Multi-Dimensional Jacobian Union-Delay, Spin-Double-Cover $2$-Adic Flows, and Faà di Bruno Hopf Integrality* *(Zenodo DOI `10.5281/zenodo.25768428`)* | `paper25/` |
+| **Paper 26** | 36 | *Non-Liouville All-Orders $C^\infty$-Flat Hilbert's Hotels, Fibonacci–Tribonacci–Penrose Quasicrystal Stealth Phasons, ADE Root-Lattice Kac-Support Laws, and Infinite 2D–8D $O(d)$-Non-Congruent Patterson Twins* *(Zenodo DOI `10.5281/zenodo.25768464`)* | `paper26/` |
+| **Paper 27** | 37 | *Triangular-Hermite $C_\infty = 2$ Uniformizer Irrationality Measures, Curved $s = -2$ Quantum Yang–Baxter Dagger Kernels, and Staged Geodesic-Log Continuous Rank-Homotopy with Complex-Rank Monodromy* *(Zenodo DOI `10.5281/zenodo.25768483`)* | `paper27/` |
 
-Each paper directory contains `main.tex`, `main.pdf` (`build/main.pdf` in `paper5_transcendence/`), and bibliography/section sources (`paper/`–`paper3/` and `paper15/`–`paper23/` also include `NOTATION.md` contracts).
+Each paper directory contains `main.tex`, `main.pdf`, and bibliography/section sources (`paper/`–`paper3/` and `paper15/`–`paper27/` also include `NOTATION.md` contracts).
 
 ---
 
@@ -124,14 +154,14 @@ Individual post-Paper-16 verification scripts live in `scratch/verify_*.py` and 
 
 ---
 
-## Lean 4 Formalization (`lean/Hyperops/`, 100 Modules, 3,576 Theorems, 0 `sorry`)
+## Lean 4 Formalization (`lean/Hyperops/`, 112 Modules, 5,424 Theorems, 0 `sorry`)
 
-Package `Hyperops` on Mathlib `v4.34.0-rc2` (root module [`lean/Hyperops.lean`](lean/Hyperops.lean), `45` root imports, `101` `.lean` files total, `65,906` total lines; detailed legacy scope notes in `lean/STATUS.md` and `lean/README.md`):
+Package `Hyperops` on Mathlib `v4.34.0-rc2` (root module [`lean/Hyperops.lean`](lean/Hyperops.lean), `113` `.lean` files total, `109,950` total lines; detailed legacy scope notes in `lean/STATUS.md` and `lean/README.md`):
 
 - **Core Construction A & Characterization (`14` modules):** `Basic`, `Degeneracy`, `NoGo`, `RankFlow`, `Wobble`, `LambertW`, `ConstructionA`, `DeformedFactorial`, `Inverse`, and the unconditional Theorem 4 chain in `Char/{Interfaces,Strip2,Transport,Residual,Main}.lean`.
 - **Algebraic, Elliptic, Rank-Calculus & Hypercomplex Extensions (`Hyperops/Groups/`, `53` modules):** Transport, quandles, $\operatorname{Hom}(\mathbb{G}_m, \mathbb{G}_a)$, dequantized $\boxplus$ monoids, elliptic Vieta & strip-2 rigidity (`EllipticChar`, `EllipticStrip2`, `EllipticModular5D`), higher strips (`Strip34`, `Strip45`, `Pentation`, `RankMinusOne`, `RankZero`, `RankInfinity`), rank calculus, Weyl ordering/phases, non-commutative/quantum/Hilbert/Minkowski ranks, 5D collapse (`Collapse5D`, `OperatorCollapse5D`), polynomial/Taylor/quintic geometry (`TaylorPoly5D`, `Quintic5D`), Boolean complexity (`BooleanComplexity5D`), and modulo/prime structure (`ModuloPrimes5D`).
 - **Papers 14–21 Capstone Modules (`Hyperops/Groups/`, `17` modules):** `Transcendence`, `PiTower`, `PiTowerTwoPoint`, `SchanuelRoute`, `GSRoute`, `PadicIntegrality`, `TranscendenceModels5D`, plus the nine Papers 15–21 flagship modules (`FrontierTranscendence5D`, `Paper15AdelicBarriers5D`, `Paper16Unconditional5D`, `Paper17Complexity5D`, `Paper18Transcendence5D`, `Paper18AnalyticAndWn5D`, `Paper19DynamicsRelativity5D`, `Paper20RecursiveCalculus5D`, `Paper21OperatorSetAndTier15D` — **686 public theorems**).
-- **Post-Paper-21 Capstone Modules (`Hyperops/Paper22..37`, `16` modules — `1,668` public theorems):** `Paper22OpenNeedles5D` (`86`), `Paper23AbelianLawvereWn5D` (`86`), `Paper24MineEisensteinCyclotomic5D` (`86`), `Paper25OrbifoldsSiegelNeedles5D` (`95`), `Paper26FinslerCollatzSiegel5D` (`88`), `Paper27SchanuelStaircase5D` (`88`), `Paper28SchwarzianOctonionicPadic5D` (`99`), `Paper29TilingsBuildingsFractals5D` (`94`), `Paper30InfinityEisensteinFusion5D` (`105`), `Paper31SwappableCoresE8Weyl5D` (`109`), `Paper32GoldenPentagonAdicPositional5D` (`119`), `Paper33SchlafliSiegelMPhiBeyondS25D` (`126`), `Paper34MetaNewtonTaylorCollapse5D` (`118`), `Paper35PhiPqRadixQuadrupleFusion5D` (`134`), `Paper36LeechCDTDeligneSupergyro5D` (`116`), and `Paper37RealComplex7DRoyConjecture5D` (`119`).
+- **Post-Paper-21 Capstone Modules (`Hyperops/Paper22..49`, `28` modules — `3,411` public theorems):** `Paper22`–`Paper37` (`1,668` public theorems) plus `Paper38DiophantineRoyN3StrongSchanuel5D` (`148`), `Paper39EisensteinPattersonSolenoidHilbert5D` (`132`), `Paper40CollisionUnfoldingRadicalsBringSchwarzian5D` (`123`), `Paper41HilbertHotelAllOrdersCrossovers5D` (`122`), `Paper42MahlerHotelCatalanKatz5D` (`125`), `Paper43DworkRobbaW1UniformizerFoliation5D` (`144`), `Paper44UniformizerFoliationCartierDelay5D` (`156`), `Paper45PolygammaDworkRank8CalegariGp5D` (`139`), `Paper46PisotRootLatticeQuasicrystalHotels5D` (`110`), `Paper47CliffordTensorShuffleHopf5D` (`171`), `Paper48DaggerKernelsRankHomotopy5D` (`165`), and `Paper49SuperellipticJacobianPisotADE5D` (`187`).
 
 ---
 
@@ -140,11 +170,11 @@ Package `Hyperops` on Mathlib `v4.34.0-rc2` (root module [`lean/Hyperops.lean`](
 | Path | Contents |
 |---|---|
 | `README.md` | Project overview, flagship results, and research atlas (this file). |
-| `paper/` – `paper23/` | All 23 compiled LaTeX manuscripts (`paper5_transcendence/` is Paper 5; `1,059` pages total). |
-| `theorems/` | 193 theorem monographs, `DEFINITIONS.md` (canonical notation & provenance legend), and 21 `*_REFEREE.md` adversarial reports (`215` files total). |
-| `lean/` | Lean 4 + Mathlib `Hyperops` formalization (`100` leaf modules / `101` `.lean` files, `3,576` public theorems, `65,906` lines, `0` `sorry`). |
+| `paper/` – `paper27/` | All 27 compiled LaTeX manuscripts (`paper5_transcendence/` is Paper 5; `1,216` pages total; 10 published on Zenodo in Wave 1). |
+| `theorems/` | 219 theorem monographs, `DEFINITIONS.md` (canonical notation & provenance legend), and 21 `*_REFEREE.md` adversarial reports (`241` files total). |
+| `lean/` | Lean 4 + Mathlib `Hyperops` formalization (`112` leaf modules / `113` `.lean` files, `5,424` public theorems, `109,950` lines, `0` `sorry`). |
 | `tests/` | 26 `test_*.py` core numerical test suites and `tests/run_all.py` runner (`--fast` skips >3 min mpmath suites). |
-| `scratch/` | 375 Python scripts including `160` standalone `verify_*.py` suites backing Papers 4–40. |
+| `scratch/` | 401 Python scripts including `186` standalone `verify_*.py` suites backing Papers 4–50. |
 | `*_handoff.md` | Research handoff specs (`infinity_eisenstein`, `adic_positional_operator`, `cyclic_adelic_operator_algebra`, `eisenstein_matrix_adic`) executed across `Paper30`–`Paper38`. |
 | `RESULTS.md`, `OPEN.md` | Structured result index and consolidated open-problem tracker (Papers 1–3 foundations; newer papers and monographs carry per-file provenance tables). |
 | `research/`, `literature/` | Feasibility memos, prior-art surveys, and publisher/arXiv citation verification logs. |
