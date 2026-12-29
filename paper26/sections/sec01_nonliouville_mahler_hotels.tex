@@ -1,0 +1,210 @@
+% ==============================================================================
+% Section 1: Non-Liouville All-Orders C^infty-Flat Hilbert's Hotels,
+%            Exact beta = 4 Phase Transition, and Diophantine Exponent Towers
+% ==============================================================================
+
+\section{Non-Liouville All-Orders \texorpdfstring{$C^\infty$}{C-infinity}-Flat Hilbert's Hotels and Diophantine Exponent Towers}\label{sec:nonliouville}
+
+\subsection{Bounded \texorpdfstring{$D = 1$}{D = 1} rearrangements, Liouville baselines, and super-gapped geometric schedules}
+
+Let $A \subset \N_0$ be an infinite subset (a \emph{Hilbert's Hotel occupancy}) with ordinary generating function $F_A(z) = \sum_{n \in A} z^n$ holomorphic on the open unit disk $\Dbb = \{z \in \C : |z| < 1\}$ and prefix counting function $N_A(M) = |A \cap [0, M)|$. A \emph{bounded unit-displacement ($D = 1$) rearrangement} of $A$ is a subset $B \subset \N_0$ connected to $A$ by a bijection $f : A \to B$ satisfying $|f(n) - n| \le 1$ for every $n \in A$. Throughout this section our canonical baseline is the period-$2$ even hotel $A_2 = 2\N_0$ ($F_{A_2}(z) = (1 - z^2)^{-1}$), alongside the Period-$6$ Golden-Parry Hotel $A_6^{\Parry} = \{n \in \N_0 : n \equiv 0, 4 \pmod 6\}$.
+
+Finite-order radial cancellation $(F_B - F_{A_k})^{(j)}(r) \to 0$ ($0 \le j \le k$, $r \uparrow 1^-$) is achieved by flipping Prouhet--Thue--Morse blocks \cite{prouhet1851,thue1912,morse1921} of length $L = 2^{k+1}$ at factorial indices $n!$, where $P_m(z) = \prod_{i=0}^{m-1}(1 - z^{2^i}) = \sum_{t=0}^{2^m-1} (-1)^{s_2(t)} z^t$ has exact leading moments $M_m(j) = 0$ ($0 \le j < m$) and $M_m(m) = (-1)^m m!\, 2^{\binom{m}{2}}$; however, along the geometric midpoint sequence $h_n = (L n! \cdot L(n+1)!)^{-1/2}$, $(F_{B_k} - F_{A_k})^{(k+1)}(1 - h_n)$ diverges linearly in $n$ \ep{PROVED (unconditional)}. Passing to the odd double-factorial product $H_{\df}(z) = \prod_{i=1}^\infty (1 - z^{(2i+1)!!})$ yields an unconditional all-orders $C^\infty$-flat $D = 1$ rearrangement of $A_2$ (and of $A_6^{\Parry}$, mapping $\phi^{-1} F_{A_6^{\Parry}}(1/\phi) = \frac{3}{4} \in \Q$ to a strictly Parry greedy base-$\phi$ transcendental), and embedding dyadic-tree super-factorial moves $a_n(r) = 2(\nu(n, \lfloor r 2^n \rfloor) + 1)!$ even produces a continuum ($2^{\aleph_0}$) of $D = 1$ rearrangements of $A_2$ whose evaluations are simultaneously algebraically independent over $\Q$ in $\R$ and in $\Qp$ for every $p \mid b$ \ep{PROVED (unconditional)}. Yet every super-gapped factorial or double-factorial hotel yields a $U_1$-Liouville number ($\mu = \infty$) at $z = 1/b$ \cite{liouville1844}, forcing immediate collapse of all uniform Diophantine exponents to the Dirichlet floor $\widehat{w}_d = d$.
+
+To break out of the Liouville class \emph{without} sacrificing all-orders $C^\infty$-flatness, consider any strictly increasing integer schedule $\bq = (q_1 < q_2 < \cdots)$ with partial sums $S_m := \sum_{i=1}^m q_i$ ($S_0 := 0$) satisfying the \emph{super-gap condition} and \emph{geometric growth law}
+\begin{equation}\label{eq:supergap-geom}
+  q_1 \ge 3, \qquad q_{i+1} \ge S_i + 3 \quad (\forall\, i \ge 1), \qquad \lim_{i \to \infty} \frac{q_{i+1}}{q_i} = \beta > 2.
+\end{equation}
+Define the subset-sum set $\Ecal_{\bq} := \{e(S) := \sum_{i \in S} q_i : S \subset \N_{\ge 1}\text{ finite}\}$ and the analytic functions on $\Dbb$:
+\begin{equation}\label{eq:Hq-Gq}
+  H_{\bq}(z) := \prod_{i=1}^\infty \bigl(1 - z^{q_i}\bigr) = \sum_{\substack{S \subset \N_{\ge 1} \\ S \text{ finite}}} (-1)^{|S|} z^{e(S)}, \qquad G_{\bq}(z) := (z - 1) H_{\bq}(z).
+\end{equation}
+The fundamental algebraic specialization is the \emph{odd-power Mahler schedule} $q_i = k^i$ for any odd integer $k \ge 3$ ($\beta = k$, $S_m = \frac{k^{m+1}-k}{k-1}$), whose generating functions $H_k(z) = \prod_{i=1}^\infty (1 - z^{k^i})$ and $G_k(z) = -\prod_{i=0}^\infty (1 - z^{k^i})$ satisfy the exact Mahler functional equations
+\begin{equation}\label{eq:mahler-fe}
+  H_k(z) = (1 - z^k)\, H_k(z^k), \qquad G_k(z) = (1 - z)\, G_k(z^k).
+\end{equation}
+Notice why odd $k \ge 3$ is structurally essential: for $k = 2$, $-G_2(z) = \prod_{i=0}^\infty (1 - z^{2^i})$ is the classical Thue--Morse generating function, whose exponents $2^i$ ($i \ge 1$) are even, destroying both subset-sum separation and parity-sign locking on $A_2$ \ep{NULL}.
+
+\begin{theorem}[Combinatorics, Log-Normal $C^\infty$-Flatness, Parseval Blowup, Natural Boundary, and Golden-Parry Trichotomy]\label{thm:mahler-flatness}
+\ep{PROVED (unconditional)} + \ep{NULL}.
+Let $\bq = (q_i)_{i \ge 1}$ satisfy \eqref{eq:supergap-geom}, and suppose every $q_i$ is odd. Set $F_{B_{\bq}}(z) := F_{A_2}(z) + G_{\bq}(z)$. Then the following statements hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Collision-free $D = 1$ bijection and Cantor density)} Distinct finite subsets $S \neq T$ satisfy $|e(S) - e(T)| \ge 3$ and $e(S) \equiv |S| \pmod 2$. Hence $B_{\bq} \subset \N_0$ is strictly binary, connected to $A_2$ by the bijection $f_{\bq}(2u) = 2u + 1$ (if $2u \in \Ecal_{\bq}$, even $|S|$), $2u - 1$ (if $2u - 1 \in \Ecal_{\bq}$, odd $|S|$), and $2u$ otherwise, with $|f_{\bq}(n) - n| \le 1$, $|N_{B_{\bq}}(M) - N_{A_2}(M)| \le 1$ for all $M \ge 0$, and moved-guest count $M(X) = \Theta(X^{\delta_\beta})$ of Cantor dimension $\delta_\beta := \frac{\ln 2}{\ln\beta} \in (0, 1)$.
+  \item \emph{(All-orders log-normal $C^\infty$-flatness)} Along the real ray $r = 1 - h \uparrow 1^-$,
+  \begin{equation}\label{eq:lognormal-decay}
+    \ln\bigl|G_{\bq}(1 - h)\bigr| = -\frac{(\ln(1/h))^2}{2\ln\beta} + O_{\bq}\bigl(\ln(1/h)\bigr),
+  \end{equation}
+  and for every derivative order $j \ge 0$ and every $K > 0$, $G_{\bq}^{(j)}(1 - h) = o(h^K) \to 0$. For the odd-power Mahler schedule $q_i = k^i$, the remainder in $\ln H_k(1 - h) = -\frac{(\ln(1/h))^2}{2\ln k} + \frac{1}{2}\ln(1/h) + O_k(1)$ converges along $h = k^{-m}$ to the closed-form constant $c_k = \sum_{r=0}^\infty \ln\bigl(\frac{1 - e^{-k^{-r}}}{k^{-r}}\bigr) + \sum_{t=1}^\infty \ln(1 - e^{-k^t})$.
+  \item \emph{(Exact Cantor-dimension Parseval blowup and dual natural boundary \ep{NULL})} For every $q \in (0, 1)$, full-circle $L^2$ Parseval energy equals the exact Euler product $\|G_{\bq}(q e^{i\cdot})\|_{L^2(S^1)}^2 = (1 + q^2)\prod_{i=1}^\infty (1 + q^{2 q_i})$, which for $q_i = k^i$ blows up as $(1 - q)^{-\ln 2/\ln k}$. Moreover, for $q_i = k^i$, the dense set $\Ucal_{k^\infty} = \{\zeta : \zeta^{k^m} = 1\}$ satisfies $\lim_{r \uparrow 1} H_k^{(j)}(r\zeta) = 0$ ($\forall j \ge 0$), while the dense antipodal set $-\Ucal_{k^\infty}$ satisfies $|H_k(r\xi)| \asymp_{\xi,k} (1 - r)^{-\ln 2/\ln k} \to +\infty$, making $|z| = 1$ a dense-essential natural boundary that admits no Puiseux or Fuchsian analytic/meromorphic continuation across any point $\zeta_0 \in S^1$ \ep{NULL}.
+  \item \emph{(Golden-Parry Mod-$6$ Trichotomy)} On $A_6^{\Parry} = \{n \equiv 0, 4 \pmod 6\}$, $\phi^{-1} F_{A_6^{\Parry}}(1/\phi) = \frac{\phi^{-1} + \phi^{-5}}{1 - \phi^{-6}} = \frac{3}{4} \in \Q$. Direct perturbation $F_{A_6^{\Parry}}(z) + G_k(z)$ is collision-free and preserves strict Parry greedy $\phi$-admissibility \cite{parry1960} (zero $\mathtt{11}$ factors and no $(\mathtt{10})^\infty$ tail) if and only if $k \equiv 3 \pmod 6$; direct $G_k$ fails for $k \equiv 1, 5 \pmod 6$ \ep{NULL} (e.g., $k = 5$ vacates empty room $26$ and creates $\mathtt{11}$ at $(4, 5)$; $k = 7$ vacates empty room $8$); and the $3$-dilated Mahler perturbation $(z - 1) H_k(z^3)$ is collision-free and strictly Parry greedy for every odd $k \ge 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $S \neq T$, set $r = \max(S \triangle T)$ and assume $r \in S \setminus T$; then $e(S) - e(T) \ge q_r - S_{r-1} \ge 3$ by \eqref{eq:supergap-geom}. Thus the pairs $\{e(S), e(S) + 1\}$ are pairwise disjoint with gap $\ge 1$. Since every $q_i$ is odd, $e(S) \equiv |S| \pmod 2$, so $(-1)^{|S|}(z - 1) z^{e(S)}$ moves even $e(S) \to e(S) + 1$ when $|S|$ is even, and moves even $e(S) + 1 \to e(S)$ when $|S|$ is odd. Each disjoint pair shifts $N_{B_{\bq}}(M) - N_{A_2}(M)$ by $\pm 1$ solely at $M = e(S) + 1$, giving $|\Delta N(M)| \le 1$. Because $q_i = \beta^{i + o(i)}$, the index count $M_*(X) := \#\{i : q_i \le X\} = \frac{\ln X}{\ln\beta} + o(\ln X)$ gives $M(X) = \Theta(2^{M_*(X)}) = \Theta(X^{\ln 2/\ln\beta})$.
+
+(ii) Put $r = 1 - h \in (1/2, 1)$ and $L := \ln(1/h)$. Let $N(h) := \#\{i \ge 1 : q_i \le 1/h\} = \frac{L}{\ln\beta} + o(L)$. For $i > N(h)$, super-geometric growth $q_{i+1}/q_i \ge \beta_0 > 2$ gives $(1 - h)^{q_i} \le e^{-q_i h} \le e^{-\beta_0^{i - N(h) - 1}}$, so $\sum_{i > N(h)} \ln(1 - (1 - h)^{q_i}) = O(1)$. For $1 \le i \le N(h)$, $u_i := q_i h \le 1$ satisfies $1 - (1 - h)^{q_i} \asymp u_i$, so $\sum_{i=1}^{N(h)} \ln(1 - (1 - h)^{q_i}) = \sum_{i=1}^{N(h)} \ln q_i - N(h) L + O(N(h)) = -\frac{L^2}{2\ln\beta} + O(L)$, proving \eqref{eq:lognormal-decay} (and yielding the exact constant $c_k$ at $h = k^{-m}$ via dominated convergence). For derivatives, differentiate $L_{\bq}(r) := \ln H_{\bq}(r) = -\sum_{i \ge 1}\sum_{n \ge 1} \frac{r^{n q_i}}{n}$ term-by-term: using $n^{s-1} \le (s - 1)!\binom{n+s-2}{s-1}$ and splitting at $q_i \le 1/h$ ($N(h)$ terms, each $\le 4^s (s-1)! h^{-s}$) vs.\ $q_i > 1/h$ (geometrically convergent tail $\le B_s h^{-s}$) gives $|L_{\bq}^{(s)}(1 - h)| \le C_s \frac{N(h) + 1}{h^s}$ for every $s \ge 1$. Fa\`a di Bruno's formula on $H_{\bq} = \exp(L_{\bq})$ yields $|H_{\bq}^{(j)}(1 - h)| \le \widetilde{C}_j \bigl(\frac{N(h)+1}{h}\bigr)^j H_{\bq}(1 - h) = o(h^K)$ for all $j \ge 0$ and $K > 0$, and Leibniz's rule on $G_{\bq} = (r - 1) H_{\bq}$ finishes (ii).
+
+(iii) Disjointness of $\{e(S), e(S) + 1\}$ implies every nonzero Fourier coefficient of $G_{\bq}$ has magnitude $1$, so Parseval yields $\sum_S (q^{2e(S)} + q^{2e(S)+2}) = (1 + q^2)\prod_{i=1}^\infty (1 + q^{2 q_i})$. For $q_i = k^i$, setting $N = \lfloor \log_k(1/(2h))\rfloor$ splits $\sum_{i \ge 0} \ln(1 + (1-h)^{2k^i})$ into $(N + 1)\ln 2 + O_k(1) = \frac{\ln 2}{\ln k}\ln(1/h) + O_k(1)$. If $\zeta^{k^m} = 1$, then $(r\zeta)^{k^i} = r^{k^i}$ for all $i \ge m$, so $H_k(r\zeta)$ is a polynomial times $H_k(r^{k^{m-1}})$, whose derivatives vanish to all orders as $r \uparrow 1^-$; by the Identity Theorem, any holomorphic continuation across an arc of $S^1$ would force $H_k \equiv 0$, contradicting $H_k(0) = 1$. If $\xi = -\zeta$ with $\zeta^{k^m} = 1$, oddness of $k$ gives $\xi^{k^i} = -1$ for $i \ge m$ (and $\xi^{k^i} \neq 1$ for $i < m$), so $1 - (r\xi)^{k^i} = 1 + r^{k^i} \to 2$ for $i \ge m$, yielding $|H_k(r\xi)| \asymp 2^{\log_k(1/h)} = (1/h)^{\ln 2/\ln k} \to +\infty$; thus no meromorphic or Puiseux continuation exists across any $\zeta_0 \in S^1$.
+
+(iv) Using $\phi^5 = 5\phi + 3$ and $\phi^6 = 8\phi + 5$, $\frac{\phi^{-1} + \phi^{-5}}{1 - \phi^{-6}} = \frac{\phi^5 + \phi}{\phi^6 - 1} = \frac{6\phi + 3}{8\phi + 4} = \frac{3}{4}$. Since $k^i \equiv 3 \pmod 6 \iff k \equiv 3 \pmod 6$, for $k \equiv 3 \pmod 6$ every subset sum obeys $e(S) \equiv 0 \pmod 6$ (moving $6u \to 6u + 1$, turning $\mathtt{100010}$ into $\mathtt{010010}$) or $e(S) \equiv 3 \pmod 6$ (moving $6u + 4 \to 6u + 3$, turning $\mathtt{100010}$ into $\mathtt{100100}$, or $\mathtt{010100}$ if both occur in one block), always $\mathtt{11}$-free with untouched density-$1$ blocks ruling out $(\mathtt{10})^\infty$. For $k = 5$, $e_5(\{1\}) = 5$ forces $6 \to 5$ ($\mathtt{11}$ at $(4, 5)$) and $e_5(\{2\}) = 25$ vacates empty room $26 \equiv 2 \pmod 6$; for $k = 7$, $e_7(\{1\}) = 7$ vacates empty room $8 \equiv 2 \pmod 6$. Finally, $3 k^i \equiv 3 \pmod 6$ for every odd $k \ge 3$ with min gap $3k \ge 9$.
+\end{proof}
+
+\subsection{The exact \texorpdfstring{$\beta = 4$}{beta = 4} phase transition, continuum \texorpdfstring{$[3, \infty)$}{[3, infinity)}, and dense Perron spectrum}
+
+We now prove our first-principles irrationality-measure theorem for arbitrary super-gapped geometric schedules (odd or mixed parity), uncovering the sharp phase transition at $\beta = 4$.
+
+\begin{theorem}[Universal Geometric-Schedule Irrationality Measure and Exact $\beta = 4$ Phase Transition]\label{thm:beta4-transition}
+\ep{PROVED (unconditional)} + \ep{CITED}.
+Let $\bq = (q_i)_{i \ge 1}$ satisfy \eqref{eq:supergap-geom} with growth ratio $\beta > 2$, and let $b \ge 2$ be an integer and $p$ a prime. Then the following hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Universal Archimedean and $p$-adic sandwich)} Both $\xi := H_{\bq}(1/b) \in \R$ and $\eta := H_{\bq}(p) \in \Zp$ (and their $\Q$-affine hotel evaluations $F_{B_{\bq}}(1/b), F_{B_{\bq}}(p)$ when $q_i$ is odd) are unconditionally non-Liouville irrational numbers satisfying
+  \begin{equation}\label{eq:mu-sandwich}
+    \beta - 1 \;\le\; \mu\bigl(H_{\bq}(1/b)\bigr),\; \mu_p\bigl(H_{\bq}(p)\bigr) \;\le\; \max\!\left(\beta - 1,\;\; \frac{2\beta - 2}{\beta - 2}\right).
+  \end{equation}
+  \item \emph{(Exact $\beta = 4$ phase transition)} Because $(\beta - 1) - \frac{2\beta - 2}{\beta - 2} = \frac{(\beta - 1)(\beta - 4)}{\beta - 2}$, exact equality holds unconditionally for every $\beta \ge 4$:
+  \begin{equation}\label{eq:mu-exact-beta4}
+    \mu\bigl(H_{\bq}(1/b)\bigr) \;=\; \mu_p\bigl(H_{\bq}(p)\bigr) \;=\; \beta - 1 \qquad (\forall\, \beta \ge 4).
+  \end{equation}
+  In particular, for the odd-power Mahler hotels $q_i = k^i$, $\mu(H_k(1/b)) = \mu_p(H_k(p)) = k - 1$ for every odd $k \ge 5$, while $2 \le \mu(H_3(1/b)), \mu_p(H_3(p)) \le 4$.
+  \item \emph{(Transcendence)} By Roth's theorem \cite{roth1955} \ep{CITED}, $H_{\bq}(1/b)$ is unconditionally transcendental over $\Q$ for every $\beta > 3$ (since $\mu \ge \beta - 1 > 2$). For the odd-power Mahler schedules $q_i = k^i$ (all odd $k \ge 3$), Mahler's method \cite{mahler1929,mahler1935,nishioka1996,adamczewski-faverjon2017} \ep{CITED} applied to \eqref{eq:mahler-fe} proves that $H_k(\alpha)$ and $F_{B^{(k)}}(\alpha)$ are transcendental simultaneously at every algebraic $\alpha \in \C$ with $0 < |\alpha| < 1$ and every algebraic $\alpha \in \Cp$ with $0 < |\alpha|_p < 1$ (and by \cite{becker1994,bugeaud2011} \ep{CITED}, have finite transcendence type).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Consider the $m$-th partial product $H_{\bq, m}(1/b) = P_m / Q_m$ with $Q_m := b^{S_m}$ and $P_m := \prod_{i=1}^m (b^{q_i} - 1)$. Because $b^{q_i} - 1 \equiv -1 \pmod b$ for every $q_i \ge 1$, we have $P_m \equiv (-1)^m \pmod b$, whence $\gcd(P_m, Q_m) = 1$ identically. By Stolz--Ces\`aro applied to $q_{i+1}/q_i \to \beta$,
+\[
+  \lim_{m \to \infty} \frac{S_m}{q_m} = \frac{\beta}{\beta - 1}, \qquad \lim_{m \to \infty} \frac{q_{m+1}}{S_m} = \beta - 1, \qquad \lim_{m \to \infty} \frac{S_{m+1}}{S_m} = \beta.
+\]
+Since $0 < \frac{P_m}{Q_m} - \xi = \frac{P_m}{Q_m}\bigl(1 - \prod_{i > m}(1 - b^{-q_i})\bigr) \in (\xi b^{-q_{m+1}}, 2 b^{-q_{m+1}})$ and $b^{q_{m+1}} = Q_m^{q_{m+1}/S_m} = Q_m^{\beta - 1 + o(1)}$, we obtain $\mu(\xi) \ge \beta - 1 > 1$ (hence $\xi \notin \Q$).
+
+For the upper bound, fix any $\varepsilon \in (0, \frac{\beta - 2}{2})$ and pick $m_0(\varepsilon)$ such that $|\xi - P_m/Q_m| \le Q_m^{-(\beta - 1 - \varepsilon)}$ and $Q_m \le Q_{m-1}^{\beta + \varepsilon}$ for all $m \ge m_0$. Given any reduced rational $a/c \in \Q$ with $2c \ge Q_{m_0}^{\beta - 2 - \varepsilon}$, let $m > m_0$ be the unique index with $Q_{m-1}^{\beta - 2 - \varepsilon} \le 2c < Q_m^{\beta - 2 - \varepsilon}$. If $a/c = P_m/Q_m$, then $c = Q_m$ and $|\xi - a/c| \ge \xi b^{-q_{m+1}} \ge Q_m^{-(\beta - 1 + \varepsilon)}$. If $a/c \neq P_m/Q_m$, then $|a/c - P_m/Q_m| \ge \frac{1}{c Q_m}$ while $|\xi - P_m/Q_m| \le Q_m^{-(\beta - 1 - \varepsilon)} < \frac{1}{2 c Q_m}$, so the triangle inequality gives
+\[
+  \left|\xi - \frac{a}{c}\right| \ge \frac{1}{2 c Q_m} \ge \frac{1}{2 c\, Q_{m-1}^{\beta + \varepsilon}} \ge c_0(\varepsilon)\, c^{-\left(1 + \frac{\beta + \varepsilon}{\beta - 2 - \varepsilon}\right)}.
+\]
+Letting $\varepsilon \to 0^+$ proves $\mu(\xi) \le \max\bigl(\beta - 1, \frac{2\beta - 2}{\beta - 2}\bigr)$. In $\Zp$, set $P_m^{(p)} := \prod_{i=1}^m (1 - p^{q_i}) \in \Z$ ($|P_m^{(p)}|_\infty < p^{S_m} =: Q_m$) and $|\eta - P_m^{(p)}|_p = p^{-q_{m+1}}$. For any reduced $a/c \neq P_m^{(p)}$ of height $H = \max(|a|, c)$, integrality of $a - c P_m^{(p)} \in \Z \setminus \{0\}$ gives $|a/c - P_m^{(p)}|_p \ge |a - c P_m^{(p)}|_\infty^{-1} \ge \frac{1}{2 H Q_m}$; choosing $m$ with $Q_{m-1}^{\beta - 2 - \varepsilon} \le 2H < Q_m^{\beta - 2 - \varepsilon}$ makes $|\eta - P_m^{(p)}|_p < |a/c - P_m^{(p)}|_p$, so the ultrametric equality yields $|\eta - a/c|_p = |a/c - P_m^{(p)}|_p \ge c_1(\varepsilon) H^{-(1 + \frac{\beta+\varepsilon}{\beta-2-\varepsilon})}$, completing (i). Parts (ii) and (iii) follow immediately, since $H_k(z)$ is transcendental over $\C(z)$ (natural boundary $|z| = 1$) and $1 - \alpha^{k^n} \neq 0$ whenever $0 < |\alpha| < 1$ or $0 < |\alpha|_p < 1$.
+\end{proof}
+
+\begin{remark}[Sharp $\beta = 4$ boundary and Roy Golden Corridor]\label{rem:golden-corridor-barrier}
+\ep{NULL}.
+The elementary triangle-inequality proof of Theorem~\ref{thm:beta4-transition} cannot establish exact $\mu = \beta - 1$ anywhere inside $\beta \in (2, 4)$, because $(\beta - 1) - \frac{2\beta - 2}{\beta - 2} < 0$. Precisely this window contains the Roy Golden Corridor $\mu \in (2, \mu_{\crit})$ ($\mu_{\crit} := 5 - \sqrt{5} \approx 2.763932$, corresponding to $\beta \in (3, 6 - \sqrt{5}) \approx (3, 3.763932)$), where the quadratic resultant-desert ceiling $\frac{2}{\mu - 2}$ lies strictly above Roy's extremal value $\phi^2 = \frac{3+\sqrt{5}}{2} \approx 2.618034$. Three canonical odd-preserving Pisot recurrences enter this corridor:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,topsep=2pt]
+  \item \emph{Tribonacci-squared $B_{\Trib}$:} $\beta = \tau_3^2 \approx 3.382976$ ($\beta^3 - 3\beta^2 - \beta - 1 = 0$), $q_{i+3} = 3 q_{i+2} + q_{i+1} + q_i$ with $(3, 11, 39) \mapsto (3, 11, 39, 131, 443, \dots)$, $\mu \in [2.38298, 3.44615]$;
+  \item \emph{Silver-17 $B_{\sqrt{17}}$:} $\beta = \frac{3 + \sqrt{17}}{2} \approx 3.561553$ ($\beta^2 - 3\beta - 2 = 0$), $q_{i+2} = 3 q_{i+1} + 2 q_i$ with $(3, 11) \mapsto (3, 11, 39, 139, 495, \dots)$, $\mu \in [2.56155, 3.28078]$;
+  \item \emph{Bronze-13 $B_{\sqrt{13}}$:} $\beta = \frac{3 + \sqrt{13}}{2} \approx 3.302776$ ($\beta^2 - 3\beta - 1 = 0$), $q_{i+2} = 3 q_{i+1} + q_i - 3$ with $(3, 11) \mapsto (3, 11, 33, 107, 351, \dots)$, $\mu \in [2.30278, 3.53518]$.
+\end{itemize}
+\end{remark}
+
+\begin{theorem}[Continuum $[3, \infty)$ Realization, Dense Perron Algebraic Spectrum, and Salem Closedness]\label{thm:continuum-perron}
+\ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}.
+The irrationality-exponent spectrum realized by all-orders $C^\infty$-flat $D = 1$ rearrangements of $A_2$ has the following exact structure:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Uncountable continuum $[3, \infty)$)} For every real number $\mu_0 \in [3, \infty)$ (rational, algebraic, or transcendental), the odd schedule $q_i := 2\lfloor (\mu_0 + 1)^i \rfloor + 1$ ($i \ge 1$) satisfies \eqref{eq:supergap-geom} with $\beta = \mu_0 + 1 \ge 4$, yielding an all-orders $C^\infty$-flat $D = 1$ hotel with exact $\mu(H_{\bq}(1/b)) = \mu_p(H_{\bq}(p)) = \mu_0$ for all $b \ge 2$ and primes $p$.
+  \item \emph{(Dense $2$-parameter odd-preserving Perron algebraic spectrum)} For every $n \ge 2$ and $k \ge 1$, the polynomial $P_{n, 2k}(x) := x^n - x^{n-1} - 2k$ has a unique positive root $\beta_{n, 2k} > 1$, which is strictly Perron-dominant ($|\zeta| < \beta_{n, 2k}$ for every root $\zeta \neq \beta_{n, 2k}$). The set $\{\beta_{n, 2k} : n \ge 2, k \ge 1\}$ is dense in $(1, \infty)$, and the linear recurrence
+  \begin{equation}\label{eq:perron-rec}
+    q_{i+n} = q_{i+n-1} + 2k\, q_i \qquad (\text{positive odd seed } q_1, \dots, q_n)
+  \end{equation}
+  preserves odd parity forever with $q_{i+1}/q_i \to \beta_{n, 2k}$. Thus exact realized algebraic irrationality measures $\mu = \beta_{n, 2k} - 1$ are dense in $[3, \infty)$, and realized lower bounds $\beta_{n, 2k} - 1$ are dense across the Roy Golden Corridor $(2, 5 - \sqrt{5})$.
+  \item \emph{(Salem closedness clarification \ep{NULL})} By Salem's theorem \cite{salem1944} \ep{CITED}, the set $\Scal$ of Pisot--Vijayaraghavan numbers \cite{pisot1938} is closed (and countable, hence nowhere dense) in $[1, \infty)$. Pure Pisot roots therefore cannot be dense in $[4, \infty)$ or $(3, 6 - \sqrt{5})$; algebraic density of linear-recurrence exponents genuinely requires passing from Pisot numbers to Perron numbers as in \eqref{eq:perron-rec}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Put $\beta := \mu_0 + 1 \ge 4$. Then $q_1 \ge 9$ and $q_{i+1} - S_i \ge 2\beta^{i+1} - 1 - \sum_{j=1}^i (2\beta^j + 1) > 2\frac{\beta - 2}{\beta - 1}\beta^{i+1} - i - 1 \ge \frac{4}{3}\cdot 4^{i+1} - i - 1 \ge 19 \ge 3$ for all $i \ge 1$, so Theorem~\ref{thm:beta4-transition}(ii) gives $\mu = \beta - 1 = \mu_0$.
+
+(ii) Since $f_n(x) := x^{n-1}(x - 1)$ increases strictly from $0$ to $+\infty$ on $[1, \infty)$, $f_n(x) = 2k$ has a unique real root $\beta = \beta_{n, 2k} > 1$. If any complex root $\zeta \neq \beta$ satisfied $|\zeta| \ge \beta > 1$, then $|\zeta - 1| \ge |\zeta| - 1 \ge \beta - 1$ with strict inequality (as $|\beta e^{i\theta} - 1|^2 = \beta^2 + 1 - 2\beta\cos\theta > (\beta - 1)^2$ for $\theta \notin 2\pi\Z$); multiplying by $|\zeta|^{n-1} \ge \beta^{n-1}$ gives $2k = |\zeta|^{n-1}|\zeta - 1| > \beta^{n-1}(\beta - 1) = 2k$, a contradiction. For density, given $x_0 > 1$ and $\delta \in (0, x_0 - 1)$, $f_n(x_0 + \delta) - f_n(x_0 - \delta) \to +\infty$ as $n \to \infty$, so for large $n$ the open interval $(f_n(x_0 - \delta), f_n(x_0 + \delta))$ has length $> 2$ and contains an even integer $2k \ge 2$, yielding $\beta_{n, 2k} \in (x_0 - \delta, x_0 + \delta)$. Modulo $2$, \eqref{eq:perron-rec} gives $q_{i+n} \equiv q_{i+n-1} \pmod 2$. The nonnegative companion matrix of \eqref{eq:perron-rec} is primitive (irreducible with positive diagonal entry $1$), so Perron--Frobenius guarantees $q_i = c\,\beta_{n, 2k}^i + O(|\zeta_2|^i)$ with $c > 0$; discarding finitely many initial transient terms satisfies \eqref{eq:supergap-geom} whenever $\beta_{n, 2k} > 2$.
+\end{proof}
+
+\subsection{Exact \texorpdfstring{$k = 3$}{k = 3} continued-fraction anatomy and algebraic base-\texorpdfstring{$\beta$}{beta} measures}
+
+At the critical boundary $k = 3$, Theorem~\ref{thm:beta4-transition} gives $2 \le \mu(H_3(1/b)) \le 4$. We now analyze the exact continued-fraction transition from $H_{3, m}(1/b)$ to $H_{3, m+1}(1/b)$ and extend our measure theorem to Pisot-unit and Eisenstein bases.
+
+\begin{theorem}[$k = 3$ M\"obius Perturbation Law and Algebraic Base-$\beta$ Measures]\label{thm:k3-cf-algebraic}
+\ep{PROVED (unconditional)} + \ep{NULL}.
+The following refined approximation laws hold for the odd-power Mahler products $H_k$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Exact $k = 3$ continued-fraction perturbation and folding breakdown \ep{NULL})} For any $b \ge 2$ and $m \ge 1$, write $H_{3, m}(1/b) = P_m/Q_m = [a_0; a_1, \dots, a_r]$ with $r$ odd ($p_r q_{r-1} - p_{r-1} q_r = +1$). Then $H_{3, m+1}(1/b) = \frac{p_r \theta_m + p_{r-1}}{q_r \theta_m + q_{r-1}}$ where
+  \begin{equation}\label{eq:k3-theta}
+    \theta_m = \frac{b^3 Q_m}{P_m} - \frac{q_{r-1}}{Q_m} = \frac{b^3}{H_{3, m}(1/b)} - [0; a_r, \dots, a_1] > b^3.
+  \end{equation}
+  Every $P_m/Q_m$ is an odd-indexed convergent $p_{n_m}/q_{n_m}$ of $H_3(1/b)$ with $a_{n_m + 1} \in \{b^3, b^3 + 1\}$. At $m = 1 \to 2$, $H_{3, 2}(1/b)$ has the universal palindromic block $[0; 1, b^3 - 2, 1, b^3, \frac{b^3}{2} - 1, 1, 2, 1, \frac{b^3}{2} - 1]$ ($b$ even) or $[0; 1, b^3 - 2, 1, b^3, \frac{b^3 - 1}{2}, 4, \frac{b^3 - 1}{2}]$ ($b$ odd). Moreover, writing $\theta_m - \lfloor \theta_m \rfloor = \frac{N_m}{P_m Q_m}$, the congruences $N_m \equiv -1 \pmod{Q_m}$ and $N_m \equiv 1 \pmod{b^3 - 1}$ force $a_{n_m + 2} \le P_m + 2$ (capping the exponent at $q_{n_m + 1}$ to $\le 3$). However, unlike Shallit's additive folding lemma \cite{shallit1979}, the leading term $\frac{b^3 Q_m}{P_m} \to \frac{b^3}{H_3(1/b)}$ is transcendental non-integer, breaking pure palindromic folding for all $m \ge 2$ \ep{NULL}.
+  \item \emph{(Universal degree-$d$ Pisot-unit bound---decreasing in $k$)} Let $\beta > 1$ be any Pisot unit of degree $d \ge 2$ (e.g., $\phi$ or $\tau_3$) with $K = \Q(\beta)$ of class number $1$, and let $H_{\rel}(\gamma) = H_W(\gamma)^d$ be the relative Weil height on $K$. Then for every odd $k \ge 3$, $\mu_{\rel, K}(H_k(1/\beta)) = k - 1$ ($\forall$ odd $k \ge 5$; $\in [2, 4]$ for $k = 3$), while pure rational approximation obeys
+  \begin{equation}\label{eq:pisot-rational-ub}
+    \mu\bigl(H_k(1/\beta)\bigr) \;\le\; d \cdot \frac{2k - 2}{k - 2} \;=\; 2d + \frac{2d}{k - 2}.
+  \end{equation}
+  In particular, $\mu(H_7(1/\phi)) \le 4.8 < 6 = \mu(H_7(1/2))$, and $\mu(F_{B_6^{(3)}}(1/\phi)) \le 8$.
+  \item \emph{(Complex and $7$-adic Gosper Eisenstein base $\beta = 3 + \omega$)} For $\beta = 3 + \omega \in \Z[\omega]$ ($N(\beta) = 7$), $\mu_{\Q(\omega)}(H_k(1/\beta)) = k - 1$ ($\forall$ odd $k \ge 5$; $\in [2, 4]$ for $k = 3$), while in $\Q_7$ pure rational $7$-adic approximation obeys $\mu_7(H_k(3 + \omega)) \le 4 + \frac{4}{k - 2}$. Moreover, $\re(H_k(1/\beta))$ and $\im(H_k(1/\beta))/\sqrt{3}$ admit rational spikes of exponent $\ge \frac{k-1}{2}$ for $k \ge 7$, whereas $\im(H_k(1/\beta))$ does not.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $3^{m+1} = 2 S_m + 3$, substituting \eqref{eq:k3-theta} into $\frac{p_r \theta_m + p_{r-1}}{q_r \theta_m + q_{r-1}}$ and using $p_r q_{r-1} - p_{r-1} q_r = +1$ gives $\frac{p_r}{q_r}(1 - \frac{1}{b^3 q_r^2}) = H_{3, m+1}(1/b)$. Because $|H_3(1/b) - P_m/Q_m| < \frac{2}{b^3 Q_m^2} < \frac{1}{2 Q_m^2}$, Legendre's criterion makes $P_m/Q_m$ a convergent of $H_3(1/b)$, and $\frac{b^3}{H_{3,m}(1/b)} \in (b^3 + 1, b^3 + 1.17]$ minus $\frac{q_{r-1}}{Q_m} \in (0, 1)$ pins $\lfloor \theta_m \rfloor \in \{b^3, b^3 + 1\}$. Direct Euclidean division of $\theta_1 = b^3 + \frac{2b^3 - 1}{b^3(b^3 - 1)}$ yields the $m = 1 \to 2$ palindromes. For $N_m = b^3 Q_m^2 - P_m q_{r-1} - \lfloor\theta_m\rfloor P_m Q_m$, reducing mod $Q_m$ uses $P_m q_{r-1} \equiv 1 \pmod{Q_m}$ to give $N_m \equiv -1 \pmod{Q_m}$, while reducing mod $b^3 - 1$ uses $(b^3 - 1) \mid P_m$ and $b^3 Q_m^2 = (b^3)^{3^m} \equiv 1 \pmod{b^3 - 1}$ to give $N_m \equiv 1 \pmod{b^3 - 1}$. Because $b^3 - 1 \ge 7 > 2$, $N_m \ge Q_m - 1$, forcing $a_{n_m + 2} = \lfloor P_m Q_m / N_m \rfloor \le P_m + 2$.
+
+(ii) Since $\beta$ is a Pisot unit, $\alpha_m := H_{k, m}(1/\beta) \in \Z[\beta]$ satisfies $\prod_{j=2}^d |\sigma_j(\alpha_m)| = \beta^{S_m}\prod_{j=2}^d \prod_{i=1}^m |1 - \beta_j^{k^i}| \sim C_{\beta, k}\beta^{S_m} \to \infty$ while $0 < \alpha_m < 1$; thus $\alpha_m \notin \Q$ for large $m$ and $H_{\rel}(\alpha_m) \sim C_{\beta, k}\beta^{S_m}$. For any $\gamma = u/v \in K \setminus \{\alpha_m\}$ ($u, v \in \Ocal_K$ coprime), $|N_{K/\Q}(u - v\alpha_m)| \ge 1$ yields $|\gamma - \alpha_m| \ge \frac{1}{2^{d-1} H_{\rel}(\gamma) H_{\rel}(\alpha_m)}$. Applying the two-branch threshold of Theorem~\ref{thm:beta4-transition} proves $\mu_{\rel, K} = k - 1$ ($k \ge 5$). For any reduced rational $\gamma = a/c \in \Q$, $\gamma \neq \alpha_m$ holds automatically for large $m$, so only the repulsion branch applies; substituting $H_{\rel}(a/c) \asymp c^d$ yields \eqref{eq:pisot-rational-ub}.
+
+(iii) Discreteness of $\Z[\omega] \subset \C$ ($|z| \ge 1$ for $z \in \Z[\omega] \setminus \{0\}$) and $\gcd(P_m, \beta^{S_m}) = 1$ repeat Theorem~\ref{thm:beta4-transition} verbatim with $|Q_m| = 7^{S_m/2}$. In $\Q_7$, any $a/c \neq \alpha_m \in \Z[\omega] \setminus \Q$ satisfies $|a/c - \alpha_m|_7 \ge |a - c\alpha_m|_7 |a - c\bar\alpha_m|_7 = |N(a - c\alpha_m)|_7 \ge (C H(a/c)^2 7^{S_m})^{-1}$, giving $\mu_7 \le \frac{4k - 4}{k - 2}$ via the ultrametric equality. Writing $P_m/Q_m = \frac{(2A_m - B_m) + i\sqrt{3} B_m}{2 \cdot 7^{S_m}}$ supplies rational approximants of denominator $D_m = 2 \cdot 7^{S_m}$ and error $O(D_m^{-(k-1)/2})$ to $\re(H_k)$ and $\im(H_k)/\sqrt{3}$.
+\end{proof}
+
+\subsection{The All-Degrees Diophantine Exponent Tower and Golden-Corridor pinning}
+
+Recall that for $\xi \in \R$ and $d \ge 1$, the ordinary exponent $w_d(\xi)$ (resp.\ uniform exponent $\widehat{w}_d(\xi)$) is the supremum of $w > 0$ such that $0 < |P(\xi)| \le H(P)^{-w}$ has a nonzero solution $P \in \Z[T]$ of degree $\le d$ and naive height $H(P) \le X$ for arbitrarily large $X$ (resp.\ for all sufficiently large $X$). Dirichlet's box principle gives $\widehat{w}_d(\xi) \ge d$, while Davenport--Schmidt \cite{davenport-schmidt1969} and Roy \cite{roy2003,roy2004} show $\sup_{\xi} \widehat{w}_2(\xi) = \phi^2 \approx 2.618034$. We now establish an inductive all-degrees tower for every geometric-schedule hotel.
+
+\begin{theorem}[All-Degrees Exact Diophantine Exponent Tower]\label{thm:exponent-tower}
+\ep{PROVED (unconditional)}.
+Let $\xi := H_{\bq}(1/b)$ ($b \ge 2$, $\bq$ satisfying \eqref{eq:supergap-geom} with ratio $\beta > 2$). Then for every integer degree $d \ge 1$, the following hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Uniform Roy collapse tower)} For every $\beta > d + 1$,
+  \begin{equation}\label{eq:hat-wd-tower}
+    \widehat{w}_d(\xi) \;\le\; \max\!\left(d,\;\; \frac{d}{\beta - 1 - d}\right), \qquad\text{hence}\qquad \widehat{w}_d(\xi) \;=\; d \quad (\forall\, \beta \ge d + 2).
+  \end{equation}
+  In particular, Roy extremality $\widehat{w}_2(\xi) = \phi^2$ is unconditionally excluded for all $\beta > 6 - \sqrt{5} \approx 3.763932$, and $\widehat{w}_2(\xi) = 2$ for all $\beta \ge 4$.
+  \item \emph{(Exclusion of $U_d$-numbers across the Golden Corridor)} For every $\beta \in (d + 1, d + 2)$,
+  \begin{equation}\label{eq:wd-finite}
+    w_d(\xi) \;\le\; \frac{d\beta}{\beta - 1 - d} \;<\; \infty.
+  \end{equation}
+  In particular, $w_2(H_{\Trib}(1/b)) \le 17.67$, $w_2(H_{\sqrt{17}}(1/b)) \le 12.68$, and $w_2(H_{\sqrt{13}}(1/b)) \le 21.82$.
+  \item \emph{(Exact all-degrees ordinary exponent tower for $\beta \ge 2d + 2$)} For every $d \ge 1$ and every $\beta \ge 2d + 2$,
+  \begin{equation}\label{eq:wd-exact-tower}
+    w_1(\xi) \;=\; w_2(\xi) \;=\; \cdots \;=\; w_d(\xi) \;=\; \beta - 2 \qquad\text{and}\qquad \widehat{w}_1(\xi) = 1,\; \dots,\; \widehat{w}_d(\xi) = d.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Let $P \in \Z[T] \setminus \{0\}$ have $\deg P \le d$ and height $H(P) \le X$. By the resultant-desert argument, if $P(P_m/Q_m) \neq 0$ then $|P(P_m/Q_m)| \ge Q_m^{-d}$, whereas $|P(\xi) - P(P_m/Q_m)| \le C_d H(P) |\xi - P_m/Q_m| \le C_d X Q_m^{-(\beta - 1 - \varepsilon)}$. Choosing $X := \frac{1}{2 C_d} Q_m^{\beta - 1 - d - \varepsilon}$ ensures $|P(\xi)| \ge \frac{1}{2} Q_m^{-d} \asymp X^{-\frac{d}{\beta - 1 - d - \varepsilon}}$ for every $P$ with $P(P_m/Q_m) \neq 0$. If instead $P(P_m/Q_m) = 0$, then $L_m(T) = Q_m T - P_m$ divides $P$, so by Gelfond's height inequality $H(P) \ge c_d Q_m$; for $\beta < d + 2$ we have $X = o(Q_m)$, making $L_m \mid P$ impossible and proving $\widehat{w}_d(\xi) \le \frac{d}{\beta - 1 - d}$. For $\beta \ge d + 2$, choosing $X = c_d' Q_m$ (strictly below the minimal height of any multiple of $L_m$) still satisfies $X Q_m^{-(\beta - 1 - \varepsilon)} \ll Q_m^{-d}$ for $\beta > d + 2$ (and via $\varepsilon$-perturbation at $\beta = d + 2$), yielding $|P(\xi)| \ge \frac{1}{2} Q_m^{-d} \asymp X^{-d}$ for every $P$ of height $\le X$, hence $\widehat{w}_d(\xi) \le d$.
+
+(ii)--(iii) We proceed by induction on $d \ge 1$. For $d = 1$, $w_1 = \mu - 1$, so Theorem~\ref{thm:beta4-transition} already proves $w_1 \le \frac{\beta}{\beta - 2}$ for $\beta > 2$ and exact $w_1 = \beta - 2$ for $\beta \ge 4 = 2(1) + 2$. Assume $d \ge 2$ and $\beta > d + 1$. The linear polynomials $L_m(T) = Q_m T - P_m$ give $w_d(\xi) \ge w_1(\xi) \ge \beta - 2$. Fix small $\varepsilon > 0$ with $\beta - 1 - d - \varepsilon > 0$, let $P \in \Z[T] \setminus \{0\}$ have $\deg P \le d$ and large height $H = H(P)$, and choose the unique $m$ with $Q_{m-1}^{\beta - 1 - d - \varepsilon} \le C_0 H < Q_m^{\beta - 1 - d - \varepsilon}$ ($C_0 := 2 C(\xi)$ from the Mean Value Theorem).
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+  \item \emph{Case A ($L_m \nmid P$):} Then $|P(P_m/Q_m)| \ge Q_m^{-d}$ while $|P(\xi) - P(P_m/Q_m)| < \frac{1}{2} Q_m^{-d}$, so $|P(\xi)| \ge \frac{1}{2} Q_m^{-d} \ge \frac{1}{2} Q_{m-1}^{-d(\beta + \varepsilon)} \ge c_\varepsilon H^{-\frac{d(\beta + \varepsilon)}{\beta - 1 - d - \varepsilon}}$.
+  \item \emph{Case B ($L_m \mid P$):} By Gauss's Lemma, $P = L_m M$ with $\deg M \le d - 1$ and $Q_m H(M) \le c_d H$. When $\beta \in (d + 1, d + 2)$, we have $\beta - 1 - d < 1$, so $H < C_0^{-1} Q_m^{\beta - 1 - d - \varepsilon} < c_d^{-1} Q_m$ for large $H$, making Case B vacuously empty and proving \eqref{eq:wd-finite}. When $\beta \ge 2d + 2$, the induction hypothesis gives $w_{d-1}(\xi) = \beta - 2$, so $|P(\xi)| = |L_m(\xi)|\, |M(\xi)| \ge c'_\varepsilon (Q_m H(M))^{-(\beta - 2 + \varepsilon)} \ge \tilde{c}_\varepsilon H^{-(\beta - 2 + \varepsilon)}$.
+\end{itemize}
+Combining Cases A and B gives $w_d(\xi) \le \max\bigl(\beta - 2, \frac{d\beta}{\beta - 1 - d}\bigr)$, and $(\beta - 2) - \frac{d\beta}{\beta - 1 - d} = \frac{(\beta - 1)(\beta - (2d + 2))}{\beta - 1 - d} \ge 0 \iff \beta \ge 2d + 2$, proving \eqref{eq:wd-exact-tower}.
+\end{proof}
+
+\begin{remark}[Honest Golden-Corridor \ep{NULL} Pinning Diagnosis]\label{rem:golden-pinning}
+\ep{NUMERICAL} + \ep{NULL}.
+Table~\ref{tab:diophantine-audit} summarizes our exact bracketed continued-fraction audits (up to $10{,}352$ certified partial quotients and $9{,}630$-digit denominators, with zero non-partial-product violations above $\beta - 1$) and $450$-dps pure-integer Bareiss--Gram LLL scans across $84$ quadratic and $56$ cubic height scales. Every unblocked Golden-Corridor radix hotel ($H_3(1/2)$, $B_{\Trib}$, $B_{\Rauzy}$, $B_{\sqrt{17}}$, $B_{\sqrt{13}}$) collapses to the generic Dirichlet floor $\widehat{w}_2 \approx 2, \widehat{w}_3 \approx 3$ ($w_2 \in [2.19, 2.93]$), contrasting sharply with Roy's continued-fraction extremal $\xi_{\Fib}$ ($\widehat{w}_2 = 2.6215 \approx \phi^2$, $w_2 = 4.3529 \approx \phi^3$). Structurally, by the Bugeaud--Laurent inequality \cite{bugeaud-laurent2005} \ep{CITED}, lifting $\widehat{w}_2 > 2$ requires $w_2 \ge \widehat{w}_2(\widehat{w}_2 - 1)$ driven by an infinite chain of \emph{quadratic irrational} approximants, whereas our radix Euler products generate only rational partial products with linear exponent $w_1 = \beta - 2 < 2$ inside the corridor---supplying zero quadratic-irrational resonance.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Certified continued-fraction and $450$-dps Bareiss--Gram LLL Diophantine audit across Section~\ref{sec:nonliouville} hotels.}
+\label{tab:diophantine-audit}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Hotel Value & $\beta$ & Exact/LB $\mu$ & PQs & $\log_{10} q_{\max}$ & Last $\mu_m$ & LLL $(w_2, \widehat{w}_2)$ & LLL $(w_3, \widehat{w}_3)$ \\
+\midrule
+$H_3(1/2)$ & $3.000$ & $\in [2, 4]$ & $5{,}606$ & $2{,}961.7$ & $2.0016$ & $(2.935, 1.888)$ & $(3.321, 2.884)$ \\
+$H_{\sqrt{13}}(1/2)$ & $3.303$ & $\ge 2.303$ & $2{,}834$ & $1{,}649.9$ & $2.2980$ & $(2.216, 1.925)$ & $(3.382, 2.892)$ \\
+$H_{\Trib}(1/2)$ & $\tau_3^2$ & $\ge 2.383$ & $3{,}518$ & $2{,}166.2$ & $2.3853$ & $(2.185, 1.948)$ & $(3.412, 2.847)$ \\
+$H_{\Rauzy}(1/2)$ & $\tau_3^2$ & $\ge 2.383$ & $10{,}352$ & $6{,}431.4$ & $2.3884$ & $(2.348, 1.938)$ & $(3.373, 2.930)$ \\
+$H_{\sqrt{17}}(1/2)$ & $3.562$ & $\ge 2.562$ & $3{,}892$ & $2{,}627.2$ & $2.5629$ & $(2.185, 1.938)$ & $(3.412, 2.874)$ \\
+$H_{\Fib}(1/2)$ & $\phi^3$ & $2\phi$ (ex.) & $2{,}238$ & $2{,}155.8$ & $3.2385$ & ($\widehat{w}_2 = 2$ pr.) & --- \\
+$H_5(1/2)$ & $5.000$ & $4$ (ex.) & $362$ & $>470$ & $4.0065$ & $(3.119, 1.952)$ & $(3.259, 2.928)$ \\
+$H_{\beta=6}(1/2)$ & $6.000$ & $5$ (ex.) & $2{,}130$ & $9{,}630.6$ & $5.0012$ & $(4.221, 1.924)$ & ($w_2 = 4$ ex.) \\
+$\xi_{\Fib}$ (Roy) & --- & $2.000$ & --- & --- & --- & $(4.353, 2.622)$ & $(4.380, 2.962)$ \\
+\bottomrule
+\end{tabular}
+\end{table}

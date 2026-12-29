@@ -1,0 +1,155 @@
+% ==============================================================================
+% Section 2: Dagger Algebraic Kernels, Curved s = -2 QYBE, and Relativity
+% ==============================================================================
+
+\section{Dagger Algebraic Kernels, Curved \texorpdfstring{$s = -2$}{s = -2} Spectral Quantum Yang--Baxter \texorpdfstring{$R$}{R}-Matrices, Clifford Boost Splitting, and Quaternionic Identities}\label{sec:dagger-qyb}
+
+The Cayley uniformizer $K_{\mathrm{Cay}}(Y) = (1+sY)/(1-sY)$ ($s^2 = -q$) and the Lambert uniformizer $K_{W_1}(X,Y) = (Y, X/Y)$ of Section~\ref{sec:uniformizer} are instances of a single structural object: \emph{dagger algebraic kernels} intertwining operators, formal group laws, and involutions across heterogeneous spaces. This section formalizes this category, proves a three-class $S_3$ permutation defect taxonomy culminating in an exact rational curved $s = -2$ spectral Quantum Yang--Baxter $R$-matrix for all $N \ge 2$, isolates the indefinite $\Cl(1,3)$ lightcone collapse alongside quaternionic $Y\tanh Y = Z$ spectral identities, and extracts universal cross-space invariants.
+
+\subsection{Dagger algebraic kernel category and four flagship bridges}\label{subsec:dagger-bridges}
+
+Let $R$ be a commutative ground ring (with optional involution). A \emph{dagger algebraic space} is a triple $X = (A_X, \Dcal_X, \dagger_X)$ consisting of a unital associative $R$-algebra $A_X$, a distinguished operator, derivation, connection, or formal-group action $\Dcal_X$, and a (semi)linear anti-involution $\dagger_X : A_X \to A_X$ satisfying $(ab)^{\dagger_X} = b^{\dagger_X} a^{\dagger_X}$, $(a^{\dagger_X})^{\dagger_X} = a$, $1^{\dagger_X} = 1$. A \emph{bridge kernel} $K : X \to Y$ intertwines $\Dcal_X$ and $\Dcal_Y$ under associative composition $K_2 \star K_1$ with contravariant adjoint
+\begin{equation}\label{eq:dagger-axioms}
+(K^\dagger)^\dagger \;=\; K, \qquad (K_2 \star K_1)^\dagger \;=\; K_1^\dagger \star K_2^\dagger, \qquad \id_X^\dagger \;=\; \id_X,
+\end{equation}
+and induces the automatically self-adjoint \emph{Gram kernel} $\Gcal_K := K^\dagger \star K = \Gcal_K^\dagger$ (Lean~4: \lean{DaggerAlg.gram_self_adjoint}).
+
+\begin{theorem}[Four flagship cross-space dagger bridges; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:four-bridges}
+The following four cross-space kernels obey \eqref{eq:dagger-axioms} with exact intertwining and Gram identities:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{Bridge~1 ($K_{\mathrm{Cay}}$: Curved $\Dcal_q$ / $\Cl(1,3) \leftrightarrow$ Flat $\Dcal_{\exp}^{(2s)}$):} For $s^2 = -q$, $w = K_{\mathrm{Cay}}(Y) := \frac{1+sY}{1-sY}$ simultaneously intertwines $\Dcal_q = \partial_X + (1+qY^2)\partial_Y$ with $\Dcal_{\exp}^{(2s)} = \partial_X + 2sw\partial_w$ and the curved formal group law $u \oplus_q v := \frac{u+v}{1 - quv}$ with multiplication:
+  \begin{equation}\label{eq:cayley-bridge}
+  \Dcal_q\bigl(K_{\mathrm{Cay}}(Y)\bigr) \;=\; 2s\, K_{\mathrm{Cay}}(Y), \qquad K_{\mathrm{Cay}}(u \oplus_q v) \;=\; K_{\mathrm{Cay}}(u)\, K_{\mathrm{Cay}}(v)
+  \end{equation}
+  (Lean~4: \lean{cayley_addQ}, \lean{cayley_deriv_intertwine}). Lifted to $\Cl(3,0) \cong \Cl^+(1,3)$ on spatial half-velocities $\bh \in \mathbb{B}^3 \subset \Cl_1(3,0)$ via $K_{\mathrm{Cay}}(\bh) := (1+\bh)(1-\bh)^{-1} = B(\bu)^2$ with Clifford-conjugation dagger $\overline{M}$, the Gram kernel collapses to $\overline{K_{\mathrm{Cay}}(\bh)}\,K_{\mathrm{Cay}}(\bh) = \mathbf{1}$ (and $C_i^\dagger C_i = 2 I_2$, \lean{cayley_matrix_gram_two}).
+  \item \emph{Bridge~2 ($K_{W_1}$: Crumpled $W_1 \leftrightarrow$ Flat $\Dcal_{\exp}$ and Fa\`a di Bruno Hopf dagger):} The birational map $(u,v) = K_{W_1}(X,Y) := (Y, X/Y)$ intertwines $\Dcal_{W_1}^{\mathrm{norm}} := \frac{X(1+Y)}{Y}\partial_X + \partial_Y$ with $\Dcal_{\exp} = \partial_u + v\partial_v$: $\Dcal_{W_1}^{\mathrm{norm}}(K_{W_1}^* f) = K_{W_1}^*(\Dcal_{\exp} f)$. On the character group $G(\Hcal_{\mathrm{FdB}}^\Z)$ of the integral Fa\`a di Bruno Hopf algebra \cite{joni-rota1979} with convolution $\star$ and antipode dagger $\chi^\dagger := \chi \circ S_{\mathrm{FdB}}$ (Lagrange reversion), \eqref{eq:dagger-axioms} holds unconditionally (Lean~4: \lean{fdbInv_comp_self}, \lean{fdbInv_flagship_lambert}), yielding $\chi_{ye^y}^\dagger(c_n) = \chi_{W_1}(c_n) = (-n)^{n-1}$ ($c_9 = 43{,}046{,}721$) and $\chi_{ye^y}^\dagger \star \chi_{ye^y} = \eta \circ \varepsilon$.
+  \item \emph{Bridge~3 ($K_{\mathrm{Dw}}$: Frobenius pullback $\varphi^*\nabla \leftrightarrow$ Dwork--Robba $\Rcal_p$ and Boyarsky reflection):} For the Rank-$2$ Dwork connection $A(x) = \frac{1}{x} N_2 - \pi_p E_{2,2}$ over $\Ocal_p = \Zp[\pi_p]/(\pi_p^{p-1}+p)$, $\Phi_p(x) = \bigl(\begin{smallmatrix} 1 & p g(x) \\ 0 & p \theta(x)\end{smallmatrix}\bigr)$ satisfies both the $1$-step ODE and the exact $2$-step semilinear cocycle ODE
+  \begin{equation}\label{eq:dwork-2step}
+  \frac{d}{dx}\bigl(\Phi_p(x)\Phi_p(x^p)\bigr) \;=\; A(x)\Phi_p(x)\Phi_p(x^p) - \Phi_p(x)\Phi_p(x^p)\bigl(p^2 x^{p^2-1} A(x^{p^2})\bigr)
+  \end{equation}
+  (certified $\bmod\,p^{10}$ for $p \in \{3,5,7\}$). At the $x = 0$ fiber $\Phi_p^{[a]}(0) = \Gamma_p(a-N)/\Gamma_p(a)$, the Boyarsky reflection dagger $(\Phi_p^{[a]}(0))^\dagger := (\Phi_p^{[1-a]}(0))^{-1}$ simplifies by Morita's reflection formula \cite{morita1975} to the pure-even Gram kernel (Lean~4: \lean{boyarsky_odd_vanishing}, \lean{boyarsky_weights_1_to_4}):
+  \begin{equation}\label{eq:boyarsky-gram}
+  \log \Gcal_{\mathrm{Boy}}^{[1/4]}(t) \;=\; \log\!\left(\frac{\Gamma_p(\frac{1}{4}-t)\Gamma_p(\frac{1}{4}+t)}{\Gamma_p(\frac{1}{4})^2}\right) \;=\; 8 G_p\, t^2 + 64\beta_p(4)\, t^4 + O(t^6),
+  \end{equation}
+  killing $t^1, t^3$ identically across $p \in \{3,5,7,11\}$ and catching the exact $5$-adic Kummer zero $v_5(64\beta_5(4)) = 1$ (from $5 \mid E_4 = 5$).
+  \item \emph{Bridge~4 ($K_{\mathrm{Pat}}$: Lattice $\Z^d \leftrightarrow$ Torus diffraction $\Tbb^d$):} $K_{\mathrm{Pat}}(\One_S) = P_S(z) := \sum_{v \in S} z^v$ intertwines lattice shifts $T_a$ with torus multiplication $M_{z^a}$ and $[v]^\dagger = [-v]$ with $P_S(z)^\dagger = P_S(z^{-1})$, so its Gram kernel $\Gcal_S(z) = P_S(z^{-1})P_S(z) = \sum_{u,v \in S} z^{v-u}$ is literally the Patterson autocorrelation kernel \cite{rosenblatt-seymour1982}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Direct differentiation gives $\Dcal_q(\frac{1+sY}{1-sY}) = (1-s^2 Y^2)\frac{2s}{(1-sY)^2} = 2s K_{\mathrm{Cay}}(Y)$, and substituting $u \oplus_q v$ factors numerator and denominator into $(1\pm su)(1\pm sv)$. In $\Cl(3,0)$, $\overline{1+\bh} = 1-\bh$ commutes with $1+\bh$, collapsing the Gram kernel to $\mathbf{1}$. (ii) By the chain rule, $\Dcal_{W_1}^{\mathrm{norm}}(Y) = 1 = \Dcal_{\exp}(u)$ and $\Dcal_{W_1}^{\mathrm{norm}}(X/Y) = \frac{X}{Y} = v = \Dcal_{\exp}(v)$; the Hopf axioms follow because $\Hcal_{\mathrm{FdB}}^\Z$ is commutative graded connected ($S_{\mathrm{FdB}}^2 = \id$). (iii) Applying the product and chain rules to $\Phi_p(x)\Phi_p(x^p)$ cancels the two middle $\Phi_p(x) p x^{p-1} A(x^p) \Phi_p(x^p)$ terms identically; Morita's reflection formula gives $\Gamma_p(\frac{3}{4}-t)/\Gamma_p(\frac{3}{4}) = \Gamma_p(\frac{1}{4})/\Gamma_p(\frac{1}{4}+t)$ for $|t|_p < 1$, proving \eqref{eq:boyarsky-gram}. (iv) Immediate by expansion.
+\end{proof}
+
+\subsection{\texorpdfstring{$S_3$}{S\_3} boost representation splitting and the curved \texorpdfstring{$s = -2$}{s = -2} Quantum Yang--Baxter \texorpdfstring{$R$}{R}-matrix}\label{subsec:qyb-s3}
+
+For a chain $(T_1,\dots,T_n)$ of kernels, form all $n!$ ordered compositions $K_\sigma := T_{\sigma(1)} \star \cdots \star T_{\sigma(n)}$ ($\sigma \in S_n$) and defect algebra $\Delta_{\sigma,\tau} := K_\sigma - K_\tau$. A sharp three-class taxonomy emerges: Class~I (commutative, $\Delta \equiv 0$, e.g.\ $1$D $F_q$ and Patterson torus products), Class~II (non-commuting Lorentz boosts with exact $S_3$ representation splitting), and Class~III (exact curved $s = -2$ spectral Quantum Yang--Baxter re-wiring).
+
+\begin{theorem}[Class~II: $\Cl(3,0)$ Lorentz boost non-commutativity and exact $S_3$ splitting; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:s3-boost}
+Let $B_j := B(\bu_j) = (1+\bh_j)/s_j \in \Spin^+(1,3) \subset \Cl(3,0)$ ($s_j := \sqrt{1 - \|\bh_j\|^2}$, $j = 1,2,3$) be any three Lorentz boost spinors with non-coplanar half-velocities ($\det[\bh_1,\bh_2,\bh_3] \neq 0$), and set $K_\sigma := B_{\sigma(1)} B_{\sigma(2)} B_{\sigma(3)}$ ($\sigma \in S_3$). Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Full $6$-way non-commutativity, \ep{NULL} for naive commutativity):} All $6$ products $\{K_\sigma : \sigma \in S_3\}$ are pairwise distinct with strictly nonzero Thomas-precession bivector defects in $\Cl_2(3,0)$ (certified $15/15$ nonzero on the Pythagorean triple $\bh_1 = (\frac{2}{5},\frac{2}{5},\frac{1}{5})$, $\bh_2 = (0,\frac{3}{5},0)$, $\bh_3 = (\frac{1}{3},0,\frac{2}{3})$; Lean~4: \lean{Cl30.pyth_boost_thomas_defect_nonzero}).
+  \item \emph{(Exact $S_3$ trivial- and sign-representation splitting):} Both the scalar trace $\langle K_\sigma\rangle_0$ and spinor Gram norm $\overline{K_\sigma} K_\sigma$ are $100\%$ $S_3$-invariant (trivial representation $\mathbf{1}$), whereas the grade-$3$ pseudoscalar transforms by the exact alternating sign representation $\sgn(\sigma)$ (Lean~4: \lean{Cl30.triple_selfRev_scalar_S3}, \lean{Cl30.triple_selfRev_pseudo_S3}, \lean{Cl30.triple_boost_gram_one}):
+  \begin{equation}\label{eq:s3-split}
+  \begin{aligned}
+  \langle K_\sigma\rangle_0 &\;=\; \frac{1 + \bh_1\cdot\bh_2 + \bh_2\cdot\bh_3 + \bh_3\cdot\bh_1}{s_1 s_2 s_3} \;=\; \frac{113}{32}, \qquad \overline{K_\sigma}K_\sigma \;=\; \mathbf{1}, \\
+  \langle K_\sigma\rangle_3 &\;=\; \sgn(\sigma)\,\frac{\det[\bh_1,\bh_2,\bh_3]}{s_1 s_2 s_3}\,I \;=\; \sgn(\sigma)\,\frac{9}{32}\,I.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In $\Cl(3,0)$, $\langle MN\rangle_0 = \langle NM\rangle_0$ gives $A_3$-invariance of the scalar part. Because every pure boost is self-reversed ($\widetilde{B_j} = B_j$), reversion sends $K_\sigma \mapsto \widetilde{K_\sigma} = B_{\sigma(3)} B_{\sigma(2)} B_{\sigma(1)} = K_{\sigma^{\mathrm{rev}}}$. Since reversion acts as $+1$ on grade $0$ and $-1$ on grade $3$, reversing the order fixes $\langle K_\sigma\rangle_0$ and negates $\langle K_\sigma\rangle_3$. As $A_3$ and reversal generate $S_3$, expanding $(1+\bh_1)(1+\bh_2)(1+\bh_3)$ gives \eqref{eq:s3-split}, while $\overline{B_j}B_j = 1$ gives $\overline{K_\sigma}K_\sigma = 1$.
+\end{proof}
+
+Non-commuting kernels restore exact $S_3$ braid symmetry when spectral parameters re-wire through our curved $s = -2$ formal group law $u \oplus_q v = \frac{u+v}{1 - quv}$.
+
+\begin{theorem}[Class~III: Exact curved $s = -2$ spectral Quantum Yang--Baxter $R$-matrix for all $N \ge 2$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:curved-qybe}
+Fix any integer $N \ge 2$, curvature $q = -s^2$, and coupling $\eta$. On $V = \Q(s)^N$ with matrix units $E_{ij}$ and swap operator $P_{\mathrm{swap}}$, define $R_q(u;\eta) \in \End(V \otimes V)$ and $\check{R}_q(u;\eta) := P_{\mathrm{swap}} R_q(u;\eta)$ by
+\begin{multline}\label{eq:Rq-def}
+R_q(u;\eta) \;:=\; \bigl((1-q\eta^2)u + 2\eta\bigr)\sum_{i=1}^N E_{ii}\otimes E_{ii} \;+\; (1+q\eta^2)u\sum_{i\neq j} E_{ii}\otimes E_{jj} \\
++\; 2\eta\left((1+su)\sum_{i<j} + (1-su)\sum_{i>j}\right) E_{ij}\otimes E_{ji}.
+\end{multline}
+Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Exact curved $s = -2$ spectral YBE and braid law):} With $u \oplus_q v := \frac{u+v}{1 - quv}$, identically in $\End(V^{\otimes 3})$ (Lean~4: \lean{rMat_ybe_curved}, \lean{rCheck_braid_curved}):
+  \begin{align}
+  R_{12}^{(q)}(u)\, R_{13}^{(q)}(u \oplus_q v)\, R_{23}^{(q)}(v) &\;=\; R_{23}^{(q)}(v)\, R_{13}^{(q)}(u \oplus_q v)\, R_{12}^{(q)}(u), \label{eq:ybe-curved}\\
+  \check{R}_1^{(q)}(u)\, \check{R}_2^{(q)}(u \oplus_q v)\, \check{R}_1^{(q)}(v) &\;=\; \check{R}_2^{(q)}(v)\, \check{R}_1^{(q)}(u \oplus_q v)\, \check{R}_2^{(q)}(u). \label{eq:braid-curved}
+  \end{align}
+  \item \emph{(Exact dagger-unitarity and scalar Gram collapse):} Under $\check{R}_q(u;\eta)^\dagger := \check{R}_q(-u;\eta)$ (Lean~4: \lean{rCheck_unitarity}),
+  \begin{equation}\label{eq:rcheck-unitary}
+  \check{R}_q(u;\eta)^\dagger\,\check{R}_q(u;\eta) \;=\; \check{R}_q(-u;\eta)\,\check{R}_q(u;\eta) \;=\; \bigl(4\eta^2 - (1-q\eta^2)^2 u^2\bigr)\, I_{N^2}.
+  \end{equation}
+  \item \emph{(Flat Yang limit and rational hyperbolic Doppler specialization):} At $q = 0$ ($s = 0$), $R_0(u;\eta) = u I_{N^2} + 2\eta P_{\mathrm{swap}}$ recovers Yang's rational $R$-matrix \cite{yang1967} (\lean{rMat_flat_yang}). At $q = -1$ ($s = 1$, hyperbolic relativity), $R_{-1}(u;\eta) \in M_{N^2}(\Q(u,\eta))$ is completely rational over $\Q$ with Einstein collinear addition $u \oplus_{-1} v = \frac{u+v}{1+uv}$ and exact Doppler factors $c_\pm(u) = 2\eta(1\pm u)$ (\lean{rMat_hyperbolic_doppler}, \lean{rMat_ybe_hyperbolic_rat}). At $u = 0$, $R_q(0;\eta) = 2\eta P_{\mathrm{swap}}$ and $\check{R}_q(0;\eta) = 2\eta I_{N^2}$.
+  \item \emph{(Sharp flat-parameter breakdown, \ep{NULL}):} Replacing $u \oplus_{-1} v$ by flat $u + v$ in $R_{-1}(u;\eta)$ strictly violates \eqref{eq:ybe-curved}--\eqref{eq:braid-curved} (certified exact on $N = 2$ and $N = 3$ [$27\times 27$]; Lean~4: \lean{rMat_ybe_flat_addition_null}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Jimbo's multiplicative $U_\tau(\widehat{\mathfrak{sl}}_N)$ $R$-matrix \cite{jimbo1986},
+\begin{multline*}
+R^{\mathrm{Jimbo}}(w;\tau) \;=\; (\tau w - \tau^{-1})\sum_i E_{ii}\otimes E_{ii} + (w-1)\sum_{i\neq j} E_{ii}\otimes E_{jj} \\
++ (\tau-\tau^{-1})\left(w\sum_{i<j} + \sum_{i>j}\right)E_{ij}\otimes E_{ji},
+\end{multline*}
+obeys $R_{12}^{\mathrm{Jimbo}}(w_1) R_{13}^{\mathrm{Jimbo}}(w_1 w_2) R_{23}^{\mathrm{Jimbo}}(w_2) = R_{23}^{\mathrm{Jimbo}}(w_2) R_{13}^{\mathrm{Jimbo}}(w_1 w_2) R_{12}^{\mathrm{Jimbo}}(w_1)$. Substituting the Cayley bridge $w = K_{\mathrm{Cay}}(u) = \frac{1+su}{1-su}$ and $\tau = K_{\mathrm{Cay}}(\eta) = \frac{1+s\eta}{1-s\eta}$ ($s^2 = -q$) and multiplying by $\frac{(1-su)(1+q\eta^2)}{2s}$ yields
+\begin{align*}
+\frac{(1-su)(1+q\eta^2)}{2s}(\tau w - \tau^{-1}) &\;=\; (1-q\eta^2)u + 2\eta, \\
+\frac{(1-su)(1+q\eta^2)}{2s}(w-1) &\;=\; (1+q\eta^2)u,
+\end{align*}
+and off-diagonal weights $2\eta(1\pm su)$, recovering \eqref{eq:Rq-def}. Since $K_{\mathrm{Cay}}(u\oplus_q v) = K_{\mathrm{Cay}}(u)K_{\mathrm{Cay}}(v)$ by Theorem~\ref{thm:four-bridges}(i), the scalar factors cancel identically from both sides of the Yang--Baxter equation, proving \eqref{eq:ybe-curved}--\eqref{eq:braid-curved} for all $N \ge 2$. For \eqref{eq:rcheck-unitary}, on $|ii\rangle$ we get $a(-u)a(u) = 4\eta^2 - (1-q\eta^2)^2 u^2$; on each $2$D swap subspace $\operatorname{span}\{|ij\rangle, |ji\rangle\}$ ($i < j$), $\check{R}_q(u)$ acts as $\bigl(\begin{smallmatrix} 2\eta(1-su) & (1+q\eta^2)u \\ (1+q\eta^2)u & 2\eta(1+su)\end{smallmatrix}\bigr)$, whose product with $\check{R}_q(-u)$ has zero off-diagonals and diagonal $4\eta^2(1+qu^2) - (1+q\eta^2)^2 u^2 = 4\eta^2 - (1-q\eta^2)^2 u^2$.
+\end{proof}
+
+\subsection{Indefinite \texorpdfstring{$\Cl(1,3)$}{Cl(1,3)} lightcone collapse and quaternionic \texorpdfstring{$Y\tanh Y = Z$}{Y tanh Y = Z} spectral identities}\label{subsec:lightcone-quat}
+
+\begin{theorem}[Positive-definite Gram rigidity vs.\ $\Cl(1,3)$ lightcone collapse and quaternionic $Y\tanh Y = Z$ identities; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:lightcone-quat}
+Across definite, Lorentzian, and quaternionic Clifford algebras:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Positive-definite rigidity):} For any linear map $K : H_X \to H_Y$ between positive-definite inner-product spaces, $\ker(K^\dagger K) = \ker(K)$, $\rank(K^\dagger K) = \rank(K)$, and $\Gcal_{UK} = \Gcal_K$ for every isometry $U^\dagger U = I$ (Lean~4: \lean{DaggerAlg.real_gram_ker_iff}, \lean{DaggerAlg.complex_gram_ker_iff}).
+  \item \emph{(Indefinite $\Cl(1,3)$ lightcone collapse, \ep{NULL}):} In Lorentz signature $\Cl(1,3)$ ($e_0^2 = +1$, $e_1^2 = e_2^2 = e_3^2 = -1$) with spacetime reversion dagger $L_X^\dagger := L_{\widetilde{X}}$, positive-definite rigidity fails catastrophically on the lightcone: both the lightlike vector $k := e_0 + e_1$ ($k^2 = 0$) and the null electromagnetic bivector $F := e_1(e_0 + e_2)$ ($F^2 = 0$) satisfy $\rank(L_X) = 8$ ($\dim\ker L_X = 8$), yet $L_X^\dagger L_X = L_{\widetilde{X} X} = 0$, collapsing $\rank(L_X^\dagger L_X) = 0$ ($\dim\ker$ jumps $8 \to 16$; Lean~4: \lean{Cl13.lightVec_collapse}, \lean{Cl13.nullEM_collapse}). By contrast, any timelike boost spinor $B = \frac{5}{4} + \frac{3}{4}e_1 e_0 \in \Spin^+(1,3)$ obeys $\widetilde{B}B = \mathbf{1}$ with $\rank(L_B) = \rank(L_B^\dagger L_B) = 16$ (\lean{Cl13.timelike_boost_gram_rigidity}).
+  \item \emph{(Quaternionic $\Cl(0,2) = \Hbb$ slice-regular $Y\tanh Y = Z$ spectral identities):} For every unit pure imaginary quaternion $v \in \Hbb$ ($v^2 = -1$) and slice element $Y = y_0 + r v$ ($y_0, r \in \R$), the intrinsic slice-regular hyperbolic tangent obeys the exact Cayley--Robin spectral identities (Lean~4: \lean{Cl02.slice_mul_tanh}, \lean{Cl02.pure_imag_robin_reduction}, \lean{Cl02.slice_cayley_uniformizer}):
+  \begin{equation}\label{eq:quat-tanh}
+  \begin{aligned}
+  Y\tanh Y &\;=\; \frac{(y_0\sinh 2y_0 - r\sin 2r) + v(r\sinh 2y_0 + y_0\sin 2r)}{\cosh 2y_0 + \cos 2r}, \\
+  (r v)\tanh(r v) &\;=\; -r\tan r,
+  \end{aligned}
+  \end{equation}
+  and the slice Cayley transform $(Y - Z) e^{2Y} = -(Y + Z)$ holds whenever $Y\tanh Y = Z$ on the complex slice $\R + \R v \cong \C$, unifying real hyperbolic ($r = 0$) and purely imaginary Robin ($y_0 = 0$) spectra inside $\Cl(0,2)$. Furthermore, for any null wave $Y = y_0 + B$ with $B^2 = 0$, $Y\tanh Y = y_0\tanh y_0 + B(\tanh y_0 + y_0\sech^2 y_0)$ linearizes identically in $B$ (\lean{null_wave_cayley_uniformizer}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $K^\dagger K x = 0 \implies \|Kx\|_Y^2 = \langle x, K^\dagger K x\rangle_X = 0 \implies Kx = 0$. (ii) Direct computation in $\Cl(1,3)$ gives $\widetilde{k}k = k^2 = 0$ and $\widetilde{F}F = -F^2 = 0$, while $k(e_0-e_1) = 2(1-e_0 e_1)$ spans an $8$-dimensional left ideal (certified by $16\times 16$ exact rational RREF). (iii) Because $\R + \R v \cong \C$ is a commutative subfield of $\Hbb$ via $v \leftrightarrow i$, $\tanh(y_0 + rv) = \frac{\sinh 2y_0 + v\sin 2r}{\cosh 2y_0 + \cos 2r}$, and multiplying by $y_0 + rv$ gives \eqref{eq:quat-tanh}; at $y_0 = 0$, $(rv)(v\tan r) = -r\tan r$; for $B^2 = 0$, Taylor truncation at first order in $B$ is exact.
+\end{proof}
+
+\subsection{Unified four-space obstruction anatomy and the Common-Kernel Extractor}\label{subsec:common-extractor}
+
+\begin{theorem}[Unified four-space obstructions and Common-Kernel Extractor; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NUMERICAL} + \ep{NULL}]\label{thm:common-extractor}
+The four spaces of Theorem~\ref{thm:four-bridges} exhibit the following obstruction anatomy and invariant partition:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Motivic $\log_p(i) = 0$):} Since $i^4 = 1$, $\log_p(i) = 0$ for every odd prime $p$ (Lean~4: \lean{log_fourth_root_vanishes}, \lean{motivic_coaction_collapse_all_weights}), placing $\pi^2, \pi^3$ into $\ker(\rho_p)$ and collapsing Coleman's $p$-adic polylogarithm coaction \cite{coleman1982} so that $\Li_{2,p}(i)$ ($i G_p$) and $\Li_{3,p}(i)$ become primitive.
+  \item \emph{(Fricke fold projection $P_+ = \frac{1+\sigma_E}{2}$ on $X_0(8) \to X_0^+(4)$, \ep{NULL}):} Under $\sigma_E(f)(t) := f(\frac{1}{4}-t)$, Zagier~E's Sturm--Liouville operator $L_E^{\mathrm{SL}} = \partial_t(t(1-4t)(1-8t)\partial_t) + (32t - 4)$ strictly anti-intertwines $\sigma_E$: $\sigma_E L_E^{\mathrm{SL}} = -L_E^{\mathrm{SL}}\sigma_E$ (Lean~4: \lean{fricke_anti_intertwine_plus}, \lean{fricke_catalan_forcing_split}). Hence for $L_E^{\mathrm{SL}}(R_E) = -1$, $R_E^+ := P_+ R_E$ is homogeneous and satisfies $2 R_E^+(t) = \frac{\pi}{4}K(|1-8t|)$ ($140$-dps error $2.8 \times 10^{-52}$; midpoint $R_E(\frac{1}{8}) = \frac{\pi^2}{16}$, error $9.1 \times 10^{-76}$), while $100\%$ of Catalan's inhomogeneous forcing $R_E^-$ lies inside $\ker(P_+) = \operatorname{im}(P_-)$.
+  \item \emph{(Patterson nonlinear Gram fiber pierced by $M_3$, \ep{NULL}):} For any Minkowski-sum pair $S_1 = U + V$ vs.\ $S_2 = U - V$ in $\Z^d$, $\Gcal_{S_1} = \Gcal_{S_2}$ and $M_2(S_1) = M_2(S_2)$ identically, while the $3$rd central moment tensor splits as $M_3(S_1) - M_3(S_2) = 2 M_3(V)$ and $\|M_3(S_1)\|_G^2 - \|M_3(S_2)\|_G^2 = 4\langle M_3(U), M_3(V)\rangle_G$ (Lean~4: \lean{patterson_minkowski_m3_diff}, \lean{patterson_scale3_ratio}). Certified across $1$D norm-$7$ Eisenstein twins ($|\kappa_3| = 42 \neq 30$), $2$D hexagonal $A_2$ twins ($|S|=9$, ratio $196/169$), and $3$D $O(3)$-non-congruent twins ($|S|=16$, ratio $196/169$).
+  \item \emph{(Common-Kernel Extractor):} Across our four spaces, four observables are \emph{universal cross-space invariants}---(U1)~$\PGL_2$ Schwarzian curvature $\{K_M \circ \varphi_q, t\} = 2q$ (\lean{schwarzian_mobius_invariance}); (U2)~Fa\`a di Bruno antipode $\Zloc{p}$-integrality (\lean{fdbInv_mem_subring_iff}); (U3)~Kummer-orbit Cartier delay $r_*(d,p)$ under strict $\Zloc{p}$-isomorphisms (\lean{kummerDelay_spec}); and (U4)~Clifford lattice $2$-adic parity $[\Cl_\Z(p,q),\Cl_\Z(p,q)] \subseteq 2\Cl_\Z(p,q)$ (\lean{Cl30.comm_two_dvd}, contrasting with $M_2(\Z)$ in \lean{mat2_comm_not_two_dvd})---while four are \emph{geometry-locked defects}---(D1)~$\pi^2/\log(i)$, (D2)~Thomas bivector $\bh_u\wedge\bh_v$, (D3)~$M_3$ tensor, and (D4)~Fricke $-1$ / lightcone null defects.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Master Dagger-Kernel Atlas unifying bridges, Gram kernels, invariants, and \ep{NULL} defects.}
+\label{tab:dagger-atlas}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}p{1.35cm}p{2.25cm}p{2.50cm}p{2.55cm}p{2.85cm}@{}}
+\toprule
+Bridge & Spaces Linked & Gram $\Gcal = K^\dagger \star K$ & Universal Invariants & Geometry-Locked / \ep{NULL} \\
+\midrule
+$K_{\mathrm{Cay}}$ & $\Dcal_q$, $\Cl(1,3)$ $\leftrightarrow$ $\Dcal_{\exp}^{(2s)}$ & $\overline{K_{\mathrm{Cay}}}K_{\mathrm{Cay}} = \mathbf{1}$; $C_i^\dagger C_i = 2I_2$ & Schwarzian $2q$; $\langle K_\sigma\rangle_0$; $\Cl_\Z$ parity & $\bh_u\wedge\bh_v$; lightcone $F^2=0$ ($\rank 8\to 0$) \\
+$K_{W_1}$ & $W_1 \leftrightarrow \Dcal_{\exp}$, $\Hcal_{\mathrm{FdB}}^\Z$ & $\chi^\dagger \star \chi = \eta\circ\varepsilon$ & FdB $\Zloc{p}$-integrality; $O(n\ln n)$ height & Raw $W_1$ $(m!)^2$ denominator blowup \\
+$K_{\mathrm{Dw}}$ & $\varphi^*\nabla \leftrightarrow \Rcal_p$, Boyarsky & $e^{8G_p t^2 + 64\beta_p(4) t^4 + \cdots}$ & $8G_p, 64\beta_p(4)$ ($v_5=1$); Cartier $r_*(d,p)$ & Odd weights \& $\log_p(i)=0$ ($\pi^2,\pi^3$) \\
+$K_{\mathrm{Pat}}$ & $\Z^d \leftrightarrow \Tbb^d$ & $P_S(z^{-1})P_S(z)$ & $S-S$, $M_2$, $\dim_H(\partial F')$ & $M_3$ fiber ($42\neq 30$; $196/169$) \\
+$\check{R}_q(u;\eta)$ & $V^{\otimes 3}$ ($N \ge 2$) & $(4\eta^2-(1-q\eta^2)^2 u^2)I$ & Curved $u\oplus_q v$ YBE \& braid & Flat $u+v$ breaks YBE \\
+$P_+$ & $X_0(8) \to X_0^+(4)$ & $P_+^\dagger P_+ = P_+$ & $R_E^+ = \frac{\pi}{8}K(|1-8t|)$ & Catalan $R_E^- \in \ker(P_+)$ \\
+\bottomrule
+\end{tabular}
+\end{table}

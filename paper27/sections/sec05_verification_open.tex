@@ -1,0 +1,98 @@
+% ==============================================================================
+% Section 5: Verification Ledger, Lean 4 Formalization, [NULL] Catalog, & Open
+% ==============================================================================
+
+\section{Computational Certification, Lean~4 Formalization Ledger, \texorpdfstring{\ep{NULL}}{[NULL]} Catalog, and Open Problems}\label{sec:verification}
+
+This concluding section records the deterministic computational verification ledger ($75/75$ checks passed), the machine-checked Lean~4 formalization ledger ($637$ theorems across four companion modules with zero \code{sorry} and zero custom axioms), the consolidated \ep{NULL} obstruction catalog, and six crisp open problems isolated by our results.
+
+\subsection{Computational certification ledger (\texorpdfstring{$75/75$}{75/75} checks passed)}\label{subsec:comp-ledger}
+
+Every computer-assisted and numerical audit reported in Sections~\ref{sec:uniformizer}--\ref{sec:general-solver} is reproduced deterministically by five standalone Python verification suites ($75/75$ PASS, $0$ FAIL):
+\begin{enumerate}[label=(\arabic*),leftmargin=2.0em]
+  \item \emph{Holonomic uniformizer $W_1$, $W_{1,5}$, $W_2$, $F_{\mathrm{SD}}$, and $\Dcal$-foliations ($18/18$ PASS, $0.43\,\mathrm{s}$):} certifies Hermite $[n/n]$ Wronskians ($n = 0,\dots,12$), $(k+1)$-function determinants and clearing multipliers, explicit effective constants $C \in [19.55, 19.77]$ ($\forall q \ge 10^4$) and $k=1$ breakdown ($10^{+47.93}$ vs.\ $10^{-6.71}$), $5$-adic $W_{1,5}(5), W_{1,5}(25)$ $\bmod\,5^{120}$ ($v_5 = 17, 22, 29$), $W_2(1+u)$ Pad\'e wall ($c_{W_2}(11) = 0.7664$) and $W_2(e) = 1/\Omega$, $F_{\mathrm{SD}}(z)$ cubic Pad\'e explosion ($\log_{10} H_{12} = 1064.32$) and Borel $\Omega(N^2)$ denominators, Ax K\"ahler rank ($k=1,2,3$), exact $L_m(\Dcal_{\pm 1}) = (m!)_{\mathrm{odd}}$ ($m = 1,\dots,14$), and the Philippon--Roy Arakelov compression budget.
+  \item \emph{Generalized algebraic-exponential, curved $s=-2$, Triangular-Hermite $C_\infty = 2$, and $L_m(\Dcal_P)$ ($16/16$ PASS, $4.76\,\mathrm{s}$):} certifies $C_\infty = 4 d_R$ across $6$ equations, degree-$2$ resultant bound $C_2 = 67.31$ against $5$ exact integer LLL quadratics, direct $T_1^2/U_1^2$ Pad\'e wall ($c_{\tanh}(10) = 1.0756$), real and $\Z[i]$ curved measures (Laplace limit $44.29$, Robin $y_1: 30.00$, $y_2: 143.66$), $\Q_5$ and $\Q_2$ twins ($\bmod\,5^{120}$ and $\bmod\,2^{160}$, $y\tanh_2 y \equiv 20 \pmod{32}$, $v_2 = 27, 33$), Triangular-Hermite $m_\ell = \ell$ ($C_{\mathrm{asymp}} = 2.0798 \to 2$), parametric minima ($2$ and $4$) and $2$D LCM wall, and $L_m(\Dcal_P)$ across $q \in \{-3,\dots,5\}$ and $9$ higher-degree foliations (including $1+Y+Y^2$ and $1+3Y^8$ breaking at $m=9$).
+  \item \emph{Dagger algebraic kernels, curved $s=-2$ QYBE, Clifford splitting, and Common-Kernel Extractor ($9/9$ PASS, $4.15\,\mathrm{s}$):} certifies $K_{\mathrm{Cay}}$, $K_{W_1}$ (Fa\`a di Bruno order~$9$), $K_{\mathrm{Dw}}$ ($2$-step $\Phi_p(x)\Phi_p(x^p)$ $\bmod\,p^{10}$ and Boyarsky $8G_p t^2 + 64\beta_p(4) t^4$ $\bmod\,p^{12}$), $K_{\mathrm{Pat}}$, $S_3$ boost splitting ($15/15$ nonzero Thomas bivectors, trace $\frac{113}{32}$, pseudoscalar $\sgn(\sigma)\frac{9}{32}I$), exact rational curved QYBE on $N=2$ and $N=3$ ($27\times 27$) plus flat-addition \ep{NULL}, $\Cl(1,3)$ lightcone collapse ($\rank 8\to 0$), $\log_p(i)=0$ $\bmod\,p^{25}$, Fricke anti-intertwiner ($140$-dps error $2.8\times 10^{-52}$), Patterson $M_3$ across $1$D/$2$D/$3$D ($196/169$), and U1--U4 invariants.
+  \item \emph{Edge-kernel normal form and $\Scal_{\mathrm{Ethan}}$ global uniqueness ($17/17$ PASS, $7.59\,\mathrm{s}$):} certifies exact \code{SymPy} $F = C\be$, $J_F = C D_E$, $\Delta_r$, $\Tcal_3$, and Schur identity, $115$-dps root and Kantorovich certificate ($h_K = 6.75\times 10^{-114}$), gap-free $1{,}173$-box \code{mpmath.iv} global uniqueness proof, $G_1=0$ fold and two $115$-dps complex pairs, $5/5$ linear-to-Ethan continuations, pure-rank fold $r_c = 1.180833\dots$ and $\Z/2\Z$ monodromy, $12$-point collision island $\Sigma$, exact Pfaffian chains ($\ell=7, 5$), and $20$-root oscillatory witness $t^{\sin t} - 1 = 0$.
+  \item \emph{General \code{EdgeKernelSystemCompiler}, \code{Rank-Geo} benchmark, $S_3$ monodromy, failure witnesses, and $\Q_5$/$\Hbb$ lifts ($15/15$ PASS, $25.11\,\mathrm{s}$):} certifies all three rank kernels, un-hardcoded compilation of \code{S1}--\code{S6}, fair $\le 250$-eval benchmarks and $70$--$105$-dps Kantorovich certificates, $S_3$ + $3$-cycle monodromy harvesting all $4/4$ real roots on \code{S3}, Euler pitchfork law ($1.57\times 10^{-7}$), all three \ep{NULL} failure witnesses, exact $0 \bmod 5^{80}$ Hensel lift, and $80$-dps quaternionic solution.
+\end{enumerate}
+
+\subsection{Lean~4 formalization ledger (\texorpdfstring{$637$}{637} machine-checked theorems)}\label{subsec:lean-ledger}
+
+All purely algebraic, combinatorial, $p$-adic valuation, Clifford, Yang--Baxter, and homotopy-structural theorems in this paper have been machine-checked in Lean~4 / Mathlib across four companion modules compiled cleanly via \code{lake build} with \textbf{zero \code{sorry}}, \textbf{zero custom axioms}, \textbf{zero warnings}, and \textbf{zero \code{native\_decide}} (Table~\ref{tab:lean-ledger}). Every Lean identifier cited in this manuscript has been verified directly against the compiled module source.
+
+\begin{table}[ht]
+\centering
+\caption{Lean~4 / Mathlib formalization ledger across four compiled modules ($637$ theorems, $11{,}334$ lines, $0$ \code{sorry}, $0$ custom axioms).}
+\label{tab:lean-ledger}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}p{2.60cm}rrp{7.20cm}@{}}
+\toprule
+Module (\code{Hyperops.*}) & Lines & Thms & Verified Headline Theorem Identifiers \\
+\midrule
+{\scriptsize\ttfamily Paper43DworkRobba\allowbreak W1Uniformizer\allowbreak Foliation5D} & $2{,}059$ & $144$ & \lean{hermite_wronskian_leading_factor}, \lean{hermite_det_eq_monomial}, \lean{archimedean_am_hm_ge_four}, \lean{padic_powerLift_opt_ge}, \lean{padic_W15_five_threshold}, \lean{W2_exp_transfer_identity}, \lean{sophomore_dream_borel_prime_val}, \lean{kahler_pullback_W1_uniformizer}, \lean{two_adic_tangent_val_ge_factorial}, \lean{arakelov_compression_balanced_iff} \\
+{\scriptsize\ttfamily Paper44Uniformizer\allowbreak FoliationCartier\allowbreak Delay5D} & $2{,}408$ & $157$ & \lean{am_gm_four_dR_ge}, \lean{four_dR_gt_unweighted_sq}, \lean{pq_cancellation_identity}, \lean{triPermDeg_le}, \lean{triangular_profile_constant_ge_two}, \lean{unequal_no_cancel_constant_ge_four}, \lean{cayley_hyperbolic_iff}, \lean{cayley_trig_iff}, \lean{gaussian_int_norm_ge_one}, \lean{two_adic_tanh_mod32_odd_int}, \lean{two_adic_double_angle_rescue}, \lean{quad_two_freeness_criterion}, \lean{cyclotomic_three_freeness}, \lean{edge_case_1_plus_3Y8_breaks_at_9}, \lean{kummerDelay_spec} \\
+{\scriptsize\ttfamily Paper47Clifford\allowbreak TensorShuffle\allowbreak Hopf5D} & $3{,}855$ & $171$ & \lean{Cl02.slice_mul_tanh}, \lean{Cl02.pure_imag_robin_reduction}, \lean{Cl02.slice_cayley_uniformizer}, \lean{null_wave_cayley_uniformizer}, \lean{Cl30.polar_factorization}, \lean{Cl30.comm_two_dvd}, \lean{mat2_comm_not_two_dvd}, \lean{log_fourth_root_vanishes}, \lean{boyarsky_odd_vanishing}, \lean{fdbInv_comp_self}, \lean{fdbInv_mem_subring_iff}, \lean{fdbInv_flagship_lambert} \\
+{\scriptsize\ttfamily Paper48Dagger\allowbreak KernelsRank\allowbreak Homotopy5D} & $3{,}012$ & $165$ & \lean{DaggerAlg.gram_self_adjoint}, \lean{fricke_anti_intertwine_plus}, \lean{rMat_ybe_curved}, \lean{rCheck_braid_curved}, \lean{rMat_hyperbolic_doppler}, \lean{rCheck_unitarity}, \lean{rMat_ybe_flat_addition_null}, \lean{Cl30.triple_selfRev_scalar_S3}, \lean{Cl30.triple_selfRev_pseudo_S3}, \lean{Cl13.lightVec_collapse}, \lean{Cl13.nullEM_collapse}, \lean{patterson_scale3_ratio}, \lean{twoLayer_perm_invariant}, \lean{lagrangeRankPoly_antisym_defect}, \lean{hPolyR_nonpos_witness_neg}, \lean{hGeoR_convex_weights}, \lean{det_schur_3x3_neg_one}, \lean{rank2_jacobian_factorization}, \lean{pitchfork_leading_ratio}, \lean{ethan_no_root_z_le_one}, \lean{padic5_jacobian_det_mod5}, \lean{null33a_no_finite_root_at_r2}, \lean{null33b_h1_vanishes_at_r0}, \lean{null33c_sheets_disjoint} \\
+\midrule
+\textbf{Total} & $\mathbf{11{,}334}$ & $\mathbf{637}$ & \textbf{$0$ \code{sorry}, $0$ custom axioms, $0$ warnings, $0$ \code{native\_decide}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Consolidated \texorpdfstring{\ep{NULL}}{[NULL]} obstruction catalog}\label{subsec:null-catalog}
+
+Table~\ref{tab:null-catalog} collects all twelve proved impossibility, wall, and breakdown theorems established across Sections~\ref{sec:uniformizer}--\ref{sec:general-solver}.
+
+\begin{table}[ht]
+\centering
+\caption{Consolidated catalog of proved \ep{NULL} obstructions.}
+\label{tab:null-catalog}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}clp{8.65cm}@{}}
+\toprule
+\# & Location & Sharp \ep{NULL} Obstruction \\
+\midrule
+1 & Prop.~\ref{prop:k1-trap}(iii) & $k=1$ varying-argument breakdown: $q^{n+1}|R_n(p/q)| \asymp q(et^2 q/4n)^n$ explodes ($10^{+47.93}$ at $q=10^6, n=10$), blocking $(\ln q)^2/\ln\ln q$ without $(k+1)$-function lifting. \\
+2 & Thm.~\ref{thm:parametric-obstruction}(i)--(ii) & Parametric Hermite ceiling: no polynomial-in-$t$ profile beats $(\ln q)^2/\ln\ln q$ (global infima $C_\infty = 2$ with cancellation, $4 d_R$ without); $2$D simultaneous LCM $\ln L_{2\mathrm{d}}/(K\ln q) \to 2 > 1$ swamps $q^{-K}$. \\
+3 & Thm.~\ref{thm:alg-exp-4dR}(ii), \ref{subsec:curved-cayley} & Direct $[n/n]$ Pad\'e non-holonomic $c n^2\ln n$ height walls on $W_2(1+u)$ ($c_{W_2}=0.7664$) and $T_1^2/U_1^2$ ($c_{\tanh}=1.0756$). \\
+4 & Thm.~\ref{thm:sd-arakelov-walls}(i) & Sophomore's Dream $F_{\mathrm{SD}}(z)$ cubic $1.42 n^3$ Pad\'e explosion ($\log_{10} H_{12} = 1064.32$) and unconditional non-existence of any algebraic, entire, meromorphic, or $G$-function holonomic uniformizer. \\
+5 & Thm.~\ref{thm:sd-arakelov-walls}(ii) & Arakelov-vs.-K\"ahler ambient B\'ezout wall: $(2n-1)$ vs.\ $n$ ($1.50\times$ at $n=2$, $1.67\times$ at $n=3$) prevents K\"ahler exterior rank from descending unconditionally to $\Z$. \\
+6 & Thm.~\ref{thm:curved-qybe}(iv) & Flat-parameter QYBE breakdown: replacing curved $u\oplus_{-1} v = \frac{u+v}{1+uv}$ by flat $u+v$ inside $R_{-1}(u;\eta)$ strictly violates the Yang--Baxter equation. \\
+7 & Thm.~\ref{thm:lightcone-quat}(ii) & Indefinite $\Cl(1,3)$ lightcone Gram collapse: both lightlike $k = e_0+e_1$ and null EM $F = e_1(e_0+e_2)$ collapse $\rank(L_X) = 8 \to \rank(L_X^\dagger L_X) = 0$ ($\dim\ker: 8 \to 16$). \\
+8 & Thm.~\ref{thm:common-extractor}(ii)--(iii) & Fricke $-1$ non-descent of Catalan forcing $R_E^- \in \ker(P_+)$ on $X_0(8)\to X_0^+(4)$, and Patterson quadratic fiber blindness to $M_3$ ($42\neq 30$ in $1$D; $196/169$ in $2$D $A_2$ and $3$D $O(3)$). \\
+9 & Thm.~\ref{thm:pfaffian-richardson}(ii) & Richardson undecidability boundary: removing quintic dominance admits infinitely many isolated roots $t_k = k\pi$ for $t^{\sin t} - 1 = 0$. \\
+10 & Thm.~\ref{thm:rank2-bifurcation}(i) & Exact rank-$2$ commutativity degeneracy: $\det J_F \equiv 0$ identically on $r \in \{1,2\}$ for edge-symmetric systems (\code{S5} scores $0/6$ on all real rank homotopies). \\
+11 & Thm.~\ref{thm:three-null-failures}(i)--(ii) & Finite-rank escape to $\infty$ at $r_\infty = 2$ via $2[r]2 = 4$, and real logarithmic branch-cut collision $x(r_0) = 0$ at $r_0 = \frac{5}{2} - \frac{\sqrt{3}}{6}$ (rescued by complex detour). \\
+12 & Thm.~\ref{thm:three-null-failures}(iii) & Globally disconnected Riemann-surface component $\Ccal_1 \cap \Ccal_2 = \emptyset$ over all of $\C^2 \times \C$, proving continuous rank-homotopy is not globally B\'ezout-complete even with arbitrary complex monodromy. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Six sharp open problems}\label{subsec:open-problems}
+
+\begin{openproblem}[Finite irrationality exponent for $\Omega = W_1(1)$ and irrationality of $G, \gamma, I_{\mathrm{SD}}$; \ep{OPEN}]\label{op:finite-mu}
+Theorem~\ref{thm:parametric-obstruction}(i) proves that $C_\infty = 2$ in $\exp(-(2+\varepsilon)(\ln q)^2/\ln\ln q)$ is the exact global limit of all polynomial-in-$t$ Hermite profiles for $W_1(a/b)$. Can non-Hermite Diophantine methods (such as Siegel--Shidlovskii Pad\'e systems with auxiliary parameters or foliation-adapted Arakelov multiplicity estimates beating $\gamma/\beta_{\mathrm{B\acute{e}z}} < \frac{n}{2n-1}$) establish a finite irrationality exponent $\mu_{\mathrm{eff}}(\Omega) < \infty$, or resolve irrationality of $W_1(\ln 2)$, Catalan's constant $G$, Euler's $\gamma$, or Sophomore's Dream $I_{\mathrm{SD}}$?
+\end{openproblem}
+
+\begin{openproblem}[$p$-Adic integrality and Cartier delay for curved QYBE transfer matrices; \ep{OPEN}]\label{op:qybe-padic}
+Theorem~\ref{thm:foliation-denom} classifies $p$-adic operator-power denominators for scalar polynomial foliations $\Dcal_P$, and Theorem~\ref{thm:common-extractor}(iv) isolates universal Kummer-orbit Cartier delay $r_*(d,p)$ and Clifford $2$-adic parity. Do the commuting quantum transfer matrices $t_q(u;\eta) = \tr_0(R_{01}^{(q)}(u)\cdots R_{0L}^{(q)}(u))$ constructed from our rational curved $s = -2$ $R$-matrix \eqref{eq:Rq-def} inherit a non-commutative $2$-adic or Cartier-delay integrality law?
+\end{openproblem}
+
+\begin{openproblem}[Multidimensional single-radius radial Patterson unfolding ($d \ge 2$); \ep{OPEN}]\label{op:patterson-multi}
+Theorem~\ref{thm:common-extractor}(iii) exhibits explicit $2$D $A_2$ and $3$D $O(3)$-non-congruent Patterson twins separated by $M_3$ with exact ratio $196/169$. Determine whether evaluating $|P_S(q_1 e^{i\theta_1},\dots,q_d e^{i\theta_d})|^2$ on a single off-unit polydisk ($q_j \neq 1$) uniquely recovers arbitrary finite subsets $S \subset \Z_{\ge 0}^d$ for $d \ge 2$.
+\end{openproblem}
+
+\begin{openproblem}[Automated symmetry-breaking for rank-$2$ near-degenerate systems; \ep{OPEN}]\label{op:rank2-break}
+On systems with exact or hidden rank-$2$ symmetry (\code{S1} and \code{S5}), real-axis rank homotopy encounters $\det J \approx 0$ at $r = 2$. Design an automated compiler pass that detects vanishing or near-vanishing rank-$2$ Jacobian determinants symbolically from the Bottom-Layer edge graph and injects a minimal complex or asymmetric homotopy perturbation $\delta(r)$ vanishing at $r = r_{\mathrm{target}}$.
+\end{openproblem}
+
+\begin{openproblem}[Certified black-box complex branch-point discovery for transcendental monodromy; \ep{OPEN}]\label{op:branch-discovery}
+Theorem~\ref{thm:s3-monodromy} harvests all $4/4$ real roots of \code{S3} from one linear seed using four certified branch points. Combine Smale's $\alpha$-theory \cite{smale1986} and interval-certified Newton inflation of $(H, \det J_\bx) = (\mathbf{0}, 0)$ to turn complex-rank monodromy into a fully black-box transcendental root harvester with certified loop-closure guarantees.
+\end{openproblem}
+
+\begin{openproblem}[Combining Khovanskii Pfaffian bounds with complex-rank monodromy for root exhaustiveness; \ep{OPEN}]\label{op:pfaffian-exhaustive}
+Theorem~\ref{thm:three-null-failures}(iii) proves that complex-rank monodromy is orbit-complete rather than globally B\'ezout-complete. For compact Pfaffian boxes where Khovanskii--Gabrielov--Vorobjov theory \cite{khovanskii1991,gabrielov-vorobjov2004} yields an explicit upper bound on the number of real roots, characterize when complex-rank monodromy combined with interval branch-and-bound certifies global exhaustiveness without exhaustive box subdivision.
+\end{openproblem}

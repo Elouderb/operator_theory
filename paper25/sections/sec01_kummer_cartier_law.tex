@@ -1,0 +1,294 @@
+% ==============================================================================
+% Section 1: Universal Kummer-Orbit Cartier-Delay Law & 1/2 Conservation
+% ==============================================================================
+
+\section{Universal Kummer-Orbit Cartier Delays and \texorpdfstring{$\frac{1}{2}$}{1/2} Conservation}\label{sec:kummer}
+
+Let $P(Y) \in \Z[Y]$ (or more generally $P(Y) \in \Z_{(p)}[[Y]]^\times$), and set $D_P := P(Y)\partial_Y$ and $\Dcal_P := \partial_X + D_P$. The autonomous formal flow of $D_P$ is
+\[
+\Phi_P(t, Y) \;:=\; \exp(t D_P)(Y) \;=\; \sum_{m=0}^\infty c_m(Y)\, t^m, \qquad c_m(Y) \;:=\; \frac{1}{m!} D_P^m(Y) \in \Q[[Y]],
+\]
+and the universal clearing denominator at order $m$ on polynomials is
+\begin{equation}\label{eq:Ltilde-def}
+\widetilde{L}_m(\Dcal_P) \;:=\; \lcm\Bigl\{\denom\bigl(\text{coefficients of }\tfrac{1}{m!}\Dcal_P^m(F)\bigr) : F \in \Z[X, Y]\Bigr\}.
+\end{equation}
+When $p \nmid P(0)$, write $1/P(Y) = \sum_{k=0}^\infty a_k Y^k \in \Z_{(p)}[[Y]]$, define the formal logarithm $g_P(u) := \int_0^u \frac{dy}{P(y)} = \sum_{k=0}^\infty \frac{a_k}{k+1} u^{k+1}$ and curve inverse $\varphi_P(t) := g_P^{-1}(t) = \Phi_P(t, 0)$, and associate the $1$-parameter formal group law over $\Q$,
+\begin{equation}\label{eq:FP-def}
+F_P(u, v) \;:=\; g_P^{-1}\bigl(g_P(u) + g_P(v)\bigr) \;\in\; \Q[[u, v]],
+\end{equation}
+so that $\Phi_P(t, Y) = F_P(\varphi_P(t), Y)$. We say that $D_P$ (or $\Dcal_P$) is \emph{$p$-free} if $p \nmid \widetilde{L}_m(\Dcal_P)$ for all $m \ge 1$. When $p$ is not free, we define the \emph{exact first-failure degree} and \emph{first logarithm-pole index} by
+\begin{equation}\label{eq:mmin-kstar}
+\begin{aligned}
+m_{\min}(P, p) &\;:=\; \min\{m \ge 1 : p \mid \widetilde{L}_m(\Dcal_P)\}, \\
+k_*(P, p) &\;:=\; \min\{k \ge 0 : v_p(a_k) < v_p(k+1)\}.
+\end{aligned}
+\end{equation}
+
+\subsection{Exact first-failure law, Cartier \texorpdfstring{$p$}{p}-curvature, and the three-tier hierarchy}
+
+A striking phenomenon in formal-flow arithmetic is \emph{downward pole propagation}: for $P(Y) = 1 + Y^5$ at $p = 7$, the first $7$-pole of $g_P(u)$ occurs at degree $k_* + 1 = 21$, yet $c_m(Y) = \frac{1}{m!}D_P^m(Y)$ already acquires a $7$-pole at $m = 7$. The following theorem resolves downward pole propagation completely and links $m_{\min}(P, p)$ to the characteristic-$p$ Cartier operator \cite{cartier1957}.
+
+\begin{theorem}[Exact first-failure law and Cartier $p$-curvature identity; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:first-failure-cartier}
+Let $p$ be any prime and let $P(Y) \in \Z_{(p)}[[Y]]^\times$ with $1/P(Y) = \sum_{k=0}^\infty a_k Y^k$. The following hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{Shifted-inverse reduction.} For every $M \ge 1$, $p \nmid \widetilde{L}_m(\Dcal_P)$ for all $1 \le m \le M$ if and only if $c_m(Y) \in \Z_{(p)}[[Y]]$ for all $1 \le m \le M$, which holds if and only if
+  \begin{equation}\label{eq:bn-shifted}
+  b_n(Y) \;:=\; \sum_{j = n - 1}^\infty \binom{j+1}{n} \frac{a_j}{j+1}\, Y^{j + 1 - n} \;\in\; \Z_{(p)}[[Y]] \qquad (\forall\, 1 \le n \le M).
+  \end{equation}
+  Moreover, at the exact first-failure degree $M = m_{\min}(P, p)$,
+  \begin{equation}\label{eq:cM-bM}
+  c_M(Y) \;\equiv\; -P(Y)^{M+1}\, b_M(Y) \pmod{\Z_{(p)}[[Y]]}.
+  \end{equation}
+  \item \emph{Closed prime-power formula and unit deficit.} Whenever $p$ is not free, set
+  \[
+  s_*(P, p) \;:=\; \min\bigl\{v_p(a_k) : k \ge 0,\;\; v_p(a_k) < v_p(k + 1)\bigr\} \;\in\; \Z_{\ge 0}.
+  \]
+  Then unconditionally
+  \begin{equation}\label{eq:mmin-formula}
+  m_{\min}(P, p) \;=\; p^{1 + s_*(P, p)}, \qquad v_p\bigl(\widetilde{L}_{p^{1 + s_*(P, p)}}(\Dcal_P)\bigr) \;=\; 1.
+  \end{equation}
+  In particular, $D_P$ is $p$-free if and only if $g_P \in \Z_{(p)}[[u]]$, and downward propagation ($m_{\min} < k_* + 1$) occurs whenever $k_* + 1 \neq p^{1 + s_*}$.
+  \item \emph{Characteristic-$p$ Cartier $p$-curvature identity.} For every polynomial $P(Y) \in \Z[Y]$ (without requiring $p \nmid P(0)$),
+  \begin{equation}\label{eq:cartier-pcurv}
+  \begin{aligned}
+  D_P^p(Y) &\;\equiv\; -P(Y)\,\partial_Y^{p-1}\!\bigl(P(Y)^{p-1}\bigr) \\
+  &\;\equiv\; P(Y)\sum_{j \ge 0} \Bigl([Y^{pj + p - 1}] P(Y)^{p-1}\Bigr) Y^{pj} \pmod p.
+  \end{aligned}
+  \end{equation}
+  Hence $m_{\min}(P, p) = p \iff s_*(P, p) = 0 \iff D_P^p(Y) \not\equiv 0 \pmod p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Set $R := \Z_{(p)}[[Y]]$. Since $\exp(t \Dcal_P)(F) = F(X + t, \Phi_P(t, Y))$, taking $F = Y$ and using that ring homomorphisms preserve $R$ gives the equivalence between $p \nmid \widetilde{L}_m(\Dcal_P)$ ($m \le M$) and $c_m \in R$ ($m \le M$). Set $\Delta(t) := \Phi_P(t, Y) - Y = \sum_{m \ge 1} c_m(Y) t^m$ ($c_1(Y) = P(Y) \in R^\times$). The flow equation $g_P(Y + \Delta(t)) - g_P(Y) = t$ reads $h_Y(\Delta(t)) = t$, where
+\begin{align*}
+h_Y(\Delta) &\;:=\; \int_0^\Delta \frac{dv}{P(Y + v)} \;=\; \sum_{n=1}^\infty \frac{a_{n-1}(Y)}{n}\,\Delta^n, \\
+a_{n-1}(Y) &\;=\; \sum_{j = n-1}^\infty \binom{j}{n-1} a_j Y^{j + 1 - n}.
+\end{align*}
+Using $\frac{1}{n}\binom{j}{n-1} = \frac{1}{j+1}\binom{j+1}{n}$ gives $b_n(Y) = a_{n-1}(Y)/n$ as in \eqref{eq:bn-shifted}, with $b_1(Y) = 1/P(Y) \in R^\times$. Extracting $[t^M]$ from $h_Y(\Delta(t)) = t$ gives
+\[
+b_1(Y) c_M(Y) + \sum_{n=2}^{M-1} b_n(Y)\,[t^M]\bigl(\Delta(t)^n\bigr) + b_M(Y)\, c_1(Y)^M \;=\; 0.
+\]
+If $b_1, \dots, b_{M-1} \in R$ and $c_1, \dots, c_{M-1} \in R$, the middle sum lies in $R$; multiplying by $P(Y) = b_1(Y)^{-1} \in R^\times$ yields \eqref{eq:cM-bM} and proves (i) by strong induction.
+
+(ii) Write $N := j + 1 \ge n$. The $Y^{N-n}$-coefficient of $b_n(Y)$ has valuation
+\begin{equation}\label{eq:bn-val}
+v_p\!\left(\binom{N}{n}\frac{a_{N-1}}{N}\right) \;=\; v_p(a_{N-1}) + v_p\!\binom{N}{n} - v_p(N) \;=\; v_p(a_{N-1}) + v_p\!\binom{N-1}{n-1} - v_p(n).
+\end{equation}
+If \eqref{eq:bn-val} is negative, then $v_p(a_{N-1}) < v_p(N)$ (so $v_p(a_{N-1}) \ge s_*$) and $v_p(a_{N-1}) < v_p(n)$, forcing $v_p(n) \ge 1 + s_*$ and $n \ge p^{1 + s_*}$. Conversely, pick $k \ge 0$ attaining $v_p(a_k) = s_* < v_p(k+1)$ and set $N := k + 1$, $r := 1 + s_* \le v_p(N)$, and $n := p^r$. Since $p^r \mid N$, the base-$p$ expansion of $N - 1$ ends in $r$ digits equal to $p - 1$, matching all nonzero base-$p$ digits of $p^r - 1$; by Lucas's theorem \cite{lucas1878} \ep{CITED}, $\binom{N-1}{p^r - 1} \equiv 1 \pmod p$, so \eqref{eq:bn-val} equals $s_* + 0 - (1 + s_*) = -1$. Meanwhile, for every $N \ge p^r$, either $v_p(a_{N-1}) \ge v_p(N)$ (so \eqref{eq:bn-val} $\ge 0$) or $v_p(a_{N-1}) \ge s_*$ (so \eqref{eq:bn-val} $\ge -1$). Thus $\min_j v_p([Y^j] b_{p^r}) = -1$, and \eqref{eq:cM-bM} gives $\min_j v_p([Y^j] c_{p^r}) = -1$. Since $[t^j]\Phi_P \in R$ for $j < p^r$, $[t^{p^r}]\Phi_P^b \equiv b Y^{b-1} c_{p^r}(Y) \pmod R$, proving $v_p(\widetilde{L}_{p^{1+s_*}}(\Dcal_P)) = 1$.
+
+(iii) For $p \nmid P(0)$, $c_m \in R$ for all $m \le p - 1$ unconditionally, so multiplying \eqref{eq:cM-bM} at $M = p$ by $p!$ and using Wilson's theorem $(p-1)! \equiv -1 \pmod p$ yields
+\[
+D_P^p(Y) \;=\; p!\, c_p(Y) \;\equiv\; -(p-1)!\, P(Y)^{p+1} a_{p-1}(Y) \;\equiv\; P(Y)^{p+1} a_{p-1}(Y) \pmod p.
+\]
+Now $a_{p-1}(Y) = \frac{1}{(p-1)!}\partial_Y^{p-1}(P^{-1}) \equiv -\partial_Y^{p-1}(P^{p-1}/P^p) = -P^{-p}\partial_Y^{p-1}(P^{p-1}) \pmod p$ because $\partial_Y(P^p) \equiv 0 \pmod p$. Multiplying by $P^{p+1}$ gives the first congruence in \eqref{eq:cartier-pcurv}, and $\partial_Y^{p-1}(Y^m) \equiv -Y^{pj} \pmod p$ if $m = pj + p - 1$ (else $0$) gives the second. As a polynomial identity over $\Fbb_p$ valid on the Zariski-open locus $P(0) \neq 0$, \eqref{eq:cartier-pcurv} holds for all $P \in \Z[Y]$.
+\end{proof}
+
+\begin{theorem}[Three-tier formal-group hierarchy and Honda binomial classification; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{PROVED (computer-assisted)}]\label{thm:three-tier}
+Let $P \in \Z_{(p)}[[Y]]^\times$ and let $F_P(u, v) = g_P^{-1}(g_P(u) + g_P(v))$ be the associated $1$-parameter formal group law \eqref{eq:FP-def}. Then $P$ falls into exactly one of three arithmetic tiers at $p$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{Tier~1 ($p$-free $\iff$ strict isomorphism to $\widehat{\Gbb}_a$):} $D_P$ is $p$-free if and only if $g_P \in \Z_{(p)}[[u]]$, which holds if and only if $F_P \cong_{\Z_{(p)}} \widehat{\Gbb}_a(u, v) = u + v$.
+  \item \emph{Tier~2 ($F_P \in \Z_{(p)}[[u, v]]$ non-additive; zero downward propagation):} If $F_P(u, v) \in \Z_{(p)}[[u, v]]$ (characterized by Honda's functional equation \cite{honda1970,hazewinkel1978} \ep{CITED}), then $\Phi_P(t, Y) = F_P(\varphi_P(t), Y)$ exhibits zero downward propagation: $m_{\min}(P, p) = k_*(P, p) + 1 = p^h$, where $h \ge 1$ is the height of $F_P$ over $\Fbb_p$. Explicit closed laws include $F_{1+qY^2}(u, v) = \frac{u+v}{1 - q u v}$ (Tier~1 iff $p \mid 2q$; Tier~2 height $1$ otherwise) and $F_{1+Y+Y^2}(u, v) = \frac{u+v+uv}{1-uv}$ (Tier~1 at $p = 3$; Tier~2 height $1$ for $p \neq 3$).
+  \item \emph{Exact Honda classification of binomials $P(Y) = 1 + \varepsilon Y^d$ ($\varepsilon = \pm 1$, $d \ge 1$):} $P$ is Tier~1 if $p \mid d$; Tier~2 (height $1$) if $p \equiv 1 \pmod d$; and Tier~3 ($F_P \notin \Z_{(p)}[[u, v]]$) if $p \not\equiv 0, 1 \pmod d$.
+  \item \emph{Tier~3 (non-integral $F_P$ and late-failing witness \ep{NULL}):} Downward propagation implies Tier~3, but Tier~3 can occur without downward propagation: for $P(Y) = 1 + 3 Y^8$ at $p = 3$, $m_{\min} = k_* + 1 = 9$, yet $F_P(u, u)$ remains $3$-integral through degree $73$ and breaks at exact degree $81 = 3^4$ ($v_3([u^{81}]F_P(u,u)) = -1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) A strict isomorphism $\psi : F_P \xrightarrow{\sim} \widehat{\Gbb}_a$ over $\Z_{(p)}$ satisfies $\psi'(u) = \psi'(0)(\partial_v F_P(u,0))^{-1} = P(0) g_P'(u)$, forcing $\psi(u) = P(0) g_P(u)$ uniquely; apply Theorem~\ref{thm:first-failure-cartier}(ii).
+(ii) If $F_P \in \Z_{(p)}[[u, v]]$, then $\Phi_P(t, Y) = F_P(\varphi_P(t), Y) \bmod t^{M+1}$ uses only $[t^m]\varphi_P$ ($m \le M$) with $\Z_{(p)}$-coefficients, ruling out downward propagation.
+(iii) When $p \equiv 1 \pmod d$ ($p - 1 = d q$), every $u^{p(dm+1)} = u^{d(pm+q)+1}$ in $p g_P(u) - (-\varepsilon)^q g_P(u^p)$ cancels identically (for odd $p$, $pm \equiv m \pmod 2$; for $d=1, p=2$, $F = \widehat{\Gbb}_m$), leaving $p\Z_{(p)}[[u]]$, so $F_P \in \Z_{(p)}[[u, v]]$ by Honda's theorem \cite{honda1970}. Conversely, if $p \not\equiv 0, 1 \pmod d$, the smallest $N = dn + 1$ divisible by $p$ is either $N = qp$ ($q \ge 2, p \nmid q$, where $[u^p v^{N-p}]F_P$ has valuation $-1$ by Lucas's theorem) or $N = p^h$ ($h \ge 2$, where $v_p([u^{p^h}]g_P) = -h \le -2$ forces $v_p([u^{p^{h-1}} v^{p^h - p^{h-1}}]F_P) = 1 - h \le -1$).
+(iv) For $1 + 3 Y^8$ at $p = 3$, $g_P(u) \equiv u - \frac{1}{3} u^9 \pmod{\Z_{(3)}[[u]]}$. Any Honda relation $3 g_P(u) - \sum_{i \ge 1} c_i g_P(u^{3^i}) \in 3\Z_{(3)}[[u]]$ requires $c_2 \equiv -1 \pmod 3$ to cancel $-u^9$, whereupon $c_2 g_P(u^9)$ introduces $+\frac{1}{3} u^{81}$ that cannot be cancelled integrally. Exact series expansion confirms $v_3([u^{81}]F_P(u,u)) = -1$.
+\end{proof}
+
+\subsection{Universal superelliptic Kummer-orbit Cartier-delay law}
+
+We now pass to the infinite family of cyclic-cover (superelliptic) foliations
+\begin{equation}\label{eq:Crd-def}
+C_{r, d, \varepsilon} : W^r = 1 + \varepsilon Y^d, \qquad \Dcal_{r, d, \varepsilon} := \partial_X + W\partial_Y + \frac{\varepsilon d}{r} Y^{d-1} W^{2 - r}\partial_W
+\end{equation}
+($r \ge 2$, $d \ge 3$, $\varepsilon \in \{\pm 1\}$), with exact first integral $W^r - \varepsilon Y^d$. When $r = 2$ we write $H_{d, \varepsilon} := C_{2, d, \varepsilon}$ (hyperelliptic). More generally, for integers $1 \le a \le r - 1$ and $0 \le b \le d - 2$ (put $c := b + 1$), the weight-$(a, b)$ differential $\omega_{a, b} := Y^b dY/(1 + \varepsilon Y^d)^{a/r}$ has formal integral
+\begin{equation}\label{eq:grd-def}
+g_{r, d; a, b, \varepsilon}(u) \;:=\; \int_0^u \frac{y^b\, dy}{(1 + \varepsilon y^d)^{a/r}} \;=\; \sum_{k=0}^\infty \binom{-a/r}{k}\,\varepsilon^k\,\frac{u^{dk + c}}{dk + c}.
+\end{equation}
+At $(a, b) = (1, 0)$ we abbreviate $g_{r, d, \varepsilon}(u)$, curve inverse $\varphi_{r, d, \varepsilon}(t) := g_{r, d, \varepsilon}^{-1}(t) \in t\Q[[t^d]]$, and shifted inverse $b_m(Y) := \frac{1}{m!}((1 + \varepsilon Y^d)^{1/r}\partial_Y)^m Y$. Since $p \mid r$ already creates a pole in $\binom{-1/r}{1} = -1/r$, the natural arithmetic scope is all primes $p \nmid r$.
+
+\begin{theorem}[Universal Superelliptic Kummer-Orbit Cartier-Delay Law; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:superelliptic-kummer}
+Let $r \ge 2$, $d \ge 3$, $\varepsilon \in \{\pm 1\}$, $1 \le a \le r - 1$, $c = b + 1 \in \{1, \dots, d - 1\}$, and let $p$ be any prime with $p \nmid r$. The following hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{Generalized Kummer valuation identity.} Write $-a/r = \sum_{i=0}^\infty \beta_i p^i \in \Zp$ ($0 \le \beta_i \le p - 1$), with monotonically non-decreasing truncations
+  \begin{equation}\label{eq:alphaj-def}
+  \begin{aligned}
+  \alpha_j &\;:=\; \sum_{i=0}^{j-1} \beta_i p^i \;=\; \frac{u_j p^j - a}{r} \in \{0, \dots, p^j - 1\}, \\
+  u_j &\;:=\; \bigl(a p^{-j} \bmod r\bigr) \in \{1, \dots, r - 1\}.
+  \end{aligned}
+  \end{equation}
+  Then for every integer $k \ge 0$ and every prime $p \nmid r$ (including $p = 2$ and $p < r$),
+  \begin{equation}\label{eq:gen-kummer}
+  v_p\!\binom{-a/r}{k} \;=\; \sum_{j=1}^\infty \One\bigl[(k \bmod p^j) > \alpha_j\bigr] \;=\; \sum_{j=1}^{\lfloor \log_p(rk + a) \rfloor} \One\!\left[(k \bmod p^j) > \frac{u_j p^j - a}{r}\right].
+  \end{equation}
+  \item \emph{Wild primes ($p \mid d$, $p \nmid r$).} At $(a, b) = (1, 0)$, $C_{r, d, \varepsilon}$ is $p$-free for all $m \ge 1$ ($m_{\min} = \infty$), and $\varphi_{r, d, \varepsilon}(t) \in t\Z_{(p)}[[t^d]]$ obeys the mod-$p$ algebraic identity
+  \begin{equation}\label{eq:wild-Rp}
+  t^r\bigl(1 + \varepsilon \varphi_{r, d, \varepsilon}(t)^d\bigr) \;\equiv\; \varphi_{r, d, \varepsilon}(t)^r \pmod p \quad\Longrightarrow\quad R_p(\varphi_{r, d, \varepsilon}) \;=\; 1.
+  \end{equation}
+  \item \emph{Tame primes ($p \nmid rd$, $p \nmid c$) and zero-exception holomorphic collapse.} Put $q_j := (c p^{-j} \bmod d) \in \{1, \dots, d - 1\}$, $k_j := (q_j p^j - c)/d \in \{0, \dots, p^j - 1\}$, $\gamma_j := \One[k_j > \alpha_j]$, and
+  \begin{equation}\label{eq:rstar-def}
+  r_*(r, d; a, b, p) \;:=\; \min\bigl\{j \ge 1 : k_j \le \alpha_j\bigr\} \;\in\; \Z_{\ge 1} \cup \{\infty\}.
+  \end{equation}
+  In the \emph{holomorphic regime} $\frac{c}{d} < \frac{a}{r}$ (in particular for every canonical curve $a = 1, b = 0, r < d$), the carry indicator collapses with \emph{zero small-prime exceptions} (for all $p \nmid rd$, including $p = 2$ and $p < \max(r, d)$):
+  \begin{equation}\label{eq:holo-collapse}
+  \begin{aligned}
+  \gamma_j &\;=\; \One\!\left[\frac{q_j}{d} > \frac{u_j}{r}\right] \;\;(\forall j \ge 1), \\
+  r_*(r, d; a, b, p) &\;=\; \min\left\{j \ge 1 : \frac{q_j}{d} \le \frac{u_j}{r}\right\} \in \bigl[1, \ord_{\lcm(r, d)}(p)\bigr].
+  \end{aligned}
+  \end{equation}
+  In the \emph{meromorphic regime} $\frac{c}{d} > \frac{a}{r}$ (e.g.\ $a = 1, b = 0, r > d$), $\gamma_j = \One[(r q_j - d u_j)p^j > r c - d a]$, which matches $\One[q_j/d > u_j/r]$ for all $p > r c - d a$ and can yield $r_* = \infty$ (tame $p$-free primes). In all regimes, $s_*(r, d; a, b, p) = r_* - 1$ (or $\infty$ if $r_* = \infty$), and at $(a, b) = (1, 0)$ (writing $r_*(r, d, p) := r_*(r, d; 1, 0, p)$):
+  \begin{equation}\label{eq:mmin-super}
+  m_{\min}(C_{r, d, \varepsilon}, p) \;=\; p^{\,r_*(r, d, p)} \quad (\text{or } \infty \text{ if } r_* = \infty), \qquad v_p\bigl(\widetilde{L}_{p^{r_*}}(\Dcal_{r, d, \varepsilon})\bigr) \;=\; 1.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $\binom{-a/r}{k} = (-1)^k r^{-k} \frac{\prod_{i=0}^{k-1}(a + ri)}{k!}$ and $p \nmid r$, Legendre's formula \cite{legendre1808} \ep{CITED} gives
+\[
+v_p\!\binom{-a/r}{k} \;=\; \sum_{j=1}^\infty \left(\#\{0 \le i \le k - 1 : p^j \mid (a + r i)\} - \left\lfloor \frac{k}{p^j} \right\rfloor\right).
+\]
+Writing $k = Q p^j + R$ ($0 \le R < p^j$), the unique residue $i \equiv \alpha_j \pmod{p^j}$ solving $a + ri \equiv 0 \pmod{p^j}$ occurs once in each of the $Q$ complete blocks of length $p^j$ and once in $\{0, \dots, R - 1\}$ iff $\alpha_j \le R - 1 \iff R > \alpha_j$. Subtracting $Q = \lfloor k/p^j \rfloor$ leaves $\One[(k \bmod p^j) > \alpha_j]$, which vanishes once $p^j > r k + a$ (since then $\alpha_j \ge (p^j - a)/r > k$).
+
+(ii) If $p \mid d$ and $p \nmid r$, then $v_p(dk + 1) = 0 \le v_p\binom{-1/r}{k}$ for all $k \ge 0$, so $g_{r, d, \varepsilon} \in \Z_{(p)}[[u]]$ and $R_p(\varphi_{r, d, \varepsilon}) \ge 1$. Termwise reduction mod $p$ yields $g_{r, d, \varepsilon}(u) \equiv u(1 + \varepsilon u^d)^{-1/r} \pmod p$; setting $u = \varphi_{r, d, \varepsilon}(t)$ and taking $r$-th powers yields \eqref{eq:wild-Rp}. A polynomial $\varphi \bmod p$ of degree $m \ge 1$ gives degree $r + dm > rm$, contradiction; hence infinitely many coefficients of $\varphi_{r, d, \varepsilon}$ are $p$-adic units, proving $R_p = 1$.
+
+(iii) Compute directly from the definitions of $k_j$ and $\alpha_j$:
+\begin{equation}\label{eq:kj-alphaj-id}
+r d\,(k_j - \alpha_j) \;=\; r(q_j p^j - c) - d(u_j p^j - a) \;=\; (r q_j - d u_j)\, p^j + (d a - r c).
+\end{equation}
+In the holomorphic regime $0 < d a - r c < r d$: if $r q_j > d u_j$ then $r d(k_j - \alpha_j) \ge p^j + (da - rc) > 0$, so $k_j > \alpha_j$; if $r q_j < d u_j$ then $r d(k_j - \alpha_j) < d a - r c < r d$, so $k_j \le \alpha_j$; equality $r q_j = d u_j$ is impossible since $r d \nmid (d a - r c)$. Thus $\gamma_j = \One[q_j/d > u_j/r]$ with zero small-prime exceptions, and at $L = \ord_{\lcm(r,d)}(p)$ we have $q_L/d = c/d < a/r = u_L/r$, so $r_* \le L < \infty$. In the meromorphic regime $-r d < da - rc < 0$, \eqref{eq:kj-alphaj-id} gives $k_j > \alpha_j \iff (r q_j - d u_j)p^j > rc - da$.
+
+Finally, if $r_* = \infty$, every $k \ge 1$ with $t := v_p(dk + c) \ge 1$ has $(k \bmod p^j) = k_j > \alpha_j$ for $1 \le j \le t$, so $v_p\binom{-a/r}{k} \ge t$ and $g \in \Z_{(p)}[[u]]$. If $r_* < \infty$, any $k \ge 1$ with $v_p\binom{-a/r}{k} < t := v_p(dk + c)$ must satisfy $t \ge r_*$ (else all $t$ terms $j \le t$ contribute $+1$), so the first $r_* - 1$ terms of \eqref{eq:gen-kummer} force $v_p\binom{-a/r}{k} \ge r_* - 1$, giving $s_* \ge r_* - 1$. For the upper bound (valid even when $p < r$), take $k_* := k_{r_*} = (q_{r_*} p^{r_*} - c)/d \in \{1, \dots, p^{r_*} - 1\}$ (since $p \nmid c \implies q_{r_*} p^{r_*} \neq c$). Then $v_p(d k_* + c) \ge r_*$; in \eqref{eq:gen-kummer}, terms $1 \le j < r_*$ each contribute $+1$, $j = r_*$ contributes $0$ ($k_{r_*} \le \alpha_{r_*}$), and for every $j > r_*$ monotonicity of $p$-adic truncations yields $(k_* \bmod p^j) = k_* \le \alpha_{r_*} \le \alpha_j$, contributing $0$. Hence $v_p\binom{-a/r}{k_*} = r_* - 1 < r_* \le v_p(dk_* + c)$, so $s_* = r_* - 1$. Applying Theorem~\ref{thm:first-failure-cartier} (and Theorem~\ref{thm:ambient-isometry} below) proves \eqref{eq:mmin-super}.
+\end{proof}
+
+\begin{theorem}[Ambient $3$D operator-to-curve valuation isometry; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:ambient-isometry}
+For every $r \ge 2$, $d \ge 3$, $\varepsilon \in \{\pm 1\}$, $m \ge 1$, and prime $p \nmid r$, the ambient $3$D operator power $P_m(Y, W) := \frac{1}{m!}\Dcal_{r, d, \varepsilon}^m Y \in \Q[Y, W, W^{-1}]$ and its curve restriction $b_m(Y)$ have identical $p$-adic coefficient valuations:
+\begin{equation}\label{eq:ambient-isom}
+v_p\bigl(P_m(Y, W)\bigr) \;=\; v_p\bigl(b_m(Y)\bigr) \qquad (\forall\, m \ge 1,\;\forall\, p \nmid r).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Assign weights $\deg(Y) = r$, $\deg(W) = d$; then $\Dcal_{r, d, \varepsilon}$ is homogeneous of weight $d - r$, so every monomial $Y^j W^e$ in $P_m(Y, W)$ satisfies $r j + d e = r + m(d - r)$, uniquely determining $e = e(j)$ from $j$. Thus $P_m(Y, W) = \sum_{j \ge 0} \alpha_j Y^j W^{e(j)}$. Since $p \nmid r$, $(1 + \varepsilon Y^d)^{e/r} \in 1 + Y^d\Z_{(p)}[[Y^d]]$ for every $e \in \Z$, giving $v_p(b_m) \ge v_p(P_m)$. Conversely, letting $v := \min_j v_p(\alpha_j)$ and $j_0 := \min\{j : v_p(\alpha_j) = v\}$, terms with $j > j_0$ contribute only to degrees $> j_0$ and terms with $j < j_0$ have valuation $> v$, so $[Y^{j_0}] b_m(Y) \equiv \alpha_{j_0} \pmod{p^{v+1}}$ and $v_p(b_m) \le v = v_p(P_m)$.
+\end{proof}
+
+\begin{remark}[The Kummer carry-ripple trap \ep{NULL}]\label{rem:carry-ripple}
+In the hyperelliptic case $r = 2$, $v_p\binom{-1/2}{k} = v_p\binom{2k}{k}$ equals the number of base-$p$ carries in $k + k$ \cite{kummer1852} \ep{CITED}, and \eqref{eq:holo-collapse} specializes to $\gamma_j = \One[(p^{-j}\bmod d) > d/2]$ and $r_*(2, d, p) = \min\{j \ge 1 : (p^{-j}\bmod d) < d/2\}$. A natural temptation is to replace $\gamma_j$ by the naive digit test $c_{j-1} \le (p-1)/2$ on the base-$p$ expansion $-1/d = \sum c_i p^i$. This fails \ep{NULL} whenever a middle digit $c_{j-1} = (p-1)/2$ receives an incoming carry $\gamma_{j-1} = 1$, giving $2 c_{j-1} + 1 = p$ and rippling a carry $\gamma_j = 1$. The first failure is $(d, p) = (7, 3)$: $-1/7 = (2, 1, 2, 0, 1, 0, \dots)_3$ has carries $(1, 1, 1, 0, \dots)$, so the naive rule predicts $r = 2$ whereas the true law gives $r_*(2, 7, 3) = 4$ ($m_{\min} = 81$). Exhaustive checking across $189$ pairs ($3 \le d \le 19$, odd $p \le 53$) confirms $189/189$ exact matches for \eqref{eq:holo-collapse} and $4$ naive failures at $(7, 3), (11, 7), (17, 11), (19, 3)$.
+\end{remark}
+
+\subsection{Elliptic, Penrose \texorpdfstring{$H_5$}{H5}, genus-\texorpdfstring{$3$}{3} \texorpdfstring{$H_7$}{H7} vs.\ Klein quartic \texorpdfstring{$X(7)$}{X(7)}, and unbounded towers}
+
+Applying Theorems~\ref{thm:superelliptic-kummer} and \ref{thm:ambient-isometry} to classical elliptic, hyperelliptic, and modular curves uncovers a crisp geometric stratification governed by the Cartier--Manin / Hasse--Witt matrix $M_p$ \cite{yui1978,elkin2011}.
+
+\begin{theorem}[CM elliptic $E_i, E_0$, Penrose $H_5$, and genus-$3$ $H_7$ Cartier-delay atlases; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:flagship-hyperelliptic}
+For every odd prime $p$, the following exact first-failure laws hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{CM elliptic curves $E_i : W^2 = 1 - Y^4$ ($j = 1728$) and $E_0 : W^2 = 1 - Y^3$ ($j = 0$):} both define Tier-$2$ formal group laws at good odd primes (zero downward propagation), with
+  \begin{align*}
+  m_{\min}(E_i, p) &= \begin{cases} p & p \equiv 1 \pmod 4, \\ p^2 & p \equiv 3 \pmod 4, \end{cases} \\
+  m_{\min}(E_0, p) &= \begin{cases} \infty \text{ ($3$-free)} & p = 3, \\ p & p \equiv 1 \pmod 3, \\ p^2 & p \equiv 2 \pmod 3. \end{cases}
+  \end{align*}
+  \item \emph{Penrose genus-$2$ curve $H_5 : W^2 = 1 + Y^5$ (five-way split and cubic $p^3$ delay):} on $H^0(H_5, \Omega^1) = \langle \omega_1 = dY/W, \omega_2 = Y dY/W \rangle$,
+  \[
+  m_{\min}(H_5, p) \;=\; \begin{cases}
+    \infty \text{ ($5$-free, $R_5 = 1$)} & p = 5, \\
+    p \text{ (ordinary)} & p \equiv 1 \pmod 5, \\
+    p \text{ (ss.\ $a = 1$, $C(\omega_1) \neq 0$, \ep{NULL})} & p \equiv 3 \pmod 5, \\
+    p^2 \text{ (superspecial $a = 2$, $M_p = 0$)} & p \equiv 4 \pmod 5, \\
+    p^3 \text{ (ss.\ $a = 1$, $C(\omega_1) = 0$: cubic)} & p \equiv 2 \pmod 5.
+  \end{cases}
+  \]
+  Unlike $E_i, E_0$, $F_{H_5}$ is Tier~$3$ at $p = 3$ ($[u^3 v^3] F_{H_5} = +\frac{5}{3}$), causing downward propagation from $\varphi_{H_5}$'s first pole at $t^6$ to $m_{\min} = 3$.
+  \item \emph{Genus-$3$ hyperelliptic curve $H_7 : W^2 = 1 + Y^7$ (seven-way split and quartic $p^4$ delay):} $p = 7$ is $7$-free ($R_7 = 1$); $p \equiv 1, 4, 5 \pmod 7$ give $m_{\min} = p$ (note $p \equiv 4$ has Newton slopes $\{\frac{1}{3}^3, \frac{2}{3}^3\}$ and $p \equiv 5$ is supersingular, yet $C(\omega_1) \neq 0$ \ep{NULL}); $p \equiv 2, 6 \pmod 7$ give $m_{\min} = p^2$; and $p \equiv 3 \pmod 7$ ($p = 3, 17, 31, \dots$) achieves \emph{quartic delay} $m_{\min}(H_7, p) = p^4$ ($3 \to 81$, $17 \to 83{,}521$) with exact convergence radius $R_p(\varphi_{H_7}) = p^{-1/(2 p^4 - 1)}$ (certified $\bmod\, 3^{50}$ at $t = 3^{1/7}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All delay exponents follow immediately by computing the inverse-Frobenius orbits $q_j = (p^{-j} \bmod d)$ in Theorem~\ref{thm:superelliptic-kummer}(iii): for $H_5$ at $p \equiv 2 \pmod 5$, $(q_1, q_2, q_3, q_4) = (3, 4, 2, 1)$ stays $> 5/2$ for $j = 1, 2$ and drops below at $j = 3$ ($r_* = 3$); for $H_7$ at $p \equiv 3 \pmod 7$, $(q_1, \dots, q_6) = (5, 4, 6, 2, 3, 1)$ stays $> 7/2$ for $j = 1, 2, 3$ and drops at $j = 4$ ($r_* = 4$). The $g \times g$ Cartier matrix entries $M_{i, j} = \binom{(p-1)/2}{(ip - j)/d} \bmod p$ vanish for column $j = 1$ iff $q_1 > d/2$, matching $C(\omega_1) = 0 \iff r_* \ge 2$ in every residue class; the Newton slopes of $\Jac(H_7)$ follow from the Shimura--Taniyama formula \cite{shimura-taniyama1961} \ep{CITED} on the CM type $\{1, 2, 3\} \subset (\Z/7\Z)^\times$.
+\end{proof}
+
+Contrasting $H_7$ against the non-hyperelliptic Klein quartic $X(7)$ (whose Jacobian splits up to isogeny as $\Jac(X(7)) \sim E_{-7}^3$, where $E_{-7} : y^2 + xy = x^3 - x^2 - 2x - 1$, $j = -3375$, has CM by $\Z[\frac{1+\sqrt{-7}}{2}]$) exposes a clean Lagrange--Kummer trinomial carry law.
+
+\begin{theorem}[Klein quartic $X(7)$ trinomial carry law and CM factor $E_{-7}$; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{PROVED (computer-assisted)}]\label{thm:klein-x7}
+The following hold for the Klein quartic $X(7)$ and its CM elliptic factor $E_{-7}$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item At the rational inflection point $(0, 0)$ of $X(7) : x^3 y + y^3 + x = 0$ with uniformizer $y$, the canonical holomorphic differential $\omega_1 := \frac{dy}{1 + 3 x^2 y}$ expands by Lagrange inversion as
+  \begin{equation}\label{eq:klein-omega1}
+  \omega_1(y) \;=\; \sum_{n=0}^\infty (-1)^n \binom{3n}{n}\, y^{7n}\, dy, \qquad g_{X(7), \omega_1}(y) \;=\; \sum_{n=0}^\infty \frac{(-1)^n \binom{3n}{n}}{7n + 1}\, y^{7n + 1}.
+  \end{equation}
+  For every prime $p \notin \{2, 7\}$ and $j \ge 1$, setting $q_j := (p^{-j} \bmod 7)$ and $k_j := (q_j p^j - 1)/7$, the $j$-th base-$p$ carry $\delta_j$ in Kummer's addition $k_j + (2 k_j)$ for $\binom{3 k_j}{k_j}$ obeys the exact quadratic-character law
+  \begin{equation}\label{eq:klein-carry}
+  \delta_j \;=\; \left\lfloor \frac{3 k_j}{p^j} \right\rfloor - \left\lfloor \frac{2 k_j}{p^j} \right\rfloor \;=\; \frac{1 - \chi_{-7}(q_j)}{2} \;=\; \frac{1 - \chi_{-7}(p)^j}{2}, \qquad \chi_{-7}(a) := \left(\frac{a}{7}\right).
+  \end{equation}
+  \item Consequently, for every prime $p \ge 2$ (including $p = 2$), both $X(7)_{\omega_1}$ (Tier~$3$, exhibiting downward propagation $36 \to 9$ at $p = 3$) and the Tate formal group $\widehat{E}_{-7}$ (Tier~$1$ at $p = 7$, Tier~$2$ with zero downward propagation at all $p \neq 7$) obey the identical $\Q(\sqrt{-7})$ trichotomy:
+  \begin{equation}\label{eq:klein-trichotomy}
+  m_{\min}(X(7)_{\omega_1}, p) = m_{\min}(\Dcal_{E_{-7}}, p) = \begin{cases}
+    \infty \text{ ($7$-free, $R_7 = 1$)} & p = 7, \\
+    p & p \equiv 1, 2, 4 \pmod 7, \\
+    p^2 & p \equiv 3, 5, 6 \pmod 7.
+  \end{cases}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Put $u := -y^3$, so $x(1 + y x^2) = u$ and $\partial x/\partial u = (1 + 3 x^2 y)^{-1}$. Lagrange inversion yields $[u^{2n+1}] x(u) = \frac{1}{2n+1}[t^{2n}](1 + y t^2)^{-(2n+1)} = \frac{(-1)^n}{2n+1}\binom{3n}{n} y^n$ (and $[u^{2n}] x(u) = 0$). Differentiating in $u$ and substituting $u = -y^3$ proves \eqref{eq:klein-omega1}. For $p \notin \{2, 7\}$ and $j \ge 1$, the carry out of digit $j - 1$ in $k_j + (2 k_j)$ is $\lfloor (k_j + 2k_j)/p^j \rfloor - \lfloor 2k_j/p^j \rfloor = \lfloor (3q_j - 3/p^j)/7 \rfloor - \lfloor (2q_j - 2/p^j)/7 \rfloor$. Since $0 < 2/p^j < 3/p^j \le 1$, direct inspection for $q_j \in \{1, 2, 3, 4, 5, 6\}$ gives $0, 0, 1, 0, 1, 1$, which equals $(1 - \chi_{-7}(q_j))/2 = (1 - \chi_{-7}(p)^j)/2$.
+
+(ii) If $p = 7$, $7n + 1 \equiv 1 \pmod 7$ gives $7$-freeness; if $p = 2$, $n = 1$ gives $7(1) + 1 = 8$ and $\binom{3}{1} = 3$, so $s_* = 0$ and $m_{\min} = 2$. For $p \notin \{2, 7\}$: if $\chi_{-7}(p) = +1$ then $\delta_1 = 0$, and $n_* = k_1 < p$ has $\lfloor 2 k_1/p \rfloor \le 1 < p$, giving zero higher carries and $v_p\binom{3k_1}{k_1} = 0 < 1 \le v_p(7k_1 + 1)$, so $m_{\min} = p$; if $\chi_{-7}(p) = -1$ then $\delta_1 = 1$ forces $s_* \ge 1$, while $\delta_2 = 0$ at $n_* = k_2 < p^2$ ($\lfloor 2 k_2/p^2 \rfloor \le 1 < p$) gives exact carries $1 < 2 \le v_p(7 k_2 + 1)$, so $s_* = 1$ and $m_{\min} = p^2$. For $\widehat{E}_{-7}$, Honda's theorem \cite{honda1970,atkin-swinnerton-dyer1971} \ep{CITED} identifies $\widehat{E}_{-7}$ over $\Z$ with the $L$-series formal group of the grossencharacter of $\Q(\sqrt{-7})$ of conductor $(\sqrt{-7})$, where additive reduction at $p = 7$ sets $a_{7k} = 0$ ($7$-free, Tier~$1$) and CM splitting separates $a_p \not\equiv 0 \pmod p$ ($\chi_{-7}(p) = +1$, height $1$) from $a_p = 0$ ($\chi_{-7}(p) = -1$, height $2$).
+\end{proof}
+
+\begin{theorem}[Unbounded single-prime and simultaneous multi-prime delay towers; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:unbounded-towers}
+Let $r \ge 2$, $R \ge 2$, and $\varepsilon \in \{\pm 1\}$. The following explicit constructions produce arbitrarily tall prime-power Cartier delays:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{Single-prime tower:} For every prime $p > r$, setting $d := p^{R - 1} + 1$ gives exact delay $r_*(r, p^{R-1} + 1, p) = R$ and $m_{\min}(C_{r, p^{R-1} + 1, \varepsilon}, p) = p^R$. At $r = 2$ (any odd $p \ge 3$), $-1/(p^{R-1}+1)$ has purely periodic digits $(p-1)^{R-1} 0^{R-1}$, witness $n_* = p^{R-1} - 1$, and exact convergence radius $R_p(\varphi_{H_{p^{R-1}+1}}) = p^{-(R-1)/(p^{2R-2}-1)} \to 1^-$.
+  \item \emph{Simultaneous multi-prime tower:} For any finite set of primes $S = \{p_1, \dots, p_k\}$ with $\min(S) > r$, setting $d_S(R) := 1 + \prod_{i=1}^k p_i^{R - 1}$ forces $r_*(r, d_S(R), p_i) \ge R$ and $m_{\min}(C_{r, d_S(R), \varepsilon}, p_i) \ge p_i^R$ simultaneously for every $p_i \in S$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $p^{R-1} \equiv -1 \pmod d$, for $1 \le j \le R - 1$ we have $q_j = d - p^{R - 1 - j}$, so
+\[
+\frac{q_j}{d} \;=\; 1 - \frac{p^{R - 1 - j}}{p^{R - 1} + 1} \;>\; 1 - \frac{1}{p} \;>\; 1 - \frac{1}{r} \;\ge\; \frac{u_j}{r},
+\]
+whereas at $j = R$, $q_R = p^{R-2}$ satisfies $\frac{q_R}{d} < \frac{1}{p} < \frac{1}{r} \le \frac{u_R}{r}$. By Theorem~\ref{thm:superelliptic-kummer}(iii), $r_* = R$. At $r = 2$, $n_* = p^{R-1} - 1$ gives $d n_* + 1 = p^{2R - 2}$ with deficit $R - 1$ (unique steepest first Newton segment of $g$), yielding $R_p = p^{-(R-1)/(p^{2R-2}-1)}$ via the Newton-slope radius law (Theorem~\ref{thm:newton-collapse} below).
+(ii) Putting $N := \prod_{i=1}^k p_i^{R-1}$ and $d_S(R) = N + 1$, every $p_i \in S$ and $1 \le j \le R - 1$ obeys $q_j(p_i) = (N + 1) - N/p_i^j$, so $q_j(p_i)/d_S(R) > 1 - 1/p_i > 1 - 1/r \ge u_j/r$, forcing $r_*(r, d_S(R), p_i) \ge R$ simultaneously.
+\end{proof}
+
+\subsection{Universal \texorpdfstring{$\frac{1}{2}$}{1/2} density conservation law and single-form ceiling \texorpdfstring{\ep{NULL}}{[NULL]}}
+
+Because $r_*(r, d; a, b, p)$ depends for all large primes solely on $p \bmod L$ ($L := \lcm(r, d)$), Dirichlet's theorem on primes in arithmetic progressions \cite{dirichlet1837} \ep{CITED} defines exact rational Dirichlet densities
+\begin{align*}
+\delta_{\ge k}(r, d; a, b) &\;:=\; \lim_{X \to \infty} \frac{\#\{p \le X : r_*(r, d; a, b, p) \ge k\}}{\pi(X)}, \\
+\delta_{\ge k}(r, d) &\;:=\; \delta_{\ge k}(r, d; 1, 0).
+\end{align*}
+One might expect higher cyclic degrees $r \ge 3$ or non-canonical differentials $\omega_{a, b}$ to break the $50\%$ ceiling observed for $r = 2$. The following theorem proves that this is globally impossible.
+
+\begin{theorem}[Universal $\frac{1}{2}$ conservation law and exact trichotomy; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]\label{thm:half-conservation}
+For every $r \ge 2$, $d \ge 3$, $a \ge 1$ ($r \nmid a$), and $b \ge 0$ ($d \nmid (b+1)$), the global Dirichlet density of delayed primes ($m_{\min} \ge p^2$) satisfies the exact universal trichotomy:
+\begin{equation}\label{eq:half-trichotomy}
+\delta_{\ge 2}(r, d; a, b) \;=\; \begin{cases}
+  1 \;\;(\text{$100\%$ $p$-free, exact algebraic integral}) & \text{if } \dfrac{a}{r} - \dfrac{b+1}{d} \in \Z_{\ge 1}, \\[8pt]
+  0 \;\;(\text{never delayed for } p \gg 1) & \text{if } \dfrac{a}{r} - \dfrac{b+1}{d} \in \Z_{\le 0}, \\[8pt]
+  \dfrac{1}{2} \;\;(\text{universal $50\%$ conservation law}) & \text{if } \dfrac{a}{r} - \dfrac{b+1}{d} \notin \Z.
+\end{cases}
+\end{equation}
+In particular \ep{NULL}, no single non-exact superelliptic differential $\omega_{a, b}$ can ever exceed $50\%$ delayed primes globally.
+\end{theorem}
+
+\begin{proof}
+Write $a = m_a r + a_0$ ($1 \le a_0 \le r - 1$), $c := b + 1 = m_c d + c_0$ ($1 \le c_0 \le d - 1$), and $L := \lcm(r, d)$. For $p > \max(rc, da)$ ($p \nmid L$), put $x := (p^{-1} \bmod L) \in (\Z/L\Z)^\times$, $q_1(x) := (c_0 x \bmod d)$, and $u_1(x) := (a_0 x \bmod r)$. As in \eqref{eq:kj-alphaj-id}, $v_p\binom{-a/r}{k_1} \ge 1 \iff (r q_1(x) - d u_1(x)) p > r c - d a$.
+
+\emph{Case~1: $\frac{a}{r} - \frac{c}{d} \notin \Z$ (i.e.\ $\frac{a_0}{r} \neq \frac{c_0}{d}$).} Reducing $a_0/r = a'/r'$ and $c_0/d = c'/d'$ to lowest terms, $\gcd(x, L) = 1$ keeps $(a' x \bmod r')/r'$ and $(c' x \bmod d')/d'$ in lowest terms, so $r q_1(x) = d u_1(x)$ would force $r' = d'$ and $c' = a'$, contradiction. Hence $r q_1(x) \neq d u_1(x)$ for every $x \in (\Z/L\Z)^\times$, so for $p > |rc - da|$, $r_* \ge 2 \iff q_1(x)/d > u_1(x)/r$. The negation involution $x \mapsto -x$ on $(\Z/L\Z)^\times$ is fixed-point-free (since $L \ge 3$) and satisfies
+\[
+\frac{q_1(-x)}{d} - \frac{u_1(-x)}{r} \;=\; \frac{d - q_1(x)}{d} - \frac{r - u_1(x)}{r} \;=\; -\left(\frac{q_1(x)}{d} - \frac{u_1(x)}{r}\right),
+\]
+exchanging $\{x : q_1/d > u_1/r\}$ and $\{x : q_1/d < u_1/r\}$ bijectively. By Dirichlet's theorem \cite{dirichlet1837} \ep{CITED}, $\delta_{\ge 2}(r, d; a, b) = \frac{1}{2}$.
+
+\emph{Case~2: $\frac{a}{r} - \frac{c}{d} = m_a - m_c \in \Z$.} Then $r q_1(x) = d u_1(x)$ for all $x$, so $(r q_1 - d u_1)p > r c - d a$ reduces to $\frac{a}{r} - \frac{c}{d} \ge 1$. If $m_a - m_c \le 0$ then $\delta_{\ge 2} = 0$. If $m := m_a - m_c \ge 1$, the substitution $w = y^d/(1 + \varepsilon y^d)$ transforms $\int y^{c-1}(1 + \varepsilon y^d)^{-a/r} dy$ into $\frac{1}{d}\int w^{c/d - 1}(1 - \varepsilon w)^{m-1} dw$, an exact algebraic function in $\Z_{(p)}[[y]]$ for all $p \nmid r$, giving $\delta_{\ge 2} = 1$.
+\end{proof}

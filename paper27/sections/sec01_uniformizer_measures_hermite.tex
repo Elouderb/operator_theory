@@ -1,0 +1,262 @@
+% ==============================================================================
+% Section 1: Holonomic Uniformizer Effective Irrationality Measures
+% ==============================================================================
+
+\section{Holonomic Uniformizer Effective Irrationality Measures, Triangular-Hermite Halving, Curved \texorpdfstring{$s = -2$}{s = -2} Cayley Bounds, and Foliation Denominators}\label{sec:uniformizer}
+
+This section turns the rational uniformizer $z = y e^y$ of the Lambert $W_1$ function \cite{corless1996} and the Cayley transform $w = (1+sY)/(1-sY)$ of curved $s = -2$ foliations into a self-contained, unconditional Diophantine approximation engine across $\R$, $\Z[i]$, $\Q_5$, and $\Q_2$, while establishing the exact $p$-adic operator-power denominator law for polynomial foliations and the sharp impossibility walls of the method.
+
+\subsection{The \texorpdfstring{$k = 1$}{k = 1} varying-argument trap vs.\ Davis's fixed-\texorpdfstring{$t$}{t} bound}\label{subsec:k1-trap}
+
+Fix any reduced positive rational $r = a/b \in \Q_{>0}$ ($a, b \in \Z_{>0}$, $\gcd(a,b) = 1$), let $y := W_1(r) > 0$ be the unique positive solution of $y e^y = r$, and let $p/q \in \Q_{>0}$ ($\gcd(p,q) = 1$, $q \ge 2$) be a rational approximation. Put $\delta_0 := \min(y/10, 1/20)$. Whenever $|y - p/q| < \delta_0$, we have $t := p/q \in [t_{\min}, t_{\max}] := [y-\delta_0, y+\delta_0] \subset (0,\infty)$. Because $f(u) := u e^u$ has strictly increasing derivative $f'(u) = (1+u)e^u$, setting $\alpha := \frac{aq}{bp} = \frac{r}{t}$ and $M(r) := (1+t_{\max})e^{t_{\max}}$ yields by the Mean Value Theorem:
+\begin{equation}\label{eq:mvt-transfer}
+\bigl|e^t - \alpha\bigr| \;=\; \frac{1}{bp}\bigl|b p e^{p/q} - a q\bigr| \;=\; \frac{q}{p}\left|r - \frac{p}{q}e^{p/q}\right| \;\le\; \frac{M(r)}{t_{\min}}\left|y - \frac{p}{q}\right|.
+\end{equation}
+
+\begin{proposition}[$k = 1$ Hermite Wronskian and varying-argument breakdown; \ep{PROVED (unconditional)} + \ep{NULL}]\label{prop:k1-trap}
+Define Hermite's integer $[n/n]$ Pad\'e polynomials
+\begin{equation}\label{eq:hermite-1-polys}
+P_n(t) \;:=\; \sum_{k=0}^n \frac{(2n-k)!}{(n-k)!\,k!}(-t)^k \;\in\; \Z[t], \qquad Q_n(t) \;:=\; P_n(-t) \;\in\; \Z[t],
+\end{equation}
+with integral remainder $R_n(t) := P_n(t) e^t - Q_n(t) = (-1)^n \frac{t^{2n+1}}{n!}\int_0^1 u^n(1-u)^n e^{tu}\,du$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item $P_n(t)Q_{n+1}(t) - P_{n+1}(t)Q_n(t) = 2(-1)^n t^{2n+1}$ identically for all $n \ge 0$ (verified in Lean~4 by \lean{hermite_wronskian_leading_factor}).
+  \item \emph{(Fixed $t = 1$, Davis \cite{davis1978} \ep{CITED}):} For fixed $t = 1$ and $e^1 \approx P/Q$, clearing $P_n(1), Q_n(1) \in \Z$ incurs no $Q^n$ factor; requiring $Q|R_n(1)| \asymp Q(\frac{e}{4n})^n < \frac{1}{2}$ picks $n \sim \frac{\ln Q}{\ln\ln Q}$ and gives $|e - P/Q| > Q^{-2 - c/\ln\ln Q}$ (at $Q = 10^6, n = 10$: $Q|R_{10}(1)| = 10^{-6.71} \ll 1$).
+  \item \emph{(Varying $t = p/q$, \ep{NULL}):} When $t = p/q$ varies with $q$, clearing $q^n P_n(p/q) \in \Z$ multiplies $R_n$ by $q^{n+1}$, yielding $b p q^n |R_n(p/q)| \asymp q(\frac{e t^2 q}{4n})^n$, which explodes for every $n = o(q)$ (at $q = 10^6, n = 10, t = \Omega$: $q^{11}|R_{10}(\Omega)| = 10^{+47.93}$). Beating $1/2$ forces $n \gtrsim q$, degrading the lower bound to $\exp(-c q\ln q)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Repeated integration by parts on $F_n(u) = \frac{1}{n!}u^n(u-1)^n$ gives \eqref{eq:hermite-1-polys} and the remainder formula. Setting $\Delta_n(t) := P_{n+1}(t)R_n(t) - P_n(t)R_{n+1}(t) = P_n Q_{n+1} - P_{n+1} Q_n$, we have $\deg \Delta_n \le 2n+1$ and leading vanishing term $P_{n+1}(0)(-1)^n \frac{n!}{(2n+1)!}t^{2n+1} = 2(-1)^n t^{2n+1}$, proving (i). Claims (ii)--(iii) follow from $|R_n(t)| \asymp \frac{n!}{(2n+1)!}t^{2n+1} \asymp (\frac{e t^2}{4n})^n$.
+\end{proof}
+
+\subsection{Universal algebraic-exponential uniformizer law (\texorpdfstring{$C_\infty = 4 d_R$}{C\_infty = 4 d\_R}) and fixed-degree transcendence measures}\label{subsec:4dR-law}
+
+To overcome Proposition~\ref{prop:k1-trap}(iii) while preserving the $O(n\ln n)$ holonomic uniformizer structure, we lift from $k = 1$ to Hermite's $(k+1)$-function Type~I Pad\'e system on $(1, e^t, \dots, e^{kt})$ \cite{hermite1873,mahler1932,waldschmidt1978}. Fix integers $k, m \ge 1$, put $S := (k+1)(m+1)$, and for each $i \in \{0, \dots, k\}$ define along any positively oriented contour $\Ccal$ enclosing $\{0, 1, \dots, k\}$:
+\begin{equation}\label{eq:hermite-kp1}
+R^{(i)}(t) \;:=\; \frac{1}{2\pi i}\oint_{\Ccal} \frac{e^{tz}}{(z-i)\prod_{\ell=0}^k (z-\ell)^{m+1}}\,dz \;=\; \sum_{j=0}^k A_{i,j}(t)\, e^{jt},
+\end{equation}
+where $A_{i,j}(t) := \Res_{z=j} \frac{e^{t(z-j)}}{(z-i)\prod_{\ell=0}^k (z-\ell)^{m+1}}$. Under $z = y e^y$, \eqref{eq:hermite-kp1} pulls back to the bivariate holonomic form $F_{k,m}^{(i)}(z,y) := \sum_{j=0}^k y^{k-j} z^j A_{i,j}(y) = y^k R^{(i)}(y) = O(z^{S+k})$.
+
+\begin{lemma}[Exact $3$-line Hermite determinant; \ep{PROVED (unconditional)}]\label{lem:hermite-det}
+For all integers $k, m \ge 1$, $\deg_t A_{i,j}(t) = m + \delta_{i,j}$, $R^{(i)}(t) = \frac{t^S}{S!} + O(t^{S+1})$, and
+\begin{equation}\label{eq:hermite-det}
+\det\bigl(A_{i,j}(t)\bigr)_{0 \le i,j \le k} \;=\; \left(\prod_{i=0}^k \frac{(-1)^{i(m+1)}}{(m+1)!\,\bigl(i!\,(k-i)!\bigr)^{m+1}}\right) t^{(k+1)(m+1)} \neq 0 \quad (\forall t \neq 0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expanding $e^{tz} = \sum_{\nu \ge 0} \frac{t^\nu}{\nu!} z^\nu$ in \eqref{eq:hermite-kp1}, the integrand decays as $z^{\nu - (S+1)}$ at $\infty$, so the residue vanishes for $0 \le \nu < S$ and equals $1$ at $\nu = S$, giving $R^{(i)}(t) = \frac{t^S}{S!} + O(t^{S+1})$. With $m_j := m + \delta_{i,j}$, $A_{i,j}(t)$ has degree $m_j$ and diagonal leading coefficient $\lc_t(A_{i,i}) = \frac{(-1)^{i(m+1)}}{(m+1)!(i!(k-i)!)^{m+1}}$. In $\Delta(t) := \det(A_{i,j}(t))$, every permutation $\sigma \in S_{k+1}$ contributes degree $\le \sum_i (m + \delta_{i,\sigma(i)}) \le S$, with equality uniquely at $\sigma = \id$. Replacing column~$0$ by $\sum_{j=0}^k A_{i,j}(t)e^{jt} = R^{(i)}(t) = O(t^S)$ forces $\ord_{t=0}\Delta(t) \ge S \ge \deg_t \Delta(t)$, proving \eqref{eq:hermite-det} (formalized in Lean~4 as \lean{hermite_det_eq_monomial} and \lean{hermite_det_eval_ne_zero}).
+\end{proof}
+
+Now consider any general rational algebraic-exponential equation
+\begin{equation}\label{eq:alg-exp-eq}
+R(y)\, e^{\lambda y} \;=\; \frac{a}{b}, \qquad R(y) = \frac{P(y)}{Q(y)} \in \Q(y)^\times, \quad d_R := \max(\deg P, \deg Q) \ge 1,
+\end{equation}
+with primitive coprime $P, Q \in \Z[y]$, $\lambda = \lambda_1/\lambda_2 \in \Q^\times$ ($\gcd(\lambda_1,\lambda_2)=1$, $\lambda_1, \lambda_2 > 0$ after replacing $(R,\lambda,a/b)$ by $(1/R,-\lambda,b/a)$ if needed), and $a/b \in \Q^\times$ ($\gcd(a,b)=1$, $b \ge 1$).
+
+\begin{theorem}[Universal algebraic-exponential uniformizer law ($C_\infty = 4 d_R$); \ep{PROVED (unconditional)} + \ep{NUMERICAL}]\label{thm:alg-exp-4dR}
+For every equation \eqref{eq:alg-exp-eq}, every real root $y_* \neq 0$ satisfying $P(y_*)Q(y_*) \neq 0$ and $R'(y_*) + \lambda R(y_*) \neq 0$, every $\varepsilon > 0$, and every reduced rational $p/q$ ($q \ge 2$):
+\begin{equation}\label{eq:4dR-bound}
+\left|y_* - \frac{p}{q}\right| \;>\; \exp\!\left(-\bigl(4 d_R + \varepsilon\bigr)\,\frac{(\ln q)^2}{\ln\ln q}\right) \qquad \bigl(\forall\, q \ge q_0(R,\lambda,a/b,y_*,\varepsilon)\bigr),
+\end{equation}
+with sharp asymptotic constant $C_\infty(R,\lambda) = 4 d_R$ strictly independent of $\lambda$ (and strictly larger than the unweighted $(1+\sqrt{d_R})^2$ whenever $d_R > 1$). In particular:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item For generalized Wright equations $y^{u/v} e^y = a/b$ ($\gcd(u,v)=1$, $v \ge 1$), raising to the $v$-th power gives $d_R = |u|$, hence $C_\infty = 4|u|$; when $a/b = (a_0/b_0)^2$ is a rational square (e.g.\ $y^2 e^y = 1$), radical reduction $y e^{y/2} = 1$ lowers $d_R$ from $2$ to $1$ and halves $C_\infty$ from $8$ to $4$. For $r$-Lambert equations $y e^y + r y = a/b$, $R(y) = \frac{by}{a - bry}$ has $d_R = 1$, giving $C_\infty = 4$.
+  \item For the depth-$2$ inverse $W_2(z)$ solving $y^y = z$ ($W_2(z) = e^{W_1(\ln z)}$), direct $[n/n]$ Pad\'e on $W_2(1+u)$ hits the non-holonomic wall $\ln H_n \asymp c_{W_2} n^2 \ln n$ ($c_{W_2}(11) = 0.7664$, $\log_{10} H_{11} = 96.58$, \ep{NULL}), whereas at every $z = e^{a/b}$ ($a/b \in \Q_{>0}$) the identity $|W_2(e^{a/b}) - p/q| = \frac{p}{q W_1(a/b)}|\frac{aq}{bp} - W_1(a/b)|$ transfers \eqref{eq:4dR-bound} (and Theorem~\ref{thm:triangular-hermite} below) directly to $W_2(e^{a/b})$, including $W_2(e) = e^\Omega = 1/\Omega = 1.76322283435\dots$ (explicit $C = 20.55$ for all $q \ge 10^4$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Choose $\delta_0 > 0$ small enough that $I := [y_* - \delta_0, y_* + \delta_0]$ avoids $0$ and all zeros of $P, Q$ and $f'(u) = (R'(u) + \lambda R(u))e^{\lambda u}$. Assume $p/q \in I$ (otherwise \eqref{eq:4dR-bound} is trivial for large $q$), put $t := \lambda p/q = \frac{\lambda_1 p}{\lambda_2 q} \neq 0$, $\alpha := \frac{a}{b R(p/q)} = \frac{a \widetilde{Q}(p,q)}{b \widetilde{P}(p,q)}$ where $\widetilde{P}(p,q) := q^{d_R} P(p/q) \in \Z$ and $\widetilde{Q}(p,q) := q^{d_R} Q(p/q) \in \Z$, and set $R_{\min} := \min_I |R| > 0$, $M_f := \max_I |f'|$. Then $|e^t - \alpha| \le \frac{M_f}{R_{\min}}|y_* - p/q|$.
+
+By Lemma~\ref{lem:hermite-det}, $\det(A_{i,j}(t)) \neq 0$, so some $i \in \{0,\dots,k\}$ yields $\sum_{j=0}^k A_{i,j}(t)\alpha^j \neq 0$. Expanding the residue $A_{i,j}(t)$ shows that all denominators divide $(m+1)!(k!)^{m+1} D_k^{m+1}$ where $D_k := \lcm(1,\dots,k)$, because $\binom{k}{j} \in \Z$ implies $(j!(k-j)!)^{m+1} \mid (k!)^{m+1}$ and the remaining linear factors $|j-\ell|$ have total exponent $\le m+1$ (Lean~4: \lean{hermite_clearing_choose_dvd}). Setting
+\begin{equation}\label{eq:clearing-M}
+\Mcal_{k,m} \;:=\; (m+1)!\,(k!)^{m+1}\, D_k^{m+1}\, (\lambda_2 q)^{m+1}\, \bigl|b\,\widetilde{P}(p,q)\bigr|^k \;\in\; \Z_{>0},
+\end{equation}
+we obtain $N := \Mcal_{k,m}\sum_{j=0}^k A_{i,j}(t)\alpha^j \in \Z \setminus \{0\}$, hence $|N| \ge 1$.
+
+Integrating \eqref{eq:hermite-kp1} along $|z - k/2| = R := \frac{S}{|t|} + \frac{k}{2}$ (where $|z-\ell| \ge S/|t|$) gives $|R^{(i)}(t)| \le (1 + \frac{k|t|}{2S})e^{k|t|}(\frac{e|t|}{S})^S$. Applying Hanson's bound $D_k \le 3^k$ \cite{hanson1972}, $(m+1)! e^{m+1}(m+1)^{-(m+1)} < 3\sqrt{m+1}$, and $\frac{k!\,e^k}{(k+1)^{k+1}} \le \frac{e}{4} < 1$, the factorials cancel cleanly: with $B_P := b\max_I |P|$,
+\begin{equation}\label{eq:rem-upper}
+\Mcal_{k,m}|R^{(i)}(t)| \;<\; 3\sqrt{m+1}\left(1 + \frac{|t|_{\max}}{2}\right) e^{k|t|_{\max}} \bigl(B_P q^{d_R}\bigr)^k \left(\frac{3^k |t|_{\max}^{k+1} \lambda_2 q}{(m+1)^k}\right)^{m+1}.
+\end{equation}
+Similarly, integrating $A_{i,j}(t)$ along the circle $|z - j| = \frac{1}{2}$ yields the bound $|A_{i,j}(t)| \le 2^{m+2} e^{|t|/2} 2^{k(m+1)}(j!(k-j)!)^{-(m+1)}$. Multiplying by $(k!)^{m+1} D_k^{m+1}$ then gives $(k!)^{m+1} D_k^{m+1}|A_{i,j}(t)| \le 2^{m+2} e^{|t|/2} 12^{k(m+1)}$ with zero $k^{km}$ blowup. With $B_0 := \max(e^{|t|_{\max}}, |a|/(b R_{\min}))$, since $|e^{jt}-\alpha^j| \le j B_0^{j-1}|e^t-\alpha|$:
+\begin{multline}\label{eq:linear-form-bound}
+1 \;\le\; |N| \;\le\; \Mcal_{k,m}|R^{(i)}(t)| \\
++\; k^2 B_0^k\, 2^{m+2} e^{|t|_{\max}/2}(m+1)!\,12^{k(m+1)} (\lambda_2 q)^{m+1}(B_P q^{d_R})^k \frac{M_f}{R_{\min}}\left|y_* - \frac{p}{q}\right|.
+\end{multline}
+Taking $k = \lceil \alpha_0 \frac{\ln q}{\ln\ln q}\rceil$ and $m = \lceil \beta_0 \frac{\ln q}{\ln\ln q}\rceil$, the logarithm of \eqref{eq:rem-upper} is $(\beta_0 + d_R\alpha_0 - \alpha_0\beta_0 + o(1))\frac{(\ln q)^2}{\ln\ln q}$, which is $< -\ln 2$ for large $q$ whenever $\frac{d_R}{\beta_0} + \frac{1}{\alpha_0} < 1$. The second term of \eqref{eq:linear-form-bound} then exceeds $\frac{1}{2}$, and its logarithm is $(\beta_0 + d_R\alpha_0 + o(1))\frac{(\ln q)^2}{\ln\ln q}$ (every $km\ln 12$ and $m\ln m$ term is $O(\frac{(\ln q)^2}{(\ln\ln q)^2})$). By exact AM--GM (Lean~4: \lean{am_gm_four_dR_ge}, \lean{four_dR_gt_unweighted_sq}),
+\begin{equation}\label{eq:am-gm-4dR}
+(\beta_0 + d_R\alpha_0)\left(\frac{d_R}{\beta_0} + \frac{1}{\alpha_0}\right) \;=\; 2 d_R + \left(\frac{\beta_0}{\alpha_0} + d_R^2\frac{\alpha_0}{\beta_0}\right) \;\ge\; 4 d_R,
+\end{equation}
+uniquely minimized at $\alpha_0^* = 2$, $\beta_0^* = 2 d_R$, proving \eqref{eq:4dR-bound}. Parts~(i) and~(ii) follow directly (Lean~4: \lean{radical_reduction_y2_exp_y}, \lean{W2_exp_transfer_identity}).
+\end{proof}
+
+\begin{remark}[Exact $2$-variable Schanuel boundary on $W_2(z)$; \ep{CITED} + \ep{OPEN}]\label{rem:w2-schanuel}
+At $z = e^{a/b}$, $\ln z \in \Q$ keeps $W_2(e^{a/b})$ inside the $1$-variable uniformizer regime of Theorem~\ref{thm:alg-exp-4dR}. At rational $z = a/b \in \Q_{>0}$ not of the form $r^r$ (e.g.\ $W_2(2) = 1.559610\dots$), $W_2(a/b)$ is unconditionally transcendental by Gelfond--Schneider \cite{gelfond1934} and obeys $|W_2(a/b) - p/q| > \exp(-C(\ln q)^3)$ via the $2$-logarithm linear form of Laurent--Mignotte--Nesterenko \cite{laurent-mignotte-nesterenko1995}. By contrast, even irrationality of $\ln W_2(a/b) = W_1(\ln(a/b))$ (such as $W_1(\ln 2)$) requires $2$-variable Schanuel $\mathrm{Sch}_2$ and remains \ep{OPEN}.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Certified unconditional effective constants ($\forall q \ge 10^4$) for $W_1(a/b)$ and generalized algebraic-exponential roots under Theorem~\ref{thm:alg-exp-4dR}.}
+\label{tab:alg-exp-constants}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lccrcccc@{}}
+\toprule
+Equation / Target & $d_R$ & $\lambda$ & Root $y_*$ ($120$-dps) & $C_{\mathrm{eff}}$ ($q \ge 10^4$) & $C_{\mathrm{asymp}}$ & $C_\infty$ & Max CF \\
+\midrule
+$\Omega = W_1(1)$ & $1$ & $1$ & $0.5671432904\dots$ & $19.55$ & $4.1209$ & $4$ ($\to 2$) & $0.0292$ \\
+$W_1(1/2)$ & $1$ & $1$ & $0.3517337112\dots$ & $19.56$ & $4.1209$ & $4$ ($\to 2$) & $0.0291$ \\
+$W_1(1/10)$ & $1$ & $1$ & $0.0912765272\dots$ & $19.58$ & $4.1209$ & $4$ ($\to 2$) & $0.0401$ \\
+$W_1(2)$ & $1$ & $1$ & $0.8526055020\dots$ & $19.77$ & $4.1209$ & $4$ ($\to 2$) & $0.0268$ \\
+$y^{1/2} e^y = 1$ ($y e^{2y}=1$) & $1$ & $2$ & $0.4263027510\dots$ & $19.54$ & $4.1209$ & $4$ ($\to 2$) & $0.0408$ \\
+$y^2 e^y = 2$ (non-square) & $2$ & $1$ & $0.9012010317\dots$ & $37.10$ & $8.2418$ & $8$ ($\to 4$) & $0.0285$ \\
+$y^2 e^y = 1$ (rad.\ $y e^{y/2}=1$) & $1$ & $1/2$ & $0.7034674225\dots$ & $19.74$ & $4.1209$ & $4$ ($\to 2$) & $0.0465$ \\
+$y e^y + y = 1$ ($r$-Lambert) & $1$ & $1$ & $0.4010581375\dots$ & $19.68$ & $4.1209$ & $4$ & $0.0350$ \\
+$(y^2 + 1)e^y = 2$ & $2$ & $1$ & $0.4832593897\dots$ & $37.05$ & $8.2418$ & $8$ & $0.0220$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Fixed-degree transcendence measure for $W_1(a/b)$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:deg-d-transcendence}
+For every fixed degree $d \ge 1$, every $a/b \in \Q_{>0}$, every $\varepsilon > 0$, and every nonzero polynomial $P(X) \in \Z[X]$ of degree $\le d$ and height $H = H(P) \ge 2$:
+\begin{equation}\label{eq:deg-d-bound}
+\bigl|P\bigl(W_1(a/b)\bigr)\bigr| \;>\; \exp\!\left(-(4 + \varepsilon)\,\frac{(\ln H)^2}{\ln\ln H}\right) \qquad \bigl(\forall\, H \ge H_0(a/b, d, \varepsilon)\bigr),
+\end{equation}
+with leading constant $4 + \varepsilon$ independent of $d$ (and threshold $\ln\ln H_0(d) \gtrsim (d-1)\ln(2e)$). Explicitly, at $d = 2$ for $\Omega = W_1(1)$, every irreducible quadratic $P \in \Z[X]$ of height $H \ge 10^9$ satisfies $|P(\Omega)| > \exp(-67.3143\,(\ln H)^2/\ln\ln H)$, verified against five exact integer LLL quadratic approximations up to $H = 7.52 \times 10^{14}$ (all margins $\le 0.0129$).
+\end{theorem}
+
+\begin{proof}
+First assume $P(X) = a_d \prod_{\sigma=1}^d (X - \xi_\sigma) \in \Z[X]$ is primitive irreducible with closest root $\xi_1$ to $y := W_1(a/b)$ and Mahler measure $M(\xi) \le \sqrt{d+1}\, H$. Put $C_{k,m} := (m+1)!(k!)^{m+1} D_k^{m+1}$ and $\alpha := a/(b\xi_1)$. By Lemma~\ref{lem:hermite-det}, pick $i$ with $\Lambda_i := \sum_{j=0}^k A_{i,j}(\xi_1)\alpha^j \neq 0$, and define
+\[
+G(X) \;:=\; \sum_{j=0}^k a^j b^{k-j} X^{k-j}\bigl(C_{k,m} A_{i,j}(X)\bigr) \;\in\; \Z[X], \qquad \deg G \;\le\; L := m + k + 1.
+\]
+Since $G(\xi_1) = (b\xi_1)^k C_{k,m}\Lambda_i \neq 0$ and $P$ is irreducible, $1 \le |\Res_X(P,G)| = a_d^L |G(\xi_1)| \prod_{\sigma=2}^d |G(\xi_\sigma)|$. Integrating the Taylor coefficients of $A_{i,j}$ on $|w - j| = \frac{1}{5}$ yields $C_{k,m}|A_{i,j}(z)| \le (m+1)!\,5^{m+2} e^{1/5} (7.5)^{k(m+1)}\max(1,|z|)^{m+1}$ for all $z \in \C$ (using $\frac{5}{4}\cdot 2\cdot 3 = 7.5$, Lean~4: \lean{resultant_contour_constant}). Consequently,
+\[
+a_d^L \prod_{\sigma=2}^d |G(\xi_\sigma)| \;\le\; M(\xi)^{m+k+1}\Bigl((k+1)\max(a,b)^k (m+1)!\,5^{m+2} e^{1/5}(7.5)^{k(m+1)}\Bigr)^{d-1}.
+\]
+Choosing $k = \lceil \alpha_0 \frac{\ln H}{\ln\ln H}\rceil$ and $m = \lceil \beta_0 \frac{\ln H}{\ln\ln H}\rceil$ with $\frac{1}{\alpha_0} + \frac{1}{\beta_0} < 1$, the $(d-1)k(m+1)\ln(7.5)$ factor is $O_d((\ln H)^2/(\ln\ln H)^2) = o_d((\ln H)^2/\ln\ln H)$, so the remainder decays below $\frac{1}{2}$ for $H \ge H_0(a/b,d,\alpha_0,\beta_0)$ and yields $|y - \xi_1| > \exp(-(\alpha_0+\beta_0+o_d(1))(\ln H)^2/\ln\ln H)$. Mahler's root-separation bound \cite{mahler1964} transfers this to $|P(y)|$ at cost $O_d(\ln H)$. For reducible $P = c\prod_{\nu=1}^s Q_\nu$, Gelfond's Lemma \cite{gelfond1934} gives $\sum \ln H_\nu \le \ln H + d$, and convexity of $x \mapsto x^2/\ln x$ on $[e^2,\infty)$ extends \eqref{eq:deg-d-bound} to all nonzero $P \in \Z[X]$ of degree $\le d$.
+\end{proof}
+
+\subsection{Triangular-Hermite halving (\texorpdfstring{$C_\infty = 2$}{C\_infty = 2}) and the parametric obstruction theorem}\label{subsec:triangular-hermite}
+
+In Theorem~\ref{thm:alg-exp-4dR}, clearing $A_{i,j}(p/q)$ and $\alpha^j$ separately by $q^{m+1}$ and $(bp)^k$ ignored an exact arithmetic cancellation specific to $W_1(a/b)$: because $t = p/q$ and $\alpha = \frac{aq}{bp}$ satisfy $t \cdot \alpha = \frac{a}{b}$, every monomial $t^r \alpha^j = (\frac{a}{b})^j p^{r-j} q^{j-r}$ carries \emph{no negative power of $q$} whenever $r \le j$ (Lean~4: \lean{pq_cancellation_identity}, \lean{pq_monomial_clearing}). Replacing equal multiplicities $m_\ell = m$ by the \emph{triangular multiplicity profile} $m_\ell := \ell$ ($0 \le \ell \le k$) halves the universal asymptotic constant from $4$ to $2$.
+
+\begin{theorem}[Triangular-Hermite $C_\infty = 2$ halving; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:triangular-hermite}
+Fix $k \ge 1$, set $S := \sum_{\ell=0}^k (\ell+1) = \frac{(k+1)(k+2)}{2}$, and define for $i \in \{0,\dots,k\}$:
+\begin{equation}\label{eq:tri-hermite}
+R_{\mathrm{tri}}^{(i)}(t) \;:=\; \frac{1}{2\pi i}\oint_{\Ccal} \frac{e^{tz}}{(z-i)\prod_{\ell=0}^k (z-\ell)^{\ell+1}}\,dz \;=\; \sum_{j=0}^k A_{i,j}^{\mathrm{tri}}(t)\, e^{jt}.
+\end{equation}
+Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item $\deg_t A_{i,j}^{\mathrm{tri}}(t) = j + \delta_{i,j}$, $R_{\mathrm{tri}}^{(i)}(t) = \frac{t^S}{S!} + O(t^{S+1})$, and
+  \begin{equation}\label{eq:tri-det}
+  \det\bigl(A_{i,j}^{\mathrm{tri}}(t)\bigr)_{0 \le i,j \le k} \;=\; \left(\prod_{i=0}^k \frac{1}{(i+1)!}\prod_{\ell \neq i}(i-\ell)^{-(\ell+1)}\right) t^S \;\neq\; 0 \qquad (\forall\, t \neq 0).
+  \end{equation}
+  \item Putting $L_k := \lcm_{0 \le j \le k}\prod_{\ell \neq j}|j-\ell|^{\ell+1}$, the multiplier $\Mcal_k^{\mathrm{tri}} := (k+1)!\, L_k\, D_k^{k+1}\, q(bp)^k \in \Z_{>0}$ (carrying only $q^1$, not $q^m$) clears every $A_{i,j}^{\mathrm{tri}}(p/q)\alpha^j$ to an integer, with $\ln L_k \le \frac{(k+1)^2}{2}(\ln k + 0.76) + \frac{\ln 3}{2} k^2$ and $\ln(L_k/\prod_{\ell \neq j}|j-\ell|^{\ell+1}) = O(k^2)$ uniformly in $j$.
+  \item For every $a/b \in \Q_{>0}$, every $\varepsilon > 0$, and every reduced $p/q \in \Q_{>0}$:
+  \begin{equation}\label{eq:C2-bound}
+  \left|W_1\!\left(\frac{a}{b}\right) - \frac{p}{q}\right| \;>\; \exp\!\left(-(2 + \varepsilon)\,\frac{(\ln q)^2}{\ln\ln q}\right) \qquad \bigl(\forall\, q \ge q_0(a/b,\varepsilon)\bigr),
+  \end{equation}
+  certified at $C_{\mathrm{asymp}} = 2.0798 \to 2$ ($\alpha_0 = 2.05$). More generally, for any monomial Wright equation $y^u e^{vy} = a/b$ ($u, v \in \Z_{>0}$), the $u$-step ramped profile $m_\ell = u\ell$ halves Theorem~\ref{thm:alg-exp-4dR}'s $4u$ to $C_\infty = 2u = 2 d_R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For any $\sigma \in S_{k+1}$, $\sum_{i=0}^k \deg A_{i,\sigma(i)}^{\mathrm{tri}} = \sum_{i=0}^k (\sigma(i) + \delta_{i,\sigma(i)}) = \frac{k(k+1)}{2} + \#\{i : \sigma(i) = i\} \le S$ with unique equality at $\sigma = \id$ (Lean~4: \lean{triPermDeg_le}, \lean{triPermDeg_lt_of_ne_one}), while $R_{\mathrm{tri}}^{(i)}(t) = O(t^S)$ forces $\ord_{t=0}\det \ge S$, proving \eqref{eq:tri-det}.
+
+(ii) Since $\deg A_{i,j}^{\mathrm{tri}} \le j+1$, every monomial $(p/q)^r(aq/bp)^j$ has $q$-exponent $j - r \ge -1$ and $p$-exponent $r - j \ge -k$, so $q(bp)^k$ clears all $p, q$ denominators. For every prime $p \le k$, every $a \ge 1$, and every $j \in \{0,\dots,k\}$, setting $r_0 := j \bmod p^a$ and $N_a := \lfloor(k-r_0)/p^a\rfloor p^a \le k - r_0$ gives
+\[
+\sum_{\substack{0 \le \ell \le k,\, \ell \neq j \\ \ell \equiv j \pmod{p^a}}} (\ell + 1) \;=\; \frac{N_a(N_a + 2 r_0 + 2)}{2 p^a} + \frac{N_a}{2} - (j - r_0) \;\le\; \frac{(k+1)^2}{2 p^a} + \frac{k}{2}.
+\]
+Summing over $1 \le a \le \log_p k$, multiplying by $\ln p$, and summing over primes $p \le k$ via Rosser--Schoenfeld's $\sum_{p \le k}\frac{\ln p}{p} < \ln k$ \cite{rosser-schoenfeld1962}, $\sum_p \frac{\ln p}{p(p-1)} < 0.76$, and Hanson's $\ln D_k \le k\ln 3$ \cite{hanson1972} gives $\ln L_k < \frac{(k+1)^2}{2}(\ln k + 0.76) + \frac{\ln 3}{2} k^2$. Meanwhile $\int_0^1 t\ln|t-x|\,dt \ge -0.87$ yields $\sum_{\ell \neq j}(\ell+1)\ln|j-\ell| \ge \frac{(k+1)^2}{2}\ln k - 1.1 k^2$ uniformly in $j$, so the ratio $L_k/\prod_{\ell \neq j}|j-\ell|^{\ell+1}$ is $e^{O(k^2)}$.
+
+(iii) In $\Mcal_k^{\mathrm{tri}}|R_{\mathrm{tri}}^{(i)}(t)|$, the remainder decay $-\ln(S!) = -k^2\ln k + O(k^2)$ combines with $+\ln L_k = +\frac{1}{2}k^2\ln k + O(k^2)$ and $+k\ln q$ to give
+\begin{align*}
+\ln\bigl(\Mcal_k^{\mathrm{tri}}|R_{\mathrm{tri}}^{(i)}(t)|\bigr) &\;=\; k\ln q - \frac{1}{2}k^2\ln k + O(k^2) \\
+&\;=\; \left(\alpha_0 - \frac{1}{2}\alpha_0^2 + o(1)\right)\frac{(\ln q)^2}{\ln\ln q} \;<\; -\ln 2
+\end{align*}
+for $k = \lceil \alpha_0 \frac{\ln q}{\ln\ln q}\rceil$ whenever $\alpha_0 > 2$, while the linear-form multiplier has logarithm $(\alpha_0 + o(1))\frac{(\ln q)^2}{\ln\ln q}$. Letting $\alpha_0 \to 2^+$ yields \eqref{eq:C2-bound}.
+\end{proof}
+
+\begin{theorem}[Parametric obstruction across all Hermite profiles and $2$D simultaneous wall; \ep{PROVED (unconditional)} + \ep{NULL} + \ep{OPEN}]\label{thm:parametric-obstruction}
+The following obstructions and independence boundaries hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Sharp global optimality of $C_\infty = 2$ and $4 d_R$, \ep{NULL}):} For any unequal-multiplicity Hermite profile $\mathbf{m} = (m_0,\dots,m_k)$ ($\ord_0 A_j = 0$, $S = \sum_{\ell=0}^k(m_\ell+1)-1$), averaging $\ln L(\mathbf{m})$ over $j \in \{0,\dots,k\}$ gives $\ln L(\mathbf{m}) \ge S(\ln k - 2)$, hence $\ln(S!/L(\mathbf{m})) \le S\ln(eS/k) + O(S)$. With $p/q$-cancellation ($E = E_q + k$, $m_j \le E_q + j$), $S \le \frac{1}{2}E^2 + O(E)$ forces $C_\infty(c) = \frac{(c+1)^2}{c+1/2} \ge 2$ ($c = E_q/k \ge 0$), uniquely minimized at $c = 0$ (Theorem~\ref{thm:triangular-hermite}). Without cancellation ($E_q = \max_j m_j$, $E_p = d_R k$), $C_\infty(c) = d_R\frac{(c+1)^2}{c} \ge 4 d_R$, uniquely minimized at equal multiplicities (Theorem~\ref{thm:alg-exp-4dR}; Lean~4: \lean{triangular_profile_constant_ge_two}, \lean{unequal_no_cancel_constant_ge_four}, \lean{parametric_S_le_half_E_sq}). In particular, no polynomial-in-$t$ Hermite profile breaks $(\ln q)^2/\ln\ln q$ (finite $\mu_{\mathrm{eff}}(W_1(a/b)) < \infty$ remains \ep{OPEN}).
+  \item \emph{($2$D simultaneous approximation LCM wall, \ep{NULL}):} Attempting simultaneous Hermite approximation to $(W_1(r_1), W_1(r_2))$ on nodes $\omega_{j_1,j_2} = j_1 p_1 + j_2 p_2$ ($0 \le j_1,j_2 \le k$, $K = (k+1)^2$) at $u = 1/q$ yields $\ln L_{2\mathrm{d}}/(K\ln q) \to 2 > 1$ (certified $1.256, 1.418, 1.519, 1.575$ for $k = 2,3,4,5$), swamping $u^K = q^{-K}$ by $q^{+K(m+1)}$.
+  \item \emph{(Unconditional $\Q$-independence vs.\ $\mathrm{Sch}_2$):} For any distinct $r_1 \neq r_2 \in \Q_{>0}$, $\{W_1(r_1), W_1(r_2)\}$ is unconditionally $\Q$-linearly independent: if $c_1 W_1(r_1) = c_2 W_1(r_2)$ with $c_1, c_2 \in \Z_{>0}$, $\gcd(c_1,c_2)=1$, setting $y := W_1(r_1)/c_2$ and eliminating $e^{c_1 c_2 y}$ forces $y^{c_2 - c_1} \in \Q_{>0}$, contradicting Lindemann--Weierstrass \cite{lindemann1882} unless $c_1 = c_2 = 1$ ($r_1 = r_2$). Adjoining $1$ (linear independence of $\{1, W_1(r_1), W_1(r_2)\}$) reduces to $e^{c_0} = (r_1/W_1(r_1))^{c_1}(r_2/W_1(r_2))^{c_2}$ and remains \ep{OPEN} under $\mathrm{Sch}_2$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Curved \texorpdfstring{$s = -2$}{s = -2} Cayley uniformizer measures across \texorpdfstring{$\R$, $\Z[i]$, $\Q_5$, and $\Q_2$}{R, Z[i], Q\_5, and Q\_2}}\label{subsec:curved-cayley}
+
+Let $T_1(z)$ solve $y\tanh y = z$ and $U_1(z)$ solve $y\tan y = z$. Direct $[n/n]$ Pad\'e on the even power series $T_1(z)^2 = z + \frac{1}{3}z^2 + \frac{4}{45}z^3 + \dots$ and $U_1(z)^2 = -T_1(-z)^2$ satisfies exact sign duality $H_n(T_1^2) = H_n(U_1^2)$ and hits the non-holonomic wall $\ln H_n \asymp c_{\tanh} n^2 \ln n$ ($c_{\tanh}(10) = 1.0756$, $\log_{10} H_{10} = 107.56$, \ep{NULL}). Passing to the Cayley uniformizer collapses the height back to $O(n\ln n)$ across both real/complex and $p$-adic completions.
+
+\begin{theorem}[Hyperbolic and {$\Z[i]$} Robin measures; \ep{PROVED (unconditional)} + \ep{NUMERICAL}]\label{thm:curved-real-zi}
+Fix any $a/b \in \Q_{>0}$ ($\gcd(a,b)=1$, $b \ge 1$) and $\varepsilon > 0$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Hyperbolic roots $y\tanh y = a/b$):} Writing $y\tanh y = a/b$ as $\frac{by-a}{by+a} e^{2y} = 1$ ($d_R = 1, \lambda = 2$, Lean~4: \lean{cayley_hyperbolic_iff}), Theorem~\ref{thm:alg-exp-4dR} gives $|y_* - p/q| > \exp(-(4+\varepsilon)(\ln q)^2/\ln\ln q)$ ($\forall q \ge q_0$). For the Laplace limit $y\tanh y = 1$ ($y_* = 1.1996786402\dots$), explicit $C_{\mathrm{eff}} = 44.29$ holds for all $q \ge 10^4$ (and $C_{\mathrm{eff}} = 31.09$ at $a/b = 1/2$, $102.86$ at $a/b = 2$).
+  \item \emph{(All Robin eigenvalues $y\tan y = a/b$ via $\Z[i]$ without norm-squaring loss):} For every $m \ge 1$, the unique $m$-th positive root $y_m \in ((m-1)\pi, (m-\frac{1}{2})\pi)$ of $y\tan y = a/b$ satisfies the same bound $|y_m - p/q| > \exp(-(4+\varepsilon)(\ln q)^2/\ln\ln q)$ (explicit $C_{\mathrm{eff}} = 30.00$ for $y_1 = 0.8603335890\dots$ and $143.66$ for $y_2 = 3.4256184594\dots$ at $a/b = 1$, $\forall q \ge 10^4$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) is immediate from Theorem~\ref{thm:alg-exp-4dR}. For~(ii), the complex Cayley transform $e^{2iy} = \frac{by+ia}{by-ia}$ (Lean~4: \lean{cayley_trig_iff}) at $t := 2ip/q$ and $\alpha := \frac{bp+iaq}{bp-iaq}$ gives $|e^{2ip/q} - \alpha| = \frac{2b|\cos(p/q)|}{\sqrt{(bp/q)^2+a^2}}|\frac{p}{q}\tan\frac{p}{q} - \frac{a}{b}|$. Choosing $i$ via Lemma~\ref{lem:hermite-det} so $\sum_{j=0}^k A_{i,j}(t)\alpha^j \neq 0$, multiplying by $C_{k,m} q^{m+1}(bp - iaq)^k \in \Z[i]$ yields a nonzero Gaussian integer $M \in \Z[i] \setminus \{0\}$, whence $|M| \ge 1$ directly with zero conjugate norm-squaring loss (Lean~4: \lean{gaussian_int_norm_ge_one}). Moreover, both $e^t$ and $\alpha$ lie on the unit circle ($B_0 = 1$, Lean~4: \lean{cayley_unit_circle_norm}), and $t \in i\R$ halves the contour growth on $|z-k/2| = R$ to $e^{k|t|/2}$. Optimizing $k = m \sim c_0\frac{\ln q}{\ln\ln q}$ ($c_0 \to 2^+$) yields $C_\infty = 4 + \varepsilon$.
+\end{proof}
+
+Over $\Qp$, the finite convergence radius $R_p(\exp_p) = p^{-1/(p-1)}$ removes the $\ln m$ factorial bonus of entire $\exp(z)$, replacing $(\ln q)^2/\ln\ln q$ by $(\ln H)^2$ where $H := \max(|r|, s)$ for $r/s \in \Q$ ($\gcd(r,s)=1, s > 0$).
+
+\begin{theorem}[$p$-Adic Hermite measures in $\Q_5$ and the $2$-adic radius-boost miracle in $\Q_2$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:padic-measures}
+The following unconditional $p$-adic irrationality measures hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{($p$-Adic Lambert $W_{1,p}(p^{m_0}a/b)$):} For any odd prime $p$, $z_0 = p^{m_0}a/b$ ($p \nmid ab$), and $y_p = W_{1,p}(z_0)$, the exact ultrametric isometry $|z_0 - (r/s)\exp_p(r/s)|_p = |y_p - r/s|_p$ holds whenever $|y_p - r/s|_p < p^{-m_0}$. Taking minimal $d \ge 0$ with $p^{m_0+d} > 2e = 5.43656\dots$ ($L := p^d$, $\kappa_p := (m_0+d)\ln p - \ln(2e) > 0$) and applying \eqref{eq:hermite-kp1} at $t' = L r/s$ gives, for all $H \ge H_0(z_0,\varepsilon)$,
+  \begin{equation}\label{eq:padic-measure}
+  \left|W_{1,p}(z_0) - \frac{r}{s}\right|_p \;>\; \exp\!\left(-\bigl(C_p(m_0)+\varepsilon\bigr)(\ln H)^2\right), \qquad C_p(m_0) = \frac{4 L(m_0+d)\ln p}{\kappa_p^2}.
+  \end{equation}
+  For $W_{1,5}(5)$, $5 < 2e < 25$ forces power-lift $L = 5$, yielding $C_5 = 27.66$ (exact valuations $v_5 = 17, 22, 29$ certified $\bmod\,5^{120}$); for $W_{1,5}(25)$, direct $L = 1$ yields $C_5 = 5.53$ (Lean~4: \lean{padic_powerLift_opt_ge}, \lean{padic_W15_five_threshold}).
+  \item \emph{($5$-Adic curved twins and split-prime $\Z[i]$ norm-squaring):} For $y\tanh_5 y = 25$ ($y_5 \equiv 5 \pmod{25}$), $L = 5$ gives $C_5 = 27.66$ ($v_5 = 17, 22$). For $y\tan_5 y = 25$ (using $i_5 \in \Z_5^\times$), splitting $5 = (2+i)(2-i)$ in $\Z[i]$ squares the Archimedean norm in the product formula $1 \le |M|_\infty^2 |M|_{\mathfrak{p}_1}$, shifting the threshold to $5^{m_0+d} > 4 e^2 = 29.556\dots$ (Lean~4: \lean{split_prime_five_threshold}) and forcing $L = 25$ ($C_5 = 928.78$; direct $L = 1$ at $z_0 = 5^6$ yields $37.15$).
+  \item \emph{($2$-Adic radius-boost miracle on $y\tanh_2 y = 20$):} Because $\tanh(y) \in y\,\Zloc{2}[[y^2]]$ (Theorem~\ref{thm:foliation-denom} below), $R_2(\tanh_2) = 1 > \frac{1}{2} = R_2(\exp_2)$. For every $y = 2u \in 2\Z_2^\times$ ($u$ odd),
+  \[
+  y\tanh_2(y) \;=\; 4 u^2 - \frac{16}{3}u^4 + \frac{128}{15}u^6 - \cdots \;\equiv\; 20 \pmod{32}
+  \]
+  (Lean~4: \lean{two_adic_tanh_mod32_odd_int}, \lean{two_adic_tanh_four_unsolvable}). Thus $y\tanh_2 y = 4$ has no solution in $2\Z_2$, whereas $y\tanh_2 y = 20$ has a unique root $y_2 \equiv 2 \pmod 8$ ($\bmod\,2^{160}$) at which $\exp_2(y_2)$ \emph{diverges}, yet the Cayley double-angle $\exp_2(2y_2)$ \emph{converges} ($v_2(2y_2) = 2$, Lean~4: \lean{two_adic_double_angle_rescue}). Power-lift $L = 2$ ($v_2(4y_2) = 3$, $2^3 = 8 > 2e$; $v_2 = 27, 33$ $\bmod\,2^{160}$) gives $|y_2 - r/s|_2 > \exp(-(111.49+\varepsilon)(\ln H)^2)$ (and $C_2 = 55.75$ with $L = 1$ at $y\tanh_2 y = 16$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(i), for $\nu \ge 2$ we have $v_p(\frac{\nu+y_p}{\nu!}(t-y_p)^{\nu-1}) > 0$, giving the isometry by the ultrametric triangle inequality. By Lemma~\ref{lem:hermite-det}, $N := \Mcal'_{k,m}\sum_{j=0}^k A_{i,j}(t')(\alpha')^j \in \Z\setminus\{0\}$ satisfies $1 \le |N|_\infty |N|_p$. Every Taylor coefficient $\gamma_\nu$ of $R^{(i)}(t') = \sum_{\nu \ge S}\gamma_\nu (t')^\nu/\nu!$ is integral, giving $v_p(\Mcal'_{k,m} R^{(i)}(t')) \ge (m_0+d)S - \frac{m+1}{p-1}(1 + s_p(k))$. Choosing Cauchy circles $|z-j| = (\ln(k+2))^{-1}$ and $k = c_1\ln H$, $m = c_2\ln H$ with $\frac{1}{c_1} + \frac{L}{c_2} < \kappa_p$ forces $|N|_\infty |\Mcal'_{k,m} R^{(i)}(t')|_p < 1$; minimizing $(m_0+d)\ln p\cdot c_1 c_2$ via AM--GM gives $c_1 c_2 \ge 4L/\kappa_p^2$ and \eqref{eq:padic-measure}. Parts~(ii)--(iii) follow identically upon incorporating the norm-squaring factor $2$ in~(ii) and noting in~(iii) that $+v_2((k!)^{m+1}) - v_2(S!) = O(m\log_2 k)$ cancels the $2$-adic factorial loss completely.
+\end{proof}
+
+\subsection{Universal \texorpdfstring{$p$}{p}-adic foliation denominator law and sharp \texorpdfstring{\ep{NULL}}{[NULL]} boundaries}\label{subsec:foliation-walls}
+
+For any $P(Y) \in \Z[Y]$, consider the polynomial foliation $\Dcal_P := \partial_X + P(Y)\partial_Y$ on $\Z[X,Y]$ with vertical part $D_P := P(Y)\partial_Y$, ring-level clearing denominator $\widetilde{L}_m(\Dcal_P) := \lcm\{\denom(\text{coeffs of }\frac{1}{m!}\Dcal_P^m(F)) : F \in \Z[X,Y]\}$, and degree-$\le 3$ test denominator $L_m(\Dcal_P)$ over $\{X^a Y^b : 1 \le a+b \le 3\}$.
+
+\begin{theorem}[Formal-flow $p$-adic integrality law across polynomial foliations; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:foliation-denom}
+Let $P(Y) \in \Z[Y]$ and let $p$ be any prime. Let $\Phi_P(t,Y) := \exp(t D_P)(Y) = \sum_{m=0}^\infty \frac{t^m}{m!} D_P^m(Y)$ be the formal autonomous flow.
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item For all $P \in \Z[Y]$, $p \nmid \widetilde{L}_m(\Dcal_P)$ ($\forall m \ge 1$) $\iff \Phi_P(t,Y) \in \Zloc{p}[Y][[t]]$.
+  \item Whenever $p \nmid P(0)$, writing $1/P(y) = \sum_{k=0}^\infty a_k y^k \in \Zloc{p}[[y]]$, $g_P(u) := \int_0^u \frac{dy}{P(y)}$, and $\varphi_P(t) := g_P^{-1}(t) = \Phi_P(t,0)$, the following are equivalent:
+  \begin{equation}\label{eq:formal-flow-equiv}
+  \begin{aligned}
+  \forall m \ge 1,\; p \nmid \widetilde{L}_m(\Dcal_P) &\;\Longleftrightarrow\; \Phi_P \in \Zloc{p}[Y][[t]] \;\Longleftrightarrow\; \varphi_P \in \Zloc{p}[[t]] \\
+  &\;\Longleftrightarrow\; g_P \in \Zloc{p}[[u]] \;\Longleftrightarrow\; \forall k \ge 0,\; v_p(a_k) \ge v_p(k+1).
+  \end{aligned}
+  \end{equation}
+  \item \emph{(Complete classification):} For all $P(Y) = 1 + q Y^2$ ($q \in \Z\setminus\{0\}$), $p \nmid \widetilde{L}_m(\Dcal_q)$ ($\forall m \ge 1$) $\iff p = 2$ or $p \mid q$ (instant $1$-line proof of the odd-factorial theorem $L_m(\Dcal_{\pm 1}) \mid (m!)_{\mathrm{odd}}$, certified exact equality for $q \in \{-3,\dots,5\}$ and $m = 1,\dots,14$; Lean~4: \lean{quad_two_freeness_criterion}, \lean{quad_odd_prime_dvd_freeness}, \lean{quad_odd_prime_not_dvd_fails}). Furthermore, $L_m(\Dcal_{Y^2}) = 1$; $1\pm Y^d$ is $p$-free iff $p \mid d$; cyclotomic $1+Y+Y^2 = (1-Y^3)/(1-Y)$ is $3$-free for all $m \ge 1$ (\lean{cyclotomic_three_freeness}); and $1 + 3 Y^8$ is $2$-free while $p = 3$ breaks at exact $m = 9$ since $v_3(9) = 2 > v_3(3) = 1$ (\lean{edge_case_1_plus_3Y8_breaks_at_9}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $\exp(t\Dcal_P)$ is a ring homomorphism sending $(X,Y) \mapsto (X+t, \Phi_P(t,Y))$, $\frac{1}{m!}\Dcal_P^m(F)$ is $p$-integral for all $F \in \Z[X,Y]$ iff $\Phi_P(t,Y) \in \Zloc{p}[Y][[t]]$. (ii) Since $g_P'(0) = 1/P(0) \in \Zloc{p}^\times$, compositional inversion preserves $\Zloc{p}[[u]]$, so $\varphi_P \in \Zloc{p}[[t]] \iff g_P \in \Zloc{p}[[u]] \iff v_p(a_k) \ge v_p(k+1)$. Conversely, $\Phi_P(t,Y) = \varphi_P(t + g_P(Y)) \in \Zloc{p}[[t,Y]] \cap \Q[Y][[t]] = \Zloc{p}[Y][[t]]$. (iii) For $1/(1+qy^2) = \sum_{n\ge 0}(-q)^n y^{2n}$, $2n+1$ is always odd (giving $p=2$), odd $p \mid q$ obeys $p^n \ge 3^n \ge 2n+1 \implies n \ge v_p(2n+1)$, while odd $p \nmid q$ fails at $2n+1 = p$ (and Kummer's congruence \cite{kummer1851} gives $T_p \equiv (-1)^{(p-1)/2} \not\equiv 0 \pmod p$). The remaining cases follow directly from \eqref{eq:formal-flow-equiv}; note that equivalence \eqref{eq:formal-flow-equiv} is strictly global (on $1+Y^5$, the first $7$-pole at $u^{21}$ propagates downward to $m = 7$ via $\binom{21}{7}t^7 g_P(Y)^{14}$).
+\end{proof}
+
+We conclude Section~\ref{sec:uniformizer} by isolating the exact boundaries where holonomic uniformizers and K\"ahler foliations stop.
+
+\begin{theorem}[No-uniformizer wall for $F_{\mathrm{SD}}$ and Arakelov B\'ezout gap; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL} + \ep{OPEN}]\label{thm:sd-arakelov-walls}
+Two sharp obstructions bound the holonomic uniformizer method:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Cubic $O(n^3)$ Pad\'e wall and No-Holonomic-Uniformizer Theorem for $F_{\mathrm{SD}}(z)$, \ep{NULL}):} For Sophomore's Dream $F_{\mathrm{SD}}(z) := \sum_{k=1}^\infty k^{-k} z^k$ ($I_{\mathrm{SD}} = F_{\mathrm{SD}}(1)$), exact $[n/n]$ Pad\'e denominators explode cubically as $\ln H_n \asymp 1.42 n^3$ ($\log_{10} H_{12} = 1064.32$, $\ln H_{12}/12^3 = 1.4182$). Moreover, $F_{\mathrm{SD}}$ is entire of exact order $\rho = 1$ and type $\sigma = 1/e$, and is not $D$-finite because its Borel transform $B_{\mathrm{SD}}(t) = \sum_{k\ge 1} \frac{k!}{k^k} t^k$ has $\ln\lcm_{1 \le k \le N}\denom(k!/k^k) = \frac{\pi^2}{12}N^2 - O(N^{3/2}) \gg O(N\ln N)$ (Lean~4: \lean{sophomore_dream_borel_prime_val}). Consequently, no non-constant uniformizer $z = \phi(y)$ ($\phi(0) = 0$) in any of four classes---(a)~algebraic (by Stanley \cite{stanley1980}), (b)~entire (by P\'olya \cite{polya1926}, since $\rho(F_{\mathrm{SD}}) = 1 > 0$), (c)~meromorphic with a finite pole (essential singularity violates Chudnovsky--Andr\'e \cite{chudnovsky1985,andre1989}), or (d)~globally bounded $G$-function (group closure under composition contradicts $\Omega(N^2)$ denominators)---pulls $F_{\mathrm{SD}}$ back to an $E$- or $G$-function.
+  \item \emph{(Ax K\"ahler rank vs.\ Arakelov B\'ezout gap, \ep{NULL} + \ep{OPEN}):} For the $k$-variable K\"ahler $1$-forms $\omega_{\exp,i} = \frac{dY_i}{Y_i}-dX_i$, $\omega_{W_1,i} = (\frac{1}{Y_i}+1)dY_i - \frac{dX_i}{X_i}$, and $\omega_{q,i} = \frac{dY_i}{1+qY_i^2} - dX_i$, $\Omega_\Dcal^{(k)}$ has exact rank $k$ and satisfies $d\omega_i = 0$ and $\iota_{\Dcal_j}\omega_i = 0$ (Lean~4: \lean{kahler_pullback_W1_uniformizer}, \lean{kahler_pullback_cayley}), so Ax's theorem \cite{ax1971} yields function-field Schanuel with zero B\'ezout blowup. Over $\Z$, operator-power denominators $L_m(\Dcal_{\exp}) = L_m(\widetilde{\Dcal}_{W_1}) = m!$ and $L_m(\Dcal_{\pm 1}) = (m!)_{\mathrm{odd}}$ contribute only $O(D\ln D) \ll D^n h$ at balanced jet order $\tau = 1$ (whereas raw $(z\partial_z)^m W_1$ blows up toward $(m!)^2$). The true wall is the $(2n-1)$ ambient Arithmetic B\'ezout exponent \cite{philippon1986,bost-gillet-soule1994} vs.\ Dirichlet's $n$ (ratios $1.50\times$ at $n=2$, $1.67\times$ at $n=3$): breaking it requires a foliation-adapted Arakelov multiplicity estimate of height exponent $\gamma$ with $\gamma + n\tau < 2n$, i.e.\ $\gamma/\beta_{\mathrm{B\acute{e}z}}(n) < \frac{n}{2n-1}$ ($\frac{2}{3}$ at $n=2$; Lean~4: \lean{arakelov_compression_balanced_iff}). Thus irrationality of $G, \gamma, I_{\mathrm{SD}}$ and finite $\mu_{\mathrm{eff}}(\Omega) < \infty$ remain strictly \ep{OPEN}.
+\end{enumerate}
+\end{theorem}

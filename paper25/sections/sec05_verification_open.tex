@@ -1,0 +1,87 @@
+% ==============================================================================
+% Section 5: Verification Ledgers, [NULL] Catalog, and [OPEN] Problems
+% ==============================================================================
+
+\section{Computational and Formal Verification, \texorpdfstring{\ep{NULL}}{[NULL]} Catalog, and \texorpdfstring{\ep{OPEN}}{[OPEN]} Problems}\label{sec:verification}
+
+\subsection{Reproducible computational verification ledger}
+
+Every theorem marked \ep{PROVED (computer-assisted)} or \ep{NUMERICAL} is backed by a standalone, deterministic Python verification suite using exact integer, rational (\code{Fraction}), polynomial, finite-field matrix, Clifford multivector, symbolic Hopf-algebra, and exact modular $p$-adic arithmetic (with high-precision \code{mpmath} reserved exclusively for transcendental cross-checks). Table~\ref{tab:comp-ledger} summarizes the six suites totaling $57/57$ passed checks with zero failures.
+
+\begin{table}[ht]
+\centering
+\caption{Reproducible computational verification ledger ($57/57$ checks passed, $0$ failed).}
+\label{tab:comp-ledger}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{3.45cm}ccp{5.45cm}@{}}
+\toprule
+Verification Script & Checks & Runtime & Certified Mathematical Scope \\
+\midrule
+\code{verify\_formal\_group\_padic\_foliation\_denominators\_elliptic\_5d.py} & $12/12$ & $0.58\mathrm{s}$ & Cartier $p$-curvature ($40$ pairs), $m_{\min} = p^{1+s_*}$ ($22$ polys), $3$-tier FGL ($1+3Y^8$ deg $81$), $E_i/E_0/H_5$ ambient $m \le 16$, $2$D flows, $\bmod\, 3^{100}, 2^{160}, 3^{80}, 7^{60}$ \\
+\code{verify\_higher\_s\_hyperelliptic\_cartier\_delay\_klein\_x7\_5d.py} & $9/9$ & $4.37\mathrm{s}$ & Kummer-orbit law ($189/189$ pairs), $4$ carry-ripple traps, $H_7$ $7$-way atlas \& $\bmod\, 3^{50}$, Klein $X(7)$ \& $E_{-7}$, unbounded towers, $\delta_{\ge 2} = \frac{1}{2}$ ($198$ moduli), $h(-d)$ ($44$ primes) \\
+\code{verify\_superelliptic\_wr\_cartier\_delay\_density\_breaker\_5d.py} & $8/8$ & $1.75\mathrm{s}$ & Generalized Kummer ($8{,}000$ tuples), $1{,}082$-triple orbit law ($870$ holo., $0$ small-$p$ exc.), $1{,}050$ trichotomy tuples, $C_{3,4}/C_{3,5}/C_{4,5}$, $C_{4,7}\bmod 5^{50}$, $C_{3,11}\bmod 7^{50}$, Berndt--Dirichlet ($132/132$) \\
+\code{verify\_superelliptic\_escape\_hatches\_pfree\_jacobian\_measures\_5d.py} & $7/7$ & $9.98\mathrm{s}$ & $23$ pairs ($r \le 120$) \& $4$ coprime $50\%$ $p$-free, $\kappa(r,d)$ collapse, $136/136$ Jacobian union-delay \& $5$ Cartier matrices, $r = 24$ optimality ($r \le 1{,}000$), Weil--Weyl $\Delta_k(r)$, $6$ Eisenstein $\bmod\, p^{50}$ certs \\
+\code{verify\_clifford\_tensor\_relativity\_noncomm\_s\_minus2\_flows\_5d.py} & $14/14$ & $0.54\mathrm{s}$ & $\Cl(0,2),\Cl(1,1),\Cl(3,0),\Cl(1,3)$, $\Spin^+(1,3)$ \& Vahlen polar laws ($\tan^2(\theta_{\mathrm{TW}}/2) = 45/961$), $\widehat{T}(U,V,W)$ deg $\le 6$, Spin-shift $D_A, D_\Omega$ ($m \le 10$), $Y\tanh Y = Z$ ($80$-dps) \\
+\code{verify\_tensor\_shuffle\_hopf\_dwork\_robba\_higher\_calculus\_5d.py} & $7/7$ & $8.99\mathrm{s}$ & Shuffle Hopf \& Radford Lyndon basis ($1{,}365$ words), $105$-dps periods, $\log_p(i) = 0$ $\bmod\, p^{40}$, $\widehat{\Ucal}_{\mathrm{Dw}}$ wt $1\dots 5$ \& Boyarsky $\beta_p(4)$ $\bmod\, p^{40}$, $\Hcal_{\mathrm{FdB}}^{\Z}$ ($n \le 9$) \& $4$-way equivalence \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Machine-checked Lean~4 formalization ledger}
+
+Core algebraic, combinatorial, number-theoretic, $p$-adic, and Hopf-algebraic theorems of this paper have been machine-checked in Lean~4 / Mathlib with zero \code{sorry} placeholders across three verified modules (Table~\ref{tab:lean-ledger}), while the superelliptic Kummer-orbit, $r = 24$ extremality, and multi-dimensional Jacobian union-delay theorems are formalized in the companion Lean~4 module \lean{Paper49SuperellipticJacobianPisotADE5D.lean}.
+
+\begin{table}[ht]
+\centering
+\caption{Verified Lean~4 formalization ledger (representative machine-checked theorem identifiers).}
+\label{tab:lean-ledger}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{8.45cm}@{}}
+\toprule
+Lean~4 Module & Verified Representative Identifiers / Scope \\
+\midrule
+\lean{Paper43\allowbreak DworkRobba\allowbreak W1Uniformizer\allowbreak Foliation5D.lean} & \lean{three\_exponential\_radius\_trichotomy}, \lean{frobMat\_intertwining\_iff}, \lean{legendre\_padicValNat\_factorial}, \lean{adelic\_collapse\_factorial\_val\_lt}, \lean{hermite\_wronskian\_leading\_factor} \\
+\lean{Paper44\allowbreak Uniformizer\allowbreak Foliation\allowbreak CartierDelay5D.lean} & \lean{carry\_ripple\_trap\_7\_3}, \lean{H5\_complete\_tame\_classification}, \lean{H7\_complete\_tame\_classification}, \lean{CM\_elliptic\_Ei\_E0\_delay\_laws}, \lean{klein\_trinomial\_carry\_eq\_char\_pow}, \lean{klein\_X7\_split\_inert\_dichotomy}, \lean{tower\_kummerDelay\_exact}, \lean{multiTowerD\_kummerDelay\_ge}, \lean{exact\_half\_conservation\_delay\_ge\_two}, \lean{exact\_cubic\_delay\_unit\_pairing}, \lean{class\_number\_formula\_cert\_7\_11\_19\_23} \\
+\lean{Paper47\allowbreak CliffordTensor\allowbreak ShuffleHopf5D.lean} & \lean{mobiusAdd\_isPureVec}, \lean{vahlen\_mul\_polar}, \lean{thomas\_wigner\_tan\_sq}, \lean{bch\_clifford\_grade\_parity}, \lean{Cl02.comm\_two\_dvd}, \lean{Cl11.comm\_two\_dvd}, \lean{Cl30.comm\_two\_dvd}, \lean{Cl30.twisted\_riccati\_two\_dvd}, \lean{dwork\_weight1\_to\_4\_shuffle}, \lean{two\_gen\_null\_wall\_defect}, \lean{boyarsky\_kummer\_5adic\_euler}, \lean{fdbInv\_involutive}, \lean{fdbInv\_mem\_subring\_iff}, \lean{fdbInv\_flagship\_lambert}, \lean{fdbInv\_flagship\_tan\_atan}, \lean{fdbInv\_flagship\_catalan} \\
+\lean{Paper49\allowbreak Superelliptic\allowbreak Jacobian\allowbreak PisotADE5D.lean} & Companion Lean~4 formalization of the superelliptic Kummer-orbit law, unique global $r = 24$ extremality, and multi-dimensional Jacobian union-delay theorems \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Consolidated \texorpdfstring{\ep{NULL}}{[NULL]} obstruction catalog}
+
+We collect all proved impossibilities, structural walls, and sharp counterexamples established in this monograph:
+\begin{enumerate}[label=(N\arabic*),leftmargin=2.4em]
+  \item \emph{Late-failing Tier-$3$ formal group without downward propagation} (Theorem~\ref{thm:three-tier}(iv)): $P(Y) = 1 + 3Y^8$ at $p = 3$ has $m_{\min} = k_* + 1 = 9$ yet fails $\Z_{(3)}$-integrality of $F_P(u, u)$ at exact degree $81 = 3^4$.
+  \item \emph{Carry-ripple breakdown of naive digit thresholds} (Remark~\ref{rem:carry-ripple}): the naive rule $c_{j-1} \le (p-1)/2$ strictly underestimates $r_*(2, d, p)$ at $(d, p) \in \{(7, 3), (11, 7), (17, 11), (19, 3)\}$.
+  \item \emph{Supersingular and $p$-rank-$0$ non-delay witnesses} (Theorems~\ref{thm:flagship-hyperelliptic} and \ref{thm:jacobian-atlases}): $H_5$ at $p \equiv 3 \pmod 5$ (supersingular $a = 1$), $H_7$ at $p \equiv 4, 5 \pmod 7$, and $C_{3, 4}$ at $p \equiv 5 \pmod{12}$ all have $C(\omega_1) \neq 0$, giving $m_{\min}(\omega_1, p) = p$ with zero delay.
+  \item \emph{Unbreakable global $50\%$ single-differential ceiling} (Theorem~\ref{thm:half-conservation}): no single non-exact superelliptic $1$-form $\omega_{a, b}$ on $C_{r, d, \varepsilon}$ can ever exceed $\delta_{\ge 2} = \frac{1}{2}$ globally.
+  \item \emph{Meromorphic small-prime boundary tie and wild $p \mid r$ drag} (Theorems~\ref{thm:pfree-classification} and \ref{thm:newton-collapse}): $C_{8, 3}$ at $p = r - d = 5$ hits $k_1 = \alpha_1 = 3 \implies r_* = 1$ (sharpness of $p > r - d$), and every meromorphic $50\%$ tame $p$-free curve retains linear wild-prime growth $v_p(D_N) = \Theta(N)$ at $p \mid r$.
+  \item \emph{Non-commutative associativity--integrality trilemma and off-diagonal coupled collapse} (Theorems~\ref{thm:clifford-spin-lift}, \ref{thm:twisted-riccati-shift}, and \ref{thm:bivector-coupled-shift}): M\"obius quotients fail associativity at degree $3$; $F_{\mathrm{BCH}}^{(-1)}$ loses $2$-integrality; $[M_2(\Z), M_2(\Z)] \not\subseteq 2 M_2(\Z)$ blocks the Spin shift in $M_2(\Z)$; and coupled $2$-variable tensor flows $(1 + UVU, 1 + VUV)$ and $(1 + UV, 1 + VU)$ lose all diagonal prime-freeness off $U = V$.
+  \item \emph{Two-generator $\widehat{T}(e_0, e_1)$ overconvergence wall and cross-prime collapse} (Section~\ref{sec:spin-hopf}): a $2$-generator group-like Dwork Frobenius misses $\frac{1}{3}\zeta_p(3)$ and crashes to $R_p = 1$, while $\theta_p(x) = \exp(\pi_p(x - x^p))$ collapses at every $\ell \neq p$ to $R_\ell = \ell^{-1/(\ell - 1)} < 1$.
+\end{enumerate}
+
+\subsection{Open problems \texorpdfstring{\ep{OPEN}}{[OPEN]}}
+
+Our results isolate five sharply posed open problems:
+\begin{openproblem}[Complete non-coprime $50\%$ tame $p$-free classification]
+Theorem~\ref{thm:pfree-classification} unconditionally classifies all four coprime pairs $(r, d) \in \{(4,3), (6,5), (8,3), (8,5)\}$ with $\delta_\infty(r, d) = \frac{1}{2}$ and identifies exactly $23$ general pairs for $3 \le d < r \le 120$. Prove unconditionally that no $24$-th non-coprime pair $(r, d)$ with $r > 120$ achieves $\delta_\infty(r, d) = \frac{1}{2}$.
+\end{openproblem}
+
+\begin{openproblem}[Global optimality of $r = 24$ for $\Delta_k(r)$ at $k \in \{4, 5, 6\}$ and exact crossover $k_0$]
+Theorem~\ref{thm:r24-extremality} proves $r = 24$ is the unique global maximizer of $\Delta_3(r)$ over all $r \ge 2$, and Theorem~\ref{thm:weil-weyl} shows $r = 24$ leads all $2 \le r \le 120$ at $k = 4, 5, 6$, whereas primorial multiples overtake $r = 24$ in the tail $\Ecal(r) = \sum_k \Delta_k(r)$. Prove (or refute) global optimality of $r = 24$ for $\Delta_4, \Delta_5, \Delta_6$ over all $r > 120$, and determine the smallest $k_0 \ge 7$ where some $r \neq 24$ first exceeds $\Delta_{k_0}(24)$.
+\end{openproblem}
+
+\begin{openproblem}[Breaking $\delta_{\ge 2} = \frac{1}{2}$ globally via non-abelian covers]
+Every binomial cover $W^r = 1 + \varepsilon Y^d$ is pinned to $\delta_{\ge 2} = \frac{1}{2}$ by the global Galois involution $x \mapsto -x$. Does there exist a smooth algebraic curve $C/\Q$ with non-abelian monodromy and a non-exact regular differential $\omega \in H^0(C, \Omega^1)$ whose Cartier-delay density strictly exceeds $\frac{1}{2}$ globally?
+\end{openproblem}
+
+\begin{openproblem}[Effective $p$-adic irrationality measures for elliptic and $50\%$ $p$-free superelliptic flows]
+Can elliptic Pad\'e constructions upgrade the supersingular boosted-annulus certifications of $E_i$ ($R_p = p^{-1/(p^2-1)}$) to unconditional effective $p$-adic irrationality measures for roots of $y\,\mathrm{sl}_p(y) = z_0$, and can the simultaneous $50\%$ full-unit-disk convergence ($R_p = 1$) and sub-half-factorial denominator collapse ($\kappa(6, 5) = \frac{25}{96}$) of $C_{4,3}, C_{6,5}, C_{8,3}, C_{8,5}$ sharpen Siegel $G$-function irrationality bounds for special values of incomplete beta integrals $\int_0^\xi (1 + y^d)^{-1/r} dy$ ($\xi \in \Q$)?
+\end{openproblem}
+
+\begin{openproblem}[Irrationality of $p$-adic primitive Lie-logarithm coordinates]
+Although the enveloping-Hopf crystal $\widehat{\Ucal}_{\mathrm{Dw}}$ canonically isolates $\gamma_p^{\mathrm{Morita}}, G_p, \zeta_p(3), \zeta_p(5)$, and $\beta_p(4)$ as exact primitive Lie-logarithm coordinates, proving the irrationality of $G, \gamma, G_p, \gamma_p^{\mathrm{Morita}}$, and $\zeta_p(5), \beta_p(4)$ ($p \ge 5$) remains open.
+\end{openproblem}

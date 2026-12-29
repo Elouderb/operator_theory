@@ -1,0 +1,188 @@
+% ==============================================================================
+% Section 2: Fibonacci, Tribonacci/Rauzy-Fractal, and 2D Five-Fold Penrose
+%            Quasicrystal Stealth Phason Hotels
+% ==============================================================================
+
+\section{Fibonacci, Tribonacci--Rauzy, and 2D Penrose Quasicrystal Stealth Phasons}\label{sec:quasicrystal}
+
+We now lift the super-gapped Euler-product architecture of Section~\ref{sec:nonliouville} from periodic hotels directly onto three canonical mathematical quasicrystals: the $1$D Sturmian Fibonacci word, the $3$-letter Tribonacci/Rauzy-fractal substitution word \cite{rauzy1982}, and the genuine $2$D five-fold Penrose rhomb tiling via de Bruijn's pentagrid \cite{penrose1974,debruijn1981}. In every case, the rearrangements act purely as \emph{legal local phason flips}, preserve $100\%$ of the infinite-volume Eberlein autocorrelation and pure-point Bragg diffraction spectrum \cite{hof1995,baake-grimm2013}, and induce an exact Even--Odd Bragg Parity Dichotomy between coherent Cantor halos and super-exponential stealth suppression.
+
+\subsection{1D canonical Fibonacci stealth phason hotel (\texorpdfstring{$\mu = 2\phi$}{mu = 2 phi})}
+
+Let $\Lambda_A^{(\Fib)} := \{n \in \N_0 : s_n = 1\}$ be the canonical $1$D Fibonacci quasicrystal defined by the Sturmian sequence
+\begin{equation}\label{eq:fib-sturmian}
+  s_n := \lfloor (n + 1)/\phi \rfloor - \lfloor n/\phi \rfloor = \One_{[1/\phi^2, 1)}\bigl(\{n/\phi\}\bigr) \in \{0, 1\}.
+\end{equation}
+On the torus $\Tbb = \R/\Z$, adjacent pairs $(s_n, s_{n+1})$ equal $(0, 1)$ iff $\{n/\phi\} \in I_{01} := [0, \phi^{-2}) \approx [0, 0.38197)$ and equal $(1, 0)$ iff $\{n/\phi\} \in I_{10} := [\phi^{-2}, 2\phi^{-2}) \approx [0.38197, 0.76393)$. Because $F_n \bmod 2$ has period $3$ ($0, 1, 1$), $F_{3t}$ is always even and $F_{3t-1}$ is always odd. Define the \emph{Binet half-shift Fibonacci schedule}
+\begin{equation}\label{eq:fib-schedule}
+  q_i^{\Fib} := \frac{F_{3(i+1)}}{2} \qquad (i \ge 1:\; 4, 17, 72, 305, 1292, \dots),
+\end{equation}
+with Euler product $H_{\Fib}(z) := \prod_{i=1}^\infty (1 - z^{q_i^{\Fib}})$ and perturbed quasicrystal $\Lambda_B^{(\Fib)}$ defined by $F_{\Lambda_B^{(\Fib)}}(z) - F_{\Lambda_A^{(\Fib)}}(z) := G_{\Fib}(z) := (z - 1) z H_{\Fib}(z)$.
+
+\begin{theorem}[1D Fibonacci Stealth Phason Hotel, Exact $\mu = 2\phi$, and Bragg Parity Dichotomy]\label{thm:fib-phason}
+\ep{PROVED (unconditional)} + \ep{CITED}.
+Let $\Lambda_A^{(\Fib)}$ and $\Lambda_B^{(\Fib)}$ be defined by \eqref{eq:fib-sturmian}--\eqref{eq:fib-schedule}, and set $\delta_{\Fib} := \frac{\ln 2}{3\ln\phi} \approx 0.480140$. Then the following statements hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Binet half-shift window lock and $C^\infty$-flat phason bijection)} For every $t \ge 1$,
+  \begin{equation}\label{eq:binet-half-shift}
+    \frac{F_{3t}/2}{\phi} \equiv \frac{1}{2} + \frac{(-1)^{t-1}}{2}\,\phi^{-3t} \pmod{1}.
+  \end{equation}
+  Starting at $n_0 = 1$ ($\{1/\phi\} = 0.618034$), every even-$|S|$ subset sum $1 + e(S)$ lands inside $[0.5815, 0.6545] \subset I_{10}$ ($\mathtt{10} \to \mathtt{01}$) and every odd-$|S|$ subset sum lands inside $[0.0815, 0.1545] \subset I_{01}$ ($\mathtt{01} \to \mathtt{10}$), with minimum pairwise gap $q_1^{\Fib} = 4 \ge 3$. Thus $\Lambda_B^{(\Fib)}$ is a collision-free $D = 1$ phason-flip bijection with $|\Delta N(M)| \le 1$, moved-atom count $M(N) = \Theta(N^{\delta_{\Fib}})$, and all-orders log-normal $C^\infty$-flatness $\lim_{r \uparrow 1^-} G_{\Fib}^{(j)}(r) = 0$ ($\forall j \ge 0$).
+  \item \emph{(Exact quadratic-irrational irrationality measure $\mu = 2\phi$)} Since $q_{i+1}^{\Fib}/q_i^{\Fib} \to \phi^3 = 2 + \sqrt{5} > 4$, Theorem~\ref{thm:beta4-transition}(ii) and Theorem~\ref{thm:exponent-tower}(i) prove unconditionally for every integer base $b \ge 2$ and prime $p$:
+  \begin{equation}\label{eq:fib-mu-2phi}
+    \mu\bigl(H_{\Fib}(1/b)\bigr) = \mu_p\bigl(H_{\Fib}(p)\bigr) = \phi^3 - 1 = 2\phi \approx 3.236068, \qquad \widehat{w}_2\bigl(H_{\Fib}(1/b)\bigr) = 2.
+  \end{equation}
+  \item \emph{(Pure-point Bragg preservation and Even--Odd Bragg Parity Dichotomy)} For every lag $m \in \Z$ and patch length $N \ge 1$, the finite-patch autocorrelations obey $|\eta_B^{(N)}(m) - \eta_A^{(N)}(m)| \le \frac{4 M(N)}{N} = O(N^{\delta_{\Fib} - 1}) \to 0$. Hence $\gamma_{\Lambda_B^{(\Fib)}} \equiv \gamma_{\Lambda_A^{(\Fib)}}$ and by Bochner's theorem \cite{hof1995,baake-grimm2013} \ep{CITED} the entire pure-point Bragg diffraction spectrum is $100\%$ preserved. On complete-scale patches $N_m := 1 + S_m + 2$ ($M(N_m) = 2^m$, $N_m \asymp \phi^{3m}$), the unnormalized difference diffraction $S_\Delta(N_m; k) := \bigl|\sum_{n < N_m} \Delta(n) e^{-2\pi i k n}\bigr|^2$ splits all Bragg wavevectors $k_r = r/\phi \pmod 1$ sharply by the parity of $r$:
+  \begin{equation}\label{eq:fib-parity-dichotomy}
+    S_\Delta\bigl(N_m; r/\phi\bigr) \asymp \begin{cases}
+      4^m \asymp N_m^{2\delta_{\Fib}} \approx N_m^{0.96028} \to +\infty & (r \text{ odd}), \\
+      O_r\bigl(\phi^{-3 m^2}\bigr) \to 0 & (r \text{ even}).
+    \end{cases}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Binet's identity gives $F_{3t}/\phi = F_{3t-1} + (-1)^{3t-1}\phi^{-3t}$; dividing by $2$ and noting $F_{3t-1} \equiv 1 \pmod 2$ yields \eqref{eq:binet-half-shift}. The total infinite drift is $\sum_{i=1}^\infty \frac{1}{2}\phi^{-3(i+1)} = \frac{\phi^{-6}}{2(1 - \phi^{-3})} \approx 0.036475$, keeping $0.618034 \pm 0.036475 \subset I_{10}$ and $0.118034 \pm 0.036475 \subset I_{01}$ strictly away from window boundaries. Moreover $q_{m+1}^{\Fib} - S_m > 2 q_m^{\Fib} \ge 8$, so shifted pairs $\{1+e(S), 2+e(S)\}$ are disjoint and log-normal $C^\infty$-flatness follows from Theorem~\ref{thm:mahler-flatness}(ii) with $\beta = \phi^3$.
+
+(ii) Direct specialization of Theorems~\ref{thm:beta4-transition}(ii) and \ref{thm:exponent-tower}(i) at $\beta = \phi^3 > 4$ (noting $\phi^3 - 1 = 2\phi$ and $\beta > 4 = 2 + 2$).
+
+(iii) Writing $\One_B(n)\One_B(n+m) - \One_A(n)\One_A(n+m) = \Delta(n)\One_A(n+m) + \One_B(n)\Delta(n+m)$ gives $|\eta_B^{(N)}(m) - \eta_A^{(N)}(m)| \le \frac{2}{N}\sum_{n < N}|\Delta(n)| = \frac{4 M(N)}{N} = O(N^{\delta_{\Fib} - 1}) \to 0$. Uniqueness of the Fourier transform of tempered positive-definite measures forces $\widehat{\gamma}_{\Lambda_B^{(\Fib)}} = \widehat{\gamma}_{\Lambda_A^{(\Fib)}}$. On $[0, N_m)$, all $2^m$ subsets of $\{q_1^{\Fib}, \dots, q_m^{\Fib}\}$ lie inside $[0, N_m)$, so $S_\Delta(N_m; k) = |e^{-2\pi i k} - 1|^2 \prod_{i=1}^m |1 - e^{-2\pi i k q_i^{\Fib}}|^2$. Substituting $k = r/\phi$ and \eqref{eq:binet-half-shift} gives $e^{-2\pi i r q_i^{\Fib}/\phi} = (-1)^r e^{-\pi i r (-1)^i \phi^{-3(i+1)}}$: for odd $r$, each factor is $4 + O(\phi^{-6i})$, giving $4^m \asymp N_m^{2\delta_{\Fib}}$; for even $r = 2s$, each factor is $(2\pi s \phi^{-3(i+1)})^2(1 + O(\phi^{-6i}))$, whose product decays as $O_r(\phi^{-3 m^2})$.
+\end{proof}
+
+\subsection{3-letter Tribonacci / Rauzy-fractal stealth phason hotel}
+
+Let $w = w_0 w_1 w_2 \cdots = \mathtt{abacabaabacababacaba}\cdots \in \{a, b, c\}^{\N_0}$ be the canonical $3$-letter Tribonacci substitution word, fixed point of $\sigma : a \mapsto ab,\; b \mapsto ac,\; c \mapsto a$, with letter frequencies $(\tau_3^{-1}, \tau_3^{-2}, \tau_3^{-3})$ ($\tau_3^3 = \tau_3^2 + \tau_3 + 1$, $\tau_3 \approx 1.839287$) and word lengths $T_n := |\sigma^n(a)|$ ($T_0 = 1, T_1 = 2, T_2 = 4$, $T_{n+3} = T_{n+2} + T_{n+1} + T_n$: $1, 2, 4, 7, 13, 24, 44, 81, 149, \dots$). Unlike the $1$D Fibonacci word, the internal space of the Tribonacci quasicrystal is the fractal Rauzy tile in $\R^2$ \cite{rauzy1982}, whose boundary is nowhere smooth; a direct metric window estimate is therefore delicate. Instead, we bypass fractal boundary geometry completely via an exact \emph{zero-carry Tribonacci Zeckendorf pair-collapse law}.
+
+Since $T_m \bmod 2$ has period $4$ ($1, 0, 0, 1$), $T_{2i+3} + T_{2i+4}$ is even for every $i \ge 1$. Define the \emph{canonical Rauzy half-shift schedule}
+\begin{equation}\label{eq:rauzy-schedule}
+  q_i^{\Rauzy} := \frac{T_{2i+3} + T_{2i+4}}{2} \qquad (i \ge 1:\; 34, 115, 389, 1316, 4452, 15061, \dots).
+\end{equation}
+
+\begin{theorem}[Zero-Carry Tribonacci Zeckendorf Stealth Phason Hotel and 2-Index $(r, s)$ Bragg Parity Dichotomy]\label{thm:trib-phason}
+\ep{PROVED (unconditional)} + \ep{CITED}.
+Let $w \in \{a, b, c\}^{\N_0}$ be the Tribonacci word, $q_i^{\Rauzy}$ as in \eqref{eq:rauzy-schedule}, and $\delta_{\Trib} := \frac{\ln 2}{2\ln\tau_3} \approx 0.568731$. Then the following statements hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Tribonacci Zeckendorf letter law)} Every $n \in \N_0$ has a unique canonical Tribonacci Zeckendorf representation $n = \sum_{k \ge 0} \epsilon_k T_k$ ($\epsilon_k \in \{0, 1\}$, $\epsilon_k \epsilon_{k+1} \epsilon_{k+2} = 0$ \cite{carlitz-scoville-hoggatt1972}). The $n$-th letter $w_n$ equals $a$ if $\epsilon_0 = 0$, $b$ if $(\epsilon_1, \epsilon_0) = (0, 1)$, and $c$ if $(\epsilon_2, \epsilon_1, \epsilon_0) = (0, 1, 1)$.
+  \item \emph{(Exact telescoping and pair-collapse identities)} The schedule \eqref{eq:rauzy-schedule} satisfies $q_{i+3} = 3 q_{i+2} + q_{i+1} + q_i$ (Pisot growth ratio $\beta = \tau_3^2 \approx 3.382976$), super-gap $q_{i+1} \ge S_i + 3$, and the exact identities
+  \begin{align}\label{eq:rauzy-collapse}
+    q_i^{\Rauzy} &= T_0 + \sum_{k=0}^{i+1} T_{2k+1} && (\forall\, i \ge 1), \\
+    q_i^{\Rauzy} + q_j^{\Rauzy} &= T_{2i+6} + \sum_{k=i+3}^{j+1} T_{2k+1} && (\forall\, 1 \le i < j). \nonumber
+  \end{align}
+  In particular, every adjacent pair collapses to a single Tribonacci number: $q_i^{\Rauzy} + q_{i+1}^{\Rauzy} = T_{2i+6}$.
+  \item \emph{(Unconditional $100\%$ zero-carry $\mathtt{ab} \leftrightarrow \mathtt{ba}$ lock at $n_0 = 4$)} For every finite subset $S \subset \N_{\ge 1}$, setting $s(S) := \sum_{i \in S} q_i^{\Rauzy}$,
+  \begin{equation}\label{eq:rauzy-lock}
+    \bigl(w_{4 + s(S)},\; w_{5 + s(S)}\bigr) = \begin{cases}
+      \mathtt{ab} & (|S| \text{ even}), \\
+      \mathtt{ba} & (|S| \text{ odd}).
+    \end{cases}
+  \end{equation}
+  Flipping $\mathtt{ab} \leftrightarrow \mathtt{ba}$ at every $4 + s(S)$ yields a collision-free $D = 1$ phason rearrangement $\Lambda_B^{(\Trib)}$ of $\Lambda_A^{(\Trib)}$ with $F_{B, a}(z) - F_{A, a}(z) = -(F_{B, b}(z) - F_{A, b}(z)) = (z - 1) z^4 \prod_{i=1}^\infty (1 - z^{q_i^{\Rauzy}})$, $F_{B, c}(z) \equiv F_{A, c}(z)$ ($c$-sublattice untouched), $|\Delta N_a| = |\Delta N_b| \le 1$, $\Delta N_c \equiv 0$, moved-pair count $M(N) = \Theta(N^{\delta_{\Trib}})$, and all-orders $C^\infty$-flatness along $r \uparrow 1^-$.
+  \item \emph{(Rauzy-fractal Bragg preservation and $2$-Index $(r, s)$ Parity Dichotomy)} For all $\alpha \in \{a, b, c\}$ and $m \in \Z$, $|\eta_{B, \alpha}^{(N)}(m) - \eta_{A, \alpha}^{(N)}(m)| \le \frac{4 M(N)}{N} = O(N^{\delta_{\Trib} - 1}) \to 0$, preserving $100\%$ of the pure-point Rauzy-fractal diffraction spectrum on $\Z[\tau_3] = \Z + \tau_3^{-1}\Z + \tau_3^{-2}\Z$. On complete-scale patches $N_m := 4 + S_m + 2$ ($N_m \asymp \tau_3^{2m}$), every Bragg wavevector $k_{r, s} := r\tau_3^{-1} + s\tau_3^{-2} \pmod 1$ ($r, s \in \Z$) splits strictly by the parity of $r$ alone (independent of $s$):
+  \begin{equation}\label{eq:rauzy-parity}
+    S_\Delta\bigl(N_m; r\tau_3^{-1} + s\tau_3^{-2}\bigr) \asymp \begin{cases}
+      4^m \asymp N_m^{2\delta_{\Trib}} \approx N_m^{1.13747} \to +\infty & (r \text{ odd},\; \forall\, s \in \Z), \\
+      O_{r, s}\bigl(\tau_3^{-m^2}\bigr) \to 0 & (r \text{ even},\; \forall\, s \in \Z).
+    \end{cases}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Greedy prefix matching decomposes $w[0..n-1]$ uniquely into blocks $\sigma^k(a)$ of lengths $T_k$ with $\epsilon_k \in \{0, 1\}$ and no three consecutive $1$s. Applying $\sigma$ shifts every Zeckendorf index $k \mapsto k + 1$, sending $n$ to $n' = \sum \epsilon_k T_{k+1} = |\sigma(w[0..n-1])|$. Hence $w_{n'}$ is the first letter of $\sigma(w_n)$, which is always $a$ ($\epsilon_0(n') = 0$). If $w_n = a$, then $\epsilon_0(n) = 0 \implies (\epsilon_1, \epsilon_0)(n' + 1) = (0, 1)$ and $w_{n'+1} = b$ (second letter of $\sigma(a) = ab$). If $w_n = b$, then $(\epsilon_1, \epsilon_0)(n) = (0, 1) \implies (\epsilon_2, \epsilon_1, \epsilon_0)(n' + 1) = (0, 1, 1)$ and $w_{n'+1} = c$ (second letter of $\sigma(b) = ac$). By induction on $n$, this covers every canonical Zeckendorf word.
+
+(ii) Base $i = 1$: $q_1^{\Rauzy} = \frac{T_5 + T_6}{2} = \frac{24 + 44}{2} = 34 = 1 + 2 + 7 + 24 = T_0 + T_1 + T_3 + T_5$. Induction step: $2(q_{i+1}^{\Rauzy} - q_i^{\Rauzy}) = T_{2i+5} + (T_{2i+5} + T_{2i+4} + T_{2i+3}) - T_{2i+3} - T_{2i+4} = 2 T_{2i+5}$. For $1 \le i < j$:
+\begin{align*}
+  q_i^{\Rauzy} + q_j^{\Rauzy} &= 2 q_i^{\Rauzy} + \sum_{k=i+2}^{j+1} T_{2k+1} \\
+  &= \bigl(T_{2i+3} + T_{2i+4} + T_{2i+5}\bigr) + \sum_{k=i+3}^{j+1} T_{2k+1} = T_{2i+6} + \sum_{k=i+3}^{j+1} T_{2k+1}.
+\end{align*}
+
+(iii) Write $S = \{i_1 < i_2 < \cdots < i_r\}$.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+  \item \emph{Even $|S| = 2m$:} Pair consecutive elements $(i_{2t-1}, i_{2t})$. By \eqref{eq:rauzy-collapse}, pair $t$ uses indices $\{2 i_{2t-1} + 6\}$ (if $i_{2t} = i_{2t-1} + 1$) or $\{2 i_{2t-1} + 6, 2 i_{2t-1} + 7, 2 i_{2t-1} + 9, \dots, 2 i_{2t} + 3\}$ (if $i_{2t} \ge i_{2t-1} + 2$)---at most two consecutive indices, with maximum index $\le 2 i_{2t} + 4$. The next pair starts at $2 i_{2t+1} + 6 \ge 2 i_{2t} + 8$, leaving a gap $\ge 4$ between every consecutive pair, and the first pair starts at $2 i_1 + 6 \ge 8$, leaving a gap $\ge 6$ above $n_0 = 4 = T_2$. Thus $4 + s(S)$ is already in canonical Zeckendorf form with lowest bit $2$ ($\epsilon_0 = 0 \implies w_{4+s(S)} = a$), and $5 + s(S)$ appends $T_0$ ($(\epsilon_1, \epsilon_0) = (0, 1) \implies w_{5+s(S)} = b$).
+  \item \emph{Odd $|S| = 2m + 1$:} Peel off $i_1$ and pair $(i_2, i_3), \dots, (i_{2m}, i_{2m+1})$. Using $T_0 + T_1 + T_2 = T_3$ and $2 T_3 = 14 = T_4 + T_0$:
+  \[
+    4 + q_{i_1}^{\Rauzy} = T_2 + T_0 + T_1 + T_3 + \sum_{k=2}^{i_1+1} T_{2k+1} = T_0 + T_4 + T_5 + \sum_{k=3}^{i_1+1} T_{2k+1},
+  \]
+  which is canonical with max index $2 i_1 + 3$, separated by a gap $\ge (2 i_2 + 6) - (2 i_1 + 3) \ge 5$ from the first remaining pair. Thus $4 + s(S)$ has lowest bits $\{5, 4, 0\}$ ($w_{4+s(S)} = b$), and adding $1 = T_0$ merges $T_0 + T_0 = T_1$ to give canonical lowest bits $\{5, 4, 1\}$ ($w_{5+s(S)} = a$).
+\end{itemize}
+Super-gap $q_{i+1}^{\Rauzy} \ge S_i + 3$ guarantees disjoint pairs $\{4+s(S), 5+s(S)\}$, proving $|\Delta N_a| = |\Delta N_b| \le 1$, $\Delta N_c \equiv 0$, and $C^\infty$-flatness.
+
+(iv) From $T_m / \tau_3 = T_{m-1} + O(\tau_3^{-m/2})$, $T_m / \tau_3^2 = T_{m-2} + O(\tau_3^{-m/2})$, and $T_m \bmod 2$ having period $4$ ($1, 0, 0, 1$), we obtain the $2$D Rauzy-fractal half-shift law on $\Tbb^2$:
+\[
+  \left(\frac{q_i^{\Rauzy}}{\tau_3},\;\; \frac{q_i^{\Rauzy}}{\tau_3^2}\right) \equiv \left(\frac{1}{2},\;\; 0\right) + O\bigl(\tau_3^{-i}\bigr) \pmod{\Z^2}.
+\]
+Substituting into $S_\Delta(N_m; k_{r, s}) = |e^{-2\pi i k_{r,s}} - 1|^2 \prod_{i=1}^m |1 - e^{-2\pi i k_{r,s} q_i^{\Rauzy}}|^2$ gives $e^{-2\pi i k_{r,s} q_i^{\Rauzy}} = (-1)^r(1 + O_{r,s}(\tau_3^{-i}))$, forcing $\asymp 4^m \asymp N_m^{2\delta_{\Trib}}$ for odd $r$ and $\prod_{i=1}^m O_{r,s}(\tau_3^{-2i}) = O_{r,s}(\tau_3^{-m^2})$ for even $r$ (independently of $s$; in particular $k_{0, 1} = 1/\tau_3^2$ is super-exponentially suppressed!). Autocorrelation and Bragg preservation follow exactly as in Theorem~\ref{thm:fib-phason}(iii).
+\end{proof}
+
+\subsection{Genuine 2D five-fold Penrose tiling stealth phason hotel via de Bruijn's pentagrid}
+
+Let $\be_j := (\cos(2\pi j/5), \sin(2\pi j/5)) = \zeta_5^j \in \R^2$ ($j = 0, \dots, 4$) be the five unit star vectors, and consider de Bruijn's exact pentagrid dual Penrose rhomb tiling $\Lambda_A^{(\Pen)}$ \cite{penrose1974,debruijn1981,baake-grimm2013} with symmetric generic shifts $\gamma = (0, \varepsilon, -\varepsilon, -\varepsilon, \varepsilon)$ ($\sum \gamma_j = 0$, $0 < \varepsilon \ll 1$). Every tiling vertex $\bm \in \Z^5$ projects to $\pi_\parallel(\bm) = \sum_{j=0}^4 m_j \be_j \in \R^2$ with index sum $s(\bm) = \sum_{j=0}^4 m_j \in \{1, 2, 3, 4\}$, every rhomb edge is $\pm\be_j$ of exact Euclidean length $1$, and the $2$D $10$-fold Bragg Fourier module is $\Mcal^* = \{\frac{2}{5}\sum_{j=0}^4 h_j \be_j : \bh \in \Z^5\}$.
+
+\begin{remark}[Strict sub-unit displacement of 2D Penrose hexagon flips]\label{rem:penrose-subunit}
+\ep{NULL}.
+In any unit-edge $2$D Penrose rhomb tiling, a legal $3$-rhomb hexagon phason flip replaces one interior degree-$3$ vertex $\bm$ by $\bm'$ while preserving $100\%$ of all rhomb edge lengths equal to $1$. The only two partitions of $180^\circ$ into three multiples of $36^\circ$ are $(36^\circ, 36^\circ, 108^\circ)$ (thin-thin-fat, exact vertex displacement $D_{\flip} = \phi^{-1} \approx 0.618034 < 1$) and $(36^\circ, 72^\circ, 72^\circ)$ (fat-fat-thin, exact displacement $D_{\flip} = \phi^{-2} \approx 0.381966 < 1$). Consequently, no legal $3$-rhomb Penrose hexagon flip achieves displacement $1$; genuine rhomb-preserving Penrose phason hotels are strictly sub-unit ($D_{\flip} = \phi^{-1} < 1$).
+\end{remark}
+
+Along the infinite horizontal Conway worm $y = 0$, vertices satisfy $m_1 = m_4$ and $m_2 = m_3$. Parameterizing by $n := -m_2 \in \Z$ and $p := -(m_1 + m_2) = \lfloor n/\phi \rfloor$ gives $\bm(n, s) = (s + 2p, n - p, -n, -n, n - p)$ with exact parallel and perpendicular projections
+\begin{equation}\label{eq:penrose-worm}
+  x_\parallel(n, s) = s + \sqrt{5}\left(n + \frac{p}{\phi}\right), \qquad x_\perp(n, s) = s - \sqrt{5}\,\phi\left\{\frac{n}{\phi}\right\}.
+\end{equation}
+
+\begin{theorem}[2D Five-Fold Penrose Conway-Worm Stealth Phason Hotel and 10-Fold Bragg Preservation]\label{thm:penrose-phason}
+\ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED}.
+Let $q_i^{\Fib} = F_{3(i+1)}/2$ ($i \ge 1$) be the Fibonacci schedule \eqref{eq:fib-schedule}, and start along the horizontal Conway worm $y = 0$ at index $n_0 = 8$ ($\{8/\phi\} \approx 0.944272$). Then the following hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{($\frac{1}{2}$-shifted Conway-worm window theorem and $100\%$ infinite lock)} Along $y = 0$, the opposite thin-thin-fat flippable degree-$3$ hexagons ($s = 4$, $\bm' - \bm = (-1, 0, -1, -1, 0)$, $\Delta x = +\phi^{-1}$; vs.\ $s = 1$, $\bm' - \bm = (+1, 0, +1, +1, 0)$, $\Delta x = -\phi^{-1}$) occupy the exact $\frac{1}{2}$-shifted fractional-part windows
+  \begin{equation}\label{eq:penrose-windows}
+    I_{4 \to 1} = \left(\frac{1}{\phi^2} + \frac{1}{2},\; 1\right) \approx (0.881966, 1), \qquad I_{1 \to 4} = \left(\frac{1}{\phi^2},\; \frac{1}{2}\right) \approx (0.381966, 0.5),
+  \end{equation}
+  each of half-width $\frac{1}{4\phi^3} \approx 0.059017$. Because the total infinite Binet drift satisfies $\sum_{i=1}^\infty \frac{1}{2}\phi^{-3(i+1)} \approx 0.036475 < 0.059017$, every finite subset $S \subset \N_{\ge 1}$ locks $n(S) = 8 + \sum_{i \in S} q_i^{\Fib}$ strictly inside $I_{4 \to 1}$ for even $|S|$ ($\{n/\phi\} \in [0.9078, 0.9807]$) and inside $I_{1 \to 4}$ for odd $|S|$ ($\{n/\phi\} \in [0.4078, 0.4807]$). Since $\min_{S \neq S'} |n(S) - n(S')| = 4$, no two flipped hexagons share a rhomb, producing a collision-free valid $2$D Penrose rhomb tiling $\Lambda_B^{(\Pen)}$ with $D_{\flip} = \phi^{-1} < 1$ and $100\%$ unit rhomb edges.
+  \item \emph{(Faster-than-$1$D preservation of the entire $2$D $10$-fold pure-point Bragg spectrum)} On disks $B_R \subset \R^2$, Penrose vertices grow as $N(R) = \rho_{\Pen}\pi R^2 + O(R)$ while flipped hexagons grow as $M(R) = \Theta(R^{\delta_{\Fib}})$. Hence for every lag $\bz \in \R^2$,
+  \begin{equation}\label{eq:penrose-bragg-rate}
+    \bigl|\eta_B^{(R)}(\bz) - \eta_A^{(R)}(\bz)\bigr| \;\le\; \frac{C\, M(R)}{R^2} \;=\; O\bigl(R^{\delta_{\Fib} - 2}\bigr) \;=\; O\bigl(R^{-1.51986}\bigr) \;\xrightarrow{R \to \infty}\; 0,
+  \end{equation}
+  so $\gamma_{\Lambda_B^{(\Pen)}} \equiv \gamma_{\Lambda_A^{(\Pen)}}$ and the entire $2$D $10$-fold pure-point Bragg spectrum is $100\%$ identically preserved.
+  \item \emph{(Exact zero-error additivity and $2$D Even--Odd Bragg Parity Dichotomy)} The left endpoint $x_{\mathrm{left}}(S)$ of every flipped pair obeys the exact algebraic additivity law
+  \begin{equation}\label{eq:penrose-additivity}
+    x_{\mathrm{left}}(S) = x_0 + \delta_0\,\One_{|S|\text{ odd}} + \sum_{i \in S} u_i, \qquad \delta_0 := -\frac{\sqrt{5}}{2}\phi^2, \qquad u_i := \frac{\sqrt{5}}{2}\phi^{3i+2}.
+  \end{equation}
+  Consequently, at scale $R_m$ ($M(R_m) = 2^m$ flips), along the exact $10$-fold Penrose Bragg peak $\bk_{\even}^* := 2(\be_1^* + \be_4^*) - \be_0^* = (\frac{2}{\sqrt{5}\phi^2}, 0) \in \Mcal^*$ and its half-harmonics $\bk_r = (\frac{r}{\sqrt{5}\phi^2}, k_y)$ ($\forall k_y \in \R$),
+  \begin{equation}\label{eq:penrose-dichotomy}
+    S_\Delta(R_m; \bk_r) = \begin{cases}
+      O_s\bigl(\phi^{-3 m^2}\bigr) \to 0 & (r = 2s \text{ even},\; s\,\bk_{\even}^* \in \Mcal^*), \\
+      \Theta\bigl(4^m\bigr) = \Theta\bigl(R_m^{2\delta_{\Fib}}\bigr) \to +\infty & (r = 2s + 1 \text{ odd; also } (\tfrac{2\phi^2}{5}, 0)).
+    \end{cases}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) From \eqref{eq:penrose-worm}, the acceptance strips for the opposite thin-thin-fat degree-$3$ hexagons are $x_\perp(n, 4) \in (\phi^{-2}, \frac{1}{2}\phi) \iff \{n/\phi\} \in (\phi^{-2} + \frac{1}{2}, 1) = I_{4 \to 1}$ and $x_\perp(n, 1) \in (-\frac{1}{2}\phi, -\phi^{-2}) \iff \{n/\phi\} \in (\phi^{-2}, \frac{1}{2}) = I_{1 \to 4}$. By \eqref{eq:binet-half-shift} and $\{8/\phi\} = 0.944272$, adding any subset sum $e(S)$ shifts $\{n(S)/\phi\}$ by $\frac{1}{2}(|S| \bmod 2)$ plus at most $\pm 0.036475$, staying strictly inside $I_{4 \to 1}$ (even $|S|$) and $I_{1 \to 4}$ (odd $|S|$). Since $q_1^{\Fib} = 4$, consecutive flipped vertices are separated by at least four worm cells, preventing any shared rhomb.
+
+(ii) Repeating the autocorrelation estimate of Theorem~\ref{thm:fib-phason}(iii) on $B_R \subset \R^2$ replaces $1$D length $N$ by $2$D area $\pi R^2$, giving $|\eta_B^{(R)}(\bz) - \eta_A^{(R)}(\bz)| \le C M(R)/R^2 = O(R^{\delta_{\Fib} - 2}) \to 0$, and Bochner's theorem implies $\widehat{\gamma}_{\Lambda_B^{(\Pen)}} \equiv \widehat{\gamma}_{\Lambda_A^{(\Pen)}}$.
+
+(iii) Since $F_{3(i+1)-1}$ is odd and the fractional-part drift $\pm 0.036475$ never crosses the distance $0.0557$ from $\{8/\phi\} = 0.944272$ to $1$, we have exact floor additivity $p(S) = \lfloor (8 + e(S))/\phi \rfloor = 4 + \frac{1}{2}\One_{|S|\text{ odd}} + \sum_{i \in S} \frac{F_{3(i+1)-1}}{2}$. Substituting into $x_{\mathrm{left}}(S)$ via \eqref{eq:penrose-worm} and applying the exact Fibonacci identity $F_{3t} + F_{3t-1}/\phi = \phi^{3t-1}$ yields \eqref{eq:penrose-additivity} with $\delta_0 = (1 - \phi^{-1} - 4) + \frac{\sqrt{5}}{2\phi} = -\frac{\sqrt{5}}{2}\phi^2$. Splitting $\sum_{S \subset \{1, \dots, m\}} (-1)^{|S|} e^{-2\pi i k_x x_{\mathrm{left}}(S)}$ into even and odd $|S|$ produces the exact closed form
+\begin{align*}
+  S_\Delta\bigl(R_m; (k_x, k_y)\bigr) &= \bigl|e^{-2\pi i k_x/\phi} - 1\bigr|^2 \Biggl|\frac{1 - e^{-2\pi i k_x \delta_0}}{2}\prod_{i=1}^m\bigl(1 + e^{-2\pi i k_x u_i}\bigr) \\
+  &\qquad\qquad\qquad\qquad + \frac{1 + e^{-2\pi i k_x \delta_0}}{2}\prod_{i=1}^m\bigl(1 - e^{-2\pi i k_x u_i}\bigr)\Biggr|^2.
+\end{align*}
+At $k_x = \frac{2s}{\sqrt{5}\phi^2}$, we have $k_x \delta_0 = -s \in \Z$, annihilating $1 - e^{-2\pi i k_x \delta_0} = 0$, while $k_x u_i = s \phi^{3i} = s L_{3i} - (-1)^i s \phi^{-3i}$ (with Lucas numbers $L_{3i} \in 2\Z$) gives $\prod_{i=1}^m |1 - e^{-2\pi i k_x u_i}|^2 = O_s(\phi^{-3 m^2})$. At $k_x = \frac{2s+1}{\sqrt{5}\phi^2}$, $k_x \delta_0 = -s - \frac{1}{2}$ yields $1 - e^{-2\pi i k_x \delta_0} = 2$ while $L_{3i}$ even gives $e^{-2\pi i k_x u_i} = +1 + O(\phi^{-3i})$, yielding $\prod_{i=1}^m |1 + e^{-2\pi i k_x u_i}|^2 \asymp 4^m \asymp R_m^{2\delta_{\Fib}}$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the three canonical quasicrystal stealth phason hotels (Section~\ref{sec:quasicrystal}).}
+\label{tab:quasicrystal-summary}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}p{2.05cm}p{2.05cm}p{1.55cm}p{1.75cm}p{2.10cm}p{2.10cm}@{}}
+\toprule
+Quasicrystal & Schedule $q_i$ & Move & Bragg Rate & Odd-Parity Halo & Even-Parity Stealth \\
+\midrule
+1D Fibonacci $\Lambda_B^{(\Fib)}$ & $F_{3(i+1)}/2$ ($\mu = 2\phi$ exact) & $\mathtt{10} \leftrightarrow \mathtt{01}$, $D = 1$ & $O(N^{\delta_{\Fib}-1})$, $\delta_{\Fib} = 0.4801$ & $S_\Delta(N_m; \frac{2s+1}{\phi}) \asymp N_m^{0.9603}$ (obs.\ $0.973$) & $S_\Delta(N_m; \frac{2}{\phi}) = 5.05 \times 10^{-24}$ ($N_6 = 7{,}166$) \\
+3-Letter Tribonacci $\Lambda_B^{(\Trib)}$ & $(T_{2i+3}+T_{2i+4})/2$ ($\beta = \tau_3^2$) & $\mathtt{ab} \leftrightarrow \mathtt{ba}$, $c$ inv., $D = 1$ & $O(N^{\delta_{\Trib}-1})$, $\delta_{\Trib} = 0.5687$ & Odd $r$, $\forall s$: $N_m^{1.1375}$ (obs.\ $1.1342$) & Even $r$, $\forall s$: $k_{0,1} = 6.59 \times 10^{-22}$ ($N_7 = 72{,}324$) \\
+2D Penrose $\Lambda_B^{(\Pen)}$ & $F_{3(i+1)}/2$ on worm $y = 0$ & 3-rhomb flip, $D_{\flip} = \phi^{-1}$ & $O(R^{\delta_{\Fib}-2}) = O(R^{-1.5199})$ & Odd $r$ \& $(\frac{2\phi^2}{5}, 0)$: slope $0.9611$ & $\bk_{\even}^* = (\frac{2}{\sqrt{5}\phi^2}, 0)$: $1.09 \times 10^{-42}$ ($m = 9$) \\
+\bottomrule
+\end{tabular}
+\end{table}

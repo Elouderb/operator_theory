@@ -1,0 +1,32 @@
+\contentsline {section}{\tocsection {}{}{Introduction}}{3}{section*.2}%
+\contentsline {subsection}{\tocsubsection {}{}{Epistemic provenance conventions}}{5}{section*.3}%
+\contentsline {subsection}{\tocsubsection {}{}{Statement of Main Theorems A--D}}{5}{section*.4}%
+\contentsline {subsection}{\tocsubsection {}{}{Roadmap}}{8}{section*.5}%
+\contentsline {section}{\tocsection {}{1}{Holonomic Uniformizer Effective Irrationality Measures, Triangular-Hermite Halving, Curved $s = -2$ Cayley Bounds, and Foliation Denominators}}{9}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{The $k = 1$ varying-argument trap vs.\ Davis's fixed-$t$ bound}}{9}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Universal algebraic-exponential uniformizer law ($C_\infty = 4 d_R$) and fixed-degree transcendence measures}}{9}{subsection.1.2}%
+\contentsline {subsection}{\tocsubsection {}{1.3}{Triangular-Hermite halving ($C_\infty = 2$) and the parametric obstruction theorem}}{13}{subsection.1.3}%
+\contentsline {subsection}{\tocsubsection {}{1.4}{Curved $s = -2$ Cayley uniformizer measures across $\mathbb {R}$, $\mathbb {Z}[i]$, $\mathbb {Q}_5$, and $\mathbb {Q}_2$}}{15}{subsection.1.4}%
+\contentsline {subsection}{\tocsubsection {}{1.5}{Universal $p$-adic foliation denominator law and sharp \textup {[NULL]} boundaries}}{16}{subsection.1.5}%
+\contentsline {section}{\tocsection {}{2}{Dagger Algebraic Kernels, Curved $s = -2$ Spectral Quantum Yang--Baxter $R$-Matrices, Clifford Boost Splitting, and Quaternionic Identities}}{18}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{Dagger algebraic kernel category and four flagship bridges}}{18}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{$S_3$ boost representation splitting and the curved $s = -2$ Quantum Yang--Baxter $R$-matrix}}{19}{subsection.2.2}%
+\contentsline {subsection}{\tocsubsection {}{2.3}{Indefinite $\mathrm {Cl}(1,3)$ lightcone collapse and quaternionic $Y\tanh Y = Z$ spectral identities}}{21}{subsection.2.3}%
+\contentsline {subsection}{\tocsubsection {}{2.4}{Unified four-space obstruction anatomy and the Common-Kernel Extractor}}{22}{subsection.2.4}%
+\contentsline {section}{\tocsection {}{3}{Edge-Kernel Decomposition, $115$-Digit Global Uniqueness of the Flagship Mixed Tetration System, and $\mathbb {Z}/2\mathbb {Z}$ Complex-Rank Monodromy}}{23}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{Two-Layer Operadic Edge-Kernel Normal Form, antisymmetry defect, and Schur reduction}}{24}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{$115$-Digit Kantorovich certification and global uniqueness on all of $\mathbb {R}_{>0}^3$}}{25}{subsection.3.2}%
+\contentsline {subsection}{\tocsubsection {}{3.3}{Linear-to-Ethan continuation and $\mathbb {Z}/2\mathbb {Z}$ complex-rank monodromy around $r_c$}}{26}{subsection.3.3}%
+\contentsline {subsection}{\tocsubsection {}{3.4}{Global Pfaffian chains and the sharp Richardson undecidability boundary}}{27}{subsection.3.4}%
+\contentsline {section}{\tocsection {}{4}{General Staged Geodesic-Log Continuous Rank-Homotopy (\code {Rank-Geo}), Transitive $S_3$ Monodromy Harvesting, Three Proved \textup {[NULL]} Failure Modes, and $\mathbb {Q}_5$/$\mathbb {H}$ Lifts}}{28}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Automated compiler and the Three-Kernel continuous-rank taxonomy}}{28}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{Unrigged $6$-system benchmark suite and Kantorovich root ledger}}{29}{subsection.4.2}%
+\contentsline {subsection}{\tocsubsection {}{4.3}{Transitive $S_3$ complex-rank monodromy harvesting on multi-root \code {S3}}}{30}{subsection.4.3}%
+\contentsline {subsection}{\tocsubsection {}{4.4}{Rank Riemann surface theory and the three certified \textup {[NULL]} failure modes}}{30}{subsection.4.4}%
+\contentsline {subsection}{\tocsubsection {}{4.5}{Multi-space lifts to $\mathbb {Q}_5$ and non-commutative $\mathbb {H}$}}{32}{subsection.4.5}%
+\contentsline {section}{\tocsection {}{5}{Computational Certification, Lean\nonbreakingspace 4 Formalization Ledger, \textup {[NULL]} Catalog, and Open Problems}}{32}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{Computational certification ledger ($75/75$ checks passed)}}{32}{subsection.5.1}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{Lean\nonbreakingspace 4 formalization ledger ($637$ machine-checked theorems)}}{33}{subsection.5.2}%
+\contentsline {subsection}{\tocsubsection {}{5.3}{Consolidated \textup {[NULL]} obstruction catalog}}{34}{subsection.5.3}%
+\contentsline {subsection}{\tocsubsection {}{5.4}{Six sharp open problems}}{34}{subsection.5.4}%
+\contentsline {section}{\tocsection {}{}{References}}{36}{section*.6}%

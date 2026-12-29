@@ -1,0 +1,147 @@
+% !TEX program = pdflatex
+% !TEX encoding = ASCII
+%
+% Triangular-Hermite C_\infty = 2 Uniformizer Irrationality Measures,
+% Curved s = -2 Quantum Yang--Baxter Dagger Kernels, and Staged Geodesic-Log
+% Continuous Rank-Homotopy with Complex-Rank Monodromy
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; strictly 7-bit ASCII) ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Hbb}{\mathbb{H}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Zloc}[1]{\mathbb{Z}_{(#1)}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Abb}{\mathbb{A}}
+\newcommand{\Tbb}{\mathbb{T}}
+\newcommand{\One}{\mathbf{1}}
+
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Kcal}{\mathcal{K}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Ncal}{\mathcal{N}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Zcal}{\mathcal{Z}}
+
+\newcommand{\ba}{\mathbf{a}}
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bh}{\mathbf{h}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\bY}{\mathbf{Y}}
+
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\denom}{\operatorname{denom}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\sep}{\operatorname{sep}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\upup}{\mathbin{\uparrow\uparrow}}
+
+\DeclareRobustCommand{\code}[1]{\textnormal{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\def\UrlBreaks{\do\_\do\.\do\-\do\/}
+\DeclareRobustCommand{\lean}[1]{\textnormal{\footnotesize\nolinkurl{#1}}}
+\newcommand{\ep}[1]{\textup{[#1]}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\setlist[enumerate]{itemsep=1pt,topsep=3pt}
+\setlist[itemize]{itemsep=1pt,topsep=3pt}
+
+\begin{document}
+
+\title[Triangular-Hermite Measures, Curved QYBE, and Rank-Homotopy]{Triangular-Hermite $C_\infty = 2$ Uniformizer Irrationality Measures, Curved $s = -2$ Quantum Yang--Baxter Dagger Kernels, and Staged Geodesic-Log Continuous Rank-Homotopy with Complex-Rank Monodromy}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+\subjclass[2020]{Primary 11J82, 16T25, 65H20; Secondary 11J61, 15A66, 11S80, 14P15, 33E99, 65G20}
+\keywords{Lambert W function, Hermite--Pade approximation, irrationality measure, Wright omega function, polynomial foliations, dagger algebraic kernels, quantum Yang--Baxter equation, Clifford algebra, Lorentz boosts, continuous rank-homotopy, tetration, complex-rank monodromy, Kantorovich theorem, Pfaffian chains}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/sec00_intro}
+\input{sections/sec01_uniformizer_measures_hermite}
+\input{sections/sec02_dagger_kernels_qyb_relativity}
+\input{sections/sec03_edge_kernel_rank_homotopy}
+\input{sections/sec04_general_rank_geo_solver_monodromy}
+\input{sections/sec05_verification_open}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

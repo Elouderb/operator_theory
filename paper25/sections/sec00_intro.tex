@@ -1,0 +1,95 @@
+% ==============================================================================
+% Section 0: Introduction, Motivation, Main Theorems A--E, and Roadmap
+% ==============================================================================
+
+\section*{Introduction}\label{sec:intro}
+
+Consider a polynomial vector field $D_P = P(Y)\partial_Y$ ($P \in \Z[Y]$) and its associated autonomous formal flow $\Phi_P(t, Y) = \exp(t D_P)(Y) = \sum_{m \ge 0} \frac{1}{m!} D_P^m(Y)\, t^m$, or more generally an ambient cyclic-cover foliation
+\[
+C_{r, d, \varepsilon} : W^r = 1 + \varepsilon Y^d, \qquad \Dcal_{r, d, \varepsilon} = \partial_X + W\partial_Y + \frac{\varepsilon d}{r}\, Y^{d-1} W^{2 - r} \partial_W
+\]
+($r \ge 2$, $d \ge 3$, $\varepsilon \in \{\pm 1\}$) whose curve-restricted invariant differential is $\omega_{1, 0} = dY/(1 + \varepsilon Y^d)^{1/r}$. Five classical themes from arithmetic geometry, $p$-adic analysis, analytic number theory, and algebraic combinatorics converge directly on the clearing denominators $\widetilde{L}_m(\Dcal_P)$ of $\frac{1}{m!}\Dcal_P^m$, the $p$-adic convergence radii $R_p(\varphi_P)$ of the curve inverse $\varphi_P = g_P^{-1}$ ($g_P(u) = \int_0^u dy/P(y)$), and their non-commutative and Hopf-algebraic lifts:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{Cartier operators, Honda formal groups, and downward pole propagation.} When $g_P \notin \Z_{(p)}[[u]]$, its first non-integral term at degree $k_* + 1$ need not coincide with the first failure degree $m_{\min}(P, p) = \min\{m \ge 1 : p \mid \widetilde{L}_m(\Dcal_P)\}$: for example, $P(Y) = 1 + Y^5$ at $p = 7$ has its first $7$-pole in $g_P$ at degree $21$, yet $\frac{1}{7!}D_P^7(Y)$ already acquires a $7$-pole at $m = 7$. What exact law governs $m_{\min}(P, p)$, when does downward propagation vanish, and how does the Cartier operator $C$ on superelliptic curves $C_{r, d, \varepsilon}$ dictate prime-power delays $m_{\min} = p^{r_*}$?
+  \item \emph{Global density conservation, class numbers, and modular extremality.} Does increasing the cyclic cover degree $r \ge 2$ or varying the differential $\omega_{a, b} = Y^b dY/W^a$ allow a single differential to exceed $50\%$ delayed primes ($m_{\min} \ge p^2$) globally? What governs the higher-order delay densities $\delta_{\ge k}(r, d)$, why do imaginary quadratic class numbers $h(-r), h(-d), h(-3d), h(-4d)$ and the modular exponent $r = 24$ emerge at $k = 3$, and is the expected delay $\Eop[r_*(r, d, p)]$ bounded or unbounded over all curves?
+  \item \emph{Meromorphic $p$-free flows and global clearing-denominator collapse.} When $r > d$, the differential $\omega_{1,0}$ becomes meromorphic of the second kind. Which curves achieve $50\%$ tame $p$-freeness ($m_{\min} = \infty$, full open-unit-disk convergence $R_p = 1$), and by how much does this compress the global clearing denominators $D_N(\varphi_{r, d})$ compared to $\exp(t)$'s factorial rate $N \ln N$?
+  \item \emph{Multi-dimensional Jacobian bundles.} If every single differential on $C_{r, d}$ is locked to $\delta_{\ge 2} = \frac{1}{2}$, what happens when all $g$ basis forms of $H^0(C_{r, d}, \Omega^1)$ act jointly through the $g \times g$ Cartier matrix $M_p$ of $\Jac(C_{r, d}) \bmod p$?
+  \item \emph{Non-commutative Spin lattices and Fa\`a di Bruno Hopf integrality.} How do $2$-adic odd-factorial denominator laws behave under non-commutative lifts of curved $s = -2$ formal group laws $u \oplus_{-2} v = (u + v)/(1 + uv)$ into $\Spin^+(1, 3)$, integral Clifford lattices $\Cl_{\Z}(p, q)$, and free tensor algebras, and how does the integral Fa\`a di Bruno Hopf algebra $\Hcal_{\mathrm{FdB}}^{\Z}$ unify compositional inversion and $p$-adic foliation integrality?
+\end{enumerate}
+
+This monograph develops a self-contained, unified resolution of all five questions. Classical pillars---including Legendre \cite{legendre1808}, von Staudt \cite{vonstaudt1840}, Dirichlet \cite{dirichlet1837,dirichlet1839}, Kummer \cite{kummer1852}, Hermite \cite{hermite1873}, Mertens \cite{mertens1874}, Lucas \cite{lucas1878}, Weyl \cite{weyl1916}, Weil \cite{weil1948}, Lazard \cite{lazard1955}, Cartier \cite{cartier1957}, Shimura--Taniyama \cite{shimura-taniyama1961}, Hestenes \cite{hestenes1966}, Dwork \cite{dwork1969}, Honda \cite{honda1970}, Atkin--Swinnerton-Dyer \cite{atkin-swinnerton-dyer1971}, Morita \cite{morita1975}, Berndt \cite{berndt1976}, Chen \cite{chen1977}, Hazewinkel \cite{hazewinkel1978}, Yui \cite{yui1978}, Joni--Rota \cite{joni-rota1979}, Radford \cite{radford1979}, Coleman \cite{coleman1982}, Ahlfors \cite{ahlfors1985}, Reutenauer \cite{reutenauer1993}, Washington \cite{washington1997}, Figueroa--Gracia-Bond\'ia \cite{figueroa-gracia-bondia2005}, Goncharov \cite{goncharov2005}, Ungar \cite{ungar2008}, Elkin \cite{elkin2011}, and Brown \cite{brown2012}---are separated explicitly from our new theorems, impossibility witnesses, and exact computations.
+
+\subsection*{Epistemic provenance conventions}
+Every headline theorem, negative obstruction, and computational check carries an explicit provenance tag:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,topsep=3pt]
+  \item \ep{PROVED (unconditional)}: complete, self-contained proof relying solely on first principles and explicitly cited published theorems;
+  \item \ep{PROVED (computer-assisted)}: proof backed by exact integer, rational, polynomial, finite-field matrix, Clifford multivector, symbolic Hopf-algebra, or exact $\bmod\, p^{40}$--$p^{160}$ $p$-adic certification;
+  \item \ep{CITED}: standard theorem from the published literature;
+  \item \ep{NUMERICAL}: floating-point or high-precision numerical display (never substituted for an algebraic proof);
+  \item \ep{NULL}: proved impossibility, structural obstruction, or sharp counterexample accompanied by an explicit witness;
+  \item \ep{OPEN}: genuine open mathematical frontier isolated cleanly in Section~\ref{sec:verification}.
+\end{itemize}
+
+\subsection*{Statement of Main Theorems A--E}
+
+\smallskip
+\noindent\textbf{Main Theorem A (Exact First-Failure Law, Universal Superelliptic Kummer-Orbit Cartier-Delay Law, Klein $X(7)$ Trinomial Law, and Unbreakable $\frac{1}{2}$ Conservation; Section~\ref{sec:kummer}, Theorems~\ref{thm:first-failure-cartier}--\ref{thm:half-conservation}).} \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em,itemsep=1pt,topsep=2pt]
+  \item For any $P \in \Z_{(p)}[[Y]]^\times$ with $1/P(Y) = \sum_{k \ge 0} a_k Y^k$, whenever $p$ is not free ($s_* := \min\{v_p(a_k) : v_p(a_k) < v_p(k+1)\}$), the exact first failure degree of $\frac{1}{m!}\Dcal_P^m$ is $m_{\min}(P, p) = p^{1 + s_*}$ with exact unit deficit $v_p(\widetilde{L}_{p^{1+s_*}}(\Dcal_P)) = 1$, governed at $m = p$ by the Cartier $p$-curvature identity $D_P^p(Y) \equiv P(Y)\sum_{j \ge 0}([Y^{pj+p-1}] P(Y)^{p-1}) Y^{pj} \pmod p$ and a three-tier formal-group hierarchy ($1 \pm Y^d \in \text{Tier } 2 \iff p \equiv 1 \pmod d$).
+  \item On every superelliptic foliation $C_{r, d, \varepsilon} : W^r = 1 + \varepsilon Y^d$ ($r \ge 2$, $d \ge 3$, $p \nmid r$), the ambient $3$D operator $\Dcal_{r, d, \varepsilon}$ and curve flow share identical $p$-adic valuations at every order $m \ge 1$. For wild primes $p \mid d$, $C_{r, d, \varepsilon}$ is $p$-free with $R_p = 1$. In the holomorphic regime ($r < d$), every tame prime $p \nmid r d$ obeys $m_{\min}(C_{r, d, \varepsilon}, p) = p^{r_*(r, d, p)}$ with \emph{zero small-prime exceptions}, where
+  \[
+  r_*(r, d, p) \;=\; \min\left\{j \ge 1 \;:\; \frac{p^{-j} \bmod d}{d} \;\le\; \frac{p^{-j} \bmod r}{r}\right\} \;\in\; \bigl[1, \ord_{\lcm(r, d)}(p)\bigr],
+  \]
+  and the $j$-th generalized Kummer carry equals $\One[(p^{-j}\bmod d)/d > (p^{-j}\bmod r)/r]$ (exposing the carry-ripple trap \ep{NULL} of naive digit thresholds at $(d, p) = (7, 3)$).
+  \item This law yields the height-$2$ supersingular $p^2$ delay on CM elliptic curves $E_i, E_0$, the five-way Cartier-kernel split with cubic $p^3$ delay on Penrose $H_5$ ($p \equiv 2 \pmod 5$), the seven-way quartic $p^4$ delay on $H_7$ ($p \equiv 3 \pmod 7$) versus the Lagrange--Kummer trinomial carry law $\delta_j = \frac{1 - \chi_{-7}(p)^j}{2}$ on the non-hyperelliptic Klein quartic $X(7)$ (matching its CM elliptic factor $E_{-7}$), and explicit unbounded single-prime ($d = p^{R-1}+1$) and simultaneous multi-prime ($d = 1 + \prod p_i^{R-1}$) delay towers.
+  \item \emph{Global Conservation Ceiling \ep{NULL}:} For every $r \ge 2$, $d \ge 3$, and weight-$(a, b)$ differential $\omega_{a, b} = Y^b dY/W^a$ ($r \nmid a$, $d \nmid (b+1)$), $\delta_{\ge 2}(r, d; a, b) \in \{0, \frac{1}{2}, 1\}$, and equals $\frac{1}{2}$ whenever $\frac{a}{r} - \frac{b+1}{d} \notin \Z$. No single non-exact superelliptic $1$-form can exceed $50\%$ delayed primes globally.
+\end{enumerate}
+
+\smallskip
+\noindent\textbf{Main Theorem B (The Three Escape Hatches: Cyclotomic Splitting, Berndt--Dirichlet Class-Number Laws, Unique $r = 24$ Extremality, Unbounded Expectation, and $50\%$ Tame $p$-FREE Denominator Collapse; Section~\ref{sec:escape}, Theorems~\ref{thm:cyclotomic-breaker}--\ref{thm:unit-disk-certs}).} \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{CITED} + \ep{NULL}
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em,itemsep=1pt,topsep=2pt]
+  \item \emph{Escape Hatch A (Cyclotomic Splitting):} Conditioning on $p \equiv 1 \pmod r$ breaks negation symmetry and drives $\delta_{\ge 2}(r, d \mid p \equiv 1 \bmod r) \to 1 - \frac{1}{r} \to 100\%$, hitting $1 - \frac{1}{r}$ and $r_* = \ord_{r+1}(p)$ identically for prime $d = r + 1$.
+  \item \emph{Escape Hatch B (Class Numbers, $r = 24$ Extremality, and Unbounded Expectation):} The global cubic-or-higher delay density $\delta_{\ge 3}(r, d)$ obeys exact Berndt--Dirichlet class-number formulas in $h(-d), h(-3d), h(-4d)$ for $r \in \{2, 3, 4, 6\}$ and the dual law $\Delta_3(r) = \frac{1}{4} + \frac{h(-r)}{2(r-1)}$ for prime $r \equiv 3 \pmod 4$. Over all integers $r \ge 2$, \emph{$r = 24$ is the unique global maximum} of $\Delta_3(r) = \lim_{d \to \infty} \delta_{\ge 3}(r, d)$, achieving $\Delta_3(24) = \frac{23}{48} = 47.92\%$ (with unique runner-up $r = 12$ at $\frac{11}{24}$, tied third place $r \in \{8, 40\}$ at $\frac{7}{16}$, and $\Delta_3(r) < \frac{9}{20}$ for all $r \nmid 24$). Via Weil's exponential-sum bound and the Weyl criterion, $\Delta_k(r) = \frac{1}{\varphi(r)}\sum_u \prod_{j=1}^{k-1}(1 - (u^j \bmod r)/r)$ holds for all $k \ge 2$, and $\Ecal(r) := \sum_{k \ge 1} \Delta_k(r) \ge r/\varphi(r) \to +\infty$ along primorials, proving unconditionally $\sup_{2 \le r < d} \Eop[r_*(r, d, p)] = +\infty$.
+  \item \emph{Escape Hatch C ($50\%$ Tame $p$-FREE Classification and Denominator Collapse):} Among all coprime meromorphic pairs $r > d \ge 3$, $\delta_\infty(r, d) = \frac{1}{2}$ holds if and only if $(r, d) \in \{(4, 3), (6, 5), (8, 3), (8, 5)\}$ ($C_{8,3}$ and $C_{8,5}$ generating non-cyclotomic $p$-free primes). Every curve $C_{r, d}$ ($r \neq d$) satisfies the sub-half-factorial clearing-denominator collapse law $\frac{\ln D_N^{\mathrm{tame}}(g_{r,d})}{N}, \frac{\ln D_N(\varphi_{r,d})}{N \ln N} \to \kappa(r, d) < \frac{1}{2}$ (with $\kappa(4, 3) = \frac{3}{8}$, $\kappa(6, 5) = \frac{25}{96}$, $\kappa(8, 3) = \frac{7}{16}$, $\kappa(8, 5) = \frac{59}{192}$ and wild $p \mid r$ drag $O(N) = o(N \ln N)$), certified simultaneously at three primes $\bmod\, p^{50}$ strictly inside $(p^{-1/(p-1)}, 1)$ on $C_{4, 3}$ and $C_{6, 5}$.
+\end{enumerate}
+
+\smallskip
+\noindent\textbf{Main Theorem C (Multi-Dimensional Jacobian Union-Delay Breaking $50\% \to 100\%$; Section~\ref{sec:jacobian}, Theorems~\ref{thm:jacobian-union}--\ref{thm:jacobian-atlases}).} \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}
+For every superelliptic curve $C_{r, d} : W^r = 1 + Y^d$ ($2 \le r < d$, coprime or non-coprime, $L = \lcm(r, d)$, genus $g = \frac{(r-1)(d-1) - (\gcd(r,d)-1)}{2}$), the $g \times g$ Cartier matrix $M_p$ in the canonical holomorphic basis $\Bcal_{r, d}$ is monomial-subpermutation, with $a(\Jac(C_{r,d}) \bmod p) = \#\{\omega \in \Bcal_{r,d} : r_*(\omega, p) \ge 2\}$ and exact anti-correlation $a(x) + a(-x) = g$ ($\Eop[a] = g/2$). Its ordinary and superspecial stabilizers are rigid: $H_{\mathrm{ord}}(r, d) = \{1\}$ and $H_{\mathrm{all}}(r, d) = \{-1\}$, shattering the $50\%$ single-form ceiling to $100\%$:
+\[
+\delta_{\ge 2}^{\exists \omega}(C_{r, d}) \;=\; 1 - \frac{1}{\varphi(\lcm(r, d))} \;\xrightarrow{\;L \to \infty\;}\; 100\%, \qquad \delta_{\ge 2}^{\forall \omega}(C_{r, d}) \;=\; \frac{1}{\varphi(\lcm(r, d))}.
+\]
+
+\smallskip
+\noindent\textbf{Main Theorem D (Associative $\Spin^+(1, 3)$ Lift and Spin-Double-Cover $2$-Adic Shift Law; Section~\ref{sec:spin-hopf}, Theorems~\ref{thm:clifford-spin-lift}--\ref{thm:bivector-coupled-shift}).} \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}
+In $\Cl(3, 0) \cong \Cl^+(1, 3)$, the half-velocity polar factorization $(1 + \bh_u)(1 + \bh_v) = (1 + \bh_u \oplus_M \bh_v)(1 + \bh_u \bh_v)$ lifts the curved $s = -2$ formal group law $(u + v)/(1 + uv)$ to associative $\Spin^+(1, 3)$ and Ahlfors--Vahlen multiplication with exact Thomas--Wigner rotor $R = (1 + \bh_u \bh_v)/\|1 + \bh_u \bh_v\|$, while in $\widehat{T}(U, V)$ the associative Clifford-BCH law satisfies an exact grade-parity dichotomy ($\Cl_1$ odd, $\Cl_2$ even). For non-commutative derivations, the universal integral Clifford congruence $[\Cl_{\Z}(p, q), \Cl_{\Z}(p, q)] \subseteq 2\Cl_{\Z}(p, q)$ shifts the $2$-freeness threshold by one full power of $2$: on twisted Riccati flows $D_A(Y) = 1 + Y A Y$ (factored as $\Phi_A(t, Y) = \Ad_{\cos(t\sqrt{A})}((Y + T(t))(1 - A T(t) Y)^{-1})$) from $4 \mid A$ in $\Z\langle Y, A\rangle$ and $M_2(\Z)$ down to $2 \mid A$ in $\Cl_{\Z}(p, q)$, and on bivector-coupled flows $D_\Omega(Y) = 1 + q Y^2 + \lambda[\Omega, Y]$ from $2 \mid \lambda$ down to all $\lambda \in \Z$ in $\Cl_{\Z}(p, q)$.
+
+\smallskip
+\noindent\textbf{Main Theorem E (Fa\`a di Bruno Hopf-Algebraic Integrality Equivalence; Section~\ref{sec:spin-hopf}, Theorems~\ref{thm:fdb-hopf}--\ref{thm:fdb-integrality}).} \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}
+The integral Fa\`a di Bruno Hopf algebra $\Hcal_{\mathrm{FdB}}^{\Z} = \Z[c_2, c_3, \dots]$ carries a $\Z$-integral involutive antipode $S_{\mathrm{FdB}}$ encoding Lagrange inversion (recovering Lambert $W_1$, $\arctan$, Catalan numbers, and Bell cumulants $\Gamma^{(m)}/\Gamma = B_m(\psi_0, \dots, \psi_{m-1})$). For every subring $R \subseteq \Q$, $g \in R[[u]] \iff \chi_g(\Hcal_{\mathrm{FdB}}^{\Z}) \subseteq R \iff (\chi_g \circ S_{\mathrm{FdB}})(\Hcal_{\mathrm{FdB}}^{\Z}) \subseteq R \iff g^{-1} \in R[[t]]$, recasting $p$-adic foliation integrality as the four-way equivalence
+\begin{align*}
+p \nmid \widetilde{L}_m(\Dcal_P)\;\;(\forall m \ge 1) \;&\Longleftrightarrow\; \Phi_P \in \Z_{(p)}[Y][[t]] \\
+&\Longleftrightarrow\; \chi_{g_P}(\Hcal_{\mathrm{FdB}}^{\Z}) \subseteq \Z_{(p)} \;\Longleftrightarrow\; (\chi_{g_P} \circ S_{\mathrm{FdB}})(\Hcal_{\mathrm{FdB}}^{\Z}) \subseteq \Z_{(p)}.
+\end{align*}
+
+\begin{table}[ht]
+\centering
+\caption{Originality demarcation and provenance ledger of the present manuscript.}
+\label{tab:intro-originality}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.05cm}p{2.75cm}p{4.80cm}p{2.15cm}@{}}
+\toprule
+Domain & Prior Art \ep{CITED} & New Results in This Paper & Epistemic Tag \\
+\midrule
+Cartier delays \& formal groups & Cartier \cite{cartier1957}; Honda \cite{honda1970}; Kummer \cite{kummer1852}; Lucas \cite{lucas1878} & Exact $m_{\min} = p^{1+s_*}$ ($v_p = 1$), zero-exception superelliptic orbit law, Klein $X(7)$ trinomial law, unbounded towers, $\delta_{\ge 2} = \frac{1}{2}$ ceiling & \ep{PROVED (un./comp.)} + \ep{NULL} \\
+Class numbers \& $r = 24$ law & Dirichlet \cite{dirichlet1837,dirichlet1839}; Berndt \cite{berndt1976}; Weil \cite{weil1948}; Weyl \cite{weyl1916} & Cyclotomic $1 - 1/r$ breaker; Berndt--Dirichlet $\delta_{\ge 3}(r, d)$; unique global optimality $\Delta_3(24) = \frac{23}{48}$; Weil--Weyl $\Delta_k(r)$ and $\sup \Eop[r_*] = \infty$ & \ep{PROVED (un./comp.)} \\
+$p$-Free collapse \& Jacobians & Mertens \cite{mertens1874}; Yui \cite{yui1978}; Elkin \cite{elkin2011} & $4$-curve coprime classification of $50\%$ $p$-free flows; global collapse $\kappa(r, d) < \frac{1}{2}$; $H_{\mathrm{ord}} = \{1\}$ and $\delta_{\ge 2}^{\exists\omega} = 1 - 1/\varphi(L) \to 100\%$ & \ep{PROVED (un./comp.)} + \ep{NULL} \\
+Clifford Spin \& $2$-adic flows & Hestenes \cite{hestenes1966}; Ahlfors \cite{ahlfors1985}; Ungar \cite{ungar2008} & Exact $\Spin^+(1,3)$ polar law, BCH grade-parity dichotomy, Spin-double-cover $2$-adic shift via $[\Cl_{\Z},\Cl_{\Z}] \subseteq 2\Cl_{\Z}$ & \ep{PROVED (un./comp.)} + \ep{NULL} \\
+Hopf integrality \& crystals & Joni--Rota \cite{joni-rota1979}; Dwork \cite{dwork1969}; Coleman \cite{coleman1982} & Four-way $\Hcal_{\mathrm{FdB}}^{\Z}$ foliation equivalence, $\log_p(i) = 0$ coaction collapse, enveloping-Hopf crystal $\widehat{\Ucal}_{\mathrm{Dw}}$ & \ep{PROVED (un./comp.)} + \ep{NULL} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Roadmap}
+Section~\ref{sec:kummer} proves the exact first-failure law $m_{\min} = p^{1+s_*}$, the three-tier formal-group hierarchy, the Universal Superelliptic Kummer-Orbit Cartier-Delay Law, the ambient $3$D valuation isometry, the $E_i, E_0, H_5, H_7$, and Klein $X(7)$ atlases, the unbounded delay towers, and the universal $\delta_{\ge 2} = \frac{1}{2}$ conservation law. Section~\ref{sec:escape} develops Escape Hatches~A, B, and~C: cyclotomic splitting, Berndt--Dirichlet class-number laws, the unique global optimality of $r = 24$ for $\Delta_3(r)$, Weil--Weyl higher-order limits and unbounded global expectation, the $4$-curve coprime classification of $50\%$ tame $p$-free flows, global sub-half-factorial denominator collapse $\kappa(r, d) < \frac{1}{2}$, and simultaneous $3$-prime full-unit-disk certifications $\bmod\, p^{50}$. Section~\ref{sec:jacobian} establishes the monomial-subpermutation Cartier matrix law, rigid stabilizers $H_{\mathrm{ord}} = \{1\}$ and $H_{\mathrm{all}} = \{-1\}$, Jacobian union-delay $50\% \to 100\%$, and explicit flagship atlases. Section~\ref{sec:spin-hopf} develops the non-commutative $\Spin^+(1, 3)$ and free-tensor lifts, the Spin-double-cover $2$-adic shift theorems for twisted Riccati and bivector-coupled flows, and the Fa\`a di Bruno Hopf-algebraic integrality equivalence (together with its motivic and Dwork--Robba crystal context). Section~\ref{sec:verification} compiles the reproducible computational and Lean~4 verification ledgers, the consolidated \ep{NULL} obstruction catalog, and open problems.

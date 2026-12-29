@@ -54,3 +54,4 @@ import Hyperops.Paper45PolygammaDworkRank8CalegariGp5D
 import Hyperops.Paper46PisotRootLatticeQuasicrystalHotels5D
 import Hyperops.Paper47CliffordTensorShuffleHopf5D
 import Hyperops.Paper48DaggerKernelsRankHomotopy5D
+import Hyperops.Paper49SuperellipticJacobianPisotADE5D

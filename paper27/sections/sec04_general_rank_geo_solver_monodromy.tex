@@ -1,0 +1,152 @@
+% ==============================================================================
+% Section 4: General Staged Geodesic-Log Continuous Rank-Homotopy & Monodromy
+% ==============================================================================
+
+\section{General Staged Geodesic-Log Continuous Rank-Homotopy (\texorpdfstring{\code{Rank-Geo}}{Rank-Geo}), Transitive \texorpdfstring{$S_3$}{S\_3} Monodromy Harvesting, Three Proved \texorpdfstring{\ep{NULL}}{[NULL]} Failure Modes, and \texorpdfstring{$\Q_5$/$\Hbb$}{Q\_5/H} Lifts}\label{sec:general-solver}
+
+We now lift Section~\ref{sec:edge-homotopy}'s two-layer continuous-rank paradigm into a general, un-hardcoded $n$-variable compiler and solver architecture, benchmark it rigorously against standard Newton and convex homotopy across six torture-test systems, harvest multiple real roots via complex-rank monodromy from a single linear seed, prove three sharp \ep{NULL} failure witnesses delimiting the exact mathematical scope of the method, and extend the framework to $5$-adic and quaternionic spaces.
+
+\subsection{Automated compiler and the Three-Kernel continuous-rank taxonomy}\label{subsec:three-kernels}
+
+Our automated compiler \code{EdgeKernelSystemCompiler} takes any $n$-variable symbolic system $F(\bx) = \mathbf{0}$ built from $\{+, -, \cdot, /, a^b, a\upup k, \sin, \cos, \tanh, \exp, \log\}$ and executes five un-hardcoded passes: (1)~Two-Layer Normal Form $F = C\be(\bx)$ and exact Jacobian $J_F = C D_E$; (2)~iterative linear-pivot DAG elimination $n \to k_{\mathrm{core}}$ obeying the exact Schur-complement law $\det J_n|_{\mathrm{elim}} = \pm(\prod_j d_j)\det J_{k_{\mathrm{core}}}$ (Lean~4: \lean{det_schur_3x3_general_pivot}, \lean{det_schur_2x2_general_pivot}); (3)~continuous-rank homotopy synthesis; (4)~symbolic Rank-Davidenko ODE $d\bx/dr = -J_\bx^{-1}\partial_r H$ with complex-rank monodromy tracking; and (5)~automatic high-precision Newton polishing and rigorous \code{mpmath.iv} Kantorovich certification ($h_K = \beta\eta L < \frac{1}{2}$).
+
+Comparing three continuous-rank kernels reveals a fundamental algorithmic dichotomy between complex analyticity (required for monodromy) and monotone overflow safety (required for stiff $a \upup 4$ towers). Alongside the entire Lagrange polynomial kernel $\Hcal_{\mathrm{poly}}(a,b;r) = \ell_1(r)(a+b) + \ell_2(r)(ab) + \ell_3(r) a^b$ of \eqref{eq:Hpoly-def}, define the \emph{Log-Lagrange Exponential Kernel} $\Hcal_{\mathrm{exp}}$ and the \emph{Lazy Monotone Staged Geodesic-Log Kernel} $\Hcal_{\mathrm{geo}}$:
+\begin{align}
+\Hcal_{\mathrm{exp}}(a,b;r) &\;:=\; (a+b)^{\ell_1(r)}\,(ab)^{\ell_2(r)}\,(a^b)^{\ell_3(r)}, \label{eq:Hexp-def}\\
+\Hcal_{\mathrm{geo}}(a,b;r) &\;:=\; \begin{cases}
+(a+b)^{2-r}(ab)^{r-1}, & r \in [1, 2],\\
+(ab)^{3-r}(a^b)^{r-2}, & r \in [2, 3],
+\end{cases} \label{eq:Hgeo-def}
+\end{align}
+and for rank-$4$ tetration $a \upup k$ ($k \in \{3, 4\}$), define the lazy staged tower $\Tcal_k^{\mathrm{geo}}(a;r)$ interpolating log-geodesically across $k a \xrightarrow{[1,2]} a^k \xrightarrow{[2,3]} a^{a^{k-2}} \xrightarrow{[3,4]} a \upup k$ without evaluating $a \upup 4$ until $r > 3$.
+
+\begin{theorem}[Three-Kernel positivity, defect, and overshoot dichotomy; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:three-kernels}
+The three continuous-rank kernels $\Hcal_{\mathrm{poly}}, \Hcal_{\mathrm{exp}}, \Hcal_{\mathrm{geo}}$ satisfy:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item All three kernels satisfy $\Hcal(a,b;1,2,3) = (a+b, ab, a^b)$ on $\R_{>0}^2$ (Lean~4: \lean{hExpR_one}--\lean{hExpR_three}, \lean{hGeoR_integer_ranks}) and preserve the hyperoperation fixed-point law $\Hcal(2,2;r) \equiv 4$ (\lean{fixed_point_2_2_poly}, \lean{fixed_point_2_2_exp}, \lean{fixed_point_2_2_geo}).
+  \item $\Hcal_{\mathrm{exp}}$ satisfies the exact log-multiplicative antisymmetry defect $\ln\Hcal_{\mathrm{exp}}(a,b;r) - \ln\Hcal_{\mathrm{exp}}(b,a;r) = \frac{(r-1)(r-2)}{2}(b\ln a - a\ln b)$ (\lean{hExpR_log_antisym_defect}).
+  \item \emph{(Sign-flip and overshoot dichotomy):} Because $\ell_3(r) = \frac{1}{2}(r-1)(r-2) < 0$ on $r \in (1,2)$, $\Hcal_{\mathrm{poly}}$ loses positivity whenever $a^b$ is large---explicitly $\Hcal_{\mathrm{poly}}(5,5;\frac{3}{2}) = -368.125 < 0$ (\lean{hPolyR_nonpos_witness_neg}), whereas $\Hcal_{\mathrm{exp}}(5,5;\frac{3}{2}) = +9.6961 > 0$ (\lean{hExpR_pos}) still suffers negative-exponent curvature overshoot and requires $b > 0$. By contrast, $\Hcal_{\mathrm{geo}}$ uses convex log-weights strictly in $[0,1]$ (\lean{hGeoR_convex_weights}), eliminating Runge overshoot and premature $a \upup 4$ overflow.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Unrigged \texorpdfstring{$6$}{6}-system benchmark suite and Kantorovich root ledger}\label{subsec:benchmark-suite}
+
+To test performance with complete honesty, all five solvers---\code{Rank-Poly}, \code{Rank-Exp}, \code{Rank-Geo (1->4)}, \code{Naive Convex} $(1-\tau)(\bx-\bx^{(0)}) + \tau F(\bx)$, and \code{Plain Newton}---are run on the \emph{exact same starting seeds} $\bx^{(0)} \in \R_{>0}^n$ with an identical hard cap of $\le 250$ function evaluations ($25$ continuation steps, $\le 5$ Newton correctors per step, tolerance $10^{-11}$) across six systems:
+\begin{align*}
+\textbf{S1 ($3$D, $k_{\mathrm{core}}=3$):}\;\; & x^y + y^z + \cos x = 3.2,\quad y^x + z^y + \sin z = 2.9,\\
+& z^x + x^z + xy = 3.5;\\
+\textbf{S2 ($4$D, $k_{\mathrm{core}}=4$):}\;\; & (x_1\upup 3)+x_2^{x_3}+\tanh x_4=4,\\
+& x_2^{x_1}+x_3\tanh x_4+e^{x_3/2}=4.2,\\
+& x_3^{x_2}+x_4^{x_1}+x_1x_3=4,\quad x_4^{x_3}+x_1^{x_4}+\cos x_2=3;\\
+\textbf{S3 ($2$D, multi-root):}\;\; & 2^x + 0.12 x^y - 3.4 x + 1.8 = 0,\\
+& 2^y + 0.12 y^x - 3.3 y + 1.7 = 0;\\
+\textbf{S4 ($2$D, stiff $a\upup 4$):}\;\; & (x\upup 4) + y^x - 120 = 0,\quad (y\upup 3) + x^y - 8 = 0;\\
+\textbf{S5 ($2$D, pitchfork):}\;\; & x^y + x + y - 25 = 0,\quad y^x + x + y - 25 = 0;\\
+\textbf{S6 ($3$D, $k_{\mathrm{core}}=2$):}\;\; & \Scal_{\mathrm{Ethan}} \text{ of \eqref{eq:ethan-system} (auto } 3\text{D}\to 2\text{D, Schur err } 0.0\text{)}.
+\end{align*}
+
+\begin{table}[ht]
+\centering
+\caption{Unrigged head-to-head solver benchmark across \code{S1}--\code{S6} (identical seeds, $\le 250$ evals) with automatic \code{mpmath.iv} Kantorovich certification.}
+\label{tab:benchmark-6}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcrrrrrl@{}}
+\toprule
+Sys & Seeds & \code{R-Poly} & \code{R-Exp} & \code{R-Geo} & \code{Convex} & \code{Newton} & Certified $h_K$ \& Structural Mechanism \\
+\midrule
+\code{S1} & $6$ & $1/6$ & $0/6$ & $2/6$ & $0/6$ & $\mathbf{4/6}$ & $h_K = 7.22\times 10^{-84}$; $r=2$ near-sym.\ fold \\
+\code{S2} & $6$ & $4/6$ & $0/6$ & $5/6$ & $\mathbf{6/6}$ & $5/6$ & $h_K = 5.36\times 10^{-85}$; smooth $4$D near-tie \\
+\code{S3} & $6$ & $5/6$ & $5/6$ & $5/6$ & $5/6$ & $6/6$ & $h_K \le 7.71\times 10^{-85}$; $S_3$ monodromy gets $4/4$ \\
+\code{S4} & $8$ & $0/8$ & $0/8$ & $\mathbf{8/8}$ & $3/8$ & $3/8$ & $h_K = 4.63\times 10^{-83}$; avoids $10^{10^{40}}$ cliff \\
+\code{S5} & $6$ & $0/6$ & $0/6$ & $0/6$ & $\mathbf{6/6}$ & $\mathbf{6/6}$ & $h_K \le 4.09\times 10^{-82}$; $\det J\equiv 0$ at $r\in\{1,2\}$ \\
+\code{S6} & $5$ & $2/5$ & $0/5$ & $\mathbf{5/5}$ & $1/5$ & $3/5$ & $h_K = 2.30\times 10^{-119}$; matches $105$-dps $\Scal_{\mathrm{Ethan}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:benchmark-6} establishes both the decisive wins and the honest limits of continuous rank-homotopy:
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Stiff high-rank dominance (\code{S4} and \code{S6}):} On stiff rank-$4$ tetration \code{S4} ($\partial_x(x\upup 4) = 3277.5$ at the root $(1.87196556855\dots, 1.77766818410\dots)$), un-hardcoded \code{Rank-Geo (1->4)} achieves $8/8$ ($100\%$)---even from seed $(3.5, 2.5)$ where $3.5 \upup 4 \approx 10^{10^{40}}$ causes immediate overflow in \code{Naive Convex} ($3/8$) and \code{Plain Newton} ($3/8$). On $\Scal_{\mathrm{Ethan}}$ (\code{S6}), \code{Rank-Geo} achieves $5/5$ ($100\%$) vs.\ $1/5$ for \code{Convex} and $3/5$ for \code{Newton}, reproducing all $105$ digits ($h_K = 2.30 \times 10^{-119}$).
+  \item \emph{Honest ties and rank-$2$ degeneracy losses (\code{S1}, \code{S2}, \code{S5}):} On irreducible $4$D \code{S2}, \code{Rank-Geo} ($5/6$) ties \code{Newton} ($5/6$) just behind \code{Convex} ($6/6$). On \code{S1}, $x^y+y^z$ and $y^x+z^y$ both collapse to $xy+yz$ at $r = 2$, inducing a hidden real fold that degrades real-axis homotopies (\code{Rank-Geo} $2/6$, \code{Convex} $0/6$ vs.\ \code{Newton} $4/6$). On edge-symmetric pitchfork \code{S5}, all real-axis rank homotopies score $0/6$ because $\det J \equiv 0$ identically on $r \in \{1,2\}$ (Theorem~\ref{thm:rank2-bifurcation}).
+\end{itemize}
+
+\subsection{Transitive \texorpdfstring{$S_3$}{S\_3} complex-rank monodromy harvesting on multi-root \texorpdfstring{\code{S3}}{S3}}\label{subsec:s3-monodromy}
+
+On \code{S3}, the analytic $\Hcal_{\mathrm{poly}}$-homotopy collapses at $r = 1$ to a strictly nonsingular linear system with $\det A_0 = \frac{1239}{250} = 4.956 \neq 0$ (Lean~4: \lean{s3_linear_start_det}) and a \emph{single unique root in all of $\C^2$}: $\bv_{\mathrm{lin}}(1) = (1.7610976594\dots, 1.7941888619\dots)$.
+
+\begin{theorem}[Transitive $S_3$ monodromy harvest of all $4/4$ real roots on \code{S3}; \ep{PROVED (computer-assisted)} + \ep{NUMERICAL}]\label{thm:s3-monodromy}
+Starting strictly from the single unique linear root $\bv_{\mathrm{lin}}(1)$ of \code{S3}, Complex Davidenko continuation around four certified discriminant points ($\max|H_1, H_2, \det J| < 10^{-12}$),
+\begin{align*}
+r_{c,\mathrm{real}} &= 2.73797955, & r_{c,b^+} &= 2.11125530 + 0.69804854i,\\
+r_{c,c^-} &= 1.97353553 - 0.40644503i, & r_{c,a^+} &= 2.51265627 + 0.03041192i,
+\end{align*}
+harvests all four isolated real positive roots of \code{S3} (each certified to $70$ dps with rigorous Kantorovich $h_K \le 7.71 \times 10^{-85}$) together with the complex bridge pair $\{C_+, C_-\}$ ($\text{res} < 10^{-65}$):
+\begin{align*}
+R_1 &= (1.3081716395909,\, 1.3294863041789),\\
+R_2 &= (1.3905154424551,\, 2.8397365195287),\\
+R_3 &= (2.5625912987340,\, 2.2585967549598),\\
+R_4 &= (2.9155619938512,\, 1.4523394195033),\\
+C_\pm &= (2.508877 \pm 1.200728i,\, 2.600238 \mp 1.177240i).
+\end{align*}
+On the $6$-element fiber $(R_1, R_2, R_3, R_4, C_+, C_-)$, the closed loops based at $r = 3$ generate the certified permutations
+\begin{equation}\label{eq:s3-perms}
+\gamma(\mathrm{BP}_{b^+}) = (R_1\; R_3), \qquad \gamma(\mathrm{BP}_{\mathrm{real}}) = (R_3\; R_4), \qquad \gamma(\mathrm{BP}_{a^+}) = (R_2\; C_-\; C_+),
+\end{equation}
+so $\langle \gamma(\mathrm{BP}_{b^+}), \gamma(\mathrm{BP}_{\mathrm{real}}) \rangle \cong S_3$ acts transitively on $\{R_1, R_3, R_4\}$, $\langle \gamma(\mathrm{BP}_{a^+}) \rangle \cong \Z/3\Z$ cycles $\{R_2, C_-, C_+\}$, and the bridge loop $\gamma(\mathrm{BP}_{c^-})$ maps $R_4 \mapsto C_+$, uniting all $4/4$ real roots in one monodromy orbit from a single linear seed.
+\end{theorem}
+
+\subsection{Rank Riemann surface theory and the three certified \texorpdfstring{\ep{NULL}}{[NULL]} failure modes}\label{subsec:riemann-nulls}
+
+We now establish the exact analytic laws governing rank-$2$ symmetry breaking, complex-arc avoidance, and the three sharp failure modes of continuous rank-homotopy.
+
+\begin{theorem}[Rank-$2$ commutativity-breaking bifurcation and Euler pitchfork law; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:rank2-bifurcation}
+For any edge-symmetric $2$D system $F_1 = \Hcal_{\mathrm{poly}}(x,y;r) + S_0(x,y)$, $F_2 = \Hcal_{\mathrm{poly}}(y,x;r) + S_0(x,y)$ with smooth symmetric $S_0(x,y) = S_0(y,x)$ (such as \code{S5}), put $S := \frac{1}{2}(F_1+F_2)$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item $\det J_F(x,y;r) \equiv -\frac{(r-1)(r-2)}{2}\det\frac{\partial(S, x^y - y^x)}{\partial(x,y)}$ identically, forcing $\det J_F \equiv 0$ on the commutative slice $r \in \{1,2\}$ (explaining the $0/6$ score on \code{S5}) and linear turn-on at $r = 2^+$ (Lean~4: \lean{rank2_jacobian_factorization}, \lean{rank2_jacobian_vanishes_comm_slice}).
+  \item Expanding $x^y - y^x$ about $x = a + u/2$, $y = a - u/2$ ($a > 0$) yields $x^y - y^x = a^a(1-\ln a)u + \frac{a^{a-2}}{24}[5 - a^2(\ln a - 1)^3 + 9a(\ln a - 1)]u^3 + O(u^5)$. At the Euler threshold $a = e$, the linear term vanishes while $c_3(e) = \frac{5}{24}e^{e-2} > 0$, giving the exact pitchfork bifurcation law
+  \begin{equation}\label{eq:euler-pitchfork}
+  u \;=\; x - y \;=\; \pm\sqrt{\frac{24\,e}{5}\,(a - e)} + O\bigl((a-e)^{3/2}\bigr) \qquad (a \to e^+)
+  \end{equation}
+  (verified to relative error $1.57 \times 10^{-7}$ at $a - e = 10^{-6}$; Lean~4: \lean{pitchforkC3_at_e}, \lean{pitchfork_leading_ratio}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\binom{S}{\Delta_r} = \bigl(\begin{smallmatrix} 1/2 & 1/2 \\ 1 & -1\end{smallmatrix}\bigr)\binom{F_1}{F_2}$ has determinant $-1$, multilinearity and $\Delta_r = \frac{(r-1)(r-2)}{2}(x^y - y^x)$ give~(i). Writing $(a\pm u/2)^{a\mp u/2} = \exp((a\mp u/2)\ln(a\pm u/2))$ and expanding to $O(u^4)$ yields the Taylor series; at $a = e + \delta$ ($\delta \to 0^+$), $a^a(1-\ln a) = -e^{e-1}\delta + O(\delta^2)$, so balancing $c_1(a)u + c_3(e)u^3 = 0$ yields $u^2 = \frac{e^{e-1}\delta}{(5/24)e^{e-2}} = \frac{24e}{5}\delta$, proving \eqref{eq:euler-pitchfork}.
+\end{proof}
+
+\begin{theorem}[Complex-arc foliation avoidance and monodromy orbit criterion; \ep{PROVED (unconditional)} + \ep{CITED}]\label{thm:arc-avoidance}
+Let $H : \Omega \times U \to \C^n$ be holomorphic such that $\pi : \Ccal_F = \{(\bx,r) : H(\bx;r)=\mathbf{0}\} \to U$ is a proper branched covering with finite discriminant $\Sigma_U = \{r_1,\dots,r_m\}$. For $r_0, r_1 \in U \setminus \Sigma_U$ and $\varepsilon_{\max} > 0$, the sinusoidal arcs $\gamma_\varepsilon(s) := r_0 + (r_1-r_0)s + i\varepsilon\frac{r_1-r_0}{|r_1-r_0|}\sin(\pi s)$ ($s \in (0,1)$, $\varepsilon \in (0,\varepsilon_{\max})$) are pairwise disjoint, so at most $m = |\Sigma_U|$ amplitudes collide with $\Sigma_U$; every other arc maintains $\min_{s\in[0,1]}|\det J_\bx| > 0$. By covering-space theory \cite{forster1981}, two roots in $\pi^{-1}(r_*)$ are mutually reachable by Davidenko continuation in $U \setminus \Sigma_U$ if and only if they lie in the same orbit of $\mu : \pi_1(U\setminus\Sigma_U, r_*) \to \Sym(\pi^{-1}(r_*))$.
+\end{theorem}
+
+\begin{proof}
+Multiplying $\gamma_{\varepsilon_1}(s_1) = \gamma_{\varepsilon_2}(s_2)$ by $\overline{r_1-r_0}/|r_1-r_0|$ equates real parts $|r_1-r_0|s_1 = |r_1-r_0|s_2 \implies s_1 = s_2$, and then equates imaginary parts $\varepsilon_1\sin(\pi s_1) = \varepsilon_2\sin(\pi s_1) \implies \varepsilon_1 = \varepsilon_2$ since $\sin(\pi s_1) > 0$. Hence each point of $\Sigma_U$ hits at most one arc, and compactness of $\gamma_\varepsilon([0,1])$ bounds $|\det J_\bx|$ away from $0$.
+\end{proof}
+
+\begin{theorem}[Three certified \ep{NULL} failure modes of continuous rank-homotopy; \ep{PROVED (unconditional)} + \ep{NULL}]\label{thm:three-null-failures}
+Continuous rank-homotopy provably fails in three distinct structural ways (in addition to real-projection folding at $\det J = 0$ on \code{S1}/\code{S5}):
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Failure Mode~1 --- Rank-wall finite escape to $\infty$):} On $F_1 = x^y - 2x + \frac{3}{4} = 0$, $F_2 = y^2 - 3y + 2 = 0$, the fixed-point law $2[r]2 = 4$ locks $y(r) \equiv 2$ for all $r \in \C$. Despite unique positive root $(\frac{11}{4}, 2)$ at $r = 1$ and two simple positive roots $(\frac{1}{2}, 2), (\frac{3}{2}, 2)$ at $r = 3$, at the intermediate rank wall $r_\infty = 2$ both $\Hcal_{\mathrm{poly}}$ and $\Hcal_{\mathrm{exp}}$ collapse $H_1(x,2;2) \equiv 2x - 2x + \frac{3}{4} = \frac{3}{4} \neq 0$, forcing $x(r) \sim \sqrt{\frac{3}{2(2-r)}} \to +\infty$ as $r \to 2^-$ (ratio $1.000409$ at $r = 2 - 10^{-6}$; Lean~4: \lean{null33a_no_finite_root_at_r2}).
+  \item \emph{(Failure Mode~2 --- Real logarithmic branch-cut collision):} On $F_1 = -x^y + 2x - \frac{1}{8} = 0$, $F_2 = 2y - 3 = 0$ ($y \equiv \frac{3}{2}$), $\Hcal_{\mathrm{poly}}$ starts at $x(1) = \frac{13}{8} > 0$, yet at the exact algebraic rank $r_0 = \frac{5}{2} - \frac{\sqrt{3}}{6} = 2.2113248654\dots \in (2,3)$, $H_1(0, \frac{3}{2}; r_0) = -\frac{3}{4}(r_0-2)(r_0-3) - \frac{1}{8} = 0$ drives the real path head-on into the $0^{3/2}$ branch point $x = 0$ (Lean~4: \lean{null33b_h1_vanishes_at_r0}). Unfolding into $\C$ via $r(s) = 1 + 2s + 0.35i\sin(\pi s)$ bypasses $x = 0$ ($\min|x| = 0.0316$) and recovers the positive root $x_* = 0.0722001137\dots$ ($\text{res} = 2.6 \times 10^{-17}$).
+  \item \emph{(Failure Mode~3 --- Globally disconnected Riemann-surface component, unreachable even by complex monodromy):} On $F_1 = x^2 - 2(2x) - x + 6 = (x-2)(x-3) = 0$, $F_2 = y - x = 0$, the rank-$1\to 2$ kernel $\Hcal_{1\to 2}(a,b;r) = (2-r)(a+b) + (r-1)(ab)$ yields
+  \begin{equation}\label{eq:null33c}
+  H_1(x,y;r) \;\equiv\; (x - 2)\bigl((r - 1)(x - 2) - 1\bigr), \qquad H_2(x,y;r) = y - x.
+  \end{equation}
+  At $r = 1$, $(2,2)$ is the unique finite root in $\C^2$; at $r = 2$, both $(2,2)$ and $(3,3)$ are simple real roots. Yet over all of $\C^2 \times \C$, $\Ccal_F = \Ccal_1 \sqcup \Ccal_2$ splits into two globally disjoint closed components $\Ccal_1 = \{(2,2,r) : r \in \C\}$ and $\Ccal_2 = \{(2 + \frac{1}{r-1}, 2 + \frac{1}{r-1}, r) : r \in \C\setminus\{1\}\}$ because $(r-1)(2-2) - 1 \equiv -1 \neq 0$ (Lean~4: \lean{null33c_sheets_disjoint}). Thus $(3,3)$ is provably unreachable from $(2,2)$ by any continuous path or monodromy loop in $\C$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All three identities are algebraic and follow directly by substituting $y = 2$, $x = 0$, and $x = 2$ into $H_1$. In~(iii), since $\Ccal_1$ and $\Ccal_2$ are disjoint closed subsets of $\C^2 \times \C$, any continuous path $\Gamma : [0,1] \to \Ccal_F$ starting at $(2,2,1) \in \Ccal_1$ remains inside $\Ccal_1$ and cannot reach $(3,3,2) \in \Ccal_2$.
+\end{proof}
+
+\subsection{Multi-space lifts to \texorpdfstring{$\Q_5$}{Q\_5} and non-commutative \texorpdfstring{$\Hbb$}{H}}\label{subsec:q5-quat-lifts}
+
+\begin{theorem}[$5$-Adic ultrametric zero-fold rigidity and quaternionic $\Hbb$ lift; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:padic5-rigidity}
+The edge-kernel framework lifts cleanly across non-Archimedean and non-commutative settings:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{($5$-Adic zero-fold rigidity):} On $(5\Z_5)^2$, the coupled exponential--hyperbolic system $x\exp_5(y) + y - 5 = 0$, $y\tanh_5(x) + x - 10 = 0$ satisfies $J_F(x,y) \equiv \bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 0\end{smallmatrix}\bigr) \pmod 5$ everywhere on $(5\Z_5)^2$, locking $|\det J_F(x,y)|_5 \equiv 1$ uniformly (zero fold walls; Lean~4: \lean{padic5_jacobian_det_mod5}). Consequently, $7$ quadratic Hensel doublings from $(0,0)$ converge directly to the unique root $(x_*,y_*) \in (5\Z_5)^2$ with exact integer residual $0 \bmod 5^{80}$ ($x_* \equiv 2\cdot 5 + 2\cdot 5^2 + 2\cdot 5^3 + 3\cdot 5^4 + \dots$, $y_* \equiv 4\cdot 5 + 4\cdot 5^2 + 3\cdot 5^3 + 1\cdot 5^4 + \dots \pmod{5^{80}}$).
+  \item \emph{(Quaternionic $\Cl(0,2) = \Hbb$ coupled system):} On $X\tanh(X) + Y = Z_1$, $Y^2 + XY = Z_2$ in $\Hbb$ ($Z_1 = 1.2 + 0.3i - 0.2j + 0.1k$, $Z_2 = 0.8 - 0.4i + 0.5j - 0.2k$) using the slice-regular $\tanh$ of Theorem~\ref{thm:lightcone-quat}(iii), automatic edge elimination collapses $\Hbb^2 \cong \R^8$ to $\Hbb \cong \R^4$ via $Y = Z_1 - X\tanh(X)$, and rank-$1 \to 2$ homotopy $\Hcal_{1\to 2}(A,B;r) = (2-r)(A+B) + (r-1)AB$ tracks smoothly to an $80$-dps solution ($X_* = 0.977757 + 0.489942i - 0.435711j + 0.212962k$, $Y_* = 0.486160 - 0.326762i + 0.357386j - 0.172433k$; residual $2.69 \times 10^{-80}$, genuine non-commutativity $\|X_* Y_* - Y_* X_*\|_{\Hbb} = 0.071936 > 0$).
+\end{enumerate}
+\end{theorem}

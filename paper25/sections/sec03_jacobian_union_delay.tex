@@ -1,0 +1,125 @@
+% ==============================================================================
+% Section 3: Multi-Dimensional Jacobian Union-Delay Breaking 50% -> 100%
+% ==============================================================================
+
+\section{Multi-Dimensional Jacobian Union-Delay Breaking \texorpdfstring{$50\% \to 100\%$}{50\% to 100\%}}\label{sec:jacobian}
+
+Theorem~\ref{thm:half-conservation} establishes that no individual $1$-form $\omega_{a, b} = Y^b dY/W^a$ on $C_{r, d} : W^r = 1 + Y^d$ can ever exceed $50\%$ delayed primes globally. We now pass from a single $1$-form to the full $g$-dimensional bundle of holomorphic differentials $H^0(C_{r, d}, \Omega^1)$, which governs the $g$-dimensional formal group $\widehat{\Jac}(C_{r, d})$ \cite{yui1978,elkin2011}, and prove that strong anti-correlation across basis differentials shatters the $50\%$ ceiling all the way to $100\%$.
+
+\subsection{Monomial-subpermutation Cartier matrix and stabilizer rigidity}
+
+Let $2 \le r < d$ be arbitrary integers (coprime or non-coprime), put $g_0 := \gcd(r, d)$ and $L := \lcm(r, d)$, and let $C_{r, d}$ be the smooth projective model of $W^r = 1 + Y^d$. Its genus is
+\[
+g \;=\; \frac{(r - 1)(d - 1) - (g_0 - 1)}{2},
+\]
+and a canonical monomial basis of $H^0(C_{r, d}, \Omega^1)$ is indexed by the strict lower-triangle lattice set
+\begin{equation}\label{eq:Brd-def}
+\begin{aligned}
+\Bcal_{r, d} &\;:=\; \left\{(a, c) \in \{1, \dots, r - 1\} \times \{1, \dots, d - 1\} \;:\; \frac{c}{d} < \frac{a}{r}\right\}, \\
+\omega_{a, c - 1} &\;:=\; \frac{Y^{c - 1}\, dY}{W^a},
+\end{aligned}
+\end{equation}
+of exact cardinality $|\Bcal_{r, d}| = g$. For any unit $x \in (\Z/L\Z)^\times$, define the lattice automorphism
+\[
+\mu_x(a, c) \;:=\; \bigl(a x \bmod r,\;\; c x \bmod d\bigr) \;\in\; \{1, \dots, r - 1\} \times \{1, \dots, d - 1\}.
+\]
+
+\begin{theorem}[Monomial-subpermutation Cartier matrix, rigid stabilizers, and Jacobian union-delay; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{PROVED (computer-assisted)}]\label{thm:jacobian-union}
+Let $2 \le r < d$ (coprime or non-coprime), $L := \lcm(r, d)$, and let $p \nmid rd$ be any good prime with $x := (p^{-1} \bmod L) \in (\Z/L\Z)^\times$. The following hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{Monomial-subpermutation Cartier law:} in the basis $\Bcal_{r, d}$, the $g \times g$ Cartier matrix $M_p$ of $C_{r, d} \bmod p$ has at most one nonzero entry per column and at most one nonzero entry per row. Explicitly, for each $(a, c) \in \Bcal_{r, d}$, setting $(u_1, q_1) := \mu_x(a, c)$, $\alpha_1 := (u_1 p - a)/r$, and $k_1 := (q_1 p - c)/d$,
+  \begin{equation}\label{eq:Cartier-subperm}
+  C(\omega_{a, c - 1}) \;=\; \begin{cases}
+    0 & \mu_x(a, c) \notin \Bcal_{r, d} \iff r_*(\omega_{a, c-1}, p) \ge 2, \\[4pt]
+    \dbinom{\alpha_1}{k_1}^{1/p} \omega_{u_1, q_1 - 1} & \mu_x(a, c) \in \Bcal_{r, d} \iff r_*(\omega_{a, c-1}, p) = 1
+  \end{cases}
+  \end{equation}
+  (with $\binom{\alpha_1}{k_1} \not\equiv 0 \pmod p$ in the second case). Consequently, the $a$-number $a(x) := a(\Jac(C_{r, d}) \bmod p) = \dim \ker C$ and the $p$-rank $f(x) := f(\Jac(C_{r, d}) \bmod p) = \rank(M_p^g)$ satisfy
+  \begin{equation}\label{eq:a-and-f}
+  \begin{aligned}
+  a(x) &\;=\; \#\bigl\{\omega \in \Bcal_{r, d} : r_*(\omega, p) \ge 2\bigr\}, \\
+  f(x) &\;=\; \#\bigl\{(a, c) \in \Bcal_{r, d} : \langle \mu_x \rangle \cdot (a, c) \subseteq \Bcal_{r, d}\bigr\}.
+  \end{aligned}
+  \end{equation}
+  \item \emph{Rigid ordinary and superspecial stabilizers:} defining $H_{\mathrm{ord}}(r, d) := \{x \in (\Z/L\Z)^\times : a(x) = 0\}$ and $H_{\mathrm{all}}(r, d) := \{x \in (\Z/L\Z)^\times : a(x) = g\}$, we have unconditionally
+  \begin{equation}\label{eq:Hord-Hall}
+  H_{\mathrm{ord}}(r, d) \;=\; \{1\}, \qquad H_{\mathrm{all}}(r, d) \;=\; \{-1\}.
+  \end{equation}
+  That is, $\Jac(C_{r, d}) \bmod p$ is ordinary ($a = 0, f = g$) if and only if $p \equiv 1 \pmod L$, and superspecial ($a = g, M_p = 0$) if and only if $p \equiv -1 \pmod L$.
+  \item \emph{Anti-correlation and union-delay shattering $50\% \to 100\%$:} unconditionally for every $2 \le r < d$,
+  \begin{equation}\label{eq:anticorr-union}
+  a(x) + a(-x) \;=\; g, \qquad \Eop_p\bigl[a(\Jac(C_{r, d}) \bmod p)\bigr] \;=\; \frac{g}{2},
+  \end{equation}
+  \begin{equation}\label{eq:union-delay}
+  \begin{aligned}
+  \delta_{\ge 2}^{\exists \omega}(C_{r, d}) &\;:=\; \Pop_p\bigl[\exists\,\omega \in \Bcal_{r, d} : r_*(\omega, p) \ge 2\bigr] \;=\; 1 - \frac{1}{\varphi(L)} \;\xrightarrow{\;L \to \infty\;}\; 100\%, \\
+  \delta_{\ge 2}^{\forall \omega}(C_{r, d}) &\;=\; \frac{1}{\varphi(L)}.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Writing $W^{-a} = W^{-p u_1}(1 + Y^d)^{\alpha_1}$ ($0 \le \alpha_1 \le p - 1$), we expand
+\[
+\omega_{a, c - 1} \;=\; Y^{c - 1} W^{-a}\, dY \;=\; W^{-p u_1} \sum_{k=0}^{\alpha_1} \binom{\alpha_1}{k} Y^{d k + c - 1}\, dY.
+\]
+Since $p \nmid d$, $d k + c \equiv 0 \pmod p$ has the unique solution $k_1 = (q_1 p - c)/d \in \{0, \dots, p - 1\}$, with $d k_1 + c = q_1 p$. Applying Cartier's operator $C(Y^{mp - 1} dY) = Y^{m - 1} dY$ gives $C(\omega_{a, c-1}) = \binom{\alpha_1}{k_1}^{1/p} \omega_{u_1, q_1 - 1} \pmod p$, which vanishes iff $k_1 > \alpha_1$. Because $(a, c) \in \Bcal_{r, d}$ is holomorphic ($c/d < a/r$), Theorem~\ref{thm:superelliptic-kummer}(iii) guarantees $k_1 > \alpha_1 \iff q_1/d > u_1/r \iff \mu_x(a, c) \notin \Bcal_{r, d}$ with zero small-prime exceptions. When $k_1 \le \alpha_1 \le p - 1$, $\binom{\alpha_1}{k_1} \not\equiv 0 \pmod p$ and $(u_1, q_1) \in \Bcal_{r, d}$. Injectivity of $\mu_x$ implies $M_p$ has at most one nonzero entry per row and column, immediately yielding \eqref{eq:a-and-f}.
+
+(ii) Clearly $a(x) = 0 \iff \mu_x(\Bcal_{r, d}) = \Bcal_{r, d}$, while $a(x) = g \iff \mu_x(\Bcal_{r, d}) = -\Bcal_{r, d} \iff -x \in H_{\mathrm{ord}}(r, d)$. We prove $H_{\mathrm{ord}}(r, d) = \{1\}$ in six lines:
+\begin{enumerate}[label=\emph{Step~\arabic*.},leftmargin=3.6em]
+  \item For each $a \in \{1, \dots, r - 1\}$, the $a$-th horizontal slice $\Bcal_{r, d} \cap (\{a\} \times \{1, \dots, d - 1\})$ has size $N(a) := \lceil a d/r \rceil - 1$. Because $d/r > 1$, $(a + 1)d/r - a d/r > 1$, so $N(1) < N(2) < \dots < N(r - 1)$ is strictly increasing. Since $\mu_x$ bijects the $a$-slice onto the $(a x \bmod r)$-slice, $N(a x \bmod r) = N(a)$ for all $a$, forcing $a x \equiv a \pmod r$ and hence $x \equiv 1 \pmod r$.
+  \item Putting $y := (x \bmod d)$, $x \equiv 1 \pmod r$ implies multiplication by $y$ stabilizes the first slice $I_1 = \{1, 2, \dots, N\}$, where $N := N(1) = \lceil d/r \rceil - 1 \ge 1$ satisfies $2 N < d$ (as $N < d/r \le d/2$). Since $1 \in I_1$, we have $1 \le y \le N$. If $y \ge 2$, set $c := \lfloor N/y \rfloor + 1$: then $1 \le c \le \lfloor N/2 \rfloor + 1 \le N$ so $c \in I_1$, yet $N < c y \le N + y \le 2 N < d$, so $(c y \bmod d) = c y \notin I_1$, contradicting $y\cdot I_1 \equiv I_1 \pmod d$. Hence $y = 1$, i.e.\ $x \equiv 1 \pmod d$.
+\end{enumerate}
+Combining both steps gives $x \equiv 1 \pmod{\lcm(r, d)}$, proving \eqref{eq:Hord-Hall}.
+
+(iii) Because $\mu_{-x}(a, c) = (r - u_1, d - q_1)$ swaps $\Bcal_{r, d}$ with its complement in $\{c/d \neq a/r\}$, we have $a(x) + a(-x) = g$, and linearity of expectation over Theorem~\ref{thm:half-conservation} gives $\Eop_p[a] = g/2$. Dirichlet's theorem \cite{dirichlet1837} \ep{CITED} applied to \eqref{eq:Hord-Hall} yields \eqref{eq:union-delay}.
+\end{proof}
+
+\begin{remark}[Resolution of the single-form versus Jacobian paradox]
+Every single $1$-form $\omega \in \Bcal_{r, d}$ stays pinned to $\delta_{\ge 2}(\omega) = \frac{1}{2}$ (fixing $\Eop[a] = g/2$), yet the $g$ basis forms are maximally anti-correlated across $(\Z/L\Z)^\times$: only $x = 1$ avoids all $g$ delays simultaneously, while every other $x \neq 1$ triggers at least one delay. Thus the union event (non-ordinary Jacobian) climbs to $1 - 1/\varphi(L) \to 100\%$ while the intersection event (superspecial Jacobian) shrinks to $1/\varphi(L) \to 0\%$.
+\end{remark}
+
+\subsection{Explicit flagship Jacobian atlases}
+
+Direct exact computation of the $g \times g$ Cartier matrices $M_p$ over $\Fbb_p$ certifies Theorem~\ref{thm:jacobian-union} across all $136$ curves $2 \le r < d \le 18$ (coprime and non-coprime) and produces explicit flagship atlases, including the genus-$3$ Picard curve $C_{3, 4}$ realizing all four $p$-ranks $\{0, 1, 2, 3\}$.
+
+\begin{theorem}[Flagship Jacobian Cartier-matrix atlases; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:jacobian-atlases}
+The following explicit Jacobian atlases hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{Picard genus-$3$ curve $C_{3, 4} : W^3 = 1 + Y^4$:} under $(Y, W) \mapsto (U = Y^2, W)$, $\Jac(C_{3, 4}) \sim E_0 \times A_2$ where $E_0 : W^3 = 1 + U^2$ ($H^0 = \langle \omega_3 = Y dY/W^2 \rangle$) and $A_2 = \Prym(C_{3, 4}/E_0)$ ($H^0 = \langle \omega_1 = dY/W, \omega_2 = dY/W^2 \rangle$). Across $p \bmod 12$ ($p \ge 5$), $C_{3, 4}$ realizes all four $p$-ranks $\{0, 1, 2, 3\}$ and all four $a$-numbers $\{0, 1, 2, 3\}$:
+  \begin{itemize}[leftmargin=1.5em]
+    \item $p \equiv 1 \pmod{12}$: $(f, a) = (3, 0)$, diagonal $M_p$, $m_{\min}(\omega_1) = p$;
+    \item $p \equiv 5 \pmod{12}$: $(f, a) = (2, 1)$, nonzero entries $(1, 2), (2, 1)$ ($E_0$ ss, $A_2$ ord; \ep{NULL} delay on $\omega_1$);
+    \item $p \equiv 7 \pmod{12}$: $(f, a) = (1, 2)$, nonzero entry $(3, 3)$ ($E_0$ ord, $A_2$ sspec; $m_{\min}(\omega_1) = p^2$);
+    \item $p \equiv 11 \pmod{12}$: $(f, a) = (0, 3)$, $M_p = 0$ (superspecial; $m_{\min}(\omega_1) = p^2$).
+  \end{itemize}
+  \item \emph{Picard $C_{3, 5}$ and Fermat quotient $C_{4, 5}$:} on $C_{3, 5}$ ($g = 4$, $L = 15$), $p \equiv 7, 13 \pmod{15}$ give quartic delay $m_{\min}(\omega_1) = p^4$ ($7^4 = 2{,}401$, beating $H_5$'s $7^3$); on $C_{4, 5}$ ($g = 6$, $L = 20$), $p \equiv 13, 17 \pmod{20}$ give $m_{\min}(\omega_1) = p^4$ ($13^4, 17^4$). Both achieve union-delay density $\frac{7}{8} = 87.5\%$.
+  \item \emph{Flagship summary:} Table~\ref{tab:jacobian-atlas} records exact union-delay densities, superspecial densities, realized $(f, a)$ spectra, and expected extrema $\Eop[R_{\max}]$ ($R_{\max} := \max_{\omega \in \Bcal_{r,d}} r_*(\omega, p)$) and $\Eop[R_{\min}]$ across $H_5, H_7, C_{3, 4}, C_{3, 5}, C_{4, 5}, C_{5, 7}$, and prime hyperelliptic curves $H_q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Immediate from \eqref{eq:Cartier-subperm}--\eqref{eq:union-delay} evaluated on each basis $\Bcal_{r, d}$, certified against direct finite-field $g \times g$ Cartier matrix ranks over $\Fbb_p$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Flagship multi-dimensional Jacobian union-delay and Cartier-matrix atlas.}
+\label{tab:jacobian-atlas}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+Curve & $g$ & $L$ & $\varphi(L)$ & $\delta_{\ge 2}^{\exists \omega}$ & $\delta_{\ge 2}^{\forall \omega}$ & $p$-ranks $f$ & $a$-numbers & $\Eop[R_{\max}] / \Eop[R_{\min}]$ \\
+\midrule
+$H_5$ ($C_{2, 5}$) & $2$ & $10$ & $4$ & $3/4$ ($75.0\%$) & $1/4$ & $\{0, 2\}$ & $\{0, 1, 2\}$ & $2.250 / 1.250$ \\
+$H_7$ ($C_{2, 7}$) & $3$ & $14$ & $6$ & $5/6$ ($83.3\%$) & $1/6$ & $\{0, 3\}$ & $\{0, 1, 2, 3\}$ & $2.833 / 1.167$ \\
+$C_{3, 4}$ & $3$ & $12$ & $4$ & $3/4$ ($75.0\%$) & $1/4$ & $\{0, 1, 2, 3\}$ & $\{0, 1, 2, 3\}$ & $1.750 / 1.250$ \\
+$C_{3, 5}$ & $4$ & $15$ & $8$ & $7/8$ ($87.5\%$) & $1/8$ & $\{0, 2, 4\}$ & $\{0, 2, 4\}$ & $2.875 / 1.125$ \\
+$C_{4, 5}$ & $6$ & $20$ & $8$ & $7/8$ ($87.5\%$) & $1/8$ & $\{0, 2, 4, 6\}$ & $\{0, 2, 3, 4, 6\}$ & $2.875 / 1.125$ \\
+$C_{5, 7}$ & $12$ & $35$ & $24$ & $23/24$ ($95.8\%$) & $1/24$ & --- & --- & $4.292 / 1.042$ \\
+$H_q$ ($q$ prime) & $\frac{q-1}{2}$ & $2q$ & $q-1$ & $\frac{q-2}{q-1} \to 100\%$ & $\frac{1}{q-1}$ & $\{0, \frac{q-1}{2}\}$ & $\subseteq \{0,\dots,g\}$ & --- / $1 + \frac{1}{q-1}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

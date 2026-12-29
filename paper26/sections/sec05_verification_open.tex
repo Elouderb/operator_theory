@@ -1,0 +1,93 @@
+% ==============================================================================
+% Section 5: Computational & Lean 4 Verification Atlas, [NULL] Catalog, and
+%            [OPEN] Problems
+% ==============================================================================
+
+\section{Computational and Formal Verification Atlas, \texorpdfstring{\ep{NULL}}{[NULL]} Catalog, and Open Problems}\label{sec:verification}
+
+\subsection{Reproducible computational verification atlas (\texorpdfstring{$> 126{,}000$}{> 126,000} checks)}
+
+Every algebraic identity, finite-box discrepancy bound, Weyl-reflection root system, exact bracketed continued fraction, $450$-dps Bareiss--Gram LLL scan, $80$-dps multilinear Taylor-jet mixed partial derivative, $O(d)$ third-moment tensor invariant, and de Bruijn pentagrid Penrose rhomb patch in this paper is independently certified by six self-contained Python verification scripts ($46$ suites, $> 126{,}000$ explicit assertion checks, $0$ failures), summarized in Table~\ref{tab:comp-atlas}.
+
+\begin{table}[ht]
+\centering
+\caption{Reproducible computational verification atlas across all six verification scripts ($46 / 46$ suites passed, $0$ failures).}
+\label{tab:comp-atlas}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}p{3.95cm}p{1.25cm}p{4.85cm}p{1.65cm}@{}}
+\toprule
+Verification Script & Suites & Headline Certified Scope & Runtime / Checks \\
+\midrule
+\code{verify\_hilbert\_hotel\_all\_orders\_basebeta\_5d.py} & $7 / 7$ & Prouhet--Thue--Morse moments ($m = 1 \dots 8$), $q_i = (2i+1)!!$ flatness ($10^{-74}$), mod-$p^{2000}$ valuations, $4$-class base-$\beta$, $A_6^{\Parry}$ ($3/4$), $5$-control matrix & $0.19\text{ s}$ (all pass) \\
+\code{verify\_hilbert\_hotel\_crossovers\_patterson\_roy\_solenoid\_5d.py} & $9 / 9$ & Euler-product DFT ($10^{-81}$), $k = 6$ \ep{NULL} \& $k = 7$ Patterson twins, $15{,}624$ bivariate PIT sweeps ($\R$ \& mod $2^{300}$), Kozyrev/Vladimirov $\frac{4}{3}$ law, $\Sigma_{3/2}$ & $34.33\text{ s}$ (all pass) \\
+\code{verify\_mahler\_all\_orders\_nonliouville\_2d\_eisenstein\_hotel\_5d.py} & $8 / 8$ & Odd-power Mahler $H_{3,5,7}$ ($1300$ dps, mod $p^{300}$), $A_6^{\Parry}$ mod-$6$ trichotomy, Cantor Parseval ($10^{-86}$), $2$D Eisenstein $[0, 120]^2$, $2$D $9$-pt twins & $3.34\text{ s}$ (all pass) \\
+\code{verify\_higher\_dim\_eisenstein\_quasicrystal\_mahler\_hotels\_5d.py} & $8 / 8$ & $H_3(1/2)$ ($5{,}606$ exact PQs), Pisot/Eisenstein CFs ($520$ dps), $A_3$ ($226{,}981$ boxes) \& $D_4$ ($390{,}625$ boxes), $3$D twins, Fib phason ($\mu = 2\phi$, $2{,}238$ PQs) & $1.24\text{ s}$ ($9{,}881$ checks) \\
+\code{verify\_tribonacci\_pisot\_phason\_hotels\_roy\_golden\_corridor\_5d.py} & $7 / 7$ & Perron family, $10{,}352$ PQs on $H_{\Rauzy}$ ($6{,}431$ digits), $450$-dps LLL ($84$ $d=2$ + $56$ $d=3$ scales), zero-carry Trib Zeckendorf ($50{,}000$ sites, $1{,}024/1{,}024$ lock), $(r,s)$ DFT ($N = 72{,}324$) & $16.70\text{ s}$ ($66{,}862$ checks) \\
+\code{verify\_ade\_e6\_e7\_e8\_kac\_mark\_penrose\_quasicrystal\_hotels\_5d.py} & $7 / 7$ & Exact Weyl BFS ($A_2 \dots E_8$), $2\Lambda^+$ witnesses $+1 \dots +8$, optimal $2P$-periodic $|\Delta N| = 1$ ($E_8$ $\partial_{1\cdots 8} = 1.87 \times 10^{-156}$), $O(4)/O(8)$ twins, Penrose patches ($N = 11{,}913$, $4{,}096$ subsets, $10^{-42}$ stealth) & $5.24\text{ s}$ ($49{,}532$ checks) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Lean 4 formalization atlas}
+
+In addition to exact computational certification, the algebraic, combinatorial, root-lattice, and quasicrystal foundations of Sections~\ref{sec:nonliouville}--\ref{sec:patterson} are machine-checked in Lean~4 with zero \code{sorry} tactics, zero custom axioms, and zero \code{native\_decide} shortcuts across three verified repository modules totaling $357$ formalized theorems and lemmas, complemented by a dedicated companion module for the Tribonacci, ADE Kac-support, and $4$D--$8$D Patterson twin theorems:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
+  \item \lean{Paper41HilbertHotelAllOrdersCrossovers5D.lean} ($122$ theorems, $0$ \code{sorry}): Prouhet--Thue--Morse leading/subleading moments (\lean{ptmMoment\_leading}, \lean{ptmMoment\_subleading}), real and $p$-adic Liouville gap bounds (\lean{liouville\_real\_gap\_impossible}, \lean{liouville\_padic\_gap\_bound}), odd double-factorial super-gap separation and room-$8$ collision counterexample (\lean{oddDF\_subsetSum\_gap\_ge\_three}, \lean{null\_357\_gap\_violation\_collision}), and the Period-$6$ Golden-Parry exact $\frac{3}{4}$ bijection (\lean{golden\_parry\_A6\_exact\_three\_fourths}, \lean{parryB6\_oddDF\_complete\_certificate}).
+  \item \lean{Paper42MahlerHotelCatalanKatz5D.lean} ($125$ theorems, $0$ \code{sorry}): odd-power Mahler super-gap separation and parity lock (\lean{mahlerExp\_pairwise\_gap\_ge\_three}, \lean{mahlerExp\_parity\_lock}), Period-$6$ Golden-Parry mod-$6$ trichotomy (\lean{parryA6\_rearranged\_no\_adjacent\_ones}, \lean{null\_parryA6\_k5\_obstruction}, \lean{null\_parryA6\_k7\_obstruction}, \lean{dilated3\_mahlerExp\_mod\_six}), exact $\mu = k - 1$ dominance (\lean{mahler\_mu\_dominance}, \lean{mahler\_mu\_k3\_eq\_four}), $2$D Eisenstein $6$-unit sector disjointness and $|\Delta N| \le 1$ (\lean{eisenstein\_three\_sectors\_disjoint}, \lean{eisenstein\_box\_prefix\_at\_most\_one\_sector}), and the $2$D Eisenstein Patterson Frobenius gap (\lean{eisPat\_frobM3Sq\_gap\_pos}, \lean{sym3Tensor\_frobSq\_orthogonal\_invariant}).
+  \item \lean{Paper46PisotRootLatticeQuasicrystalHotels5D.lean} ($110$ theorems, $0$ \code{sorry}): $k = 3$ M\"obius continued-fraction perturbation, $m = 1 \to 2$ universal palindromes, and congruence obstruction (\lean{mobius\_perturbation\_odd\_det}, \lean{H3\_m2\_tail\_blocks\_palindromic}, \lean{H3\_congruence\_obstruction}), Pisot-unit rational measure bounds (\lean{pisotBound\_golden\_beats\_int\_all}), $3$D $A_3$ and $4$D $D_4$ root-lattice hotels (\lean{a3\_hyperbox\_discrepancy\_le\_one}, \lean{d4\_all\_12\_zero\_collisions}), and the canonical Fibonacci stealth phason hotel with exact $\mu = 2\phi$ and Bragg autocorrelation preservation (\lean{fib\_binet\_half\_shift}, \lean{fib\_phason\_disjoint\_and\_unit\_discrepancy}, \lean{phi\_exact\_mu\_dominance}, \lean{bragg\_autocorr\_patch\_bound}).
+  \item Companion Lean~4 module \lean{Paper49SuperellipticJacobianPisotADE5D.lean}: formalizes the Tribonacci zero-carry Zeckendorf pair-collapse, the universal ADE Kac-support discrepancy law, and the infinite $4$D Hurwitz $D_4$ and $8$D spinor $E_8$ Patterson twin Frobenius identities.
+\end{itemize}
+
+\subsection{Consolidated \texorpdfstring{\ep{NULL}}{[NULL]} obstruction catalog}
+
+To keep the boundary between proved positive results and proved impossibilities sharp, we collect all nine \ep{NULL} obstructions established in this paper:
+\begin{enumerate}[label=(N\arabic*),leftmargin=2.4em,itemsep=1pt,topsep=2pt]
+  \item \emph{Even-base Thue--Morse ($k = 2$) failure (\S\ref{sec:nonliouville}):} Exponents $2^i$ ($i \ge 1$) are even, breaking subset-sum separation and parity-sign locking on $A_2 = 2\N_0$.
+  \item \emph{Direct Mahler $k \equiv 1, 5 \pmod 6$ failure on $A_6^{\Parry}$ (Theorem~\ref{thm:mahler-flatness}(iv)):} Direct $G_5$ vacates empty room $26$ and creates $\mathtt{11}$ at $(4, 5)$; direct $G_7$ vacates empty room $8$; resolved universally by $3$-dilated $(z - 1) H_k(z^3)$.
+  \item \emph{Dense-essential natural-boundary un-unfoldability wall (Theorem~\ref{thm:mahler-flatness}(iii)):} Simultaneous dense infinite-order zero set $\Ucal_{k^\infty}$ and dense power-law blowup set $-\Ucal_{k^\infty}$ block all Puiseux and Fuchsian analytic/meromorphic continuation across every $\zeta_0 \in S^1$.
+  \item \emph{Sharp $\beta = 4$ elementary exactness barrier (Remark~\ref{rem:golden-corridor-barrier}):} Because $(\beta - 1) - \frac{2\beta - 2}{\beta - 2} < 0$ on $(2, 4)$, the elementary triangle-inequality proof cannot establish exact $\mu = \beta - 1$ inside the Roy Golden Corridor $\beta \in (3, 6 - \sqrt{5})$.
+  \item \emph{Salem closedness obstruction on pure Pisot density (Theorem~\ref{thm:continuum-perron}(iii)):} Because $\Scal$ is closed and countable \cite{salem1944}, pure Pisot roots cannot be dense in $[4, \infty)$ or $(3, 6 - \sqrt{5})$; algebraic density requires Perron recurrences \eqref{eq:perron-rec}.
+  \item \emph{Shallit palindromic folding breakdown on $H_3(1/b)$ (Theorem~\ref{thm:k3-cf-algebraic}(i)):} Transcendental limit leading term $b^3 / H_3(1/b) \notin \Z$ breaks mirrored folding at $m \ge 2$, producing Khinchin-generic unbounded partial quotients ($362{,}644$ at $m = 7$, $b = 2$).
+  \item \emph{Golden-Corridor Dirichlet pinning of radix products (Remark~\ref{rem:golden-pinning}):} Across $450$ dps, all four unblocked Golden-Corridor hotels remain pinned at $\widehat{w}_2 \approx 2, \widehat{w}_3 \approx 3$ due to the absence of quadratic-irrational resonance ($w_1 = \beta - 2 < 2$).
+  \item \emph{Strict sub-unit displacement of 2D Penrose 3-rhomb hexagon flips (Remark~\ref{rem:penrose-subunit}):} Every rhomb-preserving $3$-rhomb Penrose flip has $D_{\flip} \in \{\phi^{-1}, \phi^{-2}\} < 1$, never $1$.
+  \item \emph{Parity-Induced Slope-Splitting Obstruction on fixed $2\Lambda^+$ (Theorem~\ref{thm:ade-2lambda}(ii)) and 1D $k = 6$ Patterson barrier (Theorem~\ref{thm:patterson-2d-3d}(i)):} On $2\Lambda^+$, mixed-parity roots force $c_{j_1} \neq c_{j_2}$ and lift $\sup |\Delta N|$ to $\min(r, 1 + N_{\ge 2}(\Lambda)) = (1, 1, 2, 3, 4, 5, 7, 8)$, resolved only by the $2P$-periodic crystal $A_{\per}$ (Theorem~\ref{thm:ade-optimal}); in $1$D, zero $D = 1$ non-congruent Patterson twins exist at $|S| = 6$ ($N \le 20$).
+\end{enumerate}
+
+\subsection{Crisp \texorpdfstring{\ep{OPEN}}{[OPEN]} problems}
+
+Our theorems isolate seven sharp open problems across Diophantine approximation, aperiodic order, Lie lattices, and discrete geometry:
+\begin{openproblem}[Exact $\mu = \beta - 1$ inside the sub-critical regime $\beta \in [3, 4)$]\label{op:sub4-mu}
+\ep{OPEN}.
+Close the gap between the unconditional sandwich $\beta - 1 \le \mu(H_{\bq}(1/b)) \le \frac{2\beta - 2}{\beta - 2}$ (Theorems~\ref{thm:beta4-transition} and \ref{thm:k3-cf-algebraic}) and our $> 26{,}500$-PQ certified evidence with zero non-partial-product violations above $\beta - 1$: specifically, prove $\mu(H_3(1/b)) = 2$ (noting that lacunarity prevents direct application of the mod-$2$ Hankel determinant method of \cite{bugeaud-han-wen-yao2015}), $\mu(H_{\Trib}(1/2)) = \tau_3^2 - 1$, and $\mu(H_{\sqrt{17}}(1/2)) = \frac{1 + \sqrt{17}}{2}$.
+\end{openproblem}
+
+\begin{openproblem}[Unconditional $\widehat{w}_2 = 2$ for Golden-Corridor radix products vs.\ a $C^\infty$-flat hotel with $\widehat{w}_2 > 2$]\label{op:roy-hotel}
+\ep{OPEN}.
+Prove unconditionally that $\widehat{w}_2(H_{\Trib}(1/2)) = 2$ inside the unblocked Golden Corridor, and determine whether \emph{any} all-orders $C^\infty$-flat $D = 1$ rearrangement of $A_2$ can attain $\widehat{w}_2(F_B(1/2)) > 2$ (for instance via a Sturmian continued-fraction schedule rather than a radix Euler product).
+\end{openproblem}
+
+\begin{openproblem}[Transcendence on {$\beta \in (2, 3]$} and sharp $\mu(H_k(1/\phi))$]\label{op:subcorridor}
+\ep{OPEN}.
+While Roth's theorem proves transcendence of $H_{\bq}(1/b)$ for all $\beta > 3$, determine whether non-Mahler Pisot/Perron products with $\beta \in (2, 3]$ are transcendental over $\Q$, and sharpen the unconditional bound $\mu(H_k(1/\phi)) \le 4 + \frac{4}{k-2}$ (Theorem~\ref{thm:k3-cf-algebraic}(ii)) to $\mu(H_k(1/\phi)) = 2$.
+\end{openproblem}
+
+\begin{openproblem}[Non-diagonal simultaneous transcendence of 2D Eisenstein hotels]\label{op:eisenstein-nondiag}
+\ep{OPEN}.
+Extend the diagonal $\C \times \Q_7$ simultaneous transcendence of $B_{\hex}^{(k)}$ at $(\beta^{-1}, \beta^{-1})$ (\S\ref{sec:ade}) to the conjugate Gosper point $(\beta^{-1}, \bar\beta^{-1})$, where the unperturbed checkerboard evaluates to the pure rational $\frac{49}{39}$.
+\end{openproblem}
+
+\begin{openproblem}[Multi-worm 10-fold symmetric intersecting Penrose stealth hotels]\label{op:multiworm-penrose}
+\ep{OPEN}.
+Activate Fibonacci phason schedules simultaneously along all five star-rotated Conway worms of de Bruijn's pentagrid Penrose tiling while guaranteeing zero rhomb collisions at worm intersections and preserving the exact $10$-fold pure-point Bragg spectrum.
+\end{openproblem}
+
+\begin{openproblem}[Non-simply-laced root-lattice crystal hotels ($B_n, C_n, F_4, G_2$)]\label{op:non-simply-laced}
+\ep{OPEN}.
+Extend Theorems~\ref{thm:ade-2lambda} and \ref{thm:ade-optimal} to non-simply-laced root systems featuring two distinct kissing lengths (ratio $\sqrt{2}$ or $\sqrt{3}$), determining in particular whether $F_4$ ($48$ roots) admits a $2P$-periodic dual-radius crystal hotel with exact $|\Delta N| \le 1$.
+\end{openproblem}
+
+\begin{openproblem}[Sub-Minkowski cardinality of full-dimensional $D_4$ and $E_8$ $D = 1$ Patterson twins]\label{op:patterson-mincard}
+\ep{OPEN}.
+Theorem~\ref{thm:patterson-4d-8d} attains the exact $3(d - 1)$ Minkowski floor ($|W| = 9$ in $4$D $D_4$, $|E| = 21$ in $8$D $E_8$; Remark~\ref{rem:minkowski-floor}). Determine whether any non-Minkowski full-dimensional $D = 1$ $O(d)$-non-congruent Patterson homometric twin exists with strictly fewer than $3(d - 1)$ points in $d \in \{3, 4, 8\}$.
+\end{openproblem}

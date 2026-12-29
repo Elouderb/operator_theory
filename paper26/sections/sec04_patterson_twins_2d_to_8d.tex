@@ -1,0 +1,148 @@
+% ==============================================================================
+% Section 4: Infinite 2D--8D O(d)-Non-Congruent D = 1 Patterson Homometric Twins
+% ==============================================================================
+
+\section{Infinite 2D--8D \texorpdfstring{$O(d)$}{O(d)}-Non-Congruent \texorpdfstring{$D = 1$}{D = 1} Patterson Homometric Twins}\label{sec:patterson}
+
+Two finite sets $S_1, S_2 \subset \R^d$ of equal cardinality are \emph{Patterson homometric} \cite{patterson1944,rosenblatt-seymour1982} if they have the same multiset of pairwise vector differences $\{u - v : u, v \in S_1\} = \{u - v : u, v \in S_2\}$, or equivalently identical $d$-dimensional X-ray diffraction moduli $|\sum_{u \in S_1} e^{-2\pi i \bk \cdot u}|^2 \equiv |\sum_{u \in S_2} e^{-2\pi i \bk \cdot u}|^2$ for all $\bk \in \R^d$. They are \emph{congruent} if $S_2 = R S_1 + t$ for some rigid motion $(R, t) \in \Isom(\R^d) = O(d) \ltimes \R^d$ (allowing both proper rotations $\det R = +1$ and improper reflections $\det R = -1$). In this section we prove that bounded unit-displacement ($D = 1$) rearrangements connect \emph{infinite full-dimensional families} of strictly $O(d)$-non-congruent Patterson homometric twins across $1$D, $2$D Eisenstein ($A_2 = \Z[\omega]$), $3$D cubic ($\Z^3$), $4$D Hurwitz ($D_4$), and $8$D half-integer spinor ($E_8$) lattices \cite{conway-sloane1999}.
+
+\subsection{Universal \texorpdfstring{$O(d)$}{O(d)}-invariant third-central-moment Gram polarization}
+
+\begin{lemma}[Universal $O(d)$-Invariant 3-Tensor Gram Identity and Three-Point Minkowski Polarization]\label{lem:m3-gram}
+\ep{PROVED (unconditional)}.
+For any finite nonempty set $S \subset \R^d$ with centroid $\bar{s} := \frac{1}{|S|}\sum_{u \in S} u$ and centered vectors $\tilde{u} := u - \bar{s}$, let $M_3(S) := \frac{1}{|S|}\sum_{u \in S} \tilde{u}^{\otimes 3} \in (\R^d)^{\otimes 3}$ be its third central moment tensor. Then the following two identities hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Exact Gram identity and full $\Isom(\R^d)$ invariance)} The squared Frobenius norm of $M_3(S)$ equals
+  \begin{equation}\label{eq:m3-gram}
+    \bigl\|M_3(S)\bigr\|_{\Frob}^2 \;=\; \frac{1}{|S|^2} \sum_{u, v \in S} (\tilde{u} \cdot \tilde{v})^3,
+  \end{equation}
+  and satisfies $\|M_3(R S + t)\|_{\Frob}^2 = \|M_3(S)\|_{\Frob}^2$ for every $R \in O(d)$ (including improper reflections $\det R = -1$) and every $t \in \R^d$.
+  \item \emph{(Three-point Minkowski polarization)} Let $A \subset \R^d$ be finite, let $v, \be \in \R^d$ be nonzero, and set $B := \{0, v, 2v + \be\}$ and its central inversion $B^* := (2v + \be) - B = \{0, v + \be, 2v + \be\}$. Suppose the Minkowski sums $S_1 := A + B$ and $S_2 := A + B^*$ have full cardinality $|S_1| = |S_2| = 3|A|$. Then $S_1$ and $S_2$ are Patterson homometric, admit a bijection fixing $2|A|$ points and shifting the middle translate $A + v \mapsto A + v + \be$ by $\be$, and satisfy the exact closed-form Frobenius gap
+  \begin{equation}\label{eq:m3-polarization}
+    \bigl\|M_3(S_1)\bigr\|_{\Frob}^2 - \bigl\|M_3(S_2)\bigr\|_{\Frob}^2 = \frac{4}{3|A|} \sum_{a \in A} \left[(\tilde{a} \cdot v)^2(\tilde{a} \cdot \be) + (\tilde{a} \cdot v)(\tilde{a} \cdot \be)^2 + \frac{2}{9}(\tilde{a} \cdot \be)^3\right].
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Expanding the Frobenius norm squared directly yields
+\begin{align*}
+  \bigl\|M_3(S)\bigr\|_{\Frob}^2
+  &= \sum_{i,j,k=1}^d \left(\frac{1}{|S|}\sum_{u \in S} \tilde{u}_i \tilde{u}_j \tilde{u}_k\right)^2 \\
+  &= \frac{1}{|S|^2} \sum_{u, v \in S} \left(\sum_{i=1}^d \tilde{u}_i \tilde{v}_i\right)^3 = \frac{1}{|S|^2}\sum_{u, v \in S} (\tilde{u} \cdot \tilde{v})^3.
+\end{align*}
+Under $u \mapsto R u + t$ with $R \in O(d)$, we have $\widetilde{R u + t} = R\tilde{u}$ and $(R\tilde{u}) \cdot (R\tilde{v}) = \tilde{u} \cdot \tilde{v}$, proving full $\Isom(\R^d)$ invariance in one line.
+
+(ii) Writing exponential sums $P_S(\bk) := \sum_{u \in S} e^{-2\pi i \bk \cdot u}$, disjointness of the three translates gives $P_{S_1}(\bk) = P_A(\bk) P_B(\bk)$ and $P_{S_2}(\bk) = P_A(\bk) P_{B^*}(\bk) = e^{-2\pi i \bk \cdot (2v + \be)} P_A(\bk) \overline{P_B(\bk)}$, so $|P_{S_1}(\bk)|^2 \equiv |P_{S_2}(\bk)|^2$ on $\R^d$. By third-cumulant additivity of independent uniform random vectors on $A$ and $B$ (resp.\ $B^*$), $M_3(S_1) = M_3(A) + M_3(B)$ and $M_3(S_2) = M_3(A) - M_3(B)$, so polarization gives $\|M_3(S_1)\|_{\Frob}^2 - \|M_3(S_2)\|_{\Frob}^2 = 4\langle M_3(A), M_3(B) \rangle_{\Frob}$. The centered points of $B$ are $\{-v - \frac{1}{3}\be,\; -\frac{1}{3}\be,\; v + \frac{2}{3}\be\}$. Contracting $\tilde{a}^{\otimes 3}$ against $M_3(B)$, the cubic $(\tilde{a}\cdot v)^3$ terms cancel identically:
+\begin{align*}
+  \bigl\langle \tilde{a}^{\otimes 3},\, M_3(B) \bigr\rangle_{\Frob}
+  &= \frac{1}{3}\left[\left(\tilde{a}\cdot v + \tfrac{2}{3}\tilde{a}\cdot\be\right)^3 - \left(\tilde{a}\cdot v + \tfrac{1}{3}\tilde{a}\cdot\be\right)^3 - \left(\tfrac{1}{3}\tilde{a}\cdot\be\right)^3\right] \\
+  &= \frac{1}{3}\left[(\tilde{a}\cdot v)^2(\tilde{a}\cdot\be) + (\tilde{a}\cdot v)(\tilde{a}\cdot\be)^2 + \frac{2}{9}(\tilde{a}\cdot\be)^3\right].
+\end{align*}
+Averaging over $a \in A$ and multiplying by $4$ yields \eqref{eq:m3-polarization}.
+\end{proof}
+
+\subsection{Warm-up ladder: 1D barrier, 2D Eisenstein (\texorpdfstring{$A_2$}{A2}), and 3D cubic (\texorpdfstring{$\Z^3$}{Z3}) twins}
+
+Before reaching dimensions $4$ and $8$, we record the sharp lower-dimensional ladder (1D through 3D), which sets the geometric template for $D_4$ and $E_8$.
+
+\begin{theorem}[1D Barrier and Infinite 2D Eisenstein \& 3D Cubic $D = 1$ Patterson Twins]\label{thm:patterson-2d-3d}
+\ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}.
+The following sharp $D = 1$ Patterson homometry results hold in dimensions $1, 2$, and $3$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(1D $k = 6$ barrier \ep{NULL}, minimal $k = 7$ witness, and infinite $k = 9$ family)} Exhaustive search over all $6$-element subsets of $\{0, \dots, 20\}$ certifies zero $D = 1$ non-congruent Patterson pairs ($\min D_{\mathrm{cong}} = 2$) \ep{NULL}. The minimal $D = 1$ non-congruent pair occurs at cardinality $7$, span $12$: $\{0, 1, 2, 5, 7, 9, 12\} \leftrightarrow \{-1, 1, 3, 4, 6, 10, 11\}$ ($|\kappa_3| = \frac{7254}{343} \neq \frac{5094}{343}$). For all $k \ge 4$, $D_1^{(k)} = \{0, 1, 3\} + \{0, k, 2k+1\}$ and $D_2^{(k)} = \{0, 1, 3\} + \{0, k+1, 2k+1\}$ form an infinite $9$-point $D = 1$ non-congruent family.
+  \item \emph{(2D non-collinear Eisenstein $A_2 = \Z[\omega]$, $|T| = 9$, $m \ge 4$)} Let $A := \{0, 1, 4 + 2\omega\} \subset \Z[\omega]$, $B_m := \{0, m + (m-1)\omega, (2m+1) + (2m-2)\omega\}$, and $B_m^* := ((2m+1) + (2m-2)\omega) - B_m$. For every $m \ge 4$, $T_1^{(m)} := A + B_m$ and $T_2^{(m)} := A + B_m^*$ are $9$-point non-collinear Eisenstein sets sharing the same $81$-element $2$D difference multiset, connected by a $D = 1$ unit shift $+1$, and strictly non-congruent under all of $\Isom(\R^2)$ via
+  \begin{equation}\label{eq:patterson-2d}
+    \bigl\|M_3\bigl(T_1^{(m)}\bigr)\bigr\|_{\Frob}^2 - \bigl\|M_3\bigl(T_2^{(m)}\bigr)\bigr\|_{\Frob}^2 = \frac{1179 m^2 + 504 m - 83}{729} > 0.
+  \end{equation}
+  \item \emph{(3D non-coplanar cubic $\Z^3$, $|U| = 9$, $m \ge 2$)} Set $A := \{(0, 0, 0),\allowbreak (1, 0, 0),\allowbreak (4, 2, 1)\} \subset \Z^3$, $B_m := \{(0, 0, 0),\allowbreak (m, m-1, m),\allowbreak (2m+1, 2m-2, 2m)\}$, and $B_m^* := (2m+1, 2m-2, 2m) - B_m$. For every $m \ge 2$, $U_1^{(m)} := A + B_m$ and $U_2^{(m)} := A + B_m^*$ have cardinality $9$ (disjoint $z$-coordinates $\{0, 1\} \sqcup \{m, m+1\} \sqcup \{2m, 2m+1\}$), span $\R^3$ with tetrahedron volume $\frac{m+1}{6} > 0$, share the same $81$-element $3$D difference multiset, admit a unit-step $D = 1$ shift $+(1, 0, 0)$, and are strictly non-congruent under all of $\Isom(\R^3)$ ($O(3)$) via
+  \begin{equation}\label{eq:patterson-3d}
+    \bigl\|M_3\bigl(U_1^{(m)}\bigr)\bigr\|_{\Frob}^2 - \bigl\|M_3\bigl(U_2^{(m)}\bigr)\bigr\|_{\Frob}^2 = \frac{9756 m^2 - 1332 m - 88}{729} > 0.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) follows by exhaustive finite search and direct cumulant evaluation $\kappa_3(\{0,1,3\}) = \frac{20}{27}$, $\kappa_3(\{0,k,2k+1\}) = \frac{9k^2 + 9k + 2}{27} > 0$. For (ii), $\omega$-coordinates lie in $\{0, 2\} \sqcup \{m-1, m+1\} \sqcup \{2m-2, 2m\}$ (disjoint for $m \ge 4$), $\det\begin{psmallmatrix} m & 2m+1 \\ m-1 & 2m-2 \end{psmallmatrix} = -(m - 1) \neq 0$, and applying Lemma~\ref{lem:m3-gram}(ii) in Euclidean coordinates $x = a - \frac{b}{2}, y = \frac{\sqrt{3}}{2} b$ produces \eqref{eq:patterson-2d}. For (iii), the edge matrix of $(1, 0, 0), (4, 2, 1), (m, m-1, m)$ has determinant $m + 1 > 0$, and Lemma~\ref{lem:m3-gram}(ii) with $v = (m, m-1, m)$ and $\be = (1, 0, 0)$ evaluates directly to \eqref{eq:patterson-3d}.
+\end{proof}
+
+\subsection{Infinite 4D Hurwitz \texorpdfstring{$D_4$ ($O(4)$)}{D4 (O(4))} and 8D half-integer spinor \texorpdfstring{$E_8$ ($O(8)$)}{E8 (O(8))} Patterson twins}
+
+Recall the canonical Euclidean models \cite{conway-sloane1999} of the $4$D Hurwitz quaternion lattice $D_4 = \{x \in \Z^4 : \sum_{i=1}^4 x_i \equiv 0 \pmod 2\}$ and the $8$D even unimodular lattice
+\[
+  E_8 = \Bigl\{x \in \Z^8 : \sum_{i=1}^8 x_i \equiv 0 \pmod 2\Bigr\} \;\cup\; \Bigl\{x \in \bigl(\Z + \tfrac{1}{2}\bigr)^8 : \sum_{i=1}^8 x_i \equiv 0 \pmod 2\Bigr\},
+\]
+in which every minimal kissing vector (root) has squared Euclidean norm $2$ (exact unit length $D = 1$ after standard $1/\sqrt{2}$ rescaling). In $E_8$, the half-integer coset $E_8 \setminus D_8$ supplies the $128$ spinor roots $(\pm\frac{1}{2}, \dots, \pm\frac{1}{2})$ with an even number of minus signs.
+
+\begin{theorem}[Infinite Full-Dimensional 4D Hurwitz $D_4$ and 8D Spinor $E_8$ $D = 1$ Patterson Twins]\label{thm:patterson-4d-8d}
+\ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}.
+The following two infinite full-dimensional families of $D = 1$ root-lattice Patterson homometric twins exist for every integer $m \ge 1$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Infinite $9$-point $4$D Hurwitz $D_4$ family)} Set
+  \[
+    A_{D_4} := \bigl\{(0, 0, 0, 0),\; (1, -1, 0, 0),\; (3, 1, 2, 0)\bigr\} \subset D_4, \qquad \be_{D_4} := (1, 1, 0, 0) \in \Phi(D_4),
+  \]
+  and for each $m \ge 1$ define $v_m := (m, m, m, m) \in D_4$, $B_m := \{0, v_m, 2v_m + \be_{D_4}\}$, $B_m^* := (2v_m + \be_{D_4}) - B_m$, $W_1^{(m)} := A_{D_4} + B_m$, and $W_2^{(m)} := A_{D_4} + B_m^*$. Then for every $m \ge 1$:
+  \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+    \item $|W_1^{(m)}| = |W_2^{(m)}| = 9$ (disjoint $4$th coordinates $\{0\} \sqcup \{m\} \sqcup \{2m\}$), spanning $\R^4$ with exact $4$D simplex volume $\frac{1}{24}|\det(a_1, a_2, v_m, \be_{D_4})| = \frac{m}{6} > 0$;
+    \item $W_1^{(m)}$ and $W_2^{(m)}$ share the exact same $81$-element $4$D vector-difference multiset ($|P_{W_1^{(m)}}|^2 \equiv |P_{W_2^{(m)}}|^2$ on $\Tbb^4$) and are connected by a $D = 1$ Hurwitz-root bijection shifting $3$ points by $\be_{D_4}$ and fixing $6$;
+    \item $W_1^{(m)}$ and $W_2^{(m)}$ are strictly non-congruent under all of $\Isom(\R^4)$ ($SO(4)$ rotations and improper reflections in $O(4) \setminus SO(4)$) via the exact positive Frobenius gap
+    \begin{equation}\label{eq:patterson-d4}
+      \bigl\|M_3\bigl(W_1^{(m)}\bigr)\bigr\|_{\Frob}^2 - \bigl\|M_3\bigl(W_2^{(m)}\bigr)\bigr\|_{\Frob}^2 = \frac{10368 m^2 + 6912 m + 1024}{729} > 0.
+    \end{equation}
+  \end{itemize}
+  \item \emph{(Infinite $21$-point $8$D half-integer spinor $E_8$ family)} Set $A_{E_8} := \{0, a_1, \dots, a_6\} \subset E_8$ where
+  \begin{align*}
+    a_1 &= (1, -1, 0, 0, 0, 0, 0, 0), & a_2 &= (0, 1, -1, 0, 0, 0, 0, 0), & a_3 &= (0, 0, 1, -1, 0, 0, 0, 0), \\
+    a_4 &= (0, 0, 0, 1, -1, 0, 0, 0), & a_5 &= (0, 0, 0, 0, 1, -1, 0, 0), & a_6 &= (2, 2, 0, 0, 0, 0, 2, 0),
+  \end{align*}
+  choose the genuine \emph{half-integer spinor root} $\be_{E_8} := (\frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}) \in E_8 \setminus D_8$, and for each $m \ge 1$ define $v_m := (m, m, m, m, m, m, m, 3m) \in E_8$, $B_m := \{0, v_m, 2v_m + \be_{E_8}\}$, $E_1^{(m)} := A_{E_8} + B_m$, and $E_2^{(m)} := A_{E_8} + B_m^*$. Then for every $m \ge 1$:
+  \begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+    \item $|E_1^{(m)}| = |E_2^{(m)}| = 21$ (disjoint $8$th coordinates $\{0\} \sqcup \{3m\} \sqcup \{6m + \frac{1}{2}\}$), with $7$ spinor points in $E_1^{(m)}$ versus $14$ spinor points in $E_2^{(m)}$, spanning $\R^8$ with exact $8$D simplex volume $\frac{1}{8!}|\det(a_1, \dots, a_6, v_m, \be_{E_8})| = \frac{m}{5040} > 0$;
+    \item $E_1^{(m)}$ and $E_2^{(m)}$ share the exact same $441$-element $8$D vector-difference multiset ($|P_{E_1^{(m)}}|^2 \equiv |P_{E_2^{(m)}}|^2$ on $\Tbb^8$) and are connected by a $D = 1$ spinor-root bijection shifting $7$ points by $\be_{E_8}$ and fixing $14$;
+    \item $E_1^{(m)}$ and $E_2^{(m)}$ are strictly non-congruent under all of $\Isom(\R^8)$ ($SO(8)$ and improper $O(8) \setminus SO(8)$) via the exact positive Frobenius gap
+    \begin{equation}\label{eq:patterson-e8}
+      \bigl\|M_3\bigl(E_1^{(m)}\bigr)\bigr\|_{\Frob}^2 - \bigl\|M_3\bigl(E_2^{(m)}\bigr)\bigr\|_{\Frob}^2 = \frac{4320 m^2 + 2160 m + 240}{343} > 0.
+    \end{equation}
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Every element of $A_{D_4}$, $v_m$, and $\be_{D_4}$ has integer coordinates with even sum, so $W_1^{(m)}, W_2^{(m)} \subset D_4$, and $\|\be_{D_4}\|^2 = 2$ (unit kissing length $D = 1$). Because all points of $A_{D_4}$ have $4$th coordinate $0$, the three translates have $4$th coordinates $0, m, 2m$, which are pairwise distinct for all $m \ge 1$, giving $|W_1^{(m)}| = |W_2^{(m)}| = 9$. Direct cofactor expansion of the $4 \times 4$ matrix with rows $a_1, a_2, v_m, \be_{D_4}$ gives $|\det| = 4m$, hence $4$D simplex volume $\frac{4m}{24} = \frac{m}{6} > 0$. Computing the inner products on $A_{D_4}$ gives $(a_0 \cdot v_m, a_1 \cdot v_m, a_2 \cdot v_m) = (0, 0, 6m)$ and $(a_0 \cdot \be_{D_4}, a_1 \cdot \be_{D_4}, a_2 \cdot \be_{D_4}) = (0, 0, 4)$. Centering yields $\tilde{a} \cdot v_m \in (-2m, -2m, +4m)$ and $\tilde{a} \cdot \be_{D_4} \in (-\frac{4}{3}, -\frac{4}{3}, +\frac{8}{3})$. Substituting into Lemma~\ref{lem:m3-gram}(ii) gives
+\begin{align*}
+  &\bigl\|M_3(W_1^{(m)})\bigr\|_{\Frob}^2 - \bigl\|M_3(W_2^{(m)})\bigr\|_{\Frob}^2 \\
+  &\quad = \frac{4}{9}\biggl[2\Bigl(4m^2(-\tfrac{4}{3}) - 2m(\tfrac{16}{9}) + \tfrac{2}{9}(-\tfrac{64}{27})\Bigr) + \Bigl(16m^2(\tfrac{8}{3}) + 4m(\tfrac{64}{9}) + \tfrac{2}{9}(\tfrac{512}{27})\Bigr)\biggr] \\
+  &\quad = \frac{4}{9}\left[32 m^2 + \frac{64}{3} m + \frac{256}{81}\right] = \frac{10368 m^2 + 6912 m + 1024}{729} > 0.
+\end{align*}
+
+(ii) Every $a_i \in A_{E_8}$ and $v_m$ has integer coordinates with even sum (note $\sum v_m = 10m \in 2\Z$), while $\be_{E_8} \in (\Z + \frac{1}{2})^8$ has $\sum \be_{E_8} = 4 \in 2\Z$ and $\|\be_{E_8}\|^2 = 2$; hence $E_1^{(m)}, E_2^{(m)} \subset E_8$. Because every $a \in A_{E_8}$ has $8$th coordinate $0$, the three translates of $E_1^{(m)}$ (resp.\ $E_2^{(m)}$) have $8$th coordinates $0, 3m, 6m + \frac{1}{2}$ (resp.\ $0, 3m + \frac{1}{2}, 6m + \frac{1}{2}$), pairwise distinct for every $m \ge 1$; this immediately gives $|E_1^{(m)}| = |E_2^{(m)}| = 21$, with $7$ spinor points in $E_1^{(m)}$ and $14$ spinor points in $E_2^{(m)}$. Direct determinant evaluation of the $8 \times 8$ matrix with rows $a_1, \dots, a_6, v_m, \be_{E_8}$ yields $|\det| = 8m$, hence $8$D simplex volume $\frac{8m}{8!} = \frac{m}{5040} > 0$. By design, the six points $a_0 = 0, a_1, \dots, a_5$ are orthogonal to both $v_m$ and $\be_{E_8}$, while $a_6 \cdot v_m = 6m$ and $a_6 \cdot \be_{E_8} = 3$. Centering over the $7$ points of $A_{E_8}$ gives six copies of $(-\frac{6m}{7}, -\frac{3}{7})$ and one copy of $(+\frac{36m}{7}, +\frac{18}{7})$. Note that $6(-1)^3 + (+6)^3 = 210$. Applying Lemma~\ref{lem:m3-gram}(ii) yields
+\begin{align*}
+  &\bigl\|M_3(E_1^{(m)})\bigr\|_{\Frob}^2 - \bigl\|M_3(E_2^{(m)})\bigr\|_{\Frob}^2 \\
+  &\quad = \frac{4}{21} \cdot \frac{210}{7^3} \left[(6m)^2(3) + (6m)(3)^2 + \frac{2}{9}(3)^3\right] \\
+  &\quad = \frac{40}{343}\bigl(108 m^2 + 54 m + 6\bigr) = \frac{4320 m^2 + 2160 m + 240}{343} > 0. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{remark}[Sharpness of the $3(d - 1)$ Minkowski cardinality floor]\label{rem:minkowski-floor}
+In a three-translate Minkowski sum $A + \{0, v, 2v + \be\} \subset \R^d$ spanning $\R^d$, the two vectors $v, \be$ span a $2$-plane, so $A$ must supply at least $d - 2$ linearly independent edge vectors (requiring $|A| \ge d - 1$ points, hence $|S| = 3|A| \ge 3(d - 1)$). Both Theorem~\ref{thm:patterson-4d-8d}(i) ($|W| = 9 = 3(4 - 1)$ in $4$D $D_4$) and Theorem~\ref{thm:patterson-4d-8d}(ii) ($|E| = 21 = 3(8 - 1)$ in $8$D $E_8$) attain this exact $3(d - 1)$ Minkowski floor.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Dimension-$1$ to Dimension-$8$ ladder of infinite $D = 1$ $O(d)$-non-congruent Patterson homometric twins.}
+\label{tab:patterson-ladder}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Lattice & $|S|$ & Diffs & Move $\be$ & Vol. & Exact $O(d)$ Gap & Range \\
+\midrule
+$1$D $\Z$ & $9$ & $81$ & $+1$ & --- & $|\kappa_3| = \frac{9k^2+9k+22}{27} \neq \frac{9k^2+9k-18}{27}$ & $k \ge 4$ \\
+$2$D $A_2$ & $9$ & $81$ & $+1$ & $\frac{\sqrt{3}}{4}(m-1)$ & $\frac{1179 m^2 + 504 m - 83}{729} > 0$ & $m \ge 4$ \\
+$3$D $\Z^3$ & $9$ & $81$ & $(1,0,0)$ & $\frac{m+1}{6}$ & $\frac{9756 m^2 - 1332 m - 88}{729} > 0$ & $m \ge 2$ \\
+$4$D $D_4$ & $9$ & $81$ & $(1,1,0,0)$ & $\frac{m}{6}$ & $\frac{10368 m^2 + 6912 m + 1024}{729} > 0$ & $m \ge 1$ \\
+$8$D $E_8$ & $21$ & $441$ & $(\frac{1}{2})^8$ & $\frac{m}{5040}$ & $\frac{4320 m^2 + 2160 m + 240}{343} > 0$ & $m \ge 1$ \\
+\bottomrule
+\end{tabular}
+\end{table}

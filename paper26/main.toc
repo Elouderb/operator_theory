@@ -1,0 +1,27 @@
+\contentsline {section}{\tocsection {}{}{Introduction}}{3}{section*.2}%
+\contentsline {subsection}{\tocsubsection {}{}{Epistemic provenance conventions}}{4}{section*.3}%
+\contentsline {subsection}{\tocsubsection {}{}{Statement of Main Theorems A--E}}{5}{section*.4}%
+\contentsline {subsection}{\tocsubsection {}{}{Roadmap}}{7}{section*.5}%
+\contentsline {section}{\tocsection {}{1}{Non-Liouville All-Orders $C^\infty $-Flat Hilbert's Hotels and Diophantine Exponent Towers}}{8}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{Bounded $D = 1$ rearrangements, Liouville baselines, and super-gapped geometric schedules}}{8}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{The exact $\beta = 4$ phase transition, continuum $[3, \infty )$, and dense Perron spectrum}}{11}{subsection.1.2}%
+\contentsline {subsection}{\tocsubsection {}{1.3}{Exact $k = 3$ continued-fraction anatomy and algebraic base-$\beta $ measures}}{13}{subsection.1.3}%
+\contentsline {subsection}{\tocsubsection {}{1.4}{The All-Degrees Diophantine Exponent Tower and Golden-Corridor pinning}}{14}{subsection.1.4}%
+\contentsline {section}{\tocsection {}{2}{Fibonacci, Tribonacci--Rauzy, and 2D Penrose Quasicrystal Stealth Phasons}}{16}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{1D canonical Fibonacci stealth phason hotel ($\mu = 2\phi $)}}{16}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{3-letter Tribonacci / Rauzy-fractal stealth phason hotel}}{18}{subsection.2.2}%
+\contentsline {subsection}{\tocsubsection {}{2.3}{Genuine 2D five-fold Penrose tiling stealth phason hotel via de Bruijn's pentagrid}}{20}{subsection.2.3}%
+\contentsline {section}{\tocsection {}{3}{ADE Root-Lattice Crystal Hotels and the Kac-Support Law}}{22}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{2D Eisenstein ($A_2$) warm-up and the ADE Parity-Support Lemma}}{22}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{Regime A: The $2\Lambda ^+$ slope-splitting obstruction and exact Kac-Support Discrepancy Law}}{24}{subsection.3.2}%
+\contentsline {subsection}{\tocsubsection {}{3.3}{Regime B: The Optimal Equal-Slope $2P$-Periodic ADE Crystal Hotel}}{25}{subsection.3.3}%
+\contentsline {section}{\tocsection {}{4}{Infinite 2D--8D $O(d)$-Non-Congruent $D = 1$ Patterson Homometric Twins}}{27}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{Universal $O(d)$-invariant third-central-moment Gram polarization}}{27}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{Warm-up ladder: 1D barrier, 2D Eisenstein ($A_2$), and 3D cubic ($\mathbb {Z}^3$) twins}}{28}{subsection.4.2}%
+\contentsline {subsection}{\tocsubsection {}{4.3}{Infinite 4D Hurwitz $D_4$ ($O(4)$) and 8D half-integer spinor $E_8$ ($O(8)$) Patterson twins}}{29}{subsection.4.3}%
+\contentsline {section}{\tocsection {}{5}{Computational and Formal Verification Atlas, \textup {[NULL]} Catalog, and Open Problems}}{31}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{Reproducible computational verification atlas ($> 126{,}000$ checks)}}{31}{subsection.5.1}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{Lean 4 formalization atlas}}{31}{subsection.5.2}%
+\contentsline {subsection}{\tocsubsection {}{5.3}{Consolidated \textup {[NULL]} obstruction catalog}}{33}{subsection.5.3}%
+\contentsline {subsection}{\tocsubsection {}{5.4}{Crisp \textup {[OPEN]} problems}}{33}{subsection.5.4}%
+\contentsline {section}{\tocsection {}{}{References}}{34}{section*.7}%

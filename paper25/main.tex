@@ -1,0 +1,152 @@
+% !TEX program = pdflatex
+% !TEX encoding = ASCII
+%
+% Universal Kummer-Orbit Cartier Delays, Superelliptic Class-Number and
+% r = 24 Extremality Laws, Multi-Dimensional Jacobian Union-Delay,
+% Spin-Double-Cover 2-Adic Flows, and Faa di Bruno Hopf Integrality
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; strictly 7-bit ASCII) ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\Fbb}{\mathbb{F}}
+\newcommand{\Gbb}{\mathbb{G}}
+\newcommand{\Hbb}{\mathbb{H}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\BbbBall}{\mathbb{B}}
+\newcommand{\One}{\mathbf{1}}
+
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Ucal}{\mathcal{U}}
+
+\newcommand{\mfrak}{\mathfrak{m}}
+\newcommand{\gfrak}{\mathfrak{g}}
+\newcommand{\sofrak}{\mathfrak{so}}
+\newcommand{\spinfrak}{\mathfrak{spin}}
+
+\newcommand{\bh}{\mathbf{h}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bY}{\mathbf{Y}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bPhi}{\boldsymbol{\Phi}}
+
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Prym}{\operatorname{Prym}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\gyr}{\operatorname{gyr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\denom}{\operatorname{denom}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\atanh}{\operatorname{atanh}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\QR}{\mathrm{QR}}
+\newcommand{\Eop}{\mathbb{E}}
+\newcommand{\Pop}{\mathbb{P}}
+\newcommand{\shuffle}{\mathbin{\sqcup\mkern-3.2mu\sqcup}}
+
+\DeclareRobustCommand{\code}[1]{\textnormal{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\DeclareRobustCommand{\lean}[1]{\textnormal{\ttfamily\footnotesize\def\_{\textunderscore\allowbreak}\def\.{.\allowbreak}#1}}
+\newcommand{\ep}[1]{\textup{[#1]}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\setlist[enumerate]{itemsep=1pt,topsep=3pt}
+\setlist[itemize]{itemsep=1pt,topsep=3pt}
+
+\begin{document}
+
+\title[Kummer-Orbit Cartier Delays, $r=24$ Extremality, and Hopf Integrality]{Universal Kummer-Orbit Cartier Delays, Superelliptic Class-Number and $r = 24$ Extremality Laws, Multi-Dimensional Jacobian Union-Delay, Spin-Double-Cover $2$-Adic Flows, and Fa\`a di Bruno Hopf Integrality}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+\subjclass[2020]{Primary 11G20, 14L05, 11S80, 16T05; Secondary 11R29, 11N37, 14H40, 15A66, 11L40}
+\keywords{Cartier operator, formal group laws, superelliptic curves, Kummer carry theorem, imaginary quadratic class numbers, Weil bound, Jacobian varieties, $p$-adic convergence radius, Clifford algebras, Spin group, Faa di Bruno Hopf algebra}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/sec00_intro}
+\input{sections/sec01_kummer_cartier_law}
+\input{sections/sec02_escape_hatches_r24_class_numbers}
+\input{sections/sec03_jacobian_union_delay}
+\input{sections/sec04_spin_clifford_hopf_integrality}
+\input{sections/sec05_verification_open}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

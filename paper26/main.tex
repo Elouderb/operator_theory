@@ -1,0 +1,157 @@
+% !TEX program = pdflatex
+% !TEX encoding = ASCII
+%
+% Non-Liouville All-Orders C^infty-Flat Hilbert's Hotels,
+% Fibonacci--Tribonacci--Penrose Quasicrystal Stealth Phasons,
+% ADE Root-Lattice Kac-Support Laws, and Infinite 2D--8D
+% O(d)-Non-Congruent Patterson Twins
+% Build: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+\documentclass[10pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------- macros (see NOTATION.md; strictly 7-bit ASCII) ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\Dbb}{\mathbb{D}}
+\newcommand{\Tbb}{\mathbb{T}}
+\newcommand{\One}{\mathbf{1}}
+
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Ncal}{\mathcal{N}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Ucal}{\mathcal{U}}
+\newcommand{\Zcal}{\mathcal{Z}}
+
+\newcommand{\pfrak}{\mathfrak{p}}
+
+\newcommand{\ba}{\mathbf{a}}
+\newcommand{\bc}{\mathbf{c}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bh}{\mathbf{h}}
+\newcommand{\bj}{\mathbf{j}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bm}{\mathbf{m}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bs}{\mathbf{s}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bz}{\mathbf{z}}
+\newcommand{\bM}{\mathbf{M}}
+
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dimH}{\dim_H}
+\newcommand{\Frob}{\mathrm{F}}
+\newcommand{\opt}{\mathrm{opt}}
+\newcommand{\per}{\mathrm{per}}
+\newcommand{\Parry}{\mathrm{Parry}}
+\newcommand{\Fib}{\mathrm{Fib}}
+\newcommand{\Trib}{\mathrm{Trib}}
+\newcommand{\Rauzy}{\mathrm{Rauzy}}
+\newcommand{\Pen}{\mathrm{Pen}}
+\newcommand{\Bragg}{\mathrm{Bragg}}
+\newcommand{\crit}{\mathrm{crit}}
+\newcommand{\rel}{\mathrm{rel}}
+\newcommand{\emp}{\mathrm{emp}}
+\newcommand{\hex}{\mathrm{hex}}
+\newcommand{\df}{\mathrm{df}}
+\newcommand{\flip}{\mathrm{flip}}
+\newcommand{\even}{\mathrm{even}}
+\newcommand{\odd}{\mathrm{odd}}
+
+\DeclareRobustCommand{\code}[1]{\textnormal{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\DeclareRobustCommand{\lean}[1]{\textnormal{\ttfamily\footnotesize\def\_{\textunderscore\allowbreak}\def\.{.\allowbreak}#1}}
+\newcommand{\ep}[1]{\textup{[#1]}}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\setlist[enumerate]{itemsep=1pt,topsep=3pt}
+\setlist[itemize]{itemsep=1pt,topsep=3pt}
+
+\begin{document}
+
+\title[Non-Liouville Hotels, Quasicrystal Phasons, ADE Laws, Patterson Twins]{Non-Liouville All-Orders $C^\infty$-Flat Hilbert's Hotels, Fibonacci--Tribonacci--Penrose Quasicrystal Stealth Phasons, ADE Root-Lattice Kac-Support Laws, and Infinite 2D--8D $O(d)$-Non-Congruent Patterson Twins}
+
+\author{Ethan Louderback}
+\address{}
+
+\date{December 2026}
+
+\subjclass[2020]{Primary 11J82, 52C23, 17B22, 52C20; Secondary 11J81, 11R06, 11B85, 42A38, 11H06}
+\keywords{Hilbert's Hotel rearrangements, Mahler functions, irrationality exponent, Pisot numbers, Perron numbers, Diophantine exponent tower, Roy Golden Corridor, Fibonacci quasicrystal, Tribonacci word, Rauzy fractal, Penrose tiling, de Bruijn pentagrid, stealth phason flips, Bragg diffraction, ADE root lattices, Kac marks, Hurwitz lattice, E8 lattice, Patterson homometric sets, third central moment tensor}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/sec00_intro}
+\input{sections/sec01_nonliouville_mahler_hotels}
+\input{sections/sec02_quasicrystal_stealth_phasons}
+\input{sections/sec03_ade_kac_support_crystal_hotels}
+\input{sections/sec04_patterson_twins_2d_to_8d}
+\input{sections/sec05_verification_open}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

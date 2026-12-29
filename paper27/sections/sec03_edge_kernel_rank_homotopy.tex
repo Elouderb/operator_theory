@@ -1,0 +1,153 @@
+% ==============================================================================
+% Section 3: Edge-Kernel Decomposition, Continuous Rank-Homotopy, and S_Ethan
+% ==============================================================================
+
+\section{Edge-Kernel Decomposition, \texorpdfstring{$115$}{115}-Digit Global Uniqueness of the Flagship Mixed Tetration System, and \texorpdfstring{$\Z/2\Z$}{Z/2Z} Complex-Rank Monodromy}\label{sec:edge-homotopy}
+
+We now bring the uniformization-and-intertwiner paradigm to coupled nonlinear systems that mix polynomials, exponentials, curved $s = -2$ trigonometric functions, and arbitrary-rank hyperoperations $a [r] b$, including right-associative tetration $a \upup 3 := a^{(a^a)}$ \cite{kneser1950}. Because such systems are non-algebraic, classical polynomial homotopy continuation \cite{morgan1987,sommese-wampler2005} cannot even be formulated. Instead, decomposing the system into a canonical Two-Layer Operadic Edge-Kernel Normal Form and deforming the hyperoperation rank continuously along $r \in \C$ collapses the system at $r = 1$ to a closed-form linear problem and turns root-finding into analytic continuation on a complex-rank Riemann surface.
+
+\subsection{Two-Layer Operadic Edge-Kernel Normal Form, antisymmetry defect, and Schur reduction}\label{subsec:two-layer}
+
+Consider our flagship mixed tetration--trigonometric--exponential benchmark system $\Scal_{\mathrm{Ethan}}$ on $\R_{>0}^3$ (or $\C_{\re > 0}^3$):
+\begin{equation}\label{eq:ethan-system}
+\Scal_{\mathrm{Ethan}} \;:\;\; \begin{cases}
+F_1(x, y, z) \;:=\; x^y + y^y - z \;=\; 0, \\
+F_2(x, y, z) \;:=\; z^{\sin z} - x^{\cos x} - x^5 + z^5 - y \;=\; 0, \\
+F_3(x, y, z) \;:=\; (z \upup 3)\cdot (y \upup 3) - x \;=\; 0.
+\end{cases}
+\end{equation}
+
+\begin{theorem}[Two-Layer Operadic Edge-Kernel Normal Form and Jacobian assembly; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:two-layer}
+Any coupled system $F = (F_1,\dots,F_n) : \Omega \to \C^n$ built from atomic/composite hyperoperation edges $a [r_\alpha] b$ and curved $s = -2$ kernels factors canonically into:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item a \emph{Bottom Layer} vector $\be(\bx) = (e_1(\bx),\dots,e_m(\bx))^\top$ of directed, non-commutative elementary edges; and
+  \item a \emph{Top Layer} constant aggregation matrix $C \in \C^{n \times m}$ such that $F(\bx) = C\,\be(\bx)$, strictly invariant under simultaneous slot permutation $(C, \be) \mapsto (C P_\sigma^\top, P_\sigma \be)$ for all $\sigma \in S_m$ (Lean~4: \lean{twoLayer_perm_invariant}, \lean{ethan_twoLayer_recovery}).
+\end{enumerate}
+Furthermore, the exact $n \times n$ Jacobian factors linearly as $J_F(\bx) = C\, D_E(\bx)$ (\lean{twoLayer_jacobian_entry}), where $D_E(\bx) = (\partial e_\alpha / \partial x_i)$ is assembled from closed-form logarithmic edge derivatives:
+\begin{align}
+\frac{\partial(a^b)}{\partial(a,b)} &\;=\; a^b\!\left(\frac{b}{a},\,\ln a\right), &
+\frac{d(a \upup 3)}{da} &\;=\; a^{a^a}\, a^a\!\left((\ln a + 1)\ln a + \frac{1}{a}\right), \label{eq:edge-deriv-1}\\
+\frac{d(z^{\sin z})}{dz} &\;=\; z^{\sin z}\!\left(\cos z \ln z + \frac{\sin z}{z}\right), &
+\frac{d(x^{\cos x})}{dx} &\;=\; x^{\cos x}\!\left(-\sin x \ln x + \frac{\cos x}{x}\right). \label{eq:edge-deriv-2}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Splitting each $F_k$ into constant multiples of deduplicated top-level summands yields $F = C\be$. Since $P_\sigma^\top P_\sigma = I_m$, $(C P_\sigma^\top)(P_\sigma \be) = C\be = F$ and differentiating with constant $C$ yields $J_F = C D_E$; \eqref{eq:edge-deriv-1}--\eqref{eq:edge-deriv-2} follow from $d(e^{u\ln v}) = e^{u\ln v}(u'\ln v + u v'/v)$. For $\Scal_{\mathrm{Ethan}}$ ($m = 10$ edges), symbolic \code{SymPy} verification certifies $C\be - F \equiv \mathbf{0}$ and $C D_E - J_F \equiv 0_{3\times 3}$.
+\end{proof}
+
+To deform hyperoperation ranks continuously in $r \in \C$, define the entire-in-$r$ holomorphic Lagrange interpolation kernel and its recursive height-$3$ tower:
+\begin{align}
+\Hcal(a,b;r) &\;:=\; \frac{(r-2)(r-3)}{2}(a+b) - (r-1)(r-3)(ab) + \frac{(r-1)(r-2)}{2} a^b, \label{eq:Hpoly-def}\\
+\Tcal_3(a;r) &\;:=\; \Hcal\bigl(a,\,\Hcal(a,a;r);\,r\bigr). \label{eq:T3-def}
+\end{align}
+
+\begin{theorem}[Continuous-rank antisymmetry defect, recursive tower, and Schur-complement law; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:defect-schur}
+For $\Hcal$ and $\Tcal_3$ in \eqref{eq:Hpoly-def}--\eqref{eq:T3-def} and $\Scal_{\mathrm{Ethan}}$ in \eqref{eq:ethan-system}:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Exact antisymmetry defect):} The defect $\Delta_r(a,b) := \Hcal(a,b;r) - \Hcal(b,a;r)$ equals $\frac{(r-1)(r-2)}{2}(a^b - b^a)$ identically for all $r \in \C$ (Lean~4: \lean{lagrangeRankPoly_antisym_defect}). It vanishes identically on the commutative slice $r \in \{1,2\}$ (as do curved $s=-2$ addition $a\oplus_q b$ and Box--Cox multiplication $(a^q+b^q-1)^{1/q}$, \lean{boxCoxMul_comm}), turns on linearly at $r = 2$ with $\partial_r\Delta_r|_{r=2} = \frac{1}{2}(a^b - b^a)$, and $\Tcal_3(a;1,2,3) = (3a, a^3, a \upup 3)$ (\lean{tet3PolyR_integer_ranks}).
+  \item \emph{(Exact DAG elimination and Schur-complement identity):} On $\Scal_{\mathrm{Ethan}}$, $F_3 = 0$ solves explicitly for $x = \Phi_3(y,z) := z^{z^z} y^{y^y}$, reducing \eqref{eq:ethan-system} to $G_1(y,z) := \Phi_3(y,z)^y + y^y - z = 0$ and $G_2(y,z) := z^{\sin z} - \Phi_3^{\cos\Phi_3} - \Phi_3^5 + z^5 - y = 0$. At every $(x,y,z)$ with $x = \Phi_3(y,z)$,
+  \begin{equation}\label{eq:schur-3d}
+  \det J_F\bigl(\Phi_3(y,z),\, y,\, z\bigr) \;\equiv\; -\det\frac{\partial(G_1, G_2)}{\partial(y, z)}
+  \end{equation}
+  (Lean~4: \lean{det_schur_3x3_neg_one}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Subtracting $\Hcal(b,a;r)$ from $\Hcal(a,b;r)$ cancels the symmetric $(a+b)$ and $ab$ terms identically, and evaluating the Lagrange weights at $r \in \{1,2,3\}$ gives $\Tcal_3(a;1,2,3) = (3a, a^3, a^{a^a})$. (ii) In $J_F$, row~$3$ is $(-1, \partial_y\Phi_3, \partial_z\Phi_3)$. Adding $(\partial_x F_1)$ times row~$3$ to row~$1$ and $(\partial_x F_2)$ times row~$3$ to row~$2$ zeroes column~$1$ above $-1$ and transforms the upper-right $2\times 2$ block into $\frac{\partial(G_1,G_2)}{\partial(y,z)}$ by the chain rule; cofactor expansion along column~$1$ yields \eqref{eq:schur-3d}.
+\end{proof}
+
+\subsection{\texorpdfstring{$115$}{115}-Digit Kantorovich certification and global uniqueness on all of \texorpdfstring{$\R_{>0}^3$}{R\^{}3\_\{>0\}}}\label{subsec:ethan-global}
+
+\begin{theorem}[$115$-digit Kantorovich certification and global uniqueness of $\Scal_{\mathrm{Ethan}}$ on $\R_{>0}^3$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:ethan-global}
+The system $\Scal_{\mathrm{Ethan}}$ in \eqref{eq:ethan-system} possesses \emph{exactly one} real positive solution $\bv_* = (x_*, y_*, z_*) \in (0,\infty)^3$, whose first $50$ significant decimal digits are
+\begin{align*}
+x_* &\;=\; 1.8652840187231060990779203833410783568770820299625\ldots,\\
+y_* &\;=\; 0.1710827136711798386300984148776106298862531823176\ldots,\\
+z_* &\;=\; 1.8518406168859108176344611537646393135011593454638\ldots,
+\end{align*}
+(certified to $115$ digits with $\max_{k=1,2,3}|F_k(\bv_0)| = 5.425 \times 10^{-115}$, $\det J_F(\bv_*) = +595.30732094\dots > 0$, $\kappa_\infty(J_F(\bv_*)) = 124.59745\dots$). Specifically:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Rigorous Kantorovich certificate):} Evaluating all $27$ exact second partials $\partial^2 F_i/(\partial v_j\partial v_k)$ in $50$-dps interval arithmetic (\code{mpmath.iv}) over $\overline{B}_\infty(\bv_0, r_0)$ ($r_0 = 5 \times 10^{-4}$) certifies Lipschitz bound $L \le 254.958$, $\beta = \|J_F(\bv_0)^{-1}\|_\infty \le 1.03557$, and $\eta = \|J_F(\bv_0)^{-1}F(\bv_0)\|_\infty \le 2.556 \times 10^{-116}$, so
+  \begin{equation}\label{eq:kantorovich-ethan}
+  \begin{aligned}
+  h_K &\;:=\; \beta L \eta \;=\; 6.75 \times 10^{-114} \;\ll\; \frac{1}{2}, \\
+  r_- &\;=\; 2.557 \times 10^{-116} \;<\; r_0 = 5\times 10^{-4} \;<\; r_+ = 7.5749 \times 10^{-3}.
+  \end{aligned}
+  \end{equation}
+  By Kantorovich's theorem \cite{kantorovich1948}, an exact solution exists in $\overline{B}_\infty(\bv_0, 2.56 \times 10^{-116})$ and is unique in $\overline{B}_\infty(\bv_0, 5 \times 10^{-4})$.
+  \item \emph{(Unconditional exterior exclusion + gap-free interval enclosure):} No real positive root exists outside $(y,z) \in [10^{-5}, 0.25] \times [1, 2.30]$, and adaptive \code{mpmath.iv} subdivision ($1{,}173$ boxes) traps all $15$ surviving micro-boxes within $\ell_\infty$-distance $6.21 \times 10^{-5} < r_0 = 5 \times 10^{-4}$ of $\bv_0$, proving global uniqueness on all of $\R_{>0}^3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) is immediate from Kantorovich's theorem \cite{kantorovich1948} applied to the certified interval constants in \eqref{eq:kantorovich-ethan}. For~(ii), every positive solution satisfies $x = \Phi_3(y,z)$ and $G_1(y,z) = G_2(y,z) = 0$. We exclude the entire unbounded exterior in five analytic steps:
+
+\emph{Step~1 ($z \in (0, 1]$, $\forall y > 0$):} If $y \ge 1$, then $y^y \ge 1 \ge z \implies G_1 = x^y + y^y - z > 0$. If $y \in (0,1)$, then $t^{t^t} \ge t$ for all $t \in (0,1]$ gives $x = z^{z^z} y^{y^y} \ge yz$, hence $x^y \ge y^y z^y \ge y^y z$ and $G_1 \ge y^y(1+z) - z \ge 2 y^y - 1 \ge 2 e^{-1/e} - 1 = 0.384401\dots > 0$ (Lean~4: \lean{ethan_no_root_z_le_one}). Thus $z > 1$.
+
+\emph{Step~2 ($y \ge 1$, $\forall z > 1$):} Here $y^y \ge 1$, $y^{y^y} \ge 1$, and $z^{z^z} > z > 1$, so $x > z > 1 \implies x^y \ge x > z$, hence $G_1 > z + 1 - z = 1 > 0$ (Lean~4: \lean{ethan_no_root_y_ge_one}). Thus $y \in (0,1)$.
+
+\emph{Step~3 ($y \in [0.25, 1]$, $z > 1$):} Put $f(z) := z^z \ln z$ for $z \ge 1$. Direct differentiation gives $f'(z) > 0$ and $f''(z) = z^z[((\ln z + 1)\ln z + 1/z)(\ln z + 1) + (2z\ln z + z - 1)/z^2] > 0$, so $z \mapsto G_1(y,z) = \exp(y f(z) + y^{y+1}\ln y) + y^y - z$ is strictly convex on $[1,\infty)$. On $y \in [0.25, 1]$, $y^{y^{y+1}} > \frac{3}{4}$ and $y^y \ge e^{-1/e}$, giving $G_1(y,z) \ge \frac{3}{4} z^{0.25 z^z} + e^{-1/e} - z > 0$ across $[1,3]$ (certified on $200$ \code{mpmath.iv} subintervals) and $> 1000$ for $z \ge 3$. Thus $y \in (0, 0.25)$.
+
+\emph{Step~4 ($z \ge 2.30$, $y \in (0, 0.25)$):} If $G_1(y,z) = 0$, then $x = (z - y^y)^{1/y} \ge (z-1)^{1/y}$. For $z \ge 2.30$, $\psi(z) := (z-1) - (z^5+z)^{0.05}$ has $\psi(2.30) = +0.06638 > 0$ and $\psi'(z) > 0.7 > 0$, so $z - 1 > (z^5+z)^{y/5}$, whence $x^5 > z^5 + z$. Since $x > z > 1$, $z^{\sin z} \le z$ and $x^{\cos x} > 0$, forcing $G_2(y,z) < z + z^5 - x^5 < 0$. Thus $z \in (1, 2.30)$.
+
+\emph{Step~5 ($y \in (0, 10^{-5}]$, $z \in (1, 2.30)$):} Here $y \le x < 0.01$ and $x^y \ge y^y > 0.99988$, so $G_1 = 0$ forces $z > 1.9997$, whence $z^5 > 31.97$, $z^{\sin z} > 1$, $x^{\cos x} < 1$, and $x^5 < 10^{-10}$, giving $G_2 > 30 > 0$.
+
+\emph{Step~6 (Compact interior):} Gap-free \code{mpmath.iv} branch-and-bound on $[10^{-5}, 0.25] \times [1, 2.30]$ inspects $1{,}173$ boxes, eliminating every box where $0 \notin G_1(Y,Z)$ or $0 \notin G_2(Y,Z)$; the $15$ surviving micro-boxes map into a $3$D hull within distance $6.21 \times 10^{-5} < r_0$ of $\bv_0$, where part~(i) guarantees strict uniqueness.
+\end{proof}
+
+\begin{remark}[Horseshoe fold and certified $115$-digit complex conjugate pairs; \ep{PROVED (computer-assisted)}]\label{rem:ethan-fold-complex}
+The locus $G_1(y,z) = 0$ in $\R_{>0}^2$ is a smooth horseshoe curve coalescing at the unique fold $\partial G_1/\partial z = 0$: $x_{\mathrm{fold}} = 2.13960354\dots$, $y_{\mathrm{fold}} = 0.17201505\dots$, $z_{\mathrm{fold}} = 1.87854767\dots$ with $\det J_F(\bv_{\mathrm{fold}}) = +1440.732\dots > 0$---remarkably, $y_*$ sits only $\Delta y = 9.32 \times 10^{-4}$ below the $G_1 = 0$ fold. On $\C_{\re>0}^3$, two distinct complex conjugate root pairs are also certified to $115$ digits: Pair~1 at $(0.590224\pm 0.444610i,\, 0.561684\pm 0.727400i,\, 0.963790\pm 0.289109i)$ ($\max|F_k| = 2.84 \times 10^{-116}$) and Pair~2 at $(2.360710\mp 0.588785i,\, 0.647959\mp 0.171923i,\, 2.358390\mp 0.595585i)$ ($\max|F_k| = 1.41 \times 10^{-114}$).
+\end{remark}
+
+\subsection{Linear-to-Ethan continuation and \texorpdfstring{$\Z/2\Z$}{Z/2Z} complex-rank monodromy around \texorpdfstring{$r_c$}{r\_c}}\label{subsec:ethan-monodromy}
+
+Embedding $\Scal_{\mathrm{Ethan}}$ into a $1$-parameter continuous-rank homotopy $H(\bv;\tau) = \mathbf{0}$ ($\tau \in [0,1]$, $r(\tau) = 1+2\tau$, $r_{\mathrm{out}}(\tau) = 1+\tau$, $s_\tau(z) = (1-\tau)+\tau\sin z$, $c_\tau(x) = (1-\tau)+\tau\cos x$, $p_\tau = 1+4\tau$) via $\Hcal$ and $\Tcal_3$ in \eqref{eq:Hpoly-def}--\eqref{eq:T3-def} produces:
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{At $\tau = 0$ ($r = 1$):} the nonsingular linear system $A_0\bv + \bb_0 = \mathbf{0}$ with $A_0 = \bigl(\begin{smallmatrix} 1 & 3 & -1 \\ -2 & -1 & 2 \\ -1 & 3 & 3\end{smallmatrix}\bigr)$, $\det A_0 = 10 \neq 0$ (Lean~4: \lean{ethan_linear_start_det}), allowing any positive seed $\bv_0$ via $\bb_0 := -A_0\bv_0$.
+  \item \emph{At $\tau = 1$ ($r = 3$):} $H(\bv;1) \equiv F_{\mathrm{Ethan}}(\bv)$ identically.
+\end{itemize}
+All $5/5$ tested positive seeds track with $\min|\det J_H| = 8.109 > 0$ ($0$ folds) straight to $\bv_*$ (polishing to $\max|F| = 6.47 \times 10^{-115}$).
+
+By contrast, varying \emph{only} the intrinsic hyperoperation rank $r \in [1,3]$ inside the pure-rank family
+\begin{equation}\label{eq:pure-rank-ethan}
+F_{\mathrm{rank}}(x,y,z;r) \;:=\; \begin{pmatrix}
+\Hcal(x,y;r) + \Hcal(y,y;r) - z \\
+\Hcal(z,\sin z;r) - \Hcal(x,\cos x;r) - x^5 + z^5 - y \\
+\Tcal_3(z;r)\,\Tcal_3(y;r) - x
+\end{pmatrix} \;=\; \mathbf{0}
+\end{equation}
+reveals a genuine real saddle-node fold collision that unlocks complex-rank monodromy.
+
+\begin{theorem}[Pure-rank fold collision and $\Z/2\Z$ complex-rank monodromy; \ep{PROVED (computer-assisted)} + \ep{NUMERICAL}]\label{thm:ethan-monodromy}
+The pure-rank family \eqref{eq:pure-rank-ethan} and target collision locus satisfy:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item The pure-rank system \eqref{eq:pure-rank-ethan} hits an exact real saddle-node fold $(x_c, y_c, z_c, r_c)$ where $F_{\mathrm{rank}} = \mathbf{0}$ and $\det J_{\mathrm{rank}} = 0$ ($55$-dps residuals $\max|F| < 10^{-48}$, $|\det J| = 2.14 \times 10^{-33}$):
+  \begin{align*}
+  r_c &\;=\; 1.1808332902092715\ldots, \\
+  (x_c, y_c, z_c) &\;=\; (2.07113941\ldots,\, 0.21748980\ldots,\, 2.05317919\ldots),
+  \end{align*}
+  obeying square-root Puiseux scaling $|\det J(r)| \sim D\sqrt{r - r_c}$ (certified ratio $1.9898 \approx 2.000$).
+  \item Starting from the pre-fold complex root $\bv(1.10)$ at $r = 1.10 < r_c$, unfolding rank into $\C$ along the sinusoidal arcs $r_\pm(s) := (1.10 + 1.90 s) \pm i\varepsilon\sin(\pi s)$ ($s \in [0,1]$, $\varepsilon = 0.05$) avoids $r_c$ cleanly and executes an explicit $\Z/2\Z$ sheet permutation: the upper arc $r_+$ maintains $\min|\det J| = 136.4$ and lands on Ethan's unique real positive root $\bv_*$ ($\max|F| = 9.64 \times 10^{-115}$), while the lower arc $r_-$ maintains $\min|\det J| = 294.9$ and lands on Complex Pair~2 ($\max|F| = 6.85 \times 10^{-114}$).
+  \item On $F_3 = 0$, the collision locus $\Sigma \cap \{F_3 = 0\}$ where $\det J_F(\Phi_3(y,z), y, z) = 0$ forms a compact closed negative-Jacobian island inside $(y,z) \in (0.22, 1.03) \times (0.75, 1.55)$ ($12$ certified boundary points, $\max|\det J_F| = 1.70 \times 10^{-14}$), globally disjoint from the horseshoe $G_1 = 0$ ($z > 1.763$, $\det J_F > +14.6$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Global Pfaffian chains and the sharp Richardson undecidability boundary}\label{subsec:pfaffian-richardson}
+
+Passing to global logarithmic coordinates $(X, Y, Z) := (\ln x, \ln y, \ln z) \in \R^3$ places the exponential--tetration subsystem $\{F_1, F_3\}$ inside Khovanskii's finite-complexity Pfaffian hierarchy \cite{khovanskii1991,gabrielov-vorobjov2004}.
+
+\begin{theorem}[Explicit global Pfaffian chains vs.\ sharp \ep{NULL} Richardson boundary; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{NULL}]\label{thm:pfaffian-richardson}
+The topological complexity of $\Scal_{\mathrm{Ethan}}$ is governed by the following sharp dichotomy:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Global Pfaffian chains for $\{F_1, F_3\}$):} Setting $u_1 = e^X$, $u_2 = e^Y$, $u_3 = e^Z$, $u_4 = e^{Y u_2} = y^y$, $u_5 = e^{Z u_3} = z^z$, $u_6 = e^{X u_2} = x^y$, and $u_7 = e^{Z u_5 + Y u_4} = z^{z^z} y^{y^y}$ yields a strictly triangular polynomial Pfaffian chain on $\R^3$ of exact format $(\ell = 7, \alpha = 5, \beta = 1)$:
+  \begin{align*}
+  du_1 &= u_1\,dX, \quad du_2 = u_2\,dY, \quad du_3 = u_3\,dZ, \quad du_4 = u_4(u_2 + Yu_2)\,dY,\\
+  du_5 &= u_5(u_3 + Zu_3)\,dZ, \qquad du_6 = u_6(u_2\,dX + Xu_2\,dY),\\
+  du_7 &= u_7\bigl(u_4 + Yu_4(u_2+Yu_2)\bigr)\,dY + u_7\bigl(u_5 + Zu_5(u_3+Zu_3)\bigr)\,dZ,
+  \end{align*}
+  in which $F_1 = u_6 + u_4 - u_3 = 0$ and $F_3 = u_7 - u_1 = 0$ are linear polynomials (and a reduced $2$D chain $(\ell = 5, \alpha = 6, \beta = 1)$ represents $G_1 = 0$ on $\R^2$), guaranteeing unconditionally finitely many connected components \cite{khovanskii1991}.
+  \item \emph{(Restricted-analytic finiteness vs.\ sharp \ep{NULL} Richardson witness):} Because quintic dominance $z^5 - x^5$ traps every real positive root of $\Scal_{\mathrm{Ethan}}$ inside the compact box $(0, 0.25) \times (1, 2.30)$ (Theorem~\ref{thm:ethan-global}), $\sin$ and $\cos$ act as restricted analytic functions and $\Scal_{\mathrm{Ethan}}$ is definable in the o-minimal structure $\R_{\mathrm{an},\exp}$ \cite{vandendries1994}. Removing $z^5 - x^5$ while keeping the identical bottom-layer vocabulary immediately breaks finiteness \ep{NULL}: the single mixed equation $E(t) := t^{\sin t} - 1 = 0$ ($t > 1$) possesses infinitely many isolated simple roots $t_k = k\pi$ ($k \ge 1$, $|E'(t_k)| = \ln(k\pi) > 1.144$; certified $k = 1,\dots,20$ to $50$ dps), reflecting Richardson's global undecidability theorem \cite{richardson1968}.
+\end{enumerate}
+\end{theorem}

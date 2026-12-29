@@ -1,0 +1,261 @@
+% ==============================================================================
+% Section 2: The Three Escape Hatches, Class Numbers, r=24 Extremality, & p-FREE
+% ==============================================================================
+
+\section{The Three Escape Hatches: Cyclotomic Splitting, Class-Number and \texorpdfstring{$r = 24$}{r = 24} Extremality Laws, and \texorpdfstring{$50\%$}{50\%} Tame \texorpdfstring{$p$}{p}-Free Collapse}\label{sec:escape}
+
+Theorem~\ref{thm:half-conservation} locks every single non-exact superelliptic $1$-form to $\delta_{\ge 2} = \frac{1}{2}$ globally. Nevertheless, three sharp escape hatches break through the hyperelliptic barriers: (A) conditioning on cyclotomic splitting primes $p \equiv 1 \pmod r$; (B) climbing to higher-order delays $\delta_{\ge k}(r, d)$ ($k \ge 3$) and unbounded expected delay $\Eop[r_*]$; and (C) passing to the meromorphic regime $r > d$, where up to $50\%$ of all primes become tame $p$-free ($R_p = 1$) and global clearing denominators collapse strictly below half-factorial growth.
+
+\subsection{Escape Hatch A: Cyclotomic splitting and primitive-root compression}
+
+Conditioning on primes that split completely in $\Q(\zeta_r)$ ($p \equiv 1 \pmod r$) breaks the negation involution $x \mapsto -x$ for every $r \ge 3$ (since $-1 \not\equiv 1 \pmod r$), driving conditional delay densities arbitrarily close to $100\%$.
+
+\begin{theorem}[Cyclotomic splitting ceiling-breaker and primitive-root compression; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{PROVED (computer-assisted)}]\label{thm:cyclotomic-breaker}
+Let $r \ge 3$ and $d > r$ with $\gcd(r, d) = 1$. The following hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item Conditioning on primes $p \equiv 1 \pmod r$ breaks the $50\%$ ceiling to $1 - 1/r \to 100\%$:
+  \begin{equation}\label{eq:cyclo-breaker}
+  \begin{aligned}
+  \delta_{\ge 2}\bigl(r, d \;\big|\; p \equiv 1 \bmod r\bigr) &\;=\; \frac{\#\{q \in (\Z/d\Z)^\times : q > d/r\}}{\varphi(d)} \\
+  &\;\xrightarrow{\;d \to \infty\;}\; 1 - \frac{1}{r} \;\xrightarrow{\;r \to \infty\;}\; 100\%.
+  \end{aligned}
+  \end{equation}
+  \item Whenever $d = r + 1$ is prime ($r \in \{4, 6, 10, 12, 16, 18, 22, 28, \dots\}$), equality holds identically for every prime $p \equiv 1 \pmod r$ ($p \neq r + 1$):
+  \begin{equation}\label{eq:cyclo-exact}
+  \delta_{\ge 2}\bigl(r, r + 1 \;\big|\; p \equiv 1 \bmod r\bigr) \;=\; 1 - \frac{1}{r}, \qquad r_*(r, r + 1, p) \;=\; \ord_{r + 1}(p).
+  \end{equation}
+  In particular, $C_{28, 29}$ reaches $\frac{27}{28} = 96.43\%$ \ep{NUMERICAL}.
+  \item \emph{Primitive-root degree compression:} whenever $r < d < 2r$ with $d$ prime and $p \equiv 1 \pmod r$ is a primitive root mod $d$, $r_*(r, d, p) = d - 1$. Flagship realizations include $C_{4, 7}$ at $p = 5$ ($m_{\min} = 5^6 = 15{,}625$), $C_{3, 11}$ at $p = 7$ ($m_{\min} = 7^6 = 117{,}649$), and $C_{6, 11}$ at $p = 7$ ($m_{\min} = 7^{10} = 282{,}475{,}249$). Both $C_{4, 7}$ at $t = 5^{1/7}$ ($H_{4, 7}(5) \equiv 1116 \pmod{5^6}$) and $C_{3, 11}$ at $t = 7^{1/11}$ ($H_{3, 11}(7) \equiv 14904 \pmod{7^5}$) are certified strictly inside their sextic boosted annuli $(R_p(\exp_p), R_p(\varphi_{r, d}))$ via Hensel lifting, direct shifted series, and exact ODE $\bmod\, 5^{50}$ and $\bmod\, 7^{50}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+When $p \equiv 1 \pmod r$, $u_j = (p^{-j} \bmod r) = 1$ for all $j \ge 1$. Because $\gcd(r, d) = 1$, CRT distributes $q_1 = (p^{-1} \bmod d)$ uniformly over $(\Z/d\Z)^\times$ independently of $p \equiv 1 \pmod r$, so Theorem~\ref{thm:superelliptic-kummer}(iii) and Dirichlet's theorem \cite{dirichlet1837} \ep{CITED} give \eqref{eq:cyclo-breaker}. When $r < d < 2r$ with $d$ prime, $\lfloor d/r \rfloor = 1$, so $q_j/d \le 1/r \iff q_j = 1$; hence $r_*(r, d, p) = \ord_d(p)$, proving (ii) and (iii).
+\end{proof}
+
+\subsection{Escape Hatch B: Berndt--Dirichlet class-number laws, unique global optimality of \texorpdfstring{$r = 24$}{r = 24}, and unbounded global expectation}
+
+Whereas $\delta_{\ge 2}(r, d) = \frac{1}{2}$ is globally conserved, the cubic-or-higher delay density $\delta_{\ge 3}(r, d)$ shatters the hyperelliptic $25\%$ ceiling and connects superelliptic Cartier delays directly to imaginary quadratic class numbers $h(-D)$ and the modular exponent $r = 24$. Let $Q_r := \{u^2 \bmod r : u \in (\Z/r\Z)^\times\} \subset \{1, \dots, r - 1\}$ denote the subgroup of unit squares modulo $r$, and set
+\begin{equation}\label{eq:Delta3-def}
+\Delta_3(r) \;:=\; \lim_{\substack{d \to \infty \\ \gcd(r, d) = 1}} \delta_{\ge 3}(r, d) \;=\; \frac{1}{2}\bigl(1 - \mu_r\bigr), \qquad \mu_r \;:=\; \frac{1}{|Q_r|} \sum_{z \in Q_r} \frac{z}{r}.
+\end{equation}
+
+\begin{theorem}[Square-half formula, Berndt--Dirichlet class-number laws, and dual $h(-r)$ law; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{PROVED (computer-assisted)}]\label{thm:class-numbers}
+Let $2 \le r < d$ and $L := \lcm(r, d)$. The following hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{Universal square-half identity:} unconditionally for every $2 \le r < d$,
+  \begin{equation}\label{eq:square-half}
+  \delta_{\ge 3}(r, d) \;=\; \frac{1}{2\varphi(L)}\,\#\left\{x \in (\Z/L\Z)^\times \;:\; \frac{x^2 \bmod d}{d} > \frac{x^2 \bmod r}{r}\right\}.
+  \end{equation}
+  \item \emph{Asymptotic $\Delta_3(r)$ and dual class-number law:} as $d \to \infty$ ($\gcd(r, d) = 1$), $\delta_{\ge 3}(r, d) \to \Delta_3(r)$ given by \eqref{eq:Delta3-def}, which evaluates explicitly to
+  \begin{equation}\label{eq:Delta3-cases}
+  \Delta_3(r) \;=\; \begin{cases}
+    \dfrac{1}{2}\left(1 - \dfrac{1}{r}\right) & \text{if } r \in \{2, 3, 4, 6, 8, 12, 24\}\;\;(\lambda(r) \le 2), \\[8pt]
+    \dfrac{1}{4} & \text{if } -1 \in Q_r \;\;(\text{e.g.\ prime } r \equiv 1 \pmod 4), \\[8pt]
+    \dfrac{1}{4} + \dfrac{h(-r)}{2(r - 1)} > \dfrac{1}{4} & \text{if } r > 3 \text{ is prime and } r \equiv 3 \pmod 4.
+  \end{cases}
+  \end{equation}
+  Moreover, $\delta_{\ge 3}(r, d) = \frac{1}{4}$ identically for any two distinct primes $r \equiv d \equiv 1 \pmod 4$.
+  \item \emph{Exact finite-$d$ Berndt--Dirichlet class-number laws ($r \in \{2, 3, 4, 6\}$):} for every prime $d \ge 5$ ($d \nmid r$),
+  \begin{equation}\label{eq:Sr-d}
+  \delta_{\ge 3}(r, d) \;=\; \frac{d - 1 - \lfloor d/r \rfloor}{2(d - 1)} - \frac{S(r, d)}{2(d - 1)}, \qquad S(r, d) \;:=\; \sum_{1 \le y < d/r} \left(\frac{y}{d}\right),
+  \end{equation}
+  which evaluates exactly in terms of imaginary quadratic class numbers:
+  \begin{align*}
+  \delta_{\ge 3}(2, d) &= \begin{cases} \frac{1}{4} & d \equiv 1 \pmod 4, \\[2pt] \frac{1}{4} - \frac{(2 - (\frac{2}{d})) h(-d)}{2(d - 1)} & d \equiv 3 \pmod 4; \end{cases} \\
+  \delta_{\ge 3}(3, d) &= \frac{d - 1 - \lfloor d/3 \rfloor}{2(d - 1)} - \begin{cases} \frac{h(-3d)}{4(d - 1)} & d \equiv 1 \pmod 4, \\[2pt] \frac{(3 - (\frac{3}{d})) h(-d)}{4(d - 1)} & d \equiv 3 \pmod 4; \end{cases} \\
+  \delta_{\ge 3}(4, d) &= \frac{d - 1 - \lfloor d/4 \rfloor}{2(d - 1)} - \begin{cases} \frac{h(-4d)}{4(d - 1)} & d \equiv 1 \pmod 4, \\[2pt] \frac{(1 + (\frac{2}{d})) h(-d)}{4(d - 1)} & d \equiv 3 \pmod 4; \end{cases} \\
+  \delta_{\ge 3}(6, d) &= \frac{d - 1 - \lfloor d/6 \rfloor}{2(d - 1)} - \begin{cases} \frac{(1 + (\frac{2}{d})) h(-3d)}{4(d - 1)} & d \equiv 1 \pmod 4, \\[2pt] \frac{(1 + (\frac{2}{d}) + (\frac{3}{d}) - (\frac{6}{d})) h(-d)}{4(d - 1)} & d \equiv 3 \pmod 4. \end{cases}
+  \end{align*}
+  In particular, exact zero-correction families arise at $r = 4, d \equiv 3 \pmod 8$ ($\delta_{\ge 3}(4, d) = \frac{3d-1}{8(d-1)} > \frac{3}{8}$) and $r = 6, d \equiv 5 \pmod 8$ ($\delta_{\ge 3}(6, d) = \frac{5d - 1}{12(d-1)}$ for $d \equiv 5 \pmod{24}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $x = (p^{-1} \bmod L)$, $r_* \ge 3$ iff both $(x \bmod d)/d > (x \bmod r)/r$ and $(x^2 \bmod d)/d > (x^2 \bmod r)/r$. The fixed-point-free involution $x \mapsto -x$ preserves the second inequality while swapping the first, proving \eqref{eq:square-half}.
+(ii) When $\gcd(r, d) = 1$, CRT splits $x \leftrightarrow (u, q)$ independently; equidistribution of $(q^2 \bmod d)/d$ in $[0, 1)$ (Theorem~\ref{thm:weil-weyl} below) gives $\delta_{\ge 3}(r, d) \to \frac{1}{2\varphi(r)}\sum_u (1 - (u^2 \bmod r)/r) = \Delta_3(r)$. When $\lambda(r) \le 2$ (equivalently $r \mid 24$), $Q_r = \{1\}$ so $\mu_r = 1/r$. When $-1 \in Q_r$, $z \mapsto r - z$ acts on $Q_r$, forcing $\mu_r = \frac{1}{2}$. For prime $r \equiv 3 \pmod 4$ ($r > 3$), Dirichlet's class-number formula \cite{dirichlet1839} \ep{CITED} gives $\sum_{m=1}^{r-1} m(\frac{m}{r}) = -r\, h(-r)$, hence $\sum_{u=1}^{r-1}(u^2 \bmod r) = \sum_{m=1}^{r-1} m(1 + (\frac{m}{r})) = \frac{r(r-1)}{2} - r\, h(-r)$, giving $\mu_r = \frac{1}{2} - \frac{h(-r)}{r-1}$ and $\Delta_3(r) = \frac{1}{4} + \frac{h(-r)}{2(r-1)}$.
+(iii) For $r \in \{2, 3, 4, 6\}$, $Q_r = \{1\}$, so \eqref{eq:square-half} reads $\delta_{\ge 3}(r, d) = \frac{1}{2(d-1)}\sum_{y = \lfloor d/r \rfloor + 1}^{d - 1}(1 + (\frac{y}{d}))$, giving \eqref{eq:Sr-d} via $\sum_{y=1}^{d-1}(\frac{y}{d}) = 0$. Substituting the classical character-sum evaluations of Dirichlet \cite{dirichlet1839} and Berndt \cite{berndt1976} \ep{CITED} for $S(r, d)$ ($r = 2, 3, 4, 6$) yields all four closed forms (certified across all $44$ primes $5 \le d < 200$: $44/44$ at $r = 2$ and $132/132$ at $r \in \{3, 4, 6\}$).
+\end{proof}
+
+We now prove the flagship modular extremality theorem: among all integers $r \ge 2$, the modular exponent $r = 24$ is the \emph{unique global maximum} of $\Delta_3(r)$.
+
+\begin{theorem}[Unique global optimality of $r = 24$ for $\Delta_3(r)$; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}]\label{thm:r24-extremality}
+Over all integers $r \ge 2$, the asymptotic cubic-or-higher delay density $\Delta_3(r)$ satisfies:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{Universal CRT obstruction bounds for all $r \nmid 24$:}
+  \begin{itemize}[leftmargin=1.5em]
+    \item if $16 \mid r$, then $\mu_r > \frac{1}{4}$ and $\Delta_3(r) < \frac{3}{8} = 37.50\%$;
+    \item if $p^2 \mid r$ for an odd prime $p \ge 3$, then $\mu_r > \frac{1}{2}(1 - \frac{1}{p}) \ge \frac{1}{3}$ and $\Delta_3(r) < \frac{1}{3} = 33.33\%$;
+    \item if a prime $p \ge 5$ divides $r$, then $\mu_r > \frac{p - 3}{4p}$ and $\Delta_3(r) < \frac{3p + 3}{8p}$.
+  \end{itemize}
+  In particular, $\Delta_3(r) < \frac{9}{20} = 45.00\%$ for every $r \nmid 24$, and $\Delta_3(r) < \frac{3}{7} = 42.86\%$ whenever any prime $p \ge 7$ divides $r$.
+  \item \emph{Complete global top-four leaderboard over all $r \ge 2$:}
+  \begin{align*}
+  \text{\#1 (unique max):} \quad & r = 24, & \Delta_3(24) &= \frac{23}{48} \approx 47.92\%, \\
+  \text{\#2 (unique second):} \quad & r = 12, & \Delta_3(12) &= \frac{11}{24} \approx 45.83\%, \\
+  \text{\#3 (exact tie):} \quad & r \in \{8, 40\}, & \Delta_3(r) &= \frac{7}{16} = 43.75\%, \\
+  r \notin \{8, 12, 24, 40\}: \quad & \max\text{ at } r \in \{6, 15\}, & \Delta_3(r) &\le \frac{5}{12} \approx 41.67\%.
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $u \mapsto u^2 \bmod r$ is a homomorphism onto $Q_r$, every $z \in Q_r$ has uniform weight in $\mu_r = \frac{1}{|Q_r|}\sum_{z \in Q_r} z/r$. If $r \mid 24$, then $Q_r = \{1\}$ and $\Delta_3(r) = \frac{1}{2}(1 - 1/r)$, giving $24 > 12 > 8 > 6 > 4 > 3 > 2$.
+
+Now suppose $r \nmid 24$. Then there exists a prime-power divisor $p^e \parallel r$ with $|Q_{p^e}| \ge 2$: either $p^e = 2^e$ ($e \ge 4$), or odd $p \ge 3$ with $e \ge 2$, or $p \ge 5$ with $e = 1$. Factor $r = p^e B$ ($\gcd(p, B) = 1$), so $Q_r \cong Q_{p^e} \times Q_B$ by CRT. Conditioning on any fixed $b \in Q_B$, each $a \in Q_{p^e}$ lifts uniquely to $z(a, b) = B\cdot t(a, b) + b \in \{1, \dots, r - 1\}$, where $t(a, b) := (B^{-1}(a - b) \bmod p^e) \in \{0, \dots, p^e - 1\}$ obeys $\frac{z(a, b)}{r} = \frac{t(a, b)}{p^e} + \frac{b}{r} > \frac{t(a, b)}{p^e}$.
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{$p^e = 2^e$ ($e \ge 4$):} $Q_{2^e} = 1 + 8\Z/2^e\Z$ is an arithmetic progression of step $8$, so $\{t(a, b)\}_{a \in Q_{2^e}} = \{r_0 + 8k : 0 \le k < 2^{e-3}\}$ ($r_0 \ge 0$) has mean $\ge (2^e - 8)/2$, giving $\mu_r > \frac{1}{2} - \frac{4}{2^e} \ge \frac{1}{4}$ and $\Delta_3(r) < \frac{3}{8}$.
+  \item \emph{Odd $p \ge 3$, $e \ge 2$:} $Q_{p^e}$ is a union of cosets of $1 + p\Z/p^e\Z$; each coset's affine image has step $p$ and mean $\ge (p^e - p)/2$, giving $\mu_r > \frac{1}{2}(1 - p^{-(e-1)}) \ge \frac{1}{3}$ and $\Delta_3(r) < \frac{1}{3}$.
+  \item \emph{$p \ge 5$ prime, $e = 1$:} $\{t(a, b)\}_{a \in Q_p}$ consists of $m_p := (p - 1)/2$ distinct integers in $\{0, \dots, p - 1\}$, whose mean is at least $(m_p - 1)/2 = (p - 3)/4$, giving $\mu_r > \frac{p - 3}{4p}$ and $\Delta_3(r) < \frac{3p + 3}{8p}$.
+\end{itemize}
+For $p \ge 5$, $\Delta_3(r) < \frac{9}{20} < \frac{11}{24} = \Delta_3(12) < \frac{23}{48} = \Delta_3(24)$, already proving unique global optimality of $r = 24$ and unique runner-up $r = 12$! Moreover, for $p \ge 7$, $\Delta_3(r) < \frac{3}{7} < \frac{7}{16} = \Delta_3(8)$. Thus any $r \nmid 24$ with $\Delta_3(r) \ge \frac{3}{7}$ cannot be divisible by $16$, $9$, $25$, or any prime $p \ge 7$, leaving only the eight integers $r = 5 B$ with $B \mid 24$, namely $r \in \{5, 10, 15, 20, 30, 40, 60, 120\}$. Direct evaluation gives $\Delta_3(40) = \frac{7}{16}$, $\Delta_3(15) = \frac{5}{12}$, $\Delta_3(120) = \frac{19}{48}$, $\Delta_3(20) = \frac{3}{8}$, $\Delta_3(30) = \frac{1}{3}$, $\Delta_3(60) = \frac{7}{24}$, and $\Delta_3(5) = \Delta_3(10) = \frac{1}{4}$. Finally, if $7 \mid r$ with $16, 9, 49, 5 \nmid r$ ($r = 7B$, $B \mid 24$), direct inspection of $Q_7 = \{1, 2, 4\}$ shows the minimum $\mu_{7B}$ occurs at $r = 56$ with $\Delta_3(56) = \frac{19}{48} < \frac{5}{12}$, while for $p \ge 11$ we already have $\Delta_3(r) < \frac{36}{88} = \frac{9}{22} < \frac{5}{12}$.
+\end{proof}
+
+Next, Weil's polynomial exponential-sum bound \cite{weil1948} and Weyl's equidistribution criterion \cite{weyl1916} determine all higher-order asymptotic densities $\Delta_k(r)$ and unconditionally resolve the global expectation problem.
+
+\begin{theorem}[Weil--Weyl higher-order $\Delta_k(r)$ laws and unbounded global expectation; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{PROVED (computer-assisted)}]\label{thm:weil-weyl}
+Let $r \ge 2$ and $k \ge 2$. The following hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{Universal Weil--Weyl product law:} as $d \to \infty$ through primes ($d \nmid r$), the $(k-1)$-tuples $(\frac{q}{d}, \frac{q^2 \bmod d}{d}, \dots, \frac{q^{k-1} \bmod d}{d})$ ($q \in \Fbb_d^\times$) equidistribute in $[0, 1)^{k-1}$, yielding unconditionally
+  \begin{equation}\label{eq:Deltak-law}
+  \Delta_k(r) \;:=\; \lim_{\substack{d \to \infty \\ d \text{ prime}}} \delta_{\ge k}(r, d) \;=\; \frac{1}{\varphi(r)}\sum_{u \in (\Z/r\Z)^\times} \prod_{j=1}^{k - 1}\left(1 - \frac{u^j \bmod r}{r}\right).
+  \end{equation}
+  \item \emph{Closed-form Carmichael-$2$ tower ($r \mid 24$):} for every $r \in \{2, 3, 4, 6, 8, 12, 24\}$ and $k \ge 2$, putting $M_a(r) := \frac{1}{\varphi(r)}\sum_{u \in (\Z/r\Z)^\times}(u/r)^a$,
+  \begin{equation}\label{eq:carm2-closed}
+  \begin{aligned}
+  \Delta_k(r) &\;=\; \left(1 - \frac{1}{r}\right)^{\lfloor (k - 1)/2 \rfloor} M_{\lceil (k - 1)/2 \rceil}(r), \\
+  M_1(r) &\;=\; \frac{1}{2}, \qquad M_2(r) \;=\; \frac{1}{3} + \frac{\prod_{p \mid r}(1 - p)}{6 r \varphi(r)}.
+  \end{aligned}
+  \end{equation}
+  Moreover, $r = 24$ dominates all $2 \le r \le 120$ at every order $k \in \{3, 4, 5, 6\}$ (Table~\ref{tab:r24-higher}).
+  \item \emph{Unconditional resolution of $\sup \Eop[r_*] = +\infty$:} defining $\Ecal(r) := \sum_{k=1}^\infty \Delta_k(r)$ ($\Delta_1(r) := 1$), every $r \ge 2$ satisfies
+  \begin{equation}\label{eq:unbounded-E}
+  \liminf_{\substack{d \to \infty \\ d \text{ prime}}} \Eop\bigl[r_*(r, d, p)\bigr] \;\ge\; \Ecal(r) \;\ge\; \frac{r}{\varphi(r)} \;=\; \prod_{p \mid r} \frac{p}{p - 1} \;\xrightarrow{\;r = P_n\#\;}\; +\infty,
+  \end{equation}
+  proving unconditionally $\sup_{2 \le r < d} \Eop[r_*(r, d, p)] = +\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For any nonzero frequency vector $\mathbf{h} = (h_1, \dots, h_{k-1}) \in \Z^{k-1} \setminus \{\mathbf{0}\}$ and any prime $d > \max_j |h_j|$, $f_{\mathbf{h}}(q) := \sum_{j=1}^{k-1} h_j q^j \in \Fbb_d[q]$ is non-constant of degree $\le k - 1$. By Weil's bound \cite{weil1948} \ep{CITED},
+\[
+\left|\sum_{q=1}^{d-1} \exp\!\left(\frac{2\pi i f_{\mathbf{h}}(q)}{d}\right)\right| \;\le\; 1 + (k - 2)\sqrt{d} \;=\; o(d).
+\]
+By Weyl's criterion \cite{weyl1916} \ep{CITED}, the $(k-1)$-tuples equidistribute in $[0, 1)^{k-1}$. Splitting $(\Z/rd\Z)^\times \cong (\Z/r\Z)^\times \times \Fbb_d^\times$ by CRT and taking the volume of the box $\prod_{j=1}^{k-1}((u^j \bmod r)/r, 1)$ gives \eqref{eq:Deltak-law}.
+(ii) For $r \mid 24$, $u^{2m} \equiv 1$ and $u^{2m+1} \equiv u \pmod r$, giving $\lfloor (k-1)/2 \rfloor$ factors $(1 - 1/r)$ and $\lceil (k-1)/2 \rceil$ factors $(1 - u/r)$; replacing $u$ by $r - u$ gives $M_{\lceil (k-1)/2 \rceil}(r)$, and M\"obius inversion on $\sum_{\gcd(u,r)=1} u^2$ yields $M_2(r)$.
+(iii) For any fixed truncation $K \ge 1$, $\Eop[r_*(r, d, p)] \ge \sum_{k=1}^K \delta_{\ge k}(r, d) \to \sum_{k=1}^K \Delta_k(r)$, so sending $K \to \infty$ gives $\liminf_{d \to \infty} \Eop[r_*] \ge \Ecal(r)$. Retaining only the $u = 1$ summand in \eqref{eq:Deltak-law} yields $\Delta_k(r) \ge \frac{1}{\varphi(r)}(1 - 1/r)^{k-1}$, whose sum over $k \ge 1$ equals $\frac{r}{\varphi(r)}$. Along primorials $P_n\# = \prod_{i=1}^n p_i$, Mertens' theorem \cite{mertens1874} \ep{CITED} gives $P_n\#/\varphi(P_n\#) \sim e^\gamma \ln p_n \to +\infty$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Higher-order Weil--Weyl delay densities $\Delta_k(r)$ and asymptotic expectation $\Ecal(r)$ across Carmichael-$2$ and higher exponents.}
+\label{tab:r24-higher}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$r$ & $\lambda$ & $\Delta_3(r)$ & $\Delta_4(r)$ & $\Delta_5(r)$ & $\Delta_6(r)$ & Exact $\Ecal(r)$ & $\Ecal$ \ep{NUM.} \\
+\midrule
+$2$ & $1$ & $1/4$ & $1/8$ & $1/16$ & $1/32$ & $2$ & $2.000$ \\
+$3$ & $2$ & $1/3$ & $5/27$ & $10/81$ & $2/27$ & $33/14$ & $2.357$ \\
+$4$ & $2$ & $3/8$ & $15/64$ & $45/256$ & $63/512$ & $36/13$ & $2.769$ \\
+$6$ & $2$ & $5/12$ & $65/216$ & $325/1296$ & $175/864$ & $114/31$ & $3.677$ \\
+$8$ & $2$ & $7/16$ & $147/512$ & $1029/4096$ & $1519/8192$ & $88232/23693$ & $3.724$ \\
+$12$ & $2$ & $11/24$ & $539/1728$ & $5929/20736$ & $3025/13824$ & $3740964/793079$ & $4.717$ \\
+$\mathbf{24}$ & $\mathbf{2}$ & $\mathbf{23/48}$ & $\mathbf{4439/13824}$ & $\mathbf{102097/331776}$ & $\mathbf{51313/221184}$ & rational & $\mathbf{5.867}$ \\
+$48$ & $4$ & $35/96$ & $23891/110592$ & $1122877/5308416$ & $543085/3538944$ & rational & $5.655$ \\
+$120$ & $4$ & $19/48$ & --- & --- & --- & rational & $7.118$ \\
+$840$ & $12$ & --- & --- & --- & --- & rational & $7.439$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Escape Hatch C: \texorpdfstring{$50\%$}{50\%} tame \texorpdfstring{$p$}{p}-free meromorphic flows, global denominator collapse, and simultaneous full-unit-disk certifications}
+
+In the meromorphic regime $r > d \ge 3$, Theorem~\ref{thm:superelliptic-kummer}(iii) implies that every prime $p > r - d$ ($p \nmid rd$) with $x = (p^{-1} \bmod L)$ satisfies $r_*(r, d, p) = \infty$ (tame $p$-free, $m_{\min} = \infty$, $R_p(\varphi_{r, d}) = 1$) if and only if $(x^j \bmod d)/d > (x^j \bmod r)/r$ for all $j \ge 1$. Let $\delta_\infty(r, d)$ be the Dirichlet density of such primes. For every $r > d \ge 3$, $x \equiv 1 \pmod r$ passes all $j \ge 1$, giving
+\begin{equation}\label{eq:pfree-bounds}
+\frac{1}{\varphi(r)} \;\le\; \delta_\infty(r, d) \;\le\; \delta_{\ge 3}(r, d) \;\le\; \delta_{\ge 2}(r, d) \;=\; \frac{1}{2}.
+\end{equation}
+
+\begin{theorem}[Complete coprime classification of $50\%$ tame $p$-free meromorphic flows; \ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}]\label{thm:pfree-classification}
+Let $r > d \ge 3$. The following hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{Four-curve coprime classification:} among all coprime pairs $r > d \ge 3$ ($\gcd(r, d) = 1$), the global tame $p$-free density attains its maximum $\delta_\infty(r, d) = \frac{1}{2}$ if and only if
+  \begin{equation}\label{eq:four-curves}
+  (r, d) \;\in\; \bigl\{(4, 3),\;\; (6, 5),\;\; (8, 3),\;\; (8, 5)\bigr\}.
+  \end{equation}
+  \item \emph{Non-cyclotomic $p$-free primes and sharp boundary tie \ep{NULL}:} while $C_{4, 3}$ and $C_{6, 5}$ achieve $\delta_\infty = \frac{1}{2}$ via $\varphi(r) = 2$ ($p \equiv 1 \pmod r$), $C_{8, 3}$ and $C_{8, 5}$ achieve $\delta_\infty = \frac{1}{2}$ despite $\varphi(8) = 4$ by capturing infinite non-cyclotomic $p$-free progressions ($p \equiv 5, 11 \pmod{24}$ on $C_{8, 3}$; $p^{-1} \bmod 40 \in \{3, 19, 27, 29\}$ on $C_{8, 5}$, e.g.\ $p = 19, 29, 43$). On $C_{8, 3}$, the unique small prime $p = r - d = 5$ hits the exact boundary tie $k_1 = \alpha_1 = 3 \implies r_*(8, 3, 5) = 1$ ($v_5([t^{10}]\varphi_{8,3}) = -1$, \ep{NULL}), proving the condition $p > r - d$ is sharp.
+  \item \emph{General non-coprime atlas ($3 \le d < r \le 120$):} across all $6{,}845$ pairs with $3 \le d < r \le 120$, exactly $23$ pairs satisfy $\delta_\infty(r, d) = \frac{1}{2}$: the $4$ pairs with $\varphi(r) = 2$, $12$ additional pairs with $\lcm(r, d) \mid 24$, and $7$ sporadic $5$-adic pairs $(8, 5), (15, 3), (15, 5), (20, 5), (20, 10), (30, 5), (40, 4)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose $\gcd(r, d) = 1$, $r > d \ge 3$, and $\delta_\infty(r, d) = \frac{1}{2}$. By \eqref{eq:pfree-bounds}, $\delta_{\ge 3}(r, d) = \frac{1}{2}$, which by the square-half identity \eqref{eq:square-half} forces $(x^2 \bmod r)/r < (x^2 \bmod d)/d$ for all $x \in (\Z/rd\Z)^\times$. Taking $x \equiv 1 \pmod d$ by CRT forces $\max_{q \in Q_r} q/r < 1/d \le 1/3$.
+\begin{itemize}[leftmargin=1.5em]
+  \item If $16 \mid r$ ($2^e \parallel r$, $e \ge 4$), $1 + 2^{e-1} \in Q_{2^e}$ lifts to $1 + r/2 \in Q_r$, contradicting $q/r < 1/3$.
+  \item If $p^2 \mid r$ for odd $p \ge 3$ ($p^e \parallel r$, $e \ge 2$), $1 + (p-1)p^{e-1} \in Q_{p^e}$ lifts to $1 + \frac{p-1}{p} r \in Q_r$, impossible.
+  \item If prime $p \ge 7$ divides $r$ ($r = p B$), lifting $Q_p$ with $1 \bmod B$ gives $q(a) = B t(a) + 1 \in Q_r$ with $(p-1)/2$ distinct $t(a) \in \{0, \dots, p - 1\}$, so $\max t(a) \ge (p - 3)/2 \implies \max q/r > (p-3)/(2p) \ge 4/11 > 1/3$ for $p \ge 11$; at $p = 7$, $c\cdot(Q_7 - 1) = c\cdot\{0, 1, 3\} \bmod 7$ has $\max \ge 3$ for every $c \in \{1, \dots, 6\}$, giving $\max q/r > 3/7 > 1/3$.
+  \item If $5 \mid r$ ($r = 5 B$, $B \mid 24$), $Q_5 - 1 = \{0, 3\} \bmod 5$ forces $\max t(a) = 1 \iff B \equiv 3 \pmod 5 \iff B \in \{3, 8\}$, leaving only $r \in \{15, 40\}$. At $r = 15$, $Q_{15} = \{1, 4\}$ forces $d < 15/4 \implies d = 3$, not coprime; at $r = 40$, $Q_{40} = \{1, 9\}$ forces $d \in \{3, 4\}$, leaving only $(40, 3)$, which fails at $j = 3$ for $x = 53 \bmod 120$ ($13^3 \equiv 37 \pmod{40}$, $2/3 < 37/40$).
+\end{itemize}
+This leaves only the $15$ coprime pairs with $r \mid 24$ and $3 \le d < r$. Both $(4, 3)$ and $(6, 5)$ have $\varphi(r) = 2$; $(8, 3)$ has $\lcm(8, 3) = 24$ ($\lambda(24) = 2$, so $x^2 \equiv 1$ reduces all $j$ to $j = 1$). On $(8, 5)$, $\lambda(8) = 2$ gives $u_{2m} = 1, u_{2m+1} = u_1$, while odd-power orbits in $(\Z/5\Z)^\times$ are $\{1\}, \{4\}, \{2, 3\}$, so the $8 = \varphi(40)/2$ classes $(1, *)$, $(3, \{2,3,4\})$, $(5, 4)$ pass every $j \ge 1$. All $11$ remaining pairs $(8, 7)$, $(12, \{5,7,11\})$, and $(24, d)$ fail at $j = 3$ or $j = 5$, proving \eqref{eq:four-curves}.
+\end{proof}
+
+To quantify the global arithmetic gain of $p$-free and delayed flows, we combine the universal Newton-slope radius bound with cumulative clearing denominators $D_N(F) := \lcm_{1 \le m \le N} \denom([z^m]F)$ (and tame clearing denominators $D_N^{\mathrm{tame}}(F)$ obtained by removing primes $p \mid r$).
+
+\begin{theorem}[Newton-slope radius law and global sub-half-factorial denominator collapse; \ep{PROVED (unconditional)} + \ep{CITED} + \ep{PROVED (computer-assisted)}]\label{thm:newton-collapse}
+Let $g(u) = u + \sum_{k \ge 2} g_k u^k \in u + u^2\Qp[[u]]$ have compositional inverse $\varphi = g^{-1}$ and steepest Newton slope $\lambda_p(g) := \sup_{k \ge 2} \frac{\max(0, -v_p(g_k))}{k - 1}$. The following hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{Universal Newton-slope radius bound:} whenever $\lambda_p(g) < \infty$, $v_p([t^m]\varphi) \ge -(m - 1)\lambda_p(g)$ for all $m \ge 1$ and $R_p(\varphi) \ge p^{-\lambda_p(g)}$. In particular, every $p$-free foliation has $R_p(\varphi) \ge 1 > p^{-1/(p-1)} = R_p(\exp_p)$.
+  \item \emph{Exact $r_* = 1$ lacunary slope:} on $C_{r, d, \varepsilon}$ ($r \ge 2$, $d \ge 3$, $r \neq d$), every prime $p > 2 d$ ($p \nmid rd$) with $r_*(r, d, p) = 1$ and $q_1 := (p^{-1} \bmod d)$ satisfies
+  \begin{align*}
+  \lambda_p(g_{r, d, \varepsilon}) &= \frac{1}{q_1 p - 1}, \qquad R_p(\varphi_{r, d, \varepsilon}) = p^{-\frac{1}{q_1 p - 1}}, \\
+  \max_{1 \le m \le N}\bigl(-v_p([t^m]\varphi_{r, d, \varepsilon})\bigr) &= \frac{N}{q_1 p - 1} + O(1).
+  \end{align*}
+  \item \emph{Global sub-half-factorial denominator collapse law:} defining ($L := \lcm(r, d)$)
+  \begin{equation}\label{eq:kappa-rd}
+  \kappa(r, d) \;:=\; \frac{1}{\varphi(L)} \sum_{\substack{x \in (\Z/L\Z)^\times \\ (x \bmod d)/d < (x \bmod r)/r}} \frac{1}{x \bmod d} \;<\; \frac{1}{2},
+  \end{equation}
+  both the tame logarithm and the \emph{full} curve inverse (including wild primes $p \mid r$, whose valuations grow only as $O(N) = o(N \ln N)$) satisfy unconditionally
+  \begin{equation}\label{eq:denom-collapse}
+  \begin{aligned}
+  \lim_{N \to \infty} \frac{\ln D_N^{\mathrm{tame}}(g_{r, d, \varepsilon})}{N} &\;=\; \lim_{N \to \infty} \frac{\ln D_N(\varphi_{r, d, \varepsilon})}{N \ln N} \\
+  &\;=\; \kappa(r, d) \;<\; \frac{1}{2} \;<\; 1 \;=\; \lim_{N \to \infty} \frac{\ln D_N(e^t)}{N \ln N}.
+  \end{aligned}
+  \end{equation}
+  On the four coprime $50\%$ tame $p$-free curves (where $50\%$ of all primes never divide $D_N(\varphi_{r, d})$ for any $N \ge 1$), the exact collapse constants are
+  \begin{align*}
+  \kappa(4, 3) &= \frac{3}{8} = 0.375, & \kappa(6, 5) &= \frac{25}{96} \approx 0.2604, \\
+  \kappa(8, 3) &= \frac{7}{16} = 0.4375, & \kappa(8, 5) &= \frac{59}{192} \approx 0.3073.
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Rescaling $\tilde{g}(\tilde{u}) := p^{-\lambda} g(p^\lambda \tilde{u})$ ($\lambda := \lambda_p(g)$) places $\tilde{g} \in \tilde{u} + \tilde{u}^2\Ocal_{\Cp}[[\tilde{u}]]$; its compositional inverse $\tilde{\varphi}(\tilde{t}) = p^{-\lambda}\varphi(p^\lambda \tilde{t})$ also lies in $\Ocal_{\Cp}[[\tilde{t}]]$, giving $v_p([t^m]\varphi) \ge -(m - 1)\lambda$ and $R_p(\varphi) \ge p^{-\lambda}$.
+(ii) For $p > 2d$ with $r_* = 1$, $k_1 = (q_1 p - 1)/d$ yields degree $q_1 p$ with deficit $1$ and slope $1/(q_1 p - 1)$, while any higher term with $t := v_p(dk + 1) \ge 2$ has degree $\ge p^t$ and slope $\le t/(p^t - 1) < 1/(q_1 p - 1)$ since $p^2 - 1 > 2 d p$; $p$-adic Weierstrass preparation on $g_{r, d, \varepsilon}$ gives exact equality $R_p(\varphi) = p^{-1/(q_1 p - 1)}$ and leading valuation growth $N/(q_1 p - 1) + O(1)$.
+(iii) A prime $p > 2d$ with $r_* = 1$ divides $D_N^{\mathrm{tame}}(g)$ iff $p \le N/q_1$, while primes with $r_* \ge 2$ enter only for $p \le \sqrt{N}$ (contributing $O(\sqrt{N})$ to $\ln D_N^{\mathrm{tame}}(g)$). The Prime Number Theorem in Arithmetic Progressions \cite{dirichlet1837} \ep{CITED} yields $\frac{1}{N}\ln D_N^{\mathrm{tame}}(g) \to \kappa(r, d)$. For $\varphi_{r, d, \varepsilon}$, summing $(N/(q_1 p - 1) + O(1))\ln p$ over $r_* = 1$ primes $p \le N/q_1$ via Mertens' theorem in arithmetic progressions \cite{mertens1874} \ep{CITED} gives $\kappa(r, d)\, N \ln N + O(N)$; delayed primes ($r_* \ge 2$) contribute $O(N\sum_p \frac{\ln p}{p^2 - 1}) = O(N)$, and wild primes $p \mid r$ satisfy $v_p(\binom{-1/r}{k}) = -\Theta(k) \implies R_p(\varphi) > 0 \implies v_p(D_N(\varphi)) = O(N) = o(N \ln N)$. Finally, $\delta_{=1}(r, d) = \frac{1}{2}$ and $q_1 \ge 2$ occurs on at least one residue class for $d \ge 3$, so $\kappa(r, d) < \frac{1}{2}$ strictly.
+\end{proof}
+
+\begin{theorem}[Simultaneous three-prime full-unit-disk certifications $\bmod\, p^{50}$; \ep{PROVED (computer-assisted)}]\label{thm:unit-disk-certs}
+Writing $\varphi_{r, d}(t) = t\cdot H_{r, d}(t^d)$, over the exact Eisenstein ring $R_{p, m, 50} := (\Z/p^{50}\Z)[\pi]/(\pi^m - p)$ with $m := \lceil (p - 1)/d \rceil + 1$ and $x = t^d = \pi$ (so $|t|_p = p^{-1/(dm)}$ lies strictly inside the boosted annulus $(p^{-1/(p-1)}, 1)$ where $\exp_p(t)$ diverges), three independent exact computations---Hensel lifting on $g_{r, d}(\pi^{1/d} H)/\pi^{1/d} = 1$, direct Brent--Kung Newton series inversion $H_{r, d}(\pi)$, and the exact ODE $(H(\pi) + d\pi H'(\pi))^r \equiv 1 + \pi H(\pi)^d$---agree identically $\bmod\, p^{50}$ across all six simultaneous pairs in Table~\ref{tab:unit-disk-certs}.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Simultaneous $3$-prime full-unit-disk certifications $\bmod\, p^{50}$ on $C_{4, 3}$ and $C_{6, 5}$ strictly inside $(R_p(\exp_p), 1)$.}
+\label{tab:unit-disk-certs}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Curve & $p$ & $m$ & $R_p(\exp_p)$ & $|t|_p$ & $H(\pi) \bmod p^2$ & Exact Status \\
+\midrule
+$C_{4, 3}$ & $5$ & $2$ & $0.66874$ & $0.76472$ & $[21, 11]$ & Hensel$=$Ser.$=$ODE $\bmod\, 5^{50}$ \\
+$C_{4, 3}$ & $13$ & $5$ & $0.80755$ & $0.84282$ & $[118, 126, 19, \dots]$ & Hensel$=$Ser.$=$ODE $\bmod\, 13^{50}$ \\
+$C_{4, 3}$ & $17$ & $6$ & $0.83772$ & $0.85436$ & $[205, 67, 59, \dots]$ & Hensel$=$Ser.$=$ODE $\bmod\, 17^{50}$ \\
+$C_{6, 5}$ & $7$ & $2$ & $0.72302$ & $0.82317$ & $[43, 29]$ & Hensel$=$Ser.$=$ODE $\bmod\, 7^{50}$ \\
+$C_{6, 5}$ & $13$ & $3$ & $0.80755$ & $0.84282$ & $[118, 17, 155]$ & Hensel$=$Ser.$=$ODE $\bmod\, 13^{50}$ \\
+$C_{6, 5}$ & $19$ & $4$ & $0.84910$ & $0.86310$ & $[153, 199, 28, \dots]$ & Hensel$=$Ser.$=$ODE $\bmod\, 19^{50}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

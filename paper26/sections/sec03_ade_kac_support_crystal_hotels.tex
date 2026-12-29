@@ -1,0 +1,167 @@
+% ==============================================================================
+% Section 3: Higher-Dimensional Root-Lattice Hotels and the Universal
+%            ADE Kac-Support Discrepancy Law
+% ==============================================================================
+
+\section{ADE Root-Lattice Crystal Hotels and the Kac-Support Law}\label{sec:ade}
+
+We now lift non-Liouville all-orders $C^\infty$-flat $D = 1$ Hilbert's Hotels from $\N_0$ into higher-dimensional Lie root lattices $\Lambda \in \{A_2, A_3, D_4, D_5, D_6, E_6, E_7, E_8\}$ activating $100\%$ of their kissing vectors ($6, 12, 24, 40, 60, 72, 126, 240$). After briefly presenting the hexagonal Eisenstein ($A_2 = \Z[\omega]$) warm-up, we uncover a sharp two-regime Lie-theoretic dichotomy governed by the highest-root Kac marks of the Dynkin diagram \cite{kac1990,bourbaki2002}.
+
+\subsection{2D Eisenstein (\texorpdfstring{$A_2$}{A2}) warm-up and the ADE Parity-Support Lemma}
+
+On the triangular Eisenstein lattice $A_2 = \Z[\omega]$ ($\omega = e^{2\pi i/3}$), all six Eisenstein units $U_E = \{\pm 1, \pm \omega, \pm(1 + \omega)\}$ have unit length $1$. On the positive period-$(2, 2)$ checkerboard $A_{\hex} = (2\N_0)^2$ ($F_{A_{\hex}}(z_1, z_2) = (1 - z_1^2)^{-1}(1 - z_2^2)^{-1}$, which at the Gosper norm-$7$ base $\beta = 3 + \omega$ collapses to the pure rational $F_{A_{\hex}}(\beta^{-1}, \bar\beta^{-1}) = \frac{49}{39} \in \Q$), the three-sector perturbation
+\begin{equation}\label{eq:eisenstein-hex}
+  G_{\hex}(z_1, z_2) := (z_1 - 1) z_2^2 H_k(z_1 z_2^2) + (z_1 z_2 - 1) z_1^2 z_2^2 H_k(z_1 z_2) + (z_2 - 1) z_1^2 H_k(z_1^2 z_2)
+\end{equation}
+separates into three disjoint cones ($n - m \ge 1$, $n - m = 0$, $n - m \le -1$), activates all $6$ Eisenstein units infinitely often, obeys the exact unit box discrepancy $|\Delta N(M_1, M_2)| \le 1$ (shifting the diagonal by $z_1^2 z_2^2$ forbids simultaneous firing since $\min|e_1 - e_2| \ge 3 > 2$), and is all-orders $2$D mixed-partial $C^\infty$-flat along every approach $(r_1, r_2) \uparrow (1, 1)$. Moreover, along $z = (1 - h) i \zeta$ ($\zeta^{k^m} = 1$), $|H_k(z^2)| \asymp (1/h)^{\ln 2/\ln k}$ and $|H_k(z^3)| \asymp (1/h)^{\frac{\ln 2}{2\ln k}}$ exhibit strictly distinct growth exponents, proving $\{1, H_k(z^2), H_k(z^3)\}$ are $\C(z)$-linearly independent; hence by Adamczewski--Faverjon \cite{adamczewski-faverjon2017} \ep{CITED}, the diagonal evaluations $F_{B_{\hex}^{(k)}}(\beta^{-1}, \beta^{-1}) \in \C$ and $F_{B_{\hex}^{(k)}}(\beta, \beta) \in \Q_7$ are simultaneously non-Liouville transcendental \ep{PROVED (unconditional)}.
+
+For a general irreducible simply-laced ADE root system $\Lambda$ of rank $r$, identify $\Lambda \cong \Z^r$ via its simple-root $\Z$-basis $\alpha_1, \dots, \alpha_r$ with symmetric Cartan matrix $C_{ij} = \langle \alpha_i, \alpha_j \rangle$ ($C_{ii} = 2$), so every root $a = \sum_{j=1}^r a_j \alpha_j \in \Phi(\Lambda)$ has $a^\top C a = 2$ (unit kissing length $D = 1$ after standard $1/\sqrt{2}$ rescaling). Let $\Phi^+(\Lambda)$ ($R := |\Phi^+|$) be the positive roots, $\theta_\Lambda = \sum_{i=1}^r m_i(\theta_\Lambda)\alpha_i$ the highest root with Kac marks $m_i(\theta_\Lambda)$, $m_{\max}(\Lambda) := \max_i m_i(\theta_\Lambda)$, and $N_{\ge 2}(\Lambda) := \#\{i \in \{1, \dots, r\} : m_i(\theta_\Lambda) \ge 2\}$.
+
+\begin{proposition}[Universal ADE Parity-Support and Non-$\{0, 1\}$ Even-Entry Lemma]\label{prop:ade-parity}
+\ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)}.
+Let $\Lambda \in \{A_n (n \ge 2),\; D_n (n \ge 4),\; E_6, E_7, E_8\}$ be an irreducible simply-laced root system. Then the following two parity laws hold:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item Every root $a = (a_1, \dots, a_r) \in \Phi(\Lambda)$ has at least one odd simple-root coordinate ($a \not\equiv \mathbf{0} \pmod 2$).
+  \item Every positive root $a \in \Phi^+(\Lambda)$ with $\max_j a_j \ge 2$ possesses at least one even nonzero coordinate $a_j \in \{2, 4, 6\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $a = 2 b$ for some $b \in \Z^r$, then $2 = a^\top C a = 4(b^\top C b)$. Since $C$ has even diagonal $2$ and symmetric integer off-diagonal entries, $b^\top C b \in 2\Z$, forcing $2 \in 8\Z$, a contradiction.
+(ii) For $A_n$, every positive root lies in $\{0, 1\}^n$ (vacuous). For $D_n$, every positive root has coordinates in $\{0, 1, 2\}$, so $\max_j a_j \ge 2 \iff \exists j : a_j = 2$. For $E_6, E_7, E_8$, exact integer Weyl-reflection BFS from the Bourbaki Cartan matrices \cite{bourbaki2002} generates all $36, 63, 120$ positive roots and exhaustively verifies that every non-$\{0, 1\}^r$ root ($11, 29, 76$ roots respectively; Table~\ref{tab:ade-anatomy}) contains at least one entry in $\{2, 4, 6\}$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact certified simply-laced ADE root-system and Kac-mark anatomy (Bourbaki conventions \cite{bourbaki2002}).}
+\label{tab:ade-anatomy}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}cccrrrlccc@{}}
+\toprule
+$\Lambda$ & $r$ & $\det C$ & $|\Phi^+|$ & $2|\Phi^+|$ & $h$ & Highest Root $\theta_\Lambda = (m_1, \dots, m_r)$ & $m_{\max}$ & $N_{\ge 2}$ & Non-$\{0,1\}$ \\
+\midrule
+$A_2$ & $2$ & $3$ & $3$ & $6$ & $3$ & $(1, 1)$ & $1$ & $0$ & $0$ \\
+$A_3$ & $3$ & $4$ & $6$ & $12$ & $4$ & $(1, 1, 1)$ & $1$ & $0$ & $0$ \\
+$D_4$ & $4$ & $4$ & $12$ & $24$ & $6$ & $(1, 2, 1, 1)$ & $2$ & $1$ & $1$ \\
+$D_5$ & $5$ & $4$ & $20$ & $40$ & $8$ & $(1, 2, 2, 1, 1)$ & $2$ & $2$ & $3$ \\
+$D_6$ & $6$ & $4$ & $30$ & $60$ & $10$ & $(1, 2, 2, 2, 1, 1)$ & $2$ & $3$ & $6$ \\
+$E_6$ & $6$ & $3$ & $36$ & $72$ & $12$ & $(1, 2, 2, 3, 2, 1)$ & $3$ & $4$ & $11$ \\
+$E_7$ & $7$ & $2$ & $63$ & $126$ & $18$ & $(2, 2, 3, 4, 3, 2, 1)$ & $4$ & $6$ & $29$ \\
+$E_8$ & $8$ & $1$ & $120$ & $240$ & $30$ & $(2, 3, 4, 6, 5, 4, 3, 2)$ & $6$ & $8$ & $76$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Regime A: The \texorpdfstring{$2\Lambda^+$}{2 Lambda+} slope-splitting obstruction and exact Kac-Support Discrepancy Law}
+
+On the fixed period-$2$ positive checkerboard $2\Lambda^+ := (2\N_0)^r$, fix any odd Mahler base $k \ge 3$ ($H_k(u) = \prod_{i=1}^\infty (1 - u^{k^i})$, subset sums $\Ecal_k$ with min gap $k \ge 3$). A diagonal Mahler sector $(\bz^{a^{(\nu)}} - 1)\bz^{2\bs^{(\nu)}} H_k(\bz^{P \bc^{(\nu)}})$ ($P$ odd, $\bc^{(\nu)} \in \Z_{>0}^r$) is parity-locked to $2\Lambda^+$ iff $c_j^{(\nu)} \equiv a_j^{(\nu)} \pmod 2$ for every $j = 1, \dots, r$. Define the \emph{Disjoint-Block $2\Lambda^+$ ADE Hotel} activating all $R = |\Phi^+(\Lambda)|$ positive roots by setting $W := 2\lceil (m_{\max} + 1)/2\rceil$, $P := W R + 1$ (odd), and for each $\nu \in \{0, \dots, R - 1\}$ with root $a^{(\nu)} \in \Phi^+(\Lambda)$:
+\begin{equation}\label{eq:ade-2lambda-params}
+  c_j^{(\nu)} := \begin{cases} 1 & (a_j^{(\nu)} \text{ odd}), \\ 2 & (a_j^{(\nu)} \text{ even}), \end{cases} \qquad
+  2 s_j^{(\nu)} := \begin{cases} W\nu & (a_j^{(\nu)} \text{ odd}), \\ W\nu + 2P & (a_j^{(\nu)} \text{ even}), \end{cases}
+\end{equation}
+with perturbation $G_\Lambda^{(2\Lambda^+)}(\bz) := \sum_{\nu=0}^{R-1} (\bz^{a^{(\nu)}} - 1)\,\bz^{2\bs^{(\nu)}} H_k(\bz^{P \bc^{(\nu)}})$. For any hyperbox $B(\bM) := \prod_{j=1}^r [0, M_j)$ ($\bM \in \N_0^r$), let $\Delta N_\Lambda^{(2\Lambda^+)}(\bM) := |B_{\text{hotel}} \cap B(\bM)| - |2\Lambda^+ \cap B(\bM)|$.
+
+\begin{theorem}[Fixed $2\Lambda^+$ Slope-Splitting Obstruction and Universal Dynkin Kac-Support Discrepancy Law]\label{thm:ade-2lambda}
+\ep{PROVED (unconditional)} + \ep{PROVED (computer-assisted)} + \ep{NULL}.
+For every irreducible simply-laced ADE root system $\Lambda \in \{A_n (n \ge 2),\; D_n (n \ge 4),\; E_6, E_7, E_8\}$ and odd $k \ge 3$, the Disjoint-Block $2\Lambda^+$ hotel \eqref{eq:ade-2lambda-params} satisfies:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Zero collisions across all kissing vectors)} Every site $\bx = \bu^{(\nu)}(e) + \delta a^{(\nu)}$ ($\delta \in \{0, 1\}$, $e \in \Ecal_k$) touched by Sector $\nu$ obeys $(\min_{1 \le j \le r} x_j) \bmod P \in [W\nu, W\nu + m_{\max}]$, separating all $R$ sectors pairwise modulo $P$. Hence $G_\Lambda^{(2\Lambda^+)}$ defines a strictly binary, collision-free $D = 1$ bijection activating $100\%$ of all $2R$ kissing vectors.
+  \item \emph{(Parity-Induced Slope-Splitting Obstruction \ep{NULL})} By Proposition~\ref{prop:ade-parity}, every non-$\{0, 1\}^r$ root $a$ contains both an odd and an even nonzero entry, forcing $c_{j_1} \neq c_{j_2}$ in any diagonal Mahler hotel on $2\Lambda^+$ and obstructing $|\Delta N| \le 1$ whenever a non-$\{0, 1\}^r$ root is combined with $(1, \dots, 1) \in \Phi^+(\Lambda)$. Restricting $2\Lambda^+$ to the $\{0, 1\}^r$ root sub-family ($25, 34, 44$ sectors = $50, 68, 88$ kissing vectors on $E_6, E_7, E_8$) preserves exact $|\Delta N| \le 1$.
+  \item \emph{(Exact Universal Dynkin Kac-Support Law)} The exact, sharply attained hyperbox discrepancy ceiling on $2\Lambda^+$ is neither $m_{\max}$ nor $1 + \#\{\text{non-}\{0,1\}\}$, but
+  \begin{equation}\label{eq:kac-support-law}
+    \sup_{\bM \in \N_0^r} \bigl|\Delta N_\Lambda^{(2\Lambda^+)}(\bM)\bigr| \;=\; \min\bigl(r,\; 1 + N_{\ge 2}(\Lambda)\bigr) \;=\; \begin{cases}
+      1 & (A_n,\; n \ge 2), \\
+      n - 2 & (D_n,\; n \ge 4), \\
+      5 & (E_6), \\
+      7 & (E_7), \\
+      8 & (E_8).
+    \end{cases}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) By Proposition~\ref{prop:ade-parity}(i), every root $a^{(\nu)}$ has an odd coordinate $j_1$, where $x_{j_1} = P e + W\nu + \delta a_{j_1}^{(\nu)} \in [P e + W\nu, P e + W\nu + m_{\max}]$. Every even coordinate $l$ satisfies $x_l = 2 P e + W\nu + 2P + \delta a_l^{(\nu)} > P e + W\nu + m_{\max} \ge x_{j_1}$, proving $(\min_j x_j) \bmod P \in [W\nu, W\nu + m_{\max}]$. Within each sector, $e_2 - e_1 \ge k \ge 3$ separates pairs by $\ge 3P - m_{\max} > 0$.
+
+(ii)--(iii) \emph{Upper bound $\le \min(r, 1 + N_{\ge 2}(\Lambda))$:} Fix any box $\bM \in \N_0^r$. Sector $\nu$ contributes $\pm 1$ to $\Delta N(\bM)$ iff for its unique candidate $e \in \Ecal_k$, $u_j^{(\nu)}(e) < M_j$ ($\forall j$) and there exists $j_0$ ($a_{j_0}^{(\nu)} \ge 1$) with $M_{j_0} \le u_{j_0}^{(\nu)}(e) + a_{j_0}^{(\nu)}$. Since $u_{j_0}^{(\nu)}(e) \equiv W\nu \pmod P$, this forces $M_{j_0} \bmod P \in [W\nu + 1, W\nu + m_{\max}]$. Disjointness of these $R$ residue intervals modulo $P$ implies that each coordinate $j \in \{1, \dots, r\}$ can trigger at most one sector (giving $|\Delta N(\bM)| \le r$). Moreover, if sector $\nu$ fires at an \emph{odd} coordinate $a_{j_0}^{(\nu)}$, then every even coordinate $l$ obeys $M_l > 2 P e + W\nu + 2P > P e + W\nu + m_{\max} \ge M_{j_0}$ while every odd coordinate $l$ obeys $M_l > P e + W\nu$, forcing $M_{\min} := \min_j M_j$ to satisfy $M_{\min} \bmod P \in [W\nu + 1, W\nu + m_{\max}]$. Hence at most \emph{one} sector in total can fire via an odd coordinate (which already proves $|\Delta N| \le 1$ on the $\{0, 1\}^r$ subfamily, where every nonzero coordinate is $1$!). Every additional simultaneously firing sector must fire at an \emph{even nonzero} coordinate $a_{j_0}^{(\nu)} \in \{2, 4, 6\}$, which exists only at one of the $N_{\ge 2}(\Lambda)$ Dynkin nodes with $m_{j_0}(\theta_\Lambda) \ge 2$. Therefore $|\Delta N(\bM)| \le \min(r, 1 + N_{\ge 2}(\Lambda))$ universally.
+
+\emph{Sharp attainment:} Suppose $\nu_0$ (odd-firing at $j_0$) and $\nu_1, \dots, \nu_t$ (even-firing at distinct nodes $j_1, \dots, j_t$) form a chain such that for each $q \in \{1, \dots, t\}$, $a_{j_q}^{(\nu_q)} \in \{2, 4, 6\}$ while $a_{j_p}^{(\nu_q)}$ is odd for all $0 \le p < q$, and $a_{j_q}^{(\nu_0)}$ is odd for all $1 \le q \le t$. Choose odd-parity Cantor indices $e_1 < e_2 < \dots < e_t < e_0 < 2 e_1$ (explicitly, for $k = 3$: $e_0 = 3^{14} + 3^{13} + 3^{12}$ and $e_q = 3^{14} + 3^{q+1} + 3^1$, $1 \le q \le t$), set $M_{j_0} = P e_0 + W\nu_0 + 1$, $M_{j_q} = 2 P e_q + W\nu_q + 2P + 1$ ($1 \le q \le t$), and set any remaining coordinates $M_l = 10\max M + 100 P$. Then for $p < q$, $u_{j_p}^{(\nu_q)}(e_q) = P e_q + W\nu_q < 2 P e_p < M_{j_p}$ (since $e_q < 2 e_1 \le 2 e_p$), and for $p > q$, $u_{j_p}^{(\nu_q)}(e_q) \le 2 P e_q + W\nu_q + 2P < 2 P e_p < M_{j_p}$, so all $t + 1$ sectors fire simultaneously with sign $+1$, giving $\Delta N(\bM^*) = t + 1$.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+  \item For $D_n$ ($n \ge 4$), taking $\nu_0 = (1, \dots, 1)$ at $j_0 = n$ together with the $n - 3$ roots $(0^{q-1}, 1, 2^{n-2-q}, 1, 1)$ ($q = 1, \dots, n - 3$) gives an explicit chain of length $n - 2$ for every $n \ge 4$.
+  \item For $E_6, E_7, E_8$ (Bourbaki $1$-indexed nodes, spine $1\text{--}3\text{--}4\text{--}\cdots\text{--}r$, branch $2\text{--}4$), explicit chains attaining $+5, +7, +8$ are certified over all $R$ sectors in exact arithmetic:
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=1pt]
+    \item $E_6$ ($+5$): $(6, (0,1,1,1,1,1))$, $(2, (1,2,2,3,2,1))$, $(3, (1,1,2,2,1,1))$, $(5, (0,1,1,2,2,1))$, $(4, (0,1,1,2,1,1))$;
+    \item $E_7$ ($+7$): $(7, (1,1,1,1,1,1,1))$, $(1, (2,2,3,4,3,2,1))$, \\
+    $(2, (1,2,2,3,2,1,1))$, $(3, (1,1,2,2,1,1,1))$, $(6, (1,1,1,2,2,2,1))$, \\
+    $(5, (1,1,1,2,2,1,1))$, $(4, (1,1,1,2,1,1,1))$;
+    \item $E_8$ ($+8$): $(2, (1,1,1,1,1,1,1,1))$, $(5, (0,1,1,2,2,1,0,0))$, \\
+    $(7, (1,1,2,3,3,2,2,1))$, $(8, (2,3,4,6,5,4,3,2))$, \\
+    $(1, (2,3,4,6,5,4,3,1))$, $(6, (1,1,2,3,3,2,1,1))$, \\
+    $(3, (1,1,2,2,1,1,1,1))$, $(4, (1,1,1,2,1,1,1,1))$. \qedhere
+  \end{itemize}
+\end{itemize}
+\end{proof}
+
+\subsection{Regime B: The Optimal Equal-Slope \texorpdfstring{$2P$}{2P}-Periodic ADE Crystal Hotel}
+
+Upgrading the base crystal from period $2$ ($2\Lambda^+$) to period $2P$ unifies all $R$ root sectors onto a single equal diagonal slope $\bc^{(\nu)} = \One = (1, \dots, 1)$, annihilating slope splitting completely. For any simply-laced ADE system $\Lambda$ of rank $r$, define the Kac-governed block width and period modulus:
+\begin{equation}\label{eq:ade-opt-params}
+  W(\Lambda) := m_{\max}(\Lambda) + 1, \qquad P(\Lambda) := W(\Lambda)\,|\Phi^+(\Lambda)|.
+\end{equation}
+In $(\Z/2P\Z)^r$, define the two $2R$-element residue sets
+\begin{align*}
+  \Rcal_+ &:= \bigl\{W\nu\One,\; (P + W\nu)\One + a^{(\nu)} : 0 \le \nu < R\bigr\}, \\
+  \Rcal_- &:= \bigl\{W\nu\One + a^{(\nu)},\; (P + W\nu)\One : 0 \le \nu < R\bigr\},
+\end{align*}
+and let $A_{\per} \subset \N_0^r$ be the $2P$-periodic crystal containing every $\bn \in \N_0^r$ with $\bn \bmod 2P \in \Rcal_+$, excluding every $\bn$ with $\bn \bmod 2P \in \Rcal_-$, and agreeing with $2\Lambda^+$ on all remaining classes mod $2P$. Define the \emph{Optimal Equal-Slope $2P$-Periodic ADE Hotel} $B_\Lambda^{\opt}$ by
+\begin{equation}\label{eq:ade-opt-gf}
+  G_\Lambda^{\opt}(\bz) := F_{B_\Lambda^{\opt}}(\bz) - F_{A_{\per}}(\bz) = H_k\!\left((z_1 \cdots z_r)^P\right) \sum_{\nu=0}^{R-1} \bigl(\bz^{a^{(\nu)}} - 1\bigr)\,(z_1 \cdots z_r)^{W\nu}.
+\end{equation}
+
+\begin{theorem}[Optimal Equal-Slope $2P$-Periodic ADE Crystal Hotel]\label{thm:ade-optimal}
+\ep{PROVED (unconditional)}.
+For every irreducible simply-laced ADE root system $\Lambda \in \{A_n, D_n, E_6, E_7, E_8\}$ and every odd integer $k \ge 3$, the $2P$-periodic hotel \eqref{eq:ade-opt-gf} satisfies:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+  \item \emph{(Exact $4R$-class separation and all-kissing-vector bijection)} All $4R$ residue classes in $\Rcal_+ \cup \Rcal_-$ are pairwise distinct in $(\Z/2P\Z)^r$ (with $\Rcal_+ \cap \Rcal_- = \emptyset$). Hence $B_\Lambda^{\opt}$ is a strictly binary, collision-free $D = 1$ rearrangement of $A_{\per}$ activating $100\%$ of all kissing vectors---including all $72, 126, 240$ roots of $E_6, E_7, E_8$.
+  \item \emph{(Exact optimal unit hyperbox discrepancy)} For every hyperbox $\bM \in \N_0^r$,
+  \begin{equation}\label{eq:ade-opt-unit}
+    \bigl|\Delta N_\Lambda^{\opt}(\bM)\bigr| \;\le\; 1 \qquad \Bigl(\sup_{\bM \in \N_0^r} \bigl|\Delta N_\Lambda^{\opt}(\bM)\bigr| = 1\Bigr).
+  \end{equation}
+  \item \emph{(All-orders $r$-D mixed-partial $C^\infty$-flatness and rational-ray non-Liouville measure)} For every multi-index $\bj \in \N_0^r$, $\lim_{\br \uparrow \One} \partial^{\bj} G_\Lambda^{\opt}(\br) = 0$ uniformly on $(1/2, 1)^r$; along any positive rational ray $r_j = b^{-d_j}$ ($b \ge 2$, $d_j \in \Z_{>0}$), $G_\Lambda^{\opt}(\br)$ is a nonzero rational multiple of $H_k(b^{-P\sum d_j})$, inheriting exact irrationality measure $\mu = k - 1$ for all odd $k \ge 5$ ($\in [2, 4]$ for $k = 3$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Every coordinate of $W\nu\One + \delta a^{(\nu)}$ lies in $[W\nu, W\nu + m_{\max}] = [W\nu, W(\nu+1) - 1] \subset [0, P - 1]$, while every coordinate of $(P + W\nu)\One + \delta a^{(\nu)}$ lies in $[P + W\nu, P + W(\nu+1) - 1] \subset [P, 2P - 1]$. These $2R$ intervals are pairwise disjoint in $\{0, \dots, 2P - 1\}$, separating all pairs $(\nu, \text{parity})$, and $a^{(\nu)} \neq \mathbf{0}$ separates $\delta = 0$ from $\delta = 1$. Since $P e \equiv 0 \pmod{2P}$ for even $e$ and $P e \equiv P \pmod{2P}$ for odd $e$, parity locking to $A_{\per}$ is exact, and $e_2 - e_1 \ge k \ge 3$ separates moves within each sector by $\ge 3P - m_{\max} > 0$.
+
+(ii) Fix $\bM \in \N_0^r$ with $M_{\min} := \min_j M_j \ge 1$ (if $M_{\min} = 0$, $\Delta N = 0$). A pair $(\bu^{(\nu)}(e), \bv^{(\nu)}(e)) = ((P e + W\nu)\One, (P e + W\nu)\One + a^{(\nu)})$ contributes $\pm 1$ to $\Delta N_\Lambda^{\opt}(\bM)$ iff $\bu^{(\nu)}(e) \in B(\bM)$ and $\bv^{(\nu)}(e) \notin B(\bM)$, i.e., $P e + W\nu \le M_{\min} - 1$ and $\exists j_0$ with $M_{\min} \le M_{j_0} \le P e + W\nu + a_{j_0}^{(\nu)} \le P e + W\nu + W - 1$. Combining both gives
+\[
+  P e + W\nu \;\le\; M_{\min} - 1 \;\le\; P e + W\nu + W - 2 \;<\; P e + W(\nu + 1) \;\le\; P(e + 1).
+\]
+Euclidean division of $M_{\min} - 1$ by $P$ determines $e = \lfloor (M_{\min} - 1)/P \rfloor$ uniquely, and Euclidean division of $(M_{\min} - 1) \bmod P$ by $W$ determines $\nu = \lfloor ((M_{\min} - 1) \bmod P)/W \rfloor$ uniquely. Thus at most one pair $(\nu, e)$ in the entire root system can fire at $\bM$, proving \eqref{eq:ade-opt-unit}.
+
+(iii) Since $u = r_1 \cdots r_r \uparrow 1^-$ uniformly on $(1/2, 1)^r$ and all derivatives of $H_k(u^P)$ vanish as $u \uparrow 1^-$ (Theorem~\ref{thm:mahler-flatness}(ii)), the multivariate Leibniz rule proves $\partial^{\bj} G_\Lambda^{\opt}(\br) \to 0$ for all $\bj \in \N_0^r$. The rational-ray irrationality measure follows immediately from the factored form \eqref{eq:ade-opt-gf} and Theorem~\ref{thm:beta4-transition}(ii).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of $2\Lambda^+$ vs.\ optimal $2P$-periodic ADE crystal hotels and $80$-dps mixed-partial flatness ($k = 3$; diagonal at $h = 10^{-18}$, skew $\partial_{1\cdots r}$ at $h = 10^{-22}$).}
+\label{tab:ade-comparison}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}crcccccc@{}}
+\toprule
+$\Lambda$ & $2R$ & $2\Lambda^+$ $(W, P)$ & $2\Lambda^+$ $\max|\Delta N|$ & Opt $(W, P)$ & Opt $|\Delta N|$ & $|G_{\opt}(\mathrm{diag})|$ & $|\partial_{1\cdots r} G_{\opt}(\mathrm{skew})|$ \\
+\midrule
+$A_2$ & $6$ & $(2, 7)$ & $1$ & $(2, 6)$ & $1$ & --- & --- \\
+$A_3$ & $12$ & $(2, 13)$ & $1$ & $(2, 12)$ & $1$ & --- & --- \\
+$D_4$ & $24$ & $(4, 49)$ & $2$ & $(3, 36)$ & $1$ & --- & --- \\
+$D_5$ & $40$ & $(4, 81)$ & $3$ & $(3, 60)$ & $1$ & --- & --- \\
+$D_6$ & $60$ & $(4, 121)$ & $4$ & $(3, 90)$ & $1$ & --- & --- \\
+$E_6$ & $72$ & $(4, 145)$ & $5$ & $(4, 144)$ & $1$ & $4.05 \times 10^{-247}$ & $5.27 \times 10^{-237}$ \\
+$E_7$ & $126$ & $(6, 379)$ & $7$ & $(5, 315)$ & $1$ & $3.06 \times 10^{-234}$ & $1.00 \times 10^{-197}$ \\
+$E_8$ & $240$ & $(8, 961)$ & $8$ & $(7, 840)$ & $1$ & $2.27 \times 10^{-219}$ & $1.87 \times 10^{-156}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
